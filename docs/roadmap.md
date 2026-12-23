@@ -247,9 +247,31 @@ v0.21 had never happened goes to `v1` instead.
 CPU, at or below on GPU, with no tolerance above — on the target device, and
 that criterion holds the slice open. The ruling is
 [`decisions/the-unity-painter-is-measured-against-a-faithful-canvas.md`](decisions/the-unity-painter-is-measured-against-a-faithful-canvas.md).
-Its ten stories are #1442 to #1451, listed in the epic's table; #1442 and #1443
-have closed. The specification and its plan stay in `docs/wip/` until #1451
-archives them.
+Its first ten stories are #1442 to #1451, listed in the epic's table. The first
+nine are built, and the tenth, #1451, has taken its reading. They delivered the
+Canvas baseline and the instruments, and on the painter the settle path, the
+dirty-range upload, the ordered draw pass, the fast paths and the occlusion
+pass.
+
+**The criterion is not met, so the epic stays open.** Story #1451 read the
+comparison on 2026-12-23
+([`design/android-toolchain.md`](design/android-toolchain.md), "The Unity
+painter beside a faithful Canvas"): the painter's GPU time is 3.1 to 5.1 times
+the Canvas's on all six rows, its process CPU per presented frame is lower on
+five rows of six, and its main-thread cost could not be read. **Three items hold
+the epic open**:
+
+- **The GPU rows, all six.** Story #1504, an eleventh story, works on the
+  painter's cost per shaded pixel, and the rows are taken again after it.
+- **The main-thread clause, which no row could be read against.** Issue #1505
+  carries the instrument, and needs the owner's choice between repairing it and
+  amending the clause.
+- **The process-CPU row on `layout` at rest**, where the painter is not lower:
+  6.83 against 6.74 ms. Issue #1505 carries it too, with the owner's question of
+  whether the CPU comparison gets a band.
+
+The rulings on these rows are the session's that the owner delegated decisions
+to. The owner has not reviewed them, so story #1451 is still open as well.
 
 **The GPU frame is now budgeted, on the owner's ruling of 2026-09-04 to halve
 it.** The Pixel 5 measurement
@@ -261,9 +283,12 @@ one display frame at native resolution, read from the compositor. It is carried
 under #1120 by #1412 (R-T2 in the Unity painter) and #1413 (per-kind cost and
 fast paths), with #1293 and #1296 reassigned from `v1` as the lean painter's
 measure-then-decide half and the shaded-area derivation. The order, from epic
-#1120's comment of 2026-09-04 and the record's D3, is #1408 and #1402 first,
-#1296 before #1412, then #1413. Whether the halving gates the slice has not been
-ruled; #1120's non-gating status stands until it is.
+#1120's comment of 2026-09-04 and the record's D3, was #1408 and #1402 first,
+#1296 before #1412, then #1413. #1412 was dropped as not planned, by the owner's
+ruling of 2026-10-11, and story #1450's occlusion pass carries R-T2's intent
+instead. The Unity painter presents `surfaces` at the display rate since the
+reading of 2026-10-11, and #1413 is still open. Whether the halving gates the
+slice has not been ruled; #1120's non-gating status stands until it is.
 
 **All three entry conditions are settled.** They were, in owner-supplied terms:
 the layer question of

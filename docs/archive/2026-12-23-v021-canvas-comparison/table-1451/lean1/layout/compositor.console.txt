@@ -1,0 +1,6 @@
+gpu-capture: collecting compositor frame statistics for 10 s
+gpu-capture: totalFrames = 182, missedFrames = 6 -> docs/archive/2026-12-23-v021-canvas-comparison/table-1451/lean1/layout/compositor/sf-timestats.txt
+gpu-capture: layer: SurfaceView[dev.driftsys.dashscene.demo/dev.driftsys.dashscene.demo.DemoActivity](BLAST)#2544
+gpu-capture: --latency: 127 frame row(s) -> docs/archive/2026-12-23-v021-canvas-comparison/table-1451/lean1/layout/compositor/sf-latency.txt
+gpu-capture: gfxinfo: Total frames rendered: 6 -> docs/archive/2026-12-23-v021-canvas-comparison/table-1451/lean1/layout/compositor/gfxinfo.txt
+gpu-capture: staged perfetto-frames.pbtx and its command -> docs/archive/2026-12-23-v021-canvas-comparison/table-1451/lean1/layout/compositor/perfetto-README.md

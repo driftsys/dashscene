@@ -1,0 +1,12 @@
+rotation 1
+[showcase] drawable: 2340x1080 px, document framing 400
+[showcase] drew scene surfaces: 88 instance(s | want painter got painter | gpu 11.10 11.10 11.04 11.04 
+[showcase] drew scene surfaces: 33 element(s) | want canvas got canvas | gpu 2.20 2.20 2.19 2.18 
+[showcase] drew scene surfaces: the empty flo | want none got none | gpu 0.69 0.69 0.69 0.69 
+[showcase] drew scene typography: 393 instanc | want painter got painter | gpu 7.50 7.50 7.49 7.50 
+[showcase] drew scene typography: 16 element( | want canvas got canvas | gpu 1.64 1.63 1.63 1.64 
+[showcase] drew scene typography: the empty f | want none got none | gpu 0.69 0.69 0.69 0.69 
+[showcase] drew scene layout: 91 instance(s), | want painter got painter | gpu 6.90 6.90 6.90 6.90 
+[showcase] drew scene layout: 30 element(s) t | want canvas got canvas | gpu 2.18 2.17 2.18 2.18 
+[showcase] drew scene layout: the empty floor | want none got none | gpu 0.70 0.69 0.70 0.70 
+[showcase] drawable: 2340x1080 px, document framing 400

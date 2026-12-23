@@ -1,0 +1,81 @@
+[showcase] drawable: 2340x1080 px, document framing 400
+[showcase] pulse: off
+[showcase] renderer: painter
+[showcase] drew scene surfaces: 88 instance(s), rung RawBuffer, refused shadows: not drawn — this painter emits no shadow instance. backdrop blurs: not drawn, and not fixable by adding a pass — a backdrop reads what the painter itself composited, and this painter's target also holds the engine's scene. image fills: not drawn — no texture is uploaded from the payload. baked vector nodes: not drawn — their outline is a coverage field rather than the parametric rounded box shaded here. render-target groups: not composited — a translucent group's overlapping children are drawn twice. 9 rect(s) affected, first at index 2. The document asked for these and this painter did not draw them.
+[showcase] renderer: canvas
+[showcase] drew scene surfaces: 33 element(s) through the canvas, 12 sprite(s), 0 isolated, 0 run(s) without text, refused shadows: not drawn — this painter emits no shadow instance. backdrop blurs: not drawn, and not fixable by adding a pass — a backdrop reads what the painter itself composited, and this painter's target also holds the engine's scene. image fills: not drawn — no texture is uploaded from the payload. baked vector nodes: not drawn — their outline is a coverage field rather than the parametric rounded box shaded here. render-target groups: not composited — a translucent group's overlapping children are drawn twice. 9 rect(s) affected, first at index 2. The document asked for these and this painter did not draw them.
+[showcase] renderer: none
+[showcase] drew scene surfaces: the empty floor
+[showcase] renderer: painter
+[showcase] drew scene surfaces: 88 instance(s), rung RawBuffer, refused shadows: not drawn — this painter emits no shadow instance. backdrop blurs: not drawn, and not fixable by adding a pass — a backdrop reads what the painter itself composited, and this painter's target also holds the engine's scene. image fills: not drawn — no texture is uploaded from the payload. baked vector nodes: not drawn — their outline is a coverage field rather than the parametric rounded box shaded here. render-target groups: not composited — a translucent group's overlapping children are drawn twice. 9 rect(s) affected, first at index 2. The document asked for these and this painter did not draw them.
+[showcase] drew scene typography: 393 instance(s), rung RawBuffer
+[showcase] renderer: canvas
+[showcase] drew scene typography: 16 element(s) through the canvas, 3 sprite(s), 0 isolated, 0 run(s) without text
+[showcase] renderer: none
+[showcase] drew scene typography: the empty floor
+[showcase] renderer: painter
+[showcase] drew scene typography: 393 instance(s), rung RawBuffer
+[showcase] drew scene layout: 91 instance(s), rung RawBuffer
+[showcase] renderer: canvas
+[showcase] drew scene layout: 30 element(s) through the canvas, 5 sprite(s), 0 isolated, 0 run(s) without text
+[showcase] renderer: none
+[showcase] drew scene layout: the empty floor
+[showcase] renderer: painter
+[showcase] drew scene layout: 91 instance(s), rung RawBuffer
+[showcase] drew diag E0: 0 instance(s), rung RawBuffer
+[showcase] renderer: canvas
+[showcase] drew diag E0: 1 element(s) through the canvas, 0 sprite(s), 0 isolated, 0 run(s) without text
+[showcase] renderer: none
+[showcase] drew diag E0: the empty floor
+[showcase] renderer: painter
+[showcase] drew diag E0: 0 instance(s), rung RawBuffer
+[showcase] drew diag E1: 1 instance(s), rung RawBuffer
+[showcase] renderer: canvas
+[showcase] drew diag E1: 2 element(s) through the canvas, 1 sprite(s), 0 isolated, 0 run(s) without text
+[showcase] renderer: none
+[showcase] drew diag E1: the empty floor
+[showcase] renderer: painter
+[showcase] drew diag E1: 1 instance(s), rung RawBuffer
+[showcase] drew diag S1: 1 instance(s), rung RawBuffer
+[showcase] renderer: canvas
+[showcase] drew diag S1: 2 element(s) through the canvas, 1 sprite(s), 0 isolated, 0 run(s) without text
+[showcase] renderer: none
+[showcase] drew diag S1: the empty floor
+[showcase] renderer: painter
+[showcase] drew diag S1: 1 instance(s), rung RawBuffer
+[showcase] drew diag A1: 1 instance(s), rung RawBuffer
+[showcase] renderer: canvas
+[showcase] drew diag A1: 2 element(s) through the canvas, 1 sprite(s), 0 isolated, 0 run(s) without text
+[showcase] renderer: none
+[showcase] drew diag A1: the empty floor
+[showcase] renderer: painter
+[showcase] drew diag A1: 1 instance(s), rung RawBuffer
+[showcase] drew diag A6: 6 instance(s), rung RawBuffer
+[showcase] renderer: canvas
+[showcase] drew diag A6: 7 element(s) through the canvas, 1 sprite(s), 0 isolated, 0 run(s) without text
+[showcase] renderer: none
+[showcase] drew diag A6: the empty floor
+[showcase] renderer: painter
+[showcase] drew diag A6: 6 instance(s), rung RawBuffer
+[showcase] drew diag N400: 400 instance(s), rung RawBuffer
+[showcase] renderer: canvas
+[showcase] drew diag N400: 401 element(s) through the canvas, 1 sprite(s), 0 isolated, 0 run(s) without text
+[showcase] renderer: none
+[showcase] drew diag N400: the empty floor
+[showcase] renderer: painter
+[showcase] drew diag N400: 400 instance(s), rung RawBuffer
+[showcase] drew diag G1: 1 instance(s), rung RawBuffer
+[showcase] renderer: canvas
+[showcase] drew diag G1: 2 element(s) through the canvas, 0 sprite(s), 0 isolated, 0 run(s) without text
+[showcase] renderer: none
+[showcase] drew diag G1: the empty floor
+[showcase] renderer: painter
+[showcase] drew diag G1: 1 instance(s), rung RawBuffer
+[showcase] drew diag RR1: 1 instance(s), rung RawBuffer
+[showcase] renderer: canvas
+[showcase] drew diag RR1: 2 element(s) through the canvas, 1 sprite(s), 0 isolated, 0 run(s) without text
+[showcase] renderer: none
+[showcase] drew diag RR1: the empty floor
+[showcase] renderer: painter
+[showcase] drew diag RR1: 1 instance(s), rung RawBuffer
+[showcase] drew scene surfaces: 88 instance(s), rung RawBuffer, refused shadows: not drawn — this painter emits no shadow instance. backdrop blurs: not drawn, and not fixable by adding a pass — a backdrop reads what the painter itself composited, and this painter's target also holds the engine's scene. image fills: not drawn — no texture is uploaded from the payload. baked vector nodes: not drawn — their outline is a coverage field rather than the parametric rounded box shaded here. render-target groups: not composited — a translucent group's overlapping children are drawn twice. 9 rect(s) affected, first at index 2. The document asked for these and this painter did not draw them.

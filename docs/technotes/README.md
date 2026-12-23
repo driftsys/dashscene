@@ -33,6 +33,11 @@ Notes:
   (issue #1402, §5b). Also the band defect — Unity drops commands from single
   frames when a sorted command names more than one visible instance (issue
   #1401) — and the four smaller pitfalls in the same API.
+- [unity-painter-gpu-cost.md](unity-painter-gpu-cost.md) — where the Unity
+  painter's GPU time goes on the Pixel 5 (2026-12-23): the arms, the cost model,
+  what is refuted (a fixed cost, a cost per instance, blending and target
+  state), and what stands, the fragment shader's own work. Issue #1504 carries
+  the change.
 - [rendering-and-painters.md](rendering-and-painters.md) — the SDF-quad-atlas
   model and why it is fast, the tiered backends (Unity / trimmed-Skia / lean),
   the Skia trim profile, and the Unity painter internals (BRG, Burst, lit/unlit,

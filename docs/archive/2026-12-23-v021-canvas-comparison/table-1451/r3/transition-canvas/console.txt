@@ -1,0 +1,9 @@
+unity-frame-cost: device Pixel 5, commit e64fdd0, 1 sweep(s) of 25s per entry, player arguments '-renderer canvas -pulse 0.5'
+unity-frame-cost: sweep A
+unity-frame-cost: sweep A: 18 sample(s) over 6 entries
+unity-frame-cost: sweep A: extent(s) 2340x1080 
+unity-frame-cost: wrote docs/archive/2026-12-23-v021-canvas-comparison/table-1451/r3/transition-canvas/unity-frames.md — 18 row(s) from 18 captured line(s)
+unity-frame-cost: wrote docs/archive/2026-12-23-v021-canvas-comparison/table-1451/r3/transition-canvas/unity-threads.md — 16 row(s) from 16 captured line(s)
+unity-frame-cost: wrote docs/archive/2026-12-23-v021-canvas-comparison/table-1451/r3/transition-canvas/unity-cpu.md — 6 row(s) from 6 dump(s)
+unity-frame-cost: wrote docs/archive/2026-12-23-v021-canvas-comparison/table-1451/r3/transition-canvas/unity-gpu.md — 36 row(s) from 36 captured line(s)
+unity-frame-cost: one extent (2340x1080 ) and one API (Vulkan ) across every sweep

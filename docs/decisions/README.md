@@ -680,10 +680,13 @@ their parent rather than apart from it:
   device, read from the compositor — the rate for the budget, the frame cadence
   for progress — and not from either painter's own headroom figure. On the Pixel
   5 the `surfaces` scene's GPU frame, about 31 ms when this was ruled, shall not
-  exceed 16.7 ms. The route is R-T2 first — story #1412 for the Unity painter,
-  issue #1293 measure-then-decide for the lean one — then the per-kind cost
-  (#1413); the shaded-area derivation of #1296 gives the submitted area before
-  and after. Pins one device and one extent, not a display class — #549 stands.
+  exceed 16.7 ms. The route is R-T2's intent first, then the per-kind cost
+  (#1413). Since the owner's ruling of 2026-10-11 the first step is story
+  #1450's occlusion pass, and story #1412's opaque cores were dropped as not
+  planned; issue #1293 is measure-then-decide for the lean painter. The Unity
+  painter meets the budget since 2026-10-11 and the lean painter does not; the
+  shaded-area derivation of #1296 gives the submitted area before and after.
+  Pins one device and one extent, not a display class — #549 stands.
 - [the-unity-painter-is-measured-against-a-faithful-canvas.md](the-unity-painter-is-measured-against-a-faithful-canvas.md)
   — **accepted** (2026-09-05, owner ruling): the Unity painter is measured
   beside a uGUI Canvas built from the same document, and on the target device
@@ -695,9 +698,14 @@ their parent rather than apart from it:
   the instruments against `demo/src/shell.rs` and `DashsceneFrameCost.cs`; D4
   carried R-T2's reinterpretation — its intent is met by story #1450's occlusion
   pass as well as by the depth-tested core the rule names — until that story
-  wrote it beside the rule. Binds the ten stories of gating epic #1441. The
-  budget record above is a separate obligation and still binds; #549 still
-  stands.
+  wrote it beside the rule. **Read on 2026-12-23 and not met**: the painter
+  takes 3.1 to 5.1 times the Canvas's GPU time on every row, process CPU is
+  lower on five rows of six and not on `layout` at rest, and the main-thread
+  clause could not be read. The owner has not reviewed the rulings on those
+  rows. Binds the stories of gating epic #1441; story #1504 carries the GPU
+  clause, and issue #1505 carries the main-thread instrument and the `layout`
+  row. The budget record above is a separate obligation and still binds; #549
+  still stands.
 - [unity-package-distribution-is-a-git-url-and-meta-files-are-committed.md](unity-package-distribution-is-a-git-url-and-meta-files-are-committed.md)
   — **accepted** (2026-08-21, story #1125): UPM over a Git URL, and every file
   Unity imports carries a committed `.meta`, because a Git-URL package is

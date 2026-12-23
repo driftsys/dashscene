@@ -53,8 +53,11 @@ reduction is below it on every scene because the derivation inset each opaque
 core by one pixel and applied no corner radius and no clip, while the pass
 insets each core by its largest corner radius plus the host's anti-aliasing band
 and intersects the result with the inset interiors of the core's clip boxes. The
-frame time on the device was not read with the pass in place; that reading is
-owed, and issue #1488 tracks it.
+Unity painter was read on the Pixel 5 without and with the pass on 2026-10-11,
+and presented all three scenes at the panel rate in both builds, so that reading
+shows no regression and does not measure what the pass saves; the lean painter
+was not read without and with it (`docs/design/android-toolchain.md`, "The panel
+rate is reached, and what stories #1448 and #1450 cost").
 
 Texture policy: GPU-native compressed formats for product assets (ASTC/ETC2
 family; single-channel SDF atlases in EAC-R11 — BC formats are desktop-only,

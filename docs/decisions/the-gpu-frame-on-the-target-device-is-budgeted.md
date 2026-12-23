@@ -3,8 +3,9 @@
     status   **accepted (2026-09-04, owner ruling on the measurement of PR
              #1409)**. What is accepted is the BUDGET and the instruments that
              read it — D1 to D3 below bind the stories that carry it, not the
-             slice. What is not settled is how the budget is met, which
-             stories #1412 and #1413 own.
+             slice. How the budget is met is not settled for the lean
+             painter, issue #1293. D3's first step was amended by the owner's
+             ruling of 2026-10-11, which D3 records.
     date     2026-09-04
     source   docs/design/android-toolchain.md, "The Unity host's presented
              rate, and what bounds it"; issues #1347, #1412, #1413
@@ -58,9 +59,11 @@ The owner's ruling on that measurement, 2026-09-04, was to halve the GPU frame.
   `averageFPS` on the player's surface is at or above 59 with `droppedFrames` 0,
   and no more than one presented interval in a hundred exceeds 17 ms. The tool's
   window average can read above the panel's rate; that is at the rate, not above
-  it. `typography`, at 42 to 50 fps, is over the frame too and has no carrier in
-  this record; another device's budget is that device's mode, and each is its
-  own row.
+  it. `typography`, at 42 to 50 fps when this was ruled, was over the frame too
+  and has no carrier in this record; the Unity painter presents it at the panel
+  rate since the reading of 2026-10-11 (`docs/design/android-toolchain.md`, "The
+  panel rate is reached, and what stories #1448 and #1450 cost"); another
+  device's budget is that device's mode, and each is its own row.
 - **D2 — the instruments are the compositor's, not the painter's.** Two
   readings, both from `dumpsys SurfaceFlinger` on the player's `SurfaceView`
   layer's `(BLAST)` child, both kept: `--timestats` over a 10 s window — the
@@ -88,42 +91,54 @@ The owner's ruling on that measurement, 2026-09-04, was to halve the GPU frame.
   bisect build, or the android-probe player, whose recipe compiles neither
   change and whose rate has not been read — reads Unity's default and does not
   test D1.
-- **D3 — the route is R-T2 first, then the per-kind cost.** Opaque cores drawn
-  front-to-back with depth, and a blended fringe, come first; the cost of the
-  kinds that stay shaded — per pixel, or per command where issue #1406 finds the
-  command count is the term — is measured by a variant sweep before any fast
-  path is written, and comes second. The projection behind the order, at
-  2340x1080: the full-screen gradient backdrop is 2.53 Mpx; the opaque instances
-  over it are the header and the sixteen tiles, about 1.3 Mpx — the gallery is a
-  layout node that draws nothing and the frost is translucent — and at the 5 to
-  6 ms per megapixel the overlay path costs on this scene, rejecting that area
-  is about 7 ms of the 31. Nothing yet falsifies it; the shaded-area derivation
-  of issue #1296 gives the area each shape submits before and after, without a
-  device — no derivation in the tree counts the pixels depth rejects — and D2's
-  cadence is what shows the frame. The fringe's order against the transparent
-  instances is issue #1402's ruling, which story #1412 depends on and must not
-  re-derive, and #1296 lands before #1412. Story #1412 is the Unity painter's
-  first; issue #1293 holds the lean painter's half and stays
+- **D3 — the route is R-T2 first, then the per-kind cost.** **The first step was
+  amended by the owner's ruling of 2026-10-11**: R-T2's intent is met by story
+  #1450's occlusion pass, not by opaque cores. Story #1412, which was to carry
+  the cores into the Unity painter, was dropped as not planned after they made
+  the frame longer on the device (D4 of
+  `docs/decisions/the-unity-painter-is-measured-against-a-faithful-canvas.md`).
+  The second step, story #1413, is unchanged. The rest of this decision is the
+  route as accepted on 2026-09-04, and where it names story #1412 it is history.
+  Opaque cores drawn front-to-back with depth, and a blended fringe, come first;
+  the cost of the kinds that stay shaded — per pixel, or per command where issue
+  #1406 finds the command count is the term — is measured by a variant sweep
+  before any fast path is written, and comes second. The projection behind the
+  order, at 2340x1080: the full-screen gradient backdrop is 2.53 Mpx; the opaque
+  instances over it are the header and the sixteen tiles, about 1.3 Mpx — the
+  gallery is a layout node that draws nothing and the frost is translucent — and
+  at the 5 to 6 ms per megapixel the overlay path costs on this scene, rejecting
+  that area is about 7 ms of the 31. Nothing yet falsifies it; the shaded-area
+  derivation of issue #1296 gives the area each shape submits before and after,
+  without a device — no derivation in the tree counts the pixels depth rejects —
+  and D2's cadence is what shows the frame. The fringe's order against the
+  transparent instances is issue #1402's ruling, which story #1412 depends on
+  and must not re-derive, and #1296 lands before #1412. Story #1412 is the Unity
+  painter's first; issue #1293 holds the lean painter's half and stays
   measure-then-decide, as its own body says the saving there is unproven; story
   #1413 is the second step's.
 
 ## Consequences
 
-- Stories #1412 and #1413 each carry a before-and-after reading of both D2
-  instruments in `docs/design/android-toolchain.md`; the pair closes the Unity
-  painter against D1 on the device this record names, and each story's own
-  target is its own: #1412's the 7 ms it projects, #1413's the remainder to the
-  frame. The lean painter has no compositor reading yet; its own `submit` of
-  about 22 ms on the same device, which includes swapchain waiting, says it is
-  not at the display rate either. Issue #1293 measures it against D1 and either
-  implements or files the story that does — D1 binds it as much as the Unity
-  painter, and #1293 is where that can fail. A reading on another device,
+- **The Unity painter meets D1** on the Pixel 5: `surfaces` at the panel rate on
+  2026-10-11, and again on 2026-12-23 in all three takes, at rest and in a
+  transition (`docs/design/android-toolchain.md`, "The Unity painter beside a
+  faithful Canvas (2026-12-23)"). It did so without story #1412's cores.
+- Story #1413 carries the before-and-after reading of both D2 instruments in
+  `docs/design/android-toolchain.md`. This record first gave that to stories
+  #1412 and #1413 as a pair, with the 7 ms D3 projects as the target of the
+  first and the remainder to the frame as the target of the second. **The lean
+  painter does not meet D1**: on 2026-10-11 it presented `surfaces` with a
+  `frameReady` median of 46.3 ms. Its `averageFPS`, 13.96, includes the frames
+  that host skips when nothing changes. Issue #1293 measures it against D1 and
+  either implements or files the story that does — D1 binds it as much as the
+  Unity painter, and #1293 is where that can fail. A reading on another device,
   another extent or another scene is a new row, not a substitute.
-- This record binds the two stories and not the slice. Under epic #1120's
-  standing declaration (`docs/roadmap.md`, v0.21) they may move out unfinished
-  at the slice close; if the owner rules that the halving gates v0.21, they move
-  to an MVP epic, since #1120's own body says an epic that could hold the slice
-  open on optimization defeats its purpose. That ruling is not made here.
+- This record binds the stories that carry it and not the slice. Under epic
+  #1120's standing declaration (`docs/roadmap.md`, v0.21) they may move out
+  unfinished at the slice close; if the owner rules that the halving gates
+  v0.21, they move to an MVP epic, since #1120's own body says an epic that
+  could hold the slice open on optimization defeats its purpose. That ruling is
+  not made here.
 - The records that said this project has no frame budget now say it has one for
   this device and none for a display class (issue #549 stands, as the `related`
   line says) — `docs/design/android-toolchain.md`'s "Frame costs", Q-6 and Unity

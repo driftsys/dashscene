@@ -1,0 +1,767 @@
+diff --git a/crates/dashc/examples/diag.rs b/crates/dashc/examples/diag.rs
+new file mode 100644
+index 0000000..3809263
+--- /dev/null
++++ b/crates/dashc/examples/diag.rs
+@@ -0,0 +1,94 @@
++//! Issue #1488 wave-11 scratch generator (never committed): the diagnosis arms.
++//!
++//!     cargo run -p dashc --example diag -- <output dir>
++//!
++//! Mapping: 1 document unit = 1.35 px at 2340x1080, camera centre (640, 400),
++//! so the drawable covers x in [-226.67, 1506.67], y in [0, 800]. The
++//! whole-drawable rect overhangs every edge, so all 2,527,200 px are interior.
++use dashc_wasm::{Box2D, Document, Node, Paint, PaintEntry, compile};
++use dashpaint::{
++    Color, CornerRadii, FillSpec, Gradient, GradientKind, GradientStop, StopRange, Vec2,
++};
++
++const PX: f32 = 1.0 / 1.35;
++const FULL: Box2D = Box2D { x: -240.0, y: -10.0, width: 1760.0, height: 820.0 };
++
++fn solid(a: f32) -> FillSpec {
++    FillSpec::Solid { color: Color { r: 0.8, g: 0.3, b: 0.4, a } }
++}
++
++fn gradient() -> FillSpec {
++    FillSpec::Gradient {
++        gradient: Gradient {
++            kind: GradientKind::Linear,
++            handle_origin: Vec2 { x: 0.0, y: 0.0 },
++            handle_primary: Vec2 { x: 1.0, y: 0.0 },
++            handle_secondary: Vec2 { x: 0.0, y: 1.0 },
++            stops: StopRange::NONE,
++        },
++        stops: (0..4)
++            .map(|i| {
++                let t = i as f32 / 3.0;
++                GradientStop { offset: t, color: Color { r: t, g: 1.0 - t, b: 0.5, a: 0.9 } }
++            })
++            .collect(),
++    }
++}
++
++fn rect(box2d: Box2D, fill: FillSpec, radius: f32) -> Node {
++    Node {
++        box2d,
++        paint: Some(Paint {
++            entry: PaintEntry {
++                fill: Some(fill),
++                corners: CornerRadii { top_left: radius, top_right: radius, bottom_right: radius, bottom_left: radius },
++                ..PaintEntry::default()
++            },
++            ..Paint::default()
++        }),
++        ..Node::default()
++    }
++}
++
++fn nodes(arm: &str) -> Vec<Node> {
++    let small = |x, y| rect(Box2D { x, y, width: 4.0 * PX, height: 4.0 * PX }, solid(1.0), 0.0);
++    match arm {
++        "E0" => vec![],
++        "E1" => vec![small(640.0, 400.0)],
++        "S1" => vec![rect(FULL, solid(1.0), 0.0)],
++        "A1" => vec![rect(FULL, solid(0.9), 0.0)],
++        "A6" => (0..6).map(|_| rect(FULL, solid(0.9), 0.0)).collect(),
++        "N400" => (0..400)
++            .map(|i| small(20.0 + 62.0 * (i % 20) as f32, 10.0 + 39.0 * (i / 20) as f32))
++            .collect(),
++        "G1" => vec![rect(FULL, gradient(), 0.0)],
++        // Added to the prompt's list: a corner radius leaves the shader's
++        // square-solid early return, which is the arm most scene rects take.
++        "RR1" => vec![rect(FULL, solid(0.9), 4.0)],
++        other => panic!("no arm {other}"),
++    }
++}
++
++fn main() {
++    let dir = std::env::args().nth(1).expect("usage: diag <output dir>");
++    for arm in ["E0", "E1", "S1", "A1", "A6", "N400", "G1", "RR1"] {
++        let mut doc = Document::new();
++        let root = doc.push(Node {
++            name: Some(format!("diag-{arm}")),
++            box2d: Box2D { x: 0.0, y: 0.0, width: 1280.0, height: 800.0 },
++            ..Node::default()
++        });
++        for node in nodes(arm) {
++            doc.push(Node { parent: Some(root), ..node });
++        }
++        let bytes = compile(&doc).unwrap_or_else(|r| panic!("{arm}: {r:?}"));
++        std::fs::write(format!("{dir}/diag-{arm}.dsb"), &bytes).unwrap();
++        let (document, payloads) = dashbuf::open_verified(&bytes).expect("a valid .dsb file");
++        let mut arena = dashscene_core::Arena::new();
++        dashscene_core::load_document(&document, &payloads, &mut arena);
++        let scene = arena.committed();
++        println!("{arm}: {} rects, {} pieces, {} clips", scene.rects().len(), scene.pieces().len(),
++            scene.clips().all_boxes().len());
++        for r in scene.rects().iter().take(2) { println!("   {r:?}"); }
++    }
++}
+diff --git a/crates/dashscene-gpu/tests/diag_area.rs b/crates/dashscene-gpu/tests/diag_area.rs
+new file mode 100644
+index 0000000..9f92e75
+--- /dev/null
++++ b/crates/dashscene-gpu/tests/diag_area.rs
+@@ -0,0 +1,340 @@
++// What each showcase scene shades in one frame, pinned with no device.
++//
++// Issue #1296. A GPU cost regression on the target hardware is a fill-rate
++// regression first, and fill rate is shaded pixels per frame — which this
++// painter's own `InstanceBuffer` states exactly, on the CPU, before anything
++// is uploaded. So the reading needs no device and no adapter, and a change
++// that doubles what a scene shades turns this red in the sanity tier rather
++// than being found on a phone.
++//
++// # What is measured
++//
++// Each scene is built and solved the way a host builds it — `(scene.build)`,
++// then `(scene.pulse)` at index 0, then one `tick`, which is
++// `demo/src/shell.rs`'s `Showcase::build` followed by
++// `dashscene_desktop`'s first frame. `GpuPainter::paint` is then called
++// directly on the committed tables, with the commit's occlusion pieces as a
++// host passes them. That runs `pack::pack` and nothing else: no `Renderer`,
++// no adapter, no window, no GPU.
++//
++// Per instance the shaded footprint is the quad the vertex stage builds, then
++// clipped to the extent. For a whole instance that is `bounds` grown by
++// `outset` and the antialiasing margin on every side — `Instance::outset`
++// documents that as exactly what the vertex stage grows the quad by, so a
++// stroke's or a drop shadow's rasterized quad is larger than its `bounds`
++// alone. For an instance cut to an occlusion piece (story #1450) it is the
++// piece's extent, grown by the same amount only on the edges its grow bits
++// name, which is `vs_main` in `src/shaders/paint.wgsl`.
++//
++// # Before and after the occlusion pieces
++//
++// Each scene is packed twice: once with the commit's pieces, which is what a
++// host submits, and once with an empty piece slice, which draws every rect
++// whole and is what this painter submitted before story #1450. Both sums are
++// pinned, so the reduction the pieces make is a reading too, not only the
++// figure left after it.
++//
++// # What this number is, and what it leaves out
++//
++// **It is the paint pipeline's instances and nothing else.** Three things a
++// frame really shades are not in the instance buffer at all, so no change to
++// any of them moves this reading:
++//
++// - **Group composites.** `composite.wgsl`'s `vs_composite` builds a
++//   full-target quad from the vertex index alone, so every group costs the
++//   whole extent — 2.5272 Mpx at 2340x1080, which is 41 % of what `surfaces`
++//   shades here with no pieces and 47 % of what it shades with them. `pack`
++//   emits no instance for a group. The group counts are pinned below beside
++//   the areas for exactly this reason: they are the multiplier this sum does
++//   not carry.
++// - **The backdrop passes.** A backdrop pays a full-target snapshot copy and
++//   a base blit, plus the blur's axis and resolve quads.
++// - **Anything a `shape` mask substitutes.** For a masked instance the vertex
++//   stage uses `bounds.xy + field.plane` rather than `bounds`, and this reads
++//   `bounds`.
++//
++// **Within the instances it does cover it is an upper bound, not a
++// rasterization.** Node-level clip regions and rotation are not applied, so
++// an instance a clip would cut down is counted whole.
++//
++// **One blind spot worth naming, because the fixture causes it.** The sum
++// cannot separate `StrokeAlign::Center` from `StrokeAlign::Outside`: the only
++// two non-inside strokes in the whole showcase are `tile-linear` and
++// `tile-radial`, the same box at the same width, so swapping the two arms of
++// `stroke_outset` is symmetric and moves this total by zero. Issue #1425
++// carries it.
++//
++// So this is a monitor over one number per scene, not a gate over a picture —
++// `goldens/` and `conformance/` own correctness.
++//
++// **The per-kind weight is not here.** Issue #1296's second half asks for a
++// cost per instance kind, which needs a device to calibrate. This half needs
++// none.
++//
++// # Why a test that a scene edit invalidates lives here at all
++//
++// `corpus/showcase/src/lib.rs` rules that "a test that would need updating
++// because a scene was re-authored is a coverage test wearing another name,
++// and belongs in the checklist instead". This file does need updating when a
++// scene is re-authored, and it is not that thing: it asserts no construct is
++// drawn, and a green run here stands in for no coverage claim. What it pins
++// is a **cost**, which has no right answer independent of the scenes — the
++// scenes are the workload the target device is budgeted against
++// (`docs/decisions/the-gpu-frame-on-the-target-device-is-budgeted.md`). It
++// also lives in this crate rather than in `corpus/showcase`, so that rule's
++// subject — the tests in that crate — is unchanged.
++
++use dashpaint::{Painter, Piece};
++use dashscene_core::Arena;
++use dashscene_gpu::{GpuPainter, Instance};
++
++/// The extent every scene is built and solved at.
++///
++/// 2340x1080 is the Pixel 5's full landscape extent, which is what both
++/// Android showcase hosts draw at
++/// (`docs/decisions/the-showcase-hosts-share-one-surface.md`), so this reading
++/// is over the same frame the device measurements are taken over.
++const WIDTH: u32 = 2340;
++const HEIGHT: u32 = 1080;
++
++/// What one scene is expected to shade, and with how many instances.
++struct Expected {
++    scene: &'static str,
++    /// Instances the packer emits with the commit's occlusion pieces, which is
++    /// an exact count and not a tolerance: it is an integer the arithmetic
++    /// below cannot round.
++    instances: usize,
++    /// Shaded megapixels with the commit's occlusion pieces, summed over every
++    /// instance. The after-column.
++    shaded_mpx: f64,
++    /// Instances the packer emits with no pieces: every rect whole, as before
++    /// story #1450.
++    whole_instances: usize,
++    /// Shaded megapixels with no pieces. The before-column, and the figure
++    /// this table pinned before story #1450, unchanged.
++    whole_mpx: f64,
++    /// The reduction `probe-1412/rejected-2340x1080.txt` derived for this
++    /// scene, in megapixels: an upper bound on `whole_mpx - shaded_mpx`. See
++    /// [`the_occlusion_pieces_remove_no_more_than_the_derivation_bounds`].
++    derivation_mpx: f64,
++    /// Groups the document carries.
++    ///
++    /// **Pinned because it is the term the megapixel sum does not carry.**
++    /// Each group costs a full-target composite quad — 2.5272 Mpx at this
++    /// extent — and `pack` emits no instance for one, so a scene that gains a
++    /// group shades 2.5 Mpx more per frame and moves `shaded_mpx` by nothing
++    /// at all. A count rather than an area, because a group's cost is the
++    /// extent and the extent is a constant here.
++    groups: usize,
++}
++
++/// Measured on 2026-09-04 at 2340x1080 and re-derived by this test on every
++/// run.
++///
++/// **The tolerance is relative and it is 0.01 %, and it has been tightened
++/// twice, each time by a mutation the previous band let through.**
++///
++/// 1 % was the first draft. Zeroing the stroke outset in `pack.rs` — a real
++/// packer defect, and the term `Instance::outset` exists to prevent — moves
++/// `surfaces` by 0.18 % and the other two scenes not at all, so 1 % passed a
++/// mutated painter. 0.1 % was the second. Treating one `StrokeAlign::Outside`
++/// as centred is **half** of that mutation, about 0.09 %, and passed; so did
++/// trimming `shadow_ink_reach`'s blur support from `3.0 * sigma` to `2.7 *`.
++/// 0.01 % fails both.
++///
++/// It is not zero because the sum is f32 geometry accumulated in f64. It is
++/// nearly portable all the same: nothing on the path from a scene to `bounds`
++/// and `outset` reaches libm — the fonts and the MSDF sheets are vendored and
++/// loaded rather than generated, shaping is IEEE `+ - * /` which Rust does not
++/// contract to FMA, and `tick(0.0)` at pulse 0 writes each signal's initial
++/// value so no spring integrates. If a Linux runner ever disagrees at 0.01 %,
++/// that is a finding about the solver rather than a reason to widen the band.
++///
++/// The instance counts below are the strict half. A shaping or layout
++/// difference large enough to matter changes how many quads are emitted, and
++/// that is compared for equality rather than within a band.
++///
++/// **The after-column was measured on 2026-10-10**, when the lean painter
++/// began packing the commit's occlusion pieces (story #1450), at the arena's
++/// default 1.0 antialiasing band and `MAX_PIECES_PER_RECT` = 32. The same
++/// 0.01 % band holds it. The before-column is the table as it stood, measured
++/// with an empty piece slice, and it did not move.
++const EXPECTED: &[Expected] = &[
++    Expected {
++        scene: "surfaces",
++        instances: 97,
++        shaded_mpx: 5.3653,
++        whole_instances: 65,
++        whole_mpx: 6.1083,
++        derivation_mpx: 1.364,
++        groups: 1,
++    },
++    Expected {
++        scene: "typography",
++        instances: 393,
++        shaded_mpx: 2.9323,
++        whole_instances: 381,
++        whole_mpx: 3.2100,
++        derivation_mpx: 0.450,
++        groups: 0,
++    },
++    Expected {
++        scene: "layout",
++        instances: 91,
++        shaded_mpx: 2.9980,
++        whole_instances: 29,
++        whole_mpx: 5.4616,
++        derivation_mpx: 2.841,
++        groups: 0,
++    },
++];
++
++/// The relative band each scene's shaded area is held to.
++const TOLERANCE: f64 = 0.0001;
++
++/// What the vertex stage grows every quad by, on top of the instance's own
++/// `outset`.
++///
++/// `paint.wgsl`'s `vs_main` computes `let margin = globals.aa +
++/// instance_outset(inst);`, and `globals.aa` is fed `AA_WIDTH` unconditionally
++/// — text included. So the rasterized quad is one pixel larger on every side
++/// than `bounds` grown by `outset`, and a reading that left this out
++/// understated `typography` by the most: 375 of its 381 instances are glyph
++/// quads a few tens of pixels across, where one pixel of margin per side is a
++/// large fraction of the area.
++///
++/// It is duplicated here because `AA_WIDTH` is private to
++/// `crates/dashscene-gpu/src/render.rs`, and
++/// [`the_painters_antialiasing_margin_is_the_one_this_file_adds`] is what stops
++/// the two from drifting apart.
++const AA_MARGIN: f32 = 1.0;
++
++/// The quad the vertex stage builds for `instance`, clipped to the extent, in
++/// square pixels.
++///
++/// A whole instance's quad is `bounds` grown on every side by its `outset` and
++/// the antialiasing margin. A cut instance's is its piece's extent row, grown
++/// by the same amount only on the edges its grow bits name.
++fn footprint(instance: &Instance, extents: &[[f32; 4]]) -> f64 {
++    let Some(row) = instance.extent_row() else {
++        return clipped_area(instance.bounds, instance.outset);
++    };
++    let [left, top, right, bottom] = extents[row];
++    let reach = instance.outset + AA_MARGIN;
++    let grow = instance.grow_mask();
++    let grown = |edge: f32, bit: u32, sign: f32| {
++        if grow & bit != 0 {
++            edge + sign * reach
++        } else {
++            edge
++        }
++    };
++    let x0 = grown(left, Instance::GROW_LEFT, -1.0).max(0.0);
++    let y0 = grown(top, Instance::GROW_TOP, -1.0).max(0.0);
++    let x1 = grown(right, Instance::GROW_RIGHT, 1.0).min(WIDTH as f32);
++    let y1 = grown(bottom, Instance::GROW_BOTTOM, 1.0).min(HEIGHT as f32);
++    f64::from((x1 - x0).max(0.0)) * f64::from((y1 - y0).max(0.0))
++}
++
++/// `bounds` grown by `outset` and the antialiasing margin on every side, then
++/// clipped to the extent, in square pixels.
++fn clipped_area(bounds: [f32; 4], outset: f32) -> f64 {
++    let [x, y, w, h] = bounds;
++    let outset = outset + AA_MARGIN;
++    let (x, y, w, h) = (x - outset, y - outset, w + 2.0 * outset, h + 2.0 * outset);
++    let x0 = x.max(0.0);
++    let y0 = y.max(0.0);
++    let x1 = (x + w).min(WIDTH as f32);
++    let y1 = (y + h).min(HEIGHT as f32);
++    let clipped_w = f64::from((x1 - x0).max(0.0));
++    let clipped_h = f64::from((y1 - y0).max(0.0));
++    clipped_w * clipped_h
++}
++
++/// One scene, packed with its occlusion pieces and packed whole.
++struct Measured {
++    /// Instances and shaded megapixels with the commit's pieces.
++    instances: usize,
++    shaded_mpx: f64,
++    /// Instances and shaded megapixels with an empty piece slice.
++    whole_instances: usize,
++    whole_mpx: f64,
++    groups: usize,
++}
++
++/// Builds, solves and packs one scene, with its pieces and whole.
++fn measure(scene: &showcase::Showcase) -> Measured {
++    let mut arena = Arena::new();
++    let mut live = (scene.build)(&mut arena, WIDTH, HEIGHT);
++    (scene.pulse)(&mut live, 0);
++    let _generation = live.tick(0.0, &mut arena);
++
++    let committed = arena.committed();
++    let pack = |pieces: &[Piece]| {
++        let mut painter = GpuPainter::new();
++        painter.paint(
++            committed.rects(),
++            committed.paints(),
++            committed.images(),
++            committed.clips(),
++            committed.groups(),
++            committed.glyphs(),
++            pieces,
++            None,
++        );
++        let buffer = painter.instances();
++        let shaded_px: f64 = buffer
++            .instances()
++            .iter()
++            .map(|instance| footprint(instance, buffer.extents()))
++            .sum();
++        (buffer.instances().len(), shaded_px / 1_000_000.0)
++    };
++    let (instances, shaded_mpx) = pack(committed.pieces());
++    let (whole_instances, whole_mpx) = pack(&[]);
++    Measured {
++        instances,
++        shaded_mpx,
++        whole_instances,
++        whole_mpx,
++        groups: committed.groups().len(),
++    }
++}
++
++/// `measured` against `expected` within [`TOLERANCE`], as a failure line.
++fn drift(scene: &str, what: &str, measured: f64, expected: f64) -> Option<String> {
++    let band = expected * TOLERANCE;
++    ((measured - expected).abs() > band).then(|| {
++        format!(
++            "{scene}: {measured:.4} Mpx {what}, expected {expected:.4} +/- {band:.4} ({:+.2} %)",
++            100.0 * (measured - expected) / expected,
++        )
++    })
++}
++
++
++#[test]
++fn diag_by_kind() {
++    use dashscene_gpu::InstanceKind;
++    for scene in showcase::SCENES {
++        let mut arena = Arena::new();
++        let mut live = (scene.build)(&mut arena, WIDTH, HEIGHT);
++        (scene.pulse)(&mut live, 0);
++        let _ = live.tick(0.0, &mut arena);
++        let c = arena.committed();
++        let mut painter = GpuPainter::new();
++        painter.paint(c.rects(), c.paints(), c.images(), c.clips(), c.groups(), c.glyphs(), c.pieces(), None);
++        let b = painter.instances();
++        let mut rows = std::collections::BTreeMap::<String, (usize, f64)>::new();
++        for i in b.instances() {
++            let label = format!("kind {} square {} clipped {} masked {} layer {}", i.kind,
++                i.corners == [0.0; 4], i.clip_count > 0, i.shape != 0, i.layer);
++            let e = rows.entry(label).or_default();
++            e.0 += 1;
++            e.1 += footprint(i, b.extents()) / 1e6;
++        }
++        println!("{}: {} instances", scene.name, b.instances().len());
++        for (k, (n, a)) in rows { println!("  {k}: {n}, {a:.4} Mpx"); }
++    }
++    let _ = InstanceKind::Text;
++}
+diff --git a/goldens/dsb/diag-A1.dsb b/goldens/dsb/diag-A1.dsb
+new file mode 100644
+index 0000000000000000000000000000000000000000..37437f451ad4c8a9334ab906741f5fc6cd329b2e
+GIT binary patch
+literal 316
+zcmeBl33lS;lHy`yZ~#IE21XzTfxv@CTN6*Vt=LgN*Zt$0bentS%WL<TCzY85h?Xqi
+zx7h|!1yT>u(Et_L1EoEdI7IaCd}8TkTeoh_UDMOGSGhFw7QPSMx<M>$rfT{Zn0^5;
+zgNuQOfd$CoVBi9hATbaRWO4}*GXb#!5Q_jY0|Os}9FSxIs%2o10P<j<;4lM&!a)Xx
+zJ1z_izCa8DTtF2Fb0PX6G7Jn0fNDHk*n!-X%*1qEM?;{Ad<^VB5@a$EF!F#YHlV#M
+Z3~WI5*)u-&vu4h;JA3AgU0Pb2JpjIjG{XP@
+
+literal 0
+HcmV?d00001
+
+diff --git a/goldens/dsb/diag-A6.dsb b/goldens/dsb/diag-A6.dsb
+new file mode 100644
+index 0000000000000000000000000000000000000000..6fcca09a3e33f6e3ac54e6d17fa090f3ef3eed32
+GIT binary patch
+literal 492
+zcmeBl33lS;lHy`yZ~#IE21XzTfm0e!{tH}Vu$zB$T}%6A*OfPW)@5sUZ)cpg;`htx
+zhmReBr~;{n=xBfn<UkE*GC4cdsd>A&{$Y*RT(N0y#BCO+aqjyk;u|p8v~|{@V3>XZ
+zFoTPMhk*si;$Ywck{~e<4`h@IkYESWAAlHS=@cL?0b&;*Rsmv=x>f)G{|8b)P;i)m
+zLE#_+!yTZsFGvZ)F+6g!@W?SR@G-~$^|Juo#K0f{<iP-@9ghf@BS)k;3_#yYAccbn
+z%t|o50O%hN7f@KFWG1HTI+_7p#s>@=4zLS>!i+p%b!-eGKr`5Y?6YTl>}SoKX?OO_
+K8N0N!G<yKnRa!#;
+
+literal 0
+HcmV?d00001
+
+diff --git a/goldens/dsb/diag-E0.dsb b/goldens/dsb/diag-E0.dsb
+new file mode 100644
+index 0000000000000000000000000000000000000000..3b1ab911f0d4ea9b57d57f016042355837fb6cd7
+GIT binary patch
+literal 204
+zcmeBl33lS;lHy`yZ~#IE21XzT0fjix$CH^_dvD#@BJt~E-lhFsl{)%gi~e#S*{iqv
+zF-rqT4G1tobu@r^3=BR{`o#ZVk8`vSJbbKkHu2+~-J1XF?^ya<T(5Jvyf`~{OUEjx
+zG6o(ngN=cMfrWt$$YudzkQ)TR;#>?8U=a=mE+Ah7ECwSMxG*qyxUd7cDVd4sx~>Kc
+E0PztksQ>@~
+
+literal 0
+HcmV?d00001
+
+diff --git a/goldens/dsb/diag-E1.dsb b/goldens/dsb/diag-E1.dsb
+new file mode 100644
+index 0000000000000000000000000000000000000000..7d94a14a55c2497daf3877b4f3de7af0430fc5b5
+GIT binary patch
+literal 316
+zcmeBl33lS;lHy`yZ~#IE21XzTfun_i)BTMWS-hS0Y)6{k<tFC*((`+Fq)Qa#`Mxt~
+z%;1Np0;z}SXn+drfzt7ADX+HAw3BFAv%?|bq-n^!bARTA=1XkkR9L%zUSXOiOuqn_
+z!NtJCzyf4(FmM4$kQj&uGPwkZnSj^<h(&;yfq{=f4oI>9)iN+h0C_N=;KIOg!dZWz
+ztpf-{M7e+}5avSk!_+STs`qeV2Xa#~6Vr8F4S^=|F|Y$kkjX&6$OER>fcCO5umRa;
+U&-mESnmN<%?3pum3=9qS05g;`vH$=8
+
+literal 0
+HcmV?d00001
+
+diff --git a/goldens/dsb/diag-G1.dsb b/goldens/dsb/diag-G1.dsb
+new file mode 100644
+index 0000000000000000000000000000000000000000..ea411f95ac6d58ffa3cea6c23a09e8e885eb97a2
+GIT binary patch
+literal 420
+zcmeBl33lS;lHy`yZ~#IE21XzTfy;b)vO9h@O}&#AxuV?NI_&hx&n(w}UEzKcz}D=s
+z_;M3O6-YfqM*~zq1!_P(FUzl_qBF))%bmC0`}RF|_Rl>pRqEp#EM6v`aSndG38r5F
+z%-~|+VPFBWI2gEqBuEUz0~u8U#7sc!0K_6d%)r3MAO|E_fNB{SB!D~^C^*c(pm30Z
+z;f@OfgD((+02fdN!d!@chztY60-zcX7j_^wB{MNy*WD0kA|C@gkOY|w1WYjd6o4ES
+zpbJG9WRUCwDQU0=kr2>e53&h_5dbW2pO%(pzk1awI}l#AN(-b1Dy9V#*Ro#)6o-jH
+K%!Hc@RtEqkrbTT4
+
+literal 0
+HcmV?d00001
+
+diff --git a/goldens/dsb/diag-N400.dsb b/goldens/dsb/diag-N400.dsb
+new file mode 100644
+index 0000000000000000000000000000000000000000..b187ebcc9217387dc69ed9df1ecdbe268fc5fd2c
+GIT binary patch
+literal 13104
+zcmZwOQEXRt8OHHLJ$AF(D%M$N)rxrRCb|ym!Uc;R>rRLv+89hQV%8|0pu^Y;vXDrW
+zRC3Z}L^~ysWWB(RoN>WLGjZX93$l<&X0wq<CTcgCcE_sdn4&Ue+WEXMectf={$jox
+z+lO}h^M8CjWA)+kb7Qyk4D_tZHsL>6whGy|+h3Y|<m*3O`u;cfZ@A${j~u@Lft$WK
+z_W6f@vVP&^=c~JKUiiedA7wxO+DA;S{D~(=u6^gu9Y6l;SGwQ0W%@fm`_{7$KJncL
+zzBKm4_*CDPpWid}YW{_XUgyWJ_V4s$H)lD%cVpIr-`bzEKeEsKHGIAw;5+N_`y9RS
+z@hp1^)u=)xDo~Ev^;z}|YEX?TRH6dqsJ#o08dReSm8d{DYKP&dK{cvSi3*gX_D(oz
+zP>m{7q5|cp{TLiIs74hkQGs&QeiV)xRHF)&s6aVt*TGSPYE+>T6(~pTN8qSIHL6gF
+z3Y4Sv4mfI1jVe^40_CW^9gZ4QqY9O%KsjoM;HW`0s!)jvl%w{;aMYk0Rj5P-%28Xu
+zQG;q!p%N7+N9~8;s6jQVP>BkZqjoJEHK;}vDp7%Q)P4|-8dReSm8d{DYS+L~gKAWv
+z5)~*%?FZnfK{cvSi3*gXb`XvlRHF)&s6aVt-w#I(s!@eXRG=KS?}MWT)u=)xDo~Ev
+z_rg(wYE+>T6(~pT030=_MinYifpXNo2aXz4qY9O%Ksjn}gQEu3s6r(wP>$Mn!%>53
+zRG|_TC`WBS95tv$6)I7Ia@4*Hjv7>>3YDlpIcjf(qXyNeLM19tj@oy^QG;q!p%N7+
+zM{OS*HK;}vDp7%Q)V>3b8dReSm8d{DYFEQigKAWv5)~*%?c3p~K{cvSi3*gXwik{X
+zRHF)&s6aVtZ-Ju*)u=)xDo~Evo8hQIHL6gF3Y4SvCOB$PjVe^40_CXffujc1s6r(w
+zP>$NS!BK;1RG|_TC`av$aMYk0Rj5P-%29g*95tv$6)I7Ia@2OiQG;q!p%N7+N9|kT
+zs6jQVP>BkZqc(@52GyuSB`Q#k+PA<_gKAWv5)~*%Z5JFhs74hkQGs&Qu7aZm)u=)x
+zDo~Ev42~L9qY9O%Ksh@2!kcg6cUkuI56kT7d&;{W|Kuji{?r^To9VE5+NS9aTcTy(
+z?y#<3to-$+zR_WWv}~foHqxfXJ8T;*ySKx3)28m~uo+smro)cWrdD^@8Ctfg!xqC{
+zxj+5+Tn>At!v@Z;{JdmObl8Tl=?>c(Hr`>AVXHgrKv*-D{(T+|d+ff{PSb2J*@*1r
+z0?qc4*j1YCC9(cr^0i|xiH*=~FNuxQY%huJqS;;&o2J=b5<5b(y(D&uW_w9&fo6M2
+z><Z2Hl33rb_}a0T#D>GLm&CS&VK0g848vX$+aHF#Bz8Cqdr9nM81|Cb`7rDyvCA~u
+z%ceVIFTKC!YsX#^TSv3KB(|Am_a(6%G}}vJ`)Ib8#Aa!>m&8ucY%htOquE{(yF|0S
+zB-XRA^4e`Li4D<gFNuwXVK0eIgkdj<?G3|T5<3)zy(D%#40}oJY#8>E*u^mHC9&=o
+z`MzT>iLIsCUZw_RFQYWOFNtlZ*<KRcL$kdkc93R!No<a0dr54bW_w9&iDr9Atm`Gd
+z@7POXgEZSqVjF3;m&CTwY%huJ4#Qp&n+d~S5<3=#y(D%f40}mzF${Z2Y&i^jNo?RZ
+z+ywTL*oH9dC9$nEe}1`D_A*KH=NGjDG=F|kJ4*BC7q!zge|}NBK=bDpwW~CLeo^bc
+zz}IfiFKQz+e|}LLr}^`X+Af+uzo<>q{P{)gNSHmpsGSP4=NGkwFnfMcyAo#4FKT@+
+z^R?Uai`sCQJ-?`J3A5)HwVh%1{Gzs>=FcxT$zBfA{P{)gB+Z{+)XvjvFPYk9nm@m&
+z_5PNx-JW06*3ta=MQt<9pI_8=(ERyDZ6D2_U({x4{`{hLg67XJYUjf2`9<wgm_5I!
+z_56;n-JW06hQjRmMQtq1o?p}^!tD7)ZEu)8zo;Dwv*#DJ<1~MMStWZpOS8RfQoBg=
+z=NGl^MZR`>eo<RX^XC_}QJO!$sBNeD^NZRZnm@m&9i;j5i`pE`pI_AGY5x48wnVeN
+zB(JaQ6~1<Re$kH`472AKwT)r+{Gzrk%${G=c8A&Xi`q<>J-?_O3$y1JwKHM%{Gzr<
+z^ZWAJ{n!8V^fJxwi`qcD^7G>NMQsDk?~B@2n%@_-Nt*2?Q#(NO`=WM~=J!SIG|lge
+z+69{57qzQ2zb|V2zvm{fm*nqrB+TxMe%yGN-50f8VRm2Cro-&Ms2vHj`=WL#%<hZY
+zLYUnbwJTwEU)1`RR$ja9W$H!Q%P`IMlGqlS?Ip3DG=JXJ&$*vwdr3a-FwLKL_2W*`
+zY%j^jou~Qpu72EQn(Za|xZXeTeYfXb{kU~B+e>1bX&LsC*p4vlC9!>B*h^xwVc1Jz
+zC&I9o#Lk6bFNs|W!(I~W`6FLD_LA6881|Cb7|rj?v$B^7n%@_-y)?fsYKLfkU(}A%
+z{JyB2rTKkPyGZl<qSpN<zIOZd7qzuCzb|T|G`}xu+i8AZ)b`M9FUeo;V3^$({kXX>
+zyDw_<VRm2Cmcs15sC8ZBYq$HNHW+62MQvl4-50fOVRm2CcGLX6JSBUXq4|ALJ4W;S
+zqIQPn_eE`y=J!QyndbLJZQ#!<KQDe?)HcxkzNl@b`F&BFq}g7k)DF=6zNj6g`F&A4
+z9cK4M?LwH{7qzQlc3;%`|H4h!eNh_;v-_ep9%lDNZC9Ax7q#gyyDw@-XntQFm%W^#
+z`F&Aap!t1KyF&B(qSp5+-*@}<UA1AF-xswlG`}xuJ8Ay>qPCyr_eJe6&F_oaNt)jm
+zwevK;FKU;=?7pb=UgG<1_eE`8nB5n(&0%(5)OLi~eNo#NX7@#HHq7pe+KDi`FKXv#
+zeqX*Pd$~mO`=ZwK+RAJ9`=T~P^ZTMUM)UikHbL|IqPCaj_eJdx&F_oaahl&3wX-z8
+zFKQQQeqYqO|H}7$74DMS+AzB>YNKIxU(~jT*?m#l6K3~C?O>SQ7qz)CyDw_<VRm2C
+zmcs15sCE5q<+b~Lc}Vs$Nb~!mwvp!dMQt0+?~B@Qnm@m&&CvY5s2!vEeNj6@^ZTN<
+zNb~!mwoLQ;qBd}O<>$rki`oX7-xsy5VRm2CCd2H$s2vEi`=WL<%<hZY=`g!5Y8S%n
+zzNlRdv-_gf|9AfP!S0LN2+jBM8QIG?&G(|Vi{^V#o2L0*)Q-@6FKVY~z8AFxn(syJ
+z3eEST*7py-@AmH-)rM)l7qu-k-;3H#n(swzf0*q>?QodwMeSsm?M3Z;nC(UFa+vK!
+zt@odN-)%2y>%wd=YMaAsFKRnzzLz1{%RZX#MQxVmdr><<^S!8@qxoLcF4251YCTu@
+zzT=;#GqoX_??r8l=J!Qyg64Zs+e`Dks2!sDUeu0<*<RGnhS^@!E{54&)Vg2i`)+$t
+zTN`G3Q5y}jy{K&uv%RS83A4SZ9i;hQmdCFD^}0El??r8%=6g|FqWNCby8gxY-JW;V
+z25G(*wT(2tFKXLpz8AIKG~bKb49)kVc8unGQ9DEPy{IjQ*<RF^!)z~V1OMhGY%gjX
+z!fY>UTf=NGYLj8M7qtUnwimUdVYU~w(=^}9ld_i!G~bKbRhsWbt^X=tyZ!qkwGo=%
+z7qxMk??r7F&G(`<P4m5|9ijPN)K1ZSFKP=k-;3H6n(sxe?+w0o+l$(8nC(SvOPK9N
+zZD*M6MQwkW?M3ZynC(UFWSH$m?R=Q+MeQ=p_fpDUdjG@Mj$hx+)Yj2_FKU}<eqYpf
+z(0ngy`)IxwwON|)MePL5_o8-==6g}QMDx9<_563`wfkPwhG@PQwXrbUi`qn(?L}>G
+znC(UFP?+sS?Rc2&MeS^u?M3ZknC(TadztUM?L}=Z&G)kAzU%+@Xq4vnMQuCH_oB9k
+z=6g{)Nb|j@&Cz@>YV$PTi`o*+_oCMICf|2^-c=i<`CimE(tIy!+i1QQwcTO17qyu%
+z+l$(<Fx!jTnK0Xn+H9EZMJ>yEGknQAzU~%Zc%0paKjJsrkN#NvE7WUWmz&vs)a>)%
+zOYi^B=dnGdKeh*dr5r!{+W(IPUvhrkx5w}ve9FFDI;$T1@>lO1zkB_9eE&v#{u}UH
+p`@6)qRroS(eCy6`#pl77JZH~8_vw3QAANN6`RAS+&9bR`{|8^&5z+tv
+
+literal 0
+HcmV?d00001
+
+diff --git a/goldens/dsb/diag-RR1.dsb b/goldens/dsb/diag-RR1.dsb
+new file mode 100644
+index 0000000000000000000000000000000000000000..c06318cb283a877850fa4adcedf47b0a17f985f0
+GIT binary patch
+literal 340
+zcmeBl33lS;lHy`yZ~#IE21XzT0k+576~$G2#qBF!Z9IR@Eu_TgUuRc(;pNxIn{BQ!
+zOnL=T1yT>u(Et^=0;O%XtZ@5sZn5BTwx%<e9v@l3)YraeqfQ#L{i|pf_b)ofVfqEY
+z3@!#91{NTTgMkZ3g2X^PkjXVb%ml;^Kr8~p3=Dh>azK&=sFs020?31bg2N093I`b&
+z?zk{8_yREqZ~;{y%!TNO$S^Q00IKnD0hyALnV7B{6l4gJ;Q^Y?4mO(y$OZ#O88Fr0
+iz`%fv*?{h0VPFHwojv1YKWpYpyR&D`*rlbV*#iKsDLRV)
+
+literal 0
+HcmV?d00001
+
+diff --git a/goldens/dsb/diag-S1.dsb b/goldens/dsb/diag-S1.dsb
+new file mode 100644
+index 0000000000000000000000000000000000000000..ecadc5c46904b0d2a71b39160e35424426a18ddd
+GIT binary patch
+literal 316
+zcmeBl33lS;lHy`yZ~#IE21XzTf$PV5wdOo}6V|4CUjItLzmkI?u2)1N5|?C#d96G4
+zPWlBz6-YfqM*~z~50ox-=w9(+?PZ<1tKS^r{4+jGHd_5t@t0f~Q{UImF3}zZF#Q5x
+z1{VVl0}GJF!N3J1L1G{t$m9|rW&&adAQk~)1_nL`IUvabRLj610p!6z!C?jlg@X(X
+zcU%}4e1RAQxPU4U=0fyCWEdD00M&T7umia%nThGT!G=H+`54%NB*<hSVB`T)Y(RTi
+Z7}$X9vuAwlXU&{xclOK~I|haZdjOQhHw*v(
+
+literal 0
+HcmV?d00001
+
+diff --git a/justfile b/justfile
+index 67c4430..6475bca 100644
+--- a/justfile
++++ b/justfile
+@@ -4271,9 +4271,14 @@ unity-demo-android unity_version="6000.3.23f1" action="cycle" profile="demo-rele
+     # APK is an offset into the APK rather than a file. The three documents that
+     # map are staged; the scenes are what this recipe is for.
+     documents=(
+-      "v03-paint.dsb|paint: fills, strokes, corners, and one image fill the painter refuses|0|false"
+-      "v07-variant-topology.dsb|layout: a variant set, at rest — nothing here can switch it|0|false"
+-      "v018-variant-shelf.dsb|layout: the variant shelf|0|false"
++      "diag-E0.dsb|diag E0|0|false"
++      "diag-E1.dsb|diag E1|0|false"
++      "diag-S1.dsb|diag S1|0|false"
++      "diag-A1.dsb|diag A1|0|false"
++      "diag-A6.dsb|diag A6|0|false"
++      "diag-N400.dsb|diag N400|0|false"
++      "diag-G1.dsb|diag G1|0|false"
++      "diag-RR1.dsb|diag RR1|0|false"
+     )
+     manifest="${project}/Assets/StreamingAssets/showcase.json"
+     printf '{ "documents": [' > "${manifest}"
+diff --git a/unity/com.driftsys.dashscene/Runtime/Engine/OrderedDrawPass.cs b/unity/com.driftsys.dashscene/Runtime/Engine/OrderedDrawPass.cs
+index cb4c263..f5bedad 100644
+--- a/unity/com.driftsys.dashscene/Runtime/Engine/OrderedDrawPass.cs
++++ b/unity/com.driftsys.dashscene/Runtime/Engine/OrderedDrawPass.cs
+@@ -73,6 +73,8 @@ namespace Driftsys.Dashscene
+         /// render graph is recorded.
+         private static readonly OrderedDrawPass s_pass = new OrderedDrawPass();
+ 
++        private static int s_loggedRuns = -1, s_loggedInstances = -1; // probe-1488 diag
++
+         private OrderedDrawPass()
+         {
+             // **After the transparent queue, which is not the same as being
+@@ -193,6 +195,16 @@ namespace Driftsys.Dashscene
+                 var painter = s_painters[i];
+                 if (painter.OrderedRuns.Count == 0) { continue; }
+ 
++                // probe-1488 diag: logged on change only.
++                if (painter.OrderedRuns.Count != s_loggedRuns || painter.InstanceCount != s_loggedInstances)
++                {
++                    s_loggedRuns = painter.OrderedRuns.Count;
++                    s_loggedInstances = painter.InstanceCount;
++                    var desc = renderGraph.GetRenderTargetInfo(resourceData.activeColorTexture);
++                    Debug.Log($"[diag] ordered pass: {s_loggedRuns} run(s), {s_loggedInstances} instance(s), "
++                        + $"backbuffer {resourceData.isActiveTargetBackBuffer}, {desc.width}x{desc.height} {desc.format} msaa {desc.msaaSamples}");
++                }
++
+                 using var builder = renderGraph.AddRasterRenderPass<PassData>(
+                     "Dashscene ordered draws", out var data);
+                 data.Runs = painter.OrderedRuns;
+diff --git a/unity/com.driftsys.dashscene/Samples~/Showcase/GpuTimeProbe.cs b/unity/com.driftsys.dashscene/Samples~/Showcase/GpuTimeProbe.cs
+new file mode 100644
+index 0000000..29e3575
+--- /dev/null
++++ b/unity/com.driftsys.dashscene/Samples~/Showcase/GpuTimeProbe.cs
+@@ -0,0 +1,79 @@
++// probe-1488 scratch, never committed: logs FrameTimingManager gpuFrameTime
++// once per second to test whether it is a usable GPU-time instrument.
++using UnityEngine;
++using UnityEngine.Rendering;
++using UnityEngine.Rendering.RenderGraphModule;
++using UnityEngine.Rendering.Universal;
++
++public sealed class GpuTimeProbe : MonoBehaviour
++{
++    readonly FrameTiming[] timings = new FrameTiming[1];
++    double sum, min = double.MaxValue, max, cpuSum;
++    int n, zeros, missing;
++    float windowStart;
++
++    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
++    static void Install()
++    {
++        var go = new GameObject("GpuTimeProbe");
++        DontDestroyOnLoad(go);
++        go.AddComponent<GpuTimeProbe>();
++        Debug.Log($"[gpu-probe] feature enabled {FrameTimingManager.IsFeatureEnabled()}, "
++            + $"timestamp frequency {FrameTimingManager.GetGpuTimerFrequency()}");
++    }
++
++    // T (keyevent 48) enqueues, for one frame, a pass that records nothing and
++    // logs the targets URP chose. It is absent on every measured frame.
++    sealed class TargetLog : ScriptableRenderPass
++    {
++        public override void RecordRenderGraph(RenderGraph renderGraph, ContextContainer frameData)
++        {
++            var r = frameData.Get<UniversalResourceData>();
++            var c = frameData.Get<UniversalCameraData>();
++            var t = renderGraph.GetRenderTargetInfo(r.activeColorTexture);
++            var d = renderGraph.GetRenderTargetInfo(r.activeDepthTexture);
++            Debug.Log($"[diag] target: backbuffer {r.isActiveTargetBackBuffer}, colour {t.width}x{t.height} {t.format} msaa {t.msaaSamples}, "
++                + $"depth {d.format}, renderScale {c.renderScale}, hdr {c.isHdrEnabled}, "
++                + $"merging {renderGraph.nativeRenderPassesEnabled}");
++        }
++    }
++
++    void LogTargets()
++    {
++        var urp = (UniversalRenderPipelineAsset)GraphicsSettings.currentRenderPipeline;
++        Debug.Log($"[diag] urp asset: renderScale {urp.renderScale}, msaa {urp.msaaSampleCount}, hdr {urp.supportsHDR}, "
++            + $"depthTexture {urp.supportsCameraDepthTexture}, opaqueTexture {urp.supportsCameraOpaqueTexture}; "
++            + $"colour space {QualitySettings.activeColorSpace}, screen msaa {Screen.msaaSamples}, "
++            + $"display {Display.main.renderingWidth}x{Display.main.renderingHeight} of {Display.main.systemWidth}x{Display.main.systemHeight}, orientation {Screen.orientation}");
++        void Once(ScriptableRenderContext _, Camera camera)
++        {
++            RenderPipelineManager.beginCameraRendering -= Once;
++            camera.GetUniversalAdditionalCameraData().scriptableRenderer.EnqueuePass(
++                new TargetLog { renderPassEvent = RenderPassEvent.AfterRenderingTransparents });
++        }
++        RenderPipelineManager.beginCameraRendering += Once;
++    }
++
++    void Update()
++    {
++        if (Input.GetKeyDown(KeyCode.T)) { LogTargets(); }
++        FrameTimingManager.CaptureFrameTimings();
++        if (FrameTimingManager.GetLatestTimings(1, timings) == 0) { missing++; }
++        else
++        {
++            double g = timings[0].gpuFrameTime;
++            if (g <= 0) { zeros++; }
++            else { sum += g; n++; if (g < min) min = g; if (g > max) max = g; }
++            cpuSum += timings[0].cpuFrameTime;
++        }
++        if (Time.realtimeSinceStartup - windowStart >= 1f)
++        {
++            int frames = n + zeros + missing;
++            Debug.Log(n > 0
++                ? $"[gpu-probe] gpuFrameTime mean {sum / n:F2} min {min:F2} max {max:F2} ms over {n}, zero {zeros}, missing {missing}, cpuFrameTime mean {cpuSum / System.Math.Max(1, n + zeros):F2} ms, frames {frames}"
++                : $"[gpu-probe] gpuFrameTime none: zero {zeros}, missing {missing}, frames {frames}");
++            sum = 0; min = double.MaxValue; max = 0; cpuSum = 0; n = zeros = missing = 0;
++            windowStart = Time.realtimeSinceStartup;
++        }
++    }
++}
+diff --git a/unity/demo/DemoBuild.cs b/unity/demo/DemoBuild.cs
+index 18ed677..b7209e7 100644
+--- a/unity/demo/DemoBuild.cs
++++ b/unity/demo/DemoBuild.cs
+@@ -444,6 +444,9 @@ public static class DemoBuild
+         // rate"). The target itself is the sample's to set, before its first
+         // frame — `Samples~/Showcase/DashsceneFramePacing.cs`.
+         PlayerSettings.Android.optimizedFramePacing = true;
++        PlayerSettings.enableFrameTimingStats = true; // probe-1488 scratch
++        Debug.Log($"[demo-build] diag: vulkanEnablePreTransform {PlayerSettings.vulkanEnablePreTransform}, "
++            + $"colorSpace {PlayerSettings.colorSpace}");
+                         // Read back, the shape `AndroidProbeBuild` uses for R-E7 to R-E9. The
+         // same process reads the field it set, so this holds that the
+         // assignment ran and reports the value the log below prints; it cannot

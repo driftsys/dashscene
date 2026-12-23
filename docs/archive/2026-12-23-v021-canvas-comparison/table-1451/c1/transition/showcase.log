@@ -1,0 +1,136 @@
+         1704125194.423 30366 30384 W Unity   : [showcase] thread cost counters this player cannot record: Render Thread, Canvas.SendWillRenderCanvases, Canvas.BuildBatch, GC Allocated In Frame
+         1704125194.452 30366 30384 I Unity   : [showcase] entries: 6 (3 scene(s), 3 document(s))
+         1704125194.452 30366 30384 I Unity   : [showcase] drawable: 2340x1080 px, document framing 400
+         1704125194.454 30366 30384 I Unity   : [showcase] graphics: Vulkan, Adreno (TM) 620, Vulkan 1.1.0 [512.490.0 (0x801ea000)]
+         1704125194.490 30366 30384 W Unity   : [showcase] thread cost counters this player cannot record: Render Thread, Canvas.SendWillRenderCanvases, Canvas.BuildBatch, GC Allocated In Frame
+         1704125194.490 30366 30384 I Unity   : [showcase] pulse: every 0.5 s
+         1704125194.491 30366 30384 I Unity   : [showcase] entries: 6 (3 scene(s), 3 document(s))
+         1704125194.492 30366 30384 I Unity   : [showcase] renderer: painter
+         1704125194.492 30366 30384 I Unity   : [showcase] graphics: Vulkan, Adreno (TM) 620
+         1704125194.526 30366 30384 W Unity   : [dashscene] shadows: not drawn — this painter emits no shadow instance.
+         1704125194.527 30366 30384 W Unity   : [dashscene] backdrop blurs: not drawn, and not fixable by adding a pass — a backdrop reads what the painter itself composited, and this painter's target also holds the engine's scene.
+         1704125194.527 30366 30384 W Unity   : [dashscene] image fills: not drawn — no texture is uploaded from the payload.
+         1704125194.527 30366 30384 W Unity   : [dashscene] baked vector nodes: not drawn — their outline is a coverage field rather than the parametric rounded box shaded here.
+         1704125194.527 30366 30384 W Unity   : [dashscene] render-target groups: not composited — a translucent group's overlapping children are drawn twice.
+         1704125194.527 30366 30384 W Unity   : [dashscene] 9 rect(s) affected, first at index 2. The document asked for these and this painter did not draw them.
+         1704125194.534 30366 30384 I Unity   : [showcase] drew scene surfaces: 88 instance(s), rung RawBuffer, refused shadows: not drawn — this painter emits no shadow instance. backdrop blurs: not drawn, and not fixable by adding a pass — a backdrop reads what the painter itself composited, and this painter's target also holds the engine's scene. image fills: not drawn — no texture is uploaded from the payload. baked vector nodes: not drawn — their outline is a coverage field rather than the parametric rounded box shaded here. render-target groups: not composited — a translucent group's overlapping children are drawn twice. 9 rect(s) affected, first at index 2. The document asked for these and this painter did not draw them.
+         1704125198.730 30366 30384 I Unity   : [showcase] gpu time — scene surfaces at 2340x1080 over 235 frames — gpu mean 11.13 p50 10.88 p95 12.52 max 24.76 ms, unread 5
+         1704125199.129 30366 30384 I Unity   : [showcase] frame cost — scene surfaces at 2340x1080 over 240 frames — tick 0.27 ms, draw mean 0.24 p50 0.20 p95 0.22 max 7.81 ms (1996.5 fps if unpaced)
+         1704125200.129 30366 30384 I Unity   : [showcase] thread cost — scene surfaces at 2340x1080 over 240 frames — main mean 16.65 p50 16.65 p95 17.29 max 17.54 ms, render mean — p50 — p95 — max — ms, canvas — ms, gc — B/frame
+         1704125202.729 30366 30384 I Unity   : [showcase] gpu time — scene surfaces at 2340x1080 over 240 frames — gpu mean 10.88 p50 10.87 p95 11.01 max 11.05 ms, unread 0
+         1704125203.130 30366 30384 I Unity   : [showcase] frame cost — scene surfaces at 2340x1080 over 240 frames — tick 0.26 ms, draw mean 0.20 p50 0.20 p95 0.21 max 0.23 ms (2174.5 fps if unpaced)
+         1704125204.132 30366 30384 I Unity   : [showcase] thread cost — scene surfaces at 2340x1080 over 240 frames — main mean 16.66 p50 16.66 p95 17.35 max 20.43 ms, render mean — p50 — p95 — max — ms, canvas — ms, gc — B/frame
+         1704125206.729 30366 30384 I Unity   : [showcase] gpu time — scene surfaces at 2340x1080 over 240 frames — gpu mean 10.93 p50 10.88 p95 11.02 max 12.84 ms, unread 0
+         1704125207.129 30366 30384 I Unity   : [showcase] frame cost — scene surfaces at 2340x1080 over 240 frames — tick 0.25 ms, draw mean 0.19 p50 0.20 p95 0.21 max 0.21 ms (2265.1 fps if unpaced)
+         1704125208.129 30366 30384 I Unity   : [showcase] thread cost — scene surfaces at 2340x1080 over 240 frames — main mean 16.64 p50 16.66 p95 17.34 max 18.21 ms, render mean — p50 — p95 — max — ms, canvas — ms, gc — B/frame
+         1704125210.730 30366 30384 I Unity   : [showcase] gpu time — scene surfaces at 2340x1080 over 240 frames — gpu mean 10.89 p50 10.87 p95 11.01 max 12.80 ms, unread 0
+         1704125211.130 30366 30384 I Unity   : [showcase] frame cost — scene surfaces at 2340x1080 over 240 frames — tick 0.26 ms, draw mean 0.19 p50 0.19 p95 0.20 max 0.22 ms (2201.6 fps if unpaced)
+         1704125212.130 30366 30384 I Unity   : [showcase] thread cost — scene surfaces at 2340x1080 over 240 frames — main mean 16.65 p50 16.64 p95 17.33 max 18.02 ms, render mean — p50 — p95 — max — ms, canvas — ms, gc — B/frame
+         1704125214.729 30366 30384 I Unity   : [showcase] gpu time — scene surfaces at 2340x1080 over 240 frames — gpu mean 10.91 p50 10.88 p95 11.01 max 12.84 ms, unread 0
+         1704125215.130 30366 30384 I Unity   : [showcase] frame cost — scene surfaces at 2340x1080 over 240 frames — tick 0.25 ms, draw mean 0.17 p50 0.18 p95 0.19 max 0.19 ms (2351.5 fps if unpaced)
+         1704125215.811 30366 30384 I Unity   : [showcase] renderer: canvas
+         1704125216.044 30366 30384 I Unity   : [showcase] drew scene surfaces: 33 element(s) through the canvas, 12 sprite(s), 0 isolated, 0 run(s) without text, refused shadows: not drawn — this painter emits no shadow instance. backdrop blurs: not drawn, and not fixable by adding a pass — a backdrop reads what the painter itself composited, and this painter's target also holds the engine's scene. image fills: not drawn — no texture is uploaded from the payload. baked vector nodes: not drawn — their outline is a coverage field rather than the parametric rounded box shaded here. render-target groups: not composited — a translucent group's overlapping children are drawn twice. 9 rect(s) affected, first at index 2. The document asked for these and this painter did not draw them.
+         1704125216.597 30366 30384 I Unity   : [showcase] thread cost — scene surfaces at 2340x1080 over 240 frames — main mean 16.64 p50 16.65 p95 17.35 max 21.34 ms, render mean — p50 — p95 — max — ms, canvas — ms, gc — B/frame
+         1704125219.598 30366 30384 I Unity   : [showcase] frame cost — scene surfaces at 2340x1080 over 240 frames — tick 0.30 ms, draw mean 0.15 p50 0.14 p95 0.19 max 0.43 ms (2202.0 fps if unpaced)
+         1704125220.130 30366 30384 I Unity   : [showcase] gpu time — scene surfaces at 2340x1080 over 240 frames — gpu mean 76861433554.67 p50 2.17 p95 2.22 max 18446744052565.00 ms, unread 0
+         1704125220.598 30366 30384 I Unity   : [showcase] thread cost — scene surfaces at 2340x1080 over 240 frames — main mean 16.65 p50 16.66 p95 17.15 max 18.49 ms, render mean — p50 — p95 — max — ms, canvas — ms, gc — B/frame
+         1704125223.598 30366 30384 I Unity   : [showcase] frame cost — scene surfaces at 2340x1080 over 240 frames — tick 0.30 ms, draw mean 0.14 p50 0.14 p95 0.16 max 0.25 ms (2270.7 fps if unpaced)
+         1704125224.131 30366 30384 I Unity   : [showcase] gpu time — scene surfaces at 2340x1080 over 240 frames — gpu mean 2.09 p50 2.15 p95 2.20 max 2.42 ms, unread 0
+         1704125224.598 30366 30384 I Unity   : [showcase] thread cost — scene surfaces at 2340x1080 over 240 frames — main mean 16.65 p50 16.66 p95 17.29 max 19.69 ms, render mean — p50 — p95 — max — ms, canvas — ms, gc — B/frame
+         1704125227.598 30366 30384 I Unity   : [showcase] frame cost — scene surfaces at 2340x1080 over 240 frames — tick 0.31 ms, draw mean 0.14 p50 0.14 p95 0.22 max 0.24 ms (2222.8 fps if unpaced)
+         1704125228.132 30366 30384 I Unity   : [showcase] gpu time — scene surfaces at 2340x1080 over 240 frames — gpu mean 2.09 p50 2.14 p95 2.20 max 2.25 ms, unread 0
+         1704125228.598 30366 30384 I Unity   : [showcase] thread cost — scene surfaces at 2340x1080 over 240 frames — main mean 16.65 p50 16.66 p95 17.36 max 18.02 ms, render mean — p50 — p95 — max — ms, canvas — ms, gc — B/frame
+         1704125231.598 30366 30384 I Unity   : [showcase] frame cost — scene surfaces at 2340x1080 over 240 frames — tick 0.30 ms, draw mean 0.14 p50 0.14 p95 0.16 max 0.23 ms (2284.0 fps if unpaced)
+         1704125232.132 30366 30384 I Unity   : [showcase] gpu time — scene surfaces at 2340x1080 over 240 frames — gpu mean 2.16 p50 2.17 p95 2.21 max 2.41 ms, unread 0
+         1704125232.599 30366 30384 I Unity   : [showcase] thread cost — scene surfaces at 2340x1080 over 240 frames — main mean 16.65 p50 16.68 p95 17.60 max 20.23 ms, render mean — p50 — p95 — max — ms, canvas — ms, gc — B/frame
+         1704125232.646 30366 30384 I Unity   : [showcase] renderer: none
+         1704125232.649 30366 30384 I Unity   : [showcase] drew scene surfaces: the empty floor
+         1704125236.633 30366 30384 I Unity   : [showcase] gpu time — scene surfaces at 2340x1080 over 240 frames — gpu mean 0.70 p50 0.67 p95 0.72 max 2.21 ms, unread 0
+         1704125240.633 30366 30384 I Unity   : [showcase] gpu time — scene surfaces at 2340x1080 over 240 frames — gpu mean 0.68 p50 0.68 p95 0.71 max 0.73 ms, unread 0
+         1704125244.633 30366 30384 I Unity   : [showcase] gpu time — scene surfaces at 2340x1080 over 240 frames — gpu mean 0.69 p50 0.68 p95 0.71 max 0.73 ms, unread 0
+         1704125248.634 30366 30384 I Unity   : [showcase] gpu time — scene surfaces at 2340x1080 over 240 frames — gpu mean 0.69 p50 0.68 p95 0.71 max 0.76 ms, unread 0
+         1704125249.516 30366 30384 I Unity   : [showcase] renderer: painter
+         1704125249.529 30366 30384 W Unity   : [dashscene] shadows: not drawn — this painter emits no shadow instance.
+         1704125249.530 30366 30384 W Unity   : [dashscene] backdrop blurs: not drawn, and not fixable by adding a pass — a backdrop reads what the painter itself composited, and this painter's target also holds the engine's scene.
+         1704125249.530 30366 30384 W Unity   : [dashscene] image fills: not drawn — no texture is uploaded from the payload.
+         1704125249.530 30366 30384 W Unity   : [dashscene] baked vector nodes: not drawn — their outline is a coverage field rather than the parametric rounded box shaded here.
+         1704125249.530 30366 30384 W Unity   : [dashscene] render-target groups: not composited — a translucent group's overlapping children are drawn twice.
+         1704125249.530 30366 30384 W Unity   : [dashscene] 9 rect(s) affected, first at index 2. The document asked for these and this painter did not draw them.
+         1704125249.532 30366 30384 I Unity   : [showcase] drew scene surfaces: 88 instance(s), rung RawBuffer, refused shadows: not drawn — this painter emits no shadow instance. backdrop blurs: not drawn, and not fixable by adding a pass — a backdrop reads what the painter itself composited, and this painter's target also holds the engine's scene. image fills: not drawn — no texture is uploaded from the payload. baked vector nodes: not drawn — their outline is a coverage field rather than the parametric rounded box shaded here. render-target groups: not composited — a translucent group's overlapping children are drawn twice. 9 rect(s) affected, first at index 2. The document asked for these and this painter did not draw them.
+         1704125252.934 30366 30384 I Unity   : [showcase] frame cost — scene surfaces at 2340x1080 over 240 frames — tick 0.26 ms, draw mean 0.17 p50 0.16 p95 0.24 max 2.81 ms (2337.0 fps if unpaced)
+         1704125253.501 30366 30384 I Unity   : [showcase] gpu time — scene surfaces at 2340x1080 over 240 frames — gpu mean 10.84 p50 10.89 p95 11.04 max 16.21 ms, unread 0
+         1704125253.935 30366 30384 I Unity   : [showcase] thread cost — scene surfaces at 2340x1080 over 240 frames — main mean 16.65 p50 16.63 p95 17.23 max 17.52 ms, render mean — p50 — p95 — max — ms, canvas — ms, gc — B/frame
+         1704125254.601 30366 30384 I Unity   : [showcase] drew scene typography: 393 instance(s), rung RawBuffer
+         1704125258.612 30366 30384 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 231 frames — gpu mean 7.39 p50 7.53 p95 7.58 max 12.53 ms, unread 9
+         1704125259.013 30366 30384 I Unity   : [showcase] frame cost — scene typography at 2340x1080 over 240 frames — tick 0.36 ms, draw mean 0.23 p50 0.22 p95 0.34 max 2.97 ms (1710.3 fps if unpaced)
+         1704125260.013 30366 30384 I Unity   : [showcase] thread cost — scene typography at 2340x1080 over 240 frames — main mean 16.65 p50 16.65 p95 17.23 max 17.56 ms, render mean — p50 — p95 — max — ms, canvas — ms, gc — B/frame
+         1704125262.613 30366 30384 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 229 frames — gpu mean 7.52 p50 7.53 p95 7.59 max 7.63 ms, unread 11
+         1704125263.014 30366 30384 I Unity   : [showcase] frame cost — scene typography at 2340x1080 over 240 frames — tick 0.37 ms, draw mean 0.23 p50 0.23 p95 0.33 max 0.60 ms (1661.2 fps if unpaced)
+         1704125264.013 30366 30384 I Unity   : [showcase] thread cost — scene typography at 2340x1080 over 240 frames — main mean 16.65 p50 16.65 p95 17.07 max 17.80 ms, render mean — p50 — p95 — max — ms, canvas — ms, gc — B/frame
+         1704125266.614 30366 30384 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 236 frames — gpu mean 7.53 p50 7.54 p95 7.58 max 7.62 ms, unread 4
+         1704125267.014 30366 30384 I Unity   : [showcase] frame cost — scene typography at 2340x1080 over 240 frames — tick 0.38 ms, draw mean 0.23 p50 0.23 p95 0.25 max 0.92 ms (1628.1 fps if unpaced)
+         1704125268.014 30366 30384 I Unity   : [showcase] thread cost — scene typography at 2340x1080 over 240 frames — main mean 16.65 p50 16.68 p95 17.17 max 17.61 ms, render mean — p50 — p95 — max — ms, canvas — ms, gc — B/frame
+         1704125270.614 30366 30384 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 227 frames — gpu mean 7.54 p50 7.52 p95 7.58 max 9.86 ms, unread 13
+         1704125271.014 30366 30384 I Unity   : [showcase] frame cost — scene typography at 2340x1080 over 240 frames — tick 0.37 ms, draw mean 0.23 p50 0.23 p95 0.28 max 1.40 ms (1669.2 fps if unpaced)
+         1704125271.498 30366 30384 I Unity   : [showcase] renderer: canvas
+         1704125271.523 30366 30384 I Unity   : [showcase] drew scene typography: 16 element(s) through the canvas, 3 sprite(s), 0 isolated, 0 run(s) without text
+         1704125272.481 30366 30384 I Unity   : [showcase] thread cost — scene typography at 2340x1080 over 240 frames — main mean 16.65 p50 16.63 p95 17.34 max 18.29 ms, render mean — p50 — p95 — max — ms, canvas — ms, gc — B/frame
+         1704125275.481 30366 30384 I Unity   : [showcase] frame cost — scene typography at 2340x1080 over 240 frames — tick 0.36 ms, draw mean 0.15 p50 0.14 p95 0.23 max 0.49 ms (1969.0 fps if unpaced)
+         1704125275.531 30366 30384 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 235 frames — gpu mean 1.93 p50 1.66 p95 1.71 max 56.66 ms, unread 5
+         1704125276.482 30366 30384 I Unity   : [showcase] thread cost — scene typography at 2340x1080 over 240 frames — main mean 16.65 p50 16.66 p95 17.23 max 17.59 ms, render mean — p50 — p95 — max — ms, canvas — ms, gc — B/frame
+         1704125279.482 30366 30384 I Unity   : [showcase] frame cost — scene typography at 2340x1080 over 240 frames — tick 0.37 ms, draw mean 0.14 p50 0.14 p95 0.16 max 0.19 ms (1953.3 fps if unpaced)
+         1704125279.532 30366 30384 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 224 frames — gpu mean 1.66 p50 1.67 p95 1.71 max 1.84 ms, unread 16
+         1704125280.482 30366 30384 I Unity   : [showcase] thread cost — scene typography at 2340x1080 over 240 frames — main mean 16.65 p50 16.65 p95 17.19 max 18.25 ms, render mean — p50 — p95 — max — ms, canvas — ms, gc — B/frame
+         1704125283.482 30366 30384 I Unity   : [showcase] frame cost — scene typography at 2340x1080 over 240 frames — tick 0.37 ms, draw mean 0.14 p50 0.14 p95 0.15 max 0.21 ms (1965.6 fps if unpaced)
+         1704125283.533 30366 30384 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 209 frames — gpu mean 1.67 p50 1.67 p95 1.72 max 1.75 ms, unread 31
+         1704125284.486 30366 30384 I Unity   : [showcase] thread cost — scene typography at 2340x1080 over 240 frames — main mean 16.65 p50 16.65 p95 17.21 max 17.56 ms, render mean — p50 — p95 — max — ms, canvas — ms, gc — B/frame
+         1704125287.483 30366 30384 I Unity   : [showcase] frame cost — scene typography at 2340x1080 over 240 frames — tick 0.35 ms, draw mean 0.13 p50 0.13 p95 0.15 max 0.24 ms (2067.0 fps if unpaced)
+         1704125287.533 30366 30384 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 215 frames — gpu mean 1.65 p50 1.67 p95 1.71 max 1.77 ms, unread 25
+         1704125288.416 30366 30384 I Unity   : [showcase] renderer: none
+         1704125288.417 30366 30384 I Unity   : [showcase] drew scene typography: the empty floor
+         1704125292.400 30366 30384 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 240 frames — gpu mean 0.69 p50 0.67 p95 0.71 max 1.82 ms, unread 0
+         1704125296.401 30366 30384 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 236 frames — gpu mean 0.69 p50 0.69 p95 0.71 max 0.73 ms, unread 4
+         1704125300.401 30366 30384 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 239 frames — gpu mean 0.69 p50 0.70 p95 0.71 max 0.74 ms, unread 1
+         1704125304.401 30366 30384 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 238 frames — gpu mean 0.69 p50 0.69 p95 0.72 max 0.75 ms, unread 2
+         1704125305.184 30366 30384 I Unity   : [showcase] renderer: painter
+         1704125305.202 30366 30384 I Unity   : [showcase] drew scene typography: 393 instance(s), rung RawBuffer
+         1704125305.719 30366 30384 I Unity   : [showcase] thread cost — scene typography at 2340x1080 over 240 frames — main mean 16.65 p50 16.67 p95 17.29 max 19.50 ms, render mean — p50 — p95 — max — ms, canvas — ms, gc — B/frame
+         1704125308.719 30366 30384 I Unity   : [showcase] frame cost — scene typography at 2340x1080 over 240 frames — tick 0.35 ms, draw mean 0.21 p50 0.20 p95 0.24 max 3.02 ms (1788.3 fps if unpaced)
+         1704125309.169 30366 30384 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 228 frames — gpu mean 7.47 p50 7.53 p95 7.58 max 9.52 ms, unread 12
+         1704125309.721 30366 30384 I Unity   : [showcase] thread cost — scene typography at 2340x1080 over 240 frames — main mean 16.65 p50 16.65 p95 17.27 max 17.80 ms, render mean — p50 — p95 — max — ms, canvas — ms, gc — B/frame
+         1704125310.273 30366 30384 I Unity   : [showcase] drew scene layout: 91 instance(s), rung RawBuffer
+         1704125314.276 30366 30384 I Unity   : [showcase] gpu time — scene layout at 2340x1080 over 238 frames — gpu mean 6.84 p50 6.83 p95 6.89 max 7.48 ms, unread 2
+         1704125315.193 30366 30384 I Unity   : [showcase] frame cost — scene layout at 2340x1080 over 240 frames — tick 0.23 ms, draw mean 0.19 p50 0.19 p95 0.20 max 1.73 ms (2387.9 fps if unpaced)
+         1704125316.193 30366 30384 I Unity   : [showcase] thread cost — scene layout at 2340x1080 over 240 frames — main mean 16.64 p50 16.65 p95 17.11 max 18.18 ms, render mean — p50 — p95 — max — ms, canvas — ms, gc — B/frame
+         1704125318.277 30366 30384 I Unity   : [showcase] gpu time — scene layout at 2340x1080 over 240 frames — gpu mean 6.84 p50 6.83 p95 6.90 max 6.94 ms, unread 0
+         1704125319.194 30366 30384 I Unity   : [showcase] frame cost — scene layout at 2340x1080 over 240 frames — tick 0.23 ms, draw mean 0.19 p50 0.19 p95 0.23 max 0.28 ms (2365.1 fps if unpaced)
+         1704125320.195 30366 30384 I Unity   : [showcase] thread cost — scene layout at 2340x1080 over 240 frames — main mean 16.65 p50 16.64 p95 16.95 max 17.77 ms, render mean — p50 — p95 — max — ms, canvas — ms, gc — B/frame
+         1704125322.277 30366 30384 I Unity   : [showcase] gpu time — scene layout at 2340x1080 over 240 frames — gpu mean 6.86 p50 6.87 p95 6.90 max 6.96 ms, unread 0
+         1704125323.195 30366 30384 I Unity   : [showcase] frame cost — scene layout at 2340x1080 over 240 frames — tick 0.24 ms, draw mean 0.20 p50 0.19 p95 0.25 max 0.28 ms (2291.2 fps if unpaced)
+         1704125324.196 30366 30384 I Unity   : [showcase] thread cost — scene layout at 2340x1080 over 240 frames — main mean 16.64 p50 16.65 p95 16.85 max 17.02 ms, render mean — p50 — p95 — max — ms, canvas — ms, gc — B/frame
+         1704125326.277 30366 30384 I Unity   : [showcase] gpu time — scene layout at 2340x1080 over 240 frames — gpu mean 6.84 p50 6.84 p95 6.90 max 6.97 ms, unread 0
+         1704125327.109 30366 30384 I Unity   : [showcase] renderer: canvas
+         1704125327.146 30366 30384 I Unity   : [showcase] drew scene layout: 30 element(s) through the canvas, 5 sprite(s), 0 isolated, 0 run(s) without text
+         1704125328.138 30366 30384 I Unity   : [showcase] frame cost — scene layout at 2340x1080 over 240 frames — tick 0.24 ms, draw mean 0.19 p50 0.19 p95 0.27 max 0.54 ms (2305.1 fps if unpaced)
+         1704125329.138 30366 30384 I Unity   : [showcase] thread cost — scene layout at 2340x1080 over 240 frames — main mean 16.64 p50 16.66 p95 17.20 max 20.66 ms, render mean — p50 — p95 — max — ms, canvas — ms, gc — B/frame
+         1704125331.105 30366 30384 I Unity   : [showcase] gpu time — scene layout at 2340x1080 over 239 frames — gpu mean 2.30 p50 2.17 p95 2.22 max 20.22 ms, unread 1
+         1704125332.139 30366 30384 I Unity   : [showcase] frame cost — scene layout at 2340x1080 over 240 frames — tick 0.25 ms, draw mean 0.07 p50 0.06 p95 0.09 max 0.26 ms (3138.8 fps if unpaced)
+         1704125333.139 30366 30384 I Unity   : [showcase] thread cost — scene layout at 2340x1080 over 240 frames — main mean 16.65 p50 16.66 p95 17.21 max 17.41 ms, render mean — p50 — p95 — max — ms, canvas — ms, gc — B/frame
+         1704125335.105 30366 30384 I Unity   : [showcase] gpu time — scene layout at 2340x1080 over 222 frames — gpu mean 2.18 p50 2.19 p95 2.23 max 2.36 ms, unread 18
+         1704125336.140 30366 30384 I Unity   : [showcase] frame cost — scene layout at 2340x1080 over 240 frames — tick 0.23 ms, draw mean 0.06 p50 0.06 p95 0.08 max 0.26 ms (3431.5 fps if unpaced)
+         1704125337.140 30366 30384 I Unity   : [showcase] thread cost — scene layout at 2340x1080 over 240 frames — main mean 16.65 p50 16.65 p95 17.18 max 17.56 ms, render mean — p50 — p95 — max — ms, canvas — ms, gc — B/frame
+         1704125339.107 30366 30384 I Unity   : [showcase] gpu time — scene layout at 2340x1080 over 224 frames — gpu mean 2.19 p50 2.18 p95 2.22 max 2.24 ms, unread 16
+         1704125340.141 30366 30384 I Unity   : [showcase] frame cost — scene layout at 2340x1080 over 240 frames — tick 0.24 ms, draw mean 0.06 p50 0.06 p95 0.09 max 0.27 ms (3317.6 fps if unpaced)
+         1704125341.141 30366 30384 I Unity   : [showcase] thread cost — scene layout at 2340x1080 over 240 frames — main mean 16.65 p50 16.66 p95 17.17 max 17.56 ms, render mean — p50 — p95 — max — ms, canvas — ms, gc — B/frame
+         1704125343.108 30366 30384 I Unity   : [showcase] gpu time — scene layout at 2340x1080 over 220 frames — gpu mean 2.18 p50 2.19 p95 2.22 max 2.28 ms, unread 20
+         1704125343.940 30366 30384 I Unity   : [showcase] renderer: none
+         1704125343.941 30366 30384 I Unity   : [showcase] drew scene layout: the empty floor
+         1704125347.925 30366 30384 I Unity   : [showcase] gpu time — scene layout at 2340x1080 over 240 frames — gpu mean 0.70 p50 0.67 p95 0.71 max 2.06 ms, unread 0
+         1704125351.926 30366 30384 I Unity   : [showcase] gpu time — scene layout at 2340x1080 over 238 frames — gpu mean 0.69 p50 0.68 p95 0.72 max 0.73 ms, unread 2
+         1704125355.926 30366 30384 I Unity   : [showcase] gpu time — scene layout at 2340x1080 over 237 frames — gpu mean 0.69 p50 0.68 p95 0.72 max 0.74 ms, unread 3
+         1704125359.926 30366 30384 I Unity   : [showcase] gpu time — scene layout at 2340x1080 over 239 frames — gpu mean 0.68 p50 0.68 p95 0.71 max 0.90 ms, unread 1
+         1704125360.792 30366 30384 I Unity   : [showcase] renderer: painter
+         1704125360.803 30366 30384 I Unity   : [showcase] drew scene layout: 91 instance(s), rung RawBuffer
+         1704125361.944 30366 30384 I Unity   : [showcase] frame cost — scene layout at 2340x1080 over 240 frames — tick 0.22 ms, draw mean 0.07 p50 0.06 p95 0.16 max 1.12 ms (3384.8 fps if unpaced)
+         1704125362.944 30366 30384 I Unity   : [showcase] thread cost — scene layout at 2340x1080 over 240 frames — main mean 16.64 p50 16.66 p95 17.22 max 18.01 ms, render mean — p50 — p95 — max — ms, canvas — ms, gc — B/frame
+         1704125364.778 30366 30384 I Unity   : [showcase] gpu time — scene layout at 2340x1080 over 236 frames — gpu mean 6.78 p50 6.86 p95 6.90 max 6.92 ms, unread 4

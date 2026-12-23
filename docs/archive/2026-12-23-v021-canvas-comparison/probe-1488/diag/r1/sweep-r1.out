@@ -1,0 +1,58 @@
+/data/app/~~KTtoXZr3OdoRlelEdbwBvA==/com.driftsys.dashscene.showcase-S2L6S8b3Z5XqWQ-F7Ne74w==/base.apk: 1 file pulled, 0 skipped. 41.2 MB/s (38829371 bytes in 0.898s)
+== main hash-ok 0e7f64382adc 20:10:23
+   [showcase] pulse: off | [showcase] entries: 11 (3 scene(s), 8 document(s)) | [showcase] drawable: 2340x1080 px, document framing 400
+   temp temperature:227
+   wm Physical size: 1080x2340  rot 1
+r1|main|painter|surfaces|11.076|11.04|11.17|13 win|zero 0/793|scene surfaces: 88 instance(s), rung RawBuffer, refused shadows: not drawn — this painter 
+   painter [diag] target: backbuffer True, colour 2340x1080 R8G8B8A8_UNorm msaa 1, depth D24_UNorm_S8_UInt, renderScale 1, hdr False, merging True
+r1|main|canvas|surfaces|2.192|2.18|2.20|13 win|zero 0/790|scene surfaces: 33 element(s) through the canvas, 12 sprite(s), 0 isolated, 0 run(s) witho
+   canvas [diag] target: backbuffer True, colour 2340x1080 R8G8B8A8_UNorm msaa 1, depth D24_UNorm_S8_UInt, renderScale 1, hdr False, merging True
+r1|main|none|surfaces|0.692|0.69|0.70|13 win|zero 0/793|scene surfaces: the empty floor
+   none [diag] target: backbuffer True, colour 2340x1080 R8G8B8A8_UNorm msaa 1, depth D24_UNorm_S8_UInt, renderScale 1, hdr False, merging True
+r1|main|painter|typography|7.447|7.31|7.49|13 win|zero 0/793|scene typography: 393 instance(s), rung RawBuffer
+r1|main|canvas|typography|1.638|1.63|1.64|13 win|zero 36/793|scene typography: 16 element(s) through the canvas, 3 sprite(s), 0 isolated, 0 run(s) with
+r1|main|none|typography|0.692|0.69|0.70|13 win|zero 0/793|scene typography: the empty floor
+r1|main|painter|layout|6.898|6.89|6.90|13 win|zero 0/792|scene layout: 91 instance(s), rung RawBuffer
+r1|main|canvas|layout|2.181|2.17|2.19|13 win|zero 7/793|scene layout: 30 element(s) through the canvas, 5 sprite(s), 0 isolated, 0 run(s) without 
+r1|main|none|layout|0.691|0.69|0.70|13 win|zero 0/792|scene layout: the empty floor
+r1|main|painter|E0|0.692|0.68|0.70|13 win|zero 1/793|diag E0: 0 instance(s), rung RawBuffer
+r1|main|canvas|E0|0.690|0.69|0.69|13 win|zero 0/793|diag E0: 1 element(s) through the canvas, 0 sprite(s), 0 isolated, 0 run(s) without text
+r1|main|none|E0|0.688|0.68|0.69|13 win|zero 1/793|diag E0: the empty floor
+r1|main|painter|E1|0.696|0.67|0.71|13 win|zero 0/793|diag E1: 1 instance(s), rung RawBuffer
+r1|main|canvas|E1|0.708|0.69|0.72|13 win|zero 0/793|diag E1: 2 element(s) through the canvas, 1 sprite(s), 0 isolated, 0 run(s) without text
+r1|main|none|E1|0.692|0.69|0.70|13 win|zero 0/792|diag E1: the empty floor
+r1|main|painter|S1|3.112|3.09|3.12|13 win|zero 0/792|diag S1: 1 instance(s), rung RawBuffer
+   painter [diag] target: backbuffer True, colour 2340x1080 R8G8B8A8_UNorm msaa 1, depth D24_UNorm_S8_UInt, renderScale 1, hdr False, merging True
+r1|main|canvas|S1|1.027|1.01|1.03|13 win|zero 0/793|diag S1: 2 element(s) through the canvas, 1 sprite(s), 0 isolated, 0 run(s) without text
+   canvas [diag] target: backbuffer True, colour 2340x1080 R8G8B8A8_UNorm msaa 1, depth D24_UNorm_S8_UInt, renderScale 1, hdr False, merging True
+r1|main|none|S1|0.694|0.69|0.70|13 win|zero 0/792|diag S1: the empty floor
+   none [diag] target: backbuffer True, colour 2340x1080 R8G8B8A8_UNorm msaa 1, depth D24_UNorm_S8_UInt, renderScale 1, hdr False, merging True
+r1|main|painter|A1|3.084|3.00|3.12|13 win|zero 0/793|diag A1: 1 instance(s), rung RawBuffer
+r1|main|canvas|A1|1.030|1.00|1.04|13 win|zero 0/792|diag A1: 2 element(s) through the canvas, 1 sprite(s), 0 isolated, 0 run(s) without text
+r1|main|none|A1|0.689|0.68|0.69|13 win|zero 0/793|diag A1: the empty floor
+r1|main|painter|A6|13.518|13.18|13.65|13 win|zero 0/793|diag A6: 6 instance(s), rung RawBuffer
+r1|main|canvas|A6|2.572|2.55|2.58|13 win|zero 0/792|diag A6: 7 element(s) through the canvas, 1 sprite(s), 0 isolated, 0 run(s) without text
+r1|main|none|A6|0.692|0.68|0.70|13 win|zero 0/793|diag A6: the empty floor
+r1|main|painter|N400|0.758|0.72|0.77|14 win|zero 0/852|diag N400: 400 instance(s), rung RawBuffer
+r1|main|canvas|N400|0.850|0.82|0.86|13 win|zero 0/793|diag N400: 401 element(s) through the canvas, 1 sprite(s), 0 isolated, 0 run(s) without te
+r1|main|none|N400|0.692|0.69|0.70|13 win|zero 0/793|diag N400: the empty floor
+r1|main|painter|G1|4.597|4.57|4.61|13 win|zero 0/793|diag G1: 1 instance(s), rung RawBuffer
+r1|main|canvas|G1|1.101|1.04|1.11|13 win|zero 0/793|diag G1: 2 element(s) through the canvas, 0 sprite(s), 0 isolated, 0 run(s) without text
+r1|main|none|G1|0.689|0.68|0.69|13 win|zero 0/792|diag G1: the empty floor
+r1|main|painter|RR1|3.235|3.21|3.24|14 win|zero 1/854|diag RR1: 1 instance(s), rung RawBuffer
+r1|main|canvas|RR1|1.041|1.01|1.05|13 win|zero 3/793|diag RR1: 2 element(s) through the canvas, 1 sprite(s), 0 isolated, 0 run(s) without text
+r1|main|none|RR1|0.690|0.68|0.70|14 win|zero 1/852|diag RR1: the empty floor
+/data/app/~~mFseE4VW5abdLocXuBBGRQ==/com.driftsys.dashscene.showcase-LT-vKSapgJxI4tBA0n6Bww==/base.apk: 1 file pulled, 0 skipped. 37.9 MB/s (38766567 bytes in 0.976s)
+== const hash-ok 8fa8e79ace03 20:22:33
+   [showcase] pulse: off | [showcase] entries: 11 (3 scene(s), 8 document(s)) | [showcase] drawable: 2340x1080 px, document framing 400
+   temp temperature:241
+   wm Physical size: 1080x2340  rot 1
+r1|const|painter|surfaces|1.749|1.73|1.76|13 win|zero 0/792|scene surfaces: 88 instance(s), rung RawBuffer, refused shadows: not drawn — this painter 
+r1|const|painter|typography|1.492|1.48|1.50|13 win|zero 11/793|scene typography: 393 instance(s), rung RawBuffer
+r1|const|painter|layout|1.491|1.47|1.50|13 win|zero 4/792|scene layout: 91 instance(s), rung RawBuffer
+r1|const|painter|S1|1.007|1.00|1.01|13 win|zero 11/792|diag S1: 1 instance(s), rung RawBuffer
+r1|const|painter|A1|1.008|1.00|1.01|13 win|zero 9/793|diag A1: 1 instance(s), rung RawBuffer
+r1|const|painter|A6|2.542|2.53|2.55|13 win|zero 6/793|diag A6: 6 instance(s), rung RawBuffer
+r1|const|painter|G1|0.974|0.87|1.01|13 win|zero 1/792|diag G1: 1 instance(s), rung RawBuffer
+r1|const|painter|RR1|1.004|0.99|1.01|13 win|zero 5/792|diag RR1: 1 instance(s), rung RawBuffer
+== done 20:25:54

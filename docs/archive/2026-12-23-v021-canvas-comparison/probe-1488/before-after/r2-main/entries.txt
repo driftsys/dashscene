@@ -1,0 +1,3 @@
+entry 0: [showcase] drew scene surfaces: 88 instance(s), rung RawBuffer, refused shadows:
+entry 1: [showcase] drew scene typography: 393 instance(s), rung RawBuffer
+entry 2: [showcase] drew scene layout: 91 instance(s), rung RawBuffer

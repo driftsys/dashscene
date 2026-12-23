@@ -1,0 +1,61 @@
+diff --git a/unity/com.driftsys.dashscene/Samples~/Showcase/GpuTimeProbe.cs b/unity/com.driftsys.dashscene/Samples~/Showcase/GpuTimeProbe.cs
+new file mode 100644
+index 0000000..b30ea07
+--- /dev/null
++++ b/unity/com.driftsys.dashscene/Samples~/Showcase/GpuTimeProbe.cs
+@@ -0,0 +1,43 @@
++// probe-1488 scratch, never committed: logs FrameTimingManager gpuFrameTime
++// once per second to test whether it is a usable GPU-time instrument.
++using UnityEngine;
++
++public sealed class GpuTimeProbe : MonoBehaviour
++{
++    readonly FrameTiming[] timings = new FrameTiming[1];
++    double sum, min = double.MaxValue, max, cpuSum;
++    int n, zeros, missing;
++    float windowStart;
++
++    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
++    static void Install()
++    {
++        var go = new GameObject("GpuTimeProbe");
++        DontDestroyOnLoad(go);
++        go.AddComponent<GpuTimeProbe>();
++        Debug.Log($"[gpu-probe] feature enabled {FrameTimingManager.IsFeatureEnabled()}, "
++            + $"timestamp frequency {FrameTimingManager.GetGpuTimerFrequency()}");
++    }
++
++    void Update()
++    {
++        FrameTimingManager.CaptureFrameTimings();
++        if (FrameTimingManager.GetLatestTimings(1, timings) == 0) { missing++; }
++        else
++        {
++            double g = timings[0].gpuFrameTime;
++            if (g <= 0) { zeros++; }
++            else { sum += g; n++; if (g < min) min = g; if (g > max) max = g; }
++            cpuSum += timings[0].cpuFrameTime;
++        }
++        if (Time.realtimeSinceStartup - windowStart >= 1f)
++        {
++            int frames = n + zeros + missing;
++            Debug.Log(n > 0
++                ? $"[gpu-probe] gpuFrameTime mean {sum / n:F2} min {min:F2} max {max:F2} ms over {n}, zero {zeros}, missing {missing}, cpuFrameTime mean {cpuSum / System.Math.Max(1, n + zeros):F2} ms, frames {frames}"
++                : $"[gpu-probe] gpuFrameTime none: zero {zeros}, missing {missing}, frames {frames}");
++            sum = 0; min = double.MaxValue; max = 0; cpuSum = 0; n = zeros = missing = 0;
++            windowStart = Time.realtimeSinceStartup;
++        }
++    }
++}
+diff --git a/unity/demo/DemoBuild.cs b/unity/demo/DemoBuild.cs
+index 18ed677..cf800fc 100644
+--- a/unity/demo/DemoBuild.cs
++++ b/unity/demo/DemoBuild.cs
+@@ -444,6 +444,7 @@ public static class DemoBuild
+         // rate"). The target itself is the sample's to set, before its first
+         // frame — `Samples~/Showcase/DashsceneFramePacing.cs`.
+         PlayerSettings.Android.optimizedFramePacing = true;
++        PlayerSettings.enableFrameTimingStats = true; // probe-1488 scratch
+                         // Read back, the shape `AndroidProbeBuild` uses for R-E7 to R-E9. The
+         // same process reads the field it set, so this holds that the
+         // assignment ran and reports the value the log below prints; it cannot

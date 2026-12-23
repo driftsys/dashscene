@@ -1,0 +1,10 @@
+scene       arm       n frameReady mean (per round)        slack median ms (per round)   
+layout      main      3 16.82 16.82 16.82                  25.75 25.54 25.44             
+layout      pre1448   3 16.69 16.68 16.66                  19.64 20.10 20.09             
+layout      pre1450   3 16.64 16.65 16.64                  20.24 20.25 20.25             
+surfaces    main      3 16.66 16.68 16.66                  23.75 23.59 23.55             
+surfaces    pre1448   3 16.64 16.67 16.65                  23.64 23.93 23.50             
+surfaces    pre1450   3 16.68 16.65 16.68                  19.92 19.84 19.95             
+typography  main      3 16.68 16.84 16.65                  24.73 24.52 24.56             
+typography  pre1448   3 16.76 16.69 16.63                  19.59 19.66 19.52             
+typography  pre1450   3 16.80 16.63 16.81                  23.92 24.21 23.88             

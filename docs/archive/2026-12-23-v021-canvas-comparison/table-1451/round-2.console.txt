@@ -1,0 +1,39 @@
+hash-ok 601d6fd67190a6d17c70c713d7fe8517015f454cc8d4b0a100decf37e8a470db head e64fdd0 2026-12-23 21:27:27
+== r2 transition canvas pulse 0.5 state 21:27:27 thermal=0  USB powered: false  level: 100  temperature: 256 
+unity-frame-cost: wrote docs/archive/2026-12-23-v021-canvas-comparison/table-1451/r2/transition-canvas/unity-threads.md — 16 row(s) from 16 captured line(s)
+unity-frame-cost: wrote docs/archive/2026-12-23-v021-canvas-comparison/table-1451/r2/transition-canvas/unity-cpu.md — 6 row(s) from 6 dump(s)
+unity-frame-cost: wrote docs/archive/2026-12-23-v021-canvas-comparison/table-1451/r2/transition-canvas/unity-gpu.md — 36 row(s) from 36 captured line(s)
+unity-frame-cost: one extent (2340x1080 ) and one API (Vulkan ) across every sweep
+exit 0 (try 1)
+== r2 transition none pulse 0 state 21:30:09 thermal=0  USB powered: false  level: 100  temperature: 256 
+unity-frame-cost: held at rest (-pulse 0): no frame-cost or thread-cost table
+unity-frame-cost: wrote docs/archive/2026-12-23-v021-canvas-comparison/table-1451/r2/transition-none/unity-cpu.md — 6 row(s) from 6 dump(s)
+unity-frame-cost: wrote docs/archive/2026-12-23-v021-canvas-comparison/table-1451/r2/transition-none/unity-gpu.md — 36 row(s) from 36 captured line(s)
+unity-frame-cost: one extent (2340x1080 ) and one API (Vulkan ) across every sweep
+exit 0 (try 1)
+== r2 transition painter pulse 0.5 state 21:32:51 thermal=0  USB powered: false  level: 100  temperature: 255 
+unity-frame-cost: wrote docs/archive/2026-12-23-v021-canvas-comparison/table-1451/r2/transition-painter/unity-threads.md — 16 row(s) from 16 captured line(s)
+unity-frame-cost: wrote docs/archive/2026-12-23-v021-canvas-comparison/table-1451/r2/transition-painter/unity-cpu.md — 6 row(s) from 6 dump(s)
+unity-frame-cost: wrote docs/archive/2026-12-23-v021-canvas-comparison/table-1451/r2/transition-painter/unity-gpu.md — 36 row(s) from 36 captured line(s)
+unity-frame-cost: one extent (2340x1080 ) and one API (Vulkan ) across every sweep
+exit 0 (try 1)
+== r2 rest canvas pulse 0 state 21:35:34 thermal=0  USB powered: false  level: 100  temperature: 256 
+unity-frame-cost: held at rest (-pulse 0): no frame-cost or thread-cost table
+unity-frame-cost: wrote docs/archive/2026-12-23-v021-canvas-comparison/table-1451/r2/rest-canvas/unity-cpu.md — 6 row(s) from 6 dump(s)
+unity-frame-cost: wrote docs/archive/2026-12-23-v021-canvas-comparison/table-1451/r2/rest-canvas/unity-gpu.md — 36 row(s) from 36 captured line(s)
+unity-frame-cost: one extent (2340x1080 ) and one API (Vulkan ) across every sweep
+exit 0 (try 1)
+== r2 rest none pulse 0 state 21:38:17 thermal=0  USB powered: false  level: 100  temperature: 256 
+unity-frame-cost: held at rest (-pulse 0): no frame-cost or thread-cost table
+unity-frame-cost: wrote docs/archive/2026-12-23-v021-canvas-comparison/table-1451/r2/rest-none/unity-cpu.md — 6 row(s) from 6 dump(s)
+unity-frame-cost: wrote docs/archive/2026-12-23-v021-canvas-comparison/table-1451/r2/rest-none/unity-gpu.md — 36 row(s) from 36 captured line(s)
+unity-frame-cost: one extent (2340x1080 ) and one API (Vulkan ) across every sweep
+exit 0 (try 1)
+== r2 rest painter pulse 0 state 21:41:00 thermal=0  USB powered: false  level: 100  temperature: 256 
+unity-frame-cost: held at rest (-pulse 0): no frame-cost or thread-cost table
+unity-frame-cost: wrote docs/archive/2026-12-23-v021-canvas-comparison/table-1451/r2/rest-painter/unity-cpu.md — 6 row(s) from 6 dump(s)
+unity-frame-cost: wrote docs/archive/2026-12-23-v021-canvas-comparison/table-1451/r2/rest-painter/unity-gpu.md — 36 row(s) from 36 captured line(s)
+unity-frame-cost: one extent (2340x1080 ) and one API (Vulkan ) across every sweep
+exit 0 (try 1)
+hash-ok 601d6fd67190a6d17c70c713d7fe8517015f454cc8d4b0a100decf37e8a470db head e64fdd0 2026-12-23 21:43:46
+ROUND 2 DONE

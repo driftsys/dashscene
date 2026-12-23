@@ -1,0 +1,10 @@
+docs/archive/2026-12-23-v021-canvas-comparison/probe-1488/before-after/r3-pre1450/surfaces/sf-latency.txt: 126 frame rows
+  frameReady cadence (col 3): 125 intervals, mean 16.7 ms, median 16.7 ms, >17 ms: 19 (15.2 %)
+     13 ms:   1
+     15 ms:   2
+     16 ms:  39
+     17 ms:  77
+     18 ms:   5
+     21 ms:   1
+  present cadence (col 2): 125 intervals, mean 16.7 ms, median 16.7 ms, >17 ms: 0 (0.0 %)
+     17 ms: 125

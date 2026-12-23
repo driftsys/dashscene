@@ -1,0 +1,118 @@
+== lean1 surfaces state 22:06:12 thermal=0  USB powered: false  level: 100  temperature: 258 
+exit 0
+frame-capture: surfaces: 3 sample(s) -> docs/archive/2026-12-23-v021-canvas-comparison/table-1451/lean1/surfaces/frames-surfaces.log
+frame-capture: 3 sample(s) across 1 of 1 scene(s) -> docs/archive/2026-12-23-v021-canvas-comparison/table-1451/lean1/surfaces/frames.md
+hash-ok 9730a3be18296169d758515f54472f6f45f915ecf32bb77e659a86358a8583b7
+| scene | extent | # | pid | frames | tick ms | paint mean | paint p50 | submit mean | p50 | p95 | max | glyphs | fps if unpaced | wall s | cpu % of one core |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| surfaces | 2340x1080 | 1 | 25173 | 240 | 0.29 | 0.04 | 0.03 | 35.97 | 35.08 | 43.67 | 90.56 | 32 | 27.5 | 19.1 (open) | 10 |
+| surfaces | 2340x1080 | 2 | 25173 | 240 | 0.30 | 0.04 | 0.03 | 36.23 | 35.51 | 43.63 | 88.54 | 32 | 27.3 | 17.3 | 11 |
+| surfaces | 2340x1080 | 3 | 25173 | 240 | 0.30 | 0.04 | 0.03 | 36.03 | 35.18 | 43.18 | 88.63 | 32 | 27.5 | 17.3 | 11 |
+gpu-capture exit 0
+  frameReady cadence (col 3): 126 intervals, mean 74.3 ms, median 46.3 ms, >17 ms: 126 (100.0 %)
+  present cadence (col 2): 126 intervals, mean 74.5 ms, median 50.0 ms, >17 ms: 97 (77.0 %)
+totalFrames = 140
+droppedFrames = 0
+averageFPS = 13.972
+01-01 18:11:34.171 25632 25632 I dashscene: scene surfaces — fills, strokes, corners, images, a baked vector field, shadows, clips, masks, group opacity and a backdrop blur
+01-01 18:11:34.408 25632 25653 I dashscene: attached a 2340x1080 surface
+== lean1 typography state 22:07:35 thermal=0  USB powered: false  level: 100  temperature: 256 
+exit 0
+frame-capture: typography: 3 sample(s) -> docs/archive/2026-12-23-v021-canvas-comparison/table-1451/lean1/typography/frames-typography.log
+frame-capture: 3 sample(s) across 1 of 1 scene(s) -> docs/archive/2026-12-23-v021-canvas-comparison/table-1451/lean1/typography/frames.md
+hash-ok 9730a3be18296169d758515f54472f6f45f915ecf32bb77e659a86358a8583b7
+| scene | extent | # | pid | frames | tick ms | paint mean | paint p50 | submit mean | p50 | p95 | max | glyphs | fps if unpaced | wall s | cpu % of one core |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| typography | 2340x1080 | 1 | 25856 | 240 | 0.44 | 0.10 | 0.10 | 3.85 | 2.63 | 6.78 | 138.14 | 443 | 227.9 | 10.2 (open) | 14 |
+| typography | 2340x1080 | 2 | 25856 | 240 | 0.41 | 0.10 | 0.10 | 3.39 | 3.16 | 5.71 | 18.54 | 445 | 257.0 | 7.5 | 17 |
+| typography | 2340x1080 | 3 | 25856 | 240 | 0.41 | 0.10 | 0.10 | 3.45 | 3.22 | 5.15 | 17.70 | 445 | 252.7 | 7.5 | 18 |
+gpu-capture exit 0
+  frameReady cadence (col 3): 126 intervals, mean 35.6 ms, median 16.6 ms, >17 ms: 42 (33.3 %)
+  present cadence (col 2): 126 intervals, mean 35.6 ms, median 16.7 ms, >17 ms: 3 (2.4 %)
+totalFrames = 317
+droppedFrames = 0
+averageFPS = 35.125
+totalFrames = 16
+droppedFrames = 0
+01-01 18:12:32.297 26141 26141 I dashscene: scene typography — MSDF text in Latin and Arabic, with one string driven by a signal
+01-01 18:12:32.548 26141 26164 I dashscene: attached a 2340x1080 surface
+== lean1 layout state 22:08:33 thermal=0  USB powered: false  level: 100  temperature: 253 
+exit 0
+frame-capture: layout: 3 sample(s) -> docs/archive/2026-12-23-v021-canvas-comparison/table-1451/lean1/layout/frames-layout.log
+frame-capture: 3 sample(s) across 1 of 1 scene(s) -> docs/archive/2026-12-23-v021-canvas-comparison/table-1451/lean1/layout/frames.md
+hash-ok 9730a3be18296169d758515f54472f6f45f915ecf32bb77e659a86358a8583b7
+| scene | extent | # | pid | frames | tick ms | paint mean | paint p50 | submit mean | p50 | p95 | max | glyphs | fps if unpaced | wall s | cpu % of one core |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| layout | 2340x1080 | 1 | 26386 | 240 | 0.28 | 0.02 | 0.02 | 3.57 | 2.32 | 5.95 | 127.99 | 0 | 258.5 | 16.1 (open) | 9 |
+| layout | 2340x1080 | 2 | 26386 | 240 | 0.27 | 0.02 | 0.02 | 2.89 | 2.35 | 5.12 | 23.94 | 0 | 314.1 | 14.5 | 10 |
+| layout | 2340x1080 | 3 | 26386 | 240 | 0.27 | 0.02 | 0.02 | 3.25 | 3.01 | 5.61 | 19.17 | 0 | 282.1 | 14.5 | 12 |
+gpu-capture exit 0
+  frameReady cadence (col 3): 126 intervals, mean 52.6 ms, median 16.7 ms, >17 ms: 37 (29.4 %)
+  present cadence (col 2): 126 intervals, mean 52.7 ms, median 16.7 ms, >17 ms: 4 (3.2 %)
+totalFrames = 176
+droppedFrames = 0
+averageFPS = 36.659
+totalFrames = 3
+droppedFrames = 0
+01-01 18:13:45.268 26753 26753 I dashscene: scene layout — the flex vocabulary, a grid with spans, a reflow driven by a topology change, and a variant switch on a key
+01-01 18:13:45.507 26753 26775 I dashscene: attached a 2340x1080 surface
+LEAN 1 DONE
+== lean2 surfaces state 22:09:46 thermal=0  USB powered: false  level: 100  temperature: 252 
+exit 0
+frame-capture: surfaces: 3 sample(s) -> docs/archive/2026-12-23-v021-canvas-comparison/table-1451/lean2/surfaces/frames-surfaces.log
+frame-capture: 3 sample(s) across 1 of 1 scene(s) -> docs/archive/2026-12-23-v021-canvas-comparison/table-1451/lean2/surfaces/frames.md
+hash-ok 9730a3be18296169d758515f54472f6f45f915ecf32bb77e659a86358a8583b7
+| scene | extent | # | pid | frames | tick ms | paint mean | paint p50 | submit mean | p50 | p95 | max | glyphs | fps if unpaced | wall s | cpu % of one core |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| surfaces | 2340x1080 | 1 | 26998 | 240 | 0.30 | 0.04 | 0.04 | 35.97 | 35.03 | 44.14 | 89.01 | 32 | 27.5 | 18.9 (open) | 9 |
+| surfaces | 2340x1080 | 2 | 26998 | 240 | 0.29 | 0.04 | 0.04 | 36.13 | 35.14 | 43.56 | 88.31 | 32 | 27.4 | 17.4 | 11 |
+| surfaces | 2340x1080 | 3 | 26998 | 240 | 0.30 | 0.04 | 0.04 | 36.03 | 34.88 | 43.73 | 96.85 | 32 | 27.5 | 17.4 | 11 |
+gpu-capture exit 0
+  frameReady cadence (col 3): 126 intervals, mean 74.4 ms, median 46.4 ms, >17 ms: 126 (100.0 %)
+  present cadence (col 2): 126 intervals, mean 74.5 ms, median 50.0 ms, >17 ms: 98 (77.8 %)
+totalFrames = 139
+droppedFrames = 0
+averageFPS = 13.917
+01-01 18:15:08.474 27470 27470 I dashscene: scene surfaces — fills, strokes, corners, images, a baked vector field, shadows, clips, masks, group opacity and a backdrop blur
+01-01 18:15:08.711 27470 27492 I dashscene: attached a 2340x1080 surface
+== lean2 typography state 22:11:09 thermal=0  USB powered: false  level: 100  temperature: 248 
+exit 0
+frame-capture: typography: 3 sample(s) -> docs/archive/2026-12-23-v021-canvas-comparison/table-1451/lean2/typography/frames-typography.log
+frame-capture: 3 sample(s) across 1 of 1 scene(s) -> docs/archive/2026-12-23-v021-canvas-comparison/table-1451/lean2/typography/frames.md
+hash-ok 9730a3be18296169d758515f54472f6f45f915ecf32bb77e659a86358a8583b7
+| scene | extent | # | pid | frames | tick ms | paint mean | paint p50 | submit mean | p50 | p95 | max | glyphs | fps if unpaced | wall s | cpu % of one core |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| typography | 2340x1080 | 1 | 27695 | 240 | 0.42 | 0.10 | 0.10 | 3.76 | 2.58 | 7.08 | 133.49 | 443 | 233.2 | 10.3 (open) | 14 |
+| typography | 2340x1080 | 2 | 27695 | 240 | 0.41 | 0.10 | 0.10 | 3.20 | 2.54 | 6.58 | 18.16 | 445 | 269.3 | 7.5 | 17 |
+| typography | 2340x1080 | 3 | 27695 | 240 | 0.41 | 0.10 | 0.10 | 3.37 | 3.21 | 4.35 | 18.85 | 445 | 258.1 | 7.5 | 18 |
+gpu-capture exit 0
+  frameReady cadence (col 3): 126 intervals, mean 35.6 ms, median 16.7 ms, >17 ms: 40 (31.7 %)
+  present cadence (col 2): 126 intervals, mean 35.6 ms, median 16.7 ms, >17 ms: 3 (2.4 %)
+totalFrames = 317
+droppedFrames = 0
+averageFPS = 35.125
+totalFrames = 16
+droppedFrames = 0
+01-01 18:16:06.143 27975 27975 I dashscene: scene typography — MSDF text in Latin and Arabic, with one string driven by a signal
+01-01 18:16:06.389 27975 27997 I dashscene: attached a 2340x1080 surface
+== lean2 layout state 22:12:07 thermal=0  USB powered: false  level: 100  temperature: 248 
+exit 0
+frame-capture: layout: 3 sample(s) -> docs/archive/2026-12-23-v021-canvas-comparison/table-1451/lean2/layout/frames-layout.log
+frame-capture: 3 sample(s) across 1 of 1 scene(s) -> docs/archive/2026-12-23-v021-canvas-comparison/table-1451/lean2/layout/frames.md
+hash-ok 9730a3be18296169d758515f54472f6f45f915ecf32bb77e659a86358a8583b7
+| scene | extent | # | pid | frames | tick ms | paint mean | paint p50 | submit mean | p50 | p95 | max | glyphs | fps if unpaced | wall s | cpu % of one core |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| layout | 2340x1080 | 1 | 28196 | 240 | 0.26 | 0.02 | 0.02 | 3.75 | 2.52 | 6.14 | 126.21 | 0 | 248.5 | 16.2 (open) | 9 |
+| layout | 2340x1080 | 2 | 28196 | 240 | 0.26 | 0.02 | 0.02 | 3.10 | 2.66 | 5.28 | 18.63 | 0 | 295.8 | 14.5 | 11 |
+| layout | 2340x1080 | 3 | 28196 | 240 | 0.27 | 0.02 | 0.02 | 3.18 | 2.55 | 5.52 | 23.48 | 0 | 288.3 | 14.5 | 11 |
+gpu-capture exit 0
+  frameReady cadence (col 3): 126 intervals, mean 52.4 ms, median 16.6 ms, >17 ms: 30 (23.8 %)
+  present cadence (col 2): 126 intervals, mean 52.5 ms, median 16.7 ms, >17 ms: 3 (2.4 %)
+totalFrames = 177
+droppedFrames = 0
+averageFPS = 36.875
+totalFrames = 3
+droppedFrames = 0
+01-01 18:17:24.141 28591 28591 I dashscene: scene layout — the flex vocabulary, a grid with spans, a reflow driven by a topology change, and a variant switch on a key
+01-01 18:17:24.381 28591 28613 I dashscene: attached a 2340x1080 surface
+LEAN 2 DONE

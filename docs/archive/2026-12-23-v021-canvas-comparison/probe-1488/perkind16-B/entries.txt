@@ -1,0 +1,5 @@
+solid | [showcase] drew perkind: solid fill x32 (scratch probe, #1413): 32 ins | 125 (100.0 %) | averageFPS = 35.428
+linear | [showcase] drew perkind: linear gradient x32 (scratch probe, #1413): 3 | 126 (100.0 %) | averageFPS = 22.890
+radial | [showcase] drew perkind: radial gradient x32 (scratch probe, #1413): 3 | 126 (100.0 %) | averageFPS = 22.697
+stroke | [showcase] drew perkind: stroke x32 (scratch probe, #1413): 32 instanc | 126 (100.0 %) | averageFPS = 26.305
+glyph | [showcase] drew perkind: glyph run x32 (scratch probe, #1413): 32 inst | 125 (100.0 %) | averageFPS = 31.139

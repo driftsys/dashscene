@@ -1,0 +1,18 @@
+12-30 10:07:24.090 14040 14059 W Unity   : [showcase] thread cost counters this player cannot record: Render Thread, Canvas.SendWillRenderCanvases, Canvas.BuildBatch, GC Allocated In Frame
+[showcase] entries: 11 (3 scene(s), 8 document(s))
+[showcase] drawable: 2340x1080 px, document framing 400
+[showcase] maxComputeBufferInputsVertex: 524288
+[showcase] graphics: Vulkan, Adreno (TM) 620, Vulkan 1.1.0 [512.490.0 (0x801ea000)]
+[showcase] drew scene surfaces: 88 instance(s), rung RawBuffer, refused shadows: not drawn — this painter emits no shadow instance. backdrop blurs: not drawn, and not fixable by adding a pass — a backdrop reads what the painter itself composited, and this painter's target also holds the engine's scene. image fills: not drawn — no texture is uploaded from the payload. baked vector nodes: not drawn — their outline is a coverage field rather than the parametric rounded box shaded here. render-target groups: not composited — a translucent group's overlapping children are drawn twice. 9 rect(s) affected, first at index 2. The document asked for these and this painter did not draw them.
+[showcase] drew scene typography: 393 instance(s), rung RawBuffer
+[showcase] drew scene layout: 91 instance(s), rung RawBuffer
+[showcase] drew paint: fills, strokes, corners, and one image fill the painter refuses: 42 instance(s), rung RawBuffer, refused image fills: not drawn — no texture is uploaded from the payload. 1 rect(s) affected, first at index 6. The document asked for these and this painter did not draw them.
+[showcase] drew layout: a variant set, at rest — nothing here can switch it: 4 instance(s), rung RawBuffer
+[showcase] drew layout: the variant shelf: 3 instance(s), rung RawBuffer
+[showcase] drew perkind: solid fill x32 (scratch probe, #1413): 32 instance(s), rung RawBuffer
+[showcase] drew perkind: linear gradient x32 (scratch probe, #1413): 32 instance(s), rung RawBuffer
+[showcase] drew perkind: radial gradient x32 (scratch probe, #1413): 32 instance(s), rung RawBuffer
+[showcase] drew perkind: stroke x32 (scratch probe, #1413): 32 instance(s), rung RawBuffer
+[showcase] drew perkind: glyph run x32 (scratch probe, #1413): 32 instance(s), rung RawBuffer
+[showcase] all 11 entries drew (3 scene(s), 8 document(s))
+[showcase] drew scene surfaces: 88 instance(s), rung RawBuffer, refused shadows: not drawn — this painter emits no shadow instance. backdrop blurs: not drawn, and not fixable by adding a pass — a backdrop reads what the painter itself composited, and this painter's target also holds the engine's scene. image fills: not drawn — no texture is uploaded from the payload. baked vector nodes: not drawn — their outline is a coverage field rather than the parametric rounded box shaded here. render-target groups: not composited — a translucent group's overlapping children are drawn twice. 9 rect(s) affected, first at index 2. The document asked for these and this painter did not draw them.

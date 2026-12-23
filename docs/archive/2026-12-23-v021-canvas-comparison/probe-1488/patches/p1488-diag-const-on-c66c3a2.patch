@@ -1,0 +1,24 @@
+diff --git a/unity/com.driftsys.dashscene/Runtime/Resources/Dashscene/Text.shader b/unity/com.driftsys.dashscene/Runtime/Resources/Dashscene/Text.shader
+index 9b50bd0..99dd770 100644
+--- a/unity/com.driftsys.dashscene/Runtime/Resources/Dashscene/Text.shader
++++ b/unity/com.driftsys.dashscene/Runtime/Resources/Dashscene/Text.shader
+@@ -148,6 +148,7 @@ Shader "Dashscene/Text"
+ 
+             float4 DsFragmentStage(DsVaryings input) : SV_Target
+             {
++                return float4(1.0, 0.0, 1.0, 1.0); // probe-1488 diag: constant fragment
+                 // Straight alpha, not premultiplied, matching the blend state
+                 // above and the overlay class beside it.
+                 return DsShade(input);
+diff --git a/unity/com.driftsys.dashscene/Runtime/Resources/Dashscene/UnlitOverlay.shader b/unity/com.driftsys.dashscene/Runtime/Resources/Dashscene/UnlitOverlay.shader
+index d5a9450..7aed50a 100644
+--- a/unity/com.driftsys.dashscene/Runtime/Resources/Dashscene/UnlitOverlay.shader
++++ b/unity/com.driftsys.dashscene/Runtime/Resources/Dashscene/UnlitOverlay.shader
+@@ -110,6 +110,7 @@ Shader "Dashscene/UnlitOverlay"
+ 
+             float4 DsFragmentStage(DsVaryings input) : SV_Target
+             {
++                return float4(1.0, 0.0, 1.0, 1.0); // probe-1488 diag: constant fragment
+                 float4 shaded = DsShade(input);
+                 // Straight alpha, not premultiplied: the blend state above is
+                 // `SrcAlpha OneMinusSrcAlpha`, and

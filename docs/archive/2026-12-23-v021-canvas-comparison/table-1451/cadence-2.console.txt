@@ -1,0 +1,23 @@
+hash-ok 601d6fd67190a6d17c70c713d7fe8517015f454cc8d4b0a100decf37e8a470db head e64fdd0 2026-12-23 21:21:32
+== c2 transition [showcase] pulse: every 0.5 s state 21:21:46 thermal=0  USB powered: false  level: 100  temperature: 253 
+  transition surfaces painter | 37 (29.6 %) | averageFPS = 62.500
+  transition surfaces canvas | 26 (20.8 %) | averageFPS = 62.500
+  transition surfaces none | 12 (9.6 %) | averageFPS = 62.500
+  transition typography painter | 34 (27.2 %) | averageFPS = 62.494
+  transition typography canvas | 1 (0.8 %) | averageFPS = 62.494
+  transition typography none | 5 (4.0 %) | averageFPS = 62.500
+  transition layout painter | 33 (26.4 %) | averageFPS = 62.500
+  transition layout canvas | 0 (0.0 %) | averageFPS = 62.500
+  transition layout none | 11 (8.7 %) | averageFPS = 62.500
+== c2 rest [showcase] pulse: off state 21:24:44 thermal=0  USB powered: false  level: 100  temperature: 254 
+  rest surfaces painter | 34 (27.0 %) | averageFPS = 62.500
+  rest surfaces canvas | 4 (3.2 %) | averageFPS = 62.494
+  rest surfaces none | 8 (6.3 %) | averageFPS = 62.494
+  rest typography painter | 29 (23.0 %) | averageFPS = 62.494
+  rest typography canvas | 4 (3.2 %) | averageFPS = 62.487
+  rest typography none | 12 (9.6 %) | averageFPS = 62.500
+  rest layout painter | 38 (30.2 %) | averageFPS = 62.487
+  rest layout canvas | 3 (2.4 %) | averageFPS = 62.500
+  rest layout none | 10 (7.9 %) | averageFPS = 62.500
+hash-ok 601d6fd67190a6d17c70c713d7fe8517015f454cc8d4b0a100decf37e8a470db head e64fdd0 2026-12-23 21:27:27
+CADENCE 2 DONE

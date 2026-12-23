@@ -1,0 +1,15 @@
+12-30 10:02:59.352 13040 13059 W Unity   : [showcase] thread cost counters this player cannot record: Render Thread, Canvas.SendWillRenderCanvases, Canvas.BuildBatch, GC Allocated In Frame
+[showcase] entries: 6 (3 scene(s), 3 document(s))
+[showcase] drawable: 2340x1080 px, document framing 400
+[showcase] graphics: Vulkan, Adreno (TM) 620, Vulkan 1.1.0 [512.490.0 (0x801ea000)]
+[showcase] drew scene surfaces: 88 instance(s), rung RawBuffer, refused shadows: not drawn — this painter emits no shadow instance. backdrop blurs: not drawn, and not fixable by adding a pass — a backdrop reads what the painter itself composited, and this painter's target also holds the engine's scene. image fills: not drawn — no texture is uploaded from the payload. baked vector nodes: not drawn — their outline is a coverage field rather than the parametric rounded box shaded here. render-target groups: not composited — a translucent group's overlapping children are drawn twice. 9 rect(s) affected, first at index 2. The document asked for these and this painter did not draw them.
+[showcase] frame cost — scene surfaces at 2340x1080 over 240 frames — tick 0.25 ms, draw mean 0.23 p50 0.20 p95 0.22 max 6.62 ms (2059.4 fps if unpaced)
+[showcase] thread cost — scene surfaces at 2340x1080 over 240 frames — main mean 16.66 p50 16.66 p95 17.40 max 19.78 ms, render mean — p50 — p95 — max — ms, canvas — ms, gc — B/frame
+[showcase] frame cost — scene surfaces at 2340x1080 over 240 frames — tick 0.25 ms, draw mean 0.20 p50 0.20 p95 0.22 max 0.30 ms (2211.8 fps if unpaced)
+[showcase] thread cost — scene surfaces at 2340x1080 over 240 frames — main mean 16.66 p50 16.67 p95 17.41 max 19.61 ms, render mean — p50 — p95 — max — ms, canvas — ms, gc — B/frame
+[showcase] drew scene typography: 393 instance(s), rung RawBuffer
+[showcase] frame cost — scene typography at 2340x1080 over 240 frames — tick 0.39 ms, draw mean 0.22 p50 0.21 p95 0.29 max 0.99 ms (1636.3 fps if unpaced)
+[showcase] thread cost — scene typography at 2340x1080 over 240 frames — main mean 16.66 p50 16.64 p95 17.75 max 19.54 ms, render mean — p50 — p95 — max — ms, canvas — ms, gc — B/frame
+[showcase] frame cost — scene typography at 2340x1080 over 240 frames — tick 0.40 ms, draw mean 0.22 p50 0.21 p95 0.29 max 0.41 ms (1599.7 fps if unpaced)
+[showcase] drew scene layout: 91 instance(s), rung RawBuffer
+[showcase] frame cost — scene layout at 2340x1080 over 240 frames — tick 0.24 ms, draw mean 0.20 p50 0.19 p95 0.26 max 0.83 ms (2278.2 fps if unpaced)

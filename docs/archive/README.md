@@ -12,11 +12,19 @@ See the `sdd-working-memory-lifecycle` rule and the `sdd-gardening` skill.
 This is the one systematic edit made to the files in this directory. Every
 absolute path into a developer's home directory has been replaced by
 `<worktrees>/`, so a `git worktree add` line reads `<worktrees>/wt-lane-h-gpu`
-rather than naming one machine. Nineteen files were affected, three of them
-predating v0.20.
+rather than naming one machine. Nineteen files were affected when the edit was
+made, on 2026-08-17, three of them predating v0.20. Files archived later follow
+the same rule, except in the two directories named further down.
 
 It is a departure from verbatim, recorded here because that is the contract.
 The substitution is mechanical.
+
+Two other placeholders exist, each where one name would have hidden a
+difference. `2026-09-05-unity-painter-beside-a-faithful-canvas-plan.md` names
+two directories in one command, so its primary checkout reads
+`<primary-checkout>` and only its worktree directory reads `<worktrees>/`. In
+`2026-12-23-v021-canvas-comparison/`, a path into the Android SDK reads
+`<android-sdk>/`.
 
 **A second departure, 2026-08-18.** One sentence in
 `2026-08-15-v020-wave2-lane-G-android-ffi.md` read `does not obviously fix #960`,
@@ -28,14 +36,18 @@ unchanged and nothing else in the file was touched. The v0.20 phase-end revision
 made the change and `docs/decisions/slices-are-planned-against-their-inflow.md`
 records the sweep that found it.
 
-**No file tracked in this repository names a developer's home directory.** The
-check is one command:
+**No file tracked in this repository should name a developer's home directory.
+Some do.** None did when this section was written, on 2026-08-17. Since then,
+build and attach logs archived as captured carry such paths, in
+`2026-08-17-v021-android-device-measurements/` and
+`2026-08-29-v021-device-phase2/`, and so does `.bootstrap.log` at the root of the
+repository. They are left as they are. The check is one command:
 
 ```sh
 git grep -nE '/Users/|/home/[a-z]' -- . ':!.github/workflows/ci.yml'
 ```
 
-What it should find is the CI runner's own path and nothing else:
+Outside those, what it should find is the CI runner's own path and nothing else:
 `/home/runner/` quoted inside `2026-07-12-atlas-pipeline-plan.md`, matching the
 copy in `ci.yml` that the exclusion skips — plus this section, which contains
 the pattern it is describing. Anything beyond those is a developer's machine
