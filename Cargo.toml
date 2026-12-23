@@ -204,10 +204,10 @@ cc = "1"
 #
 # Reproducibility measured rather than assumed, the way story #430 established
 # for astcenc: the same payloads compressed by aarch64-apple-darwin and
-# x86_64-apple-darwin builds of this exact zstd-sys produced byte-identical
+# x86_64-apple-darwin builds of zstd-sys 2.0.16 produced byte-identical
 # output at levels 3 and 19, for both an uncompressed-texel payload and an
-# incompressible block payload. `Cargo.lock` is what pins the version that
-# result belongs to.
+# incompressible block payload. `Cargo.lock` now pins zstd-sys 2.1.2, which
+# bundles the same zstd 1.5.7 C sources; the measurement was not repeated on it.
 zstd = { version = "0.13", default-features = false }
 # An independently written KTX2 parser. `dashpack` takes it as a
 # dev-dependency only: it reads back what dashpack's own writer emits, and
