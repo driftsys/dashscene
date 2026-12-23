@@ -4,9 +4,13 @@
              2026-09-06 by story #1444, which records under D2 the three rules
              its implementation reads differently and why, and by issue #1457,
              which closes D1's own instrument gap and updates its CPU clause to
-             say so. What is
-             accepted is the CRITERION, the rules for building the baseline it
-             is read against, and the instruments that read it — D1 to D3 below
+             say so; and 2026-12-23 by the owner's ruling of 2026-10-11, which
+             changes the GPU clauses of D1 and D3. How D1 takes that GPU
+             comparison was ruled on 2026-12-23 by the agent session the owner
+             delegated decisions to, and the owner has not reviewed those
+             rules. What is accepted is the
+             CRITERION, the rules for building the baseline it is read
+             against, and the instruments that read it — D1 to D3 below
              bind the ten stories of epic #1441. How the criterion is met is
              those stories' own. D4 carried the reading of R-T2 that story
              #1450's mechanism rests on until that story moved it beside the
@@ -26,7 +30,7 @@
              and the lean painter's own obligation stays the budget record's
     related  docs/decisions/the-gpu-frame-on-the-target-device-is-budgeted.md,
              whose D1 is a separate obligation that still binds and whose D2 is
-             the GPU instrument here;
+             the compositor's half of the GPU instruments here;
              docs/specification/03-target-hardware-rules.md — R-T2 through
              D4, which is the only rule this record reasons about; R-T4 and
              R-T5 bind the epic's later stories and are not restated here;
@@ -79,36 +83,80 @@ picture — stays out.
 ## Decision
 
 - **D1 — the criterion is parity on GPU and a win on CPU, per scene and per
-  state.** On the target device the budget record names — the Pixel 5 at
-  1080x2340 in the 60 Hz mode, at the drawable the player reports — for **each**
-  of the three showcase scenes, **at rest** (no transition in flight, the tick
-  reporting no advance) and **during a transition** (a spring from the scripted
-  pulse in flight — no showcase scene carries a variant transition, so no FLIP
-  track runs, which `corpus/showcase/src/layout.rs` records of the set), with
-  the same URP asset, the same camera and the same player:
+  state.** On the target device the budget record names — the Pixel 5, a
+  1080x2340 panel in the 60 Hz mode, read in landscape at the 2340x1080 drawable
+  the player reports — for **each** of the three showcase scenes, **at rest**
+  (no transition in flight, the tick reporting no advance) and **during a
+  transition** (a spring from the scripted pulse in flight — no showcase scene
+  carries a variant transition, so no FLIP track runs, which
+  `corpus/showcase/src/layout.rs` records of the set), with the same URP asset,
+  the same camera and the same player:
 
-  - **GPU, required.** The Unity painter's `frameReady` cadence mean shall be
-    **at or below** the faithful Canvas's for the same scene in the same state.
-    No tolerance above. **Met when** both readings are taken by the budget
-    record's D2 procedure —
+  - **GPU, required.** The Unity painter's GPU mean shall be **at or below** the
+    faithful Canvas's for the same scene in the same state. No tolerance above.
+    **Which mean is compared was amended 2026-12-23, by the owner's ruling of
+    2026-10-11 (issue #1488)**: where both renderers present at the panel rate
+    for that scene and state, it is the `gpuFrameTime` mean of D3's instrument;
+    where at least one misses the panel rate, it is the `frameReady` cadence
+    mean, which is recorded in both cases. The pacer caps the cadence at the
+    refresh period, so it cannot rank two renderers that both fit in one frame:
+    on 2026-10-11 the painter's `frameReady` cadence mean was 16.63-16.84 ms on
+    all three scenes, while a scratch `gpuFrameTime` probe on 2026-10-12 read
+    zero on at most one frame in 61, held to ±0.1 ms within an arm and moved
+    with load (`driftsys/dashscene-v021-lanes/probe-1488/RESULTS.md` sections 2
+    and 6, outside this repository). The committed instrument's first device
+    reading is story #1451's. **Met when** both cadence readings are taken by
+    the budget record's D2 procedure —
     `measure/android/gpu-capture.sh <out>
     com.driftsys.dashscene.showcase`
     with `DS_GPU_WINDOW=10`, which bounds the `--timestats` window only; the
     cadence is the `frameReady` deltas of the one `--latency` dump the script
     takes after that window, which is the compositor's own ring rather than the
-    window. The entry is named by the player's own `[showcase] drew` line, both
-    readings come from one run of one player, and the painter's mean does not
-    exceed the Canvas's. **A dump of fewer than 100 frame rows is not a
-    reading**: `--latency` returns the refresh period and no rows on Android 15,
-    which `measure/android/gpu-capture.sh` reports and does not fail on, and an
-    empty set would satisfy every comparison here. The state is held for the
-    whole of each dump — the entry left untouched for the at-rest reading, the
-    pulse driven for the transition one — and the story that takes a reading
-    records the procedure it held it with beside the numbers, since a dump
-    spanning both states describes neither. Each scene and state is read on both
-    renderers in the same run, and the band that separates a difference from
-    run-to-run noise is story #1444's, calibrated on its first run and pinned; a
-    difference inside that band is not a result either way.
+    window. The entry is named by the player's own `[showcase] drew` line; where
+    the cadence is the comparison, each take is one run of one player holding
+    both renderers; and the painter's compared mean does not exceed the
+    Canvas's. **A dump of fewer than 100 frame rows is not a reading**:
+    `--latency` returns the refresh period and no rows on Android 15, which
+    `measure/android/gpu-capture.sh` reports and does not fail on, and an empty
+    set would satisfy every comparison here. The state is held for the whole of
+    each dump — the entry left untouched for the at-rest reading, the pulse
+    driven for the transition one — and the story that takes a reading records
+    the procedure it held it with beside the numbers, since a dump spanning both
+    states describes neither. Where the cadence is the comparison, the procedure
+    is taken at least twice, and the reading, the band and its verdicts are the
+    ones ruled below, with takes in place of rounds (ruled 2026-12-23, by the
+    session the next paragraph names).
+
+    **How the `gpuFrameTime` comparison is taken, ruled 2026-12-23** by the
+    agent session the owner delegated decisions to on 2026-12-23; the owner has
+    not reviewed these rules. A renderer presents at the panel rate for a scene
+    and state only if every round meets the "Met when" test of D1 in
+    `docs/decisions/the-gpu-frame-on-the-target-device-is-budgeted.md`; if any
+    round of either renderer misses it, the cadence is the comparison for that
+    scene and state. The painter, the Canvas and the floor are read from one
+    installed APK, its hash verified on the device, in launches interleaved
+    within one session: each round visits every renderer once, there are at
+    least two rounds, and a reading is the mean over the rounds. The display is
+    rotated at its physical size (`user_rotation 1`, auto-rotate off), and not
+    overridden with `wm size`; `DS_DISPLAY=rotate` is that setup in
+    `measure/android/unity-frame-cost.sh`, whose default is the override. The
+    two are different readings at one reported extent: on the Pixel 5 on
+    2026-12-23, one APK that logged 2340x1080 under both, painter at rest, two
+    interleaved rounds with two counted windows each per scene, read `gpu mean`
+    11.07-11.08 ms on `surfaces` and 7.49-7.50 ms on `typography` rotated, and
+    13.77-13.78 ms and 12.78-13.20 ms under the override
+    (`driftsys/dashscene-v021-lanes/probe-1502-readback/`, outside this
+    repository). The cause is not established. The landscape readings of
+    2026-10-12 were taken rotated. A per-round mean is the mean of the
+    `gpu mean` values of at least three consecutive windows, not counting the
+    first window after the launch, an entry change or a renderer change; a round
+    in which no window has a frame count above zero is not a reading. The band
+    for a scene and state is the larger of the two renderers' round-to-round
+    spreads, maximum minus minimum of the per-round means. A painter mean at or
+    below the Canvas's meets the clause; one above it by more than the band
+    fails it; one above it by the band or less is not a result either way, and
+    the table says so. The band decides whether a difference was measured, not
+    how large a difference is allowed.
   - **GPU, target.** Below the Canvas's, by an amount whose upper bound is the
     scene's occluded fraction, which story #1450's occlusion pass removes. **Met
     when** the shaded-area instrument of issue #1296 counts the reduction with
@@ -248,7 +296,13 @@ picture — stays out.
   sample file so it does not collide with
   `Samples~/Showcase/DashsceneShowcase.cs`.
 
-  - **GPU** stays on the budget record's D2 and gains nothing:
+  - **GPU** gains one instrument, amended 2026-12-23 with D1:
+    `Runtime/Engine/DashsceneGpuTime.cs` reads `gpuFrameTime` from Unity's
+    `FrameTimingManager` on every frame, drawn or not, and the baseline sample,
+    which runs only under `-renderer`, logs it per 240 frames, unless
+    `-no-gpu-time` is given or the player is a release player built without
+    frame timing stats. `measure/android/unity-frame-cost.sh` tabulates it as
+    `unity-gpu.md`. The presented rate stays on the budget record's D2:
     `dumpsys SurfaceFlinger --timestats` over its window for the rate, and
     `--latency`'s `frameReady` cadence for the frame, both taken by
     `measure/android/gpu-capture.sh` with the showcase package named.
@@ -333,9 +387,9 @@ picture — stays out.
   2026-09-05, which `docs/roadmap.md` records; that gating status, not this
   record, is what holds the slice open until the criterion is met.
 - **The budget record's D1 remains a separate obligation**, and meeting D1 here
-  does not meet it. Every reading a story takes under D3 serves both records, so
-  a story reports its scene against both; issues #1412 and #1413 keep the
-  obligations the budget record gave them.
+  does not meet it. Every compositor reading a story takes under D3 serves both
+  records, so a story reports its scene against both; issues #1412 and #1413
+  keep the obligations the budget record gave them.
 - **Issue #549 stands.** This record names one device, one extent and one
   display mode, exactly as the budget record does. A reading on another device
   or another display class is a new row, and no display geometry is pinned by
@@ -375,6 +429,20 @@ picture — stays out.
   stays a possible further step under story #1412's own experiment.
 - **Reducing resolution or render scale.** The budget record already rejects it
   as a route; it stays a diagnostic.
+- **Raising the URP render scale until the renderers leave the panel rate**, so
+  that the cadence ranks them (2026-12-23 amendment, as are the four below).
+  Refused by the owner on the ground that a screen-space-overlay Canvas ignores
+  render scale, which breaks rule 1 of D2; the baseline as built uses
+  `RenderMode.ScreenSpaceCamera`, so that ground does not describe it.
+- **Heavier variants of the scenes**, for the same purpose. Refused: D1 makes
+  another scene a new row, not a reading of the existing one.
+- **Recording "met at the panel rate, unranked".** Kept only as the fallback had
+  `gpuFrameTime` failed its device check, which it passed on 2026-10-12.
+- **Publishing `cpuFrameTime` beside `gpuFrameTime`.** Refused: the same probe
+  read 16.67 ms on every arm, which is the paced frame and not work.
+- **Counting drawn frames in the GPU-time window, as the thread-cost line
+  does.** Refused: a settled scene draws no frames, so the window would never
+  close at rest, which is one of the two states D1 requires.
 - **The cheapest possible Canvas as the baseline.** Refused as the criterion:
   flat `Image`s and legacy `Text` are not the same picture. It may still be read
   once as a floor, and no story here does so.

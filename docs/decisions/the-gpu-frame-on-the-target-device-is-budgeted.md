@@ -67,17 +67,19 @@ The owner's ruling on that measurement, 2026-09-04, was to halve the GPU frame.
   window the 31 ms baseline was read over — gives the rate D1 is met by, with
   the display mode pinned by its `displayRefreshRate` line; and `--latency`'s
   `frameReady` cadence gives the GPU frame itself, which is how the 31 ms was
-  read and the only way to see a frame that shortens without crossing a vsync —
-  a frame anywhere between 16.7 and 33.3 ms presents at the same rate, so a
-  story's progress short of D1 is read from the cadence, not the rate. The entry
-  is named by the player's own `[showcase] drew` logcat line; a plain launch
-  opens entry 0, `surfaces`, and no intent extra selects it.
-  `measure/android/gpu-capture.sh <out> com.driftsys.dashscene.showcase` with
-  `DS_GPU_WINDOW=10` takes both dumps; its package parameter defaults to the
-  lean painter's demo and must be given. Neither painter's per-frame report is
-  an instrument: the Unity host's `fps if unpaced` is the inverse of tick plus
-  draw and excludes the GPU; the lean painter's `Sample::fps_if_unpaced` is the
-  inverse of tick plus paint plus submit, and its submit term includes the
+  read and the only one of the two that shows a frame that shortens without
+  crossing a vsync (for the Unity painter, the `gpuFrameTime` line that D3 of
+  `docs/decisions/the-unity-painter-is-measured-against-a-faithful-canvas.md`
+  defines shows it as well) — a frame anywhere between 16.7 and 33.3 ms presents
+  at the same rate, so a story's progress short of D1 is read from the cadence,
+  not the rate. The entry is named by the player's own `[showcase] drew` logcat
+  line; a plain launch opens entry 0, `surfaces`, and no intent extra selects
+  it. `measure/android/gpu-capture.sh <out> com.driftsys.dashscene.showcase`
+  with `DS_GPU_WINDOW=10` takes both dumps; its package parameter defaults to
+  the lean painter's demo and must be given. Neither painter's per-frame report
+  is an instrument: the Unity host's `fps if unpaced` is the inverse of tick
+  plus draw and excludes the GPU; the lean painter's `Sample::fps_if_unpaced` is
+  the inverse of tick plus paint plus submit, and its submit term includes the
   swapchain acquire, so a vsync-paced loop times its own waiting as work. Both
   are headroom figures. A player capped by its own pacing reads the cap, not the
   GPU: issue #1408's two changes must be in place — the tree produces them since

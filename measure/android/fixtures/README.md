@@ -6,9 +6,9 @@ test that does not need one. `../unity-frame-table-test.sh` reads them and
 
 ## `unity-frame-cost.log`
 
-The Unity showcase player's two instrument lines and the device-side CPU
-sampler's, taken from the run recorded under "The thread-time line, and the URP
-floor" in `docs/design/android-toolchain.md`. It holds:
+The Unity showcase player's frame-cost and thread-cost lines and the device-side
+CPU sampler's, taken from the run recorded under "The thread-time line, and the
+URP floor" in `docs/design/android-toolchain.md`. It holds:
 
 - three `[showcase] frame cost` lines and three `[showcase] thread cost` lines,
   across two entries, so the row numbering per entry is exercised;
@@ -58,6 +58,27 @@ records above; `entry 3`'s opens **after** the second one, so its window has a
 `before` reading and no `within` one — `cpu_over` returns `None` for it, and the
 row must print `—` rather than a number extrapolated past the sampler's last
 reading.
+
+## `unity-gpu-time.log`
+
+Constructed, because it was written before any player had logged the
+`[showcase] gpu time` line on a device. The line shape is
+`GpuTimeSample.Line()`'s, and the text of the `scene surfaces` line at 1080x2340
+is the one `unity/ffi-check` expects from it. It holds:
+
+- a line at 2340x1080 before the `dashscene-window: entry 1 start` marker, which
+  must not become a row: its window closed before the sweep began to measure
+  entry 1. Its extent differs so that the tests can tell it from the rows;
+- the `scene surfaces` line at 1080x2340, with a reading on every frame, after
+  `[showcase] renderer: canvas`;
+- a line with no reading in the window, so its four statistics are em dashes,
+  after `[showcase] renderer: painter`;
+- a line cut after `ms,`, which must appear under `Unreadable` and must not
+  become a row.
+
+`unity-frame-cost-test.sh` appends the four gpu-time lines to `baseline.log`,
+the capture its stub `adb` replays for a player launched under `-renderer`. The
+capture for a player launched without it has none.
 
 ## `unity-frame-cost-entry-{1,2,3}-sf-timestats.txt`
 
@@ -159,13 +180,15 @@ dropped.
 
 ```sh
 cd "$(git rev-parse --show-toplevel)"
-for kind in unity-frames unity-threads; do
+for kind in unity-frames unity-threads unity-gpu; do
+  log=unity-frame-cost.log
+  [ "${kind}" = unity-gpu ] && log=unity-gpu-time.log
   ./measure/android/frame-table.py \
     --source unity-showcase \
     --table "${kind}" \
     --describe "the fixture capture" \
     --clk-tck 100 \
-    measure/android/fixtures/unity-frame-cost.log \
+    "measure/android/fixtures/${log}" \
     > "measure/android/fixtures/${kind}.expected.md"
 done
 ./measure/android/frame-table.py \

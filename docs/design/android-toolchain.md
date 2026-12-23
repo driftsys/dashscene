@@ -563,9 +563,9 @@ no `su`:
   against about 75 000 `sched_switch`.
 - `/sys/class/kgsl` is **refused to the `shell` user**.
 
-Timestamp queries are what remains, and they sit inside the painter rather than
-beside it — which is why the `gpu-timing` feature exists rather than a second
-Perfetto configuration.
+Timestamp queries are what remains for the lean painter, and they sit inside the
+painter rather than beside it — which is why the `gpu-timing` feature exists
+rather than a second Perfetto configuration.
 
 **What this excludes: the swapchain.** The probe is offscreen and windowless, so
 no image acquire and no present fall inside the timestamps. That is the point of
@@ -1660,7 +1660,8 @@ line quoted above.
 a `sed` of its own. `frame-table.py` is the one parser for every instrument line
 this apparatus reads, and the sweep script hands it the captures and gets
 `unity-frames.md` and `unity-threads.md` back — and, since issue #1457 below,
-`unity-cpu.md` as a third. Three consequences worth naming:
+`unity-cpu.md`, and since story #1451 `unity-gpu.md`, for a player launched
+under `-renderer` without `-no-gpu-time`. Three consequences worth naming:
 
 - the captures are now `adb logcat -v epoch`, which is the only format that
   parser reads. Captures taken before this story are in logcat's default
@@ -1672,6 +1673,31 @@ this apparatus reads, and the sweep script hands it the captures and gets
 - the dwell is 20 s rather than 14, because the thread-time line needs 300 drawn
   frames — 60 warm-up discarded at every entry change plus a 240-frame window —
   where the frame-cost line needs 240.
+
+Since story #1451, `DS_DISPLAY` chooses how the sweep reaches landscape, and
+every table's `display` line names the choice. The default, `wm-size`, is what
+the script did before the choice existed. `rotate` clears any override once,
+before the first sweep, and sets auto-rotate off and `user_rotation 1` before
+each launch. It refuses a sweep whose reported extent is not landscape, and one
+that reports no extent, such as a run at rest with `-no-gpu-time`, which logs
+none of the lines the script reads the extent from. `wm-size` refuses neither.
+Before it sets the rotation, `rotate` waits two seconds after stopping the
+player: the launcher's reset of `user_rotation` to 0 comes after the stop
+returns, and overwrote a value set at once, so sweep B drew in portrait in all
+three two-sweep runs taken without the wait on 2026-12-23. The setting did turn
+the player when it was set before the launch, where the lifecycle section below
+records it moving nothing on 2026-08-29. The `rotate` and `wm-size` setups do
+not give one GPU time at one reported extent: the measured difference, and the
+ruling that the GPU comparison is taken rotated, are in D1 of
+[`../decisions/the-unity-painter-is-measured-against-a-faithful-canvas.md`](../decisions/the-unity-painter-is-measured-against-a-faithful-canvas.md).
+
+Since story #1451, `unity/demo/DemoBuild.cs` builds every Unity demo player for
+Android with frame timing statistics enabled
+(`PlayerSettings.enableFrameTimingStats`). That player's rows already in this
+file were taken without the setting. Unity documents that `FrameTimingManager`
+is always active in a development player, so it was active for story #1447's
+rows, which are the `BuildOptions.Development` ones, and not for the others,
+which are `BuildOptions.None`.
 
 `measure/android/unity-frame-table-test.sh` holds the parser to a committed
 capture cut out of this run, and `just harness-tests` runs it. It found a defect
@@ -1685,22 +1711,24 @@ Issue #1457, closing the gap D1 names in
 [`../decisions/the-unity-painter-is-measured-against-a-faithful-canvas.md`](../decisions/the-unity-painter-is-measured-against-a-faithful-canvas.md):
 before it, no instrument reported process CPU per presented frame. The CPU
 sampler's `utime + stime` divided by the **compositor's** frame count over the
-same window is now `unity-cpu.md`, the third table `unity-frame-cost.sh` writes,
-beside `unity-frames.md` and `unity-threads.md` — or alone, for a run held at
-rest with `-pulse 0`, where neither of the other two lines closes. "The same
-window" is approximate in two ways. The CPU figure is taken over the sampler's
-readings at or before the window's start and at or before its end (`cpu_over`),
-not over the window's own seconds, and `cpu ms per presented frame` is that
-percentage times `window s`. On 16 of the 17 rows below that have a CPU figure,
-the pair's span is within 2.5 % of the window's seconds. C5 is the exception:
-its last sampler reading is 3.1 s before its end marker, so its CPU figure is
-over a 20.2 s pair inside a 23.1 s window. The compositor window runs from a
-`-clear` to a `-dump`, and is longer than the marker window by about three
-`adb shell` round trips: it opens before `keyevent 93` and the start marker, so
-its first frames still show the previous entry, and it closes at the `-dump`
-after the end marker. That difference is not measured. This is the instrument,
-not yet the comparison D1 asks for: story #1451 is what reads this criterion
-against the Canvas painter and closes epic #1441.
+same window is now `unity-cpu.md`, which `unity-frame-cost.sh` writes beside
+`unity-frames.md` and `unity-threads.md`. A run held at rest with `-pulse 0`
+closes neither of those two lines, so it writes only `unity-cpu.md` and, without
+`-no-gpu-time`, `unity-gpu.md`; with that flag, `DS_DISPLAY=rotate` refuses it.
+"The same window" is approximate in two ways. The CPU figure is taken over the
+sampler's readings at or before the window's start and at or before its end
+(`cpu_over`), not over the window's own seconds, and
+`cpu ms per presented frame` is that percentage times `window s`. On 16 of the
+17 rows below that have a CPU figure, the pair's span is within 2.5 % of the
+window's seconds. C5 is the exception: its last sampler reading is 3.1 s before
+its end marker, so its CPU figure is over a 20.2 s pair inside a 23.1 s window.
+The compositor window runs from a `-clear` to a `-dump`, and is longer than the
+marker window by about three `adb shell` round trips: it opens before
+`keyevent 93` and the start marker, so its first frames still show the previous
+entry, and it closes at the `-dump` after the end marker. That difference is not
+measured. This is the instrument, not yet the comparison D1 asks for: story
+#1451 is what reads this criterion against the Canvas painter and closes epic
+#1441.
 
 **The window covers the entry's dwell**, one compositor clear-and-dump per entry
 per sweep rather than one per sweep, and is longer than the dwell by the round

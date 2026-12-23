@@ -4700,7 +4700,7 @@ harness-tests:
     # by which time the marker has been written. Synthetic markers are the only
     # way to reach them.
     ./measure/android/frame-table-test.py
-    # And the same parser's three Unity tables (story #1443), whose lines were
+    # And the same parser's four Unity tables (story #1443), whose lines were
     # reshaped by a `sed` inside `unity-frame-cost.sh` that no gate could reach:
     # that script needs a device with a Unity player installed on it.
     ./measure/android/unity-frame-table-test.sh
@@ -5183,12 +5183,13 @@ gpu-timing-lint:
 # GPU execution time on the attached device, from its own timestamps (epic
 # #1107).
 #
-# **The only route to a GPU number on a retail Android device**, established by
-# eliminating the others on a Pixel 5: `perfetto --query` registers no
-# `gpu.counters`, the `kgsl` and `dma_fence` ftrace tracepoints exist and will
-# not enable under `traced_probes` — a 20 s trace with the painter drawing
-# recorded zero of them against 75 000 `sched_switch` — and `/sys/class/kgsl` is
-# refused to `shell` with no `su`. Timestamp queries are what is left.
+# **The only route to the lean painter's GPU time on a retail Android device**,
+# established by eliminating the others on a Pixel 5: `perfetto --query`
+# registers no `gpu.counters`, the `kgsl` and `dma_fence` ftrace tracepoints
+# exist and will not enable under `traced_probes` — a 20 s trace with the
+# painter drawing recorded zero of them against 75 000 `sched_switch` — and
+# `/sys/class/kgsl` is refused to `shell` with no `su`. Timestamp queries are
+# what is left.
 #
 # **`--features gpu-timing`, which is off everywhere else.** It adds two feature
 # bits to the device request — `TIMESTAMP_QUERY` and

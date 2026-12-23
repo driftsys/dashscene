@@ -455,6 +455,18 @@ public static class DemoBuild
                 + "after being set, issue #1408.");
         }
 
+        // Frame timing stats on: without them `FrameTimingManager` reports no
+        // timing in a release player, and the showcase's GPU-time line is
+        // disarmed (`Runtime/Engine/DashsceneGpuTime.cs`). Read back as the
+        // setting above is, with the same limit.
+        PlayerSettings.enableFrameTimingStats = true;
+        if (!PlayerSettings.enableFrameTimingStats)
+        {
+            failures.Add(
+                "PlayerSettings.enableFrameTimingStats did not read back true "
+                + "after being set, story #1451.");
+        }
+
         // **Read from the environment rather than written here**, for
         // `AndroidProbeBuild`'s reason: the justfile's `ANDROID_API` is the one
         // copy of the floor, and every Android target — the shipped
@@ -496,6 +508,7 @@ public static class DemoBuild
         Debug.Log(
             $"[demo-build] android: IL2CPP, ARM64 exactly, minSdk {floor}, autorotation on, "
             + $"optimized frame pacing {(PlayerSettings.Android.optimizedFramePacing ? "on" : "off")}, "
+            + $"frame timing stats {(PlayerSettings.enableFrameTimingStats ? "on" : "off")}, "
             + $"graphics {string.Join(",", PlayerSettings.GetGraphicsAPIs(BuildTarget.Android))}, "
             + $"id {ApplicationId}");
     }

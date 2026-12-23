@@ -14,7 +14,7 @@ rather than preferred: the CPU attribution below joins two line kinds by time,
 and `-v time` gives no year, so two captures either side of midnight cannot be
 ordered. `measure/android/frame-capture.sh` passes it.
 
-Six line kinds are read and everything else is ignored:
+Eight line kinds are read and everything else is ignored:
 
     <epoch> <pid> <tid> I dashscene: <scene> over <n> frames — tick ...
     <epoch> <pid> <tid> I Unity   : [showcase] frame cost — <entry> at WxH ...
@@ -22,6 +22,8 @@ Six line kinds are read and everything else is ignored:
     <epoch> <pid> <tid> I dashscene: attached a WxH surface
     <epoch> <pid> <tid> I dashscene-cpu: <the /proc/<pid>/stat line>
     <epoch> <pid> <tid> I dashscene-window: entry <n> start|end pid=<pid>
+    <epoch> <pid> <tid> I Unity   : [showcase] gpu time — <entry> at WxH ...
+    <epoch> <pid> <tid> I Unity   : [showcase] renderer: <name>
 
 The first is `Sample::line()`, the lean host's. The next two are the Unity
 showcase player's, from `DashsceneFrameCost.Line()` and
@@ -40,7 +42,12 @@ it. The sixth brackets one compositor window per entry per sweep (issue
 --timestats -clear`/`-dump` pair, states the same pid the CPU line's stat text
 does rather than a sweep letter, and `--table unity-cpu` joins the dump's own
 `totalFrames` for the package's layer, passed with `--timestats`, to the
-sampler readings this window brackets.
+sampler readings this window brackets. The seventh is `GpuTimeSample.Line()`,
+logged by the player under `-renderer`, and the eighth is the renderer that
+player names at launch and at every change, which gives a GPU-time row its
+renderer. A GPU-time line logged before its process's first `entry 1 start`
+marker is left out, because its window closed before the sweep began to measure
+entry 1.
 
 ## What it does not do
 
@@ -57,13 +64,15 @@ the reader drops what they judge to be warm-up.
 
 ## Which table
 
-`--table` selects the kind, because the four carry different columns and a
+`--table` selects the kind, because the five carry different columns and a
 table that reported a Unity line under `paint`/`submit` headings would be
 labelling a quantity with another instrument's word. `lean` is the default and
 is what `frame-capture.sh` asks for; `unity-frames`, `unity-threads` and
-`unity-cpu` are the three `unity-frame-cost.sh` writes from one set of
-captures (only the last, for a run held at rest) — the last needs `--timestats` as well, since its rows join the
-captures to files `frame-table.py` does not read as logcat.
+`unity-cpu` are three that `unity-frame-cost.sh` writes from one set of
+captures — the last needs `--timestats` as well, since its rows join the
+captures to files `frame-table.py` does not read as logcat. `unity-gpu` is the
+fourth, for a player launched under `-renderer` without `-no-gpu-time`. A run
+held at rest writes only `unity-cpu` and, where it is due, `unity-gpu`.
 
 ## Unreadable lines
 
@@ -205,7 +214,24 @@ SAMPLE_UNITY_THREAD = re.compile(
     r"canvas (?P<canvas>[\d.]+|—) ms, gc (?P<gc>\d+|—) B/frame\s*$"
 )
 
-# What makes a line one of the three MARKED kinds at all, for the unreadable
+# `GpuTimeSample.Line()`. The four statistics are em dashes where no frame of
+# the window had a reading. The anchor cannot see an `unread` count cut between
+# two digits, so `read` also checks the two counts against `GPU_SAMPLE`.
+SAMPLE_UNITY_GPU = re.compile(
+    UNITY_PREFIX
+    + r"\[showcase\] gpu time — "
+    + UNITY_HEAD
+    + r"gpu mean (?P<mean>[\d.]+|—) p50 (?P<p50>[\d.]+|—) "
+    r"p95 (?P<p95>[\d.]+|—) max (?P<max>[\d.]+|—) ms, "
+    r"unread (?P<unread>\d+)\s*$"
+)
+
+# The renderer `DashsceneCanvasBaseline` draws with from this line on, logged at
+# launch and at every change. The name is matched loosely, so that a cut one
+# ends the previous renderer's rows rather than leaving them running.
+RENDERER = re.compile(UNITY_PREFIX + r"\[showcase\] renderer:\s*(?P<name>.*?)\s*$")
+
+# What makes a line one of the four MARKED kinds at all, for the unreadable
 # report. The attach and CPU records carry no marker here: neither is an
 # instrument line, and a truncated one costs a reading rather than a row.
 #
@@ -218,6 +244,7 @@ MARKERS = {
     "lean": re.compile(r"^\s*\d+\.\d+\s+\d+\s+\d+\s+I\s+dashscene:\s+\S+ over \d+ frames"),
     "unity-frames": re.compile(UNITY_PREFIX + r"\[showcase\] frame cost — "),
     "unity-threads": re.compile(UNITY_PREFIX + r"\[showcase\] thread cost — "),
+    "unity-gpu": re.compile(UNITY_PREFIX + r"\[showcase\] gpu time — "),
 }
 
 # The extent the painter drew at, logged by `machine.rs` on every successful
@@ -284,6 +311,13 @@ DEFAULT_PACKAGE = "com.driftsys.dashscene.showcase"
 # drifts in one of them; that test is what makes it drift in neither.
 THREAD_SAMPLE = 240
 
+# How many frames one GPU-time window covers, read and unread together, and the
+# names the player gives its renderers. Both are held to
+# `GpuTimeAccumulator.Sample` and `DashsceneCanvasBaseline.Name` by
+# `unity/package-gate/tests/gpu_time_instrument.rs`.
+GPU_SAMPLE = 240
+RENDERERS = ("painter", "canvas", "none")
+
 # `getconf CLK_TCK`, measured at 100 on the API 35 emulator and fixed at 100 on
 # every Linux ABI Android ships. Passed in rather than assumed, and this is only
 # the default.
@@ -325,13 +359,14 @@ def stat_jiffies(stat):
 class Capture:
     """Everything read out of one set of logcat files.
 
-    One object rather than a widening tuple: the three sample kinds are read by
-    one pass, joined to one CPU series and reported by three emitters, and a
-    six-element return would have to be unpacked correctly at every call site.
+    One object rather than a widening tuple: the four sample kinds are read by
+    one pass, joined to one CPU series and reported by four emitters, and a
+    seven-element return would have to be unpacked correctly at every call site.
     """
 
     def __init__(self):
-        # Per kind, in time order: "lean", "unity-frames", "unity-threads".
+        # Per kind, in time order: "lean", "unity-frames", "unity-threads",
+        # "unity-gpu".
         self.samples = {kind: [] for kind in MARKERS}
         # Per kind, the lines that carried the marker and did not parse.
         self.unreadable = {kind: [] for kind in MARKERS}
@@ -345,21 +380,27 @@ class Capture:
         # reason `WINDOW`'s own comment gives.
         self.windows = {}
         # sweep -> the set of pids its `dashscene-window` lines state, for a
-        # sweep with no instrument line to resolve its pid from.
+        # sweep with no frame-cost or thread-cost line to resolve its pid from.
         self.window_pids = {}
+        # pid -> time-ordered [(epoch, renderer)], None for a name not in
+        # `RENDERERS`.
+        self.renderers = {}
+        # How many "unity-gpu" lines `read` left out, whole or cut.
+        self.left_out = 0
 
 
 def read(paths):
     """Return a `Capture` over the given logcat captures.
 
-    **Six line kinds are read and everything else is ignored.** The three
+    **Eight line kinds are read and everything else is ignored.** The four
     instrument kinds are de-duplicated by (kind, pid, epoch) and the attach and
     CPU records by (pid, epoch), for the reason `keep` gives; the sixth, a
     `dashscene-window` boundary, is de-duplicated by keeping the first
     occurrence per (pid, entry, edge) rather than through a separate set —
-    see the `WINDOW` branch below.
+    see the `WINDOW` branch below. A repeated renderer record names the same
+    renderer at the same epoch, so it is kept.
 
-**Every kind is de-duplicated**, and `frame-capture.sh` passes
+**The samples are de-duplicated because** `frame-capture.sh` passes
     every `frames-<scene>.log` at once, so a line present in two captures would
     otherwise be counted twice. Without this, three drawn samples were
     reported as six, and the duplicated first row got a **negative** `wall s`:
@@ -427,6 +468,17 @@ def read(paths):
             if found:
                 keep(capture, "unity-threads", found.groupdict(), sweep, seen_samples)
                 continue
+            found = SAMPLE_UNITY_GPU.match(line)
+            if found and int(found["frames"]) + int(found["unread"]) == GPU_SAMPLE:
+                keep(capture, "unity-gpu", found.groupdict(), sweep, seen_samples)
+                continue
+            found = RENDERER.match(line)
+            if found:
+                name = found["name"] if found["name"] in RENDERERS else None
+                capture.renderers.setdefault(int(found["pid"]), []).append(
+                    (float(found["epoch"]), name)
+                )
+                continue
             # **Asked only after every pattern has been tried.** A line that
             # matched one of them is readable by definition; this is the branch
             # for one that carries a marker and nothing else matched.
@@ -489,6 +541,37 @@ def read(paths):
     # unobserved.
     for rows_of_kind in capture.samples.values():
         rows_of_kind.sort(key=lambda row: (row["epoch"], row["pid"]))
+    for events in capture.renderers.values():
+        events.sort(key=lambda event: event[0])
+    # A process with no marker keeps every line: nothing says which came first.
+    def before_the_sweep(pid, epoch):
+        start = capture.windows.get((pid, 1), {}).get("start")
+        return start is not None and epoch < start
+
+    def cut_before_the_sweep(line):
+        found = re.match(UNITY_PREFIX, line)
+        return before_the_sweep(int(found["pid"]), float(found["epoch"]))
+
+    whole, cut = capture.samples["unity-gpu"], capture.unreadable["unity-gpu"]
+    capture.samples["unity-gpu"] = [
+        row for row in whole if not before_the_sweep(row["pid"], row["epoch"])
+    ]
+    capture.unreadable["unity-gpu"] = [
+        (path, line) for path, line in cut if not cut_before_the_sweep(line)
+    ]
+    capture.left_out = (
+        len(whole) + len(cut)
+        - len(capture.samples["unity-gpu"]) - len(capture.unreadable["unity-gpu"])
+    )
+    for row in capture.samples["unity-gpu"]:
+        # **Strictly before.** A renderer change discards the open window, so a
+        # sample in the same millisecond closed before the change.
+        named = [
+            name
+            for epoch, name in capture.renderers.get(row["pid"], [])
+            if epoch < row["epoch"]
+        ]
+        row["renderer"] = named[-1] if named else None
     return capture
 
 
@@ -671,8 +754,7 @@ def unity_cpu_rows(capture, timestats_paths, clk_tck, package):
     per row, so `unity-frame-cost.sh` clears and dumps once per entry instead.
     A frame-cost row cannot be aligned to a compositor window on its own,
     which is why `unity-cpu` is a table of its own rather than a column
-    joined onto `unity-frames.md`: the fourth `--table` this parser prints,
-    after `lean`, `unity-frames` and `unity-threads`.
+    joined onto `unity-frames.md`.
 
     Returns `(rows, unreadable)`; `unreadable` holds `(path, reason)` for a
     dump `read_timestats` could not find the package's layer in, or whose name
@@ -722,7 +804,7 @@ def unity_cpu_rows(capture, timestats_paths, clk_tck, package):
         if len(ranked) > 1 and ranked[0][1] == ranked[1][1]:
             continue
         sweep_pid[sweep] = ranked[0][0]
-    # **A sweep held at rest (`-pulse 0`) closes no instrument line**, since
+    # **A sweep held at rest (`-pulse 0`) closes no frame-cost or thread-cost line**, since
     # the player skips drawing a settled scene, so its pid comes from its own
     # window markers instead — and only when they state exactly one, for the
     # tie rule's reason. A sweep that has samples keeps the mode above.
@@ -897,6 +979,14 @@ UNITY_CPU_SOURCE = (
     "nothing averaged across sweeps. The engine floor is in every figure here, "
     "so the renderer's share is the difference from the empty entry's row and "
     "not the row itself. Name the device beside this table when it is recorded."
+)
+
+
+UNITY_GPU_SOURCE = (
+    "Device result, from the Unity showcase player — "
+    "`measure/android/unity-frame-cost.sh`, one row per reported sample and "
+    "nothing averaged across sweeps. Name the device beside this table when it "
+    "is recorded."
 )
 
 
@@ -1262,6 +1352,75 @@ def emit_unity_threads(table, source, describe, clk_tck, unreadable, out):
     unreadable_report(unreadable, "unity-threads", out)
 
 
+def emit_unity_gpu(table, source, describe, clk_tck, unreadable, out):
+    """The Unity showcase player's GPU-time table (story #1451).
+
+    It has no CPU column, so `clk_tck` is unused: `EMITTERS` calls every
+    emitter with one argument list.
+    """
+    print(f"# Unity GPU time — {describe}" if describe else "# Unity GPU time", file=out)
+    print(file=out)
+    # Not `SOURCES[source]` for the Unity player: that lead-in describes the
+    # frame-cost and thread-cost instruments.
+    print(UNITY_GPU_SOURCE if source == "unity-showcase" else SOURCES[source], file=out)
+    print(file=out)
+    print(
+        "`gpuFrameTime` of Unity's `FrameTimingManager`: the GPU's own time for "
+        "a frame, which the pacer does not cap. It covers the whole Unity frame, "
+        "so every row includes what the player draws under `-renderer none`: the "
+        "camera and the clear. "
+        "`unity/com.driftsys.dashscene/Runtime/Engine/DashsceneGpuTime.cs` "
+        "states how it is read.",
+        file=out,
+    )
+    print(file=out)
+    extent_summary(table, out)
+    print(file=out)
+    print(
+        f"One row per window of {GPU_SAMPLE} frames, drawn or not, so a scene at "
+        "rest has rows. `frames` counts the frames with a reading above zero and "
+        "`unread` the rest; `mean`, `p50`, `p95` and `max` are in milliseconds "
+        "over `frames` alone, and each is `—` where no frame had a reading. A "
+        "change of entry, extent or renderer discards the open window. No "
+        "warm-up is discarded, and a timing arrives some frames after the frame "
+        "it describes, so the first row after such a change can include readings "
+        "of what was shown before it.",
+        file=out,
+    )
+    print(file=out)
+    print(
+        "A line logged before its process's `dashscene-window: entry 1 start` "
+        "marker is not a row and is not under Unreadable: its window closed "
+        "before the sweep began to measure entry 1.",
+        file=out,
+    )
+    print(file=out)
+    print(
+        "`renderer` is the name in the last `[showcase] renderer:` line the same "
+        "process logged before the row, and `—` where the capture holds none or "
+        "that line does not name a renderer.",
+        file=out,
+    )
+    print(file=out)
+    print(
+        "| sweep | entry | renderer | extent | frames | mean | p50 | p95 | max "
+        "| unread |",
+        file=out,
+    )
+    print(
+        "| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |",
+        file=out,
+    )
+    for row in table:
+        print(
+            f"| {row['sweep']} | {row['scene']} | {row['renderer'] or '—'} "
+            f"| {extent_cell(row['extents'])} | {row['frames']} | {row['mean']} "
+            f"| {row['p50']} | {row['p95']} | {row['max']} | {row['unread']} |",
+            file=out,
+        )
+    unreadable_report(unreadable, "unity-gpu", out)
+
+
 def emit_unity_cpu(table, source, describe, clk_tck, unreadable, out):
     """The Unity showcase player's CPU-per-presented-frame table (issue #1457).
 
@@ -1296,8 +1455,7 @@ def emit_unity_cpu(table, source, describe, clk_tck, unreadable, out):
     )
     print(file=out)
     # Not `SOURCES[source]` for the Unity player: that lead-in says "one row
-    # per reported sample", which is the other two Unity tables and not this
-    # one.
+    # per reported sample", which is not this table.
     print(UNITY_CPU_SOURCE if source == "unity-showcase" else SOURCES[source], file=out)
     print(file=out)
     print(
@@ -1443,6 +1601,7 @@ EMITTERS = {
     "lean": emit,
     "unity-frames": emit_unity_frames,
     "unity-threads": emit_unity_threads,
+    "unity-gpu": emit_unity_gpu,
 }
 
 
@@ -1454,10 +1613,10 @@ def main(argv):
     # its own output whether it is describing an emulator, and a default would
     # be the one path that produces an unlabelled table.
     parser.add_argument("--source", required=True, choices=sorted(SOURCES))
-    # **Which instrument's table, with no widening of one to hold all three.**
+    # **Which instrument's table, with no widening of one to hold them all.**
     # A Unity `draw` printed under a `submit` heading would label a quantity
     # with a word that already names a different one, which is the rename
-    # `demo-android/src/timing.rs` records. `unity-cpu` is a fourth `--table` choice not
+    # `demo-android/src/timing.rs` records. `unity-cpu` is the one `--table` choice not
     # in `MARKERS`: its rows are a join over dump files and window lines, not
     # one more instrument marker.
     parser.add_argument(
@@ -1515,9 +1674,14 @@ def main(argv):
     if not samples:
         print(
             f"frame-table: no {args.table} sample in "
-            f"{', '.join(args.logcat)}. One line per 240 drawn frames is "
-            "expected, so a run that idled, drew nothing, or was captured for "
-            "less than a sample has none.",
+            f"{', '.join(args.logcat)}. "
+            + (
+                f"One line per {GPU_SAMPLE} frames is expected, drawn or not."
+                if args.table == "unity-gpu"
+                else "One line per 240 drawn frames is "
+                "expected, so a run that idled, drew nothing, or was captured for "
+                "less than a sample has none."
+            ),
             file=sys.stderr,
         )
         # **The lines that carried the marker, on the way out.** With no sample
@@ -1532,11 +1696,25 @@ def main(argv):
                 f"{unreadable[0][1]}",
                 file=sys.stderr,
             )
+        if args.table == "unity-gpu" and capture.left_out:
+            print(
+                f"frame-table: {capture.left_out} gpu-time line(s) were logged "
+                "before their process's entry 1 start marker and are left out.",
+                file=sys.stderr,
+            )
         if args.table == "lean":
             print(
                 "frame-table: check the capture for 'first frame' — if that is "
                 "absent the painter never drew, and on an emulator that is the "
                 "launch mode: restart it with `-gpu host` (issue #1158).",
+                file=sys.stderr,
+            )
+        elif args.table == "unity-gpu":
+            print(
+                "frame-table: check the capture for '[showcase] gpu time "
+                "disarmed', which gives the reason, and for '[showcase] "
+                "renderer:' — only a player launched under -renderer reports "
+                "this line.",
                 file=sys.stderr,
             )
         else:

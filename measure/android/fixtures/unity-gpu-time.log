@@ -1,0 +1,7 @@
+         1705482048.200 23903 23922 I Unity   : [showcase] renderer: canvas
+         1705482053.100 23903 23922 I Unity   : [showcase] gpu time — scene surfaces at 2340x1080 over 240 frames — gpu mean 3.33 p50 3.31 p95 3.40 max 3.90 ms, unread 0
+         1705482056.700 24201 24201 I dashscene-window: entry 1 start pid=23903
+         1705482061.100 23903 23922 I Unity   : [showcase] gpu time — scene surfaces at 1080x2340 over 240 frames — gpu mean 7.53 p50 7.56 p95 14.25 max 15.00 ms, unread 0
+         1705482062.000 23903 23922 I Unity   : [showcase] renderer: painter
+         1705482066.100 23903 23922 I Unity   : [showcase] gpu time — scene typography at 1080x2340 over 0 frames — gpu mean — p50 — p95 — max — ms, unread 240
+         1705482070.100 23903 23922 I Unity   : [showcase] gpu time — scene typography at 1080x2340 over 237 frames — gpu mean 6.21 p50 6.18 p95 6.90 max 8.42 ms, 
