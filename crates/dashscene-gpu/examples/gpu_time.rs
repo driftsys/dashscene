@@ -1,7 +1,7 @@
 //! What a frame costs the **GPU**, from the device's own timestamps.
 //!
-//! Every other number this project has about a frame is wall-clock on the CPU
-//! side. `demo-android`'s instrument times `paint` and `submit`; `submit` spans
+//! Every other number this project has about a lean-painter frame is wall-clock
+//! on the CPU side. `demo-android`'s instrument times `paint` and `submit`; `submit` spans
 //! the swapchain acquire and the buffer handoff, and a Perfetto trace of a
 //! Pixel 5 showed why that is not GPU time: of about 18 ms inside `present`,
 //! `QueueSubmit` — the call that hands work to the device — was **0.12 ms**, and
@@ -10,8 +10,9 @@
 //!
 //! # Why timestamps rather than counters
 //!
-//! On a retail Android device there is no other route, which was established by
-//! trying all of them on a Pixel 5 (Android 14, user build):
+//! On a retail Android device there is no other route to this painter's GPU
+//! time, which was established by trying all of them on a Pixel 5 (Android 14,
+//! user build):
 //!
 //! - `adb shell perfetto --query` registers **no `gpu.counters`** and no
 //!   `gpu.renderstages`. Qualcomm does not ship the Perfetto GPU producer there;

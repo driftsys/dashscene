@@ -161,6 +161,15 @@ namespace Driftsys.Dashscene.Samples
         private readonly DashsceneThreadCost _threadCost =
             new DashsceneThreadCost(Environment.GetCommandLineArgs());
 
+        /// The GPU-time instrument. Built in `Awake` and not here, because Unity
+        /// refuses many of its calls from a component's field initializer.
+        private DashsceneGpuTime _gpuTime;
+
+        /// The showing entry's [`Label`], composed once per entry: the GPU-time
+        /// push runs on settled frames too, and a judged run with
+        /// `-no-frame-cost` fails when a settled frame allocates.
+        private string _entryLabel;
+
         /// The one decision this loop makes per frame, shared with every other
         /// host loop in the package rather than written again here.
         private readonly SettleLoop _settle = new SettleLoop();
@@ -239,7 +248,10 @@ namespace Driftsys.Dashscene.Samples
             // disarms it. The flag disarms the thread-cost push beside it for the
             // same reason: `DashsceneThreadCost.Push` builds a key the same way,
             // so a run reading the allocation pin has to be a run with both
-            // instruments quiet.
+            // instruments quiet. The GPU-time instrument stays armed in that
+            // run and allocates only when its window closes, which no judged
+            // entry reaches: `JudgeFrames` is below `GpuTimeAccumulator.Sample`,
+            // and each new entry discards the window.
             _noFrameCost = Array.IndexOf(args, "-no-frame-cost") >= 0;
 
             // **Said once, at launch, rather than left as an absent line**, the
@@ -259,6 +271,13 @@ namespace Driftsys.Dashscene.Samples
                     "[showcase] thread cost counters this player cannot record: "
                     + _threadCost.UnrecordedCounters);
             }
+
+            _gpuTime = new DashsceneGpuTime(args);
+            if (!_gpuTime.Armed)
+            {
+                Debug.LogWarning($"[showcase] gpu time disarmed: {_gpuTime.Reason}");
+            }
+
             // **`-pulse <seconds>` holds one state for a whole reading.** D1 of
             // `docs/decisions/the-unity-painter-is-measured-against-a-faithful-canvas.md`
             // reads every scene at rest and during a transition, and a dump
@@ -339,6 +358,14 @@ namespace Driftsys.Dashscene.Samples
             ReadInput();
             AdvanceOnItsOwn();
             PulseIfShowingAScene();
+
+            // Above every return a frame with nothing to draw takes, so a
+            // settled scene and the empty floor are counted as a drawn frame is.
+            var gpu = _gpuTime.Push(_index, _entryLabel, Screen.width, Screen.height);
+            if (gpu != null)
+            {
+                Debug.Log($"[showcase] gpu time — {gpu.Line()}");
+            }
 
             // **The floor reports a drawn entry, having drawn nothing.** The
             // `cycle` action's bound is the player's own "all N entries drew"
@@ -603,6 +630,10 @@ namespace Driftsys.Dashscene.Samples
                     : _renderer == Renderer.Canvas ? Renderer.None : Renderer.Painter;
                 Debug.Log($"[showcase] renderer: {Name(next)}");
                 _renderer = next;
+
+                // `Push` discards its window on a change of entry or extent, and
+                // this change is neither.
+                _gpuTime.Reset();
                 Show(_index);
             }
             else if (Input.GetKeyDown(KeyCode.PageDown))
@@ -668,6 +699,7 @@ namespace Driftsys.Dashscene.Samples
         private void Show(int index)
         {
             _index = index;
+            _entryLabel = Label(index);
             _sinceSwitch = 0.0f;
             _sincePulse = 0.0f;
             _phase = 0;

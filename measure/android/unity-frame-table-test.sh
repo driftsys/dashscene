@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Exercises `frame-table.py`'s three Unity tables against a committed capture
+# Exercises `frame-table.py`'s four Unity tables against a committed capture
 # and constructed fixtures.
 # Needs no device, no editor, no SDK and no NDK.
 #
@@ -17,7 +17,8 @@
 # duplicated record, one constructed line and six `dashscene-window` markers
 # for three entries (issue #1457) — so this holds the parser to a capture, not to a
 # format string. `measure/android/fixtures/README.md` says what each of those
-# is for. The three expected tables beside it are diffed byte for byte.
+# is for. The expected tables beside it are diffed byte for byte.
+# `unity-gpu` has a constructed capture of its own, `unity-gpu-time.log`.
 #
 # **A diff alone is not enough**, and that is why the assertions below exist. A
 # golden regenerated from a broken parser is a golden that pins the break, so
@@ -52,7 +53,9 @@ fail() {
 DESCRIBE="the fixture capture"
 CLK_TCK=100
 
-for kind in unity-frames unity-threads; do
+for kind in unity-frames unity-threads unity-gpu; do
+    log="${capture}"
+    [ "${kind}" = unity-gpu ] && log="${fixtures}/unity-gpu-time.log"
     got="${work}/${kind}.md"
     expected="${fixtures}/${kind}.expected.md"
     if ! python3 "${here}/frame-table.py" \
@@ -60,9 +63,9 @@ for kind in unity-frames unity-threads; do
         --table "${kind}" \
         --describe "${DESCRIBE}" \
         --clk-tck "${CLK_TCK}" \
-        "${capture}" > "${got}"; then
-        fail "frame-table.py reported no ${kind} sample over the fixture, which"
-        fail "  holds three. Its own message is above."
+        "${log}" > "${got}"; then
+        fail "frame-table.py reported no ${kind} sample over ${log}, which"
+        fail "  holds at least two. Its own message is above."
         continue
     fi
     if ! diff -u "${expected}" "${got}"; then
@@ -75,7 +78,7 @@ done
 # `unity-cpu` takes its own invocation rather than the loop above: its rows
 # join the capture to the per-entry compositor dumps `--timestats` names (three,
 # and one wrongly named),
-# which the other two tables never read.
+# which the tables in the loop above never read.
 TIMESTATS=(
     "${fixtures}/unity-frame-cost-entry-1-sf-timestats.txt"
     "${fixtures}/unity-frame-cost-entry-2-sf-timestats.txt"
@@ -474,7 +477,7 @@ if [ "${edge_order}" != "1 2 10 " ]; then
     fail "  \"1 2 10 \". Rows must sort by the entry as a number."
 fi
 
-# **A sweep held at rest closes no instrument line**, so `unity_cpu_rows` takes
+# **A sweep held at rest closes no frame-cost or thread-cost line**, so `unity_cpu_rows` takes
 # its pid from its own `dashscene-window` markers — only when they state one
 # pid. `rest-one` states 6002 alone and reads 10 % over the 10 s window;
 # `rest-two` adds a closed window for 6003, and must stay unresolved, `(open)`,
@@ -523,8 +526,126 @@ if ! grep -qF '| rest-two | 1 | — | (open) |' "${rest_got}"; then
     fail "  $(grep '^| rest-two | ' "${rest_got}" || echo '(no row)')"
 fi
 
+# 8. The GPU-time table: its corrupted line is reported and is not a row.
+gpu="${work}/unity-gpu.md"
+if ! grep -qF 'carried the `unity-gpu` marker and did not parse' "${gpu}"; then
+    fail "the corrupted gpu-time line is not reported under Unreadable in unity-gpu.md."
+fi
+gpu_rows="$(grep -c '^| unity-gpu-time | ' "${gpu}" || true)"
+if [ "${gpu_rows}" -ne 2 ]; then
+    fail "unity-gpu.md holds ${gpu_rows} row(s), not 2: the fixture carries two"
+    fail "  readable gpu-time lines and a corrupted one."
+fi
+
+if grep -qF '2340x1080' "${gpu}"; then
+    fail "the gpu-time line logged before the entry 1 start marker is in unity-gpu.md."
+fi
+
+# 8b. The renderer is the one the same process last named, and never a guess.
+# Each entry label below says which rule its row exercises.
+player_line() {
+    printf '         %s %s 23922 I Unity   : [showcase] %s\n' "$@"
+}
+gpu_line() {
+    player_line "$1" "$2" "gpu time — $3 at 1080x2340 over 240 frames — gpu mean 2.00 p50 2.00 p95 2.00 max 2.00 ms, unread 0"
+}
+{
+    gpu_line 500.000 7001 "before any renderer line"
+    player_line 501.000 7001 "renderer: none"
+    gpu_line 502.000 7002 "another process"
+    gpu_line 503.000 7001 "after none"
+    gpu_line 504.000 7001 "same millisecond as the change"
+    player_line 504.000 7001 "renderer: canvas"
+    gpu_line 505.000 7001 "after canvas"
+    player_line 506.000 7001 "renderer: pain"
+    gpu_line 507.000 7001 "after a cut name"
+    # `unread 10` cut to `unread 1`: still a number, so only the sum says so.
+    player_line 508.000 7001 "gpu time — a cut count at 1080x2340 over 230 frames — gpu mean 2.00 p50 2.00 p95 2.00 max 2.00 ms, unread 1"
+} > "${work}/renderers.log"
+if ! python3 "${here}/frame-table.py" --source unity-showcase --table unity-gpu \
+    "${work}/renderers.log" > "${work}/renderers.md"; then
+    fail "frame-table.py failed over the renderer capture. Its own message is above."
+fi
+for want in "before any renderer line | —" "another process | —" "after none | none" \
+    "same millisecond as the change | none" "after canvas | canvas" "after a cut name | —"; do
+    if ! grep -qF "| renderers | ${want} | 1080x2340 |" "${work}/renderers.md"; then
+        fail "unity-gpu.md has no row reading \"${want}\" for entry and renderer. Got:"
+        fail "  $(grep -F "| ${want%% | *} |" "${work}/renderers.md" || echo '(no row)')"
+    fi
+done
+
+if grep -qF "| a cut count |" "${work}/renderers.md" \
+    || ! grep -q '^- `renderers.log`: .*a cut count' "${work}/renderers.md"; then
+    fail "a gpu-time line whose frames and unread do not add up to the window is"
+    fail "  not reported under Unreadable alone."
+fi
+
+# 8c. Only a line logged before the first `entry 1 start` marker of its own pid
+# is left out, whole or cut. Pid 7002 has no marker, so its line is kept.
+marker_line() {
+    printf '         %s 5102 5102 I dashscene-window: entry %s start pid=%s\n' "$@"
+}
+{
+    marker_line 500.000 1 7003
+    gpu_line 501.000 7001 "early"
+    player_line 501.500 7001 "gpu time — early and cut at 1080x2340 over 240 frames — gpu"
+    gpu_line 502.000 7002 "unmarked"
+    gpu_line 510.000 7001 "same millisecond as the marker"
+    marker_line 510.000 1 7001
+    gpu_line 511.000 7001 "swept"
+    marker_line 520.000 1 7001
+    marker_line 530.000 2 7001
+} > "${work}/early.log"
+if ! python3 "${here}/frame-table.py" --source unity-showcase --table unity-gpu \
+    "${work}/early.log" > "${work}/early.md"; then
+    fail "frame-table.py failed over the marker capture. Its own message is above."
+fi
+early_rows="$(grep '^| early | ' "${work}/early.md" | awk -F' [|] ' '{ printf "%s;", $2 }' || true)"
+if [ "${early_rows}" != "unmarked;same millisecond as the marker;swept;" ]; then
+    fail "the rows over the marker capture are \"${early_rows}\", not the three lines"
+    fail "  that no entry 1 start marker of their own pid follows."
+fi
+if ! grep -qF 'None. Every `unity-gpu` line' "${work}/early.md"; then
+    fail "a cut gpu-time line logged before the marker is under Unreadable."
+fi
+
+# 8d. The whole message for a capture with no gpu-time row.
+none_log="${work}/none.log"
+marker_line 500.000 1 7001 > "${none_log}"
+no_sample() {
+    echo "frame-table: no unity-gpu sample in ${none_log}. One line per 240 frames is expected, drawn or not."
+    [ "$1" -gt 0 ] && echo "frame-table: $1 gpu-time line(s) were logged before their process's entry 1 start marker and are left out."
+    echo "frame-table: check the capture for '[showcase] gpu time disarmed', which gives the reason, and for '[showcase] renderer:' — only a player launched under -renderer reports this line."
+}
+for left in 0 1 2; do
+    [ "${left}" -eq 1 ] && gpu_line 499.000 7001 "early" >> "${none_log}"
+    [ "${left}" -eq 2 ] && player_line 499.500 7001 "gpu time — early and cut" >> "${none_log}"
+    status=0
+    python3 "${here}/frame-table.py" --source unity-showcase --table unity-gpu \
+        "${none_log}" > /dev/null 2> "${work}/none.err" || status=$?
+    if [ "${status}" -ne 1 ] || ! diff <(no_sample "${left}") "${work}/none.err"; then
+        fail "a capture with no gpu-time row exited ${status}, not 1 with the message above."
+    fi
+done
+
+# 8e. A record that entered two captures is one row, and a second record with the
+# same fields one millisecond later is another.
+gpu_line 600.000 7001 "twice" > "${work}/overlap-1.log"
+{
+    gpu_line 600.000 7001 "twice"
+    gpu_line 600.001 7001 "twice"
+} > "${work}/overlap-2.log"
+python3 "${here}/frame-table.py" --source unity-showcase --table unity-gpu \
+    "${work}/overlap-1.log" "${work}/overlap-2.log" > "${work}/overlap.md" \
+    || fail "frame-table.py failed over two captures that overlap."
+overlap_rows="$(grep '^| overlap-' "${work}/overlap.md" | cut -d' ' -f2 | tr '\n' ' ')"
+if [ "${overlap_rows}" != "overlap-1 overlap-2 " ]; then
+    fail "two captures sharing one gpu-time record give rows from \"${overlap_rows}\","
+    fail "  not one row from each."
+fi
+
 if [ "${failures}" -ne 0 ]; then
     echo "unity-frame-table-test: ${failures} check(s) failed" >&2
     exit 1
 fi
-echo "unity-frame-table-test: the three Unity tables match their goldens, and every targeted check passed"
+echo "unity-frame-table-test: the four Unity tables match their goldens, and every targeted check passed"

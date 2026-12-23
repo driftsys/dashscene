@@ -18,12 +18,11 @@
 # like a table.
 #
 # **It still reads one field with its own `sed`**, and says so rather than
-# claiming otherwise: the extent, out of every frame-cost line, to refuse a run
+# claiming otherwise: the extent (see `reported_extents`), to refuse a run
 # whose sweeps drifted across two geometries. That guard has to fire before a
 # table is written at all, so it cannot be a column of one.
 #
-# **Three tables, from one set of captures** — one, for a run held at rest (see
-# `at_rest` below): `unity-frames.md` for the
+# **Four tables, from one set of captures**: `unity-frames.md` for the
 # frame-cost line, `unity-threads.md` for the thread-time line, which reports
 # what the first excludes by construction (story #1443, D3 of
 # `docs/decisions/the-unity-painter-is-measured-against-a-faithful-canvas.md`),
@@ -34,16 +33,23 @@
 # cleared and dumped once per entry rather than once per sweep, because a
 # sweep-wide window would give one figure per sweep and not per row. Held at
 # rest (`-pulse 0`), the player closes no frame-cost or thread-cost line, so
-# only `unity-cpu.md` is written.
+# neither of the first two tables is written. The fourth, `unity-gpu.md`, is the
+# GPU-time line (story #1451), which only a player launched under `-renderer`
+# publishes, at rest and not, unless `-no-gpu-time` is given. The floor,
+# `-renderer none`, draws no frame, so a run of it is taken with `-pulse 0`.
 #
-# **It tabulates and does not average.** Each row is one reported sample of 240
-# drawn frames, exactly as the player emitted it, and the summary reports the
-# range across sweeps rather than a mean of means. A mean over samples taken at
+# **It tabulates and does not average.** Each row outside `unity-cpu.md` is one
+# reported sample, exactly as the player emitted it, over 240 drawn frames — or,
+# in `unity-gpu.md`, over 240 frames drawn or not. The summary reports the range
+# across sweeps rather than a mean of means. A mean over samples taken at
 # different extents or across a scene change would describe neither.
 #
 # **The extent is in every line the player writes**, so it is in every row here:
-# issue #1236's rule, and the reason the sweep sets the display size and the
-# orientation rather than taking whatever the device was left in.
+# issue #1236's rule, and the reason the sweep sets the display up rather than
+# taking whatever the device was left in. `DS_DISPLAY` chooses how: `wm-size`,
+# the default, overrides the display size and, for a player launched without
+# `-renderer`, asks for the orientation; `rotate` turns the display at its
+# physical size, which is how the GPU comparison of D1 is taken.
 #
 # Needs an attached device with the player installed —
 # `just unity-demo-android <version> install` puts it there.
@@ -91,6 +97,27 @@ dwell="${DS_DWELL:-20}"
 # drifted.
 size="${DS_WM_SIZE:-2340x1080}"
 
+# How the display reaches landscape. `rotate` sends no `wm size` override, so
+# `DS_WM_SIZE` is not read, and asks for `user_rotation 1` before every launch.
+# It refuses a sweep whose reported extent is not landscape, and one that reports
+# no extent, such as a run at rest with `-no-gpu-time`. `wm-size` refuses
+# neither: both setups refuse a sweep that reports two extents.
+#
+# **The two are not one series, at one reported extent.** On a Pixel 5 on
+# 2026-12-23 the painter's `gpu mean` at rest read 11.07-11.08 ms on `surfaces`
+# and 7.49-7.50 ms on `typography` rotated, against 13.77-13.78 ms and
+# 12.78-13.20 ms under the override, in two interleaved rounds of one APK that
+# logged 2340x1080 in both. The cause is not established. The default stays the
+# override, so that a table taken before this choice existed can be taken again.
+display="${DS_DISPLAY:-wm-size}"
+case "${display}" in
+    wm-size | rotate) ;;
+    *)
+        ds_warn "DS_DISPLAY must be wm-size or rotate, not '${display}'"
+        exit 1
+        ;;
+esac
+
 # The player's own arguments, e.g. `-renderer canvas -pulse 0`: which renderer
 # draws and whether the scripted pulse runs (D1 of
 # `docs/decisions/the-unity-painter-is-measured-against-a-faithful-canvas.md`
@@ -114,23 +141,30 @@ case "${unity_args}" in
         exit 1
         ;;
 esac
+# `DashsceneCanvasBaseline.Requested` asks for the flag alone, so a `-renderer`
+# with no name still runs that component, which publishes the GPU-time line.
+gpu_time_due=0
 want_renderer=""
 want_pulse=""
+gpu_time_off=0
 read -r -a words <<<"${unity_args}"
 for at in "${!words[@]}"; do
     case "${words[at]}" in
-        -renderer) want_renderer="${words[at + 1]:-}" ;;
+        -renderer) want_renderer="${words[at + 1]:-}"; gpu_time_due=1 ;;
         -pulse) want_pulse="${words[at + 1]:-}" ;;
+        -no-gpu-time) gpu_time_off=1 ;;
     esac
 done
+if [ "${gpu_time_off}" -eq 1 ]; then gpu_time_due=0; fi
 
 # **Held at rest: `-pulse 0`.** The player then draws a scene once and skips
 # every settled frame after it, so the frame-cost line (240 drawn frames) and
 # the thread-cost line (300) never close, and neither table can be written.
 # `unity-cpu.md` still can: D1's process CPU per presented frame reads the
 # sampler and the compositor's own count, neither of which needs a drawn
-# frame. So a run held at rest writes that one table, and the at-rest
-# main-thread term is not reported by this script.
+# frame. The GPU-time line counts every frame, drawn or not, so `unity-gpu.md`
+# is written too, unless `-no-gpu-time` is given. The at-rest main-thread term
+# is not reported by this script.
 at_rest=0
 if [ -n "${want_pulse}" ] \
     && awk -v v="${want_pulse}" 'BEGIN { exit !(v ~ /^[0-9.eE+-]+$/ && v + 0 == 0) }'; then
@@ -143,7 +177,7 @@ fi
 check_readback() {
     local got
     if [ -n "${want_renderer}" ]; then
-        got="$(sed -n 's/.*\[showcase\] renderer: \([a-z]*\).*/\1/p' "$1" | sort -u | tr '\n' ' ')"
+        got="$(LC_ALL=C sed -n 's/.*\[showcase\] renderer: \([a-z]*\).*/\1/p' "$1" | sort -u | tr '\n' ' ')"
         if [ "${got}" != "${want_renderer} " ]; then
             ds_warn "sweep $2: asked for -renderer ${want_renderer}, and the player's"
             ds_warn "readback says '${got}'; see $1"
@@ -151,8 +185,8 @@ check_readback() {
         fi
     fi
     if [ -n "${want_pulse}" ]; then
-        got="$(sed -n 's/.*\[showcase\] pulse: \(.*[^[:space:]]\)[[:space:]]*$/\1/p' "$1" | sort -u)"
-        if ! awk -v want="${want_pulse}" -v got="${got}" 'BEGIN {
+        got="$(LC_ALL=C sed -n 's/.*\[showcase\] pulse: \(.*[^[:space:]]\)[[:space:]]*$/\1/p' "$1" | sort -u)"
+        if ! LC_ALL=C awk -v want="${want_pulse}" -v got="${got}" 'BEGIN {
             if (want !~ /^[0-9.eE+-]+$/) exit 1
             if (got == "off") exit !(want + 0 == 0)
             if (got !~ /^every [0-9.eE+-]+ s$/) exit 1
@@ -164,6 +198,44 @@ check_readback() {
             exit 1
         fi
     fi
+}
+
+# gpu_time_lines swept|early <log>: the log's gpu-time lines that belong to the
+# sweep, or those that do not: the ones logged before the first `entry 1 start`
+# marker of their own pid, whose window closed before the sweep began to measure
+# entry 1. `frame-table.py` applies the same rule to the rows.
+#
+# `LC_ALL=C` here, and on each `sed`, `cut`, `awk` and `grep` that reads captured
+# text or a table built from it: the ring can cut a UTF-8 sequence in half. In a
+# UTF-8 locale the first three exit non-zero on it on macOS, and GNU `grep`
+# leaves the line out of its output and reports a binary file.
+gpu_time_lines() {
+    LC_ALL=C awk -v want="$1" '
+        { sub(/\r$/, "") }
+        / dashscene-window: entry 1 start pid=/ {
+            pid = $NF; sub(/^pid=/, "", pid)
+            if (!(pid in start)) start[pid] = $1
+        }
+        index($0, "[showcase] gpu time — ") { n++; line[n] = $0; at[n] = $1; by[n] = $2 }
+        END {
+            for (i = 1; i <= n; i++) {
+                early = 0
+                if (by[i] in start) early = (at[i] + 0 < start[by[i]] + 0)
+                if (early == (want == "early")) print line[i]
+            }
+        }' "$2"
+}
+
+# reported_extents <log>...: every extent the frame-cost lines and the sweep's
+# gpu-time lines report, one per line.
+reported_extents() {
+    local file
+    for file in "$@"; do
+        (LC_ALL=C grep -F "[showcase] frame cost" "${file}" || true) \
+            | LC_ALL=C sed -E 's/^.* at ([0-9]+x[0-9]+) over .*$/\1/'
+        gpu_time_lines swept "${file}" \
+            | LC_ALL=C sed -nE 's/^.* at ([0-9]+x[0-9]+) over .*$/\1/p'
+    done | sort -u
 }
 
 if ! ds_has_device "${adb}"; then
@@ -181,7 +253,11 @@ mkdir -p "${out}"
 # compositor dumps are the same hazard one level down: a run with fewer
 # entries than the last one would otherwise leave a later entry's dump on
 # disk for `unity-cpu.md`'s own glob to pick up.
+#
+# The tables go too, so a run that fails, or that writes fewer of them, leaves
+# none of an earlier run's beside its own captures.
 rm -f "${out}"/sweep-*.log "${out}"/*-entry-*-sf-timestats.txt
+rm -f "${out}"/unity-{frames,threads,cpu,gpu}.md
 device="$("${adb}" shell getprop ro.product.model | tr -d '\r')"
 stamp="$("${adb}" shell date -u +%Y%m%dT%H%M%SZ | tr -d '\r')"
 commit="$(git rev-parse --short HEAD 2>/dev/null || echo unknown)"
@@ -208,8 +284,12 @@ restore() {
 trap restore EXIT
 
 ds_note "device ${device}, commit ${commit}, ${sweeps} sweep(s) of ${dwell}s per entry, player arguments '${unity_args}'"
-"${adb}" shell wm size "${size}" >/dev/null 2>&1 || true
-"${adb}" shell settings put system accelerometer_rotation 0 >/dev/null 2>&1 || true
+if [ "${display}" = rotate ]; then
+    "${adb}" shell wm size reset >/dev/null 2>&1 || true
+else
+    "${adb}" shell wm size "${size}" >/dev/null 2>&1 || true
+    "${adb}" shell settings put system accelerometer_rotation 0 >/dev/null 2>&1 || true
+fi
 
 for index in $(seq 1 "${sweeps}"); do
     letter="$(printf '%b' "\\$(printf '%03o' $((64 + index)))")"
@@ -217,6 +297,16 @@ for index in $(seq 1 "${sweeps}"); do
     ds_note "sweep ${letter}"
 
     "${adb}" shell am force-stop "${app}" >/dev/null 2>&1 || true
+    # Before every launch, because leaving the player for the portrait-locked
+    # launcher resets `user_rotation` to 0. **The reset comes after the stop has
+    # returned**: on a Pixel 5 it overwrote a value set at once within half a
+    # second, and a value set on the idle launcher held, so this waits first. The
+    # landscape check below refuses a sweep that the wait was too short for.
+    if [ "${display}" = rotate ]; then
+        sleep 2
+        "${adb}" shell settings put system accelerometer_rotation 0 >/dev/null 2>&1 || true
+        "${adb}" shell settings put system user_rotation 1 >/dev/null 2>&1 || true
+    fi
     ds_logcat_clear "${adb}"
     if [ -n "${unity_args}" ]; then
         "${adb}" shell am start -n "${activity}" -e unity "'${unity_args}'" \
@@ -224,21 +314,35 @@ for index in $(seq 1 "${sweeps}"); do
     else
         "${adb}" shell am start -n "${activity}" >/dev/null 2>&1 || true
     fi
-    # **Rotated AFTER the launch**, because `user_rotation` applies only while
-    # an app that permits rotation is in front — the drift `frame-capture.sh`
-    # records, where a force-stop between scenes returned to the portrait-locked
-    # launcher and silently reset it.
+    # **What turns the player differs by setup.** `rotate` set `user_rotation 1`
+    # above, before the launch, and on a Pixel 5 on 2026-12-23 the player then drew
+    # at 2340x1080 in both sweeps of three runs. `wm-size` never sets
+    # `user_rotation` to 1: it overrode the display size before the first sweep,
+    # and sends the player one key here, after the launch.
     sleep 4
-    # **The player rotates itself, every sweep.** Two earlier levers did not
+    # **Under `wm-size` the key asks the player to rotate itself, every sweep,
+    # unless it was launched under `-renderer`.** Two earlier levers did not
     # work and one of them looked as though it had: `settings put system
     # user_rotation` left sweep A at 2340x1080 and sweeps B and C at 1080x2340,
     # with nothing but the extent column saying so — issue #1236's defect,
     # reproduced by the apparatus built to catch it — and `wm user-rotation
     # lock` moved nothing at all, because a Unity build allowing all four
-    # orientations follows the sensor. The showcase binds the up arrow to
-    # `Screen.orientation`, and a launch always starts portrait, so one key
-    # press is landscape deterministically.
-    "${adb}" shell input keyevent 19 >/dev/null 2>&1 || true
+    # orientations follows the sensor. `DashsceneShowcase` binds the up arrow to
+    # `Screen.orientation`, and the first press requests `LandscapeLeft`. In
+    # the three sweeps of
+    # `docs/archive/2026-08-29-v021-unity-device-measurements/unity-frame-cost/`
+    # the player started at 2340x1080, logged that request, and then drew at
+    # 1080x2340.
+    #
+    # Under `-renderer` the key does nothing: `DashsceneCanvasBaseline` destroys
+    # the `DashsceneShowcase`, which is the only component that handles it, so
+    # a `wm-size` sweep does not turn that player.
+    #
+    # Not sent under `rotate`, which turned the display already, for a player
+    # launched under `-renderer` too.
+    if [ "${display}" != rotate ]; then
+        "${adb}" shell input keyevent 19 >/dev/null 2>&1 || true
+    fi
 
     # **A `[dashscene]` error ends the wait.** The player reports a refused
     # argument, or any other failure in `Awake`, that way and then writes no
@@ -250,16 +354,16 @@ for index in $(seq 1 "${sweeps}"); do
     started=${SECONDS}
     while [ "$((SECONDS - started))" -lt "${census_wait}" ]; do
         current="$("${adb}" logcat -d 2>/dev/null || true)"
-        total="$(sed -n 's/.*\[showcase\] entries: \([0-9]*\).*/\1/p' <<<"${current}" | tail -1)"
+        total="$(LC_ALL=C sed -n 's/.*\[showcase\] entries: \([0-9]*\).*/\1/p' <<<"${current}" | tail -1)"
         [ -n "${total}" ] && break
-        grep -qE "${error_line}" <<<"${current}" && break
+        LC_ALL=C grep -qE "${error_line}" <<<"${current}" && break
         sleep 2
     done
     if [ -z "${total}" ]; then
         "${adb}" logcat -v epoch -d > "${log}" 2>/dev/null || true
-        if grep -qE "${error_line}" "${log}"; then
+        if LC_ALL=C grep -qE "${error_line}" "${log}"; then
             ds_warn "sweep ${letter}: the player wrote no census line, and reported:"
-            grep -E "${error_line}" "${log}" | sed 's/^.*\[dashscene\]/  [dashscene]/' >&2
+            LC_ALL=C grep -E "${error_line}" "${log}" | LC_ALL=C sed 's/^.*\[dashscene\]/  [dashscene]/' >&2
         else
             ds_warn "sweep ${letter}: the player wrote no census line; is it installed?"
         fi
@@ -360,10 +464,11 @@ for index in $(seq 1 "${sweeps}"); do
     "${adb}" shell am force-stop "${app}" >/dev/null 2>&1 || true
     check_readback "${log}" "${letter}"
 
-    lines="$(grep -cF "[showcase] frame cost" "${log}" || true)"
+    lines="$(LC_ALL=C grep -cF "[showcase] frame cost" "${log}" || true)"
     ds_note "sweep ${letter}: ${lines} sample(s) over ${total} entries"
     if [ "${lines}" -eq 0 ] && [ "${at_rest}" -eq 0 ]; then
         ds_warn "sweep ${letter} reported no frame cost at all; see ${log}"
+        ds_warn "-renderer none draws no frame, so the floor is taken at rest, with -pulse 0."
         exit 1
     fi
     # **Every sample of a sweep at one extent, refused rather than noted.** The
@@ -373,12 +478,25 @@ for index in $(seq 1 "${sweeps}"); do
     # and C at 1080x2340, with nothing but the extent column saying so. Printing
     # the extents and continuing is what that run did; this refuses. A sweep
     # that is not held at rest has a sample by now, so it has an extent.
-    extents="$( (grep -F "[showcase] frame cost" "${log}" || true) \
-        | sed -E 's/^.* at ([0-9]+x[0-9]+) over .*$/\1/' | sort -u | tr '\n' ' ')"
+    extents="$(reported_extents "${log}" | tr '\n' ' ')"
     ds_note "sweep ${letter}: extent(s) ${extents}"
     if [ "$(wc -w <<<"${extents}")" -gt 1 ]; then
         ds_warn "sweep ${letter} drifted across extents: ${extents}"
         ds_warn "rows taken at two geometries are not one series (issue #1236)."
+        exit 1
+    fi
+    # **`rotate` publishes only what it can show was drawn in landscape.** A
+    # run at rest with `-no-gpu-time` logs none of the lines the extent is read
+    # from, and a sweep that never turned reports one extent throughout, so the
+    # check above accepts both.
+    if [ "${display}" = rotate ] && [ -z "${extents}" ]; then
+        ds_warn "sweep ${letter} reported no extent, so its orientation could not be verified."
+        ds_warn "Drop -no-gpu-time, or use the default DS_DISPLAY=wm-size."
+        exit 1
+    fi
+    if [ "${display}" = rotate ] \
+        && [ "${extents%%x*}" -le "$(tr -d ' ' <<<"${extents##*x}")" ]; then
+        ds_warn "sweep ${letter} did not draw in landscape under DS_DISPLAY=rotate: ${extents}"
         exit 1
     fi
 done
@@ -388,29 +506,33 @@ done
 # graphics APIs across them is two runs reported as one. Asked before the tables
 # are written, because a table over two geometries is one this script must not
 # publish at all.
-all_extents="$( (grep -hF "[showcase] frame cost" "${out}"/sweep-*.log || true) \
-    | sed -E 's/^.* at ([0-9]+x[0-9]+) over .*$/\1/' | sort -u | tr '\n' ' ')"
+all_extents="$(reported_extents "${out}"/sweep-*.log | tr '\n' ' ')"
 if [ "$(wc -w <<<"${all_extents}")" -gt 1 ]; then
     ds_warn "the sweeps did not agree on an extent: ${all_extents}"
     exit 1
 fi
-all_apis="$(grep -hF "[showcase] graphics:" "${out}"/sweep-*.log \
-    | sed 's/^.*graphics: //' | cut -d, -f1 | sort -u | tr '\n' ' ')"
+# `|| true` on a `grep` that can match nothing: under `set -e` and `pipefail` the
+# script would otherwise exit here with no message, before the refusal below.
+all_apis="$( (LC_ALL=C grep -hF "[showcase] graphics:" "${out}"/sweep-*.log || true) \
+    | LC_ALL=C sed 's/^.*graphics: //' | LC_ALL=C cut -d, -f1 | sort -u | tr '\n' ' ')"
 if [ "$(wc -w <<<"${all_apis}")" -ne 1 ]; then
     ds_warn "the sweeps did not agree on a graphics API: ${all_apis}"
     ds_warn "the painter's rung comes from the API, so these are not one series."
     exit 1
 fi
 
-graphics="$(grep -hF "[showcase] graphics:" "${out}"/sweep-*.log \
-    | head -1 | sed 's/^.*graphics: //')"
-rung="$(grep -hoE 'rung [A-Za-z]+' "${out}"/sweep-*.log | head -1 | sed 's/rung //')"
+graphics="$(LC_ALL=C grep -hF "[showcase] graphics:" "${out}"/sweep-*.log \
+    | head -1 | LC_ALL=C sed 's/^.*graphics: //')"
+# Only the painter's `drew` line names a rung, so a Canvas or a floor run has none.
+rung="$( (LC_ALL=C grep -hoE 'rung [A-Za-z]+' "${out}"/sweep-*.log || true) \
+    | head -1 | LC_ALL=C sed 's/rung //')"
 describe="${device}, ${commit}, ${sweeps} sweep(s) of ${dwell}s per entry"
 
 # **What the run was, appended to each table rather than restated in prose.**
 # `frame-table.py` writes the table and knows nothing about the device, the
 # commit or the graphics API; this is the half only the script that drove the
-# sweeps can state.
+# sweeps can state. Takes the table's kind and how many gpu-time lines it left
+# out.
 provenance() {
     echo
     echo "## The run"
@@ -424,10 +546,20 @@ provenance() {
     # "rotated to landscape" over a table whose every row read 1080x2340 —
     # a claim the run had not verified, which is the class issue #1236 is
     # about one column over.
-    echo "    display   asked for wm size ${size}, and one rotation after launch"
+    if [ "${display}" = rotate ]; then
+        echo "    display   asked for user_rotation 1 before each launch, with auto-rotate off, at the"
+        echo "              panel's physical size: no wm size override, and no up-arrow key"
+    else
+        echo "    display   asked for wm size ${size}, and sent one up-arrow key after launch,"
+        echo "              which turns the showcase and does nothing under -renderer"
+    fi
     echo "    extents   ${all_extents:-none }(as reported)"
+    if [ "$1" = "unity-gpu" ]; then
+        echo "    left out  $2 gpu-time line(s), logged before their process's entry 1 start"
+        echo "              marker: their windows closed before the sweep began to measure entry 1"
+    fi
     echo "    graphics  ${graphics}"
-    echo "    rung      ${rung}"
+    echo "    rung      ${rung:-none reported, since only a painter draw line names one}"
     echo "    sweeps    ${sweeps}, ${dwell} s per entry"
     echo "    player    ${unity_args:-(no arguments)}"
     echo
@@ -440,24 +572,26 @@ provenance() {
 clk_tck="$("${adb}" shell getconf CLK_TCK | tr -d '\r')"
 here="$(dirname "$0")"
 
-# **One parser for both tables**, handed every sweep at once so its
+# write_table <kind>: one table of the player's own lines.
+#
+# **One parser for every table**, handed every sweep at once so its
 # de-duplication by (kind, pid, epoch) covers a record that entered two captures.
-# Neither is written for a run held at rest, for the reason `at_rest` gives;
-# an earlier run's copy is removed so it is not read as this run's.
-kinds="unity-frames unity-threads"
-if [ "${at_rest}" -eq 1 ]; then
-    kinds=""
-    rm -f "${out}/unity-frames.md" "${out}/unity-threads.md"
-    ds_note "held at rest (-pulse 0): no frame-cost or thread-cost table, unity-cpu.md only"
-fi
-for kind in ${kinds}; do
+write_table() {
+    local kind="$1" table rows unreadable marker captured early missing file
     table="${out}/${kind}.md"
+    early=0
+    if [ "${kind}" = "unity-gpu" ]; then
+        early="$(for file in "${out}"/sweep-*.log; do
+            gpu_time_lines early "${file}"
+        done | wc -l | tr -d ' ')"
+    fi
     if ! python3 "${here}/frame-table.py" \
         --source unity-showcase \
         --table "${kind}" \
         --describe "${describe}" \
         --clk-tck "${clk_tck}" \
         "${out}"/sweep-*.log > "${table}"; then
+        rm -f "${table}"
         ds_warn "frame-table.py reported no ${kind} sample over the captures."
         if [ "${kind}" = "unity-threads" ]; then
             ds_warn "the thread-time line needs 300 drawn frames per entry — 60"
@@ -466,7 +600,7 @@ for kind in ${kinds}; do
         fi
         exit 1
     fi
-    provenance >> "${table}"
+    provenance "${kind}" "${early}" >> "${table}"
 
     # **The table is checked for rows, not assumed to have them.** Every sample
     # the player wrote reaches this file through one parser, and a parser whose
@@ -475,8 +609,8 @@ for kind in ${kinds}; do
     # would not. Counting both ends is what closes that.
     #
     # The sweep column is the capture's letter, so a data row begins `| A | `.
-    rows="$(grep -c '^| [A-Z] | ' "${table}" || true)"
-    unreadable="$(grep -c '^- `' "${table}" || true)"
+    rows="$(LC_ALL=C grep -c '^| [A-Z] | ' "${table}" || true)"
+    unreadable="$(LC_ALL=C grep -c '^- `' "${table}" || true)"
     # **The em dash is part of the marker, and leaving it off broke the
     # accounting below.** The player writes a launch-time WARNING line —
     # `[showcase] thread cost counters this player cannot record: …` — once per
@@ -489,15 +623,25 @@ for kind in ${kinds}; do
     marker="[showcase] frame cost — "
     if [ "${kind}" = "unity-threads" ]; then
         marker="[showcase] thread cost — "
+    elif [ "${kind}" = "unity-gpu" ]; then
+        marker="[showcase] gpu time — "
     fi
-    captured="$(cat "${out}"/sweep-*.log | grep -cF "${marker}" || true)"
+    captured="$(cat "${out}"/sweep-*.log | LC_ALL=C grep -cF "${marker}" || true)"
     if [ "${rows}" -eq 0 ]; then
         ds_warn "${kind}.md holds no row, over ${captured} captured sample(s)."
         exit 1
     fi
-    # **Every captured line is a row, a reported unreadable one, or a
-    # de-duplicated re-read — and nothing else.** A logcat record can enter two
-    # captures, and `frame-table.py` drops the re-read by (kind, pid, epoch), so
+    # A window with no reading is a row of dashes, and a table of those measured
+    # nothing. `frames` is the fifth column.
+    if [ "${kind}" = "unity-gpu" ] && ! LC_ALL=C awk -F'|' \
+        '/^\| [A-Z] \| / && $6 + 0 > 0 { found = 1 } END { exit !found }' "${table}"; then
+        ds_warn "unity-gpu.md holds ${rows} row(s) and none has a frame with a gpuFrameTime reading above zero."
+        ds_warn "This player or device reported no GPU time: ${table}"
+        exit 1
+    fi
+    # **Every captured line is a row, a reported unreadable one, one left out
+    # by `gpu_time_lines`, or a de-duplicated re-read — and nothing else.** A
+    # logcat record can enter two captures, and `frame-table.py` drops the re-read by (kind, pid, epoch), so
     # `rows + unreadable < captured` is ordinary. What is NOT ordinary is a line
     # this script counts and that parser does not see at all: the two count
     # differently on purpose — this one greps an unanchored substring, that one
@@ -511,9 +655,9 @@ for kind in ${kinds}; do
     # newest record of the previous capture — so at most one per sweep. More
     # than that is the parser and this script disagreeing about what a line is,
     # which is the fail-open shape the `sed` above was removed for.
-    missing="$(( captured - rows - unreadable ))"
+    missing="$(( captured - early - rows - unreadable ))"
     if [ "${missing}" -lt 0 ] || [ "${missing}" -gt "${sweeps}" ]; then
-        ds_warn "${kind}: ${captured} line(s) captured, ${rows} row(s) and"
+        ds_warn "${kind}: ${captured} line(s) captured, ${early} left out, ${rows} row(s) and"
         ds_warn "${unreadable} unreadable, leaving ${missing} unaccounted for."
         ds_warn "At most one re-read per sweep (${sweeps}) is de-duplication;"
         ds_warn "beyond that this script and frame-table.py disagree about what"
@@ -525,10 +669,18 @@ for kind in ${kinds}; do
         ds_note "de-duplicated by (kind, pid, epoch)."
     fi
     ds_note "wrote ${table} — ${rows} row(s) from ${captured} captured line(s)"
-done
+}
 
-# **The third table this script writes, with its own rows, not a column in
-# unity-frames.md**: a
+# The first two are not written for a run held at rest, for the reason `at_rest`
+# gives.
+if [ "${at_rest}" -eq 1 ]; then
+    ds_note "held at rest (-pulse 0): no frame-cost or thread-cost table"
+else
+    write_table unity-frames
+    write_table unity-threads
+fi
+
+# **A table with its own rows, not a column in unity-frames.md**: a
 # frame-cost row cannot be aligned to a compositor window on its own, since the
 # window is per entry per sweep and a sample row is per (pid, scene) — issue
 # #1457.
@@ -546,21 +698,21 @@ if [ -e "${timestats_files[0]}" ]; then
         ds_warn "frame-table.py reported no unity-cpu row over the timestats dumps."
         exit 1
     fi
-    provenance >> "${table}"
-    rows="$(grep -c '^| [A-Z] | ' "${table}" || true)"
-    unreadable="$(grep -c '^- `' "${table}" || true)"
+    provenance unity-cpu 0 >> "${table}"
+    rows="$(LC_ALL=C grep -c '^| [A-Z] | ' "${table}" || true)"
+    unreadable="$(LC_ALL=C grep -c '^- `' "${table}" || true)"
     # **Zero rows is a failure regardless of the unreadable count**, the same
-    # unconditional rule the unity-frames/unity-threads loop above applies —
-    # every dump naming no layer for the package (the wrong `--package`, or a
-    # player that never rendered a frame) is exactly as much "nothing measured"
-    # as an empty table with nothing to say why.
+    # unconditional rule the loop above applies — every dump naming no layer for
+    # the package (the wrong `--package`, or a player that never rendered a
+    # frame) is exactly as much "nothing measured" as an empty table with
+    # nothing to say why.
     if [ "${rows}" -eq 0 ]; then
         ds_warn "unity-cpu.md holds no row, over ${#timestats_files[@]} dump(s)"
         ds_warn "and ${unreadable} unreadable."
         exit 1
     fi
     # **Every dump is a row or a reported unreadable one — no third outcome.**
-    # Unlike the frame-cost and thread-cost join above, there is no
+    # Unlike the logcat lines above, there is no
     # de-duplication here: each dump file names exactly one (sweep, entry), so
     # `rows + unreadable` must equal the dump count exactly rather than only
     # within a tolerance. A dump this script generated but `frame-table.py`
@@ -578,14 +730,22 @@ if [ -e "${timestats_files[0]}" ]; then
     # its inputs is missing: `cpu %`, `window s`, or a positive presented
     # count. `unity-frame-cost-test.sh` drives this
     # check through a stub adb.
-    numeric="$(grep '^| [A-Z] | ' "${table}" \
-        | awk -F'|' '$9 ~ /[0-9]/' | wc -l | tr -d ' ')"
+    numeric="$(LC_ALL=C grep '^| [A-Z] | ' "${table}" \
+        | LC_ALL=C awk -F'|' '$9 ~ /[0-9]/' | wc -l | tr -d ' ')"
     if [ "${numeric}" -eq 0 ]; then
         ds_warn "unity-cpu.md holds ${rows} row(s) and none has a numeric cpu ms per presented frame."
         ds_warn "Each row shows which of cpu %, window s or presented frames is missing: ${table}"
         exit 1
     fi
     ds_note "wrote ${table} — ${rows} row(s) from ${#timestats_files[@]} dump(s)"
+fi
+# **Last, so its failure leaves `unity-cpu.md` written.** The player reports the
+# line under `-renderer`, unless `-no-gpu-time` turns it off, so a run without it
+# fails only where it is due.
+if [ "${gpu_time_due}" -eq 1 ]; then
+    write_table unity-gpu
+else
+    ds_note "no GPU-time line without -renderer, or with -no-gpu-time: no unity-gpu.md"
 fi
 if [ -n "${all_extents}" ]; then
     ds_note "one extent (${all_extents}) and one API (${all_apis}) across every sweep"

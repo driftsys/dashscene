@@ -123,7 +123,9 @@ namespace Driftsys.Dashscene
                     : Unrecorded);
         }
 
-        private static string Milliseconds(double? value)
+        /// Two decimals in the invariant culture, or the em dash for null.
+        /// `GpuTimeSample.Line` calls it too.
+        internal static string Milliseconds(double? value)
         {
             return value.HasValue
                 ? value.Value.ToString("F2", System.Globalization.CultureInfo.InvariantCulture)

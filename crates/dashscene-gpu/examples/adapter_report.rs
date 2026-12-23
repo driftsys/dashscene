@@ -132,8 +132,8 @@ fn main() {
         // reachable on a retail Android build — `perfetto --query` registers no
         // `gpu.counters`, the `kgsl` ftrace tracepoints will not enable under
         // `traced_probes`, and `/sys/class/kgsl` is refused to `shell` with no
-        // root. Timestamp queries are the remaining route to GPU execution time,
-        // and they are a device **feature**, so an adapter that lacks them
+        // root. Timestamp queries are the remaining route to this painter's GPU
+        // execution time, and they are a device **feature**, so an adapter that lacks them
         // forecloses it.
         //
         // Reported rather than requested: this probe replicates the painter's own

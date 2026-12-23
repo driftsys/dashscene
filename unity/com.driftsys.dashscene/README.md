@@ -51,6 +51,12 @@ What is here:
   those two report over: what the frame-cost line excludes by construction,
   which is the culling callback, the render thread's encode and a Canvas
   rebuild.
+- `Runtime/GpuTimeAccumulator.cs` — the GPU-time line and its sampling window,
+  over `ThreadCostMath`'s arithmetic. In `Runtime/` for `CommitPacer`'s reason,
+  and `unity/ffi-check` executes it.
+- `Runtime/Engine/DashsceneGpuTime.cs` — the `FrameTimingManager` reading that
+  line reports: the GPU's own time for a frame, read on every frame whether or
+  not the host drew.
 - `Runtime/PaintHeap.cs`, `PaintProperties.cs`, `PaintBindings.cs`,
   `FramePacker.cs`, `PackDiagnostics.cs` — the half of the painter that decides
   what the picture is: the heap layout, the per-instance and per-material

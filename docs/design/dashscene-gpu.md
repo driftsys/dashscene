@@ -87,11 +87,11 @@ byte-for-byte what it was, no query set exists and the method is not compiled.
 That invariant is asserted by `a_default_build_adds_no_device_features` rather
 than only stated here, because nothing else in the suite observes it.
 
-It exists because GPU time is otherwise unmeasurable on a retail Android device;
-`docs/design/android-toolchain.md` carries what it measured and what closed the
-alternatives. `last_gpu_time` returns `None` on a `SurfaceRenderer` — the
-collection point is the offscreen path's existing wait — so the probe that uses
-it is offscreen.
+It exists because this painter's GPU time is otherwise unmeasurable on a retail
+Android device; `docs/design/android-toolchain.md` carries what it measured and
+what closed the alternatives. `last_gpu_time` returns `None` on a
+`SurfaceRenderer` — the collection point is the offscreen path's existing wait —
+so the probe that uses it is offscreen.
 
     impl SurfaceRenderer {                 // to a window or canvas, surface.rs
         #[cfg(not(target_arch = "wasm32"))]

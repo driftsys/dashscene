@@ -2802,6 +2802,202 @@ Check("a counter this player cannot record is an em dash on the line, never a ze
         + "239 of 240 frames");
 });
 
+// --------------------------------------------------------------------- gpu time
+
+// `GpuTimeAccumulator` sits in `Runtime/` for the reason `ThreadCostMath` does:
+// this project executes it, and no CI job compiles its callers.
+
+Check("240 known GPU times close one window, and its line is the published text", () =>
+{
+    // Pushed in descending order, so the sort is part of what the percentiles
+    // assert. The values are 15.0 down to 0.0625 in exact binary steps.
+    var acc = new GpuTimeAccumulator();
+    for (var f = 0; f < 239; f++)
+    {
+        Expect(
+            acc.Push(0, "scene surfaces", 1080, 2340, (240 - f) / 16.0, true) == null,
+            $"no sample before the window closes (frame {f})");
+    }
+
+    var sample = acc.Push(0, "scene surfaces", 1080, 2340, 1 / 16.0, true);
+    Expect(sample != null, "the 240th push returned no sample");
+
+    // A culture whose decimal separator is a comma, because the line is parsed
+    // by a script and must not follow the device's locale.
+    var comma = (System.Globalization.CultureInfo)
+        System.Globalization.CultureInfo.InvariantCulture.Clone();
+    comma.NumberFormat.NumberDecimalSeparator = ",";
+    var previous = System.Globalization.CultureInfo.CurrentCulture;
+    string line;
+    try
+    {
+        System.Globalization.CultureInfo.CurrentCulture = comma;
+        line = sample.Line();
+    }
+    finally
+    {
+        System.Globalization.CultureInfo.CurrentCulture = previous;
+    }
+
+    Expect(
+        line == "scene surfaces at 1080x2340 over 240 frames — "
+            + "gpu mean 7.53 p50 7.56 p95 14.25 max 15.00 ms, unread 0",
+        $"the line is not the published text: {line}");
+});
+
+Check("239 GPU times leave the window open", () =>
+{
+    var acc = new GpuTimeAccumulator();
+    for (var f = 0; f < 239; f++)
+    {
+        Expect(acc.Push(0, "a", 10, 20, 1.0, true) == null, $"a sample after {f + 1} pushes");
+    }
+
+    // The next push closes it, so the nulls above are an open window and not
+    // an accumulator that never reports.
+    Expect(acc.Push(0, "a", 10, 20, 1.0, true) != null, "the 240th push returned no sample");
+});
+
+Check("an unread GPU time is counted and excluded from the statistics", () =>
+{
+    // A full window at 9 ms comes first, so statistics taken over the whole
+    // buffer rather than the frames read would include its values.
+    var acc = new GpuTimeAccumulator();
+    for (var f = 0; f < 240; f++)
+    {
+        acc.Push(0, "a", 10, 20, 9.0, true);
+    }
+
+    // Ten unread frames in the three forms: no timing, a zero and a negative.
+    // The frames without a timing carry 99 ms, which must not be used.
+    GpuTimeSample sample = null;
+    for (var f = 0; f < 240; f++)
+    {
+        var closed = f < 4 ? acc.Push(0, "a", 10, 20, 99.0, false)
+            : f < 7 ? acc.Push(0, "a", 10, 20, 0.0, true)
+            : f < 10 ? acc.Push(0, "a", 10, 20, -1.0, true)
+            : acc.Push(0, "a", 10, 20, 2.0, true);
+        Expect((closed != null) == (f == 239), $"the window closed at the wrong push (frame {f})");
+        sample = closed;
+    }
+
+    var line = sample.Line();
+    Expect(line.Contains(" over 230 frames "), $"the frame count includes unread frames: {line}");
+    Expect(line.EndsWith(", unread 10", StringComparison.Ordinal), $"not ten unread frames: {line}");
+    Expect(
+        line.Contains("gpu mean 2.00 p50 2.00 p95 2.00 max 2.00 ms"),
+        $"a value that was not read in this window reached the statistics: {line}");
+});
+
+Check("a window with no GPU time read reports em dashes, never zeros", () =>
+{
+    var acc = new GpuTimeAccumulator();
+    GpuTimeSample sample = null;
+    for (var f = 0; f < 240; f++)
+    {
+        sample = acc.Push(0, "a", 10, 20, 0.0, false);
+    }
+
+    Expect(sample != null, "240 unread frames did not close the window");
+    Expect(
+        sample.Line()
+            == "a at 10x20 over 0 frames — gpu mean — p50 — p95 — max — ms, unread 240",
+        $"the line for an unread window: {sample.Line()}");
+});
+
+Check("Reset discards the open GPU-time window", () =>
+{
+    // The discarded frames include unread ones, because the window closes on
+    // the sum of the two counts and both must return to zero. The entry and
+    // extent stay the same, because `Push` discards the window itself when
+    // either changes and would hide a `Reset` that did nothing.
+    var acc = new GpuTimeAccumulator();
+    for (var f = 0; f < 100; f++)
+    {
+        acc.Push(0, "a", 10, 20, 9.0, f % 2 == 0);
+    }
+
+    acc.Reset();
+    for (var f = 0; f < 239; f++)
+    {
+        Expect(
+            acc.Push(0, "a", 10, 20, 2.0, true) == null,
+            $"the window after Reset closed early (frame {f})");
+    }
+
+    var sample = acc.Push(0, "a", 10, 20, 2.0, true);
+    Expect(sample != null, "no sample 240 pushes after Reset");
+    Expect(
+        sample.Line()
+            == "a at 10x20 over 240 frames — gpu mean 2.00 p50 2.00 p95 2.00 max 2.00 ms, unread 0",
+        $"frames from before Reset reached the sample: {sample.Line()}");
+});
+
+Check("an extent change discards the open GPU-time window", () =>
+{
+    // Width and height change separately, so a key that lacks either one fails.
+    ExpectGpuWindowRestarts(0, 30, 20);
+    ExpectGpuWindowRestarts(0, 10, 40);
+});
+
+Check("an entry change discards the open GPU-time window, though both carry one label", () =>
+{
+    // The label stays "a": two entries of a manifest can carry one label.
+    ExpectGpuWindowRestarts(1, 10, 20);
+});
+
+Check("a new label for the same entry leaves the GPU-time window open", () =>
+{
+    var acc = new GpuTimeAccumulator();
+    for (var f = 0; f < 239; f++)
+    {
+        Expect(
+            acc.Push(0, f < 100 ? "a" : "b", 10, 20, 2.0, true) == null,
+            $"a sample at frame {f} of 239");
+    }
+
+    Expect(
+        acc.Push(0, "b", 10, 20, 2.0, true) != null,
+        "the 240th push of one entry returned no sample, so the label is part of the key");
+});
+
+// Expects a window to restart when the key changes from entry 0 at 10x20 to the
+// given one, and when it changes back, so an increase and a decrease are both
+// tested.
+void ExpectGpuWindowRestarts(int entry, int width, int height)
+{
+    ExpectGpuWindowRestartsFrom(0, 10, 20, entry, width, height);
+    ExpectGpuWindowRestartsFrom(entry, width, height, 0, 10, 20);
+}
+
+// Pushes 100 frames under the first key, half of them unread, then 240 frames
+// under the second, and expects one sample that covers only the second run.
+void ExpectGpuWindowRestartsFrom(
+    int entry0, int width0, int height0, int entry, int width, int height)
+{
+    var acc = new GpuTimeAccumulator();
+    for (var f = 0; f < 100; f++)
+    {
+        Expect(
+            acc.Push(entry0, "a", width0, height0, 9.0, f % 2 == 0) == null,
+            $"a sample at frame {f} of 100");
+    }
+
+    GpuTimeSample sample = null;
+    for (var f = 0; f < 240; f++)
+    {
+        sample = acc.Push(entry, "a", width, height, 2.0, true);
+        Expect(
+            (sample != null) == (f == 239),
+            $"entry {entry} at {width}x{height}: the window closed at the wrong push (frame {f})");
+    }
+
+    Expect(
+        sample.Line() == $"a at {width}x{height} over 240 frames — "
+            + "gpu mean 2.00 p50 2.00 p95 2.00 max 2.00 ms, unread 0",
+        $"frames from before the change reached the sample: {sample.Line()}");
+}
+
 // ------------------------------------------------------------------- reflection helpers
 
 static ulong HandleOf(DashsceneRuntime runtime)

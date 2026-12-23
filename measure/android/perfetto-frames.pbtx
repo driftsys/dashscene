@@ -42,8 +42,8 @@
 # done on 2026-08-18, and the answer is that this route is closed**: a Pixel 5
 # registers no `gpu.counters` data source at all, its `kgsl` and `dma_fence`
 # ftrace tracepoints do not enable, and `/sys/class/kgsl` is refused to
-# `shell`. GPU time on that device comes from timestamp queries inside the
-# painter instead — `just android-gpu-time`, and the "What the GPU costs"
+# `shell`. The lean painter's GPU time there comes from timestamp queries inside
+# the painter instead — `just android-gpu-time`, and the "What the GPU costs"
 # section of `docs/design/android-toolchain.md`. Keep the paragraph above for
 # an adapter that does register the producer.
 #

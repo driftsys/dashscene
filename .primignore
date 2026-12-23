@@ -57,7 +57,7 @@ unity/com.driftsys.dashscene/**/*.meta
 # and no manifest in the tree is excluded.
 docs/archive/
 
-# The three expected tables under `measure/android/fixtures/` are `frame-table.py`
+# The expected tables under `measure/android/fixtures/` are `frame-table.py`
 # output, diffed byte for byte by `measure/android/unity-frame-table-test.sh`.
 # The generator emits unwrapped prose and unaligned table cells; prim wraps and
 # aligns both, so the pre-commit hook rewrites the committed golden and the next

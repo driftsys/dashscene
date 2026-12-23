@@ -29,9 +29,9 @@ name = "dashscene_gpu"
 # an earlier revision of this comment cited `dashscene-validator`, which
 # contains no such prose.
 #
-# It exists because GPU time is otherwise unmeasurable on a retail Android
-# device: `perfetto --query` registers no `gpu.counters` there, the `kgsl`
-# ftrace tracepoints will not enable under `traced_probes`, and
+# It exists because this painter's GPU time is otherwise unmeasurable on a
+# retail Android device: `perfetto --query` registers no `gpu.counters` there,
+# the `kgsl` ftrace tracepoints will not enable under `traced_probes`, and
 # `/sys/class/kgsl` is refused to `shell` with no root. Timestamps are what is
 # left, and the Adreno 620's Vulkan adapter reports all four query features.
 #

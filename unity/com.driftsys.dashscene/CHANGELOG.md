@@ -8,6 +8,34 @@ the Cargo workspace rather than moving on its own.
 
 ### Added
 
+- **A GPU-time instrument, beside the frame-cost and thread-cost lines** (story
+  #1451). `Runtime/Engine/DashsceneGpuTime.cs` reads `gpuFrameTime` from Unity's
+  `FrameTimingManager`, and `DashsceneCanvasBaseline` logs
+  `[showcase] gpu time — …` with the mean, p50, p95 and max per 240 frames. It
+  counts every frame, drawn or not, on the painter, the Canvas and the empty
+  floor, so a scene at rest has a reading. A frame with no reading above zero,
+  or whose timing Unity had already returned for an earlier frame, is counted as
+  `unread` and stays out of the four statistics. `-no-gpu-time` turns it off,
+  and a release player built without `PlayerSettings.enableFrameTimingStats`
+  logs `[showcase] gpu time disarmed:` with the reason;
+  `unity/demo/DemoBuild.cs` sets it for the Android player.
+  `Runtime/GpuTimeAccumulator.cs` carries the sampling, which `unity/ffi-check`
+  executes. A change of entry, extent or renderer discards the open window, and
+  an entry is identified by its index, since two can carry one label.
+  `measure/android/frame-table.py --table unity-gpu` reads the line, and
+  `measure/android/unity-frame-cost.sh` writes `unity-gpu.md` from it, one row
+  per window with the renderer that drew it, for a run launched under
+  `-renderer painter` or `-renderer canvas`, at rest or not. The empty floor
+  (`-renderer none`) is taken at rest, with `-pulse 0`: it draws no frame, so
+  without that flag the script refuses the run for its missing frame-cost lines.
+  A window logged before the sweep's `entry 1 start` marker is left out and
+  counted in the table's provenance. `DS_DISPLAY=rotate` takes the sweep on the
+  rotated display at its physical size, and the default, `wm-size`, overrides
+  the display size; one APK gives different GPU times under the two at one
+  reported extent, so their tables are not one series. `rotate` refuses a sweep
+  whose extent is not landscape or that reports none, such as one at rest with
+  `-no-gpu-time`.
+
 - **`-pulse <seconds>` sets the Canvas baseline's scripted pulse period** (issue
   #1488, for story #1451). `DashsceneCanvasBaseline` pulsed every 2.5 s with no
   switch, and the spring settles in about 1.5 s. A compositor `--latency` dump
@@ -26,8 +54,8 @@ the Cargo workspace rather than moving on its own.
   refuses a sweep whose `[showcase] renderer:` or `[showcase] pulse:` readback
   does not match them. Held at rest (`-pulse 0`), the player skips drawing a
   settled scene, so the frame-cost and thread-cost lines do not close: that run
-  writes `unity-cpu.md` only, and the at-rest main-thread term is not reported
-  by this script.
+  writes only `unity-cpu.md` and, without `-no-gpu-time`, `unity-gpu.md`, and
+  the at-rest main-thread term is not reported by this script.
 
 - **The painter draws each rect's occlusion pieces rather than its whole box**
   (story #1450). `FramePacker` emits a rect's fill, stacked fills and stroke
