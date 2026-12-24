@@ -1,0 +1,35 @@
+session/shots/after-float against confirm/shots/confirm
+surfaces           0 px differ, largest channel difference 0, of 2527200 px; 4371 colours in the second
+typography         0 px differ, largest channel difference 0, of 2527200 px; 1196 colours in the second
+layout             0 px differ, largest channel difference 0, of 2527200 px; 628 colours in the second
+S1                 0 px differ, largest channel difference 0, of 2527200 px; 2 colours in the second
+RR1                0 px differ, largest channel difference 0, of 2527200 px; 5 colours in the second
+G1                 0 px differ, largest channel difference 0, of 2527200 px; 252 colours in the second
+A6                 0 px differ, largest channel difference 0, of 2527200 px; 2 colours in the second
+exit 0
+
+session/shots/after-float against session/shots/after-float-2
+surfaces           0 px differ, largest channel difference 0, of 2527200 px; 4371 colours in the second
+typography         0 px differ, largest channel difference 0, of 2527200 px; 1196 colours in the second
+layout             0 px differ, largest channel difference 0, of 2527200 px; 628 colours in the second
+S1                 0 px differ, largest channel difference 0, of 2527200 px; 2 colours in the second
+RR1                0 px differ, largest channel difference 0, of 2527200 px; 5 colours in the second
+G1                 0 px differ, largest channel difference 0, of 2527200 px; 252 colours in the second
+A6                 0 px differ, largest channel difference 0, of 2527200 px; 2 colours in the second
+exit 0
+
+session/shots/after-float against session/shots/before
+surfaces       27081 px differ, largest channel difference 2, of 2527200 px; 4404 colours in the second
+   box x 96 2206 y 50 757
+typography      3264 px differ, largest channel difference 2, of 2527200 px; 1192 colours in the second
+   box x 62 2106 y 79 793
+layout        562069 px differ, largest channel difference 83, of 2527200 px; 660 colours in the second
+   box x 53 2286 y 53 1026
+S1                 0 px differ, largest channel difference 0, of 2527200 px; 2 colours in the second
+RR1          1231195 px differ, largest channel difference 1, of 2527200 px; 5 colours in the second
+   box x 0 1519 y 0 809
+G1             72900 px differ, largest channel difference 1, of 2527200 px; 258 colours in the second
+   box x 103 1403 y 0 809
+A6                 0 px differ, largest channel difference 0, of 2527200 px; 2 colours in the second
+exit 1
+

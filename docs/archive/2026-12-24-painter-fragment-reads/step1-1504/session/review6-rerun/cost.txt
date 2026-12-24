@@ -1,0 +1,120 @@
+rest before {('before', 'painter', '2340x1080', ('DS_ARM_BEFORE',)): 50}
+rest before {('before', 'painter', '2340x1080', ('DS_ARM_BEFORE',)): 50}
+  scene surfaces   before      11.102 11.110 mean 11.106 spread 0.008 [[11.36, 11.1, 11.15, 11.09, 11.06, 11.11], [11.3, 11.11, 11.13, 11.09, 11.08, 11.14]]
+  scene typography before      7.482 7.454 mean 7.468 spread 0.028 [[7.37, 7.48, 7.48, 7.49, 7.48, 7.48], [7.36, 7.48, 7.48, 7.48, 7.48, 7.35]]
+  scene layout     before      6.900 6.906 mean 6.903 spread 0.006 [[6.89, 6.9, 6.9, 6.9, 6.9, 6.9], [6.9, 6.91, 6.9, 6.91, 6.9, 6.91]]
+  diag S1          before      3.102 3.102 mean 3.102 spread 0.000 [[3.16, 3.1, 3.1, 3.1, 3.1, 3.11], [3.16, 3.1, 3.1, 3.1, 3.1, 3.11]]
+  diag RR1         before      3.230 3.230 mean 3.230 spread 0.000 [[3.22, 3.23, 3.23, 3.23, 3.23, 3.23], [3.22, 3.23, 3.23, 3.23, 3.23, 3.23]]
+  diag G1          before      4.586 4.610 mean 4.598 spread 0.024 [[4.57, 4.61, 4.6, 4.61, 4.6, 4.51], [4.57, 4.61, 4.61, 4.61, 4.61, 4.61]]
+  diag A6          before      13.762 13.746 mean 13.754 spread 0.016 [[13.23, 13.79, 13.8, 13.71, 13.75, 13.76], [13.17, 13.75, 13.7, 13.79, 13.68, 13.81]]
+rest float {('float', 'painter', '2340x1080', ('DS_ARM_FLOAT',)): 50}
+rest float {('float', 'painter', '2340x1080', ('DS_ARM_FLOAT',)): 50}
+  scene surfaces   float       11.164 11.164 mean 11.164 spread 0.000 [[11.44, 11.14, 11.16, 11.18, 11.16, 11.18], [11.45, 11.22, 11.19, 11.14, 11.11, 11.16]]
+  scene typography float       7.720 7.722 mean 7.721 spread 0.002 [[7.61, 7.72, 7.72, 7.72, 7.72, 7.72], [7.61, 7.72, 7.73, 7.71, 7.73, 7.72]]
+  scene layout     float       7.196 7.194 mean 7.195 spread 0.002 [[7.18, 7.19, 7.19, 7.21, 7.19, 7.2], [7.19, 7.19, 7.2, 7.2, 7.19, 7.19]]
+  diag S1          float       3.098 3.088 mean 3.093 spread 0.010 [[3.14, 3.1, 3.1, 3.1, 3.1, 3.09], [3.1, 3.08, 3.09, 3.09, 3.09, 3.09]]
+  diag RR1         float       3.086 3.096 mean 3.091 spread 0.010 [[3.1, 3.11, 3.1, 3.09, 3.03, 3.1], [3.09, 3.1, 3.1, 3.09, 3.09, 3.1]]
+  diag G1          float       4.388 4.384 mean 4.386 spread 0.004 [[4.35, 4.39, 4.39, 4.39, 4.38, 4.39], [4.34, 4.39, 4.39, 4.38, 4.38, 4.38]]
+  diag A6          float       13.510 13.566 mean 13.538 spread 0.056 [[13.1, 13.54, 13.46, 13.54, 13.46, 13.55], [13.09, 13.55, 13.55, 13.54, 13.64, 13.55]]
+rest after-float {('after-float', 'painter', '2340x1080', ('DS_ARM_AFTER_FLOAT',)): 50}
+rest after-float {('after-float', 'painter', '2340x1080', ('DS_ARM_AFTER_FLOAT',)): 50}
+  scene surfaces   after-float 6.938 6.928 mean 6.933 spread 0.010 [[7.0, 6.94, 6.94, 6.94, 6.93, 6.94], [6.99, 6.92, 6.93, 6.94, 6.93, 6.92]]
+  scene typography after-float 3.012 3.002 mean 3.007 spread 0.010 [[3.07, 3.02, 3.01, 3.02, 3.01, 3.0], [3.04, 3.0, 3.0, 3.01, 3.0, 3.0]]
+  scene layout     after-float 3.730 3.734 mean 3.732 spread 0.004 [[3.72, 3.73, 3.73, 3.73, 3.73, 3.73], [3.71, 3.73, 3.74, 3.74, 3.73, 3.73]]
+  diag S1          after-float 1.438 1.452 mean 1.445 spread 0.014 [[1.47, 1.45, 1.46, 1.36, 1.46, 1.46], [1.46, 1.45, 1.45, 1.45, 1.45, 1.46]]
+  diag RR1         after-float 1.988 1.968 mean 1.978 spread 0.020 [[1.96, 1.99, 1.99, 1.99, 1.98, 1.99], [1.87, 1.96, 1.97, 1.97, 1.97, 1.97]]
+  diag G1          after-float 2.656 2.640 mean 2.648 spread 0.016 [[2.63, 2.66, 2.66, 2.66, 2.65, 2.65], [2.62, 2.64, 2.64, 2.64, 2.64, 2.64]]
+  diag A6          after-float 5.602 5.594 mean 5.598 spread 0.008 [[5.53, 5.61, 5.6, 5.6, 5.6, 5.6], [5.53, 5.59, 5.6, 5.59, 5.59, 5.6]]
+rest canvas {('-', 'canvas', '2340x1080', ()): 50}
+rest canvas {('-', 'canvas', '2340x1080', ()): 50}
+  scene surfaces   canvas      2.184 2.184 mean 2.184 spread 0.000 [[2.3, 2.19, 2.18, 2.18, 2.19, 2.18], [2.31, 2.18, 2.19, 2.19, 2.18, 2.18]]
+  scene typography canvas      1.630 1.630 mean 1.630 spread 0.000 [[1.83, 1.63, 1.63, 1.63, 1.63, 1.63], [1.87, 1.63, 1.63, 1.63, 1.63, 1.63]]
+  scene layout     canvas      2.154 2.172 mean 2.163 spread 0.018 [[2.22, 2.16, 2.09, 2.18, 2.17, 2.17], [2.23, 2.17, 2.17, 2.17, 2.18, 2.17]]
+  diag S1          canvas      1.040 1.040 mean 1.040 spread 0.000 [[1.07, 1.04, 1.04, 1.04, 1.04, 1.04], [1.07, 1.04, 1.04, 1.04, 1.04, 1.04]]
+  diag RR1         canvas      1.040 1.040 mean 1.040 spread 0.000 [[1.05, 1.04, 1.04, 1.04, 1.04, 1.04], [1.05, 1.04, 1.04, 1.04, 1.04, 1.04]]
+  diag G1          canvas      1.110 1.082 mean 1.096 spread 0.028 [[1.14, 1.11, 1.11, 1.11, 1.11, 1.11], [1.13, 0.98, 1.11, 1.11, 1.1, 1.11]]
+  diag A6          canvas      2.572 2.578 mean 2.575 spread 0.006 [[2.57, 2.58, 2.57, 2.57, 2.57, 2.57], [2.57, 2.58, 2.58, 2.58, 2.58, 2.57]]
+rest none {('-', 'none', '2340x1080', ()): 42}
+rest none {('-', 'none', '2340x1080', ()): 42}
+  scene surfaces   none        0.700 0.690 mean 0.695 spread 0.010 [[0.84, 0.7, 0.7, 0.7, 0.7, 0.7], [0.84, 0.69, 0.69, 0.69, 0.69, 0.69]]
+  scene typography none        0.698 0.690 mean 0.694 spread 0.008 [[0.68, 0.7, 0.7, 0.7, 0.7, 0.69], [0.68, 0.69, 0.69, 0.69, 0.69, 0.69]]
+  scene layout     none        0.686 0.690 mean 0.688 spread 0.004 [[0.68, 0.69, 0.69, 0.69, 0.68, 0.68], [0.68, 0.69, 0.69, 0.69, 0.69, 0.69]]
+  diag S1          none        0.690 0.690 mean 0.690 spread 0.000 [[0.68, 0.69, 0.69, 0.69, 0.69, 0.69], [0.68, 0.69, 0.69, 0.69, 0.69, 0.69]]
+  diag RR1         none        0.690 0.690 mean 0.690 spread 0.000 [[0.68, 0.69, 0.69, 0.69, 0.69, 0.69], [0.68, 0.69, 0.69, 0.69, 0.69, 0.69]]
+  diag G1          none        0.688 0.690 mean 0.689 spread 0.002 [[0.68, 0.69, 0.69, 0.69, 0.69, 0.68], [0.68, 0.69, 0.69, 0.69, 0.69, 0.69]]
+  diag A6          none        0.688 0.690 mean 0.689 spread 0.002 [[0.68, 0.69, 0.69, 0.69, 0.69, 0.68], [0.68, 0.69, 0.69, 0.69, 0.69, 0.69]]
+pulse before {('before', 'painter', '2340x1080', ('DS_ARM_BEFORE',)): 50}
+pulse before {('before', 'painter', '2340x1080', ('DS_ARM_BEFORE',)): 50}
+  scene surfaces   before      10.946 10.940 mean 10.943 spread 0.006 [[11.2, 10.95, 10.96, 10.97, 10.91, 10.94], [11.24, 10.96, 10.93, 10.95, 10.94, 10.92]]
+  scene typography before      7.526 7.502 mean 7.514 spread 0.024 [[7.42, 7.52, 7.53, 7.53, 7.53, 7.52], [7.41, 7.52, 7.49, 7.44, 7.53, 7.53]]
+  scene layout     before      6.860 6.860 mean 6.860 spread 0.000 [[6.85, 6.86, 6.86, 6.86, 6.86, 6.86], [6.85, 6.86, 6.86, 6.86, 6.86, 6.86]]
+  diag S1          before      3.110 3.106 mean 3.108 spread 0.004 [[3.15, 3.11, 3.11, 3.11, 3.11, 3.11], [3.16, 3.11, 3.11, 3.11, 3.1, 3.1]]
+  diag RR1         before      3.232 3.230 mean 3.231 spread 0.002 [[3.22, 3.23, 3.23, 3.23, 3.23, 3.24], [3.22, 3.23, 3.23, 3.23, 3.23, 3.23]]
+  diag G1          before      4.620 4.612 mean 4.616 spread 0.008 [[4.58, 4.62, 4.62, 4.62, 4.62, 4.62], [4.57, 4.61, 4.61, 4.61, 4.61, 4.62]]
+  diag A6          before      13.732 13.756 mean 13.744 spread 0.024 [[13.28, 13.7, 13.73, 13.75, 13.71, 13.77], [13.26, 13.76, 13.7, 13.75, 13.8, 13.77]]
+pulse after-float {('after-float', 'painter', '2340x1080', ('DS_ARM_AFTER_FLOAT',)): 50}
+pulse after-float {('after-float', 'painter', '2340x1080', ('DS_ARM_AFTER_FLOAT',)): 50}
+  scene surfaces   after-float 6.838 6.830 mean 6.834 spread 0.008 [[6.9, 6.84, 6.83, 6.84, 6.84, 6.84], [6.9, 6.83, 6.83, 6.83, 6.83, 6.83]]
+  scene typography after-float 3.006 3.006 mean 3.006 spread 0.000 [[3.06, 3.01, 3.01, 3.0, 3.0, 3.01], [3.05, 3.0, 3.01, 3.01, 3.0, 3.01]]
+  scene layout     after-float 3.700 3.682 mean 3.691 spread 0.018 [[3.69, 3.7, 3.7, 3.7, 3.7, 3.7], [3.69, 3.7, 3.7, 3.64, 3.67, 3.7]]
+  diag S1          after-float 1.440 1.440 mean 1.440 spread 0.000 [[1.47, 1.44, 1.44, 1.44, 1.44, 1.44], [1.47, 1.44, 1.44, 1.44, 1.44, 1.44]]
+  diag RR1         after-float 1.960 1.960 mean 1.960 spread 0.000 [[1.94, 1.96, 1.96, 1.96, 1.96, 1.96], [1.94, 1.96, 1.96, 1.96, 1.96, 1.96]]
+  diag G1          after-float 2.628 2.630 mean 2.629 spread 0.002 [[2.61, 2.63, 2.63, 2.63, 2.64, 2.61], [2.61, 2.63, 2.63, 2.63, 2.63, 2.63]]
+  diag A6          after-float 5.594 5.590 mean 5.592 spread 0.004 [[5.49, 5.6, 5.59, 5.59, 5.6, 5.59], [5.52, 5.59, 5.59, 5.59, 5.59, 5.59]]
+pulse canvas {('-', 'canvas', '2340x1080', ()): 50}
+pulse canvas {('-', 'canvas', '2340x1080', ()): 50}
+  scene surfaces   canvas      2.166 2.160 mean 2.163 spread 0.006 [[2.29, 2.17, 2.16, 2.17, 2.16, 2.17], [2.28, 2.16, 2.16, 2.16, 2.16, 2.16]]
+  scene typography canvas      1.664 1.666 mean 1.665 spread 0.002 [[1.64, 1.66, 1.67, 1.66, 1.66, 1.67], [1.91, 1.67, 1.66, 1.67, 1.66, 1.67]]
+  scene layout     canvas      2.180 2.184 mean 2.182 spread 0.004 [[2.27, 2.18, 2.18, 2.18, 2.18, 2.18], [2.22, 2.19, 2.19, 2.18, 2.18, 2.18]]
+  diag S1          canvas      1.038 1.018 mean 1.028 spread 0.020 [[1.06, 1.04, 1.04, 1.03, 1.04, 1.04], [1.06, 1.04, 1.04, 1.04, 0.94, 1.03]]
+  diag RR1         canvas      1.018 1.042 mean 1.030 spread 0.024 [[1.05, 1.04, 1.04, 1.04, 1.04, 0.93], [1.05, 1.04, 1.04, 1.04, 1.04, 1.05]]
+  diag G1          canvas      1.110 1.130 mean 1.120 spread 0.020 [[1.14, 1.11, 1.11, 1.11, 1.11, 1.11], [1.21, 1.13, 1.13, 1.13, 1.13, 1.13]]
+  diag A6          canvas      2.580 2.590 mean 2.585 spread 0.010 [[2.59, 2.58, 2.58, 2.58, 2.58, 2.58], [2.6, 2.59, 2.59, 2.59, 2.59, 2.59]]
+rest after-float - before
+   scene surfaces   -4.173 band 0.010 per round -4.164 -4.182
+   scene typography -4.461 band 0.028 per round -4.470 -4.452
+   scene layout     -3.171 band 0.006 per round -3.170 -3.172
+   diag S1          -1.657 band 0.014 per round -1.664 -1.650
+   diag RR1         -1.252 band 0.020 per round -1.242 -1.262
+   diag G1          -1.950 band 0.024 per round -1.930 -1.970
+   diag A6          -8.156 band 0.016 per round -8.160 -8.152
+rest float - before
+   scene surfaces   +0.058 band 0.008 per round +0.062 +0.054
+   scene typography +0.253 band 0.028 per round +0.238 +0.268
+   scene layout     +0.292 band 0.006 per round +0.296 +0.288
+   diag S1          -0.009 band 0.010 per round -0.004 -0.014
+   diag RR1         -0.139 band 0.010 per round -0.144 -0.134
+   diag G1          -0.212 band 0.024 per round -0.198 -0.226
+   diag A6          -0.216 band 0.056 per round -0.252 -0.180
+rest after-float - float
+   scene surfaces   -4.231 band 0.010 per round -4.226 -4.236
+   scene typography -4.714 band 0.010 per round -4.708 -4.720
+   scene layout     -3.463 band 0.004 per round -3.466 -3.460
+   diag S1          -1.648 band 0.014 per round -1.660 -1.636
+   diag RR1         -1.113 band 0.020 per round -1.098 -1.128
+   diag G1          -1.738 band 0.016 per round -1.732 -1.744
+   diag A6          -7.940 band 0.056 per round -7.908 -7.972
+rest after-float - canvas
+   scene surfaces   +4.749 band 0.010 per round +4.754 +4.744
+   scene typography +1.377 band 0.010 per round +1.382 +1.372
+   scene layout     +1.569 band 0.018 per round +1.576 +1.562
+   diag S1          +0.405 band 0.014 per round +0.398 +0.412
+   diag RR1         +0.938 band 0.020 per round +0.948 +0.928
+   diag G1          +1.552 band 0.028 per round +1.546 +1.558
+   diag A6          +3.023 band 0.008 per round +3.030 +3.016
+pulse after-float - before
+   scene surfaces   -4.109 band 0.008 per round -4.108 -4.110
+   scene typography -4.508 band 0.024 per round -4.520 -4.496
+   scene layout     -3.169 band 0.018 per round -3.160 -3.178
+   diag S1          -1.668 band 0.004 per round -1.670 -1.666
+   diag RR1         -1.271 band 0.002 per round -1.272 -1.270
+   diag G1          -1.987 band 0.008 per round -1.992 -1.982
+   diag A6          -8.152 band 0.024 per round -8.138 -8.166
+pulse after-float - canvas
+   scene surfaces   +4.671 band 0.008 per round +4.672 +4.670
+   scene typography +1.341 band 0.002 per round +1.342 +1.340
+   scene layout     +1.509 band 0.018 per round +1.520 +1.498
+   diag S1          +0.412 band 0.020 per round +0.402 +0.422
+   diag RR1         +0.930 band 0.024 per round +0.942 +0.918
+   diag G1          +1.509 band 0.020 per round +1.518 +1.500
+   diag A6          +3.007 band 0.010 per round +3.014 +3.000

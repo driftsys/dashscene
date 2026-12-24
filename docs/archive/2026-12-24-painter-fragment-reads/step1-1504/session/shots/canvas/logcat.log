@@ -1,0 +1,52 @@
+         1704186166.732  8440  8460 W Unity   : [showcase] thread cost counters this player cannot record: Render Thread, Canvas.SendWillRenderCanvases, Canvas.BuildBatch, GC Allocated In Frame
+         1704186166.763  8440  8460 I Unity   : [showcase] entries: 7 (3 scene(s), 4 document(s))
+         1704186166.764  8440  8460 I Unity   : [showcase] drawable: 2340x1080 px, document framing 400
+         1704186166.765  8440  8460 I Unity   : [showcase] graphics: Vulkan, Adreno (TM) 620, Vulkan 1.1.0 [512.490.0 (0x801ea000)]
+         1704186166.806  8440  8460 W Unity   : [showcase] thread cost counters this player cannot record: Render Thread, Canvas.SendWillRenderCanvases, Canvas.BuildBatch, GC Allocated In Frame
+         1704186166.807  8440  8460 I Unity   : [showcase] pulse: off
+         1704186166.808  8440  8460 I Unity   : [showcase] entries: 7 (3 scene(s), 4 document(s))
+         1704186166.808  8440  8460 I Unity   : [showcase] renderer: canvas
+         1704186166.809  8440  8460 I Unity   : [showcase] graphics: Vulkan, Adreno (TM) 620
+         1704186167.136  8440  8460 I Unity   : [showcase] drew scene surfaces: 33 element(s) through the canvas, 12 sprite(s), 0 isolated, 0 run(s) without text, refused shadows: not drawn — this painter emits no shadow instance. backdrop blurs: not drawn, and not fixable by adding a pass — a backdrop reads what the painter itself composited, and this painter's target also holds the engine's scene. image fills: not drawn — no texture is uploaded from the payload. baked vector nodes: not drawn — their outline is a coverage field rather than the parametric rounded box shaded here. render-target groups: not composited — a translucent group's overlapping children are drawn twice. 9 rect(s) affected, first at index 2. The document asked for these and this painter did not draw them.
+         1704186167.137  8440  8460 I Unity   : [showcase] arm -, renderer canvas, scene surfaces at 2340x1080, no painter
+         1704186171.308  8440  8460 I Unity   : [showcase] gpu time — scene surfaces at 2340x1080 over 235 frames — gpu mean 2.30 p50 2.19 p95 3.56 max 5.90 ms, unread 5
+         1704186171.309  8440  8460 I Unity   : [showcase] arm -, renderer canvas, scene surfaces at 2340x1080, no painter
+         1704186175.307  8440  8460 I Unity   : [showcase] gpu time — scene surfaces at 2340x1080 over 240 frames — gpu mean 2.19 p50 2.20 p95 2.23 max 2.25 ms, unread 0
+         1704186175.308  8440  8460 I Unity   : [showcase] arm -, renderer canvas, scene surfaces at 2340x1080, no painter
+         1704186176.002  8440  8460 I Unity   : [showcase] drew scene typography: 16 element(s) through the canvas, 3 sprite(s), 0 isolated, 0 run(s) without text
+         1704186176.002  8440  8460 I Unity   : [showcase] arm -, renderer canvas, scene typography at 2340x1080, no painter
+         1704186180.000  8440  8460 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 240 frames — gpu mean 1.85 p50 1.63 p95 1.68 max 55.61 ms, unread 0
+         1704186180.001  8440  8460 I Unity   : [showcase] arm -, renderer canvas, scene typography at 2340x1080, no painter
+         1704186183.999  8440  8460 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 225 frames — gpu mean 1.64 p50 1.64 p95 1.68 max 1.73 ms, unread 15
+         1704186184.000  8440  8460 I Unity   : [showcase] arm -, renderer canvas, scene typography at 2340x1080, no painter
+         1704186184.570  8440  8460 I Unity   : [showcase] drew scene layout: 30 element(s) through the canvas, 5 sprite(s), 0 isolated, 0 run(s) without text
+         1704186184.570  8440  8460 I Unity   : [showcase] arm -, renderer canvas, scene layout at 2340x1080, no painter
+         1704186188.532  8440  8460 I Unity   : [showcase] gpu time — scene layout at 2340x1080 over 236 frames — gpu mean 2.24 p50 2.16 p95 2.21 max 21.39 ms, unread 4
+         1704186188.533  8440  8460 I Unity   : [showcase] arm -, renderer canvas, scene layout at 2340x1080, no painter
+         1704186192.532  8440  8460 I Unity   : [showcase] gpu time — scene layout at 2340x1080 over 237 frames — gpu mean 2.18 p50 2.17 p95 2.21 max 2.25 ms, unread 3
+         1704186192.532  8440  8460 I Unity   : [showcase] arm -, renderer canvas, scene layout at 2340x1080, no painter
+         1704186193.035  8440  8460 I Unity   : [showcase] drew diag S1: 2 element(s) through the canvas, 1 sprite(s), 0 isolated, 0 run(s) without text
+         1704186193.035  8440  8460 I Unity   : [showcase] arm -, renderer canvas, diag S1 at 2340x1080, no painter
+         1704186197.015  8440  8460 I Unity   : [showcase] gpu time — diag S1 at 2340x1080 over 237 frames — gpu mean 1.07 p50 1.03 p95 1.08 max 8.28 ms, unread 3
+         1704186197.015  8440  8460 I Unity   : [showcase] arm -, renderer canvas, diag S1 at 2340x1080, no painter
+         1704186201.014  8440  8460 I Unity   : [showcase] gpu time — diag S1 at 2340x1080 over 235 frames — gpu mean 1.03 p50 1.04 p95 1.08 max 1.14 ms, unread 5
+         1704186201.015  8440  8460 I Unity   : [showcase] arm -, renderer canvas, diag S1 at 2340x1080, no painter
+         1704186201.521  8440  8460 I Unity   : [showcase] drew diag RR1: 2 element(s) through the canvas, 1 sprite(s), 0 isolated, 0 run(s) without text
+         1704186201.521  8440  8460 I Unity   : [showcase] arm -, renderer canvas, diag RR1 at 2340x1080, no painter
+         1704186205.497  8440  8460 I Unity   : [showcase] gpu time — diag RR1 at 2340x1080 over 238 frames — gpu mean 0.97 p50 0.92 p95 1.08 max 4.39 ms, unread 2
+         1704186205.498  8440  8460 I Unity   : [showcase] arm -, renderer canvas, diag RR1 at 2340x1080, no painter
+         1704186209.497  8440  8460 I Unity   : [showcase] gpu time — diag RR1 at 2340x1080 over 237 frames — gpu mean 1.05 p50 1.05 p95 1.09 max 1.12 ms, unread 3
+         1704186209.497  8440  8460 I Unity   : [showcase] arm -, renderer canvas, diag RR1 at 2340x1080, no painter
+         1704186210.016  8440  8460 I Unity   : [showcase] drew diag G1: 2 element(s) through the canvas, 0 sprite(s), 0 isolated, 0 run(s) without text
+         1704186210.017  8440  8460 I Unity   : [showcase] arm -, renderer canvas, diag G1 at 2340x1080, no painter
+         1704186213.980  8440  8460 I Unity   : [showcase] gpu time — diag G1 at 2340x1080 over 235 frames — gpu mean 1.15 p50 1.10 p95 1.16 max 16.44 ms, unread 5
+         1704186213.981  8440  8460 I Unity   : [showcase] arm -, renderer canvas, diag G1 at 2340x1080, no painter
+         1704186217.980  8440  8460 I Unity   : [showcase] gpu time — diag G1 at 2340x1080 over 235 frames — gpu mean 1.11 p50 1.12 p95 1.17 max 1.20 ms, unread 5
+         1704186217.980  8440  8460 I Unity   : [showcase] arm -, renderer canvas, diag G1 at 2340x1080, no painter
+         1704186218.533  8440  8460 I Unity   : [showcase] drew diag A6: 7 element(s) through the canvas, 1 sprite(s), 0 isolated, 0 run(s) without text
+         1704186218.533  8440  8460 I Unity   : [showcase] arm -, renderer canvas, diag A6 at 2340x1080, no painter
+         1704186218.534  8440  8460 I Unity   : [showcase] all 7 entries drew (3 scene(s), 4 document(s))
+         1704186222.512  8440  8460 I Unity   : [showcase] gpu time — diag A6 at 2340x1080 over 238 frames — gpu mean 2.58 p50 2.57 p95 2.61 max 9.28 ms, unread 2
+         1704186222.512  8440  8460 I Unity   : [showcase] arm -, renderer canvas, diag A6 at 2340x1080, no painter
+         1704186226.511  8440  8460 I Unity   : [showcase] gpu time — diag A6 at 2340x1080 over 236 frames — gpu mean 2.58 p50 2.58 p95 2.61 max 2.64 ms, unread 4
+         1704186226.512  8440  8460 I Unity   : [showcase] arm -, renderer canvas, diag A6 at 2340x1080, no painter

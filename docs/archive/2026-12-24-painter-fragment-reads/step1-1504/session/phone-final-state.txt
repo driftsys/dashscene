@@ -1,0 +1,11 @@
+host 2026-12-24 15:01:10 CET, serial 11181FDD4002MY
+$ wm size
+Physical size: 1080x2340
+$ settings get system user_rotation
+0
+$ settings get system accelerometer_rotation
+0
+$ pidof com.driftsys.dashscene.showcase || echo "no process"
+no process
+$ sha256sum $(pm path com.driftsys.dashscene.showcase | sed s/^package://)
+86c99cb2caa28d6c9dc39375f82751e184fb7ba82084cb81084a53fd851c5080  /data/app/~~pIe9v_t3zvQOvfiyBA8Wjw==/com.driftsys.dashscene.showcase-3B3TNn27KNWcv8tzGIQmnw==/base.apk

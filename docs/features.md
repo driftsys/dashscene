@@ -678,8 +678,12 @@ Checked against `crates/dashpaint/src/lib.rs`, `crates/dashscene-skia/src/`,
       on Metal only. Unity's `CompileVariant` returns no bytes for a fragment
       on Vulkan or GLES3x even for URP's own unlit shader — the gate compiles
       that shader as a control and scopes its emptiness check to the pairs
-      where the call discriminates — so on the two target-fleet APIs the
-      fragment evidence is the API's `Success` flag alone.
+      where the call discriminates — so under Vulkan the fragment evidence is
+      the API's `Success` flag alone. For GLES3x the vertex compile returns the
+      text of both stages, and since story #1504 the gate reads it: the table
+      rows of the fragment stage, its precision in the two blended shaders,
+      and on the ordered path the storage buffers of both stages and the
+      table rows of the vertex stage.
 
       **And it has been run.** `just unity-render` builds a **player**, draws
       `goldens/dsb/v03-paint.dsb` and reads the pixels back. The package's
@@ -709,11 +713,14 @@ Checked against `crates/dashpaint/src/lib.rs`, `crates/dashscene-skia/src/`,
       **What it costs beside Unity's own user-interface system was measured on
       2026-12-23**, on one phone (a Pixel 5), with the three showcase scenes
       drawn both ways in the same player
-      (`docs/design/android-toolchain.md`). Both hold 60 frames per second on
-      every scene. This renderer takes 3.1 to 5.1 times the graphics processor
-      time, where the requirement is no more than the same; story #1504 is the
-      work on that. It takes less processor time per frame on five of the six
-      readings, and slightly more on one, the `layout` scene when nothing moves.
+      (`docs/design/android-toolchain.md`). Both held 60 frames per second on
+      every scene. This renderer took 3.1 to 5.1 times the graphics processor
+      time on that date, where the requirement is no more than the same; story
+      #1504 is the work on that, and the same record holds an interim reading of
+      its first step, which is still above the requirement. In the measurement
+      of 2026-12-23 this renderer took less processor time per frame on five of
+      the six readings, and slightly more on one, the `layout` scene when nothing
+      moves.
       A second processor requirement, on the main thread alone, could not be
       measured, and the owner withdrew it on 2026-12-24. The readings are taken
       again after story #1504.

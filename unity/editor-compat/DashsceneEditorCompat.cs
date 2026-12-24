@@ -34,6 +34,8 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Runtime.InteropServices;
+using System.Text;
+using System.Text.RegularExpressions;
 using UnityEditor;
 using UnityEditor.Build;
 using UnityEngine;
@@ -67,6 +69,184 @@ public static class DashsceneEditorCompat
     {
         "DASHSCENE_PROCEDURAL",
         "DOTS_INSTANCING_ON + DASHSCENE_PROCEDURAL",
+    };
+
+    /// What the per-document kind keywords start with, `DS_HAS_CLIPS` and
+    /// `DS_HAS_STROKES`. The GLES text is read under every combination of the
+    /// ones a shader declares.
+    private const string KindKeywordPrefix = "DS_HAS_";
+
+    /// How many keyword sets the GLES text of each blended shader is read
+    /// under: two to the power of the kind keywords it declares.
+    ///
+    /// **Stated, not only derived.** The keywords come from each shader's own
+    /// `#pragma` lines, and a detection that matched none would read one set
+    /// and report success.
+    private static readonly (string Shader, int Sets)[] GlesTextSets =
+    {
+        ("Text.shader", 2),
+        ("UnlitOverlay.shader", 4),
+    };
+
+    /// The same for the BatchRendererGroup path, which every shader has.
+    private static readonly (string Shader, int Sets)[] DotsTextSets =
+    {
+        ("LitCutout.shader", 4),
+        ("LitOpaque.shader", 4),
+        ("Text.shader", 2),
+        ("UnlitOverlay.shader", 4),
+    };
+
+    /// The keyword of the BatchRendererGroup path.
+    private const string DotsKeyword = "DOTS_INSTANCING_ON";
+
+    /// The most paint, stroke and glyph rows one path of a stage may load: the
+    /// two of a gradient, a stroke or a glyph. It holds for a pixel on the
+    /// BatchRendererGroup path and for a vertex on the ordered path.
+    private const int RowsPerPath = 2;
+
+    /// The most storage buffers the ordered path's vertex stage may declare: the
+    /// minimum Vulkan guarantees for `maxPerStageDescriptorStorageBuffers`.
+    private const int MostVertexBuffers = 4;
+
+    /// GLES text in the form Unity writes it, in which `MostRowLoads` counts
+    /// four rows: one before the first `if`, one in it, and two in one statement
+    /// of the block inside it. The first statement names two components of one
+    /// row. The last block follows the first `if`, so its row is not added,
+    /// although a path through both blocks loads five. The stroke and glyph rows
+    /// have a swizzled index, as Unity writes them.
+    private static readonly string[] RowSample =
+    {
+        "#ifdef FRAGMENT",
+        "void main()",
+        "{",
+        "    u_xlat0.xy = vec2(uintBitsToFloat(_DsPaints_buf[u_xlati0].value[(0 >> 2) + 0]), "
+            + "uintBitsToFloat(_DsPaints_buf[u_xlati0].value[(0 >> 2) + 1]));",
+        "    if(u_xlatb1.x){",
+        "        u_xlat1.x = uintBitsToFloat(_DsStrokes_buf[u_xlati1.x].value[(0 >> 2) + 0]);",
+        "        if(u_xlatb1.y){",
+        "            u_xlat2.xy = vec2(uintBitsToFloat(_DsGlyphs_buf[u_xlati2.x].value[(0 >> 2) + 0]), "
+            + "uintBitsToFloat(_DsGlyphs_buf[u_xlati2.y].value[(0 >> 2) + 0]));",
+        "        }",
+        "    } else {",
+        "        u_xlat1.x = uintBitsToFloat(_DsPaints_buf[u_xlati3].value[(0 >> 2) + 0]);",
+        "    }",
+        "    if(u_xlatb1.z){",
+        "        u_xlat3.x = uintBitsToFloat(_DsPaints_buf[u_xlati4].value[(0 >> 2) + 0]);",
+        "    }",
+        "    return;",
+        "}",
+    };
+
+    /// What `MostRowLoads` counts in `RowSample`. Not `RowsPerPath`, which is
+    /// the correct count of every shader.
+    private const int RowSampleLoads = 4;
+
+    /// GLES declarations in the form Unity writes them: one storage buffer of
+    /// each name the shading declares, out of order, one of them twice, then two
+    /// whose names do not start with `_Ds`, one of them not `readonly`, and a
+    /// uniform. `unity/package-gate` holds the names to the shading's.
+    private static readonly string[] BufferSample =
+    {
+        "layout(std430, binding = 1) readonly buffer _DsStrokes {",
+        "layout(std430, binding = 2) readonly buffer _DsPaints {",
+        "layout(std430, binding = 3) readonly buffer _DsInstances {",
+        "layout(std430, binding = 4) readonly buffer _DsGlyphs {",
+        "layout(std430, binding = 5) readonly buffer _DsExtents {",
+        "layout(std430, binding = 6) readonly buffer _DsClipBoxes {",
+        "layout(std430, binding = 6) readonly buffer _DsClipBoxes {",
+        "layout(std430, binding = 7) readonly buffer unity_Other {",
+        "layout(std430, binding = 8) buffer ds_Tint {",
+        "uniform int _DsFirstInstance;",
+    };
+
+    /// Exactly what `StorageBuffers` finds in `BufferSample`.
+    private static readonly string[] BufferSampleNames =
+    {
+        "_DsClipBoxes",
+        "_DsExtents",
+        "_DsGlyphs",
+        "_DsInstances",
+        "_DsPaints",
+        "_DsStrokes",
+        "ds_Tint",
+        "unity_Other",
+    };
+
+    /// GLES text in the form Unity writes it, with a fault of each kind
+    /// `PrecisionFaults` reports: both `highp` defaults are absent, the one
+    /// `precision` line there is `mediump`, and `u_xlat16_1` takes a coordinate
+    /// and then a sample, as in issue #1509.
+    private static readonly string[] FaultySample =
+    {
+        "#ifdef FRAGMENT",
+        "#version 310 es",
+        "precision mediump float;",
+        "UNITY_LOCATION(0) uniform mediump sampler2D _DsSample;",
+        "UNITY_LOCATION(1) uniform sampler2D _DsUnqualified;",
+        "UNITY_LOCATION(2) uniform samplerCube _DsUnqualifiedCube;",
+        "UNITY_LOCATION(3) uniform isampler2D _DsUnqualifiedInt;",
+        "UNITY_LOCATION(4) uniform usampler2D _DsUnqualifiedUint;",
+        "layout(location = 0) in mediump  vec2 vs_TEXCOORD0;",
+        "layout(location = 1) flat in mediump uvec4 vs_TEXCOORD5;",
+        "layout(location = 0) out lowp vec4 SV_Target0;",
+        "highp vec2 u_xlat0;",
+        "mediump vec4 u_xlat16_1;",
+        "mediump int u_xlati16_2;",
+        "mediump uint u_xlatu16_3;",
+        "mediump ivec2 u_xlati16_4;",
+        "void main()",
+        "{",
+        "    u_xlat0.xy = vs_TEXCOORD0.yx * vec2(0.5, 0.5);",
+        "    u_xlat16_1.xy = (-u_xlat0.xy) + vs_TEXCOORD0.yx;",
+        "    u_xlat16_1 = textureLod(_DsSample, u_xlat0.xy, 0.0);",
+        "    SV_Target0 = u_xlat16_1;",
+        "    return;",
+        "}",
+    };
+
+    /// Exactly what `PrecisionFaults` reports for `FaultySample`, in order. The
+    /// `highp` temporary is in none of it.
+    private static readonly string[] FaultySampleReport =
+    {
+        "no `precision highp float;`",
+        "no `precision highp int;`",
+        "`precision mediump float;`",
+        "`UNITY_LOCATION(0) uniform mediump sampler2D _DsSample;`",
+        "`UNITY_LOCATION(1) uniform sampler2D _DsUnqualified;`",
+        "`UNITY_LOCATION(2) uniform samplerCube _DsUnqualifiedCube;`",
+        "`UNITY_LOCATION(3) uniform isampler2D _DsUnqualifiedInt;`",
+        "`UNITY_LOCATION(4) uniform usampler2D _DsUnqualifiedUint;`",
+        "`layout(location = 0) in mediump  vec2 vs_TEXCOORD0;`",
+        "`layout(location = 1) flat in mediump uvec4 vs_TEXCOORD5;`",
+        "`layout(location = 0) out lowp vec4 SV_Target0;` takes "
+            + "[SV_Target0 = u_xlat16_1]",
+        "`mediump vec4 u_xlat16_1;` takes "
+            + "[u_xlat16_1.xy = (-u_xlat0.xy) + vs_TEXCOORD0.yx; "
+            + "u_xlat16_1 = textureLod(_DsSample, u_xlat0.xy, 0.0)]",
+        "`mediump int u_xlati16_2;`",
+        "`mediump uint u_xlatu16_3;`",
+        "`mediump ivec2 u_xlati16_4;`",
+    };
+
+    /// The same stage with every value at full precision, which reports nothing.
+    private static readonly string[] CleanSample =
+    {
+        "#ifdef FRAGMENT",
+        "#version 310 es",
+        "precision highp float;",
+        "precision highp int;",
+        "UNITY_LOCATION(0) uniform highp sampler2D _DsSample;",
+        "layout(location = 0) in highp  vec2 vs_TEXCOORD0;",
+        "layout(location = 0) out highp vec4 SV_Target0;",
+        "vec4 u_xlat0;",
+        "void main()",
+        "{",
+        "    u_xlat0.xy = vs_TEXCOORD0.yx * vec2(0.5, 0.5);",
+        "    u_xlat0 = textureLod(_DsSample, u_xlat0.xy, 0.0);",
+        "    SV_Target0 = u_xlat0;",
+        "    return;",
+        "}",
     };
 
     /// The two programmable stages a BatchRendererGroup pass carries.
@@ -407,7 +587,17 @@ public static class DashsceneEditorCompat
                 }
                 proceduralShaders++;
             }
+
+            CheckDotsGlesText(path, data, failures);
+            if (declaresProcedural)
+            {
+                CheckGlesText(path, data, failures);
+            }
         }
+
+        CheckPrecisionSamples(failures);
+        CheckRowLoadSample(failures);
+        CheckBufferSample(failures);
 
         // **The declaring shaders are the expected two, by name.** The
         // per-shader rules above hold over the shaders the pragma scan found,
@@ -477,6 +667,403 @@ public static class DashsceneEditorCompat
                 : $"[unity-editor] FAILED with {failures.Count} problem(s).");
 
         EditorApplication.Exit(failures.Count == 0 ? 0 : 1);
+    }
+
+    /// <summary>
+    /// Reads the GLES text of every procedural variant `path` can draw with,
+    /// logs what each stage reads, and refuses a fragment stage that can hold a
+    /// value at 16 bits.
+    /// </summary>
+    ///
+    /// Which buffers a stage declares, and at which precision a value is held,
+    /// are the compiler's decisions, so the HLSL does not show them. One line
+    /// per keyword set names the storage buffers of each stage and every
+    /// value the fragment stage assigns to a `mediump` variable, which a driver
+    /// may hold at 16 bits. The compiler reuses one temporary for unrelated
+    /// values, so the sample of a `mediump` texture can make a document
+    /// coordinate `mediump` too (issue #1509).
+    ///
+    /// **Every 16-bit value fails the gate, not only a coordinate.** The text
+    /// copies values through temporaries, so an operand's name does not say what
+    /// it holds. An absent stage, an absent `_DsInstances` in the vertex stage
+    /// and a keyword set that was not read fail it too.
+    ///
+    /// **The fragment stage may read one storage buffer, `_DsClipBoxes`, and
+    /// only with `DS_HAS_CLIPS`.** The vertex stage passes the instance row and
+    /// the paint, stroke and glyph rows as flat interpolants (story #1504).
+    ///
+    /// **The vertex stage loads the two rows of the instance's own kind.** Where
+    /// the compiler does the loads of two kinds and selects, one of them has an
+    /// index taken from a row number of another table, which can be past the end
+    /// of its own. That shows as a third row on one path. `MostRowLoads` states
+    /// what the count does not see, and the count says nothing about an index: a
+    /// single load at a wrong one passes. `_DsExtents` is not counted.
+    ///
+    /// **GLES only.** `CompileVariant` returns no data for a Vulkan fragment
+    /// stage, so this says nothing about the binary a Vulkan device runs.
+    private static void CheckGlesText(string path, ShaderData data, List<string> failures)
+    {
+        var read = 0;
+        for (var s = 0; s < data.SubshaderCount; s++)
+        {
+            var subshader = data.GetSubshader(s);
+            for (var p = 0; p < subshader.PassCount; p++)
+            {
+                var pass = subshader.GetPass(p);
+                foreach (var set in KindSets(path, ProceduralKeyword))
+                {
+                    // Unity compiles both GLES stages into the vertex program,
+                    // each under its own `#ifdef`.
+                    var info = pass.CompileVariant(
+                        UnityEditor.Rendering.ShaderType.Vertex,
+                        set,
+                        UnityEditor.Rendering.ShaderCompilerPlatform.GLES3x,
+                        BuildTarget.Android);
+                    var name = $"{path} pass {p} GLES3x with {string.Join(" + ", set)}";
+                    var text = Encoding.UTF8.GetString(info.ShaderData ?? Array.Empty<byte>());
+                    var vertex = GlesSection(text, "#ifdef VERTEX", "#ifdef FRAGMENT");
+                    var fragment = GlesSection(text, "#ifdef FRAGMENT", null);
+                    if (vertex == null || fragment == null)
+                    {
+                        failures.Add(
+                            $"{name}: the compiled text has "
+                            + $"{(vertex == null ? "no" : "a")} vertex stage and "
+                            + $"{(fragment == null ? "no" : "a")} fragment stage, so what the "
+                            + "stages read is checked by nothing here.");
+                        continue;
+                    }
+
+                    var vertexBuffers = StorageBuffers(vertex);
+                    if (!vertexBuffers.Contains("_DsInstances"))
+                    {
+                        failures.Add(
+                            $"{name}: the vertex stage declares [{string.Join(", ", vertexBuffers)}] "
+                            + "and not _DsInstances, so this is not the text of an ordered draw.");
+                    }
+                    if (vertexBuffers.Count > MostVertexBuffers)
+                    {
+                        failures.Add(
+                            $"{name}: the vertex stage declares {vertexBuffers.Count} storage buffers, "
+                            + $"[{string.Join(", ", vertexBuffers)}]. Vulkan guarantees "
+                            + $"{MostVertexBuffers} per stage.");
+                    }
+
+                    var vertexRows = MostRowLoads(vertex);
+                    if (vertexRows != RowsPerPath)
+                    {
+                        failures.Add(
+                            $"{name}: one path of the vertex stage loads {vertexRows} table row(s), "
+                            + $"not {RowsPerPath}. A row of a kind the instance does not have can be "
+                            + "past the end of its table.");
+                    }
+
+                    var fragmentBuffers = StorageBuffers(fragment);
+                    var allowedBuffers = set.Contains("DS_HAS_CLIPS")
+                        ? new[] { "_DsClipBoxes" }
+                        : Array.Empty<string>();
+                    if (!fragmentBuffers.SequenceEqual(allowedBuffers))
+                    {
+                        failures.Add(
+                            $"{name}: the fragment stage declares the storage buffers "
+                            + $"[{string.Join(", ", fragmentBuffers)}] and not "
+                            + $"[{string.Join(", ", allowedBuffers)}]. Still read once per pixel: "
+                            + $"[{string.Join(", ", fragmentBuffers.Except(allowedBuffers))}]. The "
+                            + "vertex stage passes the instance row and its kind's two table rows "
+                            + "as flat interpolants.");
+                    }
+
+                    foreach (var fault in PrecisionFaults(fragment))
+                    {
+                        failures.Add(
+                            $"{name}: the fragment stage can hold a value at 16 bits: {fault}.");
+                    }
+
+                    read++;
+                    Debug.Log(
+                        $"[unity-editor] {name}: vertex reads "
+                        + $"[{string.Join(", ", vertexBuffers)}] and at most {vertexRows} table "
+                        + "row(s), fragment reads "
+                        + $"[{string.Join(", ", fragmentBuffers)}], fragment mediump "
+                        + $"[{string.Join("; ", MediumpAssignments(fragment))}]");
+                }
+            }
+        }
+
+        var expected = GlesTextSets
+            .Where(row => row.Shader == Path.GetFileName(path))
+            .Sum(row => row.Sets);
+        if (read != expected)
+        {
+            failures.Add(
+                $"{path}: the GLES text was read under {read} keyword set(s), not {expected}.");
+        }
+    }
+
+    /// <summary>
+    /// Reads the fragment stage of the BatchRendererGroup path in the GLES text
+    /// of every keyword set: counts the paint, stroke and glyph rows one pixel
+    /// loads, and refuses a value held at 16 bits in the two blended shaders.
+    /// </summary>
+    ///
+    /// **The lit shaders' precision is not checked.** URP's own lighting code
+    /// declares `mediump` values in them, so a correct lit shader has faults and
+    /// the refusal cannot hold there. That the gradient strip, which all four
+    /// shaders have, and the atlas, which `Text.shader` alone has, are declared at
+    /// full precision is held by `unity/package-gate`'s
+    /// `each_sampled_texture_is_declared_once_at_full_precision`.
+    ///
+    /// The fragment stage reads the rows itself there. Where the source reads
+    /// them before the kind is known, the compiled code can load a gradient's two
+    /// rows and a solid's one, and select, which shows as a third row on one path
+    /// (story #1504).
+    private static void CheckDotsGlesText(string path, ShaderData data, List<string> failures)
+    {
+        var read = 0;
+        for (var s = 0; s < data.SubshaderCount; s++)
+        {
+            var subshader = data.GetSubshader(s);
+            for (var p = 0; p < subshader.PassCount; p++)
+            {
+                var pass = subshader.GetPass(p);
+                foreach (var set in KindSets(path, DotsKeyword))
+                {
+                    var info = pass.CompileVariant(
+                        UnityEditor.Rendering.ShaderType.Vertex,
+                        set,
+                        UnityEditor.Rendering.ShaderCompilerPlatform.GLES3x,
+                        BuildTarget.Android);
+                    var name = $"{path} pass {p} GLES3x with {string.Join(" + ", set)}";
+                    var text = Encoding.UTF8.GetString(info.ShaderData ?? Array.Empty<byte>());
+                    var fragment = GlesSection(text, "#ifdef FRAGMENT", null);
+                    if (fragment == null)
+                    {
+                        failures.Add(
+                            $"{name}: the compiled text has no fragment stage, so what a pixel "
+                            + "reads is checked by nothing here.");
+                        continue;
+                    }
+
+                    var loads = MostRowLoads(fragment);
+                    if (loads != RowsPerPath)
+                    {
+                        failures.Add(
+                            $"{name}: one path of the fragment stage loads {loads} table row(s), "
+                            + $"not {RowsPerPath}. A pixel loads the rows of its own kind only.");
+                    }
+
+                    var faults = PrecisionFaults(fragment);
+                    if (ProceduralShaders.Contains(Path.GetFileName(path)))
+                    {
+                        foreach (var fault in faults)
+                        {
+                            failures.Add(
+                                $"{name}: the fragment stage can hold a value at 16 bits: {fault}.");
+                        }
+                    }
+
+                    read++;
+                    Debug.Log(
+                        $"[unity-editor] {name}: at most {loads} table row(s) per pixel, "
+                        + $"{faults.Count} value(s) that can be held at 16 bits");
+                }
+            }
+        }
+
+        var expected = DotsTextSets
+            .Where(row => row.Shader == Path.GetFileName(path))
+            .Sum(row => row.Sets);
+        if (read != expected)
+        {
+            failures.Add(
+                $"{path}: the fragment text of the BatchRendererGroup path was read under {read} "
+                + $"keyword set(s), not {expected}.");
+        }
+    }
+
+    /// The most rows a block of a stage's GLES text loads, together with the
+    /// rows the blocks around it loaded before it.
+    ///
+    /// One statement loads one row, however many of its components it names.
+    ///
+    /// **Two things this does not see.** Two blocks that follow each other are
+    /// not added, because the compiler writes the arms of an early return that
+    /// way: a pixel that loads two rows in one block and a third after it counts
+    /// as two. And this is the maximum over all paths, so a kind that needs one
+    /// row and loads two is not reported.
+    private static int MostRowLoads(string section)
+    {
+        var loads = new Stack<int>();
+        loads.Push(0);
+        var most = 0;
+        foreach (var line in section.Split('\n'))
+        {
+            var rows = Regex.Matches(line, "\\b_Ds(?:Paints|Strokes|Glyphs)_buf\\[[^\\]]+\\]")
+                .Cast<Match>()
+                .Select(match => match.Value)
+                .Distinct()
+                .Count();
+            loads.Push(loads.Pop() + rows);
+            most = Math.Max(most, loads.Sum());
+            foreach (var c in line)
+            {
+                if (c == '{')
+                {
+                    loads.Push(0);
+                }
+                else if (c == '}')
+                {
+                    loads.Pop();
+                }
+            }
+        }
+        return most;
+    }
+
+    /// Runs `MostRowLoads` on the fixed sample.
+    ///
+    /// The correct count is the same for every shader, so the shaders alone
+    /// cannot show that the counter counts.
+    private static void CheckRowLoadSample(List<string> failures)
+    {
+        var loads = MostRowLoads(string.Join("\n", RowSample));
+        if (loads != RowSampleLoads)
+        {
+            failures.Add(
+                "the row count does not read its fixed sample of GLES text: it counts "
+                + $"{loads} row(s) on one path, not {RowSampleLoads}.");
+        }
+    }
+
+    /// Runs `StorageBuffers` on the fixed sample.
+    ///
+    /// A pattern that no longer finds one of the names reports a fragment stage
+    /// that still reads that buffer as one that does not.
+    private static void CheckBufferSample(List<string> failures)
+    {
+        var buffers = StorageBuffers(string.Join("\n", BufferSample));
+        if (!buffers.SequenceEqual(BufferSampleNames))
+        {
+            failures.Add(
+                "the buffer check does not read its fixed sample of GLES text: it finds "
+                + $"[{string.Join(", ", buffers)}], not [{string.Join(", ", BufferSampleNames)}].");
+        }
+    }
+
+    /// `keyword` with every combination of the kind keywords `path` declares.
+    private static List<string[]> KindSets(string path, string keyword)
+    {
+        var kinds = File.ReadAllLines(path)
+            .Where(line => line.TrimStart().StartsWith("#pragma", StringComparison.Ordinal))
+            .SelectMany(line => line.Split(' '))
+            .Where(word => word.StartsWith(KindKeywordPrefix, StringComparison.Ordinal))
+            .Distinct();
+        var sets = new List<string[]> { new[] { keyword } };
+        foreach (var kind in kinds)
+        {
+            sets.AddRange(sets.ConvertAll(set => set.Append(kind).ToArray()));
+        }
+        return sets;
+    }
+
+    /// One stage's part of Unity's GLES text: from `from` to `to`, or to the end
+    /// where `to` is null. Null where the marker or the stage's `main` is absent.
+    private static string GlesSection(string text, string from, string to)
+    {
+        var start = text.IndexOf(from, StringComparison.Ordinal);
+        if (start < 0)
+        {
+            return null;
+        }
+        var end = to == null ? -1 : text.IndexOf(to, start, StringComparison.Ordinal);
+        var section = end < 0 ? text.Substring(start) : text.Substring(start, end - start);
+        return section.Contains("void main()") ? section : null;
+    }
+
+    /// Every storage buffer one stage's GLES text declares, whatever its name,
+    /// sorted.
+    private static List<string> StorageBuffers(string section)
+    {
+        return Regex.Matches(section, "\\bbuffer\\s+(\\w+)")
+            .Cast<Match>()
+            .Select(match => match.Groups[1].Value)
+            .Distinct()
+            .OrderBy(buffer => buffer, StringComparer.Ordinal)
+            .ToList();
+    }
+
+    /// Runs `PrecisionFaults` on the two fixed samples.
+    ///
+    /// The shader's correct report is empty, which a parser that finds nothing
+    /// returns as well, so the shader alone cannot show that the parser works.
+    private static void CheckPrecisionSamples(List<string> failures)
+    {
+        foreach (var (sample, expected) in new[]
+        {
+            (FaultySample, FaultySampleReport),
+            (CleanSample, Array.Empty<string>()),
+        })
+        {
+            var report = PrecisionFaults(string.Join("\n", sample));
+            if (!report.SequenceEqual(expected))
+            {
+                failures.Add(
+                    "the precision check does not read its fixed sample of GLES text: it "
+                    + $"reports [{string.Join(" | ", report)}], not "
+                    + $"[{string.Join(" | ", expected)}].");
+            }
+        }
+    }
+
+    /// Everything in a fragment stage's GLES text that lets a value be held at
+    /// fewer than 32 bits, in words.
+    ///
+    /// The default precisions are checked because a variable without a
+    /// qualifier takes them. Every line with the word `mediump` or `lowp` is
+    /// reported, whatever it declares, so an input, a sampler, an output and a
+    /// temporary are all covered, with the values assigned to each. A sampler
+    /// uniform that is not written `highp` is reported too: the default float
+    /// precision does not apply to it, and GLSL ES gives `sampler2D` and
+    /// `samplerCube` a default of `lowp`.
+    private static List<string> PrecisionFaults(string fragment)
+    {
+        var faults = new[] { "precision highp float;", "precision highp int;" }
+            .Where(line => !fragment.Contains(line))
+            .Select(line => $"no `{line}`")
+            .ToList();
+        var assignments = MediumpAssignments(fragment);
+        foreach (var line in fragment.Split('\n').Where(
+            line => Regex.IsMatch(line, "\\b(?:mediump|lowp)\\b")
+                || (Regex.IsMatch(line, "\\buniform\\b.*\\b[iu]?sampler")
+                    && !Regex.IsMatch(line, "\\bhighp\\b"))))
+        {
+            var variable = Regex.Match(line, MediumpDeclaration).Groups[1].Value;
+            var taken = assignments
+                .Where(assignment => Regex.Match(assignment, "^\\w+").Value == variable)
+                .ToList();
+            faults.Add(
+                $"`{line.Trim()}`"
+                + (taken.Count == 0 ? "" : $" takes [{string.Join("; ", taken)}]"));
+        }
+        return faults;
+    }
+
+    /// A GLES declaration below full precision. Group 1 is the variable.
+    private const string MediumpDeclaration = "\\b(?:mediump|lowp)\\s+\\w+\\s+(\\w+)";
+
+    /// Every assignment one stage's GLES text makes to a variable it declares
+    /// `mediump` or `lowp`, as written there: `u_xlat16_3.xy = <expression>`.
+    private static List<string> MediumpAssignments(string section)
+    {
+        return Regex.Matches(section, MediumpDeclaration)
+            .Cast<Match>()
+            .Select(match => match.Groups[1].Value)
+            .Distinct()
+            .SelectMany(name => Regex.Matches(
+                section,
+                "^\\s*(" + name + "(?:\\[[^\\]]*\\])?(?:\\.\\w+)?\\s*=[^;]+);",
+                RegexOptions.Multiline).Cast<Match>())
+            .Select(match => match.Groups[1].Value)
+            .ToList();
     }
 
     /// <summary>

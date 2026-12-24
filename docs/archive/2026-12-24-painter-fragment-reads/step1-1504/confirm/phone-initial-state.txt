@@ -1,0 +1,34 @@
+$ uptime
+ 14:55:44 up 4 days,  8:03,  0 users,  load average: 0.19, 0.24, 0.28
+$ getprop ro.build.fingerprint
+google/redfin/redfin:14/UP1A.231105.001.B2/11260668:user/release-keys
+$ wm size
+Physical size: 1080x2340
+$ wm density
+Physical density: 440
+$ settings get system user_rotation
+0
+$ settings get system accelerometer_rotation
+0
+$ settings get system screen_brightness
+255
+$ settings get system peak_refresh_rate
+60.0
+$ settings get system min_refresh_rate
+null
+$ settings get global low_power
+0
+$ settings get global stay_on_while_plugged_in
+15
+$ dumpsys window | grep -o "mDreamingLockscreen=[a-z]*"
+mDreamingLockscreen=true
+$ dumpsys power | grep mWakefulness=
+  mWakefulness=Awake
+$ dumpsys battery | grep -E "level|temperature|status"
+  status: 2
+  level: 100
+  temperature: 209
+$ pidof com.driftsys.dashscene.showcase || echo no process
+no process
+$ sha256sum $(pm path com.driftsys.dashscene.showcase | sed s/^package://)
+86c99cb2caa28d6c9dc39375f82751e184fb7ba82084cb81084a53fd851c5080  /data/app/~~pIe9v_t3zvQOvfiyBA8Wjw==/com.driftsys.dashscene.showcase-3B3TNn27KNWcv8tzGIQmnw==/base.apk

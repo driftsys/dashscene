@@ -1,0 +1,53 @@
+== launch none hash 4e9408e61f17 08:53:55 temp temperature: 240 rot 1 Physical size: 1080x2340
+4|diag A6|none|0.695|0.690|0.700|4|unread 0/960|diag A6: the empty floor
+4|diag A6|canvas|2.578|2.570|2.580|4|unread 0/960|diag A6: 7 element(s) through the canvas, 1 sprite(s), 0 iso
+4|diag A6|h|3.797|3.730|3.820|4|unread 0/960|diag A6: 6 instance(s), rung RawBuffer
+4|diag A6|d|3.812|3.810|3.820|4|unread 0/960|diag A6: 6 instance(s), rung RawBuffer
+4|diag A6|e|2.922|2.920|2.930|4|unread 1/960|diag A6: 6 instance(s), rung RawBuffer
+4|diag A6|k|2.547|2.540|2.550|4|unread 2/960|diag A6: 6 instance(s), rung RawBuffer
+4|diag A6|c|5.373|5.370|5.380|4|unread 0/960|diag A6: 6 instance(s), rung RawBuffer
+4|diag A6|a|13.510|13.480|13.540|4|unread 0/960|diag A6: 6 instance(s), rung RawBuffer
+4|diag G1|none|0.698|0.690|0.700|4|unread 0/960|diag G1: the empty floor
+4|diag G1|canvas|1.113|1.110|1.120|4|unread 1/960|diag G1: 2 element(s) through the canvas, 0 sprite(s), 0 iso
+4|diag G1|h|1.585|1.560|1.610|4|unread 3/960|diag G1: 1 instance(s), rung RawBuffer
+4|diag G1|d|1.552|1.500|1.600|4|unread 3/960|diag G1: 1 instance(s), rung RawBuffer
+4|diag G1|k|1.010|1.010|1.010|4|unread 11/960|diag G1: 1 instance(s), rung RawBuffer
+4|diag G1|c|2.470|2.470|2.470|4|unread 2/960|diag G1: 1 instance(s), rung RawBuffer
+4|diag G1|a|4.613|4.610|4.620|4|unread 13/960|diag G1: 1 instance(s), rung RawBuffer
+4|diag RR1|none|0.692|0.690|0.700|4|unread 0/960|diag RR1: the empty floor
+4|diag RR1|canvas|1.050|1.050|1.050|4|unread 0/960|diag RR1: 2 element(s) through the canvas, 1 sprite(s), 0 is
+4|diag RR1|h|1.177|1.110|1.200|4|unread 8/960|diag RR1: 1 instance(s), rung RawBuffer
+4|diag RR1|d|1.202|1.200|1.210|4|unread 0/960|diag RR1: 1 instance(s), rung RawBuffer
+4|diag RR1|k|1.012|1.010|1.020|4|unread 2/960|diag RR1: 1 instance(s), rung RawBuffer
+4|diag RR1|c|1.970|1.970|1.970|4|unread 1/960|diag RR1: 1 instance(s), rung RawBuffer
+4|diag RR1|a|3.248|3.240|3.250|4|unread 16/960|diag RR1: 1 instance(s), rung RawBuffer
+4|diag S1|none|0.700|0.700|0.700|4|unread 2/960|diag S1: the empty floor
+4|diag S1|canvas|1.050|1.050|1.050|4|unread 4/960|diag S1: 2 element(s) through the canvas, 1 sprite(s), 0 iso
+4|diag S1|h|1.198|1.190|1.200|4|unread 1/960|diag S1: 1 instance(s), rung RawBuffer
+4|diag S1|d|1.175|1.090|1.210|4|unread 7/960|diag S1: 1 instance(s), rung RawBuffer
+4|diag S1|e|1.058|1.050|1.060|4|unread 1/960|diag S1: 1 instance(s), rung RawBuffer
+4|diag S1|k|1.012|1.010|1.020|4|unread 4/960|diag S1: 1 instance(s), rung RawBuffer
+4|diag S1|c|1.450|1.450|1.450|4|unread 2/960|diag S1: 1 instance(s), rung RawBuffer
+4|diag S1|a|3.140|3.140|3.140|4|unread 64/960|diag S1: 1 instance(s), rung RawBuffer
+4|scene layout|none|0.698|0.690|0.700|4|unread 0/960|scene layout: the empty floor
+4|scene layout|canvas|2.190|2.190|2.190|4|unread 3/960|scene layout: 30 element(s) through the canvas, 5 sprite(s),
+4|scene layout|h|2.560|2.560|2.560|4|unread 0/960|scene layout: 91 instance(s), rung RawBuffer
+4|scene layout|d|2.572|2.560|2.580|4|unread 0/960|scene layout: 91 instance(s), rung RawBuffer
+4|scene layout|k|1.500|1.500|1.500|4|unread 1/960|scene layout: 91 instance(s), rung RawBuffer
+4|scene layout|c|3.630|3.630|3.630|4|unread 0/960|scene layout: 91 instance(s), rung RawBuffer
+4|scene layout|a|6.918|6.910|6.920|4|unread 9/960|scene layout: 91 instance(s), rung RawBuffer
+4|scene typography|none|0.700|0.700|0.700|4|unread 0/960|scene typography: the empty floor
+4|scene typography|canvas|1.630|1.630|1.630|4|unread 0/960|scene typography: 16 element(s) through the canvas, 3 sprite
+4|scene typography|h|2.688|2.680|2.690|4|unread 0/960|scene typography: 393 instance(s), rung RawBuffer
+4|scene typography|d|2.545|2.450|2.580|4|unread 5/960|scene typography: 393 instance(s), rung RawBuffer
+4|scene typography|k|1.508|1.500|1.510|4|unread 1/960|scene typography: 393 instance(s), rung RawBuffer
+4|scene typography|c|2.873|2.870|2.880|4|unread 5/960|scene typography: 393 instance(s), rung RawBuffer
+4|scene typography|a|7.502|7.500|7.510|4|unread 7/960|scene typography: 393 instance(s), rung RawBuffer
+4|scene surfaces|none|0.700|0.700|0.700|4|unread 0/960|scene surfaces: the empty floor
+4|scene surfaces|canvas|2.243|2.240|2.250|4|unread 21/960|scene surfaces: 33 element(s) through the canvas, 12 sprite(
+4|scene surfaces|h|5.047|5.040|5.050|4|unread 0/960|scene surfaces: 88 instance(s), rung RawBuffer, refused shad
+4|scene surfaces|d|4.865|4.860|4.870|4|unread 0/960|scene surfaces: 88 instance(s), rung RawBuffer, refused shad
+4|scene surfaces|k|1.780|1.780|1.780|4|unread 2/960|scene surfaces: 88 instance(s), rung RawBuffer, refused shad
+4|scene surfaces|c|6.178|6.170|6.180|4|unread 0/960|scene surfaces: 88 instance(s), rung RawBuffer, refused shad
+4|scene surfaces|a|11.055|11.050|11.070|4|unread 0/960|scene surfaces: 88 instance(s), rung RawBuffer, refused shad
+== done 09:11:54 temperature: 264

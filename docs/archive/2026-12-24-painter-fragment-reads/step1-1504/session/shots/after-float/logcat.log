@@ -1,0 +1,67 @@
+         1704186100.545  8157  8174 W Unity   : [showcase] thread cost counters this player cannot record: Render Thread, Canvas.SendWillRenderCanvases, Canvas.BuildBatch, GC Allocated In Frame
+         1704186100.576  8157  8174 I Unity   : [showcase] entries: 7 (3 scene(s), 4 document(s))
+         1704186100.577  8157  8174 I Unity   : [showcase] drawable: 2340x1080 px, document framing 400
+         1704186100.578  8157  8174 I Unity   : [showcase] graphics: Vulkan, Adreno (TM) 620, Vulkan 1.1.0 [512.490.0 (0x801ea000)]
+         1704186100.615  8157  8174 W Unity   : [showcase] thread cost counters this player cannot record: Render Thread, Canvas.SendWillRenderCanvases, Canvas.BuildBatch, GC Allocated In Frame
+         1704186100.616  8157  8174 I Unity   : [showcase] pulse: off
+         1704186100.617  8157  8174 I Unity   : [showcase] entries: 7 (3 scene(s), 4 document(s))
+         1704186100.617  8157  8174 I Unity   : [showcase] renderer: painter
+         1704186100.618  8157  8174 I Unity   : [showcase] graphics: Vulkan, Adreno (TM) 620
+         1704186100.647  8157  8174 W Unity   : [dashscene] shadows: not drawn — this painter emits no shadow instance.
+         1704186100.647  8157  8174 W Unity   : [dashscene] backdrop blurs: not drawn, and not fixable by adding a pass — a backdrop reads what the painter itself composited, and this painter's target also holds the engine's scene.
+         1704186100.647  8157  8174 W Unity   : [dashscene] image fills: not drawn — no texture is uploaded from the payload.
+         1704186100.647  8157  8174 W Unity   : [dashscene] baked vector nodes: not drawn — their outline is a coverage field rather than the parametric rounded box shaded here.
+         1704186100.648  8157  8174 W Unity   : [dashscene] render-target groups: not composited — a translucent group's overlapping children are drawn twice.
+         1704186100.648  8157  8174 W Unity   : [dashscene] 9 rect(s) affected, first at index 2. The document asked for these and this painter did not draw them.
+         1704186100.650  8157  8174 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704186100.650  8157  8174 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704186100.650  8157  8174 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704186100.653  8157  8174 I Unity   : [showcase] drew scene surfaces: 88 instance(s), rung RawBuffer, refused shadows: not drawn — this painter emits no shadow instance. backdrop blurs: not drawn, and not fixable by adding a pass — a backdrop reads what the painter itself composited, and this painter's target also holds the engine's scene. image fills: not drawn — no texture is uploaded from the payload. baked vector nodes: not drawn — their outline is a coverage field rather than the parametric rounded box shaded here. render-target groups: not composited — a translucent group's overlapping children are drawn twice. 9 rect(s) affected, first at index 2. The document asked for these and this painter did not draw them.
+         1704186100.655  8157  8174 I Unity   : [showcase] arm after-float, renderer painter, scene surfaces at 2340x1080, pixel range 7.64999962, 3 material(s), 4 run(s) [Dashscene/Text:DASHSCENE_PROCEDURAL+DS_ARM_AFTER_FLOAT+DS_HAS_CLIPS] [Dashscene/UnlitOverlay:DASHSCENE_PROCEDURAL+DS_ARM_AFTER_FLOAT+DS_HAS_CLIPS+DS_HAS_STROKES]
+         1704186104.834  8157  8174 I Unity   : [showcase] gpu time — scene surfaces at 2340x1080 over 235 frames — gpu mean 6.91 p50 6.76 p95 8.33 max 14.59 ms, unread 5
+         1704186104.835  8157  8174 I Unity   : [showcase] arm after-float, renderer painter, scene surfaces at 2340x1080, pixel range 7.64999962, 3 material(s), 4 run(s) [Dashscene/Text:DASHSCENE_PROCEDURAL+DS_ARM_AFTER_FLOAT+DS_HAS_CLIPS] [Dashscene/UnlitOverlay:DASHSCENE_PROCEDURAL+DS_ARM_AFTER_FLOAT+DS_HAS_CLIPS+DS_HAS_STROKES]
+         1704186108.833  8157  8174 I Unity   : [showcase] gpu time — scene surfaces at 2340x1080 over 240 frames — gpu mean 6.92 p50 6.92 p95 6.96 max 7.01 ms, unread 0
+         1704186108.834  8157  8174 I Unity   : [showcase] arm after-float, renderer painter, scene surfaces at 2340x1080, pixel range 7.64999962, 3 material(s), 4 run(s) [Dashscene/Text:DASHSCENE_PROCEDURAL+DS_ARM_AFTER_FLOAT+DS_HAS_CLIPS] [Dashscene/UnlitOverlay:DASHSCENE_PROCEDURAL+DS_ARM_AFTER_FLOAT+DS_HAS_CLIPS+DS_HAS_STROKES]
+         1704186109.827  8157  8174 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704186109.828  8157  8174 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704186109.828  8157  8174 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704186109.829  8157  8174 I Unity   : [showcase] drew scene typography: 393 instance(s), rung RawBuffer
+         1704186109.829  8157  8174 I Unity   : [showcase] arm after-float, renderer painter, scene typography at 2340x1080, pixel range 9, 4 material(s), 11 run(s) [Dashscene/Text:DASHSCENE_PROCEDURAL+DS_ARM_AFTER_FLOAT+DS_HAS_CLIPS] [Dashscene/UnlitOverlay:DASHSCENE_PROCEDURAL+DS_ARM_AFTER_FLOAT+DS_HAS_CLIPS]
+         1704186113.832  8157  8174 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 240 frames — gpu mean 3.07 p50 3.00 p95 3.04 max 6.71 ms, unread 0
+         1704186113.833  8157  8174 I Unity   : [showcase] arm after-float, renderer painter, scene typography at 2340x1080, pixel range 9, 4 material(s), 11 run(s) [Dashscene/Text:DASHSCENE_PROCEDURAL+DS_ARM_AFTER_FLOAT+DS_HAS_CLIPS] [Dashscene/UnlitOverlay:DASHSCENE_PROCEDURAL+DS_ARM_AFTER_FLOAT+DS_HAS_CLIPS]
+         1704186117.831  8157  8174 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 240 frames — gpu mean 3.00 p50 3.00 p95 3.03 max 3.05 ms, unread 0
+         1704186117.832  8157  8174 I Unity   : [showcase] arm after-float, renderer painter, scene typography at 2340x1080, pixel range 9, 4 material(s), 11 run(s) [Dashscene/Text:DASHSCENE_PROCEDURAL+DS_ARM_AFTER_FLOAT+DS_HAS_CLIPS] [Dashscene/UnlitOverlay:DASHSCENE_PROCEDURAL+DS_ARM_AFTER_FLOAT+DS_HAS_CLIPS]
+         1704186118.342  8157  8174 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704186118.343  8157  8174 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704186118.343  8157  8174 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704186118.343  8157  8174 I Unity   : [showcase] drew scene layout: 91 instance(s), rung RawBuffer
+         1704186118.343  8157  8174 I Unity   : [showcase] arm after-float, renderer painter, scene layout at 2340x1080, pixel range 0, 1 material(s), 1 run(s) [Dashscene/UnlitOverlay:DASHSCENE_PROCEDURAL+DS_ARM_AFTER_FLOAT+DS_HAS_STROKES]
+         1704186122.347  8157  8174 I Unity   : [showcase] gpu time — scene layout at 2340x1080 over 239 frames — gpu mean 3.72 p50 3.73 p95 3.76 max 3.80 ms, unread 1
+         1704186122.348  8157  8174 I Unity   : [showcase] arm after-float, renderer painter, scene layout at 2340x1080, pixel range 0, 1 material(s), 1 run(s) [Dashscene/UnlitOverlay:DASHSCENE_PROCEDURAL+DS_ARM_AFTER_FLOAT+DS_HAS_STROKES]
+         1704186126.347  8157  8174 I Unity   : [showcase] gpu time — scene layout at 2340x1080 over 240 frames — gpu mean 3.73 p50 3.74 p95 3.76 max 3.78 ms, unread 0
+         1704186126.347  8157  8174 I Unity   : [showcase] arm after-float, renderer painter, scene layout at 2340x1080, pixel range 0, 1 material(s), 1 run(s) [Dashscene/UnlitOverlay:DASHSCENE_PROCEDURAL+DS_ARM_AFTER_FLOAT+DS_HAS_STROKES]
+         1704186126.829  8157  8174 I Unity   : [showcase] drew diag S1: 1 instance(s), rung RawBuffer
+         1704186126.829  8157  8174 I Unity   : [showcase] arm after-float, renderer painter, diag S1 at 2340x1080, pixel range 0, 1 material(s), 1 run(s) [Dashscene/UnlitOverlay:DASHSCENE_PROCEDURAL+DS_ARM_AFTER_FLOAT]
+         1704186130.829  8157  8174 I Unity   : [showcase] gpu time — diag S1 at 2340x1080 over 240 frames — gpu mean 1.38 p50 1.34 p95 1.45 max 3.65 ms, unread 0
+         1704186130.830  8157  8174 I Unity   : [showcase] arm after-float, renderer painter, diag S1 at 2340x1080, pixel range 0, 1 material(s), 1 run(s) [Dashscene/UnlitOverlay:DASHSCENE_PROCEDURAL+DS_ARM_AFTER_FLOAT]
+         1704186134.829  8157  8174 I Unity   : [showcase] gpu time — diag S1 at 2340x1080 over 240 frames — gpu mean 1.44 p50 1.45 p95 1.47 max 1.49 ms, unread 0
+         1704186134.829  8157  8174 I Unity   : [showcase] arm after-float, renderer painter, diag S1 at 2340x1080, pixel range 0, 1 material(s), 1 run(s) [Dashscene/UnlitOverlay:DASHSCENE_PROCEDURAL+DS_ARM_AFTER_FLOAT]
+         1704186135.361  8157  8174 I Unity   : [showcase] drew diag RR1: 1 instance(s), rung RawBuffer
+         1704186135.361  8157  8174 I Unity   : [showcase] arm after-float, renderer painter, diag RR1 at 2340x1080, pixel range 0, 1 material(s), 1 run(s) [Dashscene/UnlitOverlay:DASHSCENE_PROCEDURAL+DS_ARM_AFTER_FLOAT]
+         1704186139.328  8157  8174 I Unity   : [showcase] gpu time — diag RR1 at 2340x1080 over 240 frames — gpu mean 1.94 p50 1.95 p95 1.99 max 2.02 ms, unread 0
+         1704186139.329  8157  8174 I Unity   : [showcase] arm after-float, renderer painter, diag RR1 at 2340x1080, pixel range 0, 1 material(s), 1 run(s) [Dashscene/UnlitOverlay:DASHSCENE_PROCEDURAL+DS_ARM_AFTER_FLOAT]
+         1704186143.327  8157  8174 I Unity   : [showcase] gpu time — diag RR1 at 2340x1080 over 240 frames — gpu mean 1.96 p50 1.97 p95 1.99 max 2.00 ms, unread 0
+         1704186143.328  8157  8174 I Unity   : [showcase] arm after-float, renderer painter, diag RR1 at 2340x1080, pixel range 0, 1 material(s), 1 run(s) [Dashscene/UnlitOverlay:DASHSCENE_PROCEDURAL+DS_ARM_AFTER_FLOAT]
+         1704186143.926  8157  8174 I Unity   : [showcase] drew diag G1: 1 instance(s), rung RawBuffer
+         1704186143.926  8157  8174 I Unity   : [showcase] arm after-float, renderer painter, diag G1 at 2340x1080, pixel range 0, 1 material(s), 1 run(s) [Dashscene/UnlitOverlay:DASHSCENE_PROCEDURAL+DS_ARM_AFTER_FLOAT]
+         1704186147.893  8157  8174 I Unity   : [showcase] gpu time — diag G1 at 2340x1080 over 240 frames — gpu mean 2.61 p50 2.62 p95 2.66 max 2.68 ms, unread 0
+         1704186147.894  8157  8174 I Unity   : [showcase] arm after-float, renderer painter, diag G1 at 2340x1080, pixel range 0, 1 material(s), 1 run(s) [Dashscene/UnlitOverlay:DASHSCENE_PROCEDURAL+DS_ARM_AFTER_FLOAT]
+         1704186151.892  8157  8174 I Unity   : [showcase] gpu time — diag G1 at 2340x1080 over 240 frames — gpu mean 2.63 p50 2.63 p95 2.67 max 2.70 ms, unread 0
+         1704186151.893  8157  8174 I Unity   : [showcase] arm after-float, renderer painter, diag G1 at 2340x1080, pixel range 0, 1 material(s), 1 run(s) [Dashscene/UnlitOverlay:DASHSCENE_PROCEDURAL+DS_ARM_AFTER_FLOAT]
+         1704186152.558  8157  8174 I Unity   : [showcase] drew diag A6: 6 instance(s), rung RawBuffer
+         1704186152.559  8157  8174 I Unity   : [showcase] arm after-float, renderer painter, diag A6 at 2340x1080, pixel range 0, 1 material(s), 1 run(s) [Dashscene/UnlitOverlay:DASHSCENE_PROCEDURAL+DS_ARM_AFTER_FLOAT]
+         1704186152.559  8157  8174 I Unity   : [showcase] all 7 entries drew (3 scene(s), 4 document(s))
+         1704186156.526  8157  8174 I Unity   : [showcase] gpu time — diag A6 at 2340x1080 over 240 frames — gpu mean 5.52 p50 5.57 p95 5.62 max 5.68 ms, unread 0
+         1704186156.526  8157  8174 I Unity   : [showcase] arm after-float, renderer painter, diag A6 at 2340x1080, pixel range 0, 1 material(s), 1 run(s) [Dashscene/UnlitOverlay:DASHSCENE_PROCEDURAL+DS_ARM_AFTER_FLOAT]
+         1704186160.525  8157  8174 I Unity   : [showcase] gpu time — diag A6 at 2340x1080 over 240 frames — gpu mean 5.59 p50 5.59 p95 5.63 max 5.67 ms, unread 0
+         1704186160.531  8157  8174 I Unity   : [showcase] arm after-float, renderer painter, diag A6 at 2340x1080, pixel range 0, 1 material(s), 1 run(s) [Dashscene/UnlitOverlay:DASHSCENE_PROCEDURAL+DS_ARM_AFTER_FLOAT]

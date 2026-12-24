@@ -276,7 +276,25 @@ documentation-only diff most jobs skip. Read the individual jobs.
                       an import builds variants lazily, so a first version that
                       stopped at `ShaderUtil.GetShaderMessages` reported three
                       shaders clean while every one of them failed on a
-                      non-existent include path. Needs a Unity editor, which no
+                      non-existent include path. **Since story #1504 it also
+                      reads the compiled GLES text**, which the vertex compile
+                      returns for both stages, under every combination of the
+                      `DS_HAS_*` keywords. In the fragment stage of Text and
+                      UnlitOverlay it refuses a value held below full precision
+                      (issue #1509), on both draw paths and not in the lit
+                      shaders, where URP's lighting is `mediump`. On the ordered
+                      path it refuses any storage buffer, whatever its name, in
+                      the fragment stage but the clip boxes, and more than four
+                      in the vertex stage. It requires a count of two table rows in nested
+                      blocks, in the ordered path's vertex stage and in the
+                      fragment stage under `DOTS_INSTANCING_ON`. Fixed samples
+                      show that the three parsers work. It cannot see
+                      the Vulkan binary, or a picture; the row count does not
+                      add up blocks that follow each other, reads only the
+                      maximum, and does not read an index. A picture taken on
+                      a Mac does not show issue #1509 either. `unity/package-gate`'s
+                      `fragment_reads.rs` is the source half, with no editor.
+                      Needs a Unity editor, which no
                       CI runner here can host
                       (`docs/decisions/the-native-library-ships-inside-the-unity-package.md`
                       D4), so it is outside `check` and outside CI — a

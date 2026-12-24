@@ -73,11 +73,17 @@ fn the_editor_gate_still_asks_what_a_missing_entry_point_raises() {
         &format!("private static string {CHECK}(List<string> failures)"),
     );
     let body = &gate[from..to];
-    // **The same range over the RAW source.** `blank_comments_and_strings`
-    // preserves every byte's position, so one member_body call indexes both —
-    // and the two assertions below are about string literals, which the scanned
-    // text blanks along with the comments.
-    let raw_body = &raw[from..to];
+    // **The same characters of the RAW source**, because two assertions below
+    // are about string literals, which the scanned text blanks along with the
+    // comments. The scan keeps `char` positions and not byte offsets, so the
+    // range is carried over rather than reused.
+    let raw_body = package_gate::cs_scan::same_chars(&gate, from..to + 1, &raw);
+    // The gate has multi-byte characters above the member, so the byte range
+    // taken from `raw` begins and ends somewhere else.
+    assert!(
+        raw_body.starts_with('{') && raw_body.ends_with('}'),
+        "the source text of {CHECK} is not its body: {raw_body}"
+    );
     // **Each edge by identity, not a census of them.** Counting `failures.Add`
     // was the first version and it pinned nothing about WHICH branch records a
     // failure: swapping the two `ds_missing` outcomes — `Debug.Log` on the

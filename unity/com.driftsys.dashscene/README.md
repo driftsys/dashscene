@@ -88,11 +88,11 @@ What is here:
   the render-graph path, so a project in URP Compatibility Mode draws no overlay
   node and no text; this is read from the code, not measured
   ([Two draw paths](../../docs/design/unity-csharp-host.md#two-draw-paths-story-1448)).
-  Its shading reads a `StructuredBuffer` in the vertex stage, which OpenGL ES
-  3.x need not support, and the painter checks no such capability, so a GLES
-  device may draw no overlay node and no text (issue #1492). Every class also
-  reads `_DsExtents`, the occlusion pieces' quads, in the vertex stage (story
-  #1450), so on such a device the lit classes may draw nothing too.
+  Its shading reads up to four `StructuredBuffer`s in the vertex stage, which
+  OpenGL ES 3.x need not support, and the painter checks no such capability, so
+  a GLES device may draw no overlay node and no text (issue #1492). Every class
+  also reads `_DsExtents`, the occlusion pieces' quads, in the vertex stage
+  (story #1450), so on such a device the lit classes may draw nothing too.
 - `Runtime/Resources/Dashscene/` — the `.shader` files: one per material class,
   and the text shader beside them, which is not a class. **They sit in a
   `Resources` folder because a player build strips a shader that no scene and no

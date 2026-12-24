@@ -13,11 +13,14 @@
 //! gate that quietly reads less than it claims is worse than no gate: it reports
 //! success over the defect it was written for.
 
-/// The source with comment and string bodies blanked, offsets preserved.
+/// The source with comment and string bodies blanked, `char` positions
+/// preserved.
 ///
-/// Every byte keeps its position, so an index into the result is an index into
-/// the original. Blanked bytes become spaces, and newlines survive so line
-/// numbers still work.
+/// Every `char` keeps its position, and a blanked one becomes one space.
+/// **Byte positions are not kept**: a blanked multi-byte character shrinks to
+/// one byte, so a byte offset into the result has to be converted to a `char`
+/// count before it is used on the original or on [`blank_comments_only`]'s
+/// text. Newlines survive, so line numbers still work.
 ///
 /// **Interpolation holes are kept.** Inside `$"…{expr}…"` the literal text is
 /// blanked and `expr` is not, because "does this message name the rung" is a
@@ -32,8 +35,8 @@ pub fn blank_comments_and_strings(source: &str) -> String {
     blank(source, true)
 }
 
-/// The source with comment bodies blanked and string bodies kept, offsets
-/// preserved.
+/// The source with comment bodies blanked and string bodies kept, `char`
+/// positions preserved as in [`blank_comments_and_strings`].
 ///
 /// **For the one question [`blank_comments_and_strings`] cannot answer**: is a
 /// literal message written in code rather than quoted in a comment above it.
@@ -68,7 +71,7 @@ fn blank(source: &str, strings: bool) -> String {
         if c == '@' && i + 1 < b.len() && b[i + 1] == '"' {
             panic!(
                 "this scanner does not handle verbatim strings (@\"…\"), and one \
-                 appears at byte {i}. Every question asked of the scanned text \
+                 appears at character {i}. Every question asked of the scanned text \
                  would be asked of that string's contents too. Handle it rather \
                  than deleting the check."
             );
@@ -89,7 +92,7 @@ fn blank(source: &str, strings: bool) -> String {
             i += 2;
             loop {
                 if i + 1 >= b.len() {
-                    panic!("unterminated block comment opened at byte {start}");
+                    panic!("unterminated block comment opened at character {start}");
                 }
                 if b[i] == '*' && b[i + 1] == '/' {
                     out.push(' ');
@@ -111,7 +114,7 @@ fn blank(source: &str, strings: bool) -> String {
             let mut depth: u32 = 0;
             loop {
                 if i >= b.len() {
-                    panic!("unterminated string literal opened at byte {start}");
+                    panic!("unterminated string literal opened at character {start}");
                 }
                 let d = b[i];
                 if depth == 0 && d == '\\' {
@@ -331,6 +334,19 @@ pub fn switch_arm<'a>(scanned: &'a str, label: &str) -> &'a str {
     &rest[..next]
 }
 
+/// The characters of `other` at the positions `range` covers in `scanned`.
+///
+/// `range` is in bytes of `scanned`, as [`member_body`] returns it, and `other`
+/// is the original source or another scan of it. The two agree on `char`
+/// positions and not on byte positions, so the range is carried over in chars.
+pub fn same_chars(scanned: &str, range: std::ops::Range<usize>, other: &str) -> String {
+    other
+        .chars()
+        .skip(scanned[..range.start].chars().count())
+        .take(scanned[range].chars().count())
+        .collect()
+}
+
 /// `scanned` with every internal run of whitespace collapsed to one space, and
 /// the leading and trailing runs removed.
 ///
@@ -541,6 +557,17 @@ mod tests {
         let arm = switch_arm(&scanned, "case X:");
         assert!(arm.contains("doX();"));
         assert!(!arm.contains("Warn();"), "the next arm is outside");
+    }
+
+    #[test]
+    fn a_range_is_carried_to_the_source_in_chars() {
+        let source = "// — é\nvoid M() { Read(\"é\"); }\nvoid N() { }\n";
+        let scanned = blank_comments_and_strings(source);
+        let (start, end) = member_body(&scanned, "void M()");
+        assert_eq!(
+            same_chars(&scanned, start..end + 1, source),
+            "{ Read(\"é\"); }"
+        );
     }
 
     #[test]

@@ -362,6 +362,20 @@ the Cargo workspace rather than moving on its own.
 
 ### Changed
 
+- **The ordered path reads its tables in the vertex stage, once per vertex and
+  not once per pixel** (story #1504). `DsVertex` loads the instance row and the
+  two paint, stroke or glyph rows of its kind and passes them to the fragment
+  stage as `nointerpolation` interpolants, so that stage reads no storage buffer
+  except the clip boxes. The vertex stage now reads up to four, which widens the
+  OpenGL ES 3.x limit issue #1492 records: a device that exposes two or three
+  there could draw this path before and may not now. `_DsGradientStrip` and
+  `_DsAtlas` are declared `TEXTURE2D_FLOAT`, which removes the wrong
+  anti-aliased edges seen on a Pixel 5 (issue #1509); a colour can move by a
+  level or two. The compiled GLES text held a document coordinate at 16 bits in
+  the temporary that takes the strip's sample. That the phone's Vulkan binary
+  does the same is inference. `docs/design/android-toolchain.md` has the interim
+  reading.
+
 - **The overlay class and text draw in document order through a render-graph
   pass** (story #1448). `UnlitOverlay` nodes and every glyph run, in every
   painter, are drawn by `OrderedDrawPass`: one `DrawProcedural` per contiguous

@@ -1698,6 +1698,150 @@ the baked vector nodes that the Unity painter refuses, 9 rects by that painter's
 own `drew` line. The first sample of each pass includes pipeline warm-up, with
 maxima of 89 to 138 ms.
 
+### The vertex-stage reads, an interim reading (2026-12-24)
+
+    status  **interim**: two rounds of the first step of story #1504, and not a
+            take of D1's six rows. Taken 2026-12-24 on the same Pixel 5
+            (Android 14, Adreno 620, Vulkan) from one APK, its hash equal to the
+            installed file before and after every launch. Unity 6000.3.23f1, at
+            `85c93064`, plus the probe's documents and its `justfile` part (from
+            `../probe-1504/patches/p1504-probe-on-7bdb1bfd.patch`), plus
+            `patches/arms.patch`. Every reading at 2340x1080 by
+            `DS_DISPLAY=rotate`, thermal status 0. The archive is
+            `docs/archive/2026-12-24-painter-fragment-reads/step1-1504/`, and
+            each path below is relative to it; `RESULTS.md` there holds the
+            whole analysis.
+
+The step moves the ordered path's per-pixel table reads to the vertex stage and
+declares the gradient strip and the glyph atlas at full precision
+([`unity-csharp-host.md`](unity-csharp-host.md), "Two draw paths"). Three arms
+were keywords of one player: `before` is the shader as it was, `float` is that
+with the two texture declarations alone, and `after-float` is the whole step, as
+it was at `85c93064`. The Canvas and the empty floor ran in the same player.
+
+**`85c93064` is on no branch.** It is a commit of the story's branch from before
+its commits were squashed. The merged code differs from it in two ways. The
+commits after it changed tests and records, and no file under the package's
+`Runtime/`. The corrections after the first review then changed the row loads of
+`DsFixedRows`, so the ordered path's compiled vertex stage differs. The compiled
+GLES fragment text does not: `gles/fix1/` holds the text of all 20 keyword sets
+with those corrections and `gles/task4b/` the text of `85c93064`, and in each
+pair `cmp` finds the part from `#ifdef FRAGMENT` to the end byte-identical. The
+archive's `README.md` has the command. The corrections after the second review
+changed tests, records and comments, and the compiled text of all 20 keyword
+sets stayed byte-identical.
+
+**A second session on the same phone read the code with the corrections of both
+reviews, at `f8e604bf`.** That commit is on no branch either: the merged commit
+differs from it in records alone. One player was built from it, with the
+session's four documents and without the arm keywords. All seven pictures are
+equal to the `after-float` pictures in every pixel, and `edges.py` gives the
+same result on `layout`: 0 of 10 edges above 0.015, the worst 0.012. The GPU
+frame time at rest, two interleaved rounds, mean in ms, against the first
+session's reading:
+
+| scene        | painter | `after-float` | Canvas | Canvas, first session |
+| ------------ | ------: | ------------: | -----: | --------------------: |
+| `surfaces`   |   6.923 |         6.933 |  2.173 |                 2.184 |
+| `typography` |   2.988 |         3.007 |  1.631 |                 1.630 |
+| `layout`     |   3.734 |         3.732 |  2.170 |                 2.163 |
+
+No scene costs more than 0.002 ms above its first reading. `typography` reads
+0.019 ms lower, where the Canvas and the empty floor moved by at most 0.011 ms
+on the scenes, so by the rule written before the session it is a difference. Its
+cause was **not identified**: in the first session the unchanged `after-float`
+arm moved by 0.018 and 0.019 ms on the documents RR1 and G1 between two pairs of
+rounds, and the two sessions also differ in the player and in the phone's
+temperature. Not read in this session: a transition, and whether
+`robustBufferAccess` is on. Raw:
+`docs/archive/2026-12-24-painter-fragment-reads/step1-1504/confirm/`.
+
+**Procedure.** `measure/android/unity-frame-cost.sh`, one launch per arm and
+round, a dwell of 25 s per entry, two interleaved rounds, the second in reverse
+order. A reading is the mean of five 240-frame windows after the first. All 112
+readings were accepted, and all 112 compositor windows pass D1's panel-rate
+test. `S1`, `RR1`, `G1` and `A6` are the documents of
+[`../technotes/unity-painter-gpu-cost.md`](../technotes/unity-painter-gpu-cost.md):
+a solid, a rounded solid, a gradient, and six translucent layers. They cover 49
+% of the drawable (issue #1510), so their times are not those of a full screen.
+
+**GPU time at rest**, `gpuFrameTime` in milliseconds, round 1 / round 2 and the
+mean. Dumps: `session/r{1,2}-<arm>/`. The three scene rows are interim:
+
+| entry                  | `before`                | `float`                 | `after-float`        | Canvas               | floor                |
+| ---------------------- | ----------------------- | ----------------------- | -------------------- | -------------------- | -------------------- |
+| `surfaces` (interim)   | 11.102 / 11.110, 11.106 | 11.164 / 11.164, 11.164 | 6.938 / 6.928, 6.933 | 2.184 / 2.184, 2.184 | 0.700 / 0.690, 0.695 |
+| `typography` (interim) | 7.482 / 7.454, 7.468    | 7.720 / 7.722, 7.721    | 3.012 / 3.002, 3.007 | 1.630 / 1.630, 1.630 | 0.698 / 0.690, 0.694 |
+| `layout` (interim)     | 6.900 / 6.906, 6.903    | 7.196 / 7.194, 7.195    | 3.730 / 3.734, 3.732 | 2.154 / 2.172, 2.163 | 0.686 / 0.690, 0.688 |
+| `S1`                   | 3.102 / 3.102, 3.102    | 3.098 / 3.088, 3.093    | 1.438 / 1.452, 1.445 | 1.040 / 1.040, 1.040 | 0.690 / 0.690, 0.690 |
+| `RR1`                  | 3.230 / 3.230, 3.230    | 3.086 / 3.096, 3.091    | 1.988 / 1.968, 1.978 | 1.040 / 1.040, 1.040 | 0.690 / 0.690, 0.690 |
+| `G1`                   | 4.586 / 4.610, 4.598    | 4.388 / 4.384, 4.386    | 2.656 / 2.640, 2.648 | 1.110 / 1.082, 1.096 | 0.688 / 0.690, 0.689 |
+| `A6`                   | 13.762 / 13.746, 13.754 | 13.510 / 13.566, 13.538 | 5.602 / 5.594, 5.598 | 2.572 / 2.578, 2.575 | 0.688 / 0.690, 0.689 |
+
+**GPU time of the scenes in a transition** (`-pulse 0.5`), all interim. Dumps:
+`session/p{1,2}-<arm>/`. `float` was read at rest only:
+
+| scene        | `before`                | `after-float`        | Canvas               |
+| ------------ | ----------------------- | -------------------- | -------------------- |
+| `surfaces`   | 10.946 / 10.940, 10.943 | 6.838 / 6.830, 6.834 | 2.166 / 2.160, 2.163 |
+| `typography` | 7.526 / 7.502, 7.514    | 3.006 / 3.006, 3.006 | 1.664 / 1.666, 1.665 |
+| `layout`     | 6.860 / 6.860, 6.860    | 3.700 / 3.682, 3.691 | 2.180 / 2.184, 2.182 |
+
+- **The step lowers every entry, and none reaches the Canvas.** At rest the
+  scenes take 1.7 to 3.2 times the Canvas's time (interim), so the GPU clause of
+  D1 is still not met.
+- **The two declarations alone cost time on the scenes**: `float` is above
+  `before` by 0.058, 0.253 and 0.292 ms on `surfaces`, `typography` and `layout`
+  (interim), each more than its band. It is below on `RR1`, `G1` and `A6`, and
+  the same on `S1`. The cause is inference, in the technote named above.
+- **`after-float` reads above the probe's variant C**, which passes the same
+  rows without the declarations: by 0.75 ms on `surfaces`, 0.15 on `typography`
+  and 0.10 on `layout` (interim), and by 0.21 on `G1`, which is above the band.
+  That was another player. Drift does not explain those four; part of the excess
+  on `A6`, 0.22 ms, may be drift. Precision as the reason is inference.
+
+**The pictures.** `float` and `after-float` are equal in every pixel on all
+seven entries, so the move of the reads changes no pixel. Between `before` and
+`float` the rule set in advance was at most one level of 255 outside edges and
+glyphs:
+
+- **It is exceeded as written on 108 pixels of `surfaces`**, in `tile-diamond`,
+  by two levels of green in the screenshot. The limit was not changed. The
+  screenshot is converted to Display P3, and the calibration of that conversion
+  allows 1 to 3 levels in the drawn frame; one level is the most likely reading,
+  which is inference. Computed from the gradient, the green there is 104.15:
+  `float` has 105 and `before` 103, so `float` is the closer arm on those 108
+  pixels.
+- The other differing pixels of `surfaces`, `typography`, `RR1` and `G1` are
+  consistent with one drawn level at the conversion tolerance used, 0.55 of a
+  level; larger differences are not excluded.
+- **`layout` differs on 562,069 pixels, by up to 83 levels at the edges of its
+  nodes** and by 1 level elsewhere, in values of the screenshot. The rule
+  excludes edges. Ten edges were compared with the geometry, at a limit of 0.015
+  of coverage: 8 were above it on `before` and none is on `float`, which is the
+  defect of issue #1509 being removed. One of the ten, `wide bottom`, moved away
+  from the geometry, from 0.006 to 0.012, inside the limit. That the other edge
+  differences are the same defect is inference.
+- On `RR1` 1,231,195 pixels differ by one level, which is within the rule and
+  **not explained**.
+
+**Issue #1509's cause is confirmed on the phone.** `edges.py` compares ten edges
+of `layout` with the scene's geometry, at a limit of 0.015 of coverage: 8 of 10
+are above it on `before`, the largest by 0.491, and 0 of 10 on `float` and on
+`after-float`. The Canvas picture also reads 8 of 10 above the limit by that
+script.
+
+**The controller of the session ruled, under delegation from the owner, that the
+step ships with the two declarations.** On the 108 pixels of `surfaces` that
+were compared, `float` is closer to the analytic colour; with the declarations
+the edges do not depend on how the compiler allocates temporaries; and the
+editor gate's precision check depends on them. If the ruling is wrong its cost
+is up to about 0.75 ms on `surfaces` (interim), which is inference. An arm that
+differs in the declarations alone is the first reading of the next step's probe.
+
+Not read: the lit classes, GLES, the GPU clock, the Vulkan binary, and whether
+`robustBufferAccess` is on.
+
 ### The thread-time line, and the URP floor (2026-09-05)
 
 Story #1443, and D3 of

@@ -58,7 +58,9 @@
 use std::fs;
 use std::path::{Path, PathBuf};
 
-use package_gate::cs_scan::{assignment_count, blank_comments_and_strings, member_body};
+use package_gate::cs_scan::{
+    assignment_count, blank_comments_and_strings, member_body, same_chars,
+};
 
 /// The one copy of the Android SDK floor.
 const FLOOR_VARIABLE: &str = "ANDROID_API";
@@ -93,10 +95,10 @@ struct Build {
     /// Comments and string literals blanked — for counting assignments and
     /// matching code.
     applier: String,
-    /// The same byte range of the untouched source, for the one thing the
+    /// The same characters of the untouched source, for the one thing the
     /// blanked view cannot answer: which environment variable is named.
-    /// `blank_comments_and_strings` replaces characters in place, so the
-    /// offsets `member_body` returns are valid in both.
+    /// `blank_comments_and_strings` keeps every character's position and not
+    /// its byte offset, so `same_chars` carries the range over.
     applier_raw: String,
 }
 
@@ -161,10 +163,18 @@ fn android_player_builds() -> Vec<Build> {
                 &scanned,
                 &format!("private static void {APPLIER}(List<string> failures)"),
             );
+            let applier_raw = same_chars(&scanned, open..close + 1, &text);
+            // These sources have multi-byte characters above the member, so the
+            // byte range taken from `text` begins and ends somewhere else.
+            assert!(
+                applier_raw.starts_with('{') && applier_raw.ends_with('}'),
+                "{shown}: the source text of `{APPLIER}` is not its body: \
+                 {applier_raw}"
+            );
             Some(Build {
                 path: shown,
                 applier: scanned[open..=close].to_owned(),
-                applier_raw: text[open..=close].to_owned(),
+                applier_raw,
             })
         })
         .collect();

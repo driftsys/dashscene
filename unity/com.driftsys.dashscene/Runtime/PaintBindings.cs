@@ -46,11 +46,12 @@ namespace Driftsys.Dashscene
         /// The occlusion pieces' quads, `(left, top, right, bottom)` per row
         /// (story #1450).
         ///
-        /// **Read by the vertex stage**, unlike the three tables above: an
-        /// instance whose `_DsShade.w` is not zero places its quad from row
-        /// `w / 16 - 1` of this buffer and grows only the edges its low four
-        /// bits name. The fragment stage never reads it — every SDF, gradient
-        /// and image coordinate stays on `_DsQuad`, the rect's whole box.
+        /// **Read by the vertex stage** on both draw paths, unlike the three
+        /// tables above: an instance whose `_DsShade.w` is not zero places its
+        /// quad from row `w / 16 - 1` of this buffer and grows only the edges
+        /// its low four bits name. The fragment stage never reads it — every
+        /// SDF, gradient and image coordinate stays on `_DsQuad`, the rect's
+        /// whole box.
         public const string Extents = "_DsExtents";
 
         /// The baked gradient strip: one 256-texel ramp per gradient row of the
@@ -107,8 +108,8 @@ namespace Driftsys.Dashscene
         ///
         /// The rest of this class is a buffer or a scalar and this one is a
         /// texture, which is a difference the gate reads: `unity/package-gate`
-        /// holds this one to a `TEXTURE2D` declaration and its `SAMPLER` in the
-        /// shading, which is the form a texture takes and none of the forms it
+        /// holds this one to a `TEXTURE2D_FLOAT` declaration and its `SAMPLER` in
+        /// the shading, which is the form a texture takes and none of the forms it
         /// accepts for the rest.
         public const string Atlas = "_DsAtlas";
     }

@@ -66,12 +66,12 @@
 #endif
 
 // What one instance draws. The same partition `paint.wgsl` uses, renumbered to
-// the three this painter emits — a kind it does not emit is not declared here,
+// the four this painter emits — a kind it does not emit is not declared here,
 // so an instance carrying one would take the fall-through below rather than
 // matching a constant that means something else.
 //
-// The five `paint.wgsl` kinds this painter does not emit — the two shadow
-// passes, the backdrop, the image fill and text — are refused on the C# side
+// The four `paint.wgsl` kinds this painter does not emit — the two shadow
+// passes, the backdrop and the image fill — are refused on the C# side
 // with a named diagnostic per node, which is P4. They are absent here because
 // nothing can reach them.
 #define DS_KIND_FILL_SOLID    0u
@@ -111,6 +111,8 @@
 // bases `_DsGlobals` carries. One buffer rather than two because the lean
 // painter uses one, and because a `StructuredBuffer` costs a `t` register
 // whether or not it is full.
+//
+// `DsFixedRows` alone reads `_DsPaints`, `_DsStrokes` and `_DsGlyphs`.
 StructuredBuffer<float4> _DsPaints;
 StructuredBuffer<float4> _DsClipBoxes;
 StructuredBuffer<float4> _DsStrokes;
@@ -146,7 +148,15 @@ StructuredBuffer<float4> _DsExtents;
 // colour in `_DsGlyphs` and never a gradient — and it is declared there anyway
 // because `BindHeapTo` is the one path every material goes through, and a
 // material whose shader declares a sampler nothing bound reads an unbound one.
-TEXTURE2D(_DsGradientStrip);
+//
+// **At full precision, which plain `TEXTURE2D` is not on GLES.** There it
+// declares a `mediump` sampler, and the compiled GLES text then held a document
+// coordinate in the `mediump` temporary that takes the sample. A model of that
+// coordinate at 16 bits fits the wrong anti-aliased edges seen on the Pixel 5
+// (Refs #1509). `just unity-editor` refuses any `mediump` value in the GLES
+// fragment text of the two blended shaders. It cannot refuse one in the lit
+// shaders, where URP's own lighting code has them.
+TEXTURE2D_FLOAT(_DsGradientStrip);
 SAMPLER(sampler_DsGradientStrip);
 
 #ifdef DASHSCENE_CLASS_TEXT
@@ -170,8 +180,8 @@ StructuredBuffer<float4> _DsGlyphs;
 // The texture is LINEAR and not sRGB: the three channels are distances, not
 // colour. Bilinear, no mips. That is the painter's to set up, and
 // `Runtime/Engine/AtlasTexture.cs` reads the format back rather than assuming
-// it.
-TEXTURE2D(_DsAtlas);
+// it. At full precision for the reason `_DsGradientStrip` states.
+TEXTURE2D_FLOAT(_DsAtlas);
 SAMPLER(sampler_DsAtlas);
 #endif
 
@@ -212,10 +222,21 @@ struct DsVaryings
     // wrong rectangle, and the two painters could not agree on such a document.
     float2 placed     : TEXCOORD1;
 #ifdef DASHSCENE_PROCEDURAL
-    // The instance id, relative to the draw's first instance, carried to the
-    // fragment so `DsShade` can load the same row the vertex stage loaded.
-    // Not interpolated: every vertex of a quad carries the same value.
-    nointerpolation uint instance : TEXCOORD2;
+    // What the fragment stage needs from the instance row, `_DsQuad`,
+    // `_DsCorners`, `_DsShade.x` and `_DsPaint`, and the two table rows
+    // `DsFixedRows` reads for the instance's kind. The vertex stage loads them,
+    // so the fragment stage loads neither the 80-byte instance row nor a paint,
+    // stroke or glyph row for every pixel (story #1504). `_DsPivot` and the rest
+    // of `_DsShade` place the quad, and only the vertex stage reads them.
+    //
+    // Not interpolated: every vertex of a quad carries the same values, and the
+    // fragment stage gets them unchanged.
+    nointerpolation float4 quad    : TEXCOORD2;
+    nointerpolation float4 corners : TEXCOORD3;
+    nointerpolation float  opacity : TEXCOORD4;
+    nointerpolation uint4  paint   : TEXCOORD5;
+    nointerpolation float4 row0    : TEXCOORD6;
+    nointerpolation float4 row1    : TEXCOORD7;
 #else
     UNITY_VERTEX_INPUT_INSTANCE_ID
 #endif
@@ -297,8 +318,10 @@ CBUFFER_START(UnityPerMaterial)
     // CBUFFER lands in `$Globals`, which is one namespace for the process — so
     // two painters shaded from one set of bases, and only a global setter could
     // write it. Here the painter writes it with `Material.SetVector`, and that
-    // the value written reaches the fragment stage is measured rather than
-    // reasoned: with the solid base written one row high, `just unity-render`
+    // the value written reaches the fragment stage was measured, when that stage
+    // read the solid base on every path. On the `DASHSCENE_PROCEDURAL` path the
+    // vertex stage reads the solid base since story #1504, and this measurement
+    // was not repeated there. With the solid base written one row high, `just unity-render`
     // inked 11 of 13 sampled node centres instead of 13, its smallest distance
     // from the clear colour fell from 0.514 to 0.420 and the per-instance
     // colour advantage from 0.599 to -0.109 — 6000.3.23f1, macOS/Metal, Apple
@@ -363,21 +386,24 @@ struct DsInstance
 // declared outside `UnityPerMaterial`: that buffer must have one layout across
 // every variant for the SRP Batcher to accept the BatchRendererGroup variant.
 //
-// **Read in the vertex stage, which OpenGL ES 3.x need not support.** GLES
-// 3.1 and 3.2 guarantee no shader storage block in the vertex stage, which is
-// why BatchRendererGroup's GLES rung uses a constant buffer, and the painter
-// checks no such capability. Issue #1492 is the debt;
+// **Read in the vertex stage alone, and OpenGL ES 3.x need not support that.**
+// The paint, stroke and glyph tables are read there too on this path. GLES 3.1
+// and 3.2 guarantee no shader storage block in the vertex stage, which is why
+// BatchRendererGroup's GLES rung uses a constant buffer, and the painter checks
+// no such capability. Issue #1492 is the debt;
 // `docs/design/unity-csharp-host.md`, "Two draw paths", states the limit.
 StructuredBuffer<DsInstance> _DsInstances;
 int _DsFirstInstance;
 
-// The row `DsLoad` read, which the five names below read from. Static, so it is
-// private to one invocation of one stage.
+// The row the five names below read from. Static, so it is private to one
+// invocation of one stage: `DsLoad` fills it in the vertex stage, and `DsShade`
+// restores into it the values that cross to the fragment stage.
 static DsInstance ds_Instance;
 
 // Load the row for `instanceId`, relative to the draw's first instance, into
-// the five names the shading reads. Each stage calls it once before reading
-// any of them, which is what `UNITY_SETUP_INSTANCE_ID` does on the DOTS path.
+// the five names. The vertex stage calls it once before reading any of them,
+// which is what `UNITY_SETUP_INSTANCE_ID` does on the DOTS path. The fragment
+// stage does not call it.
 void DsLoad(uint instanceId)
 {
     ds_Instance = _DsInstances[(uint)_DsFirstInstance + instanceId];
@@ -446,21 +472,81 @@ float DsClipCoverage(uint offset, uint count, float2 p)
 #endif
 }
 
+// The two rows of its kind's table one instance is shaded from. Every pixel of
+// the instance uses the same two.
+struct DsRows
+{
+    float4 row0;
+    float4 row1;
+};
+
+// Load them. `kind` and `row` are `_DsPaint.x` and `_DsPaint.y`.
+//
+// The vertex stage calls this on the `DASHSCENE_PROCEDURAL` path and passes the
+// rows on as flat interpolants. `DsShadeRows` calls it on the BatchRendererGroup
+// path, where the reads stay in the fragment stage.
+//
+// A solid has one row. Its `row1` is that row again, and nothing reads it.
+//
+// **The row of `_DsPaints` is chosen before the read.** Where `kind` is a
+// variable and each arm has its own reads, the compiled code does the reads of
+// both arms and then selects. A solid's row number then indexes the gradient
+// rows, which can be past the end of the table. `just unity-editor` counts the
+// rows the compiled vertex stage loads.
+DsRows DsFixedRows(uint kind, uint row)
+{
+    DsRows rows;
+#ifdef DASHSCENE_CLASS_TEXT
+    if (kind == DS_KIND_TEXT)
+    {
+        // The run's fill, then `(1/atlas width, 1/atlas height, px range,
+        // resolved)`.
+        rows.row0 = _DsGlyphs[row * DS_GLYPH_WORDS];
+        rows.row1 = _DsGlyphs[row * DS_GLYPH_WORDS + 1u];
+    }
+    else
+#endif
+#if DS_HAS_STROKES
+    if (kind == DS_KIND_STROKE)
+    {
+        // Colour first, then `(width, align, 0, 0)` — the order
+        // `paint.wgsl`'s `struct Stroke { color, width, align, _pad }` declares.
+        // A first version had the two words the other way round: internally
+        // consistent, and not the row the other painter reads, which is what
+        // the "word for word" claim in this file's header has to mean.
+        rows.row0 = _DsStrokes[row * DS_STROKE_WORDS];
+        rows.row1 = _DsStrokes[row * DS_STROKE_WORDS + 1u];
+    }
+    else
+#endif
+    {
+        uint first = (uint)_DsGlobals.y + row;
+        uint next = 0u;
+        if (kind == DS_KIND_FILL_GRADIENT)
+        {
+            // The first two of the twelve words, in the order `paint.wgsl`'s
+            // `gradient_colour` reads them: the handles, then the frame.
+            first = (uint)_DsGlobals.z + row * DS_GRADIENT_WORDS;
+            next = 1u;
+        }
+        rows.row0 = _DsPaints[first];
+        rows.row1 = _DsPaints[first + next];
+    }
+    return rows;
+}
+
 // One gradient row's colour at document point `p`.
 //
-// Reads the first two of the twelve words in the order `paint.wgsl`'s
-// `gradient_colour` writes them, and reads the ramp itself out of the baked
-// strip. The handles are stored normalised to the node's box, which is what
-// makes a gradient row shareable between nodes of different sizes.
+// `handles` and `frame` are the row's first two words, which `DsFixedRows`
+// reads, and `row` addresses the ramp itself in the baked strip. The handles are
+// stored normalised to the node's box, which is what makes a gradient row
+// shareable between nodes of different sizes.
 //
-// **The ten stop words are still in the heap and are no longer read here**
+// **The ten stop words are still in the heap and are no longer read**
 // (story #1449). The row's layout is boundary B's and is what the lean painter
 // packs, so this reads fewer of its words rather than the packer writing fewer.
-float4 DsGradientColour(uint row, float4 bounds, float2 p)
+float4 DsGradientColour(uint row, float4 handles, float4 frame, float4 bounds, float2 p)
 {
-    uint base = (uint)_DsGlobals.z + row * DS_GRADIENT_WORDS;
-    float4 handles = _DsPaints[base];
-    float4 frame = _DsPaints[base + 1u];
     float2 origin = bounds.xy + handles.xy * bounds.zw;
     float2 primary = bounds.xy + handles.zw * bounds.zw;
     float2 secondary = bounds.xy + frame.xy * bounds.zw;
@@ -557,7 +643,13 @@ DsVaryings DsVertex(DsAttributes input)
 #ifdef DASHSCENE_PROCEDURAL
     DsLoad(input.instanceID);
     DsVaryings output = (DsVaryings)0;
-    output.instance = input.instanceID;
+    output.quad = _DsQuad;
+    output.corners = _DsCorners;
+    output.opacity = _DsShade.x;
+    output.paint = _DsPaint;
+    DsRows rows = DsFixedRows(_DsPaint.x, _DsPaint.y);
+    output.row0 = rows.row0;
+    output.row1 = rows.row1;
 #else
     UNITY_SETUP_INSTANCE_ID(input);
     DsVaryings output = (DsVaryings)0;
@@ -570,9 +662,8 @@ DsVaryings DsVertex(DsAttributes input)
 
     // The mesh is the unit quad [0, 1] x [0, 1], so a corner is the box's
     // origin plus its extent, grown on every side by the outset. The outset is
-    // resolved by the packer rather than here, as it is in the lean painter:
-    // a stroke's alignment and a shadow's reach both live in rows the vertex
-    // stage has no buffer for.
+    // resolved by the packer rather than here, as it is in the lean painter, so
+    // this stage computes nothing from a stroke's width or alignment.
     //
     // **The margin is the outset PLUS the antialiasing width**, and leaving the
     // second term out is a defect in every edge the painter draws.
@@ -649,6 +740,26 @@ DsVaryings DsVertex(DsAttributes input)
     return output;
 }
 
+// The two table rows of an instance of `kind`, as `DsShade` gets them: from the
+// interpolants on the `DASHSCENE_PROCEDURAL` path, and from the tables on the
+// BatchRendererGroup path.
+//
+// **Call it inside the arm that draws `kind`, with `kind` a constant.** The
+// compiler then keeps that kind's reads alone, once per pixel. Where the kind is
+// not known at the call, the compiled code can load a gradient's two rows and a
+// solid's one, and select.
+DsRows DsShadeRows(DsVaryings input, uint kind, uint row)
+{
+#ifdef DASHSCENE_PROCEDURAL
+    DsRows rows;
+    rows.row0 = input.row0;
+    rows.row1 = input.row1;
+    return rows;
+#else
+    return DsFixedRows(kind, row);
+#endif
+}
+
 // The shaded colour, premultiplication left to the class that includes this.
 //
 // Coverage multiplies in one order and it is the reference painter's: the
@@ -657,7 +768,12 @@ DsVaryings DsVertex(DsAttributes input)
 float4 DsShade(DsVaryings input)
 {
 #ifdef DASHSCENE_PROCEDURAL
-    DsLoad(input.instance);
+    // The names every expression below reads, restored from the interpolants.
+    // `_DsPivot` and the rest of `_DsShade` hold nothing in this stage.
+    _DsQuad = input.quad;
+    _DsCorners = input.corners;
+    _DsShade.x = input.opacity;
+    _DsPaint = input.paint;
 #else
     UNITY_SETUP_INSTANCE_ID(input);
 #endif
@@ -674,10 +790,11 @@ float4 DsShade(DsVaryings input)
 #ifdef DASHSCENE_CLASS_TEXT
     if (kind == DS_KIND_TEXT)
     {
-        // Word 0 is the run's fill, which the coverage below modulates. Word 1
-        // is `(1/atlas width, 1/atlas height, px range, resolved)`.
-        colour = _DsGlyphs[row * DS_GLYPH_WORDS];
-        float4 msdf = _DsGlyphs[row * DS_GLYPH_WORDS + 1u];
+        // The run's fill, which the coverage below modulates, then the atlas
+        // terms `DsFixedRows` names.
+        DsRows rows = DsShadeRows(input, DS_KIND_TEXT, row);
+        colour = rows.row0;
+        float4 msdf = rows.row1;
 
         // The glyph's own rectangle, in texels on `_DsCorners` and scaled here
         // into normalised coordinates. `_DsCorners` carries the atlas rectangle
@@ -744,7 +861,7 @@ float4 DsShade(DsVaryings input)
         float plainD = rounded_box_sdf(
             input.local - (quad.xy + plainHalf), plainHalf, float4(0.0, 0.0, 0.0, 0.0));
         float plainCover = coverage(plainD, aa) * _DsShade.x;
-        float4 plainColour = _DsPaints[(uint)_DsGlobals.y + row];
+        float4 plainColour = DsShadeRows(input, DS_KIND_FILL_SOLID, row).row0;
         return float4(plainColour.rgb, plainColour.a * plainCover);
     }
 
@@ -765,10 +882,10 @@ float4 DsShade(DsVaryings input)
     // variant built without the arm.
     //
     // **What a frame that somehow held one would draw, and it is NOT what
-    // `paint.wgsl` draws.** Here the instance falls into the fill arm below and
-    // reads `_DsPaints[solid base + row]` — but `row` on a stroke instance
-    // names a row of the STROKE table, so this is another table's row read as a
-    // colour, which is the failure class
+    // `paint.wgsl` draws.** Here the instance falls into the fill arm below, and
+    // `DsFixedRows` read `_DsPaints[solid base + row]` for it — but `row` on a
+    // stroke instance names a row of the STROKE table, so this is another
+    // table's row read as a colour, which is the failure class
     // `a_kind_this_shader_cannot_draw_is_black_not_another_tables_row` exists
     // for on the other painter. `paint.wgsl` reaches its final `else` and
     // discards instead, which
@@ -779,18 +896,15 @@ float4 DsShade(DsVaryings input)
     // painter has no `force_kind_set` seam to reach it from a test either.
     //
     // **Both halves go together, and here they already are one branch**: this
-    // arm carries the stroke table's colour AND its coverage, so gating it gates
-    // the read as well.
+    // arm carries the stroke's colour AND its coverage. `DsFixedRows` gates the
+    // read of the stroke table with the same keyword.
 #if DS_HAS_STROKES
     if (kind == DS_KIND_STROKE)
     {
-        // Colour first, then `(width, align, 0, 0)` — the order
-        // `paint.wgsl`'s `struct Stroke { color, width, align, _pad }` declares.
-        // A first version had the two words the other way round: internally
-        // consistent, and not the row the other painter reads, which is what
-        // the "word for word" claim in this file's header has to mean.
-        colour = _DsStrokes[row * DS_STROKE_WORDS];
-        float4 params = _DsStrokes[row * DS_STROKE_WORDS + 1u];
+        // The colour, then `(width, align, 0, 0)`.
+        DsRows rows = DsShadeRows(input, DS_KIND_STROKE, row);
+        colour = rows.row0;
+        float4 params = rows.row1;
         shape = stroke_coverage(d, params.x, params.y, aa);
     }
     else
@@ -799,11 +913,12 @@ float4 DsShade(DsVaryings input)
         shape = coverage(d, aa);
         if (kind == DS_KIND_FILL_GRADIENT)
         {
-            colour = DsGradientColour(row, quad, input.local);
+            DsRows rows = DsShadeRows(input, DS_KIND_FILL_GRADIENT, row);
+            colour = DsGradientColour(row, rows.row0, rows.row1, quad, input.local);
         }
         else
         {
-            colour = _DsPaints[(uint)_DsGlobals.y + row];
+            colour = DsShadeRows(input, DS_KIND_FILL_SOLID, row).row0;
         }
     }
     }

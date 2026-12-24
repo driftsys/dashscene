@@ -1,0 +1,42 @@
+this session - exit 0
+label                     surfaces  typography      layout          S1         RR1          G1          A6   windows
+painter-r1                   6.924       2.978       3.732       1.440       1.960       2.630       5.590   5/5/5/5/5/5/5
+canvas-r1                    2.154       1.628       2.170       1.040       1.038       1.108       2.558   5/5/5/5/5/5/5
+none-r1                      0.690       0.690       0.690       0.690       0.690       0.690       0.690   5/5/5/5/5/5/5
+painter-r2                   6.922       2.998       3.736       1.440       1.960       2.634       5.598   5/5/5/5/5/5/5
+canvas-r2                    2.192       1.634       2.170       1.032       1.040       1.108       2.578   5/5/5/5/5/5/5
+none-r2                      0.690       0.690       0.690       0.690       0.690       0.690       0.690   5/5/5/5/5/5/5
+
+earlier session, painter = after-float - exit 0
+label                     surfaces  typography      layout          S1         RR1          G1          A6   windows
+painter-r1                   6.938       3.012       3.730       1.438       1.988       2.656       5.602   5/5/5/5/5/5/5
+canvas-r1                    2.184       1.630       2.154       1.040       1.040       1.110       2.572   5/5/5/5/5/5/5
+none-r1                      0.700       0.698       0.686       0.690       0.690       0.688       0.688   5/5/5/5/5/5/5
+painter-r2                   6.928       3.002       3.734       1.452       1.968       2.640       5.594   5/5/5/5/5/5/5
+canvas-r2                    2.184       1.630       2.172       1.040       1.040       1.082       2.578   5/5/5/5/5/5/5
+none-r2                      0.690       0.690       0.690       0.690       0.690       0.690       0.690   5/5/5/5/5/5/5
+
+ms, mean of two rounds; spread = difference of the two rounds; diff = this session minus the earlier one
+painter surfaces    new  6.9230 spread 0.002   old  6.9330 spread 0.010   diff -0.0100  -0.14 %
+painter typography  new  2.9880 spread 0.020   old  3.0070 spread 0.010   diff -0.0190  -0.63 %
+painter layout      new  3.7340 spread 0.004   old  3.7320 spread 0.004   diff +0.0020  +0.05 %
+painter S1          new  1.4400 spread 0.000   old  1.4450 spread 0.014   diff -0.0050  -0.35 %
+painter RR1         new  1.9600 spread 0.000   old  1.9780 spread 0.020   diff -0.0180  -0.91 %
+painter G1          new  2.6320 spread 0.004   old  2.6480 spread 0.016   diff -0.0160  -0.60 %
+painter A6          new  5.5940 spread 0.008   old  5.5980 spread 0.008   diff -0.0040  -0.07 %
+canvas  surfaces    new  2.1730 spread 0.038   old  2.1840 spread 0.000   diff -0.0110  -0.50 %
+canvas  typography  new  1.6310 spread 0.006   old  1.6300 spread 0.000   diff +0.0010  +0.06 %
+canvas  layout      new  2.1700 spread 0.000   old  2.1630 spread 0.018   diff +0.0070  +0.32 %
+canvas  S1          new  1.0360 spread 0.008   old  1.0400 spread 0.000   diff -0.0040  -0.38 %
+canvas  RR1         new  1.0390 spread 0.002   old  1.0400 spread 0.000   diff -0.0010  -0.10 %
+canvas  G1          new  1.1080 spread 0.000   old  1.0960 spread 0.028   diff +0.0120  +1.09 %
+canvas  A6          new  2.5680 spread 0.020   old  2.5750 spread 0.006   diff -0.0070  -0.27 %
+none    surfaces    new  0.6900 spread 0.000   old  0.6950 spread 0.010   diff -0.0050  -0.72 %
+none    typography  new  0.6900 spread 0.000   old  0.6940 spread 0.008   diff -0.0040  -0.58 %
+none    layout      new  0.6900 spread 0.000   old  0.6880 spread 0.004   diff +0.0020  +0.29 %
+none    S1          new  0.6900 spread 0.000   old  0.6900 spread 0.000   diff +0.0000  +0.00 %
+none    RR1         new  0.6900 spread 0.000   old  0.6900 spread 0.000   diff +0.0000  +0.00 %
+none    G1          new  0.6900 spread 0.000   old  0.6890 spread 0.002   diff +0.0010  +0.15 %
+none    A6          new  0.6900 spread 0.000   old  0.6890 spread 0.002   diff +0.0010  +0.15 %
+
+42 compositor windows

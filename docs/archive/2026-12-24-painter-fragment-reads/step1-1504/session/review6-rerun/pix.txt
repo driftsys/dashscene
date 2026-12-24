@@ -1,0 +1,30 @@
+['A6-a.png', 'A6-b.png', 'A6-c.png', 'A6-canvas.png', 'A6-f.png', 'A6-k.png', 'A6-r.png', 'G1-a.png', 'G1-b.png', 'G1-c.png', 'G1-canvas.png', 'G1-f.png', 'G1-k.png', 'G1-r.png', 'RR1-a.png', 'RR1-b.png', 'RR1-c.png', 'RR1-canvas.png', 'RR1-f.png', 'RR1-k.png', 'RR1-r.png', 'S1-a.png', 'S1-b.png', 'S1-c.png', 'S1-canvas.png', 'S1-f.png', 'S1-k.png', 'S1-r.png', 'layout-a.png', 'layout-b.png', 'layout-c.png', 'layout-canvas.png', 'layout-f.png', 'layout-k.png', 'layout-r.png', 'player.log', 'run.log', 'surfaces-a.png', 'surfaces-b.png', 'surfaces-c.png', 'surfaces-canvas.png', 'surfaces-f.png', 'surfaces-k.png', 'surfaces-r.png', 'typography-a.png', 'typography-b.png', 'typography-c.png', 'typography-canvas.png', 'typography-f.png', 'typography-k.png', 'typography-r.png']
+float after-float surfaces 0 max 0 n>1 0 
+float after-float typography 0 max 0 n>1 0 
+float after-float layout 0 max 0 n>1 0 
+float after-float S1 0 max 0 n>1 0 
+float after-float RR1 0 max 0 n>1 0 
+float after-float G1 0 max 0 n>1 0 
+float after-float A6 0 max 0 n>1 0 
+before float surfaces 27081 max 2 n>1 108 [((0, 0, 1), 17458), ((1, 0, 0), 3873), ((0, 1, 0), 3872), ((1, 1, 0), 1119)]
+before float typography 3264 max 2 n>1 1 [((1, 1, 1), 1264), ((1, 1, 0), 456), ((-1, -1, -1), 423), ((-1, -1, 0), 298)]
+before float layout 562069 max 83 n>1 17352 [((0, 0, 1), 400557), ((1, 0, 0), 130666), ((0, -1, -1), 8071), ((-1, -2, -2), 2510)]
+before float S1 0 max 0 n>1 0 
+before float RR1 1231195 max 1 n>1 0 [((1, 0, 1), 1231192), ((0, 1, 0), 3)]
+before float G1 72900 max 1 n>1 0 [((1, 0, 0), 27540), ((0, 1, 0), 21870), ((1, 1, 0), 19440), ((1, 1, 1), 1620)]
+before float A6 0 max 0 n>1 0 
+before before-2 surfaces 0 max 0 n>1 0 
+before before-2 typography 0 max 0 n>1 0 
+before before-2 layout 0 max 0 n>1 0 
+before before-2 S1 0 max 0 n>1 0 
+before before-2 RR1 0 max 0 n>1 0 
+before before-2 G1 0 max 0 n>1 0 
+before before-2 A6 0 max 0 n>1 0 
+after-float after-float-2 surfaces 0 max 0 n>1 0 
+after-float after-float-2 typography 0 max 0 n>1 0 
+after-float after-float-2 layout 0 max 0 n>1 0 
+after-float after-float-2 S1 0 max 0 n>1 0 
+after-float after-float-2 RR1 0 max 0 n>1 0 
+after-float after-float-2 G1 0 max 0 n>1 0 
+after-float after-float-2 A6 0 max 0 n>1 0 
+RGBA dict_keys(['icc_profile'])
