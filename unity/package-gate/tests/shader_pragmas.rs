@@ -319,9 +319,10 @@ fn every_name_the_painter_binds_is_declared_by_the_shading() {
 
     let includes = package_gate::hlsl_sources();
     assert!(!includes.is_empty(), "the package ships no .hlsl");
+    // Comments cut, so that a comment that quotes a declaration is not one.
     let shading: String = includes
         .iter()
-        .map(|(_, source)| source.as_str())
+        .map(|(path, source)| package_gate::hlsl_code(path, source))
         .collect::<Vec<_>>()
         .join("\n");
     // **The block's own comments are cut out first.** `is_per_material` below
@@ -378,10 +379,10 @@ fn every_name_the_painter_binds_is_declared_by_the_shading() {
         // because a document may name more than one sheet.
         //
         // **Both halves, and that is the strengthening rather than a
-        // formality.** `TEXTURE2D(name)` alone would be satisfied by a
+        // formality.** `TEXTURE2D_FLOAT(name)` alone would be satisfied by a
         // declaration nothing can sample: URP's `SAMPLE_TEXTURE2D*` macros take
-        // the sampler by name, and on a platform where `TEXTURE2D` expands to a
-        // plain `Texture2D` a missing `SAMPLER` is a compile error only in the
+        // the sampler by name, and on a platform where the macro expands to a
+        // plain `Texture2D<float4>` a missing `SAMPLER` is a compile error only in the
         // pass that samples it — which the text class is and the other three
         // are not, so a file-joined search that accepted the texture alone
         // would pass over a package whose sampler had been deleted.
@@ -391,7 +392,12 @@ fn every_name_the_painter_binds_is_declared_by_the_shading() {
         // here already begins with an underscore — a `sampler_` prefix would
         // look for `sampler__DsAtlas` and fail on a correct declaration, which
         // is what the first cut of this check did.
-        let is_texture = shading.contains(&format!("TEXTURE2D({name});"))
+        //
+        // **`TEXTURE2D_FLOAT` and not `TEXTURE2D`.** The second makes the
+        // sampler `mediump`, and the compiler can then hold an unrelated
+        // document coordinate in the 16-bit temporary that takes the sample
+        // (issue #1509).
+        let is_texture = shading.contains(&format!("TEXTURE2D_FLOAT({name});"))
             && shading.contains(&format!("SAMPLER(sampler{name});"));
         // **A scalar declared at global scope was a fourth arm until issue
         // #1297.** A uniform outside every CBUFFER lands in `$Globals`, which
@@ -415,10 +421,11 @@ fn every_name_the_painter_binds_is_declared_by_the_shading() {
             is_buffer || is_per_material || is_texture || is_per_draw,
             "`{name}` is bound by the painter (Runtime/PaintBindings.cs) and is \
              declared by no shader source as a StructuredBuffer, a \
-             UnityPerMaterial member, a TEXTURE2D with its SAMPLER, or an \
+             UnityPerMaterial member, a TEXTURE2D_FLOAT with its SAMPLER, or an \
              `int` inside an `#ifdef DASHSCENE_PROCEDURAL` block. The \
              binding then reaches nothing and the shading reads an unbound \
-             buffer, an unbound sampler or a default."
+             buffer, an unbound sampler or a default. A texture declared \
+             TEXTURE2D is bound, and its sample is held at 16 bits."
         );
     }
 }

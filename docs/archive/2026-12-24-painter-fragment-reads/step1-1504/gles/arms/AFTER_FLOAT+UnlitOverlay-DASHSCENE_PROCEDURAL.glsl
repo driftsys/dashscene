@@ -1,0 +1,419 @@
+#ifdef VERTEX
+#version 310 es
+
+#define HLSLCC_ENABLE_UNIFORM_BUFFERS 1
+#if HLSLCC_ENABLE_UNIFORM_BUFFERS
+#define UNITY_UNIFORM
+#else
+#define UNITY_UNIFORM uniform
+#endif
+#define UNITY_SUPPORTS_UNIFORM_LOCATION 1
+#if UNITY_SUPPORTS_UNIFORM_LOCATION
+#define UNITY_LOCATION(x) layout(location = x)
+#define UNITY_BINDING(x) layout(binding = x, std140)
+#else
+#define UNITY_LOCATION(x)
+#define UNITY_BINDING(x) layout(std140)
+#endif
+uniform 	vec4 hlslcc_mtx4x4unity_MatrixVP[4];
+uniform 	int _DsFirstInstance;
+UNITY_BINDING(1) uniform UnityPerDraw {
+	vec4                hlslcc_mtx4x4unity_ObjectToWorld[4];
+	vec4 Xhlslcc_UnusedXhlslcc_mtx4x4unity_WorldToObject[4];
+	vec4 Xhlslcc_UnusedXunity_LODFade;
+	mediump vec4 Xhlslcc_UnusedXunity_WorldTransformParams;
+	vec4 Xhlslcc_UnusedXunity_RenderingLayer;
+	mediump vec4 Xhlslcc_UnusedXunity_LightData;
+	mediump vec4 Xhlslcc_UnusedXunity_LightIndices[2];
+	vec4 Xhlslcc_UnusedXunity_ProbesOcclusion;
+	mediump vec4 Xhlslcc_UnusedXunity_SpecCube0_HDR;
+	mediump vec4 Xhlslcc_UnusedXunity_SpecCube1_HDR;
+	vec4 Xhlslcc_UnusedXunity_SpecCube0_BoxMax;
+	vec4 Xhlslcc_UnusedXunity_SpecCube0_BoxMin;
+	vec4 Xhlslcc_UnusedXunity_SpecCube0_ProbePosition;
+	vec4 Xhlslcc_UnusedXunity_SpecCube0_Rotation;
+	vec4 Xhlslcc_UnusedXunity_SpecCube1_BoxMax;
+	vec4 Xhlslcc_UnusedXunity_SpecCube1_BoxMin;
+	vec4 Xhlslcc_UnusedXunity_SpecCube1_ProbePosition;
+	vec4 Xhlslcc_UnusedXunity_SpecCube1_Rotation;
+	vec4 Xhlslcc_UnusedXunity_LightmapST;
+	vec4 Xhlslcc_UnusedXunity_DynamicLightmapST;
+	mediump vec4 Xhlslcc_UnusedXunity_SHAr;
+	mediump vec4 Xhlslcc_UnusedXunity_SHAg;
+	mediump vec4 Xhlslcc_UnusedXunity_SHAb;
+	mediump vec4 Xhlslcc_UnusedXunity_SHBr;
+	mediump vec4 Xhlslcc_UnusedXunity_SHBg;
+	mediump vec4 Xhlslcc_UnusedXunity_SHBb;
+	mediump vec4 Xhlslcc_UnusedXunity_SHC;
+	vec4 Xhlslcc_UnusedXunity_RendererBounds_Min;
+	vec4 Xhlslcc_UnusedXunity_RendererBounds_Max;
+	vec4 Xhlslcc_UnusedXhlslcc_mtx4x4unity_MatrixPreviousM[4];
+	vec4 Xhlslcc_UnusedXhlslcc_mtx4x4unity_MatrixPreviousMI[4];
+	vec4 Xhlslcc_UnusedXunity_MotionVectorsParams;
+	vec4 Xhlslcc_UnusedXunity_SpriteColor;
+	vec4 Xhlslcc_UnusedXunity_SpriteProps;
+};
+UNITY_BINDING(0) uniform UnityPerMaterial {
+	vec4 Xhlslcc_UnusedX_DsQuad;
+	vec4 Xhlslcc_UnusedX_DsCorners;
+	vec4 Xhlslcc_UnusedX_DsShade;
+	vec4 Xhlslcc_UnusedX_DsPivot;
+	uvec4 Xhlslcc_UnusedX_DsPaint;
+	vec4                _DsGlobals;
+	float Xhlslcc_UnusedX_DsCutoff;
+};
+ struct _DsPaints_type {
+	uint[4] value;
+};
+
+layout(std430, binding = 0) readonly buffer _DsPaints {
+	_DsPaints_type _DsPaints_buf[];
+};
+ struct _DsExtents_type {
+	uint[4] value;
+};
+
+layout(std430, binding = 1) readonly buffer _DsExtents {
+	_DsExtents_type _DsExtents_buf[];
+};
+ struct _DsInstances_type {
+	uint[20] value;
+};
+
+layout(std430, binding = 2) readonly buffer _DsInstances {
+	_DsInstances_type _DsInstances_buf[];
+};
+layout(location = 0) out highp vec2 vs_TEXCOORD0;
+highp  vec4 phase0_Output0_1;
+layout(location = 7) out highp vec2 vs_TEXCOORD1;
+layout(location = 1) flat out highp vec4 vs_TEXCOORD2;
+layout(location = 2) flat out highp vec4 vs_TEXCOORD3;
+layout(location = 3) flat out highp float vs_TEXCOORD4;
+layout(location = 4) flat out highp uvec4 vs_TEXCOORD5;
+layout(location = 5) flat out highp vec4 vs_TEXCOORD6;
+layout(location = 6) flat out highp vec4 vs_TEXCOORD7;
+vec2 u_xlat0;
+ivec2 u_xlati0;
+uvec4 u_xlatu0;
+bool u_xlatb0;
+vec4 u_xlat1;
+vec4 u_xlat2;
+vec4 u_xlat3;
+ivec4 u_xlati3;
+vec4 u_xlat4;
+ivec4 u_xlati4;
+int u_xlati5;
+bvec2 u_xlatb5;
+vec3 u_xlat6;
+int u_xlati10;
+uvec2 u_xlatu10;
+vec2 u_xlat12;
+int u_xlati15;
+uint u_xlatu15;
+int u_xlati16;
+uint u_xlatu16;
+void main()
+{
+    u_xlatb0 = gl_VertexID==3;
+    u_xlati5 = gl_VertexID + int(0xFFFFFFFEu);
+    u_xlati0.x = (u_xlatb0) ? 0 : u_xlati5;
+    u_xlatb5.x = uint(gl_VertexID)<3u;
+    u_xlatu0.x = (u_xlatb5.x) ? uint(gl_VertexID) : uint(u_xlati0.x);
+    u_xlatb5.xy = equal(ivec4(u_xlatu0.xxxx), ivec4(1, 2, 0, 0)).xy;
+    u_xlati0.x = int((u_xlatu0.x>=2u) ? 0xFFFFFFFFu : uint(0));
+    u_xlati0.y = int((uint(u_xlatb5.y) * 0xffffffffu) | (uint(u_xlatb5.x) * 0xffffffffu));
+    u_xlati10 = gl_InstanceID + _DsFirstInstance;
+    u_xlat1 = vec4(uintBitsToFloat(_DsInstances_buf[u_xlati10].value[(32 >> 2) + 0]), uintBitsToFloat(_DsInstances_buf[u_xlati10].value[(32 >> 2) + 1]), uintBitsToFloat(_DsInstances_buf[u_xlati10].value[(32 >> 2) + 2]), uintBitsToFloat(_DsInstances_buf[u_xlati10].value[(32 >> 2) + 3]));
+    u_xlatu15 = uint(u_xlat1.w);
+    u_xlatu16 = u_xlatu15 >> (4u & uint(0x1F));
+    u_xlati16 = int(u_xlatu16) + int(0xFFFFFFFFu);
+    u_xlat2 = vec4(uintBitsToFloat(_DsExtents_buf[u_xlati16].value[(0 >> 2) + 0]), uintBitsToFloat(_DsExtents_buf[u_xlati16].value[(0 >> 2) + 1]), uintBitsToFloat(_DsExtents_buf[u_xlati16].value[(0 >> 2) + 2]), uintBitsToFloat(_DsExtents_buf[u_xlati16].value[(0 >> 2) + 3]));
+    u_xlat6.x = u_xlat1.y + _DsGlobals.x;
+    u_xlat3.xy = (-u_xlat6.xx) + u_xlat2.xy;
+    u_xlati4 = ivec4(uvec4(u_xlatu15) & uvec4(1u, 2u, 4u, 8u));
+    {
+        vec4 hlslcc_movcTemp = u_xlat3;
+        hlslcc_movcTemp.x = (u_xlati4.x != 0) ? u_xlat3.x : u_xlat2.x;
+        hlslcc_movcTemp.y = (u_xlati4.y != 0) ? u_xlat3.y : u_xlat2.y;
+        u_xlat3 = hlslcc_movcTemp;
+    }
+    u_xlat2.xy = u_xlat6.xx + u_xlat2.zw;
+    u_xlat3.z = (u_xlati4.z != 0) ? u_xlat2.x : u_xlat2.z;
+    u_xlat3.w = (u_xlati4.w != 0) ? u_xlat2.y : u_xlat2.w;
+    u_xlat2 = vec4(uintBitsToFloat(_DsInstances_buf[u_xlati10].value[(0 >> 2) + 0]), uintBitsToFloat(_DsInstances_buf[u_xlati10].value[(0 >> 2) + 1]), uintBitsToFloat(_DsInstances_buf[u_xlati10].value[(0 >> 2) + 2]), uintBitsToFloat(_DsInstances_buf[u_xlati10].value[(0 >> 2) + 3]));
+    u_xlat4.xy = u_xlat2.zw + u_xlat2.xy;
+    u_xlat4.zw = u_xlat6.xx + u_xlat4.xy;
+    u_xlat4.xy = (-u_xlat6.xx) + u_xlat2.xy;
+    vs_TEXCOORD2 = u_xlat2;
+    u_xlat2 = (uint(u_xlatu15) != uint(0)) ? u_xlat3 : u_xlat4;
+    u_xlat3.x = (u_xlati0.y != 0) ? u_xlat2.z : u_xlat2.x;
+    u_xlat3.y = (u_xlati0.x != 0) ? u_xlat2.w : u_xlat2.y;
+    u_xlat0.xy = vec2(uintBitsToFloat(_DsInstances_buf[u_xlati10].value[(48 >> 2) + 0]), uintBitsToFloat(_DsInstances_buf[u_xlati10].value[(48 >> 2) + 1]));
+    u_xlat6.xz = (-u_xlat0.yx) + u_xlat3.yx;
+    u_xlat2.x = sin(u_xlat1.z);
+    u_xlat4.x = cos(u_xlat1.z);
+    vs_TEXCOORD4 = u_xlat1.x;
+    u_xlat1.xz = u_xlat6.xz * u_xlat2.xx;
+    u_xlat12.x = u_xlat6.z * u_xlat4.x + (-u_xlat1.x);
+    u_xlat12.y = u_xlat6.x * u_xlat4.x + u_xlat1.z;
+    u_xlat3.zw = u_xlat0.xy + u_xlat12.xy;
+    u_xlat1 = u_xlat3.wwww * hlslcc_mtx4x4unity_ObjectToWorld[1];
+    u_xlat1 = hlslcc_mtx4x4unity_ObjectToWorld[0] * u_xlat3.zzzz + u_xlat1;
+    phase0_Output0_1 = u_xlat3;
+    u_xlat1 = u_xlat1 + hlslcc_mtx4x4unity_ObjectToWorld[3];
+    u_xlat2 = u_xlat1.yyyy * hlslcc_mtx4x4unity_MatrixVP[1];
+    u_xlat2 = hlslcc_mtx4x4unity_MatrixVP[0] * u_xlat1.xxxx + u_xlat2;
+    u_xlat2 = hlslcc_mtx4x4unity_MatrixVP[2] * u_xlat1.zzzz + u_xlat2;
+    gl_Position = hlslcc_mtx4x4unity_MatrixVP[3] * u_xlat1.wwww + u_xlat2;
+    vs_TEXCOORD3 = vec4(uintBitsToFloat(_DsInstances_buf[u_xlati10].value[(16 >> 2) + 0]), uintBitsToFloat(_DsInstances_buf[u_xlati10].value[(16 >> 2) + 1]), uintBitsToFloat(_DsInstances_buf[u_xlati10].value[(16 >> 2) + 2]), uintBitsToFloat(_DsInstances_buf[u_xlati10].value[(16 >> 2) + 3]));
+    u_xlatu0 = uvec4(_DsInstances_buf[u_xlati10].value[(64 >> 2) + 0], _DsInstances_buf[u_xlati10].value[(64 >> 2) + 1], _DsInstances_buf[u_xlati10].value[(64 >> 2) + 2], _DsInstances_buf[u_xlati10].value[(64 >> 2) + 3]);
+    vs_TEXCOORD5 = u_xlatu0;
+    u_xlatu10.xy = uvec2(_DsGlobals.zy);
+    u_xlati15 = int(u_xlatu0.y) + int(u_xlatu10.y);
+    u_xlati5 = int(u_xlatu0.y) * 12 + int(u_xlatu10.x);
+    u_xlatb0 = int(u_xlatu0.x)==1;
+    u_xlat1 = vec4(uintBitsToFloat(_DsPaints_buf[u_xlati15].value[(0 >> 2) + 0]), uintBitsToFloat(_DsPaints_buf[u_xlati15].value[(0 >> 2) + 1]), uintBitsToFloat(_DsPaints_buf[u_xlati15].value[(0 >> 2) + 2]), uintBitsToFloat(_DsPaints_buf[u_xlati15].value[(0 >> 2) + 3]));
+    u_xlat2 = vec4(uintBitsToFloat(_DsPaints_buf[u_xlati5].value[(0 >> 2) + 0]), uintBitsToFloat(_DsPaints_buf[u_xlati5].value[(0 >> 2) + 1]), uintBitsToFloat(_DsPaints_buf[u_xlati5].value[(0 >> 2) + 2]), uintBitsToFloat(_DsPaints_buf[u_xlati5].value[(0 >> 2) + 3]));
+    u_xlati5 = u_xlati5 + 1;
+    u_xlati3 = ivec4(int(_DsPaints_buf[u_xlati5].value[(0 >> 2) + 0]), int(_DsPaints_buf[u_xlati5].value[(0 >> 2) + 1]), int(_DsPaints_buf[u_xlati5].value[(0 >> 2) + 2]), int(_DsPaints_buf[u_xlati5].value[(0 >> 2) + 3]));
+    vs_TEXCOORD7 = bool(u_xlatb0) ? intBitsToFloat(u_xlati3) : vec4(0.0, 0.0, 0.0, 0.0);
+    vs_TEXCOORD6 = (bool(u_xlatb0)) ? u_xlat2 : u_xlat1;
+vs_TEXCOORD0 = phase0_Output0_1.xy;
+vs_TEXCOORD1 = phase0_Output0_1.zw;
+    return;
+}
+
+#endif
+#ifdef FRAGMENT
+#version 310 es
+#ifdef GL_EXT_shader_texture_lod
+#extension GL_EXT_shader_texture_lod : enable
+#endif
+
+precision highp float;
+precision highp int;
+#define HLSLCC_ENABLE_UNIFORM_BUFFERS 1
+#if HLSLCC_ENABLE_UNIFORM_BUFFERS
+#define UNITY_UNIFORM
+#else
+#define UNITY_UNIFORM uniform
+#endif
+#define UNITY_SUPPORTS_UNIFORM_LOCATION 1
+#if UNITY_SUPPORTS_UNIFORM_LOCATION
+#define UNITY_LOCATION(x) layout(location = x)
+#define UNITY_BINDING(x) layout(binding = x, std140)
+#else
+#define UNITY_LOCATION(x)
+#define UNITY_BINDING(x) layout(std140)
+#endif
+UNITY_BINDING(0) uniform UnityPerMaterial {
+	vec4 Xhlslcc_UnusedX_DsQuad;
+	vec4 Xhlslcc_UnusedX_DsCorners;
+	vec4 Xhlslcc_UnusedX_DsShade;
+	vec4 Xhlslcc_UnusedX_DsPivot;
+	uvec4 Xhlslcc_UnusedX_DsPaint;
+	vec4                _DsGlobals;
+	float Xhlslcc_UnusedX_DsCutoff;
+};
+UNITY_LOCATION(0) uniform highp sampler2D _DsGradientStrip;
+layout(location = 0) in highp  vec2 vs_TEXCOORD0;
+layout(location = 1) flat in highp  vec4 vs_TEXCOORD2;
+layout(location = 2) flat in highp  vec4 vs_TEXCOORD3;
+layout(location = 3) flat in highp  float vs_TEXCOORD4;
+layout(location = 4) flat in highp  uvec4 vs_TEXCOORD5;
+layout(location = 5) flat in highp  vec4 vs_TEXCOORD6;
+layout(location = 6) flat in highp  vec4 vs_TEXCOORD7;
+layout(location = 0) out highp vec4 SV_Target0;
+bvec2 u_xlatb0;
+vec2 u_xlat1;
+bvec4 u_xlatb1;
+vec4 u_xlat2;
+vec4 u_xlat3;
+vec2 u_xlat4;
+bvec4 u_xlatb4;
+vec2 u_xlat5;
+bool u_xlatb5;
+vec2 u_xlat6;
+vec2 u_xlat7;
+bvec2 u_xlatb7;
+float u_xlat11;
+float u_xlat12;
+bool u_xlatb12;
+vec2 u_xlat14;
+bool u_xlatb14;
+vec2 u_xlat15;
+bool u_xlatb15;
+float u_xlat17;
+vec2 u_xlat18;
+bool u_xlatb18;
+vec2 u_xlat19;
+bool u_xlatb19;
+float u_xlat21;
+uint u_xlatu21;
+bool u_xlatb21;
+float u_xlat22;
+bool u_xlatb22;
+bool u_xlatb24;
+float u_xlat25;
+bool u_xlatb25;
+void main()
+{
+    u_xlatb0.xy = equal(ivec4(vs_TEXCOORD5.xwxx), ivec4(0, 0, 0, 0)).xy;
+    u_xlatb0.x = u_xlatb0.y && u_xlatb0.x;
+    u_xlatb1 = equal(vs_TEXCOORD3, vec4(0.0, 0.0, 0.0, 0.0));
+    u_xlatb7.x = u_xlatb1.z && u_xlatb1.x;
+    u_xlatb7.y = u_xlatb1.w && u_xlatb1.y;
+    u_xlatb7.x = u_xlatb7.y && u_xlatb7.x;
+    u_xlatb0.x = u_xlatb7.x && u_xlatb0.x;
+    u_xlat7.xy = vs_TEXCOORD2.wz * vec2(0.5, 0.5) + vs_TEXCOORD2.yx;
+    u_xlat7.xy = (-u_xlat7.xy) + vs_TEXCOORD0.yx;
+    u_xlat1.xy = (-vs_TEXCOORD2.zw) * vec2(0.5, 0.5) + abs(u_xlat7.yx);
+    u_xlat21 = max(u_xlat1.y, u_xlat1.x);
+    u_xlat21 = min(u_xlat21, 0.0);
+    u_xlat15.xy = max(u_xlat1.xy, vec2(0.0, 0.0));
+    u_xlat15.x = dot(u_xlat15.xy, u_xlat15.xy);
+    u_xlat15.x = sqrt(u_xlat15.x);
+    u_xlat21 = u_xlat21 + u_xlat15.x;
+    u_xlatb15 = 0.0>=u_xlat21;
+    u_xlat15.x = u_xlatb15 ? 1.0 : float(0.0);
+    u_xlatb22 = 0.0<_DsGlobals.x;
+    u_xlat21 = u_xlat21 / _DsGlobals.x;
+    u_xlat21 = (-u_xlat21) + 0.5;
+    u_xlat21 = clamp(u_xlat21, 0.0, 1.0);
+    u_xlat21 = (u_xlatb22) ? u_xlat21 : u_xlat15.x;
+    u_xlat21 = u_xlat21 * vs_TEXCOORD4;
+    u_xlat2.w = u_xlat21 * vs_TEXCOORD6.w;
+    if(!u_xlatb0.x){
+        u_xlat3 = vs_TEXCOORD3.ywzx + vs_TEXCOORD3.xzyw;
+        u_xlatb4 = lessThan(vec4(0.0, 0.0, 0.0, 0.0), u_xlat3);
+        u_xlat3 = vs_TEXCOORD2.zzww / u_xlat3;
+        u_xlat21 = min(u_xlat3.x, 1.0);
+        u_xlat21 = (u_xlatb4.x) ? u_xlat21 : 1.0;
+        u_xlat15.x = min(u_xlat3.y, u_xlat21);
+        u_xlat21 = (u_xlatb4.y) ? u_xlat15.x : u_xlat21;
+        u_xlat15.x = min(u_xlat3.z, u_xlat21);
+        u_xlat21 = (u_xlatb4.z) ? u_xlat15.x : u_xlat21;
+        u_xlat15.x = min(u_xlat3.w, u_xlat21);
+        u_xlat21 = (u_xlatb4.w) ? u_xlat15.x : u_xlat21;
+        u_xlat3 = vec4(u_xlat21) * vs_TEXCOORD3;
+        u_xlatb7.xy = lessThan(u_xlat7.xyxx, vec4(0.0, 0.0, 0.0, 0.0)).xy;
+        u_xlat14.xy = (u_xlatb7.y) ? u_xlat3.xw : u_xlat3.yz;
+        u_xlat7.x = (u_xlatb7.x) ? u_xlat14.x : u_xlat14.y;
+        u_xlat14.xy = u_xlat7.xx + u_xlat1.xy;
+        u_xlat1.x = max(u_xlat14.y, u_xlat14.x);
+        u_xlat1.x = min(u_xlat1.x, 0.0);
+        u_xlat14.xy = max(u_xlat14.xy, vec2(0.0, 0.0));
+        u_xlat14.x = dot(u_xlat14.xy, u_xlat14.xy);
+        u_xlat14.x = sqrt(u_xlat14.x);
+        u_xlat14.x = u_xlat14.x + u_xlat1.x;
+        u_xlat7.x = (-u_xlat7.x) + u_xlat14.x;
+        u_xlatb14 = 0.0>=u_xlat7.x;
+        u_xlat14.x = u_xlatb14 ? 1.0 : float(0.0);
+        u_xlat7.x = u_xlat7.x / _DsGlobals.x;
+        u_xlat7.x = (-u_xlat7.x) + 0.5;
+        u_xlat7.x = clamp(u_xlat7.x, 0.0, 1.0);
+        u_xlat1.y = (u_xlatb22) ? u_xlat7.x : u_xlat14.x;
+        u_xlatb7.x = int(vs_TEXCOORD5.x)==1;
+        if(u_xlatb7.x){
+            u_xlat3 = vs_TEXCOORD6 * vs_TEXCOORD2.zwzw + vs_TEXCOORD2.xyxy;
+            u_xlat7.xy = vs_TEXCOORD7.yx * vs_TEXCOORD2.wz + vs_TEXCOORD2.yx;
+            u_xlatu21 = uint(vs_TEXCOORD7.z);
+            u_xlatb15 = int(u_xlatu21)==1;
+            if(u_xlatb15){
+                u_xlat15.xy = (-u_xlat3.xy) + u_xlat3.zw;
+                u_xlat4.xy = (-u_xlat3.yx) + u_xlat7.xy;
+                u_xlat18.x = u_xlat15.y * u_xlat4.y;
+                u_xlat18.x = u_xlat15.x * u_xlat4.x + (-u_xlat18.x);
+                u_xlatb25 = 9.99999968e-21<abs(u_xlat18.x);
+                u_xlat5.xy = (-u_xlat3.yx) + vs_TEXCOORD0.yx;
+                u_xlat11 = u_xlat4.y * u_xlat5.x;
+                u_xlat4.x = u_xlat5.y * u_xlat4.x + (-u_xlat11);
+                u_xlat22 = u_xlat15.y * u_xlat5.y;
+                u_xlat4.y = u_xlat15.x * u_xlat5.x + (-u_xlat22);
+                u_xlat15.xy = u_xlat4.xy / u_xlat18.xx;
+                u_xlat15.xy = bool(u_xlatb25) ? u_xlat15.xy : vec2(0.0, 0.0);
+                u_xlat15.x = dot(u_xlat15.xy, u_xlat15.xy);
+                u_xlat15.x = sqrt(u_xlat15.x);
+                u_xlat4.x = min(u_xlat15.x, 1.0);
+            } else {
+                u_xlatb15 = int(u_xlatu21)==2;
+                if(u_xlatb15){
+                    u_xlat15.xy = (-u_xlat3.xy) + u_xlat3.zw;
+                    u_xlat18.xy = (-u_xlat3.yx) + u_xlat7.xy;
+                    u_xlat5.x = u_xlat15.y * u_xlat18.y;
+                    u_xlat5.x = u_xlat15.x * u_xlat18.x + (-u_xlat5.x);
+                    u_xlatb12 = 9.99999968e-21<abs(u_xlat5.x);
+                    u_xlat19.xy = (-u_xlat3.yx) + vs_TEXCOORD0.yx;
+                    u_xlat25 = u_xlat18.y * u_xlat19.x;
+                    u_xlat6.y = u_xlat19.y * u_xlat18.x + (-u_xlat25);
+                    u_xlat22 = u_xlat15.y * u_xlat19.y;
+                    u_xlat6.x = u_xlat15.x * u_xlat19.x + (-u_xlat22);
+                    u_xlat15.xy = u_xlat6.xy / u_xlat5.xx;
+                    u_xlat15.xy = bool(u_xlatb12) ? u_xlat15.xy : vec2(0.0, 0.0);
+                    u_xlat18.x = dot(u_xlat15.xy, u_xlat15.xy);
+                    u_xlatb18 = 0.0<u_xlat18.x;
+                    u_xlat25 = min(abs(u_xlat15.y), abs(u_xlat15.x));
+                    u_xlat5.x = max(abs(u_xlat15.y), abs(u_xlat15.x));
+                    u_xlat5.x = float(1.0) / u_xlat5.x;
+                    u_xlat25 = u_xlat25 * u_xlat5.x;
+                    u_xlat5.x = u_xlat25 * u_xlat25;
+                    u_xlat12 = u_xlat5.x * 0.0208350997 + -0.0851330012;
+                    u_xlat12 = u_xlat5.x * u_xlat12 + 0.180141002;
+                    u_xlat12 = u_xlat5.x * u_xlat12 + -0.330299497;
+                    u_xlat5.x = u_xlat5.x * u_xlat12 + 0.999866009;
+                    u_xlat12 = u_xlat25 * u_xlat5.x;
+                    u_xlatb19 = abs(u_xlat15.y)<abs(u_xlat15.x);
+                    u_xlat12 = u_xlat12 * -2.0 + 1.57079637;
+                    u_xlat12 = u_xlatb19 ? u_xlat12 : float(0.0);
+                    u_xlat25 = u_xlat25 * u_xlat5.x + u_xlat12;
+                    u_xlatb5 = u_xlat15.y<(-u_xlat15.y);
+                    u_xlat5.x = u_xlatb5 ? -3.14159274 : float(0.0);
+                    u_xlat25 = u_xlat25 + u_xlat5.x;
+                    u_xlat5.x = min(u_xlat15.y, u_xlat15.x);
+                    u_xlat15.x = max(u_xlat15.y, u_xlat15.x);
+                    u_xlatb22 = u_xlat5.x<(-u_xlat5.x);
+                    u_xlatb15 = u_xlat15.x>=(-u_xlat15.x);
+                    u_xlatb15 = u_xlatb15 && u_xlatb22;
+                    u_xlat15.x = (u_xlatb15) ? (-u_xlat25) : u_xlat25;
+                    u_xlat15.x = u_xlat15.x * 0.159154937;
+                    u_xlat15.x = fract(u_xlat15.x);
+                    u_xlat4.x = u_xlatb18 ? u_xlat15.x : float(0.0);
+                } else {
+                    u_xlatb21 = int(u_xlatu21)==3;
+                    u_xlat15.xy = (-u_xlat3.xy) + u_xlat3.zw;
+                    u_xlat7.xy = (-u_xlat3.yx) + u_xlat7.xy;
+                    u_xlat17 = u_xlat7.y * u_xlat15.y;
+                    u_xlat17 = u_xlat15.x * u_xlat7.x + (-u_xlat17);
+                    u_xlatb24 = 9.99999968e-21<abs(u_xlat17);
+                    u_xlat3.xy = (-u_xlat3.yx) + vs_TEXCOORD0.yx;
+                    u_xlat14.x = u_xlat7.y * u_xlat3.x;
+                    u_xlat5.x = u_xlat3.y * u_xlat7.x + (-u_xlat14.x);
+                    u_xlat7.x = u_xlat15.y * u_xlat3.y;
+                    u_xlat5.y = u_xlat15.x * u_xlat3.x + (-u_xlat7.x);
+                    u_xlat7.xy = u_xlat5.xy / vec2(u_xlat17);
+                    u_xlat7.xy = bool(u_xlatb24) ? u_xlat7.xy : vec2(0.0, 0.0);
+                    u_xlat14.x = abs(u_xlat7.y) + abs(u_xlat7.x);
+                    u_xlat14.x = min(u_xlat14.x, 1.0);
+                    u_xlat7.x = u_xlat7.x;
+                    u_xlat7.x = clamp(u_xlat7.x, 0.0, 1.0);
+                    u_xlat4.x = (u_xlatb21) ? u_xlat14.x : u_xlat7.x;
+                }
+            }
+            u_xlat7.x = float(vs_TEXCOORD5.y);
+            u_xlat7.x = u_xlat7.x + 0.5;
+            u_xlat4.y = u_xlat7.x / _DsGlobals.w;
+            u_xlat3 = textureLod(_DsGradientStrip, u_xlat4.xy, 0.0);
+            u_xlat1.x = u_xlat3.w;
+        } else {
+            u_xlat3.xyz = vs_TEXCOORD6.xyz;
+            u_xlat1.x = vs_TEXCOORD6.w;
+        }
+    }
+    u_xlat7.x = u_xlat1.y * vs_TEXCOORD4;
+    u_xlat3.w = u_xlat7.x * u_xlat1.x;
+    u_xlat2.xyz = vs_TEXCOORD6.xyz;
+    SV_Target0 = (u_xlatb0.x) ? u_xlat2 : u_xlat3;
+    return;
+}
+
+#endif

@@ -562,8 +562,9 @@ fn the_ordered_row_is_ds_instance_in_field_order() {
          `_DsFirstInstance` to the instance id in code."
     );
 
-    // **Each name reads its own field, whole** (story #1450). `DsVertex` and
-    // `DsShade` read the row through these five names, and the occlusion piece
+    // **Each name reads its own field, whole** (story #1450). `DsVertex` reads
+    // the row through these five names, and `DsShade` the values it restores
+    // into them (`fragment_reads.rs`). The occlusion piece
     // word is `_DsShade.w`: a `#define` that names the wrong field, or rebuilds
     // `Shade` with a constant fourth lane, compiles and keeps every row width,
     // and every piece of an overlay rect would then draw as its whole box.
@@ -596,26 +597,22 @@ fn the_ordered_row_is_ds_instance_in_field_order() {
         );
     }
 
-    // **Each stage loads the row of its own instance id**: the vertex stage
-    // from the attribute, the fragment stage from the varying the vertex stage
-    // wrote. `DsLoad(0)` would read row 0 for every instance.
-    let stages = squeeze(
+    // **The vertex stage loads the row of its own instance id.** `DsLoad(0)`
+    // would read row 0 for every instance. `fragment_reads.rs` holds what the
+    // fragment stage gets from that row.
+    let code = squeeze(
         &hlsl
             .lines()
             .map(|line| line.split("//").next().unwrap())
             .collect::<Vec<_>>()
             .join("\n"),
     );
-    for needle in [
-        "DsVaryings DsVertex(DsAttributes input) { #ifdef DASHSCENE_PROCEDURAL DsLoad(input.instanceID); DsVaryings output",
-        "float4 DsShade(DsVaryings input) { #ifdef DASHSCENE_PROCEDURAL DsLoad(input.instance); #else",
-    ] {
-        assert!(
-            stages.contains(needle),
-            "{HLSL} no longer contains `{needle}` in code: a stage's procedural \
-             branch must load the row of its own instance."
-        );
-    }
+    let needle = "DsVaryings DsVertex(DsAttributes input) { #ifdef DASHSCENE_PROCEDURAL DsLoad(input.instanceID); DsVaryings output";
+    assert!(
+        code.contains(needle),
+        "{HLSL} no longer contains `{needle}` in code: the vertex stage's \
+         procedural branch must load the row of its own instance."
+    );
 
     // **The sheet the runs are drawn with is the document-to-world `Draw`
     // cut them under**, the matrix the BRG path's heads carry.

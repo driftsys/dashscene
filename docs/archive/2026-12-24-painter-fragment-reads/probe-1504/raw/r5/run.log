@@ -1,0 +1,6 @@
+== launch a hash 4e9408e61f17 09:13:14 temp temperature: 265 rot 1 Physical size: 1080x2340
+5|diag A6|a|13.560|13.540|13.600|4|unread 0/960|diag A6: 6 instance(s), rung RawBuffer
+5|diag A6|c|5.367|5.360|5.370|4|unread 0/960|diag A6: 6 instance(s), rung RawBuffer
+5|diag A6|d|3.805|3.800|3.810|4|unread 0/960|diag A6: 6 instance(s), rung RawBuffer
+5|diag A6|none|0.690|0.690|0.690|4|unread 0/960|diag A6: the empty floor
+== done 09:14:51 temperature: 265

@@ -1,0 +1,27 @@
+before tie margin 0.35 px 25138 pairs 146 residual min [-0.479 -0.616 -0.596] max [0.526 0.498 0.471] pairs>.5 31 worst [ 43 168 163  84 165 162]
+float tie margin 0.35 px 25138 pairs 146 residual min [-0.479 -0.616 -0.596] max [0.526 0.498 0.471] pairs>.5 31 worst [ 43 168 163  84 165 162]
+before tie margin 0.4 px 27013 pairs 149 residual min [-0.479 -0.616 -0.596] max [0.526 0.498 0.471] pairs>.5 31 worst [ 43 168 163  84 165 162]
+float tie margin 0.4 px 27013 pairs 149 residual min [-0.479 -0.616 -0.596] max [0.526 0.498 0.471] pairs>.5 31 worst [ 43 168 163  84 165 162]
+before tie margin 0.45 px 29100 pairs 157 residual min [-0.479 -1.518 -0.661] max [0.526 0.498 0.471] pairs>.5 35 worst [ 78 138 185  92 135 181]
+float tie margin 0.45 px 29100 pairs 155 residual min [-0.479 -0.616 -0.596] max [0.526 0.498 0.471] pairs>.5 32 worst [ 43 168 163  84 165 162]
+before tie margin 0.5 px 30996 pairs 173 residual min [-1.063 -1.518 -1.104] max [0.68  1.09  1.281] pairs>.5 47 worst [ 78 138 185  92 135 181]
+float tie margin 0.5 px 30996 pairs 167 residual min [-0.479 -0.616 -0.596] max [0.68  1.105 1.281] pairs>.5 40 worst [ 68 146 178  88 144 176]
+(118, 104, 210) [115.668 104.502 203.412]
+(118, 103, 210) [115.513 103.542 203.382]
+(118, 104, 211) [115.668 104.502 204.362]
+(118, 103, 211) [115.513 103.542 204.331]
+(118, 102, 211) [115.36  102.581 204.301]
+0.5 min 2 max 3
+0.503 min 1 max 3
+0.51 min 1 max 3
+0.52 min 1 max 3
+0.55 min 1 max 3
+0.6 min 1 max 3
+0.62 min 1 max 3
+0.65 min 1 max 3
+surfaces before 1115 colours min-residual max 0.486 >.5: 0 [([140, 182, 119], np.float64(0.486)), ([141, 183, 119], np.float64(0.485)), ([141, 183, 193], np.float64(0.485)), ([141, 183, 194], np.float64(0.485))]
+surfaces float 1111 colours min-residual max 0.486 >.5: 0 [([140, 182, 119], np.float64(0.486)), ([115, 158, 229], np.float64(0.485)), ([141, 183, 119], np.float64(0.485)), ([141, 183, 193], np.float64(0.485))]
+surfaces canvas 1099 colours min-residual max 0.486 >.5: 0 [([140, 182, 119], np.float64(0.486)), ([141, 183, 119], np.float64(0.485)), ([141, 183, 193], np.float64(0.485)), ([141, 183, 194], np.float64(0.485))]
+G1 before 258 colours min-residual max 0.481 >.5: 0 [([113, 126, 120], np.float64(0.481)), ([95, 179, 125], np.float64(0.48)), ([103, 147, 122], np.float64(0.477)), ([102, 146, 122], np.float64(0.474))]
+G1 float 252 colours min-residual max 0.481 >.5: 0 [([113, 126, 120], np.float64(0.481)), ([95, 179, 125], np.float64(0.48)), ([103, 147, 122], np.float64(0.477)), ([96, 179, 125], np.float64(0.464))]
+G1 canvas 205 colours min-residual max 0.481 >.5: 0 [([114, 127, 120], np.float64(0.481)), ([95, 179, 125], np.float64(0.48)), ([103, 147, 122], np.float64(0.477)), ([96, 179, 125], np.float64(0.464))]

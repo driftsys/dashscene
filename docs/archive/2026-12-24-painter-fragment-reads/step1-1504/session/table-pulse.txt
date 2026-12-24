@@ -1,0 +1,52 @@
+state pulse rounds ['p1', 'p2'] readings 42 refused 0
+
+| entry | arm | p1 | p2 | mean | spread | windows | unread/read |
+|---|---|---:|---:|---:|---:|---:|---:|
+| scene surfaces | before | 10.946 | 10.940 | 10.943 | 0.006 | 5/5 | 0/2400 |
+| scene surfaces | after-float | 6.838 | 6.830 | 6.834 | 0.008 | 5/5 | 0/2400 |
+| scene surfaces | canvas | 2.166 | 2.160 | 2.163 | 0.006 | 5/5 | 0/2400 |
+| scene typography | before | 7.526 | 7.502 | 7.514 | 0.024 | 5/5 | 0/2400 |
+| scene typography | after-float | 3.006 | 3.006 | 3.006 | 0.000 | 5/5 | 0/2400 |
+| scene typography | canvas | 1.664 | 1.666 | 1.665 | 0.002 | 5/5 | 468/1932 |
+| scene layout | before | 6.860 | 6.860 | 6.860 | 0.000 | 5/5 | 0/2400 |
+| scene layout | after-float | 3.700 | 3.682 | 3.691 | 0.018 | 5/5 | 0/2400 |
+| scene layout | canvas | 2.180 | 2.184 | 2.182 | 0.004 | 5/5 | 378/2022 |
+| diag S1 | before | 3.110 | 3.106 | 3.108 | 0.004 | 5/5 | 143/2257 |
+| diag S1 | after-float | 1.440 | 1.440 | 1.440 | 0.000 | 5/5 | 0/2400 |
+| diag S1 | canvas | 1.038 | 1.018 | 1.028 | 0.020 | 5/5 | 119/2281 |
+| diag RR1 | before | 3.232 | 3.230 | 3.231 | 0.002 | 5/5 | 147/2253 |
+| diag RR1 | after-float | 1.960 | 1.960 | 1.960 | 0.000 | 5/5 | 0/2400 |
+| diag RR1 | canvas | 1.018 | 1.042 | 1.030 | 0.024 | 5/5 | 131/2269 |
+| diag G1 | before | 4.620 | 4.612 | 4.616 | 0.008 | 5/5 | 157/2243 |
+| diag G1 | after-float | 2.628 | 2.630 | 2.629 | 0.002 | 5/5 | 0/2400 |
+| diag G1 | canvas | 1.110 | 1.130 | 1.120 | 0.020 | 5/5 | 51/2349 |
+| diag A6 | before | 13.732 | 13.756 | 13.744 | 0.024 | 5/5 | 0/2400 |
+| diag A6 | after-float | 5.594 | 5.590 | 5.592 | 0.004 | 5/5 | 0/2400 |
+| diag A6 | canvas | 2.580 | 2.590 | 2.585 | 0.010 | 5/5 | 110/2290 |
+
+after-float minus before; band = larger spread of the two
+  scene surfaces    -4.109  band 0.008  lower
+  scene typography  -4.508  band 0.024  lower
+  scene layout      -3.169  band 0.018  lower
+  diag S1           -1.668  band 0.004  lower
+  diag RR1          -1.271  band 0.002  lower
+  diag G1           -1.987  band 0.008  lower
+  diag A6           -8.152  band 0.024  lower
+
+after-float minus canvas; band = larger spread of the two
+  scene surfaces    +4.671  band 0.008  HIGHER
+  scene typography  +1.341  band 0.002  HIGHER
+  scene layout      +1.509  band 0.018  HIGHER
+  diag S1           +0.412  band 0.020  HIGHER
+  diag RR1          +0.930  band 0.024  HIGHER
+  diag G1           +1.509  band 0.020  HIGHER
+  diag A6           +3.007  band 0.010  HIGHER
+
+before minus canvas; band = larger spread of the two
+  scene surfaces    +8.780  band 0.006  HIGHER
+  scene typography  +5.849  band 0.024  HIGHER
+  scene layout      +4.678  band 0.004  HIGHER
+  diag S1           +2.080  band 0.020  HIGHER
+  diag RR1          +2.201  band 0.024  HIGHER
+  diag G1           +3.496  band 0.020  HIGHER
+  diag A6           +11.159  band 0.024  HIGHER

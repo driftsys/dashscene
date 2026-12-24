@@ -1,0 +1,20 @@
+18:51:49 shot confirm scene surfaces: scene surfaces: 88 instance(s), rung RawBuffer, refused shad; scene surfaces at 2340x1080 over 240 frames — gpu mean 6.91 
+18:51:57 shot confirm scene typography: scene typography: 393 instance(s), rung RawBuffer; scene typography at 2340x1080 over 240 frames — gpu mean 3.0
+18:52:06 shot confirm scene layout: scene layout: 91 instance(s), rung RawBuffer; scene layout at 2340x1080 over 237 frames — gpu mean 3.65 p5
+18:52:14 shot confirm diag S1: diag S1: 1 instance(s), rung RawBuffer; diag S1 at 2340x1080 over 240 frames — gpu mean 1.43 p50 1.4
+18:52:23 shot confirm diag RR1: diag RR1: 1 instance(s), rung RawBuffer; diag RR1 at 2340x1080 over 240 frames — gpu mean 1.96 p50 1.
+18:52:31 shot confirm diag G1: diag G1: 1 instance(s), rung RawBuffer; diag G1 at 2340x1080 over 240 frames — gpu mean 2.63 p50 2.6
+18:52:40 shot confirm diag A6: diag A6: 6 instance(s), rung RawBuffer; diag A6 at 2340x1080 over 240 frames — gpu mean 5.58 p50 5.5
+18:52:40 shots confirm done; hash ok; battery 20.9 C, Thermal Status: 0
+18:56:37 cost r1-painter start: -renderer painter -pulse 0; hash ok; battery 19.4 C, Thermal Status: 0
+18:59:47 cost r1-painter end: exit 0; hash ok; battery 19.0 C, Thermal Status: 0
+18:59:49 cost r1-canvas start: -renderer canvas -pulse 0; hash ok; battery 19.0 C, Thermal Status: 0
+19:02:59 cost r1-canvas end: exit 0; hash ok; battery 19.0 C, Thermal Status: 0
+19:03:00 cost r1-none start: -renderer none -pulse 0; hash ok; battery 19.0 C, Thermal Status: 0
+19:06:08 cost r1-none end: exit 0; hash ok; battery 19.0 C, Thermal Status: 0
+19:06:10 cost r2-none start: -renderer none -pulse 0; hash ok; battery 19.0 C, Thermal Status: 0
+19:09:17 cost r2-none end: exit 0; hash ok; battery 19.0 C, Thermal Status: 0
+19:09:19 cost r2-canvas start: -renderer canvas -pulse 0; hash ok; battery 19.0 C, Thermal Status: 0
+19:12:27 cost r2-canvas end: exit 0; hash ok; battery 19.1 C, Thermal Status: 0
+19:12:28 cost r2-painter start: -renderer painter -pulse 0; hash ok; battery 19.1 C, Thermal Status: 0
+19:15:39 cost r2-painter end: exit 0; hash ok; battery 19.3 C, Thermal Status: 0

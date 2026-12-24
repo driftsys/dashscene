@@ -1,0 +1,47 @@
+floor 0.692 ms, 14 readings, 0.665..0.700
+above floor, per round and mean; arms also ms/Mpx
+S1         a       2.41 / 2.45 mean 2.43 abs 3.12 spread 0.035 rate 1.97
+S1         c       0.73 / 0.76 mean 0.74 abs 1.44 spread 0.030 rate 0.60
+S1         d       0.48 / 0.48 mean 0.48 abs 1.17 spread 0.005 rate 0.39
+S1         h       0.48 / 0.51 mean 0.49 abs 1.18 spread 0.028 rate 0.40
+S1         e       0.34 / 0.37 mean 0.35 abs 1.05 spread 0.023 rate 0.29
+S1         k       0.30 / 0.32 mean 0.31 abs 1.00 spread 0.022 rate 0.25
+S1         canvas  0.34 / 0.36 mean 0.35 abs 1.04 spread 0.022 rate 0.28
+RR1        a       2.54 / 2.56 mean 2.55 abs 3.24 spread 0.018 rate 2.06
+RR1        c       1.26 / 1.28 mean 1.27 abs 1.96 spread 0.022 rate 1.03
+RR1        d       0.49 / 0.51 mean 0.50 abs 1.19 spread 0.022 rate 0.40
+RR1        h       0.48 / 0.48 mean 0.48 abs 1.18 spread 0.002 rate 0.39
+RR1        k       0.28 / 0.32 mean 0.30 abs 0.99 spread 0.044 rate 0.24
+RR1        canvas  0.34 / 0.36 mean 0.35 abs 1.04 spread 0.020 rate 0.28
+G1         a       3.91 / 3.92 mean 3.92 abs 4.61 spread 0.008 rate 3.18
+G1         c       1.77 / 1.78 mean 1.77 abs 2.46 spread 0.012 rate 1.44
+G1         d       0.89 / 0.86 mean 0.87 abs 1.56 spread 0.026 rate 0.71
+G1         h       0.89 / 0.89 mean 0.89 abs 1.58 spread 0.000 rate 0.72
+G1         k       0.30 / 0.32 mean 0.31 abs 1.00 spread 0.020 rate 0.25
+G1         canvas  0.38 / 0.42 mean 0.40 abs 1.09 spread 0.043 rate 0.32
+A6         a       11.71 / 12.82 mean 12.27 abs 12.96 spread 1.105 rate 1.66
+A6         c       4.66 / 4.68 mean 4.67 abs 5.36 spread 0.018 rate 0.63
+A6         d       3.12 / 3.12 mean 3.12 abs 3.81 spread 0.005 rate 0.42
+A6         h       3.12 / 3.10 mean 3.11 abs 3.80 spread 0.015 rate 0.42
+A6         e       2.21 / 2.23 mean 2.22 abs 2.91 spread 0.020 rate 0.30
+A6         k       1.86 / 1.85 mean 1.86 abs 2.55 spread 0.003 rate 0.25
+A6         canvas  1.89 / 1.89 mean 1.89 abs 2.58 spread 0.002 rate 0.26
+surfaces   a       10.36 / 10.36 mean 10.36 abs 11.05 spread 0.000 
+surfaces   c       5.44 / 5.49 mean 5.46 abs 6.16 spread 0.045 
+surfaces   d       4.17 / 4.17 mean 4.17 abs 4.86 spread 0.005 
+surfaces   h       4.34 / 4.35 mean 4.35 abs 5.04 spread 0.012 
+surfaces   k       1.09 / 1.09 mean 1.09 abs 1.78 spread 0.000 
+surfaces   canvas  1.50 / 1.55 mean 1.53 abs 2.22 spread 0.048 
+typography a       6.79 / 6.81 mean 6.80 abs 7.49 spread 0.017 
+typography c       2.13 / 2.18 mean 2.16 abs 2.85 spread 0.050 
+typography d       1.86 / 1.85 mean 1.86 abs 2.55 spread 0.007 
+typography h       1.99 / 2.00 mean 1.99 abs 2.68 spread 0.010 
+typography k       0.80 / 0.82 mean 0.81 abs 1.50 spread 0.018 
+typography canvas  0.94 / 0.94 mean 0.94 abs 1.63 spread 0.005 
+layout     a       6.21 / 6.23 mean 6.22 abs 6.91 spread 0.018 
+layout     c       2.92 / 2.94 mean 2.93 abs 3.62 spread 0.015 
+layout     d       1.86 / 1.88 mean 1.87 abs 2.56 spread 0.022 
+layout     h       1.87 / 1.87 mean 1.87 abs 2.56 spread 0.000 
+layout     k       0.77 / 0.81 mean 0.79 abs 1.48 spread 0.035 
+layout     canvas  1.49 / 1.50 mean 1.49 abs 2.19 spread 0.010 
+largest spread (1.1050000000000004, 'A6', 'a')

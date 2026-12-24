@@ -1,0 +1,49 @@
+13:59:48 shot before-2 scene surfaces: before, renderer painter, scene surfaces at 2340x1080, pixel range 7.64999962, 3 material(s), 4 run(s) [Dashscene/Text:DASHSCENE_PROCEDURAL+DS_ARM_BEFORE+DS_HAS_CLIPS] [Dashscene/UnlitOverlay:DASHSCENE_PROCEDURAL+DS_ARM_BEFORE+DS_HAS_CLIPS+DS_HAS_STROKES]
+13:59:57 shot before-2 scene typography: before, renderer painter, scene typography at 2340x1080, pixel range 9, 4 material(s), 11 run(s) [Dashscene/Text:DASHSCENE_PROCEDURAL+DS_ARM_BEFORE+DS_HAS_CLIPS] [Dashscene/UnlitOverlay:DASHSCENE_PROCEDURAL+DS_ARM_BEFORE+DS_HAS_CLIPS]
+14:00:05 shot before-2 scene layout: before, renderer painter, scene layout at 2340x1080, pixel range 0, 1 material(s), 1 run(s) [Dashscene/UnlitOverlay:DASHSCENE_PROCEDURAL+DS_ARM_BEFORE+DS_HAS_STROKES]
+14:00:14 shot before-2 diag S1: before, renderer painter, diag S1 at 2340x1080, pixel range 0, 1 material(s), 1 run(s) [Dashscene/UnlitOverlay:DASHSCENE_PROCEDURAL+DS_ARM_BEFORE]
+14:00:22 shot before-2 diag RR1: before, renderer painter, diag RR1 at 2340x1080, pixel range 0, 1 material(s), 1 run(s) [Dashscene/UnlitOverlay:DASHSCENE_PROCEDURAL+DS_ARM_BEFORE]
+14:00:31 shot before-2 diag G1: before, renderer painter, diag G1 at 2340x1080, pixel range 0, 1 material(s), 1 run(s) [Dashscene/UnlitOverlay:DASHSCENE_PROCEDURAL+DS_ARM_BEFORE]
+14:00:39 shot before-2 diag A6: before, renderer painter, diag A6 at 2340x1080, pixel range 0, 1 material(s), 1 run(s) [Dashscene/UnlitOverlay:DASHSCENE_PROCEDURAL+DS_ARM_BEFORE]
+14:00:40 shots before-2 done; hash ok; battery 24.0 C, Thermal Status: 0, gpu sensors 0,38.5,38.800003,40.800003
+14:00:54 shot after-float-2 scene surfaces: after-float, renderer painter, scene surfaces at 2340x1080, pixel range 7.64999962, 3 material(s), 4 run(s) [Dashscene/Text:DASHSCENE_PROCEDURAL+DS_ARM_AFTER_FLOAT+DS_HAS_CLIPS] [Dashscene/UnlitOverlay:DASHSCENE_PROCEDURAL+DS_ARM_AFTER_FLOAT+DS_HAS_CLIPS+DS_HAS_STROKES]
+14:01:03 shot after-float-2 scene typography: after-float, renderer painter, scene typography at 2340x1080, pixel range 9, 4 material(s), 11 run(s) [Dashscene/Text:DASHSCENE_PROCEDURAL+DS_ARM_AFTER_FLOAT+DS_HAS_CLIPS] [Dashscene/UnlitOverlay:DASHSCENE_PROCEDURAL+DS_ARM_AFTER_FLOAT+DS_HAS_CLIPS]
+14:01:11 shot after-float-2 scene layout: after-float, renderer painter, scene layout at 2340x1080, pixel range 0, 1 material(s), 1 run(s) [Dashscene/UnlitOverlay:DASHSCENE_PROCEDURAL+DS_ARM_AFTER_FLOAT+DS_HAS_STROKES]
+14:01:20 shot after-float-2 diag S1: after-float, renderer painter, diag S1 at 2340x1080, pixel range 0, 1 material(s), 1 run(s) [Dashscene/UnlitOverlay:DASHSCENE_PROCEDURAL+DS_ARM_AFTER_FLOAT]
+14:01:28 shot after-float-2 diag RR1: after-float, renderer painter, diag RR1 at 2340x1080, pixel range 0, 1 material(s), 1 run(s) [Dashscene/UnlitOverlay:DASHSCENE_PROCEDURAL+DS_ARM_AFTER_FLOAT]
+14:01:37 shot after-float-2 diag G1: after-float, renderer painter, diag G1 at 2340x1080, pixel range 0, 1 material(s), 1 run(s) [Dashscene/UnlitOverlay:DASHSCENE_PROCEDURAL+DS_ARM_AFTER_FLOAT]
+14:01:45 shot after-float-2 diag A6: after-float, renderer painter, diag A6 at 2340x1080, pixel range 0, 1 material(s), 1 run(s) [Dashscene/UnlitOverlay:DASHSCENE_PROCEDURAL+DS_ARM_AFTER_FLOAT]
+14:01:45 shots after-float-2 done; hash ok; battery 24.1 C, Thermal Status: 0, gpu sensors 0,34.5,35.5,38.5,38.800003
+14:01:46 cost r1-before start: -renderer painter -arm before -pulse 0; hash ok; battery 24.1 C, Thermal Status: 0, gpu sensors 0,34.5,35.5,38.5,38.800003
+14:04:54 cost r1-before end: exit 0; hash ok; battery 24.8 C, Thermal Status: 0, gpu sensors 0,36.2,36.800003,38.5,38.800003
+14:04:55 cost r1-float start: -renderer painter -arm float -pulse 0; hash ok; battery 24.8 C, Thermal Status: 0, gpu sensors 0,36.2,36.800003,38.5,38.800003
+14:08:04 cost r1-float end: exit 0; hash ok; battery 25.4 C, Thermal Status: 0, gpu sensors 0,37.100002,37.800003,38.5,38.800003
+14:08:04 cost r1-after-float start: -renderer painter -arm after-float -pulse 0; hash ok; battery 25.4 C, Thermal Status: 0, gpu sensors 0,37.100002,37.800003,38.5,38.800003
+14:11:13 cost r1-after-float end: exit 0; hash ok; battery 25.9 C, Thermal Status: 0, gpu sensors 0,33.5,34.5,38.5,38.800003
+14:11:14 cost r1-canvas start: -renderer canvas -pulse 0; hash ok; battery 25.9 C, Thermal Status: 0, gpu sensors 0,33.5,34.5,38.5,38.800003
+14:14:24 cost r1-canvas end: exit 0; hash ok; battery 26.0 C, Thermal Status: 0, gpu sensors 0,32.800003,33.2,38.5,38.800003
+14:14:25 cost r1-none start: -renderer none -pulse 0; hash ok; battery 26.0 C, Thermal Status: 0, gpu sensors 0,32.800003,33.2,38.5,38.800003
+14:17:33 cost r1-none end: exit 0; hash ok; battery 26.0 C, Thermal Status: 0, gpu sensors 0,33.2,38.5,38.800003
+14:17:34 cost r2-none start: -renderer none -pulse 0; hash ok; battery 26.0 C, Thermal Status: 0, gpu sensors 0,33.2,38.5,38.800003
+14:20:42 cost r2-none end: exit 0; hash ok; battery 26.0 C, Thermal Status: 0, gpu sensors 0,32.5,32.800003,38.5,38.800003
+14:20:42 cost r2-canvas start: -renderer canvas -pulse 0; hash ok; battery 26.0 C, Thermal Status: 0, gpu sensors 0,32.5,32.800003,38.5,38.800003
+14:23:50 cost r2-canvas end: exit 0; hash ok; battery 26.0 C, Thermal Status: 0, gpu sensors 0,33.800003,34.5,38.5,38.800003
+14:23:50 cost r2-after-float start: -renderer painter -arm after-float -pulse 0; hash ok; battery 26.0 C, Thermal Status: 0, gpu sensors 0,33.800003,34.5,38.5,38.800003
+14:26:58 cost r2-after-float end: exit 0; hash ok; battery 26.2 C, Thermal Status: 0, gpu sensors 0,34.800003,35.5,38.5,38.800003
+14:26:58 cost r2-float start: -renderer painter -arm float -pulse 0; hash ok; battery 26.2 C, Thermal Status: 0, gpu sensors 0,34.800003,35.5,38.5,38.800003
+14:30:07 cost r2-float end: exit 0; hash ok; battery 26.4 C, Thermal Status: 0, gpu sensors 0,36.5,36.800003,38.5,38.800003
+14:30:07 cost r2-before start: -renderer painter -arm before -pulse 0; hash ok; battery 26.5 C, Thermal Status: 0, gpu sensors 0,36.5,36.800003,38.5,38.800003
+14:33:14 cost r2-before end: exit 0; hash ok; battery 26.8 C, Thermal Status: 0, gpu sensors 0,38.5,38.800003,39.5
+14:33:15 cost p1-before start: -renderer painter -arm before -pulse 0.5; hash ok; battery 26.8 C, Thermal Status: 0, gpu sensors 0,38.5,38.800003,39.5
+14:36:22 cost p1-before end: exit 0; hash ok; battery 27.0 C, Thermal Status: 0, gpu sensors 0,38.5,38.800003,39.100002,39.5
+14:36:23 cost p1-after-float start: -renderer painter -arm after-float -pulse 0.5; hash ok; battery 27.0 C, Thermal Status: 0, gpu sensors 0,38.5,38.800003,39.100002,39.5
+14:39:31 cost p1-after-float end: exit 0; hash ok; battery 27.2 C, Thermal Status: 0, gpu sensors 0,35.5,36.2,38.5,38.800003
+14:39:31 cost p1-canvas start: -renderer canvas -pulse 0.5; hash ok; battery 27.2 C, Thermal Status: 0, gpu sensors 0,35.5,36.2,38.5,38.800003
+14:42:39 cost p1-canvas end: exit 0; hash ok; battery 27.2 C, Thermal Status: 0, gpu sensors 0,34.800003,35.2,38.5,38.800003
+14:42:40 cost p2-canvas start: -renderer canvas -pulse 0.5; hash ok; battery 27.2 C, Thermal Status: 0, gpu sensors 0,34.800003,35.2,38.5,38.800003
+14:45:48 cost p2-canvas end: exit 0; hash ok; battery 27.1 C, Thermal Status: 0, gpu sensors 0,34.5,35.5,38.5,38.800003
+14:45:48 cost p2-after-float start: -renderer painter -arm after-float -pulse 0.5; hash ok; battery 27.1 C, Thermal Status: 0, gpu sensors 0,34.5,35.5,38.5,38.800003
+14:48:56 cost p2-after-float end: exit 0; hash ok; battery 27.1 C, Thermal Status: 0, gpu sensors 0,35.2,35.800003,38.5,38.800003
+14:48:56 cost p2-before start: -renderer painter -arm before -pulse 0.5; hash ok; battery 27.1 C, Thermal Status: 0, gpu sensors 0,35.2,35.800003,38.5,38.800003
+14:52:04 cost p2-before end: exit 0; hash ok; battery 27.1 C, Thermal Status: 0, gpu sensors 0,38.5,38.800003,39.5
+ROUNDS DONE

@@ -822,6 +822,130 @@ pub fn cs_enum_value(source: &str, enum_name: &str, member: &str) -> Option<i64>
         .and_then(|(_, value)| value)
 }
 
+/// The squeezed body of the HLSL function or struct that `signature` opens in
+/// the file at `path`, comments dropped, from the signature to the closing
+/// brace that is indented as the signature is.
+///
+/// # Panics
+///
+/// When the file is absent or has a block comment, or `signature` does not
+/// begin a line of it.
+pub fn hlsl_function(path: &str, signature: &str) -> String {
+    let full = root().join(path);
+    let raw = std::fs::read_to_string(&full).unwrap_or_else(|e| panic!("{}: {e}", full.display()));
+    let code = hlsl_code(path, &raw);
+    let start = code
+        .find(signature)
+        .unwrap_or_else(|| panic!("{path} no longer declares `{signature}`"));
+    let indent = &code[code[..start].rfind('\n').map_or(0, |at| at + 1)..start];
+    assert!(
+        indent.trim().is_empty(),
+        "{path}'s `{signature}` follows `{indent}` on its line, so its closing \
+         brace cannot be found by its indentation"
+    );
+    let end = start
+        + code[start..]
+            .find(&format!("\n{indent}}}"))
+            .unwrap_or_else(|| panic!("{path}'s `{signature}` never closes"));
+    cs_scan::squeeze(&code[start..end])
+}
+
+/// The line above the opening brace of every function the HLSL file at `path`
+/// defines at column zero, in order: its signature, where that is one line.
+///
+/// # Panics
+///
+/// When the file is absent or has a block comment, or a definition does not put
+/// its opening brace alone on the line below its signature, or a definition is
+/// indented, or a `#define` line contains an opening brace. An indented brace is
+/// accepted only after a `;` or another brace, or on or below a line whose first
+/// word is `if`, `else`, `for`, `while` or `switch` once a `}` and one `[...]`
+/// attribute are cut from its start. Every other indented block panics too.
+pub fn hlsl_function_signatures(path: &str) -> Vec<String> {
+    let full = root().join(path);
+    let raw = std::fs::read_to_string(&full).unwrap_or_else(|e| panic!("{}: {e}", full.display()));
+    signatures_in(path, &raw)
+}
+
+/// `hlsl_function_signatures` over the text `raw` of the file at `path`.
+fn signatures_in(path: &str, raw: &str) -> Vec<String> {
+    let code = hlsl_code(path, raw);
+    for line in code.lines() {
+        let define = line
+            .strip_prefix('#')
+            .is_some_and(|rest| rest.trim_start().starts_with("define"));
+        assert!(
+            !(define && line.contains('{')),
+            "{path}: `{line}` is a macro that contains a brace, so it can hold a \
+             function body that this scan does not read"
+        );
+    }
+    let lines: Vec<&str> = code
+        .lines()
+        .map(str::trim_end)
+        .filter(|line| !line.is_empty() && !line.starts_with('#'))
+        .collect();
+    let mut out = Vec::new();
+    for (at, line) in lines.iter().enumerate() {
+        let Some((before, _)) = line.split_once('{') else {
+            continue;
+        };
+        if line.starts_with(' ') {
+            // The text the brace belongs to: on its line, or the line above.
+            let opener = match (before.trim(), at.checked_sub(1)) {
+                ("", Some(above)) => lines[above].trim(),
+                (own, _) => own,
+            };
+            let statement = opener.trim_start_matches(['}', ' ']);
+            // A leading attribute, such as `[branch]`, is not the first word.
+            let word = statement
+                .strip_prefix('[')
+                .and_then(|rest| rest.split_once(']'))
+                .map_or(statement, |(_, rest)| rest.trim_start())
+                .split(|c: char| !c.is_ascii_alphanumeric() && c != '_')
+                .next()
+                .unwrap();
+            assert!(
+                opener.ends_with([';', '{', '}'])
+                    || ["if", "else", "for", "while", "switch"].contains(&word),
+                "{path}: `{opener}` is indented and opens a block that this scan does \
+                 not read as control flow. An `if`, `else`, `for`, `while` or \
+                 `switch` keyword must be on the line the brace belongs to, and a \
+                 definition must be at column zero."
+            );
+            continue;
+        }
+        assert_eq!(
+            *line, "{",
+            "{path} opens a brace on the line of a definition, which this scan \
+             does not read"
+        );
+        let opener = at.checked_sub(1).map_or("", |above| lines[above]);
+        // A `struct` with a parameter list is a return type, not a declaration.
+        if !opener.starts_with("struct ") || opener.contains('(') {
+            out.push(opener.to_string());
+        }
+    }
+    out
+}
+
+/// `raw`, the text of the HLSL or ShaderLab file at `path`, with its line
+/// comments cut.
+///
+/// # Panics
+///
+/// When `raw` has a block comment.
+pub fn hlsl_code(path: &str, raw: &str) -> String {
+    assert!(
+        !raw.contains("/*"),
+        "{path} has a block comment; this scan drops line comments only"
+    );
+    raw.lines()
+        .map(|line| line.split("//").next().unwrap())
+        .collect::<Vec<_>>()
+        .join("\n")
+}
+
 /// `#define NAME <n>u` in an HLSL source.
 pub fn hlsl_define_u32(source: &str, name: &str) -> Option<i64> {
     source.lines().find_map(|line| {
@@ -842,6 +966,93 @@ pub fn hlsl_static_const_u32(source: &str, name: &str) -> Option<i64> {
     let rest = &source[at..];
     let digits: String = rest.chars().take_while(|c| c.is_ascii_digit()).collect();
     digits.parse().ok()
+}
+
+#[cfg(test)]
+mod hlsl_tests {
+    use super::signatures_in;
+
+    /// Blocks inside a function are not definitions.
+    #[test]
+    fn a_signature_is_read_at_column_zero_and_control_flow_is_not_one() {
+        let raw = "struct S\n{\n    float a;\n};\n\
+                   float F(float a)\n{\n    if (a > 0.0)\n    {\n        a = G(a);\n    }\n    \
+                   else if (a < 0.0)\n    {\n        a = 1.0;\n    }\n    else\n    {\n        \
+                   for (int i = 0; i < 2; i++) {\n        }\n    }\n    G(a);\n    \
+                   {\n        a = 2.0;\n    }\n    return a;\n}\n";
+        assert_eq!(signatures_in("x.hlsl", raw), ["float F(float a)"]);
+    }
+
+    #[test]
+    fn control_flow_behind_an_attribute_is_not_a_definition() {
+        let raw = "float F(float a)\n{\n    [branch] if (a > 0.0)\n    {\n        a = 1.0;\n    }\n    \
+                   [unroll(2)] for (int i = 0; i < 2; i++) {\n    }\n    return a;\n}\n";
+        assert_eq!(signatures_in("x.hlsl", raw), ["float F(float a)"]);
+    }
+
+    #[test]
+    #[should_panic(expected = "keyword must be on the line the brace belongs to")]
+    fn a_condition_over_two_lines_is_refused() {
+        signatures_in(
+            "x.hlsl",
+            "float F(float a)\n{\n    if (a > 0.0 &&\n        a < 1.0)\n    {\n    }\n}\n",
+        );
+    }
+
+    #[test]
+    #[should_panic(expected = "`float F(float a)` is indented")]
+    fn an_indented_definition_is_refused() {
+        signatures_in(
+            "x.hlsl",
+            "    float F(float a)\n    {\n        return a;\n    }\n",
+        );
+    }
+
+    #[test]
+    #[should_panic(expected = "`float4 F(float a) : SV_Target` is indented")]
+    fn an_indented_definition_with_a_semantic_is_refused() {
+        signatures_in(
+            "x.hlsl",
+            "    float4 F(float a) : SV_Target\n    {\n        return a;\n    }\n",
+        );
+    }
+
+    #[test]
+    #[should_panic(expected = "`float F(float a)` is indented")]
+    fn an_indented_definition_on_one_line_is_refused() {
+        signatures_in("x.hlsl", "    float F(float a) { return a; }\n");
+    }
+
+    #[test]
+    #[should_panic(expected = "`: SV_Target` is indented")]
+    fn an_indented_definition_with_its_semantic_on_its_own_line_is_refused() {
+        signatures_in(
+            "x.hlsl",
+            "    float4 F(float a)\n    : SV_Target\n    {\n        return a;\n    }\n",
+        );
+    }
+
+    #[test]
+    #[should_panic(expected = "`SV_Target` is indented")]
+    fn an_indented_definition_with_its_semantic_below_the_colon_is_refused() {
+        signatures_in(
+            "x.hlsl",
+            "    float4 F(float a) :\n    SV_Target\n    {\n        return a;\n    }\n",
+        );
+    }
+
+    #[test]
+    #[should_panic(expected = "a macro that contains a brace")]
+    fn a_macro_that_contains_a_body_is_refused() {
+        signatures_in("x.hlsl", "#define DS_FN(n) float n() { return 0.0; }\n");
+    }
+
+    #[test]
+    fn a_function_that_returns_a_named_struct_is_a_definition() {
+        let raw = "struct DsRows\n{\n    float4 a;\n};\n\
+                   struct DsRows F(uint a)\n{\n    return G(a);\n}\n";
+        assert_eq!(signatures_in("x.hlsl", raw), ["struct DsRows F(uint a)"]);
+    }
 }
 
 #[cfg(test)]

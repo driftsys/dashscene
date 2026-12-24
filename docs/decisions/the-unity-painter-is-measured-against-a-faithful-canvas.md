@@ -500,6 +500,16 @@ is the outcome.**
 - D3's allocation term was not read: a `BuildOptions.None` player registers no
   `GC Allocated In Frame` counter.
 
+**An interim reading of 2026-12-24 does not change a verdict above, and the GPU
+clause is still not met.** Story #1504's first step moved the per-pixel reads of
+the instance, paint, stroke and glyph tables to the vertex stage on the ordered
+path; the lit classes still read theirs per pixel. The painter then takes 1.7 to
+3.2 times the Canvas's GPU time on the three scenes at rest, and is above the
+Canvas on every scene in a transition as well. That is two rounds of that step
+and not a take of the six rows, which are taken again at the end of the story.
+The numbers are in `docs/design/android-toolchain.md`, "The vertex-stage reads,
+an interim reading (2026-12-24)".
+
 **The budget record's D1 is met by the Unity painter**: `surfaces` at the panel
 rate in all three takes, at rest and in a transition.
 

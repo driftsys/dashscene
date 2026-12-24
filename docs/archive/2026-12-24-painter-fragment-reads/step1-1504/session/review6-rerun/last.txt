@@ -1,0 +1,18 @@
+118.5 trunc16 118.472900390625 near16 118.472900390625
+103.5 trunc16 103.46923828125 near16 103.46923828125
+210.5 trunc16 210.4248046875 near16 210.54931640625
+118.466 trunc16 118.41064453125 near16 118.472900390625
+103.534 trunc16 103.531494140625 near16 103.531494140625
+210.466 trunc16 210.4248046875 near16 210.4248046875
+S1 painted px 1231200 canvas 1231200
+before RR1 [173  80  97] S1 [189  85 103]
+float RR1 [174  80  98] S1 [189  85 103]
+canvas RR1 [174  80  98] S1 [189  85 103]
+typo >1 [(np.int64(841), np.int64(206))] [[ 48  73 100]] [[ 49  74 102]] [[[115, 179, 235], [115, 179, 235], [115, 179, 235], [111, 173, 228], [108, 169, 222], [115, 179, 235], [115, 179, 235]], [[67, 103, 139], [107, 167, 219], [115, 179, 235], [115, 179, 235], [115, 179, 235], [115, 179, 235], [115, 179, 235]], [[14, 18, 30], [14, 18, 30], [36, 53, 75], [48, 73, 100], [52, 78, 107], [43, 65, 90], [25, 36, 53]], [[14, 18, 30], [14, 18, 30], [14, 18, 30], [14, 18, 30], [14, 18, 30], [14, 18, 30], [14, 18, 30]], [[14, 18, 30], [14, 18, 30], [14, 18, 30], [14, 18, 30], [14, 18, 30], [14, 18, 30], [14, 18, 30]]]
+surfaces before==probe a True | after-float vs probe C px 15332 max 2
+typography before==probe a True | after-float vs probe C px 3264 max 2
+layout before==probe a True | after-float vs probe C px 534542 max 2
+S1 before==probe a True | after-float vs probe C px 0 max 0
+RR1 before==probe a True | after-float vs probe C px 1231195 max 1
+G1 before==probe a True | after-float vs probe C px 72900 max 1
+A6 before==probe a True | after-float vs probe C px 0 max 0

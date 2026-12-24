@@ -256,12 +256,17 @@ paths and the occlusion pass.
 **The criterion is not met, so the epic stays open.** Story #1451 read the
 comparison on 2026-12-23
 ([`design/android-toolchain.md`](design/android-toolchain.md), "The Unity
-painter beside a faithful Canvas"): the painter's GPU time is 3.1 to 5.1 times
-the Canvas's on all six rows, and its process CPU per presented frame is lower
+painter beside a faithful Canvas"): the painter's GPU time was 3.1 to 5.1 times
+the Canvas's on all six rows, and its process CPU per presented frame was lower
 on five rows of six. **Two items hold the epic open**:
 
 - **The GPU rows, all six.** Story #1504, an eleventh story, works on the
-  painter's cost per shaded pixel, and the rows are taken again after it.
+  painter's cost per shaded pixel, and the rows are taken again after it. Its
+  first step is built: on the ordered path the vertex stage reads the instance
+  and parameter tables, and an interim reading at rest is 1.7 to 3.2 times the
+  Canvas on the three scenes, so the clause is still not met. The next step is
+  the per-corner arithmetic, within R-T5, and one fragment program per kind of
+  paint.
 - **The process-CPU row on `layout` at rest**, where the painter is not lower:
   6.83 against 6.74 ms. The row stands as recorded, and is read with the CPU
   band the owner set when the rows are retaken after story #1504.

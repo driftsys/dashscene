@@ -1,0 +1,304 @@
+         1704166579.637  2021  2057 W Unity   : [showcase] thread cost counters this player cannot record: Render Thread, Canvas.SendWillRenderCanvases, Canvas.BuildBatch, GC Allocated In Frame
+         1704166579.673  2021  2057 I Unity   : [showcase] entries: 7 (3 scene(s), 4 document(s))
+         1704166579.674  2021  2057 I Unity   : [showcase] drawable: 2340x1080 px, document framing 400
+         1704166579.675  2021  2057 I Unity   : [showcase] graphics: Vulkan, Adreno (TM) 620, Vulkan 1.1.0 [512.490.0 (0x801ea000)]
+         1704166579.706  2021  2057 W Unity   : [showcase] thread cost counters this player cannot record: Render Thread, Canvas.SendWillRenderCanvases, Canvas.BuildBatch, GC Allocated In Frame
+         1704166579.706  2021  2057 I Unity   : [showcase] pulse: off
+         1704166579.707  2021  2057 I Unity   : [showcase] entries: 7 (3 scene(s), 4 document(s))
+         1704166579.707  2021  2057 I Unity   : [showcase] renderer: painter
+         1704166579.708  2021  2057 I Unity   : [showcase] graphics: Vulkan, Adreno (TM) 620
+         1704166579.708  2021  2057 I Unity   : [showcase] renderer: painter
+         1704166579.746  2021  2057 W Unity   : [dashscene] shadows: not drawn — this painter emits no shadow instance.
+         1704166579.746  2021  2057 W Unity   : [dashscene] backdrop blurs: not drawn, and not fixable by adding a pass — a backdrop reads what the painter itself composited, and this painter's target also holds the engine's scene.
+         1704166579.746  2021  2057 W Unity   : [dashscene] image fills: not drawn — no texture is uploaded from the payload.
+         1704166579.747  2021  2057 W Unity   : [dashscene] baked vector nodes: not drawn — their outline is a coverage field rather than the parametric rounded box shaded here.
+         1704166579.747  2021  2057 W Unity   : [dashscene] render-target groups: not composited — a translucent group's overlapping children are drawn twice.
+         1704166579.747  2021  2057 W Unity   : [dashscene] 9 rect(s) affected, first at index 2. The document asked for these and this painter did not draw them.
+         1704166579.748  2021  2057 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704166579.749  2021  2057 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704166579.749  2021  2057 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704166579.751  2021  2057 I Unity   : [showcase] drew scene surfaces: 88 instance(s), rung RawBuffer, refused shadows: not drawn — this painter emits no shadow instance. backdrop blurs: not drawn, and not fixable by adding a pass — a backdrop reads what the painter itself composited, and this painter's target also holds the engine's scene. image fills: not drawn — no texture is uploaded from the payload. baked vector nodes: not drawn — their outline is a coverage field rather than the parametric rounded box shaded here. render-target groups: not composited — a translucent group's overlapping children are drawn twice. 9 rect(s) affected, first at index 2. The document asked for these and this painter did not draw them.
+         1704166583.970  2021  2057 I Unity   : [showcase] gpu time — scene surfaces at 2340x1080 over 235 frames — gpu mean 11.28 p50 11.05 p95 12.88 max 20.86 ms, unread 5 | arm a, renderer painter, materials a on 3 material(s), 4 run(s) [Dashscene/UnlitOverlay:DASHSCENE_PROCEDURAL+DS_HAS_CLIPS+DS_HAS_STROKES] [Dashscene/Text:DASHSCENE_PROCEDURAL+DS_HAS_CLIPS] [Dashscene/Text:DASHSCENE_PROCEDURAL+DS_HAS_CLIPS]
+         1704166587.636  2021  2057 I Unity   : [showcase] renderer: painter
+         1704166587.668  2021  2057 W Unity   : [dashscene] shadows: not drawn — this painter emits no shadow instance.
+         1704166587.668  2021  2057 W Unity   : [dashscene] backdrop blurs: not drawn, and not fixable by adding a pass — a backdrop reads what the painter itself composited, and this painter's target also holds the engine's scene.
+         1704166587.669  2021  2057 W Unity   : [dashscene] image fills: not drawn — no texture is uploaded from the payload.
+         1704166587.669  2021  2057 W Unity   : [dashscene] baked vector nodes: not drawn — their outline is a coverage field rather than the parametric rounded box shaded here.
+         1704166587.669  2021  2057 W Unity   : [dashscene] render-target groups: not composited — a translucent group's overlapping children are drawn twice.
+         1704166587.669  2021  2057 W Unity   : [dashscene] 9 rect(s) affected, first at index 2. The document asked for these and this painter did not draw them.
+         1704166587.670  2021  2057 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704166587.670  2021  2057 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704166587.670  2021  2057 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704166587.671  2021  2057 I Unity   : [showcase] drew scene surfaces: 88 instance(s), rung RawBuffer, refused shadows: not drawn — this painter emits no shadow instance. backdrop blurs: not drawn, and not fixable by adding a pass — a backdrop reads what the painter itself composited, and this painter's target also holds the engine's scene. image fills: not drawn — no texture is uploaded from the payload. baked vector nodes: not drawn — their outline is a coverage field rather than the parametric rounded box shaded here. render-target groups: not composited — a translucent group's overlapping children are drawn twice. 9 rect(s) affected, first at index 2. The document asked for these and this painter did not draw them.
+         1704166590.568  2021  2057 I Unity   : [showcase] renderer: painter
+         1704166590.601  2021  2057 W Unity   : [dashscene] shadows: not drawn — this painter emits no shadow instance.
+         1704166590.601  2021  2057 W Unity   : [dashscene] backdrop blurs: not drawn, and not fixable by adding a pass — a backdrop reads what the painter itself composited, and this painter's target also holds the engine's scene.
+         1704166590.601  2021  2057 W Unity   : [dashscene] image fills: not drawn — no texture is uploaded from the payload.
+         1704166590.601  2021  2057 W Unity   : [dashscene] baked vector nodes: not drawn — their outline is a coverage field rather than the parametric rounded box shaded here.
+         1704166590.601  2021  2057 W Unity   : [dashscene] render-target groups: not composited — a translucent group's overlapping children are drawn twice.
+         1704166590.602  2021  2057 W Unity   : [dashscene] 9 rect(s) affected, first at index 2. The document asked for these and this painter did not draw them.
+         1704166590.602  2021  2057 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704166590.602  2021  2057 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704166590.602  2021  2057 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704166590.603  2021  2057 I Unity   : [showcase] drew scene surfaces: 88 instance(s), rung RawBuffer, refused shadows: not drawn — this painter emits no shadow instance. backdrop blurs: not drawn, and not fixable by adding a pass — a backdrop reads what the painter itself composited, and this painter's target also holds the engine's scene. image fills: not drawn — no texture is uploaded from the payload. baked vector nodes: not drawn — their outline is a coverage field rather than the parametric rounded box shaded here. render-target groups: not composited — a translucent group's overlapping children are drawn twice. 9 rect(s) affected, first at index 2. The document asked for these and this painter did not draw them.
+         1704166593.266  2021  2057 I Unity   : [showcase] renderer: painter
+         1704166593.303  2021  2057 W Unity   : [dashscene] shadows: not drawn — this painter emits no shadow instance.
+         1704166593.303  2021  2057 W Unity   : [dashscene] backdrop blurs: not drawn, and not fixable by adding a pass — a backdrop reads what the painter itself composited, and this painter's target also holds the engine's scene.
+         1704166593.303  2021  2057 W Unity   : [dashscene] image fills: not drawn — no texture is uploaded from the payload.
+         1704166593.303  2021  2057 W Unity   : [dashscene] baked vector nodes: not drawn — their outline is a coverage field rather than the parametric rounded box shaded here.
+         1704166593.304  2021  2057 W Unity   : [dashscene] render-target groups: not composited — a translucent group's overlapping children are drawn twice.
+         1704166593.304  2021  2057 W Unity   : [dashscene] 9 rect(s) affected, first at index 2. The document asked for these and this painter did not draw them.
+         1704166593.304  2021  2057 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704166593.304  2021  2057 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704166593.305  2021  2057 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704166593.305  2021  2057 I Unity   : [showcase] drew scene surfaces: 88 instance(s), rung RawBuffer, refused shadows: not drawn — this painter emits no shadow instance. backdrop blurs: not drawn, and not fixable by adding a pass — a backdrop reads what the painter itself composited, and this painter's target also holds the engine's scene. image fills: not drawn — no texture is uploaded from the payload. baked vector nodes: not drawn — their outline is a coverage field rather than the parametric rounded box shaded here. render-target groups: not composited — a translucent group's overlapping children are drawn twice. 9 rect(s) affected, first at index 2. The document asked for these and this painter did not draw them.
+         1704166596.309  2021  2057 I Unity   : [showcase] renderer: painter
+         1704166596.332  2021  2057 W Unity   : [dashscene] shadows: not drawn — this painter emits no shadow instance.
+         1704166596.332  2021  2057 W Unity   : [dashscene] backdrop blurs: not drawn, and not fixable by adding a pass — a backdrop reads what the painter itself composited, and this painter's target also holds the engine's scene.
+         1704166596.332  2021  2057 W Unity   : [dashscene] image fills: not drawn — no texture is uploaded from the payload.
+         1704166596.333  2021  2057 W Unity   : [dashscene] baked vector nodes: not drawn — their outline is a coverage field rather than the parametric rounded box shaded here.
+         1704166596.333  2021  2057 W Unity   : [dashscene] render-target groups: not composited — a translucent group's overlapping children are drawn twice.
+         1704166596.333  2021  2057 W Unity   : [dashscene] 9 rect(s) affected, first at index 2. The document asked for these and this painter did not draw them.
+         1704166596.334  2021  2057 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704166596.334  2021  2057 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704166596.334  2021  2057 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704166596.334  2021  2057 I Unity   : [showcase] drew scene surfaces: 88 instance(s), rung RawBuffer, refused shadows: not drawn — this painter emits no shadow instance. backdrop blurs: not drawn, and not fixable by adding a pass — a backdrop reads what the painter itself composited, and this painter's target also holds the engine's scene. image fills: not drawn — no texture is uploaded from the payload. baked vector nodes: not drawn — their outline is a coverage field rather than the parametric rounded box shaded here. render-target groups: not composited — a translucent group's overlapping children are drawn twice. 9 rect(s) affected, first at index 2. The document asked for these and this painter did not draw them.
+         1704166598.929  2021  2057 I Unity   : [showcase] renderer: painter
+         1704166598.965  2021  2057 W Unity   : [dashscene] shadows: not drawn — this painter emits no shadow instance.
+         1704166598.965  2021  2057 W Unity   : [dashscene] backdrop blurs: not drawn, and not fixable by adding a pass — a backdrop reads what the painter itself composited, and this painter's target also holds the engine's scene.
+         1704166598.965  2021  2057 W Unity   : [dashscene] image fills: not drawn — no texture is uploaded from the payload.
+         1704166598.965  2021  2057 W Unity   : [dashscene] baked vector nodes: not drawn — their outline is a coverage field rather than the parametric rounded box shaded here.
+         1704166598.966  2021  2057 W Unity   : [dashscene] render-target groups: not composited — a translucent group's overlapping children are drawn twice.
+         1704166598.966  2021  2057 W Unity   : [dashscene] 9 rect(s) affected, first at index 2. The document asked for these and this painter did not draw them.
+         1704166598.966  2021  2057 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704166598.967  2021  2057 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704166598.967  2021  2057 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704166598.967  2021  2057 I Unity   : [showcase] drew scene surfaces: 88 instance(s), rung RawBuffer, refused shadows: not drawn — this painter emits no shadow instance. backdrop blurs: not drawn, and not fixable by adding a pass — a backdrop reads what the painter itself composited, and this painter's target also holds the engine's scene. image fills: not drawn — no texture is uploaded from the payload. baked vector nodes: not drawn — their outline is a coverage field rather than the parametric rounded box shaded here. render-target groups: not composited — a translucent group's overlapping children are drawn twice. 9 rect(s) affected, first at index 2. The document asked for these and this painter did not draw them.
+         1704166601.795  2021  2057 I Unity   : [showcase] renderer: painter
+         1704166601.829  2021  2057 W Unity   : [dashscene] shadows: not drawn — this painter emits no shadow instance.
+         1704166601.829  2021  2057 W Unity   : [dashscene] backdrop blurs: not drawn, and not fixable by adding a pass — a backdrop reads what the painter itself composited, and this painter's target also holds the engine's scene.
+         1704166601.829  2021  2057 W Unity   : [dashscene] image fills: not drawn — no texture is uploaded from the payload.
+         1704166601.829  2021  2057 W Unity   : [dashscene] baked vector nodes: not drawn — their outline is a coverage field rather than the parametric rounded box shaded here.
+         1704166601.829  2021  2057 W Unity   : [dashscene] render-target groups: not composited — a translucent group's overlapping children are drawn twice.
+         1704166601.830  2021  2057 W Unity   : [dashscene] 9 rect(s) affected, first at index 2. The document asked for these and this painter did not draw them.
+         1704166601.830  2021  2057 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704166601.830  2021  2057 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704166601.831  2021  2057 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704166601.831  2021  2057 I Unity   : [showcase] drew scene surfaces: 88 instance(s), rung RawBuffer, refused shadows: not drawn — this painter emits no shadow instance. backdrop blurs: not drawn, and not fixable by adding a pass — a backdrop reads what the painter itself composited, and this painter's target also holds the engine's scene. image fills: not drawn — no texture is uploaded from the payload. baked vector nodes: not drawn — their outline is a coverage field rather than the parametric rounded box shaded here. render-target groups: not composited — a translucent group's overlapping children are drawn twice. 9 rect(s) affected, first at index 2. The document asked for these and this painter did not draw them.
+         1704166604.605  2021  2057 I Unity   : [showcase] renderer: painter
+         1704166604.628  2021  2057 W Unity   : [dashscene] shadows: not drawn — this painter emits no shadow instance.
+         1704166604.628  2021  2057 W Unity   : [dashscene] backdrop blurs: not drawn, and not fixable by adding a pass — a backdrop reads what the painter itself composited, and this painter's target also holds the engine's scene.
+         1704166604.629  2021  2057 W Unity   : [dashscene] image fills: not drawn — no texture is uploaded from the payload.
+         1704166604.629  2021  2057 W Unity   : [dashscene] baked vector nodes: not drawn — their outline is a coverage field rather than the parametric rounded box shaded here.
+         1704166604.629  2021  2057 W Unity   : [dashscene] render-target groups: not composited — a translucent group's overlapping children are drawn twice.
+         1704166604.629  2021  2057 W Unity   : [dashscene] 9 rect(s) affected, first at index 2. The document asked for these and this painter did not draw them.
+         1704166604.630  2021  2057 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704166604.630  2021  2057 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704166604.630  2021  2057 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704166604.631  2021  2057 I Unity   : [showcase] drew scene surfaces: 88 instance(s), rung RawBuffer, refused shadows: not drawn — this painter emits no shadow instance. backdrop blurs: not drawn, and not fixable by adding a pass — a backdrop reads what the painter itself composited, and this painter's target also holds the engine's scene. image fills: not drawn — no texture is uploaded from the payload. baked vector nodes: not drawn — their outline is a coverage field rather than the parametric rounded box shaded here. render-target groups: not composited — a translucent group's overlapping children are drawn twice. 9 rect(s) affected, first at index 2. The document asked for these and this painter did not draw them.
+         1704166607.436  2021  2057 I Unity   : [showcase] renderer: painter
+         1704166607.453  2021  2057 W Unity   : [dashscene] shadows: not drawn — this painter emits no shadow instance.
+         1704166607.453  2021  2057 W Unity   : [dashscene] backdrop blurs: not drawn, and not fixable by adding a pass — a backdrop reads what the painter itself composited, and this painter's target also holds the engine's scene.
+         1704166607.455  2021  2057 W Unity   : [dashscene] image fills: not drawn — no texture is uploaded from the payload.
+         1704166607.455  2021  2057 W Unity   : [dashscene] baked vector nodes: not drawn — their outline is a coverage field rather than the parametric rounded box shaded here.
+         1704166607.456  2021  2057 W Unity   : [dashscene] render-target groups: not composited — a translucent group's overlapping children are drawn twice.
+         1704166607.456  2021  2057 W Unity   : [dashscene] 9 rect(s) affected, first at index 2. The document asked for these and this painter did not draw them.
+         1704166607.456  2021  2057 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704166607.457  2021  2057 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704166607.457  2021  2057 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704166607.457  2021  2057 I Unity   : [showcase] drew scene surfaces: 88 instance(s), rung RawBuffer, refused shadows: not drawn — this painter emits no shadow instance. backdrop blurs: not drawn, and not fixable by adding a pass — a backdrop reads what the painter itself composited, and this painter's target also holds the engine's scene. image fills: not drawn — no texture is uploaded from the payload. baked vector nodes: not drawn — their outline is a coverage field rather than the parametric rounded box shaded here. render-target groups: not composited — a translucent group's overlapping children are drawn twice. 9 rect(s) affected, first at index 2. The document asked for these and this painter did not draw them.
+         1704166610.051  2021  2057 I Unity   : [showcase] renderer: canvas
+         1704166610.270  2021  2057 I Unity   : [showcase] drew scene surfaces: 33 element(s) through the canvas, 12 sprite(s), 0 isolated, 0 run(s) without text, refused shadows: not drawn — this painter emits no shadow instance. backdrop blurs: not drawn, and not fixable by adding a pass — a backdrop reads what the painter itself composited, and this painter's target also holds the engine's scene. image fills: not drawn — no texture is uploaded from the payload. baked vector nodes: not drawn — their outline is a coverage field rather than the parametric rounded box shaded here. render-target groups: not composited — a translucent group's overlapping children are drawn twice. 9 rect(s) affected, first at index 2. The document asked for these and this painter did not draw them.
+         1704166612.753  2021  2057 I Unity   : [showcase] drew scene typography: 16 element(s) through the canvas, 3 sprite(s), 0 isolated, 0 run(s) without text
+         1704166614.017  2021  2057 I Unity   : [showcase] renderer: none
+         1704166614.018  2021  2057 I Unity   : [showcase] drew scene typography: the empty floor
+         1704166615.299  2021  2057 I Unity   : [showcase] renderer: painter
+         1704166615.317  2021  2057 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704166615.317  2021  2057 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704166615.318  2021  2057 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704166615.318  2021  2057 I Unity   : [showcase] drew scene typography: 393 instance(s), rung RawBuffer
+         1704166618.137  2021  2057 I Unity   : [showcase] renderer: painter
+         1704166618.171  2021  2057 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704166618.171  2021  2057 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704166618.172  2021  2057 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704166618.172  2021  2057 I Unity   : [showcase] drew scene typography: 393 instance(s), rung RawBuffer
+         1704166621.029  2021  2057 I Unity   : [showcase] renderer: painter
+         1704166621.050  2021  2057 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704166621.051  2021  2057 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704166621.051  2021  2057 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704166621.051  2021  2057 I Unity   : [showcase] drew scene typography: 393 instance(s), rung RawBuffer
+         1704166623.849  2021  2057 I Unity   : [showcase] renderer: painter
+         1704166623.884  2021  2057 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704166623.884  2021  2057 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704166623.884  2021  2057 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704166623.885  2021  2057 I Unity   : [showcase] drew scene typography: 393 instance(s), rung RawBuffer
+         1704166626.426  2021  2057 I Unity   : [showcase] renderer: painter
+         1704166626.441  2021  2057 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704166626.441  2021  2057 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704166626.443  2021  2057 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704166626.444  2021  2057 I Unity   : [showcase] drew scene typography: 393 instance(s), rung RawBuffer
+         1704166629.191  2021  2057 I Unity   : [showcase] renderer: painter
+         1704166629.205  2021  2057 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704166629.206  2021  2057 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704166629.206  2021  2057 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704166629.208  2021  2057 I Unity   : [showcase] drew scene typography: 393 instance(s), rung RawBuffer
+         1704166631.813  2021  2057 I Unity   : [showcase] renderer: painter
+         1704166631.846  2021  2057 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704166631.846  2021  2057 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704166631.846  2021  2057 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704166631.847  2021  2057 I Unity   : [showcase] drew scene typography: 393 instance(s), rung RawBuffer
+         1704166634.393  2021  2057 I Unity   : [showcase] renderer: painter
+         1704166634.427  2021  2057 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704166634.427  2021  2057 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704166634.428  2021  2057 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704166634.428  2021  2057 I Unity   : [showcase] drew scene typography: 393 instance(s), rung RawBuffer
+         1704166637.062  2021  2057 I Unity   : [showcase] renderer: painter
+         1704166637.095  2021  2057 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704166637.095  2021  2057 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704166637.096  2021  2057 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704166637.096  2021  2057 I Unity   : [showcase] drew scene typography: 393 instance(s), rung RawBuffer
+         1704166639.974  2021  2057 I Unity   : [showcase] renderer: canvas
+         1704166640.011  2021  2057 I Unity   : [showcase] drew scene typography: 16 element(s) through the canvas, 3 sprite(s), 0 isolated, 0 run(s) without text
+         1704166642.796  2021  2057 I Unity   : [showcase] drew scene layout: 30 element(s) through the canvas, 5 sprite(s), 0 isolated, 0 run(s) without text
+         1704166644.066  2021  2057 I Unity   : [showcase] renderer: none
+         1704166644.067  2021  2057 I Unity   : [showcase] drew scene layout: the empty floor
+         1704166645.234  2021  2057 I Unity   : [showcase] renderer: painter
+         1704166645.251  2021  2057 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704166645.251  2021  2057 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704166645.252  2021  2057 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704166645.252  2021  2057 I Unity   : [showcase] drew scene layout: 91 instance(s), rung RawBuffer
+         1704166648.124  2021  2057 I Unity   : [showcase] renderer: painter
+         1704166648.152  2021  2057 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704166648.152  2021  2057 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704166648.153  2021  2057 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704166648.153  2021  2057 I Unity   : [showcase] drew scene layout: 91 instance(s), rung RawBuffer
+         1704166650.918  2021  2057 I Unity   : [showcase] renderer: painter
+         1704166650.950  2021  2057 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704166650.951  2021  2057 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704166650.951  2021  2057 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704166650.952  2021  2057 I Unity   : [showcase] drew scene layout: 91 instance(s), rung RawBuffer
+         1704166653.682  2021  2057 I Unity   : [showcase] renderer: painter
+         1704166653.718  2021  2057 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704166653.718  2021  2057 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704166653.719  2021  2057 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704166653.719  2021  2057 I Unity   : [showcase] drew scene layout: 91 instance(s), rung RawBuffer
+         1704166656.277  2021  2057 I Unity   : [showcase] renderer: painter
+         1704166656.299  2021  2057 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704166656.299  2021  2057 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704166656.300  2021  2057 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704166656.300  2021  2057 I Unity   : [showcase] drew scene layout: 91 instance(s), rung RawBuffer
+         1704166659.043  2021  2057 I Unity   : [showcase] renderer: painter
+         1704166659.062  2021  2057 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704166659.062  2021  2057 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704166659.063  2021  2057 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704166659.063  2021  2057 I Unity   : [showcase] drew scene layout: 91 instance(s), rung RawBuffer
+         1704166661.891  2021  2057 I Unity   : [showcase] renderer: painter
+         1704166661.911  2021  2057 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704166661.912  2021  2057 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704166661.912  2021  2057 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704166661.912  2021  2057 I Unity   : [showcase] drew scene layout: 91 instance(s), rung RawBuffer
+         1704166664.722  2021  2057 I Unity   : [showcase] renderer: painter
+         1704166664.739  2021  2057 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704166664.739  2021  2057 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704166664.739  2021  2057 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704166664.740  2021  2057 I Unity   : [showcase] drew scene layout: 91 instance(s), rung RawBuffer
+         1704166667.310  2021  2057 I Unity   : [showcase] renderer: painter
+         1704166667.337  2021  2057 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704166667.338  2021  2057 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704166667.338  2021  2057 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704166667.338  2021  2057 I Unity   : [showcase] drew scene layout: 91 instance(s), rung RawBuffer
+         1704166669.870  2021  2057 I Unity   : [showcase] renderer: canvas
+         1704166669.898  2021  2057 I Unity   : [showcase] drew scene layout: 30 element(s) through the canvas, 5 sprite(s), 0 isolated, 0 run(s) without text
+         1704166672.673  2021  2057 I Unity   : [showcase] drew diag S1: 2 element(s) through the canvas, 1 sprite(s), 0 isolated, 0 run(s) without text
+         1704166674.051  2021  2057 I Unity   : [showcase] renderer: none
+         1704166674.051  2021  2057 I Unity   : [showcase] drew diag S1: the empty floor
+         1704166675.317  2021  2057 I Unity   : [showcase] renderer: painter
+         1704166675.319  2021  2057 I Unity   : [showcase] drew diag S1: 1 instance(s), rung RawBuffer
+         1704166678.107  2021  2057 I Unity   : [showcase] renderer: painter
+         1704166678.122  2021  2057 I Unity   : [showcase] drew diag S1: 1 instance(s), rung RawBuffer
+         1704166680.869  2021  2057 I Unity   : [showcase] renderer: painter
+         1704166680.890  2021  2057 I Unity   : [showcase] drew diag S1: 1 instance(s), rung RawBuffer
+         1704166683.685  2021  2057 I Unity   : [showcase] renderer: painter
+         1704166683.702  2021  2057 I Unity   : [showcase] drew diag S1: 1 instance(s), rung RawBuffer
+         1704166686.299  2021  2057 I Unity   : [showcase] renderer: painter
+         1704166686.318  2021  2057 I Unity   : [showcase] drew diag S1: 1 instance(s), rung RawBuffer
+         1704166688.882  2021  2057 I Unity   : [showcase] renderer: painter
+         1704166688.900  2021  2057 I Unity   : [showcase] drew diag S1: 1 instance(s), rung RawBuffer
+         1704166691.530  2021  2057 I Unity   : [showcase] renderer: painter
+         1704166691.548  2021  2057 I Unity   : [showcase] drew diag S1: 1 instance(s), rung RawBuffer
+         1704166694.313  2021  2057 I Unity   : [showcase] renderer: painter
+         1704166694.329  2021  2057 I Unity   : [showcase] drew diag S1: 1 instance(s), rung RawBuffer
+         1704166697.194  2021  2057 I Unity   : [showcase] renderer: painter
+         1704166697.211  2021  2057 I Unity   : [showcase] drew diag S1: 1 instance(s), rung RawBuffer
+         1704166699.993  2021  2057 I Unity   : [showcase] renderer: canvas
+         1704166700.012  2021  2057 I Unity   : [showcase] drew diag S1: 2 element(s) through the canvas, 1 sprite(s), 0 isolated, 0 run(s) without text
+         1704166702.807  2021  2057 I Unity   : [showcase] drew diag RR1: 2 element(s) through the canvas, 1 sprite(s), 0 isolated, 0 run(s) without text
+         1704166704.090  2021  2057 I Unity   : [showcase] renderer: none
+         1704166704.091  2021  2057 I Unity   : [showcase] drew diag RR1: the empty floor
+         1704166705.356  2021  2057 I Unity   : [showcase] renderer: painter
+         1704166705.357  2021  2057 I Unity   : [showcase] drew diag RR1: 1 instance(s), rung RawBuffer
+         1704166708.171  2021  2057 I Unity   : [showcase] renderer: painter
+         1704166708.188  2021  2057 I Unity   : [showcase] drew diag RR1: 1 instance(s), rung RawBuffer
+         1704166711.006  2021  2057 I Unity   : [showcase] renderer: painter
+         1704166711.022  2021  2057 I Unity   : [showcase] drew diag RR1: 1 instance(s), rung RawBuffer
+         1704166713.818  2021  2057 I Unity   : [showcase] renderer: painter
+         1704166713.836  2021  2057 I Unity   : [showcase] drew diag RR1: 1 instance(s), rung RawBuffer
+         1704166716.667  2021  2057 I Unity   : [showcase] renderer: painter
+         1704166716.684  2021  2057 I Unity   : [showcase] drew diag RR1: 1 instance(s), rung RawBuffer
+         1704166719.481  2021  2057 I Unity   : [showcase] renderer: painter
+         1704166719.499  2021  2057 I Unity   : [showcase] drew diag RR1: 1 instance(s), rung RawBuffer
+         1704166722.263  2021  2057 I Unity   : [showcase] renderer: painter
+         1704166722.280  2021  2057 I Unity   : [showcase] drew diag RR1: 1 instance(s), rung RawBuffer
+         1704166724.845  2021  2057 I Unity   : [showcase] renderer: painter
+         1704166724.862  2021  2057 I Unity   : [showcase] drew diag RR1: 1 instance(s), rung RawBuffer
+         1704166727.627  2021  2057 I Unity   : [showcase] renderer: painter
+         1704166727.645  2021  2057 I Unity   : [showcase] drew diag RR1: 1 instance(s), rung RawBuffer
+         1704166730.425  2021  2057 I Unity   : [showcase] renderer: canvas
+         1704166730.444  2021  2057 I Unity   : [showcase] drew diag RR1: 2 element(s) through the canvas, 1 sprite(s), 0 isolated, 0 run(s) without text
+         1704166733.106  2021  2057 I Unity   : [showcase] drew diag G1: 2 element(s) through the canvas, 0 sprite(s), 0 isolated, 0 run(s) without text
+         1704166734.385  2021  2057 I Unity   : [showcase] renderer: none
+         1704166734.386  2021  2057 I Unity   : [showcase] drew diag G1: the empty floor
+         1704166735.487  2021  2057 I Unity   : [showcase] renderer: painter
+         1704166735.490  2021  2057 I Unity   : [showcase] drew diag G1: 1 instance(s), rung RawBuffer
+         1704166738.332  2021  2057 I Unity   : [showcase] renderer: painter
+         1704166738.341  2021  2057 I Unity   : [showcase] drew diag G1: 1 instance(s), rung RawBuffer
+         1704166740.947  2021  2057 I Unity   : [showcase] renderer: painter
+         1704166740.953  2021  2057 I Unity   : [showcase] drew diag G1: 1 instance(s), rung RawBuffer
+         1704166743.814  2021  2057 I Unity   : [showcase] renderer: painter
+         1704166743.820  2021  2057 I Unity   : [showcase] drew diag G1: 1 instance(s), rung RawBuffer
+         1704166746.663  2021  2057 I Unity   : [showcase] renderer: painter
+         1704166746.669  2021  2057 I Unity   : [showcase] drew diag G1: 1 instance(s), rung RawBuffer
+         1704166749.478  2021  2057 I Unity   : [showcase] renderer: painter
+         1704166749.484  2021  2057 I Unity   : [showcase] drew diag G1: 1 instance(s), rung RawBuffer
+         1704166752.294  2021  2057 I Unity   : [showcase] renderer: painter
+         1704166752.300  2021  2057 I Unity   : [showcase] drew diag G1: 1 instance(s), rung RawBuffer
+         1704166755.141  2021  2057 I Unity   : [showcase] renderer: painter
+         1704166755.147  2021  2057 I Unity   : [showcase] drew diag G1: 1 instance(s), rung RawBuffer
+         1704166758.090  2021  2057 I Unity   : [showcase] renderer: painter
+         1704166758.095  2021  2057 I Unity   : [showcase] drew diag G1: 1 instance(s), rung RawBuffer
+         1704166760.972  2021  2057 I Unity   : [showcase] renderer: canvas
+         1704166760.993  2021  2057 I Unity   : [showcase] drew diag G1: 2 element(s) through the canvas, 0 sprite(s), 0 isolated, 0 run(s) without text
+         1704166763.661  2021  2057 I Unity   : [showcase] drew diag A6: 7 element(s) through the canvas, 1 sprite(s), 0 isolated, 0 run(s) without text
+         1704166763.661  2021  2057 I Unity   : [showcase] all 7 entries drew (3 scene(s), 4 document(s))
+         1704166764.771  2021  2057 I Unity   : [showcase] renderer: none
+         1704166764.772  2021  2057 I Unity   : [showcase] drew diag A6: the empty floor
+         1704166766.187  2021  2057 I Unity   : [showcase] renderer: painter
+         1704166766.189  2021  2057 I Unity   : [showcase] drew diag A6: 6 instance(s), rung RawBuffer
+         1704166768.984  2021  2057 I Unity   : [showcase] renderer: painter
+         1704166768.989  2021  2057 I Unity   : [showcase] drew diag A6: 6 instance(s), rung RawBuffer
+         1704166771.733  2021  2057 I Unity   : [showcase] renderer: painter
+         1704166771.738  2021  2057 I Unity   : [showcase] drew diag A6: 6 instance(s), rung RawBuffer
+         1704166774.432  2021  2057 I Unity   : [showcase] renderer: painter
+         1704166774.438  2021  2057 I Unity   : [showcase] drew diag A6: 6 instance(s), rung RawBuffer
+         1704166777.497  2021  2057 I Unity   : [showcase] renderer: painter
+         1704166777.503  2021  2057 I Unity   : [showcase] drew diag A6: 6 instance(s), rung RawBuffer
+         1704166780.346  2021  2057 I Unity   : [showcase] renderer: painter
+         1704166780.353  2021  2057 I Unity   : [showcase] drew diag A6: 6 instance(s), rung RawBuffer
+         1704166783.143  2021  2057 I Unity   : [showcase] renderer: painter
+         1704166783.149  2021  2057 I Unity   : [showcase] drew diag A6: 6 instance(s), rung RawBuffer
+         1704166786.775  2021  2057 I Unity   : [showcase] renderer: painter
+         1704166786.780  2021  2057 I Unity   : [showcase] drew diag A6: 6 instance(s), rung RawBuffer
+         1704166789.658  2021  2057 I Unity   : [showcase] renderer: painter
+         1704166789.663  2021  2057 I Unity   : [showcase] drew diag A6: 6 instance(s), rung RawBuffer
+         1704166792.490  2021  2057 I Unity   : [showcase] renderer: canvas
+         1704166792.497  2021  2057 I Unity   : [showcase] drew diag A6: 7 element(s) through the canvas, 1 sprite(s), 0 isolated, 0 run(s) without text

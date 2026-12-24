@@ -1,0 +1,13 @@
+host 2026-12-24 19:16:29 CET
+$ wm size
+Physical size: 1080x2340
+$ settings get system user_rotation
+0
+$ settings get system accelerometer_rotation
+0
+$ settings get global stay_on_while_plugged_in
+15
+$ pidof com.driftsys.dashscene.showcase || echo no process
+no process
+$ sha256sum $(pm path com.driftsys.dashscene.showcase | sed s/^package://)
+71856ed0f25e990de2778944da3ac673decbfea38df3ef8a5a87834d98179704  /data/app/~~guaPHPUII1d8l86jEeZkMA==/com.driftsys.dashscene.showcase-I-1SValK7IxwJg4vpxPGoQ==/base.apk

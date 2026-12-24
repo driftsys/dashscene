@@ -1,0 +1,15 @@
+layout: 562069 px
+  edge                            37230 px, screenshot max 83, frame levels max 94, x 53..2286 y 53..1026  [((0, -1, -1), 8071), ((0, 0, 1), 4491)]
+  interior VIOLET                128773 px, screenshot max 1, frame levels max 1, x 73..2242 y 73..831  [((1, 0, 0), 128773)]
+  interior CRIMSON               396066 px, screenshot max 1, frame levels max 0, x 343..2266 y 413..984  [((0, 0, 1), 396066)]
+surfaces: 27081 px
+  group-back (CRIMSON)            11731 px, screenshot max 1, frame levels max 1, x 1766..1913 y 535..681  [((0, 0, 1), 11731)]
+  header glyphs                     274 px, screenshot max 1, frame levels max 1, x 96..957 y 105..139  [((0, 1, 0), 94), ((1, 1, 0), 72)]
+  header gradient and stroke       4740 px, screenshot max 1, frame levels max 1, x 1174..2206 y 50..183  [((0, 1, 0), 1972), ((0, 0, 1), 1176)]
+  tile-linear                      1197 px, screenshot max 1, frame levels max 1, x 476..563 y 216..461  [((0, 0, 1), 953), ((0, 1, 0), 244)]
+  tile-radial                      1348 px, screenshot max 1, frame levels max 1, x 618..862 y 216..455  [((0, 1, 0), 707), ((1, 0, 0), 251)]
+  tile-angular                     3672 px, screenshot max 1, frame levels max 1, x 895..1148 y 212..465  [((0, 0, 1), 1783), ((1, 0, 0), 1386)]
+  tile-diamond                     1098 px, screenshot max 2, frame levels max 1, x 1195..1406 y 236..447  [((1, 0, 0), 590), ((0, 1, 0), 325)]
+  clip-overflow                    1765 px, screenshot max 1, frame levels max 1, x 1178..1429 y 497..746  [((0, 0, 1), 1313), ((0, 1, 0), 288)]
+  mask-content                     1255 px, screenshot max 1, frame levels max 1, x 1490..1678 y 525..716  [((1, 0, 0), 725), ((0, 0, 1), 323)]
+  frost                               1 px, screenshot max 1, frame levels max 1, x 325..325 y 757..757  [((1, 1, 1), 1)]

@@ -1156,7 +1156,7 @@ namespace Driftsys.Dashscene
 
             // The row index also crosses to the shader as `_DsPaint.y` and
             // indexes `_DsStrokes` there, so refusing it here is what keeps a
-            // corrupt row out of the fragment stage as well.
+            // corrupt row out of the shader as well.
             var outset = hasStroke ? StrokeOutset(strokes[strokeRow]) : 0.0f;
 
             // A refused opaque core draws nothing here. It leaves no hole in

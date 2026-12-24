@@ -374,17 +374,31 @@ fn the_heap_row_widths_agree_across_the_three_places_that_state_them() {
          {fields:?}. The Unity packer writes the colour into word 0 to match \
          it, so this gate and that packer now disagree about the row."
     );
+    // The order is stated in two steps, because the table is read in one
+    // function and its rows are used in another (story #1504).
+    const SHADING: &str = "unity/com.driftsys.dashscene/Runtime/Shaders/DashsceneInstance.hlsl";
+    let read = package_gate::hlsl_function(SHADING, "DsRows DsFixedRows(uint kind, uint row)");
     assert!(
-        hlsl.contains("colour = _DsStrokes[row * DS_STROKE_WORDS];"),
-        "the Unity shading does not read the stroke colour from word 0. \
-         `paint.wgsl`'s `struct Stroke` puts `color` first, so a shading that \
-         reads word 1 is stated over a different row than the lean painter — \
-         and every row WIDTH is identical either way."
+        read.contains(
+            "if (kind == DS_KIND_STROKE) { \
+             rows.row0 = _DsStrokes[row * DS_STROKE_WORDS]; \
+             rows.row1 = _DsStrokes[row * DS_STROKE_WORDS + 1u]; }"
+        ),
+        "the Unity shading does not read the stroke's first row from word 0 and \
+         its second from word 1. `paint.wgsl`'s `struct Stroke` puts `color` \
+         first, so a shading that reads word 1 first is stated over a different \
+         row than the lean painter — and every row WIDTH is identical either way."
     );
+    let shade = package_gate::hlsl_function(SHADING, "float4 DsShade(DsVaryings input)");
     assert!(
-        hlsl.contains("float4 params = _DsStrokes[row * DS_STROKE_WORDS + 1u];"),
-        "the Unity shading does not read the stroke's width and alignment from \
-         word 1 of the row."
+        shade.contains(
+            "if (kind == DS_KIND_STROKE) { \
+             DsRows rows = DsShadeRows(input, DS_KIND_STROKE, row); \
+             colour = rows.row0; float4 params = rows.row1; \
+             shape = stroke_coverage(d, params.x, params.y, aa); }"
+        ),
+        "the Unity shading does not take the stroke's colour from the first row \
+         and its width and alignment from the second."
     );
 
     // The rows the C# and the HLSL state and `paint.wgsl` does not — it

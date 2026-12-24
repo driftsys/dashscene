@@ -9,7 +9,7 @@
 
 use package_gate::cs_scan::{
     assignment_count, blank_comments_and_strings, blank_comments_only, first_if_condition,
-    member_body, squeeze,
+    member_body, same_chars, squeeze,
 };
 use package_gate::root;
 
@@ -60,14 +60,8 @@ fn body_with_strings(rel: &str, signature: &str) -> String {
     let scanned = blank_comments_and_strings(&source);
     let (start, end) = member_body(&scanned, signature);
     refuse_directives(rel, signature, &scanned[start..=end]);
-    let from = scanned[..start].chars().count();
-    let len = scanned[start..=end].chars().count();
-    let kept: String = blank_comments_only(&source)
-        .chars()
-        .skip(from)
-        .take(len)
-        .collect();
-    squeeze(&kept)
+    let kept = blank_comments_only(&source);
+    squeeze(&same_chars(&scanned, start..end + 1, &kept))
 }
 
 /// The brace depth at `at` in a member's body: 1 is the member's top level.

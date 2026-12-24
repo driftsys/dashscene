@@ -157,7 +157,7 @@ word is the lean painter's `Instance::extent` written as an exact float, and
 `unity/package-gate` holds the four bit values and the index scale across
 `PaintHeap.cs`, the shading and `crates/dashscene-gpu/src/instance.rs`. The
 extent table is rebuilt whole on every pack, like the heap, and uploaded and
-bound like `_DsClipBoxes`; it is the first table the vertex stage reads besides
+bound like `_DsClipBoxes`; it was the first table the vertex stage read besides
 the instance properties. **Both draw paths read the word.** The
 `BatchRendererGroup` streams and the ordered path's interleaved `_DsInstances`
 rows (`DrawRouting.InterleaveRows`) both copy `_DsShade` as four whole lanes,
@@ -260,21 +260,25 @@ member rather than over the one that was measured: `unity/package-gate`'s
 `UnityPerMaterial` member in every including shader's `Properties` block, and
 all four shaders declare `_DsCutoff` and `_DsGlobals` alike.
 
-**A drawn frame is what says the binding reaches the fragment stage, which is
-why this could not be fixed when it was filed.** Issue #1297 named its own
-blocker — a harness that draws one document and compares it to something — and
+**A drawn frame is what says the binding reaches the shader, which is why this
+could not be fixed when it was filed.** Issue #1297 named its own blocker — a
+harness that draws one document and compares it to something — and
 `just unity-render` is that harness. On the fixed tree it returns the numbers
 the global binding returned: ink at 13 of 13 sampled node centres, five of them
 judged against the instance's own packed colour, smallest distance from the
 clear colour 0.514, smallest colour advantage 0.599, and 601144 of 786432 pixels
 differing between the two cutout thresholds. An unbound `StructuredBuffer` reads
 zeros, so those five centres are what says `Material.SetBuffer` reached the
-stage. **The same run cannot say it for `_DsGlobals`**, whose `Properties`
+shader. **The same run cannot say it for `_DsGlobals`**, whose `Properties`
 default is `(1, 0, 0, 0)` while the solid base really is 0 — so that value was
 poisoned instead: written one row high through the same `Material.SetVector`
 call, the frame fell to 11 of 13 centres, 0.420, and a colour advantage of
 -0.109. Unity 6000.3.23f1, macOS/Metal, Apple M3, 2026-08-29, in a player built
 from this package. **One graphics API**, as every other measurement here is.
+
+Those centres show that the binding reaches the stage that reads `_DsPaints`.
+For the overlay class they are drawn with, that was the fragment stage at the
+time of that run, and is the vertex stage since story #1504.
 
 **No frame has drawn two painters, and the supported-configuration claim rests
 on the binding rather than on a picture.** What `just unity-render` measures is
@@ -473,10 +477,65 @@ no batch head, so a dirty range is one `SetData` call, where the stream-major
 batch buffer takes at least five. On an overlay painter `LastUpload` reports
 this upload.
 
-**That buffer is read in the vertex stage, which not every OpenGL ES 3.x device
-allows.** The Pixel 5 reports `SystemInfo.maxComputeBufferInputsVertex` as
-524288 under Vulkan (2026-10-11). No GLES device has been read, and the painter
-makes no capability check for it; issue #1492 carries that.
+**The vertex stage reads the tables, and passes the values on flat (story
+#1504).** Every value of an instance's row, and of the two table rows its kind
+reads, is constant over the instance. `DsVertex` loads them once per vertex, the
+table rows through `DsFixedRows`, and writes them as `nointerpolation`
+interpolants; `DsShade` restores the names its expressions read from those. So
+the fragment stage declares no storage buffer except `_DsClipBoxes`, and that
+one only with `DS_HAS_CLIPS`. It loaded the 80-byte instance row and its kind's
+table rows for every pixel before. A clip range has no constant length, so the
+clip boxes stay there. The vertex stage reads up to four storage buffers:
+`_DsInstances`, `_DsExtents`, `_DsPaints`, and `_DsStrokes` with
+`DS_HAS_STROKES` in `UnlitOverlay.shader` or `_DsGlyphs` in `Text.shader`. On
+the BatchRendererGroup path the reads stay in the fragment stage: `DsShadeRows`
+calls `DsFixedRows` there from inside the arm that draws the kind, so a pixel
+loads the rows of its own kind only.
+
+**The interpolants are 8, in 25 components, plus the position.** `local` and
+`placed` are interpolated; `quad`, `corners`, `opacity`, `paint`, `row0` and
+`row1` are flat. They were checked against the guaranteed minimums, not against
+a device: 15 interpolants for Unity's `#pragma target 4.5` and for
+`MAX_VARYING_VECTORS` in OpenGL ES 3.1, and 60 fragment input components in
+OpenGL ES 3.1 and 64 in Vulkan. Four is also the guaranteed minimum of Vulkan's
+`maxPerStageDescriptorStorageBuffers`, so the vertex stage has none to spare.
+
+**The vertex stage loads only table rows of the instance's own kind.**
+`DsFixedRows` chooses the row of `_DsPaints` before it reads: a gradient's first
+row and the one after it, or a solid's one row twice, the second read being
+unused. With a pair of reads in each arm the compiler did the loads of both arms
+and then selected, so a solid's row number indexed the gradient rows and could
+pass the end of the buffer. In the compiled GLES text the stroke and glyph rows
+are loaded inside a branch on their own kind. The editor gate counts the rows of
+nested blocks in the vertex stage, not the rows of a whole path. `FramePacker`
+refuses a solid, gradient or stroke row past its table, and `unity/ffi-check`
+holds each of the three refusals.
+
+**One read past the end of a table is left, and it is older than story #1504.**
+For an instance with no occlusion piece the compiled vertex stage reads
+`_DsExtents` at index `0xFFFFFFFF` and discards the value, on both draw paths.
+Whether Unity enables `robustBufferAccess`, which makes such a read defined
+under Vulkan, is **unverified**: no line of the Pixel 5's logs names it. Issue
+#1512 tracks this read.
+
+**The gradient strip and the glyph atlas are declared `TEXTURE2D_FLOAT`, because
+of issue #1509.** Plain `TEXTURE2D` declares a `mediump` sampler on GLES. In the
+variant `layout` draws with, the compiler gave the strip's sample and
+`local - centre` one `mediump` temporary, so a document-space coordinate was
+held at 16 bits and anti-aliased edges were drawn wrong. The Pixel 5 confirmed
+the cause on 2026-12-24: the two declarations alone remove the defect
+([android-toolchain.md](android-toolchain.md), "The vertex-stage reads, an
+interim reading"). That its Vulkan binary shares the temporary as the GLES text
+does is inference, because the binary was not read. All four shaders share the
+strip's declaration, and `Text.shader` alone has the atlas's; the cost on the
+lit classes was not measured. The editor gate, `just unity-editor`, refuses a
+16-bit value in the compiled GLES text of the two blended shaders' fragment
+stages ("What the gates see" below).
+
+**Reading buffers in the vertex stage is something not every OpenGL ES 3.x
+device allows.** The Pixel 5 reports `SystemInfo.maxComputeBufferInputsVertex`
+as 524288 under Vulkan (2026-10-11). No GLES device has been read, and the
+painter makes no capability check for it; issue #1492 carries that.
 
 **The shading takes a procedural variant.** `UnlitOverlay.shader` and
 `Text.shader` declare `#pragma multi_compile_local _ DASHSCENE_PROCEDURAL`, and
@@ -519,7 +578,10 @@ delegate to those, and pin the injection and the upload.
   Since story #1450 the lit classes read one too: `_DsExtents`, the occlusion
   pieces' quads, is a vertex-stage `StructuredBuffer` declared for every class,
   so on such a device a `LitOpaque` or `LitCutout` node may draw nothing as
-  well.
+  well. **Story #1504 widened the limit on the ordered path**: the variant needs
+  up to four there where it needed two, so a device that exposes two or three
+  could draw this path before and may not now. No capability check was added, by
+  a ruling of the session's controller under delegation from the owner.
 - **The ranged branch of `UploadOrdered` runs in no gate.** `just unity-render`
   draws one static document, so every frame takes the whole branch. This is the
   gap issue #1482 names for the batch upload, on a second buffer.
@@ -593,9 +655,10 @@ and `BrgPainter.ApplyKindSet` toggles `DS_HAS_CLIPS` and `DS_HAS_STROKES` on
 every material it draws with, **only on a frame whose bits moved**. With
 `DS_HAS_CLIPS` undefined `DsClipCoverage` returns the unclipped answer as a
 literal and its loop, its box loads and its distances are compiled out; with
-`DS_HAS_STROKES` undefined the stroke arm and the stroke table read behind it
-go. The set is read on **every drawn frame and not once per load**, because a
-commit that interns the document's first stroke moves it.
+`DS_HAS_STROKES` undefined the stroke arm goes, and so does the read of the
+stroke table in `DsFixedRows`, which is in the vertex stage on the ordered path.
+The set is read on **every drawn frame and not once per load**, because a commit
+that interns the document's first stroke moves it.
 
 `Text.shader` declares no `DS_HAS_STROKES`: its arm shades a glyph run and
 returns before that branch, so the keyword would remove no code there and R-E6's
@@ -625,7 +688,8 @@ A fourth saving is unconditional: `DsShade` returns early for a solid fill on a
 sharp box that nothing clips, which is the commonest instance in every scene
 measured for epic #1441. It computes the general path's own arithmetic in the
 same grouping — with no clip range `DsClipCoverage` is exactly 1.0 — and what it
-saves is what a literal zero radius lets the compiler fold.
+saves is what a literal zero radius lets the compiler fold. On the ordered path
+such a pixel reads no storage buffer since story #1504.
 
 ## The SDF math is generated, not ported (R-T5)
 
@@ -1106,7 +1170,7 @@ resolver lets `openFd`'s exception through rather than falling back to a copy.
 | script still sets the three they name** — `android_player_settings.rs` holds            |                                                                                                                                                                                                                                                                                                                                                                                                  |                          |        |
 | that half and `host_project_status.rs` the status half —                                |                                                                                                                                                                                                                                                                                                                                                                                                  |                          |        |
 | `unity-android-negative`'s mutation table, and what `just unity-editor` is said to ask? | `just test`                                                                                                                                                                                                                                                                                                                                                                                      | yes                      |        |
-| `unity/editor-compat`                                                                   | does the WHOLE package compile, shaders included? and what does this runtime do with a `[DllImport]` naming a symbol no library exports?                                                                                                                                                                                                                                                         | `just unity-editor`      | **no** |
+| `unity/editor-compat`                                                                   | does the WHOLE package compile, shaders included? what do the compiled GLES stages read, and at which precision does the fragment stage hold it? and what does this runtime do with a `[DllImport]` naming a symbol no library exports?                                                                                                                                                          | `just unity-editor`      | **no** |
 | `unity/hlsl-conformance`                                                                | does the generated HLSL evaluate to the committed probe table?                                                                                                                                                                                                                                                                                                                                   | `just unity-conformance` | **no** |
 | `unity/render-gate`                                                                     | does the package DRAW, in a player, as a consumer installs it?                                                                                                                                                                                                                                                                                                                                   | `just unity-render`      | **no** |
 | `unity/android-probe`                                                                   | on a device: which rung does `BufferTarget` select, does the APK carry only arm64-v8a with the shipped `.so` inside it, and does that library load?                                                                                                                                                                                                                                              | `just unity-android`     | **no** |
@@ -1148,6 +1212,54 @@ fails unless the declaring shaders are exactly `Text.shader` and
 `UnlitOverlay.shader`, and unless each of the two procedural keyword sets yields
 bytes for each of them, so a declaration scan that matched nothing, or a keyword
 set dropped from the compile list, cannot pass having compiled nothing.
+
+**Since story #1504 it also reads the compiled GLES text**, which Unity returns
+for both stages from the vertex compile, under every combination of the
+`DS_HAS_*` keywords a shader declares. Three checks read it:
+
+- **Precision.** `PrecisionFaults` refuses any `mediump` or `lowp` value, a
+  sampler not declared `highp`, and an absent `highp` default in the fragment
+  stage of `UnlitOverlay.shader` and `Text.shader`, on both draw paths (issue
+  #1509). **The lit shaders are not checked**: URP's own lighting code declares
+  `mediump` values in them, so the refusal cannot hold there. A correct blended
+  shader reports nothing, as a parser that finds nothing would, so the check
+  also runs on one faulty and one clean sample whose reports are stated.
+- **Buffers.** `CheckGlesText` refuses any storage buffer, whatever its name, in
+  the ordered path's fragment stage except `_DsClipBoxes` with `DS_HAS_CLIPS`,
+  and more than four in its vertex stage. The parser runs on a sample with every
+  buffer the shading declares, which `unity/package-gate` compares with the
+  declarations, and with two buffers whose names do not start with `_Ds`.
+- **Row count.** `MostRowLoads` counts the paint, stroke and glyph rows that a
+  block loads together with the blocks around it, and the gate requires that the
+  largest such count is two: in the fragment stage under `DOTS_INSTANCING_ON`,
+  in all four shaders (`CheckDotsGlesText`), and in the vertex stage of the
+  ordered path (`CheckGlesText`). **It is not the count of a whole path.**
+  Blocks that follow each other are not added, because the correct text has an
+  `if (x)` and then an `if (!x)`, so a path that loads two rows in one block and
+  a third in the next passes. It checks only the maximum, so a kind that needs
+  one row and loads two is not reported, and it does not read an index. The
+  counter runs on a sample in which it counts four; a path through the last
+  block of that sample loads five.
+
+**None of the three sees the Vulkan binary**, because `CompileVariant` returns
+no data for a Vulkan fragment stage, and none draws a picture. The buffer check
+does not read the BatchRendererGroup variants. No picture taken on a Mac can
+replace them: Metal does not show issue #1509.
+
+`unity/package-gate`'s `fragment_reads.rs` holds the source half on every pull
+request: which functions the fragment stage runs, that none of them loads the
+instance row or reads a value that does not cross, that each value crosses flat,
+is restored to its own name and is not assigned again, that the two shaders'
+entry points are the stage functions that add nothing to `DsVertex` and
+`DsShade`, and that `DsFixedRows` alone reads the paint, stroke and glyph
+tables. The storage buffers the shading declares are a stated list, whatever
+their names, and the ordered path's vertex stage reads at most four of them. No
+other shading file may name the instance row, a table or a value that does not
+cross. The seven macros that are the per-instance names may, and no macro may
+under another name; no macro may define a name that is not the package's own.
+The gradient strip has one declaration, for all four shaders, and the glyph
+atlas has one, in `Text.shader` alone, each at full precision. It reads text, so
+it cannot see what the compiler keeps.
 
 `unity/ffi-check` is the one story #1121 added. Before it, nothing compiled a C#
 P/Invoke against `crates/dashscene-ffi/include/dashscene.h` — issue #1266 item

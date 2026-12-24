@@ -3378,6 +3378,102 @@ Check("the opaque material class refuses each thing it cannot express (P4)", () 
     }
 });
 
+Check("a solid, gradient or stroke row past its table is refused, and the last row of each is drawn", () =>
+{
+    // The row crosses to the shader as `_DsPaint.y` and indexes the table there
+    // with no bound, so this refusal is what keeps a read inside the table.
+    //
+    // The three tables have different lengths, so a refusal against the length
+    // of another table fails here too, on the row past the end or on the last.
+    var pinned = new List<GCHandle>();
+    DsSlice Slice<T>(T[] rows) where T : struct
+    {
+        var handle = GCHandle.Alloc(rows, GCHandleType.Pinned);
+        pinned.Add(handle);
+        return new DsSlice
+        {
+            Ptr = rows.Length == 0 ? IntPtr.Zero : handle.AddrOfPinnedObject(),
+            Count = (UIntPtr)(ulong)rows.Length,
+            Stride = (UIntPtr)(ulong)Marshal.SizeOf<T>(),
+        };
+    }
+
+    try
+    {
+        var white = new Driftsys.Dashscene.BoundaryB.Color { R = 1, G = 1, B = 1, A = 1 };
+        var solids = new[] { white };
+        var stops = new[]
+        {
+            new GradientStop { Offset = 0, Color = white },
+            new GradientStop { Offset = 1, Color = white },
+        };
+        var gradient = new Gradient
+        {
+            Kind = GradientKind.Linear,
+            Stops = new StopRange { Offset = 0, Count = 2 },
+        };
+        var gradients = new[] { gradient, gradient };
+        var stroke = new Stroke { Width = 1, Align = StrokeAlign.Center, Color = white };
+        var strokes = new[] { stroke, stroke, stroke };
+
+        PaintEntry Solid(uint row) =>
+            new PaintEntry { Fill = new PaintKind { Tag = PaintTag.Solid, Index = row } };
+        PaintEntry Gradient(uint row) =>
+            new PaintEntry { Fill = new PaintKind { Tag = PaintTag.Gradient, Index = row } };
+        PaintEntry Stroked(uint row) =>
+            new PaintEntry { Stroke = new StrokeRange { Offset = row, Count = 1 } };
+
+        var tables = new (string Name, Func<uint, PaintEntry> Entry, uint Rows, PaintKindTag Kind)[]
+        {
+            ("solid", Solid, (uint)solids.Length, PaintKindTag.FillSolid),
+            ("gradient", Gradient, (uint)gradients.Length, PaintKindTag.FillGradient),
+            ("stroke", Stroked, (uint)strokes.Length, PaintKindTag.Stroke),
+        };
+        foreach (var (name, entry, rows, kind) in tables)
+        {
+            FramePacker Pack(uint row)
+            {
+                var packer = new FramePacker();
+                packer.Pack(
+                    new DsFrame
+                    {
+                        Rects = Slice(new[] { new RectEntry { W = 10, H = 10, Opacity = 1.0f } }),
+                        PaintEntries = Slice(new[] { entry(row) }),
+                        ClipRegions = Slice(new[] { new ClipRegion { Offset = 0, Count = 0 } }),
+                        Solids = Slice(solids),
+                        Gradients = Slice(gradients),
+                        GradientStops = Slice(stops),
+                        Strokes = Slice(strokes),
+                    },
+                    MaterialClass.UnlitOverlay);
+                return packer;
+            }
+
+            var last = Pack(rows - 1);
+            Expect(
+                last.InstanceCount == 1 && last.Diagnostics.IsClean
+                && last.Paint[0] == (uint)kind && last.Paint[1] == rows - 1,
+                $"the last {name} row, {rows - 1}, packed {last.InstanceCount} instance(s), "
+                + $"reporting {last.Diagnostics.Flags}");
+
+            var past = Pack(rows);
+            Expect(
+                past.InstanceCount == 0
+                && (past.Diagnostics.Flags & PackDiagnostic.CorruptRow) != 0
+                && past.Diagnostics.FirstRect == 0,
+                $"{name} row {rows} of a table of {rows} packed {past.InstanceCount} instance(s), "
+                + $"reporting {past.Diagnostics.Flags}");
+        }
+    }
+    finally
+    {
+        foreach (var handle in pinned)
+        {
+            handle.Free();
+        }
+    }
+});
+
 // ------------------------------------------------------------ occlusion pieces
 
 // **Synthetic frames, because the questions are about the packer and not the

@@ -15,8 +15,7 @@
 //! says. `just unity-render` is what observes the consequence: it draws
 //! `goldens/dsb/v03-paint.dsb` in a built player and judges five of its
 //! thirteen sampled node centres against the instance's own colour, which a
-//! material-bound `_DsPaints` that did not reach the fragment stage cannot
-//! satisfy.
+//! material-bound `_DsPaints` that did not reach the shader cannot satisfy.
 //!
 //! **Every assertion about where a call sits is bounded by a member's own
 //! braces**, through [`member_body`], and that is not tidiness. A first
@@ -389,7 +388,7 @@ fn each_name_is_bound_to_the_buffer_it_means() {
         .collect::<Vec<_>>()
         .join("\n");
     for (component, read) in [
-        ("y", "_DsPaints[(uint)_DsGlobals.y + row]"),
+        ("y", "uint first = (uint)_DsGlobals.y + row;"),
         ("z", "(uint)_DsGlobals.z + row * DS_GRADIENT_WORDS"),
         // Story #1449's fourth component: the strip texture's height, which
         // turns a gradient row index into a v coordinate. A shading that

@@ -698,9 +698,9 @@ their parent rather than apart from it:
   `DashsceneFrameCost.cs`; D4 carried R-T2's reinterpretation — its intent is
   met by story #1450's occlusion pass as well as by the depth-tested core the
   rule names — until that story wrote it beside the rule. **Read on 2026-12-23
-  and not met**: the painter takes 3.1 to 5.1 times the Canvas's GPU time on
-  every row, and process CPU is lower on five rows of six and not on `layout` at
-  rest. **Amended 2026-12-24 by the owner**: the main-thread clause is
+  and not met**: the painter took 3.1 to 5.1 times the Canvas's GPU time on
+  every row, and process CPU was lower on five rows of six and not on `layout`
+  at rest. **Amended 2026-12-24 by the owner**: the main-thread clause is
   withdrawn, and the CPU comparison has a band from the next take onward. Binds
   the stories of gating epic #1441; story #1504 carries the GPU clause, and the
   rows are retaken after it. The budget record above is a separate obligation

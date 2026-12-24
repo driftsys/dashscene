@@ -1,0 +1,118 @@
+== LitCutout-DOTS_INSTANCING_ON-DS_HAS_CLIPS-DS_HAS_STROKES.glsl
+  kind 0: 100263 samples, 100263 with alpha > 0, 0 differ
+  kind 1: 99601 samples, 99601 with alpha > 0, 0 differ
+  kind 2: 100136 samples, 100136 with alpha > 0, 0 differ
+  positions that differ: 0
+== LitCutout-DOTS_INSTANCING_ON-DS_HAS_CLIPS.glsl
+  kind 0: 100263 samples, 100263 with alpha > 0, 0 differ
+  kind 1: 99601 samples, 99601 with alpha > 0, 0 differ
+  kind 2: 100136 samples, 100136 with alpha > 0, 0 differ
+  positions that differ: 0
+== LitCutout-DOTS_INSTANCING_ON-DS_HAS_STROKES.glsl
+  kind 0: 100263 samples, 100263 with alpha > 0, 0 differ
+  kind 1: 99601 samples, 99601 with alpha > 0, 0 differ
+  kind 2: 100136 samples, 100136 with alpha > 0, 0 differ
+  positions that differ: 0
+== LitCutout-DOTS_INSTANCING_ON.glsl
+  kind 0: 100263 samples, 100263 with alpha > 0, 0 differ
+  kind 1: 99601 samples, 99601 with alpha > 0, 0 differ
+  kind 2: 100136 samples, 100136 with alpha > 0, 0 differ
+  positions that differ: 0
+== LitOpaque-DOTS_INSTANCING_ON-DS_HAS_CLIPS-DS_HAS_STROKES.glsl
+  kind 0: 100263 samples, 100263 with alpha > 0, 0 differ
+  kind 1: 99601 samples, 99601 with alpha > 0, 0 differ
+  kind 2: 100136 samples, 100136 with alpha > 0, 0 differ
+  positions that differ: 0
+== LitOpaque-DOTS_INSTANCING_ON-DS_HAS_CLIPS.glsl
+  kind 0: 100263 samples, 100263 with alpha > 0, 0 differ
+  kind 1: 99601 samples, 99601 with alpha > 0, 0 differ
+  kind 2: 100136 samples, 100136 with alpha > 0, 0 differ
+  positions that differ: 0
+== LitOpaque-DOTS_INSTANCING_ON-DS_HAS_STROKES.glsl
+  kind 0: 100263 samples, 100263 with alpha > 0, 0 differ
+  kind 1: 99601 samples, 99601 with alpha > 0, 0 differ
+  kind 2: 100136 samples, 100136 with alpha > 0, 0 differ
+  positions that differ: 0
+== LitOpaque-DOTS_INSTANCING_ON.glsl
+  kind 0: 100263 samples, 100263 with alpha > 0, 0 differ
+  kind 1: 99601 samples, 99601 with alpha > 0, 0 differ
+  kind 2: 100136 samples, 100136 with alpha > 0, 0 differ
+  positions that differ: 0
+== Text-DASHSCENE_PROCEDURAL-DS_HAS_CLIPS.glsl
+  kind 0: 37676 samples, 11184 with alpha > 0, 0 differ
+  kind 1: 37357 samples, 11051 with alpha > 0, 0 differ
+  kind 2: 37646 samples, 11096 with alpha > 0, 0 differ
+  kind 3: 187321 samples, 80402 with alpha > 0, 0 differ
+  positions that differ: 0
+== Text-DASHSCENE_PROCEDURAL.glsl
+  kind 0: 37676 samples, 21968 with alpha > 0, 0 differ
+  kind 1: 37357 samples, 21835 with alpha > 0, 0 differ
+  kind 2: 37646 samples, 22023 with alpha > 0, 0 differ
+  kind 3: 187321 samples, 163835 with alpha > 0, 0 differ
+  positions that differ: 0
+== Text-DOTS_INSTANCING_ON-DS_HAS_CLIPS.glsl
+  kind 0: 37676 samples, 11184 with alpha > 0, 0 differ
+  kind 1: 37357 samples, 11051 with alpha > 0, 0 differ
+  kind 2: 37646 samples, 11096 with alpha > 0, 0 differ
+  kind 3: 187321 samples, 80402 with alpha > 0, 0 differ
+  positions that differ: 0
+== Text-DOTS_INSTANCING_ON.glsl
+  kind 0: 37676 samples, 21968 with alpha > 0, 0 differ
+  kind 1: 37357 samples, 21835 with alpha > 0, 0 differ
+  kind 2: 37646 samples, 22023 with alpha > 0, 0 differ
+  kind 3: 187321 samples, 163835 with alpha > 0, 0 differ
+  positions that differ: 0
+== UnlitOverlay-DASHSCENE_PROCEDURAL-DS_HAS_CLIPS-DS_HAS_STROKES.glsl
+  kind 0: 100263 samples, 29786 with alpha > 0, 0 differ
+  kind 1: 99601 samples, 29532 with alpha > 0, 0 differ
+  kind 2: 100136 samples, 21583 with alpha > 0, 0 differ
+  positions that differ: 0
+== UnlitOverlay-DASHSCENE_PROCEDURAL-DS_HAS_CLIPS.glsl
+  kind 0: 100263 samples, 29786 with alpha > 0, 0 differ
+  kind 1: 99601 samples, 29532 with alpha > 0, 0 differ
+  kind 2: 100136 samples, 29660 with alpha > 0, 0 differ
+  positions that differ: 0
+== UnlitOverlay-DASHSCENE_PROCEDURAL-DS_HAS_STROKES.glsl
+  kind 0: 100263 samples, 58675 with alpha > 0, 0 differ
+  kind 1: 99601 samples, 58157 with alpha > 0, 0 differ
+  kind 2: 100136 samples, 44381 with alpha > 0, 0 differ
+  positions that differ: 0
+== UnlitOverlay-DASHSCENE_PROCEDURAL.glsl
+  kind 0: 100263 samples, 58675 with alpha > 0, 0 differ
+  kind 1: 99601 samples, 58157 with alpha > 0, 0 differ
+  kind 2: 100136 samples, 58402 with alpha > 0, 0 differ
+  positions that differ: 0
+== UnlitOverlay-DOTS_INSTANCING_ON-DS_HAS_CLIPS-DS_HAS_STROKES.glsl
+  kind 0: 100263 samples, 29786 with alpha > 0, 0 differ
+  kind 1: 99601 samples, 29532 with alpha > 0, 0 differ
+  kind 2: 100136 samples, 21583 with alpha > 0, 0 differ
+  positions that differ: 0
+== UnlitOverlay-DOTS_INSTANCING_ON-DS_HAS_CLIPS.glsl
+  kind 0: 100263 samples, 29786 with alpha > 0, 0 differ
+  kind 1: 99601 samples, 29532 with alpha > 0, 0 differ
+  kind 2: 100136 samples, 29660 with alpha > 0, 0 differ
+  positions that differ: 0
+== UnlitOverlay-DOTS_INSTANCING_ON-DS_HAS_STROKES.glsl
+  kind 0: 100263 samples, 58675 with alpha > 0, 0 differ
+  kind 1: 99601 samples, 58157 with alpha > 0, 0 differ
+  kind 2: 100136 samples, 44381 with alpha > 0, 0 differ
+  positions that differ: 0
+== UnlitOverlay-DOTS_INSTANCING_ON.glsl
+  kind 0: 100263 samples, 58675 with alpha > 0, 0 differ
+  kind 1: 99601 samples, 58157 with alpha > 0, 0 differ
+  kind 2: 100136 samples, 58402 with alpha > 0, 0 differ
+  positions that differ: 0
+== control swap
+  kind 0 row 1: 0.0720511302 0.419372201 0.268438995 0.00821859762 | 0 0 0 0
+  kind 1 row 0: 0.327291429 0.166235104 0.0541170053 0 | 0.712631166 0.193759382 0.145864576 0
+  kind 2 row 2: 0.379892409 0.0528911576 0.103368975 0 | 2.89631081 2 0.392605573 0
+  kind 0: 100263 samples, 0 with alpha > 0, 100263 differ
+  kind 1: 99601 samples, 29532 with alpha > 0, 84143 differ
+  kind 2: 100136 samples, 7256 with alpha > 0, 100136 differ
+  positions that differ: 0
+== control group
+  kind 0 row 1: 0.171697289 0.792963147 0.487200886 0.134373501 | 0.171697289 0.792963147 0.487200886 0.134373486
+  kind 0: 100263 samples, 29786 with alpha > 0, 349 differ
+  kind 1: 99601 samples, 29532 with alpha > 0, 0 differ
+  kind 2: 100136 samples, 21583 with alpha > 0, 0 differ
+  positions that differ: 0

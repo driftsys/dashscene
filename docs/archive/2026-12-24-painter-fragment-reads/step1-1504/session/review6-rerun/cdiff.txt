@@ -1,0 +1,26 @@
+## UnlitOverlay  f 234 233
+-layout(location = 3) flat in vec4 vs_TEXCOORD4;
++layout(location = 3) flat in float vs_TEXCOORD4;
+-vec4 u_xlat3;
+## UnlitOverlay -DS_HAS_CLIPS f 289 288
+-layout(location = 4) flat in vec4 vs_TEXCOORD4;
++layout(location = 4) flat in float vs_TEXCOORD4;
+-vec4 u_xlat2;
+## UnlitOverlay -DS_HAS_STROKES f 262 261
+-layout(location = 3) flat in vec4 vs_TEXCOORD4;
++layout(location = 3) flat in float vs_TEXCOORD4;
+-vec4 u_xlat3;
+## UnlitOverlay -DS_HAS_CLIPS-DS_HAS_STROKES f 319 318
+-layout(location = 4) flat in vec4 vs_TEXCOORD4;
++layout(location = 4) flat in float vs_TEXCOORD4;
+-vec4 u_xlat2;
+## Text  f 274 272
+-layout(location = 3) flat in vec4 vs_TEXCOORD4;
++layout(location = 3) flat in float vs_TEXCOORD4;
+-vec3 u_xlat0;
+-vec2 u_xlat2;
+## Text -DS_HAS_CLIPS f 336 334
+-layout(location = 4) flat in vec4 vs_TEXCOORD4;
++layout(location = 4) flat in float vs_TEXCOORD4;
+-vec3 u_xlat0;
+-vec2 u_xlat2;

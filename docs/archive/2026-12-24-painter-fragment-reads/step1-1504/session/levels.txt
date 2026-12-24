@@ -1,0 +1,5 @@
+float minus before  surfaces: pixels by levels of the drawn frame {0: 13407, 1: 13674}
+float minus before  typography: pixels by levels of the drawn frame {0: 75, 1: 3189}
+float minus before  layout: pixels by levels of the drawn frame {0: 400789, 1: 144624, 2: 6534, 3: 828, 4: 2507, 5: 1080, 6: 554, 7: 539, 8: 187, 9: 2020, 10: 605, 11: 44, 12: 43, 13: 260, 14: 22, 15: 1114, 16: 16, 17: 13, 18: 99, 19: 3, 20: 7, 21: 4, 22: 3, 23: 3, 24: 2, 25: 9, 26: 7, 27: 91, 28: 1, 30: 1, 33: 2, 60: 1, 63: 1, 84: 1, 87: 1, 89: 2, 94: 52}
+float minus before  RR1: pixels by levels of the drawn frame {1: 1231195}
+float minus before  G1: pixels by levels of the drawn frame {0: 12960, 1: 59940}

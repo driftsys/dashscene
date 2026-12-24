@@ -660,12 +660,6 @@ fn body_with_strings(file: &str, signature: &str) -> String {
     let source = showcase(file);
     let scanned = cs_scan::blank_comments_and_strings(&source);
     let (start, end) = cs_scan::member_body(&scanned, signature);
-    let from = scanned[..start].chars().count();
-    let to = scanned[..end].chars().count();
-    let kept: String = cs_scan::blank_comments_only(&source)
-        .chars()
-        .skip(from)
-        .take(to - from)
-        .collect();
-    cs_scan::squeeze(&kept)
+    let kept = cs_scan::blank_comments_only(&source);
+    cs_scan::squeeze(&cs_scan::same_chars(&scanned, start..end, &kept))
 }

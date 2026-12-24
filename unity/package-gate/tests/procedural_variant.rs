@@ -17,6 +17,9 @@
 //!   code path the ordered draws use. That is the trap
 //!   `DashsceneEditorCompat.cs` records for `DOTS_INSTANCING_ON`.
 //!
+//! Story #1504 adds the text Unity compiles that variant to for GLES, which the
+//! same gate reads.
+//!
 //! Story #1450 adds two facts the variant shares with the mesh path: `DsVertex`
 //! decodes an occlusion piece and selects each quad edge the same way whichever
 //! path supplied the corner, and `DsProceduralCorner` returns exactly the
@@ -173,30 +176,373 @@ fn the_editor_gate_compiles_the_procedural_variant() {
     }
 }
 
-const HLSL: &str = "unity/com.driftsys.dashscene/Runtime/Shaders/DashsceneInstance.hlsl";
+/// `just unity-editor` counts the table rows one pixel loads on the
+/// BatchRendererGroup path, in the compiled GLES text of every shader the
+/// package ships (story #1504).
+///
+/// The rows are read in the fragment stage there. Where the source reads them
+/// before it knows the kind, the compiled code loads a gradient's two rows and a
+/// solid's one for every pixel, so the most rows on one path is three. The
+/// shaders' correct count is always two, so the counter is also run on a fixed
+/// text in which it counts four. Its stroke and glyph rows have a swizzled index,
+/// the form the compiled text has, so a pattern that misses that form fails
+/// there. The same step refuses a 16-bit value in the two blended shaders. **This pins that the steps run and reach `failures`**; the
+/// counts themselves need the editor.
+#[test]
+fn the_editor_gate_counts_the_rows_a_pixel_loads() {
+    let raw = read(GATE);
+    let literals =
+        package_gate::cs_scan::squeeze(&package_gate::cs_scan::blank_comments_only(&raw));
+    for needle in [
+        "DotsTextSets = { (\"LitCutout.shader\", 4), (\"LitOpaque.shader\", 4), \
+         (\"Text.shader\", 2), (\"UnlitOverlay.shader\", 4), };",
+        "const int RowsPerPath = 2;",
+        "const int RowSampleLoads = 4;",
+    ] {
+        assert!(
+            literals.contains(needle),
+            "{GATE} does not contain `{needle}` outside its comments."
+        );
+    }
+    let sample = literals
+        .split("string[] RowSample = {")
+        .nth(1)
+        .and_then(|rest| rest.split("};").next())
+        .unwrap_or_else(|| panic!("{GATE} has no `RowSample` array."));
+    for needle in [
+        "uintBitsToFloat(_DsStrokes_buf[u_xlati1.x].value[(0 >> 2) + 0]);",
+        "vec2(uintBitsToFloat(_DsGlyphs_buf[u_xlati2.x].value[(0 >> 2) + 0]), \" \
+         + \"uintBitsToFloat(_DsGlyphs_buf[u_xlati2.y].value[(0 >> 2) + 0]));",
+    ] {
+        assert!(
+            sample.contains(needle),
+            "{GATE}'s `RowSample` does not contain `{needle}`."
+        );
+    }
 
-/// The squeezed body of the HLSL function whose signature is `signature`,
-/// from the signature to its closing brace at column zero.
-fn hlsl_function(path: &str, signature: &str) -> String {
-    let raw = read(path);
+    let member = |signature: &str| gate_member(&raw, signature).0;
+    let run = member("public static void Run()");
     assert!(
-        !raw.contains("/*"),
-        "{path} has a block comment; this scan drops line comments only"
+        run.contains("} CheckDotsGlesText(path, data, failures); if (declaresProcedural) {"),
+        "{GATE}'s Run does not count the row loads of every shader, outside the \
+         condition on the procedural keyword."
     );
-    let code = raw
-        .lines()
-        .map(|line| line.split("//").next().unwrap())
-        .collect::<Vec<_>>()
-        .join("\n");
-    let start = code
-        .find(signature)
-        .unwrap_or_else(|| panic!("{path} no longer declares `{signature}`"));
-    let end = start
-        + code[start..]
-            .find("\n}")
-            .unwrap_or_else(|| panic!("{path}'s `{signature}` never closes"));
-    package_gate::cs_scan::squeeze(&code[start..end])
+    assert!(
+        run.contains(
+            "CheckPrecisionSamples(failures); CheckRowLoadSample(failures); \
+             CheckBufferSample(failures); declaringShaders.Sort(StringComparer.Ordinal);"
+        ),
+        "{GATE}'s Run does not run the row counter and the buffer parser on their \
+         fixed samples on every run, after the shader loop."
+    );
+    assert!(
+        gate_member(&raw, "private static void CheckRowLoadSample(")
+            .1
+            .contains(
+                "var loads = MostRowLoads(string.Join(\"\\n\", RowSample)); \
+                 if (loads != RowSampleLoads) { failures.Add("
+            ),
+        "{GATE}'s CheckRowLoadSample does not fail the gate for a count that is \
+         not the sample's."
+    );
+    let (check, literal_check) = gate_member(&raw, "private static void CheckDotsGlesText(");
+    for needle in [
+        "foreach (var set in KindSets(path, DotsKeyword)) { \
+         var info = pass.CompileVariant( UnityEditor.Rendering.ShaderType.Vertex, set, \
+         UnityEditor.Rendering.ShaderCompilerPlatform.GLES3x, BuildTarget.Android);",
+        "if (fragment == null) { failures.Add(",
+        "var loads = MostRowLoads(fragment); if (loads != RowsPerPath) { failures.Add(",
+        "var faults = PrecisionFaults(fragment); \
+         if (ProceduralShaders.Contains(Path.GetFileName(path))) { \
+         foreach (var fault in faults) { failures.Add(",
+        "var expected = DotsTextSets \
+         .Where(row => row.Shader == Path.GetFileName(path)) \
+         .Sum(row => row.Sets); if (read != expected) { failures.Add(",
+    ] {
+        assert!(
+            check.contains(needle),
+            "{GATE}'s CheckDotsGlesText does not contain `{needle}` outside its \
+             comments."
+        );
+    }
+    assert!(
+        literal_check.contains("var fragment = GlesSection(text, \"#ifdef FRAGMENT\", null);"),
+        "{GATE}'s CheckDotsGlesText does not read the fragment stage's text."
+    );
+    assert_runs_to_its_end("CheckDotsGlesText", &check);
+    assert!(
+        member("private static List<string[]> KindSets(").contains(
+            "var sets = new List<string[]> { new[] { keyword } }; \
+             foreach (var kind in kinds) { \
+             sets.AddRange(sets.ConvertAll(set => set.Append(kind).ToArray())); } \
+             return sets;"
+        ),
+        "{GATE}'s KindSets is not one keyword with every combination of the kind \
+         keywords the shader declares."
+    );
 }
+
+/// `just unity-editor` reads the GLES text of every procedural variant a
+/// blended shader can draw with, and fails when either stage's text is absent
+/// (story #1504).
+///
+/// Which buffers a stage declares and which temporaries it uses are decided by
+/// the shader compiler, so no scan of the HLSL shows them. The gate asks for the
+/// vertex stage alone, because Unity returns both GLES stages from it. **This
+/// pins that the step runs and that its refusals are there to run.** It does not
+/// run the editor, so it says nothing about the text itself.
+#[test]
+fn the_editor_gate_reads_the_compiled_gles_text() {
+    let raw = read(GATE);
+    let literals =
+        package_gate::cs_scan::squeeze(&package_gate::cs_scan::blank_comments_only(&raw));
+    for (needle, why) in [
+        (
+            "const string KindKeywordPrefix = \"DS_HAS_\";",
+            "the kind keywords are not found by their prefix",
+        ),
+        (
+            "const int MostVertexBuffers = 4;",
+            "the vertex stage's storage buffers are not held to the four Vulkan \
+             guarantees",
+        ),
+        (
+            "GlesTextSets = { (\"Text.shader\", 2), (\"UnlitOverlay.shader\", 4), };",
+            "the number of keyword sets each blended shader must be read under \
+             is not every combination of the DS_HAS_* keywords it declares",
+        ),
+        (
+            "vertexBuffers.Contains(\"_DsInstances\")",
+            "the vertex stage's instance buffer is not looked for",
+        ),
+        (
+            "set.Contains(\"DS_HAS_CLIPS\") ? new[] { \"_DsClipBoxes\" } : Array.Empty<string>();",
+            "the storage buffers the fragment stage may read are not the clip \
+             boxes with DS_HAS_CLIPS and none without",
+        ),
+    ] {
+        assert!(
+            literals.contains(needle),
+            "{GATE} does not contain `{needle}` outside its comments: {why}."
+        );
+    }
+
+    let member = |signature: &str| gate_member(&raw, signature).0;
+    let literal_check = gate_member(&raw, "private static void CheckGlesText(").1;
+    for (needle, why) in [
+        (
+            "var vertex = GlesSection(text, \"#ifdef VERTEX\", \"#ifdef FRAGMENT\");",
+            "the vertex stage's text is not separated from the fragment stage's",
+        ),
+        (
+            "var fragment = GlesSection(text, \"#ifdef FRAGMENT\", null);",
+            "the fragment stage's text is not read",
+        ),
+    ] {
+        assert!(
+            literal_check.contains(needle),
+            "{GATE}'s CheckGlesText does not contain `{needle}` outside its \
+             comments: {why}."
+        );
+    }
+    let section = gate_member(&raw, "private static string GlesSection(").1;
+    assert!(
+        section.contains("return section.Contains(\"void main()\") ? section : null;"),
+        "{GATE}'s GlesSection does not refuse a section with no `void main()`, so \
+         an empty stage is read as one that declares nothing."
+    );
+
+    let run = member("public static void Run()");
+    assert!(
+        run.contains("if (declaresProcedural) { CheckGlesText(path, data, failures); }"),
+        "{GATE}'s Run does not read the compiled GLES text of each shader that \
+         declares the procedural keyword."
+    );
+    let check = member("private static void CheckGlesText(");
+    for (needle, why) in [
+        (
+            "foreach (var set in KindSets(path, ProceduralKeyword))",
+            "the sets are not the procedural keyword with every combination of \
+             the kind keywords",
+        ),
+        (
+            "pass.CompileVariant( UnityEditor.Rendering.ShaderType.Vertex, set, \
+             UnityEditor.Rendering.ShaderCompilerPlatform.GLES3x, BuildTarget.Android)",
+            "no set is compiled for GLES3x",
+        ),
+        (
+            "if (vertex == null || fragment == null) { failures.Add(",
+            "a set whose vertex or fragment text is absent does not fail the gate",
+        ),
+        (
+            "if (!vertexBuffers.Contains(\"            \")) { failures.Add(",
+            "a vertex stage that does not declare the instance buffer does not \
+             fail the gate",
+        ),
+        (
+            "if (vertexBuffers.Count > MostVertexBuffers) { failures.Add(",
+            "a vertex stage that declares more storage buffers than Vulkan \
+             guarantees does not fail the gate",
+        ),
+        (
+            "var vertexRows = MostRowLoads(vertex); \
+             if (vertexRows != RowsPerPath) { failures.Add(",
+            "a vertex stage that loads the rows of a kind the instance does not \
+             have does not fail the gate",
+        ),
+        (
+            "fragmentBuffers)}",
+            "the buffers the fragment stage declares are not logged",
+        ),
+        (
+            "var fragmentBuffers = StorageBuffers(fragment);",
+            "the storage buffers the fragment stage declares are not read",
+        ),
+        (
+            "if (!fragmentBuffers.SequenceEqual(allowedBuffers)) { failures.Add(",
+            "a fragment stage that declares any other storage buffer does not \
+             fail the gate",
+        ),
+        (
+            "MediumpAssignments(fragment))}",
+            "the values the fragment stage holds at 16 bits are not logged",
+        ),
+        (
+            "var expected = GlesTextSets \
+             .Where(row => row.Shader == Path.GetFileName(path)) \
+             .Sum(row => row.Sets);",
+            "the number of sets that must be read is not the stated one",
+        ),
+        (
+            "if (read != expected) { failures.Add(",
+            "a shader read under fewer keyword sets than it declares does not \
+             fail the gate",
+        ),
+    ] {
+        // The scan blanks string bodies to spaces and `squeeze` collapses them.
+        let needle = package_gate::cs_scan::squeeze(needle);
+        assert!(
+            check.contains(&needle),
+            "{GATE}'s CheckGlesText does not contain `{needle}` outside its \
+             comments and strings: {why}."
+        );
+    }
+    assert_runs_to_its_end("CheckGlesText", &check);
+
+    let sample = gate_member(&raw, "private static void CheckBufferSample(").1;
+    assert!(
+        sample.contains(
+            "var buffers = StorageBuffers(string.Join(\"\\n\", BufferSample)); \
+             if (!buffers.SequenceEqual(BufferSampleNames)) { failures.Add("
+        ),
+        "{GATE}'s CheckBufferSample does not fail the gate for a list that is not \
+         the sample's."
+    );
+}
+
+/// `body`, the squeezed body of the gate's check `name`, has no `return`, and
+/// one `continue`, for the keyword set whose text is absent and which has
+/// already failed. Either one elsewhere leaves every needle in place and checks
+/// nothing after it.
+fn assert_runs_to_its_end(name: &str, body: &str) {
+    assert!(
+        !body.contains("return"),
+        "{GATE}'s {name} returns before its end."
+    );
+    assert_eq!(
+        body.matches("continue;").count(),
+        1,
+        "{GATE}'s {name} skips a keyword set other than one with no text."
+    );
+}
+
+/// The gate fails for every value the compiled fragment stage can hold at 16
+/// bits, and for a parser that no longer finds one (issue #1509).
+///
+/// The shader's correct report is empty, so the parser is run on two fixed
+/// samples of GLES text as well, on every run of the gate. **This pins that both
+/// steps run and reach `failures`**, and that the faulty sample and its report
+/// have a sampler of each kind with no precision. What the parser finds in the
+/// samples is checked by `just unity-editor`, which this does not run.
+#[test]
+fn the_editor_gate_refuses_a_16_bit_value() {
+    let raw = read(GATE);
+    for name in ["FaultySample =", "FaultySampleReport ="] {
+        let text = gate_member(&raw, &format!("private static readonly string[] {name}")).1;
+        for sampler in ["sampler2D", "samplerCube", "isampler2D", "usampler2D"] {
+            assert!(
+                text.contains(&format!(" uniform {sampler} _DsUnqualified")),
+                "{GATE}'s `{name}` has no `{sampler}` without a precision."
+            );
+        }
+    }
+    for (signature, needle, why) in [
+        (
+            "private static void CheckGlesText(",
+            "foreach (var fault in PrecisionFaults(fragment)) { failures.Add(",
+            "a value the fragment stage can hold at 16 bits does not fail the gate",
+        ),
+        (
+            "public static void Run()",
+            "if (declaresProcedural) { CheckGlesText(path, data, failures); } } \
+             CheckPrecisionSamples(failures);",
+            "the precision check is not run on its fixed samples on every run, \
+             directly after the shader loop",
+        ),
+        (
+            "private static void CheckPrecisionSamples(",
+            "foreach (var (sample, expected) in new[] { \
+             (FaultySample, FaultySampleReport), \
+             (CleanSample, Array.Empty<string>()), }) \
+             { var report = PrecisionFaults(string.Join(\"\\n\", sample)); \
+             if (!report.SequenceEqual(expected)) { failures.Add(",
+            "a report on a sample that is not exactly the expected one does not \
+             fail the gate",
+        ),
+    ] {
+        let needle = package_gate::cs_scan::squeeze(needle);
+        assert!(
+            gate_member(&raw, signature).1.contains(&needle),
+            "{GATE}'s `{signature}` does not contain `{needle}` outside its \
+             comments: {why}."
+        );
+    }
+}
+
+/// The squeezed body of the editor gate's member whose signature is
+/// `signature`: with comments and strings blanked, then with comments alone
+/// blanked. The range comes from the first text, where a brace in a string
+/// cannot move it, and is carried to the second in chars: both scanners keep
+/// every char at its position, and neither keeps the bytes.
+fn gate_member(raw: &str, signature: &str) -> (String, String) {
+    let scanned = package_gate::cs_scan::blank_comments_and_strings(raw);
+    let (start, end) = package_gate::cs_scan::member_body(&scanned, signature);
+    let literals = package_gate::cs_scan::same_chars(
+        &scanned,
+        start..end + 1,
+        &package_gate::cs_scan::blank_comments_only(raw),
+    );
+    (
+        package_gate::cs_scan::squeeze(&scanned[start..=end]),
+        package_gate::cs_scan::squeeze(&literals),
+    )
+}
+
+/// A multi-byte character in a literal above the member does not move the text
+/// `gate_member` returns.
+///
+/// Only a literal separates the two texts: one scan blanks it to one byte per
+/// character and the other keeps it. A comment shrinks by the same amount in
+/// both.
+#[test]
+fn a_multi_byte_literal_above_a_member_does_not_shift_its_text() {
+    let raw = "// —\nconst string A = \"— é\";\nvoid M()\n{\n    Log(\"é {\");\n}\nvoid N() { }\n";
+    let (scanned, literals) = gate_member(raw, "void M()");
+    assert_eq!(scanned, "{ Log(\" \"); }");
+    assert_eq!(literals, "{ Log(\"é {\"); }");
+}
+
+const HLSL: &str = "unity/com.driftsys.dashscene/Runtime/Shaders/DashsceneInstance.hlsl";
 
 /// `DsVertex` decodes an occlusion piece and places its quad by selection,
 /// on both draw paths (story #1450).
@@ -212,7 +558,7 @@ fn hlsl_function(path: &str, signature: &str) -> String {
 /// result on Metal; this text pins it for every API that gate does not run.
 #[test]
 fn ds_vertex_decodes_a_piece_and_selects_its_corners_on_both_paths() {
-    let body = hlsl_function(HLSL, "DsVaryings DsVertex(DsAttributes input)");
+    let body = package_gate::hlsl_function(HLSL, "DsVaryings DsVertex(DsAttributes input)");
     for needle in [
         "uint piece = (uint)shade.w;",
         "float4 edges = _DsExtents[piece / DS_EXTENT_INDEX_SCALE - 1u];",
@@ -286,7 +632,7 @@ fn the_unit_quad_and_the_procedural_corner_agree_on_exact_corners() {
 
     // The HLSL function, pinned as text and mirrored here: the mirror is only
     // as good as the pin, so a change to either fails one of the two asserts.
-    let corner = hlsl_function(HLSL, "float2 DsProceduralCorner(uint vertexId)");
+    let corner = package_gate::hlsl_function(HLSL, "float2 DsProceduralCorner(uint vertexId)");
     assert_eq!(
         corner,
         "float2 DsProceduralCorner(uint vertexId) { \
