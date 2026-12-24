@@ -248,30 +248,26 @@ CPU, at or below on GPU, with no tolerance above — on the target device, and
 that criterion holds the slice open. The ruling is
 [`decisions/the-unity-painter-is-measured-against-a-faithful-canvas.md`](decisions/the-unity-painter-is-measured-against-a-faithful-canvas.md).
 Its first ten stories are #1442 to #1451, listed in the epic's table. The first
-nine are built, and the tenth, #1451, has taken its reading. They delivered the
-Canvas baseline and the instruments, and on the painter the settle path, the
-dirty-range upload, the ordered draw pass, the fast paths and the occlusion
-pass.
+nine are built, and the tenth, #1451, is complete by the owner's ruling of
+2026-12-24. They delivered the Canvas baseline and the instruments, and on the
+painter the settle path, the dirty-range upload, the ordered draw pass, the fast
+paths and the occlusion pass.
 
 **The criterion is not met, so the epic stays open.** Story #1451 read the
 comparison on 2026-12-23
 ([`design/android-toolchain.md`](design/android-toolchain.md), "The Unity
 painter beside a faithful Canvas"): the painter's GPU time is 3.1 to 5.1 times
-the Canvas's on all six rows, its process CPU per presented frame is lower on
-five rows of six, and its main-thread cost could not be read. **Three items hold
-the epic open**:
+the Canvas's on all six rows, and its process CPU per presented frame is lower
+on five rows of six. **Two items hold the epic open**:
 
 - **The GPU rows, all six.** Story #1504, an eleventh story, works on the
   painter's cost per shaded pixel, and the rows are taken again after it.
-- **The main-thread clause, which no row could be read against.** Issue #1505
-  carries the instrument, and needs the owner's choice between repairing it and
-  amending the clause.
 - **The process-CPU row on `layout` at rest**, where the painter is not lower:
-  6.83 against 6.74 ms. Issue #1505 carries it too, with the owner's question of
-  whether the CPU comparison gets a band.
+  6.83 against 6.74 ms. The row stands as recorded, and is read with the CPU
+  band the owner set when the rows are retaken after story #1504.
 
-The rulings on these rows are the session's that the owner delegated decisions
-to. The owner has not reviewed them, so story #1451 is still open as well.
+The main-thread clause, which no row could be read against, was withdrawn by the
+owner on 2026-12-24.
 
 **The GPU frame is now budgeted, on the owner's ruling of 2026-09-04 to halve
 it.** The Pixel 5 measurement

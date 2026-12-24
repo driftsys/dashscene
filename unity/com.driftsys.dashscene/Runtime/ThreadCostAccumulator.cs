@@ -37,12 +37,9 @@ namespace Driftsys.Dashscene
 
         /// <summary>The sample's slowest main-thread frame, in milliseconds.</summary>
         ///
-        /// **Four statistics and not two**, because D1 of
-        /// `docs/decisions/the-unity-painter-is-measured-against-a-faithful-canvas.md`
-        /// states its at-rest test against the floor's own p95 and requires the
-        /// reading to state mean, p50, p95 and max for both renderers — the
-        /// same four `FrameCostSample` reports, so the two lines of one run are
-        /// read in the same units and the same shape.
+        /// **Four statistics and not two**: the same four `FrameCostSample`
+        /// reports, so the two lines of one run are read in the same units and
+        /// the same shape.
         public double MainMax;
 
         /// The mean of Unity's `Render Thread` counter, in milliseconds, or
@@ -76,14 +73,16 @@ namespace Driftsys.Dashscene
 
         /// The mean of `Canvas.SendWillRenderCanvases` plus `Canvas.BuildBatch`,
         /// in milliseconds — the Canvas rebuild the frame-cost line cannot see
-        /// at all, and which D2's rule 5 predicts is zero at rest. Null where
-        /// this player carries neither marker. See <see cref="RenderMean"/>.
+        /// at all. Null where this player carries neither marker. See
+        /// <see cref="RenderMean"/>.
         ///
-        /// **A mean and no percentiles**, unlike the two thread terms. D1's
-        /// four-statistic rule is stated over the main-thread cost, which is
-        /// what its at-rest test compares; the rebuild term answers a different
-        /// question — whether the Canvas rebuilds at all — and D2's rule 5 is
-        /// met or not met by a mean of zero.
+        /// **A mean and no percentiles**, unlike the two thread terms. The
+        /// rebuild term answers a different question — whether the Canvas
+        /// rebuilds at all — and a mean answers it. Rule 8 of D2 in
+        /// `docs/decisions/the-unity-painter-is-measured-against-a-faithful-canvas.md`
+        /// is the rule about rebuilds; its at-rest half is checked by the
+        /// separate `Canvas.BuildBatch` recorder that `DashsceneCanvasBaseline`
+        /// starts for a judged run, not by this field.
         public double? CanvasRebuildMean;
 
         /// Managed bytes allocated per drawn frame, from `GC Allocated In

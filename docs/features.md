@@ -714,8 +714,9 @@ Checked against `crates/dashpaint/src/lib.rs`, `crates/dashscene-skia/src/`,
       time, where the requirement is no more than the same; story #1504 is the
       work on that. It takes less processor time per frame on five of the six
       readings, and slightly more on one, the `layout` scene when nothing moves.
-      The second processor requirement, on the main thread alone, could not be
-      measured with the instrument as it is; issue #1505 carries that, and the `layout` reading.
+      A second processor requirement, on the main thread alone, could not be
+      measured, and the owner withdrew it on 2026-12-24. The readings are taken
+      again after story #1504.
 - [ ] **Browsers without WebGPU** — WebGPU is the newer browser graphics
       standard the lean renderer needs. A browser lacking it is told so and
       draws nothing. Supporting the older standard is a redesign, and a v1

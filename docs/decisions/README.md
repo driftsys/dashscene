@@ -692,20 +692,19 @@ their parent rather than apart from it:
   beside a uGUI Canvas built from the same document, and on the target device
   its GPU mean shall be at or below the Canvas's with no tolerance above —
   `gpuFrameTime` where both present at the panel rate, the `frameReady` cadence
-  otherwise — while its process CPU per presented frame and its main-thread cost
-  above an empty-scene floor shall both be lower. D2 is the eight fairness rules
-  that make the Canvas the one a careful Unity UI team would ship; D3 defines
-  the instruments against `demo/src/shell.rs` and `DashsceneFrameCost.cs`; D4
-  carried R-T2's reinterpretation — its intent is met by story #1450's occlusion
-  pass as well as by the depth-tested core the rule names — until that story
-  wrote it beside the rule. **Read on 2026-12-23 and not met**: the painter
-  takes 3.1 to 5.1 times the Canvas's GPU time on every row, process CPU is
-  lower on five rows of six and not on `layout` at rest, and the main-thread
-  clause could not be read. The owner has not reviewed the rulings on those
-  rows. Binds the stories of gating epic #1441; story #1504 carries the GPU
-  clause, and issue #1505 carries the main-thread instrument and the `layout`
-  row. The budget record above is a separate obligation and still binds; #549
-  still stands.
+  otherwise — while its process CPU per presented frame shall be lower. D2 is
+  the eight fairness rules that make the Canvas the one a careful Unity UI team
+  would ship; D3 defines the instruments against `demo/src/shell.rs` and
+  `DashsceneFrameCost.cs`; D4 carried R-T2's reinterpretation — its intent is
+  met by story #1450's occlusion pass as well as by the depth-tested core the
+  rule names — until that story wrote it beside the rule. **Read on 2026-12-23
+  and not met**: the painter takes 3.1 to 5.1 times the Canvas's GPU time on
+  every row, and process CPU is lower on five rows of six and not on `layout` at
+  rest. **Amended 2026-12-24 by the owner**: the main-thread clause is
+  withdrawn, and the CPU comparison has a band from the next take onward. Binds
+  the stories of gating epic #1441; story #1504 carries the GPU clause, and the
+  rows are retaken after it. The budget record above is a separate obligation
+  and still binds; #549 still stands.
 - [unity-package-distribution-is-a-git-url-and-meta-files-are-committed.md](unity-package-distribution-is-a-git-url-and-meta-files-are-committed.md)
   — **accepted** (2026-08-21, story #1125): UPM over a Git URL, and every file
   Unity imports carries a committed `.meta`, because a Git-URL package is

@@ -255,8 +255,8 @@ held a driver prompt.
 request. The plan's first nine stories are built and its tenth, #1451, has taken
 its reading, so there is nothing left in it to build. The epic is still open,
 because the comparison the pair planned was read and its criterion was not met.
-`docs/roadmap.md`, under v0.21, lists the three items that hold it open. The
-criterion, the fairness rules and the results are in
+`docs/roadmap.md`, under v0.21, lists what holds it open. The criterion, the
+fairness rules and the results are in
 `docs/decisions/the-unity-painter-is-measured-against-a-faithful-canvas.md`, and
 the readings are in `docs/design/android-toolchain.md`.
 

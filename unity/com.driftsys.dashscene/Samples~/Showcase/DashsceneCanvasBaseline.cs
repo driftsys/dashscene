@@ -14,8 +14,8 @@
 // it is.
 //
 // **`-renderer none` is D3's floor**: the camera, the clear and nothing else. Its
-// readings are what "above the empty-scene floor" is measured against, and it is
-// the reason this file destroys the showcase rather than disabling it — a
+// readings are the empty scene's, taken in the same player, and it is the reason
+// this file destroys the showcase rather than disabling it — a
 // disabled `DashsceneShowcase` has already constructed a `BrgPainter`, and a
 // registered `BatchRendererGroup` keeps emitting draw commands whatever the
 // component that made it is doing.
