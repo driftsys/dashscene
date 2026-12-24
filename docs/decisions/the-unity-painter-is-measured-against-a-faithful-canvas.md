@@ -5,16 +5,17 @@
              its implementation reads differently and why, and by issue #1457,
              which closes D1's own instrument gap and updates its CPU clause to
              say so; and 2026-12-23 by the owner's ruling of 2026-10-11, which
-             changes the GPU clauses of D1 and D3. How D1 takes that GPU
+             changes the GPU clauses of D1 and D3. Amended 2026-12-24 by the
+             owner's rulings of that date, which withdraw D1's main-thread
+             clause and give its CPU comparison a band. How D1 takes the GPU
              comparison was ruled on 2026-12-23 by the agent session the owner
-             delegated decisions to, and the owner has not reviewed those
-             rules. **Read against D1 on 2026-12-23, and not met**: the GPU
+             delegated decisions to; D1 says which of those rules the owner has
+             ruled on. **Read against D1 on 2026-12-23, and not met**: the GPU
              clause fails on every row. "Results against D1" below holds the
-             verdicts and that session's rulings on them, which the owner has
-             not reviewed either. What is accepted is the CRITERION, the
-             rules for building the baseline it is read against, and the
-             instruments that read it — D1 to D3 below bind the stories of
-             epic #1441. How the criterion is met is those stories' own. D4
+             verdicts and the owner's rulings on them. What is accepted is the
+             CRITERION, the rules for building the baseline it is read against,
+             and the instruments that read it — D1 to D3 below bind the stories
+             of epic #1441. How the criterion is met is those stories' own. D4
              carried the reading of R-T2 that story #1450's mechanism rests
              on until that story moved it beside the rule, which it did in
              the pull request that landed the pass.
@@ -99,9 +100,9 @@ picture — stays out.
   (no transition in flight, the tick reporting no advance) and **during a
   transition** (a spring from the scripted pulse in flight — no showcase scene
   carries a variant transition, so no FLIP track runs, which
-  `corpus/showcase/src/layout.rs` records of the set; this record named no pulse
-  period, and the table of 2026-12-23 used `-pulse 0.5`), with the same URP
-  asset, the same camera and the same player:
+  `corpus/showcase/src/layout.rs` records of the set; read with `-pulse 0.5`,
+  which the owner confirmed on 2026-12-24), with the same URP asset, the same
+  camera and the same player:
 
   - **GPU, required.** The Unity painter's GPU mean shall be **at or below** the
     faithful Canvas's for the same scene in the same state. No tolerance above.
@@ -140,9 +141,12 @@ picture — stays out.
     session the next paragraph names).
 
     **How the `gpuFrameTime` comparison is taken, ruled 2026-12-23** by the
-    agent session the owner delegated decisions to on 2026-12-23; the owner has
-    not reviewed these rules. A renderer presents at the panel rate for a scene
-    and state only if every round meets the "Met when" test of D1 in
+    agent session the owner delegated decisions to on 2026-12-23. On 2026-12-24
+    the owner adopted its band definition for the CPU clause below and confirmed
+    the rotated display. The other rules here, among them the interleaving, the
+    window selection and the panel-rate test, were not put to the owner. A
+    renderer presents at the panel rate for a scene and state only if every
+    round meets the "Met when" test of D1 in
     `docs/decisions/the-gpu-frame-on-the-target-device-is-budgeted.md`; if any
     round of either renderer misses it, the cadence is the comparison for that
     scene and state. The painter, the Canvas and the floor are read from one
@@ -184,11 +188,17 @@ picture — stays out.
     repository, and that file states why they are upper bounds: the derivation
     applied neither corner radii nor clip boxes to a core's interior.
   - **CPU, required.** The Unity painter's **process CPU per presented frame**
-    shall be lower than the Canvas's, and its **main-thread cost above the
-    empty-scene floor** shall be lower than the Canvas's. **No instrument
-    reported the first quantity before issue #1457**: the sampler was normalised
-    by `measure/android/frame-table.py` over the interval each sample covers, as
-    a percentage of one core, and the compositor's frame count came from a
+    shall be lower than the Canvas's. **The main-thread clause that stood beside
+    it was withdrawn on 2026-12-24, by the owner's ruling**, in both halves: a
+    main-thread cost above the empty-scene floor lower than the Canvas's, and at
+    rest one at or below the floor's own p95. The thread-time instrument cannot
+    report that quantity: it has no line at rest, none for the floor in a
+    transition, and it reads wall time that includes the wait for the pacer.
+    Process CPU per presented frame was read on every row and covers all
+    threads. **No instrument reported process CPU per presented frame before
+    issue #1457**: the sampler was normalised by
+    `measure/android/frame-table.py` over the interval each sample covers, as a
+    percentage of one core, and the compositor's frame count came from a
     separate `measure/android/gpu-capture.sh` run with its own window. Issue
     #1457's pull request joined them — one window per entry per sweep, the
     sampler and the compositor read across it, the frame count taken from the
@@ -200,13 +210,19 @@ picture — stays out.
     `measure/android/frame-capture.sh` starts for the lean host and nothing
     starts for the Unity one, so story #1443 wires it into
     `measure/android/unity-frame-cost.sh` — divided by the compositor's frame
-    count over the same window is lower for the painter, and D3's thread-time
-    instrument reports the lower main-thread cost above D3's floor over that
-    window. At rest the painter's main-thread cost shall be indistinguishable
-    from the floor, where "indistinguishable" means **at or below the floor's
-    own p95** over the same window — the instrument reports mean, p50, p95 and
-    max, so p95 is a statistic it already carries — and the reading states all
-    four for both.
+    count over the same window is lower for the painter, read with the band
+    below.
+
+    **The CPU comparison has a band from the next take onward, by the owner's
+    ruling of 2026-12-24.** The definition is the one the `gpuFrameTime`
+    comparison uses: for a scene and state, the larger of the two renderers'
+    round-to-round spreads, maximum minus minimum of the per-round means. A
+    painter mean below the Canvas's by more than the band meets the clause; one
+    above it by more than the band fails it; a difference of the band or less,
+    in either direction, is not a result either way, and the table says so. The
+    band decides whether a difference was measured, not how large a difference
+    is allowed. It is not applied to the table of 2026-12-23, and it was set
+    before the retake that follows story #1504.
 
   A reading on another device, another extent, another scene or another display
   mode is a new row, not a substitute — the budget record's rule, unchanged.
@@ -335,6 +351,9 @@ picture — stays out.
     compositor's frame count over the same window — it exists and the lean
     host's capture already starts it, so what the Unity capture gains is the
     call; and the empty entry's readings, taken in the same run, are the floor.
+    Since the owner's ruling of 2026-12-24, D1's CPU clause reads only the
+    process sampler against that frame count; the thread-time instrument stays
+    in the package as a diagnostic.
   - **Allocation is part of CPU.** A steady frame — no transition, no
     reallocation — shall allocate zero managed bytes on the main thread,
     measured by `GC.GetAllocatedBytesForCurrentThread` around the host's
@@ -363,10 +382,10 @@ picture — stays out.
   process CPU, and the lean painter's `submit`, which is stated against
   `shell.rs` (`docs/design/android-toolchain.md`, "The Unity painter beside a
   faithful Canvas (2026-12-23)" and "The lean painter's row"). They are in two
-  tables, because they are different quantities. **What this instrument cannot
-  report** was found by the same story: it has no line at rest, none for the
-  floor, and its main-thread term is wall time. Issue #1505 carries it, and
-  ruling 3 below says what it leaves unread.
+  tables, because they are different quantities. **What the thread-time
+  instrument cannot report** was found by the same story: it has no line at
+  rest, none for the floor, and its main-thread term is wall time. D1 no longer
+  reads it (ruling 3 below).
 
 - **D4 — R-T2's intent, and the second mechanism that meets it.** R-T2 names one
   mechanism, the depth-tested opaque core. Story #1450's occlusion pass meets
@@ -422,46 +441,45 @@ row. Milliseconds, means over the rounds:
 | `layout`     | rest       |       6.900 |      2.177 |     +4.723 | 0.008 | fails |        6.83 |       6.74 |      +0.09 | **not lower** |
 | `layout`     | transition |       6.852 |      2.186 |     +4.666 | 0.004 | fails |        7.33 |       7.86 |      -0.53 | lower         |
 
-**The rulings below were made on 2026-12-23 by the agent session the owner
-delegated decisions to. The owner has not reviewed them.**
+**The agent session the owner delegated decisions to ruled on this table on
+2026-12-23. The owner reviewed those rulings on 2026-12-24, and the list below
+is the outcome.**
 
 1. **The GPU clause fails on all six rows.** The painter takes 3.1 to 5.1 times
    the Canvas's GPU time, and the smallest excess, 4.666 ms, is more than 1000
-   times its band. Epic #1441 does not close on this table. Story #1504 carries
-   the work, and the six GPU rows are taken again when it lands. Where the time
-   goes is explained in
+   times its band. The owner confirmed this verdict: the GPU clause is not
+   changed, epic #1441 stays open, story #1504 carries the work, and the six GPU
+   rows are taken again when it lands. Where the time goes is explained in
    [`../technotes/unity-painter-gpu-cost.md`](../technotes/unity-painter-gpu-cost.md).
 2. **Process CPU per presented frame is lower on five rows, and is not lower on
    `layout` at rest**: 6.83 against 6.74 ms, with every painter round above
    every Canvas round. `typography` at rest is lower by 0.05 ms, which is inside
    the round-to-round spread (0.10 and 0.11), and round 2 is reversed, 7.08
-   against 7.01. This record gives no band for the CPU side, so the means are
-   compared as written. No band is added after the readings: the row that fails
-   is named, and whether the CPU side gets a band is left to the owner. Issue
-   #1505 carries the row and that question.
-3. **Main-thread cost above the floor is not a result on any row.** The
-   instrument reports nothing at rest, nothing for the floor in a transition,
-   and wall time that includes the wait for the pacer. Issue #1505 carries it,
-   and the choice between repairing the instrument and amending the clause is
-   the owner's.
-4. **"During a transition" was read with `-pulse 0.5`.** D1 names no value. That
-   is the value used for this table; any period shorter than the spring's settle
-   of about 1.5 s keeps a spring in flight.
+   against 7.01. This record gave no band for the CPU side, so the means are
+   compared as written. The owner ruled that these rows stand as recorded, and
+   that they are read with D1's CPU band when they are retaken after story
+   #1504.
+3. **Main-thread cost above the floor is not a result on any row, and the owner
+   withdrew the clause.** D1's CPU clause states the ground. Process CPU per
+   presented frame is the whole of the required CPU clause.
+4. **"During a transition" was read with `-pulse 0.5`.** D1 named no value. The
+   owner confirmed this one; any period shorter than the spring's settle of
+   about 1.5 s keeps a spring in flight.
 5. **The table was taken with the display rotated** (`DS_DISPLAY=rotate`), as D1
-   requires, with a dwell of 25 s per entry and three rounds.
-6. **Story #1451 is not called complete.** Against each item of its "Done when"
-   list:
+   requires and the owner confirmed, with a dwell of 25 s per entry and three
+   rounds.
+6. **Story #1451 is complete, by the owner's ruling.** Against each item of its
+   "Done when" list:
    - _The table is in the record with every reading's dump path_: delivered.
    - _The criterion is met on every row, or the row that fails is named with the
-     owner's ruling on it_: **not met**. The rows that fail are named here with
-     this session's rulings, which the owner has not reviewed. The owner's own
-     ruling is what is missing.
+     owner's ruling on it_: met on 2026-12-24. The rows that fail are named here
+     with the owner's rulings.
    - _Issue #1347's Unity-beside-lean row is in the same table and that issue is
-     told by comment_: **partly met**. The lean painter's figure is its
-     `submit`, defined against `demo/src/shell.rs`. It is in a table of its own
-     beside the Unity one, because `submit` is not comparable with
+     told by comment_: delivered, in a table of its own. The lean painter's
+     figure is its `submit`, defined against `demo/src/shell.rs`, and it sits
+     beside the Unity table because `submit` is not comparable with
      `gpuFrameTime` or with process CPU column by column. The comment on that
-     issue had not been posted when this was written.
+     issue was posted on 2026-12-24.
    - _`docs/wip/` holds neither the spec nor the plan_: delivered.
 
    The epic stays open.
@@ -493,8 +511,9 @@ rate in all three takes, at rest and in a transition.
   story #1444 builds the Canvas entries to D2 and the empty entry that is D3's
   floor, which its `-renderer none` argument selects; and story #1451 read the
   comparison table against D1. That story was to close the epic; it does not,
-  because the GPU clause fails (ruling 1 above), and story #1504 is an eleventh
-  story of the epic that this record binds as well.
+  because the GPU clause fails (ruling 1 above) and the CPU clause is not met on
+  `layout` at rest (ruling 2 above). Story #1504 is an eleventh story of the
+  epic that this record binds as well.
 - **This record binds those stories and does not itself decide when the slice
   closes.** Epic #1441 is gating on v0.21 by the owner's ruling of 2026-09-05,
   which `docs/roadmap.md` records; that gating status, not this record, is what

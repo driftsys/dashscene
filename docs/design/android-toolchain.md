@@ -1665,8 +1665,9 @@ no core frequency was read.
 **The main-thread time ranks nothing.** `unity-threads.md` counts drawn frames
 only, so no renderer has a line at rest and the floor has none at all. In a
 transition both renderers read a mean of 16.65 to 16.66 ms on every scene and
-round, because the counter is wall time and includes the wait for the pacer.
-Issue #1505 carries the instrument.
+round, because the counter is wall time and includes the wait for the pacer. The
+owner withdrew D1's main-thread clause on 2026-12-24, so D1 no longer reads this
+line.
 
 **The painter's launches log an engine error that the Canvas's do not**:
 `Local keyword DS_HAS_STROKES doesn't exist in the shader`, three times for each
@@ -1729,10 +1730,11 @@ them changes code the player runs.
     layout: a variant set, …    16.68-16.69  16.66-16.71  17.35-17.63  18.25-20.84  46-49   12
     layout: the variant shelf   16.68-16.69  16.66-16.72  17.30-17.61  18.34-22.69  47-49   12
 
-All four statistics are the main-thread term, in milliseconds. D1 states its
-at-rest test against the floor's own p95 and asks the reading to state all four
-for both renderers, which is why the instrument reports the same four
-`FrameCostSample` does rather than a mean and a p95.
+All four statistics are the main-thread term, in milliseconds. Until the owner
+withdrew it on 2026-12-24, D1 stated an at-rest test against the floor's own p95
+and asked the reading to state all four for both renderers, which is why the
+instrument reports the same four `FrameCostSample` does rather than a mean and a
+p95.
 
 **The main-thread term is wall time, and reading it as CPU cost inverts the
 answer.** `surfaces` is the slowest row at 32.8 ms and the _idlest_ at 25-27 %

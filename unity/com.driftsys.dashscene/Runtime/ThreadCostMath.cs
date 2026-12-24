@@ -68,9 +68,8 @@ namespace Driftsys.Dashscene
         /// The sample's largest value, which is <see cref="At"/> at 1.0.
         ///
         /// **Expressed as a percentile rather than as a loop**, because
-        /// `DashsceneFrameCost` reports its own `max` that way and D1 of
-        /// `docs/decisions/the-unity-painter-is-measured-against-a-faithful-canvas.md`
-        /// asks for the two lines' four statistics to be read side by side.
+        /// `DashsceneFrameCost` reports its own `max` that way and the two
+        /// lines' four statistics are read side by side.
         public static double Max(double[] values)
         {
             return At(values, 1.0);
