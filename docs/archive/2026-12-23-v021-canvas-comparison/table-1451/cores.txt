@@ -1,0 +1,55 @@
+busiest threads over the 1 s between two snapshots: name, jiffies, core before>after
+c1/rest/layout-canvas                UnityMain 17 6>6; UnityGfxDeviceW 11 7>6; binder:29716_3 4 0>1; UnityGfxDeviceW 3 6>6
+c1/rest/layout-none                  UnityMain 16 6>7; UnityGfxDeviceW 12 7>7; binder:29716_4 4 0>1; Job.Worker 1 3 7>7
+c1/rest/layout-painter               UnityMain 15 6>6; UnityGfxDeviceW 13 6>6; binder:29716_4 4 1>1; UnityChoreograp 3 6>6
+c1/rest/surfaces-canvas              UnityMain 18 7>6; UnityGfxDeviceW 12 7>6; binder:29716_4 4 1>0; UnityChoreograp 3 6>6
+c1/rest/surfaces-none                UnityMain 15 6>7; UnityGfxDeviceW 11 6>7; binder:29716_3 3 4>1; UnityChoreograp 2 6>7
+c1/rest/surfaces-painter             UnityMain 14 6>6; UnityGfxDeviceW 11 6>7; binder:29716_3 3 1>1; UnityChoreograp 2 6>7
+c1/rest/typography-canvas            UnityMain 18 6>6; UnityGfxDeviceW 12 6>6; UnityChoreograp 3 6>6; Job.Worker 1 3 7>7
+c1/rest/typography-none              UnityMain 15 6>7; UnityGfxDeviceW 11 6>6; binder:29716_3 4 2>0; UnityChoreograp 4 6>6
+c1/rest/typography-painter           UnityMain 18 6>7; UnityGfxDeviceW 13 6>7; binder:29716_4 2 5>0; UnityChoreograp 2 6>7
+c1/transition/layout-canvas          UnityMain 21 6>7; UnityGfxDeviceW 13 6>7; binder:30366_3 3 1>0; UnityChoreograp 3 6>7
+c1/transition/layout-none            UnityMain 17 6>7; UnityGfxDeviceW 12 6>7; binder:30366_3 3 4>0; UnityChoreograp 3 6>7
+c1/transition/layout-painter         UnityMain 18 6>6; UnityGfxDeviceW 14 6>7; Job.Worker 1 4 7>7; Thread-4 3 0>0
+c1/transition/surfaces-canvas        UnityMain 24 6>6; UnityGfxDeviceW 14 7>7; binder:30366_3 4 1>1; Job.Worker 1 3 7>7
+c1/transition/surfaces-none          UnityMain 13 6>6; UnityGfxDeviceW 12 6>7; binder:30366_3 4 0>2; UnityGfxDeviceW 3 6>7
+c1/transition/surfaces-painter       UnityMain 17 6>6; UnityGfxDeviceW 11 7>7; binder:30366_4 3 0>1; UnityChoreograp 2 7>7
+c1/transition/typography-canvas      UnityMain 24 6>6; UnityGfxDeviceW 13 6>6; binder:30366_3 3 0>1; UnityChoreograp 3 6>6
+c1/transition/typography-none        UnityMain 15 6>7; UnityGfxDeviceW 12 6>7; binder:30366_3 4 0>1; UnityChoreograp 3 6>7
+c1/transition/typography-painter     UnityMain 22 6>7; UnityGfxDeviceW 14 6>6; binder:30366_4 4 5>1; UnityChoreograp 3 6>6
+c2/rest/layout-canvas                UnityMain 17 6>6; UnityGfxDeviceW 12 7>6; UnityChoreograp 3 6>7; binder:8713_2 2 0>1
+c2/rest/layout-none                  UnityMain 15 6>7; UnityGfxDeviceW 12 7>7; UnityChoreograp 3 6>7; binder:8713_4 2 3>0
+c2/rest/layout-painter               UnityMain 17 6>6; UnityGfxDeviceW 12 6>7; binder:8713_2 4 1>0; UnityChoreograp 3 6>7
+c2/rest/surfaces-canvas              UnityMain 18 6>6; UnityGfxDeviceW 13 7>7; binder:8713_2 3 2>0; UnityChoreograp 3 7>7
+c2/rest/surfaces-none                UnityMain 16 6>6; UnityGfxDeviceW 12 7>7; binder:8713_2 4 4>0; UnityGfxDeviceW 2 7>7
+c2/rest/surfaces-painter             UnityMain 14 7>6; UnityGfxDeviceW 10 6>6; binder:8713_2 2 0>1; binder:8713_3 1 0>0
+c2/rest/typography-canvas            UnityMain 19 6>7; UnityGfxDeviceW 12 6>7; binder:8713_4 4 3>0; UnityChoreograp 2 6>7
+c2/rest/typography-none              UnityMain 17 6>6; UnityGfxDeviceW 11 6>6; binder:8713_4 4 0>4; UnityChoreograp 4 6>7
+c2/rest/typography-painter           UnityMain 18 7>6; UnityGfxDeviceW 14 7>6; binder:8713_2 3 3>1; UnityChoreograp 3 6>7
+c2/transition/layout-canvas          UnityMain 21 6>7; UnityGfxDeviceW 14 6>6; binder:8067_3 3 1>0; Job.Worker 1 3 7>6
+c2/transition/layout-none            UnityMain 16 6>6; UnityGfxDeviceW 11 6>6; UnityChoreograp 3 6>6; binder:8067_1 2 0>0
+c2/transition/layout-painter         UnityMain 18 6>6; UnityGfxDeviceW 13 6>6; UnityChoreograp 3 6>7; binder:8067_3 2 4>1
+c2/transition/surfaces-canvas        UnityMain 22 6>6; UnityGfxDeviceW 14 7>6; binder:8067_4 4 0>1; Job.Worker 0 3 7>7
+c2/transition/surfaces-none          UnityMain 15 6>6; UnityGfxDeviceW 13 6>6; binder:8067_3 4 5>1; UnityChoreograp 3 6>6
+c2/transition/surfaces-painter       UnityMain 17 6>6; UnityGfxDeviceW 11 6>6; binder:8067_3 3 1>0; UnityChoreograp 2 6>6
+c2/transition/typography-canvas      UnityMain 23 6>6; UnityGfxDeviceW 13 6>7; binder:8067_4 4 0>0; UnityChoreograp 3 6>7
+c2/transition/typography-none        UnityMain 17 6>6; UnityGfxDeviceW 11 6>6; binder:8067_4 3 0>3; UnityChoreograp 3 6>6
+c2/transition/typography-painter     UnityMain 22 6>6; UnityGfxDeviceW 13 7>7; binder:8067_3 4 1>0; UnityChoreograp 2 7>7
+c3/rest/layout-canvas                UnityMain 18 6>6; UnityGfxDeviceW 11 7>6; binder:16541_4 3 0>0; UnityChoreograp 3 6>6
+c3/rest/layout-none                  UnityMain 16 6>7; UnityGfxDeviceW 13 6>7; UnityChoreograp 4 6>7; binder:16541_4 2 3>4
+c3/rest/layout-painter               UnityMain 17 6>6; UnityGfxDeviceW 13 6>7; binder:16541_3 3 1>0; Thread-4 3 1>0
+c3/rest/surfaces-canvas              UnityMain 17 7>6; UnityGfxDeviceW 13 6>6; binder:16541_3 3 0>0; Job.Worker 1 3 6>7
+c3/rest/surfaces-none                UnityMain 16 7>6; UnityGfxDeviceW 12 7>7; binder:16541_3 3 0>1; UnityChoreograp 3 7>7
+c3/rest/surfaces-painter             UnityMain 14 6>6; UnityGfxDeviceW 10 7>6; Job.Worker 1 4 7>7; binder:16541_2 3 1>0
+c3/rest/typography-canvas            UnityMain 20 6>7; UnityGfxDeviceW 12 7>7; binder:16541_3 5 0>1; UnityChoreograp 3 6>7
+c3/rest/typography-none              UnityMain 15 6>6; UnityGfxDeviceW 12 7>6; binder:16541_4 4 1>0; Thread-4 3 5>0
+c3/rest/typography-painter           UnityMain 18 6>6; UnityGfxDeviceW 13 7>6; Job.Worker 1 3 7>7; binder:16541_4 2 1>1
+c3/transition/layout-canvas          UnityMain 21 6>6; UnityGfxDeviceW 13 7>7; binder:17171_1 4 0>1; Job.Worker 1 3 6>7
+c3/transition/layout-none            UnityMain 16 6>7; UnityGfxDeviceW 12 7>7; binder:17171_1 3 1>1; UnityChoreograp 2 6>7
+c3/transition/layout-painter         UnityMain 19 6>7; UnityGfxDeviceW 13 7>7; binder:17171_2 4 0>0; UnityChoreograp 3 7>7
+c3/transition/surfaces-canvas        UnityMain 24 6>6; UnityGfxDeviceW 14 6>7; binder:17171_2 4 1>1; UnityChoreograp 3 7>7
+c3/transition/surfaces-none          UnityMain 16 6>6; UnityGfxDeviceW 12 6>6; binder:17171_1 4 0>0; UnityChoreograp 3 6>7
+c3/transition/surfaces-painter       UnityMain 17 6>6; UnityGfxDeviceW 10 6>6; binder:17171_1 3 0>0; UnityChoreograp 3 6>6
+c3/transition/typography-canvas      UnityMain 23 6>7; UnityGfxDeviceW 14 7>7; binder:17171_1 4 0>5; Thread-4 3 1>0
+c3/transition/typography-none        UnityMain 17 6>6; UnityGfxDeviceW 13 6>6; binder:17171_2 3 1>0; UnityGfxDeviceW 2 7>7
+c3/transition/typography-painter     UnityMain 21 6>7; UnityGfxDeviceW 13 7>7; binder:17171_1 3 3>0; UnityChoreograp 3 7>7

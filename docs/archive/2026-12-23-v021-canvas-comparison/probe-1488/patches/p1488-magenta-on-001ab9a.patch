@@ -1,0 +1,13 @@
+diff --git a/unity/com.driftsys.dashscene/Runtime/Resources/Dashscene/OverlayCore.shader b/unity/com.driftsys.dashscene/Runtime/Resources/Dashscene/OverlayCore.shader
+index 547f892..dc5f1bd 100644
+--- a/unity/com.driftsys.dashscene/Runtime/Resources/Dashscene/OverlayCore.shader
++++ b/unity/com.driftsys.dashscene/Runtime/Resources/Dashscene/OverlayCore.shader
+@@ -91,7 +91,7 @@ Shader "Dashscene/OverlayCore"
+                 // antialiasing ramp of the shape or of a clip edge, and the
+                 // blended pass draws it.
+                 clip(shaded.a - DS_CORE_FLOOR);
+-                return float4(shaded.rgb, 1.0);
++                return float4(1.0, 0.0, 1.0, 1.0); // probe-1488 magenta-core arm
+             }
+             ENDHLSL
+         }

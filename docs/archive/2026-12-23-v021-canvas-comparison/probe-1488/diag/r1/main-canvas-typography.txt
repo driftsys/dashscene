@@ -1,0 +1,13 @@
+[gpu-probe] gpuFrameTime mean 1.63 min 1.42 max 1.74 ms over 60, zero 1, missing 0, cpuFrameTime mean 16.66 ms, frames 61
+[gpu-probe] gpuFrameTime mean 1.64 min 1.61 max 1.70 ms over 59, zero 2, missing 0, cpuFrameTime mean 16.67 ms, frames 61
+[gpu-probe] gpuFrameTime mean 1.64 min 1.61 max 1.68 ms over 60, zero 1, missing 0, cpuFrameTime mean 16.66 ms, frames 61
+[gpu-probe] gpuFrameTime mean 1.64 min 1.60 max 1.72 ms over 59, zero 2, missing 0, cpuFrameTime mean 16.66 ms, frames 61
+[gpu-probe] gpuFrameTime mean 1.64 min 1.57 max 1.70 ms over 56, zero 5, missing 0, cpuFrameTime mean 16.66 ms, frames 61
+[gpu-probe] gpuFrameTime mean 1.64 min 1.60 max 1.70 ms over 59, zero 2, missing 0, cpuFrameTime mean 16.67 ms, frames 61
+[gpu-probe] gpuFrameTime mean 1.63 min 1.45 max 1.69 ms over 58, zero 3, missing 0, cpuFrameTime mean 16.65 ms, frames 61
+[gpu-probe] gpuFrameTime mean 1.64 min 1.60 max 1.70 ms over 61, zero 0, missing 0, cpuFrameTime mean 16.67 ms, frames 61
+[gpu-probe] gpuFrameTime mean 1.64 min 1.60 max 1.69 ms over 59, zero 2, missing 0, cpuFrameTime mean 16.66 ms, frames 61
+[gpu-probe] gpuFrameTime mean 1.63 min 1.44 max 1.69 ms over 56, zero 5, missing 0, cpuFrameTime mean 16.66 ms, frames 61
+[gpu-probe] gpuFrameTime mean 1.64 min 1.60 max 1.73 ms over 60, zero 1, missing 0, cpuFrameTime mean 16.67 ms, frames 61
+[gpu-probe] gpuFrameTime mean 1.64 min 1.60 max 1.68 ms over 54, zero 7, missing 0, cpuFrameTime mean 16.67 ms, frames 61
+[gpu-probe] gpuFrameTime mean 1.64 min 1.59 max 1.69 ms over 56, zero 5, missing 0, cpuFrameTime mean 16.66 ms, frames 61

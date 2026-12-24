@@ -1,0 +1,293 @@
+diff --git a/crates/dashc/examples/perkind.rs b/crates/dashc/examples/perkind.rs
+new file mode 100644
+index 0000000..5cd46c9
+--- /dev/null
++++ b/crates/dashc/examples/perkind.rs
+@@ -0,0 +1,139 @@
++//! Issue #1413 / #1488 scratch generator: five documents, one per paint kind,
++//! each drawing 32 overlapping tiles of the same size.
++//!
++//!     cargo run -p dashc --example perkind -- <output dir>
++//!
++//! Mapping, for the Unity showcase player at a 2340x1080 drawable with the
++//! document framing 400 (orthographicSize 400 = 800 document units over 1080
++//! px): 1 document unit = 1.35 px. TILE = 2000 / 10.8 units = 250 px exactly,
++//! so 32 tiles = 2,000,000 px of quad area, the figure probe-1449 holds.
++
++use dashc_wasm::{Box2D, Document, Node, Paint, PaintEntry, TextAlign, TextAlignV, TextStyle, compile};
++use dashpaint::{
++    Color, FillSpec, Gradient, GradientKind, GradientStop, StopRange, Stroke, StrokeAlign, Vec2,
++};
++
++/// 707.1068 px / 1.35 px per unit = 523.78 units; 32 tiles = 16.0 Mpx.
++const TILE: f32 = 707.10678 / 1.35;
++const TILES: usize = 32;
++const ALPHA: f32 = 0.9;
++/// '@' is the Inter glyph whose MSDF quad is largest (plane 0.969 x 1.031 em).
++const GLYPH_SIZE: f32 = 508.0;
++
++fn color(r: f32, g: f32, b: f32) -> Color {
++    Color { r, g, b, a: ALPHA }
++}
++
++fn gradient(kind: GradientKind) -> FillSpec {
++    FillSpec::Gradient {
++        gradient: Gradient {
++            kind,
++            handle_origin: Vec2 { x: 0.0, y: 0.0 },
++            handle_primary: Vec2 { x: 1.0, y: 0.0 },
++            handle_secondary: Vec2 { x: 0.0, y: 1.0 },
++            stops: StopRange::NONE,
++        },
++        stops: (0..4)
++            .map(|i| GradientStop {
++                offset: i as f32 / 3.0,
++                color: color(i as f32 / 3.0, 1.0 - i as f32 / 3.0, 0.5),
++            })
++            .collect(),
++    }
++}
++
++/// Tile `i`'s top-left in the 1280x800 root: an 8x4 grid at a 60 x 80 unit
++/// step, centred. Heavy overlap by design (about 7 layers deep).
++fn origin(i: usize) -> (f32, f32) {
++    let (col, row) = ((i % 8) as f32, (i / 8) as f32);
++    (168.0 + col * 60.0, 18.0 + row * 80.0)
++}
++
++fn document(kind: &str) -> Document {
++    let mut doc = Document::new();
++    let root = doc.push(Node {
++        name: Some(format!("perkind-{kind}")),
++        box2d: Box2D { x: 0.0, y: 0.0, width: 1280.0, height: 800.0 },
++        ..Node::default()
++    });
++    for i in 0..TILES {
++        let (x, y) = origin(i);
++        let box2d = Box2D { x, y, width: TILE, height: TILE };
++        let node = match kind {
++            "solid" => paint_node(box2d, PaintEntry {
++                fill: Some(FillSpec::Solid { color: color(0.8, 0.3, 0.4) }),
++                ..PaintEntry::default()
++            }),
++            "linear" => paint_node(box2d, PaintEntry {
++                fill: Some(gradient(GradientKind::Linear)),
++                ..PaintEntry::default()
++            }),
++            "radial" => paint_node(box2d, PaintEntry {
++                fill: Some(gradient(GradientKind::Radial)),
++                ..PaintEntry::default()
++            }),
++            // Stroke only, Inside so the quad stays the tile. 30 units = 40.5 px.
++            "stroke" => paint_node(box2d, PaintEntry {
++                fill: None,
++                stroke: Some(Stroke {
++                    width: 84.85,
++                    align: StrokeAlign::Inside,
++                    color: color(0.2, 0.7, 0.9),
++                }),
++                ..PaintEntry::default()
++            }),
++            "glyph" => Node {
++                name: Some(format!("glyph-{i}")),
++                parent: Some(root),
++                box2d,
++                text: Some("@".to_owned()),
++                text_style: Some(TextStyle {
++                    family: "Inter".to_owned(),
++                    size: GLYPH_SIZE,
++                    weight: 400,
++                    color: color(0.9, 0.9, 0.9),
++                    line_height_px: Some(GLYPH_SIZE),
++                    letter_spacing: 0.0,
++                    text_align: TextAlign::Center,
++                    text_align_v: TextAlignV::Center,
++                    ligatures_off: false,
++                }),
++                ..Node::default()
++            },
++            other => panic!("no kind {other}"),
++        };
++        doc.push(Node { parent: Some(root), ..node });
++    }
++    doc
++}
++
++fn paint_node(box2d: Box2D, entry: PaintEntry) -> Node {
++    Node {
++        box2d,
++        paint: Some(Paint { entry, ..Paint::default() }),
++        ..Node::default()
++    }
++}
++
++fn main() {
++    let dir = std::env::args().nth(1).expect("usage: perkind <output dir>");
++    for kind in ["solid", "linear", "radial", "stroke", "glyph"] {
++        let bytes = compile(&document(kind)).unwrap_or_else(|r| panic!("{kind}: {r:?}"));
++        let path = format!("{dir}/perkind-{kind}.dsb");
++        std::fs::write(&path, &bytes).unwrap();
++        println!("{path}: {} bytes", bytes.len());
++        // Load it as the runtime does and count what the occlusion pass left.
++        let (document, payloads) = dashbuf::open_verified(&bytes).expect("a valid .dsb file");
++        let mut arena = dashscene_core::Arena::new();
++        dashscene_core::load_document(&document, &payloads, &mut arena);
++        let scene = arena.committed();
++        let boxes = scene.rects().iter().filter(|r| r.w == TILE && r.h == TILE).count();
++        println!(
++            "  loaded: {} rects ({} tile-sized), {} pieces, {} glyph runs",
++            scene.rects().len(),
++            boxes,
++            scene.pieces().len(),
++            scene.glyphs().runs().len()
++        );
++    }
++}
+diff --git a/crates/dashscene-typeset/examples/pk_quads.rs b/crates/dashscene-typeset/examples/pk_quads.rs
+new file mode 100644
+index 0000000..da933a1
+--- /dev/null
++++ b/crates/dashscene-typeset/examples/pk_quads.rs
+@@ -0,0 +1,13 @@
++use dashscene_typeset::atlas::AtlasMetrics;
++fn main() {
++    let m = AtlasMetrics::from_bytes(&std::fs::read("corpus/fonts/../atlas/inter-ascii/atlas.metrics").unwrap()).unwrap();
++    let font = std::fs::read("corpus/fonts/inter/Inter-Regular.otf").unwrap();
++    let face = ttf_parser::Face::parse(&font, 0).unwrap();
++    println!("px_per_em {} range {} upem {} asc {} desc {}", m.atlas.px_per_em, m.atlas.distance_range_px, m.font.units_per_em, m.font.ascender, m.font.descender);
++    for c in "MWB@8%&QOGm".chars() {
++        let g = face.glyph_index(c).unwrap().0;
++        let e = m.glyphs.iter().find(|e| e.glyph_id == g).unwrap();
++        let p = e.plane_em.unwrap();
++        println!("{c} gid {g} adv {} plane {:?} w {:.3} h {:.3} area_em2 {:.4}", e.advance_units as f32 / m.font.units_per_em as f32, p, p[2]-p[0], p[3]-p[1], (p[2]-p[0])*(p[3]-p[1]));
++    }
++}
+diff --git a/goldens/dsb/perkind-glyph.dsb b/goldens/dsb/perkind-glyph.dsb
+new file mode 100644
+index 0000000000000000000000000000000000000000..53dc63b0fa367f18f08254e81607e59276d71d35
+GIT binary patch
+literal 2092
+zcmai#KWI}?7{$NT+QiU?P>X*`2o*C_u++Sye*&eANf4FdqJkh!CQ-455QCu5q9B6c
+z(5)S$lu{hD1axtzF4DoFI;n_A2V09oC+(uf#&d2Gd{^<l7f$Zwa(?%cd%nEycItSd
+z&D-g9NgN*$7sTg9@bU7=kbCiS%i`QrcX@T&`c&`g_;hIc^#kkFv+~25i~bsMy}q#E
+zu1&toJ-u}{nCYDlekzSWzr6S3%<RrfBWvFZ8{spt!oJfDzC%rX;+JMM^GK`sFbhC_
+zh^std6#H^4V%&qV(jxK%DnfCn6?(f>WFE>xLy!l0g$?dPX=p#Ru>~A-6B>m&p!ZGS
+zpfM;4RdCP}bO$;C1)w#Yxxn+GAqZQ^oA1?X7slGNJtcA@x%+EVifXKSFgZ7NHGjS*
+z66Tushn;D5Vh)fQ)|hhAe2x_(Q_z@YCuWe$J&h?jF#}}YY0RV((@)0t(|!kOC#H`~
+zLSwp}m?)Vm8pC`nLq1l7%zcevK1RkOv!XG~$H=HUXs_7sfcY31RR@POhWVJ7u&RS=
+z8pC{yjH-i@#xNfvqw3&;#xNfvqv~MCFZ&%ZpQXhA|36_>2S+uA`4|~h2NN2@e2k2$
+zgGU;}e2k2$gLREzK1N2>LFcCZ4w#RTQFU-kW0=ps3}3^w_fAYEG(WR3`3I$>`I*b)
+z!M}6)v;TmsXntm5^7o6cYX8m5!{qOiVa?AhO#Z0kG(U4N`6Du;`I&*qZ^=u|&-*v|
+z8FRaY&@tHC_ynX2D}wLF!%R$jFm|u(QeDS`8TwWORpTt~{BWub^L(ao@j@=$qq0}N
+nQ2kuLI<H0Cb=Ku#j}_TWX0zE5ySRqdDMxa}OaUX>pTwcxG**&Y
+
+literal 0
+HcmV?d00001
+
+diff --git a/goldens/dsb/perkind-linear.dsb b/goldens/dsb/perkind-linear.dsb
+new file mode 100644
+index 0000000000000000000000000000000000000000..446c063020368b43cabdd5f679aec65b6e55d44d
+GIT binary patch
+literal 1436
+zcmZvc%}W$v9LFEWrx%7?dRd}E#A1<J2qZcgIkwIrx)=x^45VOOki=pY2|?Ik3cQ3w
+z2nLCVJ<Wp93;hL4hlq+^2s*|h;h{qpJ(%0~yW{-y=lCq2d7k-wo|pNu%*^?Ng*Nw$
+z+hY3gGo}Twz5MZW<igOS;enpHrK?|$PYo`1zMfpDo}68EK2@(wZ^g4XKVDJZF0>zr
+z2cLi63c7CJd^UMGJT~z7!TO8vUUy-`-)z0{HoM-o@jY38v^j9i5o0krY+PJf;~jS%
+z$KWjbZuAy>Yc=K#2tfdRkOLOf9b;;s0zwb~ALM`qb!=Dz6%c{|_#g)?sN<X(sDKaz
+zzy~>C!I#ZO10C84lppq={_FUJl|SNa%DMlNb!+{5*L8{eka7iaD=9Z3Za(E^#04q0
+zAntt1y%NWKmsGxw;+RjnHF3<R-NCISJM(FGP8{=T*DH?sv>O)3eA-QmV?OPkietW7
+zVfX*HB98gAdoPapv|AO&eA+pUBs=qI*CCGiwCfSaeA*3(V?OOl;+Sv#+U|T$#4(?C
+zkvQhl?wvU1)9$%A=F`rYjA_SvVew8Ia|(A!V_rS?m+Zs5+Hs$befMGhy>nfhWHCGb
+zj%1S~oBc9!U-$VO_eV>2$0mY{<6{$}cS@X{F^6#FlcG8Cx{T?>jm4KKizGYG&nab(
+p*SM8Eo=A3D(|g5Y(W^#LFNvZ&*KF7FsOP;1^`sW>Df>3({RhcNJN5to
+
+literal 0
+HcmV?d00001
+
+diff --git a/goldens/dsb/perkind-radial.dsb b/goldens/dsb/perkind-radial.dsb
+new file mode 100644
+index 0000000000000000000000000000000000000000..805f2149b8a33a266462a2c575dd9e1071bd052a
+GIT binary patch
+literal 1440
+zcmZvcOK1~O6ozl(^ub_b!7fy!R1G2ls|Xbl&1gCcm%b2mQ3#BI&?q*AF1m`CjUrmQ
+z5OE<z#?7b|q#MDVp@NEF=}L4{g3vA$+_+KW|IhRudph3m&AoHJ`<S0FbJIUp>~(jz
+z9p(gn#&iI-iJovvX=v&6=Of3T4ITS=cYJyA;_&O0?^pJG=^9;lR7qxWezKyzRv7F|
+z29FPadeeJjw)!$We_*`x<Ez_GpHIx+pStzVTPe((Is4GA?~4bn*=!t)dW?%JYrNym
+zRSb5aKZxD|OPh?D2MrJaALM`oS{Y-SAOsB%03YOl16tUy2|~~S0q{W%IG}}dnji!X
+z5C9+KfCCnPwcF^>wxWD}Wc!bdPgwaT&Ph4<w_Ue7vT@yBaqm;EC~hw0M#W91+?2Q=
+z<?e~wmvS$}G2bDT?}Iqz({5E9^J&-h$7W|f?RJY}KJ5zPm`}S);+RjnNpZ}l-HbTq
+zYZll4e{<rPPrJ9`m`}T};+RjnOxtE>KJ5m?F`srv#WA0D7sN52b~SO#H+^z_zB}TW
+zPrFDQ^J%vrj`_5EAddO8GbU?x;=OS2P8+igceXLFp1UmjFt2vpXW+m4F#pE6E>3bV
+zJNb_E+au$C7P(LPe2#0EYh#tG!Twq)sFbRloi*LK@=4J$$+|4wdsh3f=b(Lld?jqF
+rdv;_@-Q%g`UyHq0E|<M0QB)vNl;@hYS|0Vh7ol!z+$SO4C7$;e=dL|+
+
+literal 0
+HcmV?d00001
+
+diff --git a/goldens/dsb/perkind-solid.dsb b/goldens/dsb/perkind-solid.dsb
+new file mode 100644
+index 0000000000000000000000000000000000000000..bf3edd478a9afc541a562981772d1fd8840235ec
+GIT binary patch
+literal 1332
+zcmZvcF=!J}7{|Y)k65ow5v@g~1gt?^1W{<gA=UH{htj1`szawU7%f&R3JOI7SzNRz
+z2+iaW5Cl6&hb~SY4kdArLN^CVMI#pNtj7O8@jm+XyzuLLx!-&5@*|`V{mFdVJK`ne
+z99|*`!0X`E{TIextZq)1l3i~%*Iy-$RkrVjKV{>`*3*xBzYla)aeZgUgMT+xTxU}B
+zhaY!0&#aB4d%jKeTw0hLcvGrpMka25om@>_`*J_pzpp*<q*u7HTRi;bJ-*|~vzQ#k
+zcnYHf>s=x%pbP@wgDh~MkrW9*6_h~$e2@hWG;m-Ds-O%4;Dao1pn>OvpbE+$06xe9
+z2R{62wJ_j1fZL_9!`n%p@XnSx7jxe4XkT+|_rBxmYB85rw;Xdb>K0?}p1L6Bo~b(#
+zbFbC0@3iTAua14zHPx}ty40Vjoqg5~sbimYId$x_?y@@eS$9Vr`>cDSj(uT%=l8d)
+zj(ygxsbimYpVhI?x@0SAXP<Q$b?me5tUC5tH>Hk!*3GM9-{Se5eUH?!&$^fD*k|24
+zb?mdQqK<vmiS)@JeishEX^}&C7hUYNYd`5Z?6r>PWd3^&`**MP@Fa)To&O{K(IeaA
+zb97(y)0p49GJm~zBRF|$ZnhY-SNF*t?BOTHmFR5`De1>qDa`A&@zKiCQm$UB<qCzu
+F=wJ90EM5Qr
+
+literal 0
+HcmV?d00001
+
+diff --git a/goldens/dsb/perkind-stroke.dsb b/goldens/dsb/perkind-stroke.dsb
+new file mode 100644
+index 0000000000000000000000000000000000000000..6b0d079d49c453078085f0c80ebb3c87dbd7729e
+GIT binary patch
+literal 1328
+zcmZvc&r1|x9EV?ZgcwZHB2+{WCJ-SZ_Y{ihI*5oy;C~R~iYXSWbP2R%35p;^REUsR
+z7Qu@|f>4l$*h~IEQ1KuYDtq#lpodV`&u6yz;<ss*XJ__(-gjmmmYG*>cl4@VVdt4<
+ze2mEh-0aof^1D+FZ>qk(-8*^q`BuTkeph4VbmPo~9ZwEKf97U!es0C{zXKnw+`;DQ
+z-snbh>A3r>`Of>2;~!6d?-zdkw9@`yVsxuxa<Vp9f6YIzO_AZkE5^n*$M}n9_Ha;*
+zy@S04whN3&fdue?3mjm9OujK`kOB$d0T(#H0vVhz4N@QhJm3NcSRjMzq(KTKfCpUQ
+z01Lc6&1SK~b{)enTFZ~}UBZz$aaPEE6L;A9@48>&)<W)&xP_3rc^2Huc*xa@^Fr>v
+zxSEiAB#wRcs_&&Z_Gy<C$3E?r#j#JjU2*Kw?nE5>v@1Oi+S#XFojCSs*CCF5>FDME
+zFD8zC+Kq{0pLVn2*r(kWaqQD>M;!aKI}*n}?TWKOJNvY&7015umdkx@;@GF%LvifW
+zZbTgWw0kFxecBy}W1n`$6q_nMGZvnAW6JO=*w`DMTlwF)?ALRbam^dSsr>y1w6?oE
+z|C640f8U^YduTZRxW9+e_TM$Ui{PEZu`>Tj&%K8ti}TU-wa%tUByukni}_ptHP|$=
+
+literal 0
+HcmV?d00001
+
+diff --git a/justfile b/justfile
+index 4bedc64..ebf0f55 100644
+--- a/justfile
++++ b/justfile
+@@ -4274,6 +4274,11 @@ unity-demo-android unity_version="6000.3.23f1" action="cycle" profile="demo-rele
+       "v03-paint.dsb|paint: fills, strokes, corners, and one image fill the painter refuses|0|false"
+       "v07-variant-topology.dsb|layout: a variant set, at rest — nothing here can switch it|0|false"
+       "v018-variant-shelf.dsb|layout: the variant shelf|0|false"
++      "perkind-solid.dsb|perkind: solid fill x32 (scratch probe, #1413)|0|false"
++      "perkind-linear.dsb|perkind: linear gradient x32 (scratch probe, #1413)|0|false"
++      "perkind-radial.dsb|perkind: radial gradient x32 (scratch probe, #1413)|0|false"
++      "perkind-stroke.dsb|perkind: stroke x32 (scratch probe, #1413)|0|false"
++      "perkind-glyph.dsb|perkind: glyph run x32 (scratch probe, #1413)|0|true"
+     )
+     manifest="${project}/Assets/StreamingAssets/showcase.json"
+     printf '{ "documents": [' > "${manifest}"
+diff --git a/unity/com.driftsys.dashscene/Samples~/Showcase/DashsceneShowcase.cs b/unity/com.driftsys.dashscene/Samples~/Showcase/DashsceneShowcase.cs
+index 19ba47b..788856b 100644
+--- a/unity/com.driftsys.dashscene/Samples~/Showcase/DashsceneShowcase.cs
++++ b/unity/com.driftsys.dashscene/Samples~/Showcase/DashsceneShowcase.cs
+@@ -485,6 +485,7 @@ namespace Driftsys.Dashscene.Samples
+             // answers per API, and a Pixel 5 gives `RawBuffer` under Vulkan and
+             // `ConstantBuffer` under GLES — measured 2026-08-29. A record that
+             // does not name the API is a number about no device (issue #1347).
++            Debug.Log($"[showcase] maxComputeBufferInputsVertex: {SystemInfo.maxComputeBufferInputsVertex}");
+             Debug.Log($"[showcase] graphics: {SystemInfo.graphicsDeviceType}, "
+                       + $"{SystemInfo.graphicsDeviceName}, "
+                       + $"{SystemInfo.graphicsDeviceVersion}");

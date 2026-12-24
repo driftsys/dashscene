@@ -1,0 +1,15 @@
+docs/archive/2026-12-23-v021-canvas-comparison/table-1451/c3/transition/typography-painter/sf-latency.txt: 127 frame rows
+  frameReady cadence (col 3): 126 intervals, mean 16.8 ms, median 16.7 ms, >17 ms: 35 (27.8 %)
+     -2 ms:   1
+      2 ms:   1
+     14 ms:   1
+     15 ms:   8
+     16 ms:  30
+     17 ms:  77
+     18 ms:   4
+     20 ms:   1
+     32 ms:   1
+     34 ms:   1
+     36 ms:   1
+  present cadence (col 2): 126 intervals, mean 16.7 ms, median 16.7 ms, >17 ms: 0 (0.0 %)
+     17 ms: 126

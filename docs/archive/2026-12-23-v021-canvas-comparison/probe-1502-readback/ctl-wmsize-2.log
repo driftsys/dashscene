@@ -1,0 +1,24 @@
+# 2026-12-23 18:56:15 apk sha256 6df63833476d2730911f81c21db758c130dc5bae74bb3523667a2c993c6c9e0b (device == local); args: -renderer painter -pulse 0
+         1704117608.965 13112 13130 W Unity   : [showcase] thread cost counters this player cannot record: Render Thread, Canvas.SendWillRenderCanvases, Canvas.BuildBatch, GC Allocated In Frame
+         1704117608.991 13112 13130 I Unity   : [showcase] entries: 6 (3 scene(s), 3 document(s))
+         1704117608.992 13112 13130 I Unity   : [showcase] drawable: 2340x1080 px, document framing 400
+         1704117608.993 13112 13130 I Unity   : [showcase] graphics: Vulkan, Adreno (TM) 620, Vulkan 1.1.0 [512.490.0 (0x801ea000)]
+         1704117609.028 13112 13130 W Unity   : [showcase] thread cost counters this player cannot record: Render Thread, Canvas.SendWillRenderCanvases, Canvas.BuildBatch, GC Allocated In Frame
+         1704117609.028 13112 13130 I Unity   : [showcase] pulse: off
+         1704117609.030 13112 13130 I Unity   : [showcase] entries: 6 (3 scene(s), 3 document(s))
+         1704117609.030 13112 13130 I Unity   : [showcase] renderer: painter
+         1704117609.030 13112 13130 I Unity   : [showcase] graphics: Vulkan, Adreno (TM) 620
+         1704117609.071 13112 13130 W Unity   : [dashscene] shadows: not drawn — this painter emits no shadow instance.
+         1704117609.072 13112 13130 W Unity   : [dashscene] backdrop blurs: not drawn, and not fixable by adding a pass — a backdrop reads what the painter itself composited, and this painter's target also holds the engine's scene.
+         1704117609.072 13112 13130 W Unity   : [dashscene] image fills: not drawn — no texture is uploaded from the payload.
+         1704117609.072 13112 13130 W Unity   : [dashscene] baked vector nodes: not drawn — their outline is a coverage field rather than the parametric rounded box shaded here.
+         1704117609.072 13112 13130 W Unity   : [dashscene] render-target groups: not composited — a translucent group's overlapping children are drawn twice.
+         1704117609.072 13112 13130 W Unity   : [dashscene] 9 rect(s) affected, first at index 2. The document asked for these and this painter did not draw them.
+         1704117609.077 13112 13130 I Unity   : [showcase] drew scene surfaces: 88 instance(s), rung RawBuffer, refused shadows: not drawn — this painter emits no shadow instance. backdrop blurs: not drawn, and not fixable by adding a pass — a backdrop reads what the painter itself composited, and this painter's target also holds the engine's scene. image fills: not drawn — no texture is uploaded from the payload. baked vector nodes: not drawn — their outline is a coverage field rather than the parametric rounded box shaded here. render-target groups: not composited — a translucent group's overlapping children are drawn twice. 9 rect(s) affected, first at index 2. The document asked for these and this painter did not draw them.
+         1704117613.305 13112 13130 I Unity   : [showcase] gpu time — scene surfaces at 2340x1080 over 235 frames — gpu mean 13.62 p50 13.76 p95 13.80 max 27.40 ms, unread 5
+         1704117617.302 13112 13130 I Unity   : [showcase] gpu time — scene surfaces at 2340x1080 over 240 frames — gpu mean 13.77 p50 13.77 p95 13.78 max 13.86 ms, unread 0
+         1704117621.300 13112 13130 I Unity   : [showcase] gpu time — scene surfaces at 2340x1080 over 239 frames — gpu mean 13.77 p50 13.77 p95 13.79 max 13.81 ms, unread 1
+         1704117621.623 13112 13130 I Unity   : [showcase] drew scene typography: 393 instance(s), rung RawBuffer
+         1704117625.649 13112 13130 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 239 frames — gpu mean 13.21 p50 13.20 p95 13.22 max 13.79 ms, unread 1
+         1704117629.647 13112 13130 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 239 frames — gpu mean 12.78 p50 13.20 p95 13.23 max 13.29 ms, unread 1
+         1704117633.645 13112 13130 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 240 frames — gpu mean 13.20 p50 13.20 p95 13.22 max 13.38 ms, unread 0

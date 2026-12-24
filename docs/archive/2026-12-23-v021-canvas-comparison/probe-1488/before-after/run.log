@@ -1,0 +1,46 @@
+=== round 1 arm pre1448 15:21:07
+sha256 local 238a04fa60298634bc0904e2670aaeae23f9bf28f02b56ee054364a5accaaf0d device 238a04fa60298634bc0904e2670aaeae23f9bf28f02b56ee054364a5accaaf0d
+  pre1448 r1 surfaces |   frameReady cadence (col 3): 126 intervals, mean 16.6 ms, median 16.7 ms, >17 ms: 43 (34.1 %) | averageFPS = 62.500
+  pre1448 r1 typography |   frameReady cadence (col 3): 125 intervals, mean 16.8 ms, median 16.4 ms, >17 ms: 44 (35.2 %) | averageFPS = 62.500
+  pre1448 r1 layout |   frameReady cadence (col 3): 126 intervals, mean 16.7 ms, median 16.5 ms, >17 ms: 31 (24.6 %) | averageFPS = 62.500
+=== round 1 arm pre1450 15:22:05
+sha256 local 7a304d86eebc929b724a041fd4b3afe1963b320f87b20827a5dc227c0971695c device 7a304d86eebc929b724a041fd4b3afe1963b320f87b20827a5dc227c0971695c
+  pre1450 r1 surfaces |   frameReady cadence (col 3): 125 intervals, mean 16.7 ms, median 16.7 ms, >17 ms: 13 (10.4 %) | averageFPS = 62.500
+  pre1450 r1 typography |   frameReady cadence (col 3): 126 intervals, mean 16.8 ms, median 16.7 ms, >17 ms: 39 (31.0 %) | averageFPS = 62.500
+  pre1450 r1 layout |   frameReady cadence (col 3): 126 intervals, mean 16.6 ms, median 16.4 ms, >17 ms: 48 (38.1 %) | averageFPS = 62.500
+=== round 1 arm main 15:23:04
+sha256 local 4845344f886738eeffd5735ef2ea245b93d8faf96a1e627362b40896a20d0fa5 device 4845344f886738eeffd5735ef2ea245b93d8faf96a1e627362b40896a20d0fa5
+  main r1 surfaces |   frameReady cadence (col 3): 125 intervals, mean 16.7 ms, median 16.7 ms, >17 ms: 44 (35.2 %) | averageFPS = 62.500
+  main r1 typography |   frameReady cadence (col 3): 125 intervals, mean 16.7 ms, median 16.7 ms, >17 ms: 49 (39.2 %) | averageFPS = 62.500
+  main r1 layout |   frameReady cadence (col 3): 126 intervals, mean 16.8 ms, median 16.7 ms, >17 ms: 38 (30.2 %) | averageFPS = 62.500
+=== round 2 arm pre1450 15:24:03
+sha256 local 7a304d86eebc929b724a041fd4b3afe1963b320f87b20827a5dc227c0971695c device 7a304d86eebc929b724a041fd4b3afe1963b320f87b20827a5dc227c0971695c
+  pre1450 r2 surfaces |   frameReady cadence (col 3): 126 intervals, mean 16.6 ms, median 16.7 ms, >17 ms: 20 (15.9 %) | averageFPS = 62.500
+  pre1450 r2 typography |   frameReady cadence (col 3): 125 intervals, mean 16.6 ms, median 16.6 ms, >17 ms: 38 (30.4 %) | averageFPS = 62.500
+  pre1450 r2 layout |   frameReady cadence (col 3): 126 intervals, mean 16.7 ms, median 16.4 ms, >17 ms: 49 (38.9 %) | averageFPS = 62.500
+=== round 2 arm main 15:25:01
+sha256 local 4845344f886738eeffd5735ef2ea245b93d8faf96a1e627362b40896a20d0fa5 device 4845344f886738eeffd5735ef2ea245b93d8faf96a1e627362b40896a20d0fa5
+  main r2 surfaces |   frameReady cadence (col 3): 125 intervals, mean 16.7 ms, median 16.7 ms, >17 ms: 51 (40.8 %) | averageFPS = 62.500
+  main r2 typography |   frameReady cadence (col 3): 126 intervals, mean 16.8 ms, median 16.8 ms, >17 ms: 41 (32.5 %) | averageFPS = 62.500
+  main r2 layout |   frameReady cadence (col 3): 126 intervals, mean 16.8 ms, median 16.7 ms, >17 ms: 34 (27.0 %) | averageFPS = 62.500
+=== round 2 arm pre1448 15:26:00
+sha256 local 238a04fa60298634bc0904e2670aaeae23f9bf28f02b56ee054364a5accaaf0d device 238a04fa60298634bc0904e2670aaeae23f9bf28f02b56ee054364a5accaaf0d
+  pre1448 r2 surfaces |   frameReady cadence (col 3): 125 intervals, mean 16.7 ms, median 16.7 ms, >17 ms: 52 (41.6 %) | averageFPS = 62.500
+  pre1448 r2 typography |   frameReady cadence (col 3): 126 intervals, mean 16.7 ms, median 16.3 ms, >17 ms: 42 (33.3 %) | averageFPS = 62.500
+  pre1448 r2 layout |   frameReady cadence (col 3): 125 intervals, mean 16.7 ms, median 16.5 ms, >17 ms: 35 (28.0 %) | averageFPS = 62.493
+=== round 3 arm main 15:26:59
+sha256 local 4845344f886738eeffd5735ef2ea245b93d8faf96a1e627362b40896a20d0fa5 device 4845344f886738eeffd5735ef2ea245b93d8faf96a1e627362b40896a20d0fa5
+  main r3 surfaces |   frameReady cadence (col 3): 126 intervals, mean 16.7 ms, median 16.7 ms, >17 ms: 47 (37.3 %) | averageFPS = 62.500
+  main r3 typography |   frameReady cadence (col 3): 125 intervals, mean 16.7 ms, median 16.7 ms, >17 ms: 40 (32.0 %) | averageFPS = 62.500
+  main r3 layout |   frameReady cadence (col 3): 125 intervals, mean 16.8 ms, median 16.7 ms, >17 ms: 32 (25.6 %) | averageFPS = 62.500
+=== round 3 arm pre1448 15:27:57
+sha256 local 238a04fa60298634bc0904e2670aaeae23f9bf28f02b56ee054364a5accaaf0d device 238a04fa60298634bc0904e2670aaeae23f9bf28f02b56ee054364a5accaaf0d
+  pre1448 r3 surfaces |   frameReady cadence (col 3): 126 intervals, mean 16.7 ms, median 16.8 ms, >17 ms: 52 (41.3 %) | averageFPS = 62.500
+  pre1448 r3 typography |   frameReady cadence (col 3): 125 intervals, mean 16.6 ms, median 16.4 ms, >17 ms: 43 (34.4 %) | averageFPS = 62.500
+  pre1448 r3 layout |   frameReady cadence (col 3): 126 intervals, mean 16.7 ms, median 16.5 ms, >17 ms: 40 (31.7 %) | averageFPS = 62.500
+=== round 3 arm pre1450 15:28:56
+sha256 local 7a304d86eebc929b724a041fd4b3afe1963b320f87b20827a5dc227c0971695c device 7a304d86eebc929b724a041fd4b3afe1963b320f87b20827a5dc227c0971695c
+  pre1450 r3 surfaces |   frameReady cadence (col 3): 125 intervals, mean 16.7 ms, median 16.7 ms, >17 ms: 19 (15.2 %) | averageFPS = 62.500
+  pre1450 r3 typography |   frameReady cadence (col 3): 125 intervals, mean 16.8 ms, median 16.7 ms, >17 ms: 35 (28.0 %) | averageFPS = 62.500
+  pre1450 r3 layout |   frameReady cadence (col 3): 126 intervals, mean 16.6 ms, median 16.3 ms, >17 ms: 45 (35.7 %) | averageFPS = 62.500
+=== done 15:29:54

@@ -1,0 +1,9 @@
+[showcase] entries: 6 (3 scene(s), 3 document(s))
+[showcase] drawable: 2340x1080 px, document framing 400
+[showcase] graphics: Vulkan, Adreno (TM) 620, Vulkan 1.1.0 [512.490.0 (0x801ea000)]
+[showcase] drew scene surfaces: 75 instance(s), rung RawBuffer, refused shadows: not drawn — this painter emits no shadow instance. backdrop blurs: not drawn, and not fixable by adding a pass — a backdrop reads what the painter itself composited, and this painter's target also holds the engine's scene. image fills: not drawn — no texture is uploaded from the payload. baked vector nodes: not drawn — their outline is a coverage field rather than the parametric rounded box shaded here. render-target groups: not composited — a translucent group's overlapping children are drawn twice. 9 rect(s) affected, first at index 2. The document asked for these and this painter did not draw them.
+[showcase] frame cost — scene surfaces at 2340x1080 over 240 frames — tick 0.12 ms, draw mean 0.24 p50 0.22 p95 0.29 max 3.39 ms (2767.3 fps if unpaced)
+[showcase] drew scene typography: 386 instance(s), rung RawBuffer
+[showcase] frame cost — scene typography at 2340x1080 over 240 frames — tick 0.13 ms, draw mean 0.34 p50 0.36 p95 0.42 max 0.55 ms (2148.1 fps if unpaced)
+[showcase] drew scene layout: 56 instance(s), rung RawBuffer
+[showcase] frame cost — scene layout at 2340x1080 over 240 frames — tick 0.04 ms, draw mean 0.18 p50 0.19 p95 0.24 max 0.28 ms (4660.0 fps if unpaced)

@@ -1,0 +1,16 @@
+docs/archive/2026-12-23-v021-canvas-comparison/table-1451/c2/rest/layout-painter/sf-latency.txt: 127 frame rows
+  frameReady cadence (col 3): 126 intervals, mean 16.8 ms, median 16.7 ms, >17 ms: 38 (30.2 %)
+     -4 ms:   1
+     -3 ms:   1
+     14 ms:   1
+     15 ms:   3
+     16 ms:  41
+     17 ms:  67
+     18 ms:   7
+     19 ms:   2
+     35 ms:   1
+     36 ms:   1
+     37 ms:   1
+  present cadence (col 2): 126 intervals, mean 16.7 ms, median 16.7 ms, >17 ms: 0 (0.0 %)
+     16 ms:   2
+     17 ms: 124

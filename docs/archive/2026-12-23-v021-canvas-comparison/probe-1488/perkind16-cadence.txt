@@ -1,0 +1,10 @@
+A solid mean 28.7 ms, median 28.7
+A linear mean 43.9 ms, median 43.9
+A radial mean 44.2 ms, median 44.2
+A stroke mean 38.2 ms, median 38.2
+A glyph mean 32.5 ms, median 32.5
+B solid mean 28.7 ms, median 28.7
+B linear mean 43.9 ms, median 43.9
+B radial mean 44.2 ms, median 44.2
+B stroke mean 38.2 ms, median 38.2
+B glyph mean 32.5 ms, median 32.5

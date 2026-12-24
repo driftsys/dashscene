@@ -323,11 +323,13 @@ Checked against `crates/dashscene-core/src/arena.rs`,
       both the built-in GPU renderer and the Unity renderer draw only the parts
       still visible. Counted without a device, that removes about 12 %, 9 % and
       45 % of the area the built-in GPU renderer's element quads shade on the
-      three showcase scenes (`crates/dashscene-gpu/tests/shaded_area.rs`).
-      Whether the pass shortens the frame on a device has not been measured, on
-      either renderer; issue #1488 tracks that reading. An element is always
-      drawn whole when its shadow, blur, or stroke centred on or outside its
-      edge reaches past that edge, when it has a vector shape, and when it is
+      three showcase scenes (`crates/dashscene-gpu/tests/shaded_area.rs`). What
+      the pass saves on a device is not known for either renderer. The Unity
+      renderer was read before and after it on a Pixel 5 on 2026-10-11, and held
+      60 frames per second both times, which hides the difference; the built-in
+      GPU renderer was not read before and after. An element is always drawn
+      whole when its shadow, blur, or stroke centred on or outside its edge
+      reaches past that edge, when it has a vector shape, and when it is
       rotated. An opaque element also never cuts an element beneath it when a
       backdrop-blur element lies between the two.
 - [ ] **Tuned against the target device** — **the first measurements were taken
@@ -346,8 +348,12 @@ Checked against `crates/dashscene-core/src/arena.rs`,
       criterion is that the tests still pass. Since 2026-09-04 one budget
       exists, for the Pixel 5 at one extent
       (`docs/decisions/the-gpu-frame-on-the-target-device-is-budgeted.md`), and
-      the two GPU stories it carries, #1412 and #1413, are on v0.21; the v1 hold
-      stands for the rest.
+      the two GPU stories it carries are on v0.21: #1412, which was dropped as
+      not planned, and #1413, which is open. The v1 hold stands for the rest.
+      **The Unity renderer meets that budget** — one scene, on one phone, at 60
+      frames per second — since 2026-10-11. It does not meet the second bar set
+      for it, a comparison with Unity's own user-interface system; see the Unity
+      renderer in section 9.
 
 ## 6. The design file format
 
@@ -698,9 +704,18 @@ Checked against `crates/dashpaint/src/lib.rs`, `crates/dashscene-skia/src/`,
       place a node rather than ink of the right colour. The epic's own
       definition of done has a second half that this does not close: issue
       #828's portable conformance suite says the painter drew the RIGHT thing,
-      and `just unity-conformance` is that suite's machinery, run over
-      synthetic probes rather than over a painted frame. No device has run
-      either of them.
+      and `just unity-conformance` is that suite's machinery, run over synthetic probes rather than over a painted frame. No device has run either of them.
+
+      **What it costs beside Unity's own user-interface system was measured on
+      2026-12-23**, on one phone (a Pixel 5), with the three showcase scenes
+      drawn both ways in the same player
+      (`docs/design/android-toolchain.md`). Both hold 60 frames per second on
+      every scene. This renderer takes 3.1 to 5.1 times the graphics processor
+      time, where the requirement is no more than the same; story #1504 is the
+      work on that. It takes less processor time per frame on five of the six
+      readings, and slightly more on one, the `layout` scene when nothing moves.
+      The second processor requirement, on the main thread alone, could not be
+      measured with the instrument as it is; issue #1505 carries that, and the `layout` reading.
 - [ ] **Browsers without WebGPU** — WebGPU is the newer browser graphics
       standard the lean renderer needs. A browser lacking it is told so and
       draws nothing. Supporting the older standard is a redesign, and a v1

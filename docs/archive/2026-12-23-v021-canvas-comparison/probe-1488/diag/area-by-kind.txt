@@ -1,0 +1,75 @@
+warning: struct `Expected` is never constructed
+   --> crates/dashscene-gpu/tests/diag_area.rs:101:8
+    |
+101 | struct Expected {
+    |        ^^^^^^^^
+    |
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: constant `EXPECTED` is never used
+   --> crates/dashscene-gpu/tests/diag_area.rs:162:7
+    |
+162 | const EXPECTED: &[Expected] = &[
+    |       ^^^^^^^^
+
+warning: constant `TOLERANCE` is never used
+   --> crates/dashscene-gpu/tests/diag_area.rs:193:7
+    |
+193 | const TOLERANCE: f64 = 0.0001;
+    |       ^^^^^^^^^
+
+warning: struct `Measured` is never constructed
+   --> crates/dashscene-gpu/tests/diag_area.rs:255:8
+    |
+255 | struct Measured {
+    |        ^^^^^^^^
+
+warning: function `measure` is never used
+   --> crates/dashscene-gpu/tests/diag_area.rs:266:4
+    |
+266 | fn measure(scene: &showcase::Showcase) -> Measured {
+    |    ^^^^^^^
+
+warning: function `drift` is never used
+   --> crates/dashscene-gpu/tests/diag_area.rs:305:4
+    |
+305 | fn drift(scene: &str, what: &str, measured: f64, expected: f64) -> Option<String> {
+    |    ^^^^^
+
+warning: `dashscene-gpu` (test "diag_area") generated 6 warnings
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.50s
+     Running tests/diag_area.rs (target/debug/deps/diag_area-1781619b28b6f23d)
+
+running 1 test
+surfaces: 97 instances
+  kind 0 square false clipped false masked false layer 0: 2, 0.6965 Mpx
+  kind 1 square false clipped false masked false layer 0: 1, 0.0650 Mpx
+  kind 2 square false clipped false masked false layer 0: 1, 0.2038 Mpx
+  kind 3 square false clipped false masked false layer 0: 11, 0.7316 Mpx
+  kind 3 square false clipped false masked false layer 1: 3, 0.1093 Mpx
+  kind 4 square false clipped false masked false layer 0: 1, 0.3030 Mpx
+  kind 4 square true clipped false masked false layer 0: 35, 2.0478 Mpx
+  kind 4 square true clipped false masked true layer 0: 1, 0.0286 Mpx
+  kind 4 square true clipped true masked false layer 0: 4, 0.2070 Mpx
+  kind 5 square false clipped false masked false layer 0: 3, 0.1951 Mpx
+  kind 5 square true clipped false masked false layer 0: 1, 0.0392 Mpx
+  kind 6 square false clipped false masked false layer 0: 3, 0.5719 Mpx
+  kind 6 square true clipped false masked false layer 0: 2, 0.1413 Mpx
+  kind 7 square false clipped false masked false layer 0: 29, 0.0252 Mpx
+typography: 393 instances
+  kind 3 square false clipped false masked false layer 0: 8, 0.4767 Mpx
+  kind 3 square true clipped false masked false layer 0: 10, 2.2499 Mpx
+  kind 7 square false clipped false masked false layer 0: 318, 0.1709 Mpx
+  kind 7 square false clipped true masked false layer 0: 57, 0.0348 Mpx
+layout: 91 instances
+  kind 3 square false clipped false masked false layer 0: 75, 2.1620 Mpx
+  kind 3 square true clipped false masked false layer 0: 15, 0.8196 Mpx
+  kind 6 square false clipped false masked false layer 0: 1, 0.0164 Mpx
+test diag_by_kind ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.53s
+
+
+real	0m1.215s
+user	0m0.202s
+sys	0m0.099s

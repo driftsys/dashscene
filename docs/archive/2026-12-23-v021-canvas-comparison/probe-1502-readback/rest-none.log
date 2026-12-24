@@ -1,0 +1,27 @@
+# 2026-12-23 18:46:19 apk sha256 6df63833476d2730911f81c21db758c130dc5bae74bb3523667a2c993c6c9e0b (device == local); args: -renderer none -pulse 0
+         1704116977.196 10115 10133 W Unity   : [showcase] thread cost counters this player cannot record: Render Thread, Canvas.SendWillRenderCanvases, Canvas.BuildBatch, GC Allocated In Frame
+         1704116977.230 10115 10133 I Unity   : [showcase] entries: 6 (3 scene(s), 3 document(s))
+         1704116977.231 10115 10133 I Unity   : [showcase] drawable: 2340x1080 px, document framing 400
+         1704116977.232 10115 10133 I Unity   : [showcase] graphics: Vulkan, Adreno (TM) 620, Vulkan 1.1.0 [512.490.0 (0x801ea000)]
+         1704116977.268 10115 10133 W Unity   : [showcase] thread cost counters this player cannot record: Render Thread, Canvas.SendWillRenderCanvases, Canvas.BuildBatch, GC Allocated In Frame
+         1704116977.269 10115 10133 I Unity   : [showcase] pulse: off
+         1704116977.270 10115 10133 I Unity   : [showcase] entries: 6 (3 scene(s), 3 document(s))
+         1704116977.270 10115 10133 I Unity   : [showcase] renderer: none
+         1704116977.270 10115 10133 I Unity   : [showcase] graphics: Vulkan, Adreno (TM) 620
+         1704116977.282 10115 10133 I Unity   : [showcase] drew scene surfaces: the empty floor
+         1704116981.349 10115 10133 I Unity   : [showcase] gpu time — scene surfaces at 2340x1080 over 236 frames — gpu mean 0.84 p50 0.69 p95 2.21 max 3.53 ms, unread 4
+         1704116985.346 10115 10133 I Unity   : [showcase] gpu time — scene surfaces at 2340x1080 over 240 frames — gpu mean 0.69 p50 0.68 p95 0.72 max 0.76 ms, unread 0
+         1704116989.344 10115 10133 I Unity   : [showcase] gpu time — scene surfaces at 2340x1080 over 240 frames — gpu mean 0.69 p50 0.70 p95 0.71 max 0.74 ms, unread 0
+         1704116993.343 10115 10133 I Unity   : [showcase] gpu time — scene surfaces at 2340x1080 over 240 frames — gpu mean 0.69 p50 0.68 p95 0.72 max 0.73 ms, unread 0
+         1704116996.823 10115 10133 I Unity   : [showcase] drew scene typography: the empty floor
+         1704117000.811 10115 10133 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 240 frames — gpu mean 0.68 p50 0.67 p95 0.71 max 0.75 ms, unread 0
+         1704117004.806 10115 10133 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 240 frames — gpu mean 0.69 p50 0.69 p95 0.72 max 0.74 ms, unread 0
+         1704117008.804 10115 10133 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 239 frames — gpu mean 0.69 p50 0.69 p95 0.71 max 0.74 ms, unread 1
+         1704117012.803 10115 10133 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 240 frames — gpu mean 0.69 p50 0.68 p95 0.71 max 0.75 ms, unread 0
+         1704117016.801 10115 10133 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 237 frames — gpu mean 0.69 p50 0.68 p95 0.71 max 0.74 ms, unread 3
+         1704117018.950 10115 10133 I Unity   : [showcase] drew scene layout: the empty floor
+         1704117022.932 10115 10133 I Unity   : [showcase] gpu time — scene layout at 2340x1080 over 240 frames — gpu mean 0.68 p50 0.67 p95 0.71 max 0.72 ms, unread 0
+         1704117026.930 10115 10133 I Unity   : [showcase] gpu time — scene layout at 2340x1080 over 239 frames — gpu mean 0.69 p50 0.69 p95 0.72 max 0.74 ms, unread 1
+         1704117030.929 10115 10133 I Unity   : [showcase] gpu time — scene layout at 2340x1080 over 239 frames — gpu mean 0.69 p50 0.68 p95 0.71 max 0.74 ms, unread 1
+         1704117034.928 10115 10133 I Unity   : [showcase] gpu time — scene layout at 2340x1080 over 239 frames — gpu mean 0.69 p50 0.69 p95 0.71 max 0.75 ms, unread 1
+         1704117038.926 10115 10133 I Unity   : [showcase] gpu time — scene layout at 2340x1080 over 239 frames — gpu mean 0.69 p50 0.68 p95 0.72 max 0.75 ms, unread 1

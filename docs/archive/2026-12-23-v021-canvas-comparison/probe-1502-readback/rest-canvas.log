@@ -1,0 +1,27 @@
+# 2026-12-23 18:45:10 apk sha256 6df63833476d2730911f81c21db758c130dc5bae74bb3523667a2c993c6c9e0b (device == local); args: -renderer canvas -pulse 0
+         1704116907.143  9961  9979 W Unity   : [showcase] thread cost counters this player cannot record: Render Thread, Canvas.SendWillRenderCanvases, Canvas.BuildBatch, GC Allocated In Frame
+         1704116907.172  9961  9979 I Unity   : [showcase] entries: 6 (3 scene(s), 3 document(s))
+         1704116907.172  9961  9979 I Unity   : [showcase] drawable: 2340x1080 px, document framing 400
+         1704116907.174  9961  9979 I Unity   : [showcase] graphics: Vulkan, Adreno (TM) 620, Vulkan 1.1.0 [512.490.0 (0x801ea000)]
+         1704116907.210  9961  9979 W Unity   : [showcase] thread cost counters this player cannot record: Render Thread, Canvas.SendWillRenderCanvases, Canvas.BuildBatch, GC Allocated In Frame
+         1704116907.211  9961  9979 I Unity   : [showcase] pulse: off
+         1704116907.212  9961  9979 I Unity   : [showcase] entries: 6 (3 scene(s), 3 document(s))
+         1704116907.212  9961  9979 I Unity   : [showcase] renderer: canvas
+         1704116907.213  9961  9979 I Unity   : [showcase] graphics: Vulkan, Adreno (TM) 620
+         1704116907.528  9961  9979 I Unity   : [showcase] drew scene surfaces: 33 element(s) through the canvas, 12 sprite(s), 0 isolated, 0 run(s) without text, refused shadows: not drawn — this painter emits no shadow instance. backdrop blurs: not drawn, and not fixable by adding a pass — a backdrop reads what the painter itself composited, and this painter's target also holds the engine's scene. image fills: not drawn — no texture is uploaded from the payload. baked vector nodes: not drawn — their outline is a coverage field rather than the parametric rounded box shaded here. render-target groups: not composited — a translucent group's overlapping children are drawn twice. 9 rect(s) affected, first at index 2. The document asked for these and this painter did not draw them.
+         1704116911.681  9961  9979 I Unity   : [showcase] gpu time — scene surfaces at 2340x1080 over 235 frames — gpu mean 2.33 p50 2.20 p95 3.89 max 6.20 ms, unread 5
+         1704116915.679  9961  9979 I Unity   : [showcase] gpu time — scene surfaces at 2340x1080 over 240 frames — gpu mean 2.20 p50 2.20 p95 2.23 max 2.24 ms, unread 0
+         1704116919.677  9961  9979 I Unity   : [showcase] gpu time — scene surfaces at 2340x1080 over 240 frames — gpu mean 2.19 p50 2.20 p95 2.22 max 2.26 ms, unread 0
+         1704116923.675  9961  9979 I Unity   : [showcase] gpu time — scene surfaces at 2340x1080 over 240 frames — gpu mean 2.19 p50 2.20 p95 2.23 max 2.28 ms, unread 0
+         1704116927.083  9961  9979 I Unity   : [showcase] drew scene typography: 16 element(s) through the canvas, 3 sprite(s), 0 isolated, 0 run(s) without text
+         1704116931.083  9961  9979 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 236 frames — gpu mean 1.89 p50 1.63 p95 1.68 max 62.87 ms, unread 4
+         1704116935.081  9961  9979 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 235 frames — gpu mean 1.65 p50 1.64 p95 1.68 max 1.73 ms, unread 5
+         1704116939.079  9961  9979 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 236 frames — gpu mean 1.65 p50 1.65 p95 1.68 max 1.71 ms, unread 4
+         1704116943.077  9961  9979 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 220 frames — gpu mean 1.64 p50 1.64 p95 1.68 max 1.75 ms, unread 20
+         1704116947.076  9961  9979 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 233 frames — gpu mean 1.65 p50 1.65 p95 1.69 max 1.73 ms, unread 7
+         1704116949.332  9961  9979 I Unity   : [showcase] drew scene layout: 30 element(s) through the canvas, 5 sprite(s), 0 isolated, 0 run(s) without text
+         1704116953.291  9961  9979 I Unity   : [showcase] gpu time — scene layout at 2340x1080 over 239 frames — gpu mean 2.26 p50 2.16 p95 2.20 max 25.37 ms, unread 1
+         1704116957.290  9961  9979 I Unity   : [showcase] gpu time — scene layout at 2340x1080 over 238 frames — gpu mean 2.18 p50 2.18 p95 2.21 max 2.26 ms, unread 2
+         1704116961.287  9961  9979 I Unity   : [showcase] gpu time — scene layout at 2340x1080 over 238 frames — gpu mean 2.18 p50 2.18 p95 2.21 max 2.25 ms, unread 2
+         1704116965.286  9961  9979 I Unity   : [showcase] gpu time — scene layout at 2340x1080 over 239 frames — gpu mean 2.18 p50 2.17 p95 2.21 max 2.23 ms, unread 1
+         1704116969.284  9961  9979 I Unity   : [showcase] gpu time — scene layout at 2340x1080 over 240 frames — gpu mean 2.18 p50 2.18 p95 2.21 max 2.24 ms, unread 0

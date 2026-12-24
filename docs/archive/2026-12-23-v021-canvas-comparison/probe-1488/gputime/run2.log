@@ -1,0 +1,10 @@
+[showcase] drawable: 1080x2340 px, document framing 400
+[showcase] drew scene surfaces: 58 instance(s | want painter got painter | gpu means 12.52 16.67 12.52 16.66 12.52 
+[showcase] drew scene surfaces: 33 element(s) | want canvas got canvas | gpu means 2.94 16.66 2.94 16.68 2.94 
+[showcase] drew scene surfaces: the empty flo | want none got none | gpu means 1.20 16.65 1.20 16.67 1.20 
+[showcase] drew scene typography: 393 instanc | want painter got painter | gpu means 11.75 16.66 11.75 16.66 11.75 
+[showcase] drew scene typography: 16 element( | want canvas got canvas | gpu means 2.38 16.67 2.38 16.67 2.38 
+[showcase] drew scene typography: the empty f | want none got none | gpu means 1.21 16.67 1.20 16.66 1.21 
+[showcase] drew scene layout: 93 instance(s), | want painter got painter | gpu means 11.31 16.68 11.31 16.67 11.31 
+[showcase] drew scene layout: 30 element(s) t | want canvas got canvas | gpu means 3.68 16.66 3.68 16.68 3.68 
+[showcase] drew scene layout: the empty floor | want none got none | gpu means 1.20 16.67 1.20 16.67 1.20 

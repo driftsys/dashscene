@@ -473,6 +473,11 @@ no batch head, so a dirty range is one `SetData` call, where the stream-major
 batch buffer takes at least five. On an overlay painter `LastUpload` reports
 this upload.
 
+**That buffer is read in the vertex stage, which not every OpenGL ES 3.x device
+allows.** The Pixel 5 reports `SystemInfo.maxComputeBufferInputsVertex` as
+524288 under Vulkan (2026-10-11). No GLES device has been read, and the painter
+makes no capability check for it; issue #1492 carries that.
+
 **The shading takes a procedural variant.** `UnlitOverlay.shader` and
 `Text.shader` declare `#pragma multi_compile_local _ DASHSCENE_PROCEDURAL`, and
 the painter enables that keyword through a `LocalKeyword` on the overlay class
@@ -799,8 +804,11 @@ than of this painter.
 command per visible instance with one sorting key each, which is the shape "Two
 draw paths" above now describes for the lit classes alone. The figures below
 were taken on that shape, on the overlay painter the showcase builds, which
-draws on the ordered pass since. Its reading after the change is owed on issue
-#1488.
+draws on the ordered pass since. The Pixel 5 was read before and after the
+change on 2026-10-11, and presents all three scenes at the panel rate in both,
+so that reading bounds the change and does not measure it
+(`android-toolchain.md`, "The panel rate is reached, and what stories #1448 and
+#1450 cost").
 
 **What that shape costs against R-T4, and what the figure does not cover.** On
 the showcase typography scene the command count rose from 11 to 381 per view,

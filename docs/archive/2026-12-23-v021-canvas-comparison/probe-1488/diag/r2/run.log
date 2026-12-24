@@ -1,0 +1,50 @@
+== const hash-ok 8fa8e79ace03 20:29:00
+   [showcase] pulse: off | [showcase] entries: 11 (3 scene(s), 8 document(s)) | [showcase] drawable: 2340x1080 px, document framing 400
+   temp temperature:249
+   wm Physical size: 1080x2340  rot 1
+r2|const|painter|RR1|0.994|0.97|1.01|13 win|zero 0/793|diag RR1: 1 instance(s), rung RawBuffer
+r2|const|painter|G1|1.000|1.00|1.00|13 win|zero 0/793|diag G1: 1 instance(s), rung RawBuffer
+r2|const|painter|A6|2.552|2.54|2.56|13 win|zero 1/793|diag A6: 6 instance(s), rung RawBuffer
+r2|const|painter|A1|0.980|0.87|1.02|13 win|zero 1/792|diag A1: 1 instance(s), rung RawBuffer
+r2|const|painter|S1|1.014|1.00|1.02|13 win|zero 3/793|diag S1: 1 instance(s), rung RawBuffer
+r2|const|painter|layout|1.499|1.49|1.51|13 win|zero 3/793|scene layout: 91 instance(s), rung RawBuffer
+r2|const|painter|typography|1.503|1.49|1.51|13 win|zero 3/791|scene typography: 393 instance(s), rung RawBuffer
+r2|const|painter|surfaces|1.779|1.77|1.79|13 win|zero 1/791|scene surfaces: 88 instance(s), rung RawBuffer, refused shadows: not drawn — this painter 
+== main hash-ok 0e7f64382adc 20:32:27
+   [showcase] pulse: off | [showcase] entries: 11 (3 scene(s), 8 document(s)) | [showcase] drawable: 2340x1080 px, document framing 400
+   temp temperature:255
+   wm Physical size: 1080x2340  rot 1
+r2|main|painter|RR1|3.231|3.17|3.25|13 win|zero 0/789|diag RR1: 1 instance(s), rung RawBuffer
+r2|main|canvas|RR1|1.008|0.91|1.05|13 win|zero 0/789|diag RR1: 2 element(s) through the canvas, 1 sprite(s), 0 isolated, 0 run(s) without text
+r2|main|none|RR1|0.700|0.68|0.72|13 win|zero 0/790|diag RR1: the empty floor
+r2|main|painter|G1|4.615|4.61|4.62|13 win|zero 0/793|diag G1: 1 instance(s), rung RawBuffer
+r2|main|canvas|G1|1.121|1.11|1.13|13 win|zero 5/792|diag G1: 2 element(s) through the canvas, 0 sprite(s), 0 isolated, 0 run(s) without text
+r2|main|none|G1|0.694|0.69|0.70|13 win|zero 0/793|diag G1: the empty floor
+r2|main|painter|N400|0.779|0.77|0.79|13 win|zero 8/793|diag N400: 400 instance(s), rung RawBuffer
+r2|main|canvas|N400|0.853|0.83|0.86|13 win|zero 0/792|diag N400: 401 element(s) through the canvas, 1 sprite(s), 0 isolated, 0 run(s) without te
+r2|main|none|N400|0.691|0.69|0.70|13 win|zero 0/789|diag N400: the empty floor
+r2|main|painter|A6|13.598|13.44|13.79|13 win|zero 0/791|diag A6: 6 instance(s), rung RawBuffer
+r2|main|canvas|A6|2.583|2.56|2.60|13 win|zero 0/789|diag A6: 7 element(s) through the canvas, 1 sprite(s), 0 isolated, 0 run(s) without text
+r2|main|none|A6|0.696|0.69|0.71|13 win|zero 0/792|diag A6: the empty floor
+r2|main|painter|A1|3.115|3.10|3.13|13 win|zero 0/792|diag A1: 1 instance(s), rung RawBuffer
+r2|main|canvas|A1|1.038|1.00|1.05|13 win|zero 0/792|diag A1: 2 element(s) through the canvas, 1 sprite(s), 0 isolated, 0 run(s) without text
+r2|main|none|A1|0.694|0.69|0.70|13 win|zero 0/792|diag A1: the empty floor
+r2|main|painter|S1|3.110|3.10|3.12|13 win|zero 0/792|diag S1: 1 instance(s), rung RawBuffer
+r2|main|canvas|S1|1.005|0.90|1.04|13 win|zero 0/792|diag S1: 2 element(s) through the canvas, 1 sprite(s), 0 isolated, 0 run(s) without text
+r2|main|none|S1|0.696|0.69|0.71|13 win|zero 0/791|diag S1: the empty floor
+r2|main|painter|E1|0.709|0.68|0.72|13 win|zero 0/791|diag E1: 1 instance(s), rung RawBuffer
+r2|main|canvas|E1|0.722|0.70|0.73|13 win|zero 0/791|diag E1: 2 element(s) through the canvas, 1 sprite(s), 0 isolated, 0 run(s) without text
+r2|main|none|E1|0.695|0.69|0.70|13 win|zero 0/789|diag E1: the empty floor
+r2|main|painter|E0|0.696|0.69|0.70|13 win|zero 0/789|diag E0: 0 instance(s), rung RawBuffer
+r2|main|canvas|E0|0.696|0.69|0.70|13 win|zero 0/793|diag E0: 1 element(s) through the canvas, 0 sprite(s), 0 isolated, 0 run(s) without text
+r2|main|none|E0|0.698|0.69|0.70|13 win|zero 0/793|diag E0: the empty floor
+r2|main|painter|layout|6.895|6.75|6.92|13 win|zero 0/792|scene layout: 91 instance(s), rung RawBuffer
+r2|main|canvas|layout|2.188|2.15|2.20|13 win|zero 10/793|scene layout: 30 element(s) through the canvas, 5 sprite(s), 0 isolated, 0 run(s) without 
+r2|main|none|layout|0.692|0.69|0.70|13 win|zero 3/792|scene layout: the empty floor
+r2|main|painter|typography|7.502|7.45|7.52|13 win|zero 0/792|scene typography: 393 instance(s), rung RawBuffer
+r2|main|canvas|typography|1.617|1.57|1.63|13 win|zero 0/792|scene typography: 16 element(s) through the canvas, 3 sprite(s), 0 isolated, 0 run(s) with
+r2|main|none|typography|0.698|0.69|0.70|13 win|zero 0/792|scene typography: the empty floor
+r2|main|painter|surfaces|11.072|11.05|11.10|13 win|zero 0/791|scene surfaces: 88 instance(s), rung RawBuffer, refused shadows: not drawn — this painter 
+r2|main|canvas|surfaces|2.179|2.01|2.24|13 win|zero 22/791|scene surfaces: 33 element(s) through the canvas, 12 sprite(s), 0 isolated, 0 run(s) witho
+r2|main|none|surfaces|0.696|0.68|0.71|14 win|zero 0/854|scene surfaces: the empty floor
+== done 20:44:27

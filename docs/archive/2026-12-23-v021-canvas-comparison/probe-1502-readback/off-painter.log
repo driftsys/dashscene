@@ -1,0 +1,20 @@
+# 2026-12-23 18:47:23 apk sha256 6df63833476d2730911f81c21db758c130dc5bae74bb3523667a2c993c6c9e0b (device == local); args: -renderer painter -pulse 0 -no-gpu-time
+         1704117046.570 10265 10283 W Unity   : [showcase] thread cost counters this player cannot record: Render Thread, Canvas.SendWillRenderCanvases, Canvas.BuildBatch, GC Allocated In Frame
+         1704117046.599 10265 10283 I Unity   : [showcase] entries: 6 (3 scene(s), 3 document(s))
+         1704117046.600 10265 10283 I Unity   : [showcase] drawable: 2340x1080 px, document framing 400
+         1704117046.601 10265 10283 I Unity   : [showcase] graphics: Vulkan, Adreno (TM) 620, Vulkan 1.1.0 [512.490.0 (0x801ea000)]
+         1704117046.635 10265 10283 W Unity   : [showcase] thread cost counters this player cannot record: Render Thread, Canvas.SendWillRenderCanvases, Canvas.BuildBatch, GC Allocated In Frame
+         1704117046.635 10265 10283 W Unity   : [showcase] gpu time disarmed: -no-gpu-time
+         1704117046.636 10265 10283 I Unity   : [showcase] pulse: off
+         1704117046.637 10265 10283 I Unity   : [showcase] entries: 6 (3 scene(s), 3 document(s))
+         1704117046.637 10265 10283 I Unity   : [showcase] renderer: painter
+         1704117046.637 10265 10283 I Unity   : [showcase] graphics: Vulkan, Adreno (TM) 620
+         1704117046.677 10265 10283 W Unity   : [dashscene] shadows: not drawn — this painter emits no shadow instance.
+         1704117046.677 10265 10283 W Unity   : [dashscene] backdrop blurs: not drawn, and not fixable by adding a pass — a backdrop reads what the painter itself composited, and this painter's target also holds the engine's scene.
+         1704117046.677 10265 10283 W Unity   : [dashscene] image fills: not drawn — no texture is uploaded from the payload.
+         1704117046.677 10265 10283 W Unity   : [dashscene] baked vector nodes: not drawn — their outline is a coverage field rather than the parametric rounded box shaded here.
+         1704117046.677 10265 10283 W Unity   : [dashscene] render-target groups: not composited — a translucent group's overlapping children are drawn twice.
+         1704117046.677 10265 10283 W Unity   : [dashscene] 9 rect(s) affected, first at index 2. The document asked for these and this painter did not draw them.
+         1704117046.684 10265 10283 I Unity   : [showcase] drew scene surfaces: 88 instance(s), rung RawBuffer, refused shadows: not drawn — this painter emits no shadow instance. backdrop blurs: not drawn, and not fixable by adding a pass — a backdrop reads what the painter itself composited, and this painter's target also holds the engine's scene. image fills: not drawn — no texture is uploaded from the payload. baked vector nodes: not drawn — their outline is a coverage field rather than the parametric rounded box shaded here. render-target groups: not composited — a translucent group's overlapping children are drawn twice. 9 rect(s) affected, first at index 2. The document asked for these and this painter did not draw them.
+         1704117064.229 10265 10283 I Unity   : [showcase] drew scene typography: 393 instance(s), rung RawBuffer
+         1704117084.634 10265 10283 I Unity   : [showcase] drew scene layout: 91 instance(s), rung RawBuffer

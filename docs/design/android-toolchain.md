@@ -658,10 +658,9 @@ and the second is reported as its own line below.
 `after` is its head. Both were built and pushed before either was run, so no
 device state moved between the two readings.
 
-**The sweep required the gradient fast path, and only it.** The rule
-`docs/decisions/the-unity-painter-is-measured-against-a-faithful-canvas.md`
-states is that the kinds above **twice** the solid rate are the ones the fast
-paths must move. Before: linear **2.35x** solid and radial **2.41x** — both
+**The sweep required the gradient fast path, and only it.** The rule, from the
+"Done when" list of issue #1413, is that a kind above **twice** the solid rate
+gets a fast path. Before: linear **2.35x** solid and radial **2.41x** — both
 above it. Stroke at **0.90x** and glyphs at **1.02x** were not, and neither was
 given a fast path. After, the two gradient kinds sit at **1.30x** and **1.31x**.
 
@@ -669,7 +668,7 @@ given a fast path. After, the two gradient kinds sit at **1.30x** and **1.31x**.
 moving.** Stroke goes 0.90x to 1.35x and glyphs 1.02x to 1.50x while their
 absolute cost is flat to within 2.3 %. Read the `ns/px` columns, not the ratios,
 for whether a kind got faster; the ratio column answers a different question,
-which is the one the record's rule is phrased in.
+which is the one that rule is phrased in.
 
 **What the solid row's 33 % is, and what this sweep cannot separate.** The solid
 scene reaches two of this story's three mechanisms at once: the plain-fill early
@@ -687,6 +686,35 @@ before the blend, so a stroke enters the fragment stage 2,000,000 times and
 finishes far fewer. That is why the sweep holds the **shaded quad area**
 constant rather than the inked area: quad area is what the fragment stage is
 entered for, and it is the term a fill-rate model is written over.
+
+#### The Unity painter's own sweep (2026-10-11)
+
+The sweep above is the lean painter's. This one is the Unity painter's, on the
+same device over Vulkan, from a scratch player at `f20339b` with five probe
+documents added as showcase entries; the patch is archived and was not
+committed. Each document draws 32 overlapping tiles of one kind, 16.0 Mpx of
+shaded quad area, at alpha 0.9 so that the occlusion pass cuts nothing. The
+glyph document's quads total 15.03 Mpx. A first build at 2 Mpx presented every
+kind at the panel rate and so ranked nothing. Two launches, A and B, read by
+`gpu-capture.sh` with `DS_GPU_WINDOW=10`:
+
+| kind   | `frameReady` mean ms, A / B | averageFPS, A / B |   Mpx | ms per Mpx | x solid |
+| ------ | --------------------------- | ----------------- | ----: | ---------: | ------: |
+| solid  | 28.7 / 28.7                 | 35.43 / 35.43     |  16.0 |       1.79 |    1.00 |
+| linear | 43.9 / 43.9                 | 22.85 / 22.89     |  16.0 |       2.74 |    1.53 |
+| radial | 44.2 / 44.2                 | 22.69 / 22.70     |  16.0 |       2.76 |    1.54 |
+| stroke | 38.2 / 38.2                 | 26.40 / 26.31     |  16.0 |       2.39 |    1.33 |
+| glyph  | 32.5 / 32.5                 | 31.14 / 31.14     | 15.03 |       2.16 |    1.21 |
+
+`ms per Mpx` is the whole frame over the shaded area, so it includes the clear
+and the readout text, which are the same on every row. **No kind is above twice
+the solid rate**, so the rule the lean sweep was read against requires no
+further fast path here. That rule compares kinds with each other: it does not
+say that the solid rate itself is low, and "The Unity painter beside a faithful
+Canvas" below shows that it is not. No ratio is taken between the two sweeps,
+because they are different harnesses. Raw:
+`docs/archive/2026-12-23-v021-canvas-comparison/probe-1488/perkind16-A/`,
+`perkind16-B/` and `perkind/`.
 
 ### The attach, and what it does and does not say
 
@@ -1270,18 +1298,51 @@ reproduces the shelf-patch readings: `surfaces` at 32.4 fps and a frame every 31
 ms; `typography` at 49.9 by the tool, between the two shelf readings — 50.2 by
 the tool on 2026-09-03 and 42.4 by frames per window on 2026-09-04 — with the 17
 and 33 ms mix; `layout` at the panel's rate, where the `frameReady` cadence is
-the pace and says only that the frame fits in it. The `surfaces` row is the
-before-number story #1412 is read against. Two further `surfaces` windows, taken
-after one and two `DPAD_RIGHT` presses, read 32.45 each with the same cadence (2
-at 30 ms, 91 at 31 and 33 at 32; 88 at 31 and 38 at 32): on this sample
-`DPAD_RIGHT` is `KeyCode.RightArrow`, which drives the showing scene's signal,
-and `KeyCode.PageDown` — `adb shell input keyevent 93` — is what walks the
-entries and reached the other two rows. Against D1's "met when": `surfaces` and
-`typography` are not met, `layout` is. The dumps and the player log with its
-`drew` lines are under
+the pace and says only that the frame fits in it. The `surfaces` row was taken
+as the before-number for story #1412, which was later dropped as not planned;
+the reading of 2026-10-11 below is the one it is compared with. Two further
+`surfaces` windows, taken after one and two `DPAD_RIGHT` presses, read 32.45
+each with the same cadence (2 at 30 ms, 91 at 31 and 33 at 32; 88 at 31 and 38
+at 32): on this sample `DPAD_RIGHT` is `KeyCode.RightArrow`, which drives the
+showing scene's signal, and `KeyCode.PageDown` — `adb shell input keyevent 93` —
+is what walks the entries and reached the other two rows. Against D1's "met
+when": `surfaces` and `typography` are not met, `layout` is. The dumps and the
+player log with its `drew` lines are under
 `driftsys/dashscene-v021-lanes/probe-1412/2026-09-05-pacing-19de616/`, and the
 script that derives both cadence histograms from a latency dump,
 `latency-cadence.py`, one directory above.
+
+#### The panel rate is reached, and what stories #1448 and #1450 cost (2026-10-11)
+
+**All three scenes present at the panel rate at 2340x1080.** Three builds were
+read in three interleaved rounds, with the scripted pulse of 2.5 s running:
+before story #1448 (`db70ad2`), before story #1450 (`d6d6d15`), and `main` after
+both (`cecd608`). All 27 readings give `averageFPS` 62.500 (one gives 62.493)
+and a `frameReady` mean of 16.63 to 16.84 ms. `surfaces` was at 32.4 fps and
+31.2 ms on 2026-09-05, at `19de616`. It was already at the panel rate before
+either of these two stories, so what moved it landed between `19de616` and
+`db70ad2`: stories #1445, #1446 and #1449 did, and their shares were not
+separated.
+
+**This reading cannot say what the two stories saved.** At the panel rate the
+pacer bounds the cadence. It would have shown a regression past one frame, and
+there was none. The saving of story #1450 is therefore known only as the area
+counted without a device, 0.743 Mpx on `surfaces`.
+
+**What story #1450 costs on the CPU** is the difference in `tick` plus `draw`
+per drawn frame between the last two builds: +0.09 ms on `surfaces`, +0.05 on
+`typography` and +0.13 on `layout`. An idle frame does not run the pass.
+
+**The depth-tested core does reject covered pixels on this device, and costs
+more than it saves.** A build of PR #1466's head whose core pass returned
+constant magenta showed every core interior magenta on all three scenes, so the
+blended pass behind it was rejected. The time that the cores added on
+2026-09-05, `surfaces` from 31.2 to 56.9 ms, is therefore the core pass itself.
+Whether that is its own shading or a depth test applied after shading was not
+separated. The owner ruled on 2026-10-11 that story #1450's pass stays and the
+cores do not go in. Raw:
+`docs/archive/2026-12-23-v021-canvas-comparison/probe-1488/before-after/` and
+`magenta/`, read in `RESULTS.md` sections 1 and 2.
 
 #### The per-command term (2026-09-06)
 
@@ -1483,8 +1544,158 @@ under `probe-1406/`.
 on the `DashsceneShowcase` member named above.
 
 **This reading is not among story #1447's own "Done when" bullets.** It was
-attempted here because this session held the device and D1's CPU criterion has
-no Canvas reading at all; what it produced instead is the defect above.
+attempted here because this session held the device and D1's CPU criterion had
+no Canvas reading at all; what it produced instead is the defect above. The
+reading was taken on 2026-12-23: "The Unity painter beside a faithful Canvas"
+below.
+
+### The Unity painter beside a faithful Canvas (2026-12-23)
+
+    status  taken 2026-12-23 on the same Pixel 5 (Android 14, Adreno 620,
+            Vulkan, rung `RawBuffer`), from one APK built by
+            `just unity-demo-android 6000.3.23f1 build` at `e64fdd0`,
+            `BuildOptions.None`, its hash equal to the installed file before
+            and after every round. Story #1451. Every reading at 2340x1080,
+            reached by `DS_DISPLAY=rotate`, in the 60 Hz mode. Three
+            interleaved rounds, a dwell of 25 s per entry instead of the
+            script's 20, thermal status 0 at every launch. The archive is
+            `docs/archive/2026-12-23-v021-canvas-comparison/table-1451/`, and
+            each dump path below is relative to it; `README.md` there holds the
+            commands.
+
+This is the comparison that D1 of
+[`../decisions/the-unity-painter-is-measured-against-a-faithful-canvas.md`](../decisions/the-unity-painter-is-measured-against-a-faithful-canvas.md)
+asks for. That record holds the verdicts and the rulings; this section holds the
+readings. In short: **the painter's GPU time is 3.1 to 5.1 times the Canvas's on
+every row, and its process CPU per presented frame is lower on five rows of
+six.**
+
+`rest` is `-pulse 0`. `transition` is `-pulse 0.5`: a period shorter than the
+spring's settle of about 1.5 s, so a spring stays in flight. In every transition
+launch the painter and the Canvas drew 240 frames in each counted window. The
+floor is `-renderer none`, which draws no frame, so
+`measure/android/unity-frame-cost.sh` takes it with `-pulse 0` only: the floor
+rows marked `transition` are a second floor reading at rest, launched beside the
+transition runs.
+
+**What `surfaces` leaves out**, which D2 rule 6 asks each reading to name. In
+every painter and Canvas launch of `r1` to `r3` the `drew` line of the painter
+and of the Canvas gives the same refusal, **9 rects affected**: shadows,
+backdrop blurs, image fills and baked vector nodes are not drawn, and
+render-target groups are not composited. The painter draws 88 instances of that
+scene and the Canvas 33 elements. The `drew` lines of `typography` and `layout`
+name no refusal.
+
+**GPU time**, `gpuFrameTime` in milliseconds. A round's mean leaves out the
+first window of the entry and averages the five after it. `unread` is the share
+of frames in those windows with no reading, per round:
+
+| scene        | state      | renderer | GPU mean | r1 / r2 / r3             | unread %          | `frameReady` mean per take | dumps                                                                     |
+| ------------ | ---------- | -------- | -------: | ------------------------ | ----------------- | -------------------------- | ------------------------------------------------------------------------- |
+| `surfaces`   | rest       | painter  |   11.093 | 11.100 / 11.074 / 11.104 | 0.0 / 0.0 / 0.0   | 16.80 / 16.64 / 16.68      | `r{1,2,3}/rest-painter/`, `c{1,2,3}/rest/surfaces-painter/`               |
+| `surfaces`   | rest       | Canvas   |    2.183 | 2.176 / 2.190 / 2.182    | 0.0 / 0.0 / 0.0   | 16.67 / 16.66 / 16.67      | `r{1,2,3}/rest-canvas/`, `c{1,2,3}/rest/surfaces-canvas/`                 |
+| `surfaces`   | rest       | floor    |    0.689 | 0.688 / 0.690 / 0.688    | 0.6 / 0.3 / 0.3   | 16.66 / 16.66 / 16.67      | `r{1,2,3}/rest-none/`, `c{1,2,3}/rest/surfaces-none/`                     |
+| `surfaces`   | transition | painter  |   10.917 | 10.922 / 10.916 / 10.912 | 0.0 / 0.0 / 0.0   | 16.80 / 16.64 / 16.68      | `r{1,2,3}/transition-painter/`, `c{1,2,3}/transition/surfaces-painter/`   |
+| `surfaces`   | transition | Canvas   |    2.163 | 2.168 / 2.164 / 2.158    | 0.0 / 0.0 / 0.0   | 16.66 / 16.67 / 16.67      | `r{1,2,3}/transition-canvas/`, `c{1,2,3}/transition/surfaces-canvas/`     |
+| `surfaces`   | transition | floor    |    0.690 | 0.688 / 0.692 / 0.690    | 0.8 / 0.4 / 0.9   | 16.67 / 16.67 / 16.67      | `r{1,2,3}/transition-none/`, `c{1,2,3}/transition/surfaces-none/`         |
+| `typography` | rest       | painter  |    7.472 | 7.480 / 7.482 / 7.454    | 0.0 / 0.0 / 0.0   | 16.65 / 16.67 / 16.67      | `r{1,2,3}/rest-painter/`, `c{1,2,3}/rest/typography-painter/`             |
+| `typography` | rest       | Canvas   |    1.623 | 1.630 / 1.630 / 1.610    | 3.3 / 5.5 / 3.5   | 16.66 / 16.67 / 16.67      | `r{1,2,3}/rest-canvas/`, `c{1,2,3}/rest/typography-canvas/`               |
+| `typography` | rest       | floor    |    0.690 | 0.690 / 0.690 / 0.690    | 1.2 / 0.8 / 0.7   | 16.67 / 16.67 / 16.67      | `r{1,2,3}/rest-none/`, `c{1,2,3}/rest/typography-none/`                   |
+| `typography` | transition | painter  |    7.512 | 7.522 / 7.520 / 7.494    | 0.0 / 0.0 / 0.0   | 16.65 / 16.64 / 16.80      | `r{1,2,3}/transition-painter/`, `c{1,2,3}/transition/typography-painter/` |
+| `typography` | transition | Canvas   |    1.651 | 1.660 / 1.662 / 1.632    | 8.9 / 13.3 / 15.9 | 16.67 / 16.67 / 16.67      | `r{1,2,3}/transition-canvas/`, `c{1,2,3}/transition/typography-canvas/`   |
+| `typography` | transition | floor    |    0.691 | 0.690 / 0.692 / 0.690    | 0.5 / 0.2 / 0.4   | 16.67 / 16.67 / 16.64      | `r{1,2,3}/transition-none/`, `c{1,2,3}/transition/typography-none/`       |
+| `layout`     | rest       | painter  |    6.900 | 6.900 / 6.900 / 6.900    | 0.0 / 0.0 / 0.0   | 16.67 / 16.83 / 16.82      | `r{1,2,3}/rest-painter/`, `c{1,2,3}/rest/layout-painter/`                 |
+| `layout`     | rest       | Canvas   |    2.177 | 2.174 / 2.176 / 2.182    | 2.1 / 2.9 / 2.1   | 16.66 / 16.67 / 16.67      | `r{1,2,3}/rest-canvas/`, `c{1,2,3}/rest/layout-canvas/`                   |
+| `layout`     | rest       | floor    |    0.689 | 0.688 / 0.690 / 0.690    | 0.8 / 0.6 / 0.5   | 16.67 / 16.67 / 16.67      | `r{1,2,3}/rest-none/`, `c{1,2,3}/rest/layout-none/`                       |
+| `layout`     | transition | painter  |    6.852 | 6.852 / 6.854 / 6.850    | 0.0 / 0.0 / 0.0   | 16.82 / 16.81 / 16.81      | `r{1,2,3}/transition-painter/`, `c{1,2,3}/transition/layout-painter/`     |
+| `layout`     | transition | Canvas   |    2.186 | 2.186 / 2.184 / 2.188    | 5.5 / 5.2 / 11.3  | 16.67 / 16.67 / 16.67      | `r{1,2,3}/transition-canvas/`, `c{1,2,3}/transition/layout-canvas/`       |
+| `layout`     | transition | floor    |    0.691 | 0.690 / 0.690 / 0.692    | 0.8 / 0.4 / 0.8   | 16.67 / 16.67 / 16.81      | `r{1,2,3}/transition-none/`, `c{1,2,3}/transition/layout-none/`           |
+
+**Every row is at the panel rate**, by the "Met when" test of D1 in
+[`../decisions/the-gpu-frame-on-the-target-device-is-budgeted.md`](../decisions/the-gpu-frame-on-the-target-device-is-budgeted.md),
+in all three takes: `averageFPS` 62.49 or 62.50, no dropped frame, and no
+presented interval of 18 ms or more among the 601 to 607 of each 10 s window.
+The histogram's buckets are whole milliseconds. Over the 54 captures, 12 have
+intervals in the 17 ms bucket: 14 in all, and at most 2 in one capture, where
+the test allows one in a hundred above 17 ms. So `gpuFrameTime` is the
+comparison on every row, and the `frameReady` cadence, between 16.64 and 16.83
+ms, is the pace and ranks nothing. The Unity painter meets that budget on
+`surfaces` with these readings.
+
+Where the painter's GPU time goes is a separate diagnosis of the same day:
+[`../technotes/unity-painter-gpu-cost.md`](../technotes/unity-painter-gpu-cost.md).
+It is the fragment shader's own work, at about 1.96 ms per shaded megapixel of
+solid fill against 0.26 for the Canvas.
+
+Unread frames are mostly the Canvas's, up to 15.9 % on `typography` in a
+transition. The painter's rows have none. The cause is not known.
+
+**Process CPU per presented frame**, in milliseconds, from `unity-cpu.md` of the
+same `r1` to `r3` launches. No window dropped a frame:
+
+| scene        | state      | renderer | CPU per frame | r1 / r2 / r3       | % of one core | presented          |
+| ------------ | ---------- | -------- | ------------: | ------------------ | ------------- | ------------------ |
+| `surfaces`   | rest       | painter  |          6.21 | 6.28 / 6.16 / 6.18 | 38 / 37 / 37  | 1505 / 1505 / 1507 |
+| `surfaces`   | rest       | Canvas   |          7.16 | 7.08 / 7.19 / 7.21 | 43 / 43 / 43  | 1505 / 1506 / 1512 |
+| `surfaces`   | rest       | floor    |          6.47 | 6.51 / 6.46 / 6.44 | 39 / 39 / 39  | 1507 / 1508 / 1506 |
+| `surfaces`   | transition | painter  |          6.76 | 6.71 / 6.80 / 6.78 | 40 / 41 / 41  | 1506 / 1507 / 1506 |
+| `surfaces`   | transition | Canvas   |          8.50 | 8.52 / 8.46 / 8.53 | 51 / 51 / 51  | 1507 / 1507 / 1508 |
+| `surfaces`   | transition | floor    |          6.47 | 6.46 / 6.50 / 6.44 | 39 / 39 / 39  | 1508 / 1506 / 1504 |
+| `typography` | rest       | painter  |          7.02 | 6.99 / 7.08 / 6.98 | 42 / 43 / 42  | 1507 / 1510 / 1509 |
+| `typography` | rest       | Canvas   |          7.07 | 7.12 / 7.01 / 7.07 | 43 / 42 / 43  | 1508 / 1508 / 1510 |
+| `typography` | rest       | floor    |          6.44 | 6.30 / 6.67 / 6.34 | 38 / 38 / 38  | 1510 / 1443 / 1509 |
+| `typography` | transition | painter  |          7.71 | 7.72 / 7.75 / 7.66 | 46 / 47 / 46  | 1507 / 1507 / 1513 |
+| `typography` | transition | Canvas   |          8.17 | 8.32 / 8.22 / 7.98 | 50 / 50 / 48  | 1508 / 1509 / 1506 |
+| `typography` | transition | floor    |          6.37 | 6.33 / 6.41 / 6.37 | 38 / 39 / 38  | 1511 / 1510 / 1509 |
+| `layout`     | rest       | painter  |          6.83 | 6.82 / 6.84 / 6.82 | 41 / 41 / 41  | 1507 / 1508 / 1507 |
+| `layout`     | rest       | Canvas   |          6.74 | 6.68 / 6.75 / 6.79 | 40 / 41 / 41  | 1510 / 1508 / 1510 |
+| `layout`     | rest       | floor    |          6.36 | 6.36 / 6.39 / 6.32 | 38 / 38 / 38  | 1511 / 1511 / 1511 |
+| `layout`     | transition | painter  |          7.33 | 7.32 / 7.37 / 7.29 | 44 / 44 / 44  | 1508 / 1508 / 1509 |
+| `layout`     | transition | Canvas   |          7.86 | 7.92 / 7.88 / 7.78 | 48 / 48 / 47  | 1510 / 1511 / 1509 |
+| `layout`     | transition | floor    |          6.36 | 6.38 / 6.37 / 6.34 | 38 / 38 / 38  | 1510 / 1508 / 1510 |
+
+On `surfaces` at rest the painter is below the floor in every round, so the
+floor is not a lower bound for this quantity. One floor window, `typography` at
+rest in round 2, presented 1443 frames where the others presented about 1508; it
+raises that cell to 6.67. Neither is explained. No thread was pinned: in all 54
+captures under `c1/` to `c3/`, `UnityMain` and the render thread were on core 6
+or 7, but those are other launches than the ones the CPU figures come from, and
+no core frequency was read.
+
+**The main-thread time ranks nothing.** `unity-threads.md` counts drawn frames
+only, so no renderer has a line at rest and the floor has none at all. In a
+transition both renderers read a mean of 16.65 to 16.66 ms on every scene and
+round, because the counter is wall time and includes the wait for the pacer.
+Issue #1505 carries the instrument.
+
+**The painter's launches log an engine error that the Canvas's do not**:
+`Local keyword DS_HAS_STROKES doesn't exist in the shader`, three times for each
+load of a showcase scene, outside the counted windows. `Text.shader` does not
+declare that keyword, and `BrgPainter.Declares` constructs a `LocalKeyword` to
+ask whether a shader does.
+
+#### The lean painter's row (issue #1347)
+
+Taken the same evening after the Unity rounds, from `demo-android` built in
+release at the same commit, at 2340x1080, by `measure/android/frame-capture.sh`:
+three samples of 240 drawn frames per scene, two passes. Milliseconds:
+
+| scene        | tick      | paint | submit mean, pass 1   | submit mean, pass 2   | % of one core | `averageFPS`  | dumps                   |
+| ------------ | --------- | ----- | --------------------- | --------------------- | ------------- | ------------- | ----------------------- |
+| `surfaces`   | 0.29-0.30 | 0.04  | 35.97 / 36.23 / 36.03 | 35.97 / 36.13 / 36.03 | 9-11          | 13.97 / 13.92 | `lean{1,2}/surfaces/`   |
+| `typography` | 0.41-0.44 | 0.10  | 3.85 / 3.39 / 3.45    | 3.76 / 3.20 / 3.37    | 14-18         | 35.13 / 35.13 | `lean{1,2}/typography/` |
+| `layout`     | 0.26-0.28 | 0.02  | 3.57 / 2.89 / 3.25    | 3.75 / 3.10 / 3.18    | 9-12          | 36.66 / 36.88 | `lean{1,2}/layout/`     |
+
+**No column here is comparable with a column of the Unity tables.** `submit` is
+defined in `demo-android/src/timing.rs`: the upload, the encode, the submit and
+the swapchain, including the wait for it. Added to `paint` it is what
+`demo/src/shell.rs` reports as `present`. It is neither `gpuFrameTime` nor
+process CPU per presented frame. The lean host pulses its scene every 2.5 s and
+skips the frames that change nothing, so its `averageFPS` includes idle gaps.
+And on `surfaces` it draws the shadows, the backdrop blur, the image fills and
+the baked vector nodes that the Unity painter refuses, 9 rects by that painter's
+own `drew` line. The first sample of each pass includes pipeline warm-up, with
+maxima of 89 to 138 ms.
 
 ### The thread-time line, and the URP floor (2026-09-05)
 
@@ -1593,8 +1804,18 @@ again on the device by the table above, and `GC Allocated In Frame` on the
 device too since story #1447's development player read it. `Render Thread` and
 `Canvas.SendWillRenderCanvases` are not, and neither host here can confirm them:
 
-- `Canvas.SendWillRenderCanvases` needs a player that draws a Canvas, which is
-  story #1444's;
+- `Canvas.SendWillRenderCanvases` was stated here as needing a player that draws
+  a Canvas. **A player that draws one still logged the counter as one it cannot
+  record** (2026-12-23), with `Canvas.BuildBatch` beside it: the
+  `BuildOptions.None` player under `-renderer canvas`. `DashsceneCanvasBaseline`
+  creates the recorders before it creates any Canvas, and that line is logged at
+  launch. The invalid state lasted after the Canvas drew: `DashsceneThreadCost`
+  asks each marker's `Valid` again on every drawn frame, and the `canvas ms`
+  column is a dash in all 48 windows of the transition runs of `r1` to `r3`
+  under `-renderer canvas`. The column needs both markers, so the dashes show
+  that at least one of the two stayed invalid, not that both did. A recorder
+  started after a Canvas draws was not tried, and neither was a
+  `BuildOptions.Development` player that draws one on the device;
 - `Render Thread` was stated here as needing a player that is not `-batchmode`
   **and** is not built with `BuildOptions.None`, on the grounds that the demo
   player was the first and the render gate the second and neither was both.
@@ -1693,11 +1914,11 @@ ruling that the GPU comparison is taken rotated, are in D1 of
 
 Since story #1451, `unity/demo/DemoBuild.cs` builds every Unity demo player for
 Android with frame timing statistics enabled
-(`PlayerSettings.enableFrameTimingStats`). That player's rows already in this
-file were taken without the setting. Unity documents that `FrameTimingManager`
-is always active in a development player, so it was active for story #1447's
-rows, which are the `BuildOptions.Development` ones, and not for the others,
-which are `BuildOptions.None`.
+(`PlayerSettings.enableFrameTimingStats`). That player's rows in this file dated
+before 2026-12-23 were taken without the setting. Unity documents that
+`FrameTimingManager` is always active in a development player, so it was active
+for story #1447's rows, which are the `BuildOptions.Development` ones, and not
+for the others, which are `BuildOptions.None`.
 
 `measure/android/unity-frame-table-test.sh` holds the parser to a committed
 capture cut out of this run, and `just harness-tests` runs it. It found a defect
@@ -1726,9 +1947,8 @@ The compositor window runs from a `-clear` to a `-dump`, and is longer than the
 marker window by about three `adb shell` round trips: it opens before
 `keyevent 93` and the start marker, so its first frames still show the previous
 entry, and it closes at the `-dump` after the end marker. That difference is not
-measured. This is the instrument, not yet the comparison D1 asks for: story
-#1451 is what reads this criterion against the Canvas painter and closes epic
-#1441.
+measured. This is the instrument. The comparison D1 asks for is story #1451's,
+in "The Unity painter beside a faithful Canvas" above.
 
 **The window covers the entry's dwell**, one compositor clear-and-dump per entry
 per sweep rather than one per sweep, and is longer than the dwell by the round
