@@ -1,0 +1,30 @@
+== launch none hash 355b30c1aec9 22:18:06 temp temperature: 203 rot 1 Physical size: 1080x2340
+2|scene layout|none|0.690|0.690|0.690|4|unread 0/960|-|p50 0.70 0.69 0.70 0.70|scene layout: the empty floor
+2|scene layout|canvas|2.160|2.160|2.160|4|unread 0/960|-|p50 2.16 2.16 2.16 2.16|scene layout: 30 element(s) through the canvas, 5 sprite(s),
+2|scene layout|xc2|1.520|1.520|1.520|4|unread 10/960|3:KIND+LEAN:NOCLIP+SOLID+STROKE|p50 1.52 1.52 1.52 1.52|scene layout: 91 instance(s), rung RawBuffer
+2|scene layout|xc|1.520|1.520|1.520|4|unread 5/960|3:KIND+LEAN:NOCLIP+SOLID+STROKE|p50 1.52 1.52 1.52 1.52|scene layout: 91 instance(s), rung RawBuffer
+2|scene layout|ec|3.107|3.100|3.110|4|unread 0/960|3:KIND:NOCLIP+SOLID+STROKE|p50 3.11 3.11 3.11 3.11|scene layout: 91 instance(s), rung RawBuffer
+2|scene layout|de|1.492|1.460|1.520|4|unread 4/960|3:KIND+LEAN:NOCLIP+SOLID+STROKE|p50 1.50 1.50 1.52 1.52|scene layout: 91 instance(s), rung RawBuffer
+2|scene layout|e|3.120|3.120|3.120|4|unread 6/960|3:KIND:NOCLIP+SOLID+STROKE|p50 3.12 3.12 3.12 3.12|scene layout: 91 instance(s), rung RawBuffer
+2|scene layout|a|3.732|3.730|3.740|4|unread 0/960|1::NOCLIP|p50 3.73 3.74 3.73 3.74|scene layout: 91 instance(s), rung RawBuffer
+== done 22:21:02 temperature: 204
+== launch none hash 355b30c1aec9 22:21:16 temp temperature: 204 rot 1 Physical size: 1080x2340
+2|scene surfaces|none|0.690|0.690|0.690|4|unread 2/960|-|p50 0.69 0.69 0.69 0.70|scene surfaces: the empty floor
+2|scene surfaces|canvas|2.192|2.190|2.200|4|unread 0/960|-|p50 2.19 2.19 2.20 2.19|scene surfaces: 33 element(s) through the canvas, 12 sprite(
+2|scene surfaces|xc2|3.350|3.350|3.350|4|unread 0/960|18:KIND+LEAN:GRADIENT+LOOP+NOCLIP+SOLID+STROKE+TEXT|p50 3.35 3.35 3.35 3.35|scene surfaces: 88 instance(s), rung RawBuffer, refused shad
+2|scene surfaces|xc|3.140|3.140|3.140|4|unread 93/960|18:KIND+LEAN:CLIP1+GRADIENT+NOCLIP+SOLID+STROKE+TEXT|p50 3.14 3.15 3.15 3.14|scene surfaces: 88 instance(s), rung RawBuffer, refused shad
+2|scene surfaces|ec|4.828|4.730|4.860|4|unread 0/960|18:KIND:CLIP1+GRADIENT+NOCLIP+SOLID+STROKE+TEXT|p50 4.70 4.87 4.87 4.87|scene surfaces: 88 instance(s), rung RawBuffer, refused shad
+2|scene surfaces|de|4.310|4.310|4.310|4|unread 0/960|18:KIND+LEAN:GRADIENT+LOOP+SOLID+STROKE+TEXT|p50 4.31 4.31 4.31 4.31|scene surfaces: 88 instance(s), rung RawBuffer, refused shad
+2|scene surfaces|e|4.965|4.960|4.970|4|unread 32/960|18:KIND:GRADIENT+LOOP+SOLID+STROKE+TEXT|p50 4.97 4.96 4.97 4.97|scene surfaces: 88 instance(s), rung RawBuffer, refused shad
+2|scene surfaces|a|6.925|6.920|6.930|4|unread 0/960|4::LOOP|p50 6.93 6.93 6.93 6.92|scene surfaces: 88 instance(s), rung RawBuffer, refused shad
+== done 22:24:06 temperature: 206
+== launch none hash 355b30c1aec9 22:24:20 temp temperature: 206 rot 1 Physical size: 1080x2340
+2|scene typography|none|0.690|0.690|0.690|4|unread 1/960|-|p50 0.68 0.69 0.68 0.68|scene typography: the empty floor
+2|scene typography|canvas|1.613|1.610|1.620|4|unread 0/960|-|p50 1.61 1.61 1.61 1.62|scene typography: 16 element(s) through the canvas, 3 sprite
+2|scene typography|xc2|1.565|1.460|1.600|4|unread 8/960|12:KIND+LEAN:LOOP+NOCLIP+SOLID+TEXT|p50 1.60 1.60 1.43 1.60|scene typography: 393 instance(s), rung RawBuffer
+2|scene typography|xc|1.600|1.600|1.600|4|unread 9/960|12:KIND+LEAN:CLIP1+NOCLIP+SOLID+TEXT|p50 1.59 1.60 1.60 1.60|scene typography: 393 instance(s), rung RawBuffer
+2|scene typography|ec|2.600|2.600|2.600|4|unread 0/960|12:KIND:CLIP1+NOCLIP+SOLID+TEXT|p50 2.60 2.60 2.60 2.59|scene typography: 393 instance(s), rung RawBuffer
+2|scene typography|de|2.320|2.320|2.320|4|unread 0/960|11:KIND+LEAN:LOOP+SOLID+TEXT|p50 2.32 2.32 2.32 2.32|scene typography: 393 instance(s), rung RawBuffer
+2|scene typography|e|2.435|2.430|2.440|4|unread 8/960|11:KIND:LOOP+SOLID+TEXT|p50 2.43 2.43 2.43 2.43|scene typography: 393 instance(s), rung RawBuffer
+2|scene typography|a|3.005|3.000|3.010|4|unread 0/960|11::LOOP|p50 3.00 3.00 3.00 3.00|scene typography: 393 instance(s), rung RawBuffer
+== done 22:27:18 temperature: 206

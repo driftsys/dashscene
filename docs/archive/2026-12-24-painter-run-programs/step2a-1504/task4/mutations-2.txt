@@ -1,0 +1,7 @@
+## vertex-kind-variable | package-gate rc 100 ['fragment_reads the_varyings_carry_what_the_vertex_stage_computes']
+   unity-editor rc 1
+    [unity-editor] FAILED with 4 problem(s).
+    [unity-editor] UnlitOverlay.shader pass 0 GLES3x with DASHSCENE_PROCEDURAL + DS_HAS_CLIPS + DS_ONLY_SOLID: one path of the vertex stage loads 2 table row(s), not 1. A row of a kind the instance does not have can be past the end of its table.
+    [unity-editor] UnlitOverlay.shader pass 0 GLES3x with DASHSCENE_PROCEDURAL + DS_HAS_CLIPS + DS_ONLY_STROKE: the program reads [_DsPaints], which only another kind of paint needs.
+    [unity-editor] UnlitOverlay.shader pass 0 GLES3x with DASHSCENE_PROCEDURAL + DS_ONLY_SOLID: one path of the vertex stage loads 2 table row(s), not 1. A row of a kind the instance does not have can be past the end of its table.
+    [unity-editor] UnlitOverlay.shader pass 0 GLES3x with DASHSCENE_PROCEDURAL + DS_ONLY_STROKE: the program reads [_DsPaints], which only another kind of paint needs.

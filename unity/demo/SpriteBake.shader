@@ -47,7 +47,7 @@ Shader "Dashscene/Samples/SpriteBake"
         _DsBox("Box (half x, half y, size x, size y)", Vector) = (1, 1, 3, 3)
 
         // Rule 3's gradient bake. The handles are normalised to the node's box,
-        // which is what `DashsceneInstance.hlsl`'s `DsGradientColour` reads them
+        // which is what `DashsceneInstance.hlsl`'s `DsGradientHandles` reads them
         // as, so this pass works in unit space and needs no node extent.
         _DsHandles("Gradient (origin x, origin y, primary x, primary y)", Vector) = (0, 0, 1, 0)
         _DsFrame("Gradient (secondary x, secondary y, kind, stop count)", Vector) = (0, 1, 0, 0)
@@ -134,9 +134,9 @@ Shader "Dashscene/Samples/SpriteBake"
         }
 
         // Rule 3: a gradient fill, baked once at load. The colour is the
-        // generated `gradient_ramp` over the generated parameter, exactly as
-        // `DashsceneInstance.hlsl` computes it per fragment — the same
-        // arithmetic, evaluated once instead of every frame.
+        // generated `gradient_ramp` over the generated parameter.
+        // `DashsceneInstance.hlsl` computes the same parameter and samples the
+        // ramp from the baked strip instead (story #1449).
         //
         // **The alpha carries the box coverage as well as the ramp's**, so a
         // gradient on a rounded node keeps its corners. A team would reach for a

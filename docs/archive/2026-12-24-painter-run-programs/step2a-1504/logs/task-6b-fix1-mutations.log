@@ -1,0 +1,27 @@
+== last-box: the clip loop evaluates only the last box
+rc=1
+unity-render: clip: nested probe, kept, instance 18 at (780.0, 160.0) reads (0.000, 1.000, 1.000), expected (0.000, 1.000, 1.000), distance 0.000 (tolerance 0.016); undrawn 0.851
+unity-render: clip: nested inner box probe, cut, instance 18 at (875.0, 160.0) reads (0.000, 0.000, 1.000), expected (0.000, 0.000, 1.000), distance 0.000 (tolerance 0.016); undrawn 0.820
+unity-render: clip: nested outer box probe, cut, instance 18 at (780.0, 330.0) reads (0.000, 1.000, 1.000), expected (0.000, 0.000, 1.000), distance 1.000 (tolerance 0.016); undrawn 0.820
+unity-render: FAILURE: clip: nested outer box probe, cut: the point reads (0.000, 1.000, 1.000), not (0.000, 0.000, 1.000). The node drew outside a box that clips it.
+unity-render: FAIL with 1 problem(s)
+unity-render: FAILED (player exit 1).
+== first-box: the clip loop evaluates only the first box
+rc=1
+unity-render: clip: nested probe, kept, instance 18 at (780.0, 160.0) reads (0.000, 1.000, 1.000), expected (0.000, 1.000, 1.000), distance 0.000 (tolerance 0.016); undrawn 0.851
+unity-render: clip: nested inner box probe, cut, instance 18 at (875.0, 160.0) reads (0.000, 1.000, 1.000), expected (0.000, 0.000, 1.000), distance 1.000 (tolerance 0.016); undrawn 0.820
+unity-render: FAILURE: clip: nested inner box probe, cut: the point reads (0.000, 1.000, 1.000), not (0.000, 0.000, 1.000). The node drew outside a box that clips it.
+unity-render: clip: nested outer box probe, cut, instance 18 at (780.0, 330.0) reads (0.000, 0.000, 1.000), expected (0.000, 0.000, 1.000), distance 0.000 (tolerance 0.016); undrawn 0.820
+unity-render: FAIL with 1 problem(s)
+unity-render: FAILED (player exit 1).
+MUT DONE
+ M .claude/skills/project-gates/SKILL.md
+ M docs/design/unity-csharp-host.md
+ M docs/specification/07-embedding-and-distribution.md
+ M docs/wip/2026-12-24-painter-run-programs.md
+ M unity/com.driftsys.dashscene/CHANGELOG.md
+ M unity/com.driftsys.dashscene/Runtime/DrawRouting.cs
+ M unity/package-gate/tests/order_fixture.rs
+ M unity/render-gate/DashsceneRenderGate.cs
+ M unity/render-gate/clip.dsb
+ M unity/render-gate/clip.json

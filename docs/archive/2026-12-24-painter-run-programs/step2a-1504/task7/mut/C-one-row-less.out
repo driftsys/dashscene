@@ -1,0 +1,9 @@
+unity-conformance: evaluating docs/archive/2026-12-24-painter-run-programs/step2a-1504/task7/mut/table-one-row-less.json in 6000.3.23f1 (log: <worktrees>/v021-fragment-cost-2/target/unity-hlsl-conformance/editor.log)
+[unity-conformance] table: docs/archive/2026-12-24-painter-run-programs/step2a-1504/task7/mut/table-one-row-less.json
+[unity-conformance] hlsl: <worktrees>/v021-fragment-cost-2/unity/com.driftsys.dashscene/Runtime/Shaders/Sdf.hlsl
+[unity-conformance] stroke_band carries 8 probe(s) and this harness pins 9.
+[unity-conformance] the table carries 2578 probe(s) and this harness pins 2579.
+[unity-conformance] the table declares 2748 value(s) and this harness pins 2750.
+[unity-conformance] FAILED with 3 problem(s).
+unity-conformance: FAILED (exit 1). Full log: <worktrees>/v021-fragment-cost-2/target/unity-hlsl-conformance/editor.log
+error: recipe `unity-conformance` failed with exit code 1

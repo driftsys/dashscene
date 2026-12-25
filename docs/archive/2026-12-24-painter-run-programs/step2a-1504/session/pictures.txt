@@ -1,0 +1,94 @@
+## step 1 confirmation against the product arguments
+surfaces        23 px differ, largest 1 (23 by 1)
+   box x 223 2289 y 125 717  first [(683, 125, 1), (223, 131, 1), (2289, 131, 1), (2289, 132, 1), (2289, 133, 1), (223, 134, 1), (2289, 134, 1), (2289, 135, 1), (223, 137, 1), (2289, 162, 1), (2289, 163, 1), (2289, 164, 1)]
+typography      60 px differ, largest 2 (52 by 1, 8 by 2)
+   box x 69 1984 y 95 781  first [(69, 95, 2), (126, 98, 2), (243, 98, 1), (324, 98, 2), (69, 126, 2), (1029, 191, 1), (108, 196, 1), (235, 196, 1), (358, 196, 1), (417, 196, 1), (570, 196, 2), (608, 196, 2)]
+layout           3 px differ, largest 1 (3 by 1)
+   box x 1512 1776 y 75 300  first [(1776, 75, 1), (1658, 112, 1), (1512, 300, 1)]
+S1               0 px differ, largest 0
+RR1              0 px differ, largest 0
+G1               0 px differ, largest 0
+A6               0 px differ, largest 0
+exit 0
+## control: product arguments against a second launch of them
+surfaces         0 px differ, largest 0
+typography       0 px differ, largest 0
+layout           0 px differ, largest 0
+S1               0 px differ, largest 0
+RR1              0 px differ, largest 0
+G1               0 px differ, largest 0
+A6               0 px differ, largest 0
+K400             0 px differ, largest 0
+exit 0
+## product arguments against none-as-loop
+surfaces         0 px differ, largest 0
+typography       0 px differ, largest 0
+layout           0 px differ, largest 0
+S1               0 px differ, largest 0
+RR1              0 px differ, largest 0
+G1               0 px differ, largest 0
+A6               0 px differ, largest 0
+K400             0 px differ, largest 0
+exit 0
+## product arguments against onebox-as-loop
+surfaces         4 px differ, largest 1 (4 by 1)
+   box x 1191 1543 y 515 717  first [(1234, 515, 1), (1191, 563, 1), (1543, 706, 1), (1222, 717, 1)]
+typography       0 px differ, largest 0
+layout           0 px differ, largest 0
+S1               0 px differ, largest 0
+RR1              0 px differ, largest 0
+G1               0 px differ, largest 0
+A6               0 px differ, largest 0
+K400             0 px differ, largest 0
+exit 0
+## product arguments against bound0
+surfaces         4 px differ, largest 1 (4 by 1)
+   box x 1191 1543 y 515 717  first [(1234, 515, 1), (1191, 563, 1), (1543, 706, 1), (1222, 717, 1)]
+typography       0 px differ, largest 0
+layout           0 px differ, largest 0
+S1               0 px differ, largest 0
+RR1              0 px differ, largest 0
+G1               0 px differ, largest 0
+A6               0 px differ, largest 0
+K400             0 px differ, largest 0
+exit 0
+## K400, both cuts: -most-runs 0 against -most-runs 1000000
+K400             0 px differ, largest 0
+exit 0
+## edges.py on layout
+wide top     pixel   411 exact 0.304  picture 0.296..0.296  largest difference 0.008 over 1906 samples
+wide bottom  pixel   613 exact 0.296  picture 0.284..0.284  largest difference 0.012 over 1906 samples
+wide right   pixel  2268 exact 0.000  picture 0.000..0.000  largest difference 0.000 over 181 samples
+one  top     pixel   631 exact 0.704  picture 0.705..0.705  largest difference 0.001 over 616 samples
+one  bottom  pixel   832 exact 0.896  picture 0.899..0.899  largest difference 0.003 over 616 samples
+two  top     pixel   631 exact 0.704  picture 0.705..0.705  largest difference 0.001 over 196 samples
+two  bottom  pixel   703 exact 0.296  picture 0.295..0.295  largest difference 0.001 over 196 samples
+tall top     pixel   411 exact 0.304  picture 0.307..0.307  largest difference 0.003 over 232 samples
+tall bottom  pixel   832 exact 0.896  picture 0.889..0.889  largest difference 0.007 over 232 samples
+tall left    pixel    71 exact 0.000  picture 0.000..0.000  largest difference 0.000 over 401 samples
+0 of 10 edges above 0.015
+exit 0
+## positions, surfaces, step 1 against product: x y step1 product
+223 131 [192 181 234] [193 182 234]
+223 134 [192 181 234] [193 182 234]
+223 137 [192 181 234] [193 182 234]
+683 125 [215 205 241] [216 205 241]
+1191 563 [ 75 124 112] [ 74 123 112]
+1222 717 [49 79 77] [49 79 76]
+1234 515 [ 87 147 131] [ 87 146 130]
+1260 637 [108 175 202] [108 175 201]
+1543 706 [173 180  97] [172 180  96]
+1961 715 [109 170 224] [109 170 223]
+2042 544 [151 128  59] [152 129  59]
+2064 519 [20 22 32] [21 23 32]
+2095 502 [239 199  83] [240 200  83]
+2286 167 [125 185 236] [124 185 236]
+2289 131 [113 146 175] [113 146 176]
+2289 132 [113 146 175] [113 146 176]
+2289 133 [113 146 175] [113 146 176]
+2289 134 [113 146 175] [113 146 176]
+2289 135 [113 146 175] [113 146 176]
+2289 162 [113 146 175] [113 146 176]
+2289 163 [113 146 175] [113 146 176]
+2289 164 [113 146 175] [113 146 176]
+2289 165 [113 146 175] [113 146 176]

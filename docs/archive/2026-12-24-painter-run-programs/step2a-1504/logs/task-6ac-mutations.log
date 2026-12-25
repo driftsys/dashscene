@@ -1,0 +1,38 @@
+=== relative comparison dropped
+<worktrees>/v021-fragment-cost-2/unity/com.driftsys.dashscene/Runtime/DrawRouting.cs(428,21): error CS0162: Unreachable code detected [<worktrees>/v021-fragment-cost-2/unity/ffi-check/FfiCheck.csproj]
+=== factor 2^-24
+  FAIL  a clipped instance takes the clip loop when the edge width is small against its coordinates: coordinates near 100000, edge width 1: None, expected Loop; an edge width exactly on the limit: None, expected Loop; a distant left edge of the box: None, expected Loop; a distant top edge of the box: None, expected Loop; a distant right edge of the box: None, expected Loop; a distant bottom edge of the box: None, expected Loop; a distant edge of the second box: None, expected Loop; a pivot distant on the x axis: None, expected Loop; a pivot distant on the y axis: None, expected Loop; an occlusion piece whose rect turns about a distant pivot: None, expected Loop
+  FAIL  a glyph whose text node turns about a distant pivot takes the clip loop: got (-1, None, 0, 1), (0, None, 1, 2), expected (-1, None, 0, 1), (0, Loop, 1, 1), (0, None, 2, 1)
+ffi-check: 2 of 104 checks failed
+=== largest from the quad and the pivot alone
+  FAIL  a clipped instance takes the clip loop when the edge width is small against its coordinates: an edge width exactly on the limit: None, expected Loop; a distant left edge of the box: None, expected Loop; a distant top edge of the box: None, expected Loop; a distant right edge of the box: None, expected Loop; a distant bottom edge of the box: None, expected Loop; a distant edge of the second box: None, expected Loop
+ffi-check: 1 of 104 checks failed
+=== pivot left out of largest
+  FAIL  a clipped instance takes the clip loop when the edge width is small against its coordinates: a pivot distant on the x axis: None, expected Loop; a pivot distant on the y axis: None, expected Loop; a pivot with a NaN on the x axis: None, expected Loop; a pivot with a NaN on the y axis: None, expected Loop; an occlusion piece whose rect turns about a distant pivot: None, expected Loop; the input that the port found: None, expected Loop
+  FAIL  a glyph whose text node turns about a distant pivot takes the clip loop: got (-1, None, 0, 1), (0, None, 1, 2), expected (-1, None, 0, 1), (0, Loop, 1, 1), (0, None, 2, 1)
+ffi-check: 2 of 104 checks failed
+=== pivot of the first instance
+  FAIL  a clipped instance takes the clip loop when the edge width is small against its coordinates: coordinates near 1300, edge width 1: Loop, expected None; coordinates of 0 to 1, edge width 0.001: Loop, expected None; coordinates near 100000, edge width 2: Loop, expected None; an edge width one step above the limit: Loop, expected None; the input that the port found, with the pivot inside its quad: Loop, expected None
+  FAIL  a glyph whose text node turns about a distant pivot takes the clip loop: got (-1, None, 0, 1), (0, None, 1, 2), expected (-1, None, 0, 1), (0, Loop, 1, 1), (0, None, 2, 1)
+  FAIL  a NaN in any input of the clip test selects the clip loop: the piece before a word of it is a NaN takes the clip loop, and no clip box cuts it
+  FAIL  an instance that lies inside every clip box needs no clip loop: an instance well inside one box takes the clip loop, and no clip box cuts it
+  FAIL  the clip test keeps an instance clear of the squares of all four rounded corners: a quad at the top edge, between the squares takes the clip loop, and no clip box cuts it
+ffi-check: 5 of 104 checks failed
+=== at the limit allowed
+  FAIL  a clipped instance takes the clip loop when the edge width is small against its coordinates: an edge width exactly on the limit: None, expected Loop
+ffi-check: 1 of 104 checks failed
+=== form that a NaN passes
+  FAIL  a clipped instance takes the clip loop when the edge width is small against its coordinates: a pivot with a NaN on the x axis: None, expected Loop; a pivot with a NaN on the y axis: None, expected Loop
+ffi-check: 1 of 104 checks failed
+=== edge > 0 dropped
+ffi-check: 104 checks passed
+ffi-check: 110 checks passed
+=== quad left out of largest
+ffi-check: 104 checks passed
+ffi-check: 110 checks passed
+restored
+=== relative comparison dropped (compiles)
+  FAIL  a clipped instance takes the clip loop when the edge width is small against its coordinates: the smallest edge width above 0: None, expected Loop; coordinates near 1300, edge width 1e-5: None, expected Loop; coordinates near 100000, edge width 1: None, expected Loop; an edge width exactly on the limit: None, expected Loop; a distant left edge of the box: None, expected Loop; a distant top edge of the box: None, expected Loop; a distant right edge of the box: None, expected Loop; a distant bottom edge of the box: None, expected Loop; a distant edge of the second box: None, expected Loop; a pivot distant on the x axis: None, expected Loop; a pivot distant on the y axis: None, expected Loop; a pivot with a NaN on the x axis: None, expected Loop; a pivot with a NaN on the y axis: None, expected Loop; an occlusion piece whose rect turns about a distant pivot: None, expected Loop; the input that the port found: None, expected Loop
+  FAIL  a glyph whose text node turns about a distant pivot takes the clip loop: got (-1, None, 0, 1), (0, None, 1, 2), expected (-1, None, 0, 1), (0, Loop, 1, 1), (0, None, 2, 1)
+ffi-check: 2 of 104 checks failed
+restored

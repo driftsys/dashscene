@@ -1,0 +1,11 @@
+  stderr ───
+
+    thread 'the_ordered_fragment_stage_only_evaluates' (143188949) panicked at unity/package-gate/tests/fragment_reads.rs:533:5:
+    assertion `left == right` failed: unity/com.driftsys.dashscene/Runtime/Shaders/DashsceneInstance.hlsl's DsGradientT does not evaluate each parameterization's own part.
+      left: "float DsGradientT(uint shape, float2 at) { if (shape == DS_GRADIENT_RADIAL) { return gradient_radial_from_local(at); } if (shape == DS_GRADIENT_ANGULAR) { return gradient_angular_from_local(at); } if (shape == DS_GRADIENT_DIAMOND) { return gradient_diamond_from_local(at); } return gradient_linear_from_local(at);"
+     right: "float DsGradientT(uint shape, float2 at) { float t; [branch] if (shape == DS_GRADIENT_ANGULAR) { t = gradient_angular_from_local(at * step(DS_ANGULAR_SNAP, abs(at))); } else if (shape == DS_GRADIENT_RADIAL) { t = gradient_radial_from_local(at); } else if (shape == DS_GRADIENT_DIAMOND) { t = gradient_diamond_from_local(at); } else { t = gradient_linear_from_local(at); } return t;"
+    note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+--
+     Summary [   0.498s] 215 tests run: 214 passed, 1 failed, 0 skipped
+        FAIL [   0.014s] ( 80/215) package-gate::fragment_reads the_ordered_fragment_stage_only_evaluates
+error: test run failed

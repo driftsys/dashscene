@@ -279,6 +279,241 @@
       ]
     },
     {
+      "name": "rounded_box_sdf_clamped",
+      "signature": "rounded_box_sdf_clamped(p: vec2f, half_size: vec2f, radii: vec4f) -> f32",
+      "arguments": ["p", "half_size", "radii"],
+      "result": "f32",
+      "tolerance": 0.02,
+      "reference": "independent — the same outline sampling as rounded_box_sdf, over radii that are already clamped, which is what this function requires of its caller",
+      "probes": [
+        {
+          "args": [[0.0, 0.0], [50.0, 30.0], [10.0, 4.0, 16.0, 8.0]],
+          "expected": -30.0
+        },
+        {
+          "args": [[-47.5, -28.5], [50.0, 30.0], [10.0, 4.0, 16.0, 8.0]],
+          "expected": 1.3357844352722168
+        },
+        {
+          "args": [[47.5, -28.5], [50.0, 30.0], [10.0, 4.0, 16.0, 8.0]],
+          "expected": -1.0845240354537964
+        },
+        {
+          "args": [[47.5, 28.5], [50.0, 30.0], [10.0, 4.0, 16.0, 8.0]],
+          "expected": 3.811612844467163
+        },
+        {
+          "args": [[-47.5, 28.5], [50.0, 30.0], [10.0, 4.0, 16.0, 8.0]],
+          "expected": 0.514693558216095
+        },
+        {
+          "args": [[-60.0, -36.0], [50.0, 30.0], [10.0, 4.0, 16.0, 8.0]],
+          "expected": 15.612497329711914
+        },
+        {
+          "args": [[60.0, -36.0], [50.0, 30.0], [10.0, 4.0, 16.0, 8.0]],
+          "expected": 13.20465087890625
+        },
+        {
+          "args": [[60.0, 36.0], [50.0, 30.0], [10.0, 4.0, 16.0, 8.0]],
+          "expected": 18.058773040771484
+        },
+        {
+          "args": [[-60.0, 36.0], [50.0, 30.0], [10.0, 4.0, 16.0, 8.0]],
+          "expected": 14.803508758544922
+        },
+        {
+          "args": [
+            [0.0, 0.0],
+            [50.0, 30.0],
+            [
+              30.000001907348633,
+              30.000001907348633,
+              30.000001907348633,
+              30.000001907348633
+            ]
+          ],
+          "expected": -30.0
+        },
+        {
+          "args": [
+            [-47.5, -28.5],
+            [50.0, 30.0],
+            [
+              30.000001907348633,
+              30.000001907348633,
+              30.000001907348633,
+              30.000001907348633
+            ]
+          ],
+          "expected": 9.604294776916504
+        },
+        {
+          "args": [
+            [47.5, -28.5],
+            [50.0, 30.0],
+            [
+              30.000001907348633,
+              30.000001907348633,
+              30.000001907348633,
+              30.000001907348633
+            ]
+          ],
+          "expected": 9.604294776916504
+        },
+        {
+          "args": [
+            [47.5, 28.5],
+            [50.0, 30.0],
+            [
+              30.000001907348633,
+              30.000001907348633,
+              30.000001907348633,
+              30.000001907348633
+            ]
+          ],
+          "expected": 9.604294776916504
+        },
+        {
+          "args": [
+            [-47.5, 28.5],
+            [50.0, 30.0],
+            [
+              30.000001907348633,
+              30.000001907348633,
+              30.000001907348633,
+              30.000001907348633
+            ]
+          ],
+          "expected": 9.604294776916504
+        },
+        {
+          "args": [
+            [-60.0, -36.0],
+            [50.0, 30.0],
+            [
+              30.000001907348633,
+              30.000001907348633,
+              30.000001907348633,
+              30.000001907348633
+            ]
+          ],
+          "expected": 23.814496994018555
+        },
+        {
+          "args": [
+            [60.0, -36.0],
+            [50.0, 30.0],
+            [
+              30.000001907348633,
+              30.000001907348633,
+              30.000001907348633,
+              30.000001907348633
+            ]
+          ],
+          "expected": 23.814496994018555
+        },
+        {
+          "args": [
+            [60.0, 36.0],
+            [50.0, 30.0],
+            [
+              30.000001907348633,
+              30.000001907348633,
+              30.000001907348633,
+              30.000001907348633
+            ]
+          ],
+          "expected": 23.814496994018555
+        },
+        {
+          "args": [
+            [-60.0, 36.0],
+            [50.0, 30.0],
+            [
+              30.000001907348633,
+              30.000001907348633,
+              30.000001907348633,
+              30.000001907348633
+            ]
+          ],
+          "expected": 23.814496994018555
+        },
+        {
+          "args": [
+            [0.0, 0.0],
+            [20.0, 20.0],
+            [20.0, 20.0, 6.6666669845581055, 13.333333969116211]
+          ],
+          "expected": -20.0
+        },
+        {
+          "args": [
+            [-19.0, -19.0],
+            [20.0, 20.0],
+            [20.0, 20.0, 6.6666669845581055, 13.333333969116211]
+          ],
+          "expected": 6.870057582855225
+        },
+        {
+          "args": [
+            [19.0, -19.0],
+            [20.0, 20.0],
+            [20.0, 20.0, 6.6666669845581055, 13.333333969116211]
+          ],
+          "expected": 6.870057582855225
+        },
+        {
+          "args": [
+            [19.0, 19.0],
+            [20.0, 20.0],
+            [20.0, 20.0, 6.6666669845581055, 13.333333969116211]
+          ],
+          "expected": 1.3472102880477905
+        },
+        {
+          "args": [
+            [-19.0, 19.0],
+            [20.0, 20.0],
+            [20.0, 20.0, 6.6666669845581055, 13.333333969116211]
+          ],
+          "expected": 4.108633995056152
+        },
+        {
+          "args": [
+            [-24.0, -24.0],
+            [20.0, 20.0],
+            [20.0, 20.0, 6.6666669845581055, 13.333333969116211]
+          ],
+          "expected": 13.941125869750977
+        },
+        {
+          "args": [
+            [24.0, -24.0],
+            [20.0, 20.0],
+            [20.0, 20.0, 6.6666669845581055, 13.333333969116211]
+          ],
+          "expected": 13.941125869750977
+        },
+        {
+          "args": [
+            [24.0, 24.0],
+            [20.0, 20.0],
+            [20.0, 20.0, 6.6666669845581055, 13.333333969116211]
+          ],
+          "expected": 8.418277740478516
+        },
+        {
+          "args": [
+            [-24.0, 24.0],
+            [20.0, 20.0],
+            [20.0, 20.0, 6.6666669845581055, 13.333333969116211]
+          ],
+          "expected": 11.179701805114746
+        }
+      ]
+    },
+    {
       "name": "coverage",
       "signature": "coverage(d: f32, width: f32) -> f32",
       "arguments": ["d", "width"],
@@ -321,7 +556,31 @@
         { "args": [0.25, 2.0], "expected": 0.375 },
         { "args": [0.5, 2.0], "expected": 0.25 },
         { "args": [1.0, 2.0], "expected": 0.0 },
-        { "args": [4.0, 2.0], "expected": 0.0 }
+        { "args": [4.0, 2.0], "expected": 0.0 },
+        { "args": [-1.0, -1.0], "expected": 1.0 },
+        { "args": [0.0, -1.0], "expected": 1.0 },
+        { "args": [1.0, -1.0], "expected": 0.0 }
+      ]
+    },
+    {
+      "name": "coverage_ramp",
+      "signature": "coverage_ramp(scaled: f32) -> f32",
+      "arguments": ["scaled"],
+      "result": "f32",
+      "tolerance": 1e-6,
+      "reference": "transliterated — the ramp is its own definition, so this checks the transliteration and not the mathematics",
+      "probes": [
+        { "args": [-4.0], "expected": 1.0 },
+        { "args": [-1.0], "expected": 1.0 },
+        { "args": [-0.5], "expected": 1.0 },
+        { "args": [-0.499], "expected": 0.9990000128746033 },
+        { "args": [-0.25], "expected": 0.75 },
+        { "args": [0.0], "expected": 0.5 },
+        { "args": [0.25], "expected": 0.25 },
+        { "args": [0.499], "expected": 0.0009999871253967285 },
+        { "args": [0.5], "expected": 0.0 },
+        { "args": [1.0], "expected": 0.0 },
+        { "args": [4.0], "expected": 0.0 }
       ]
     },
     {
@@ -766,6 +1025,136 @@
           "args": [[0.5001, 0.3748], [0.6, 0.1], [0.2, 0.9], [0.95, 0.6]],
           "expected": 0.3669375479221344
         }
+      ]
+    },
+    {
+      "name": "gradient_linear_from_local",
+      "signature": "gradient_linear_from_local(local: vec2f) -> f32",
+      "arguments": ["local"],
+      "result": "f32",
+      "tolerance": 0.00001,
+      "reference": "transliterated — the parameterization is its own definition",
+      "probes": [
+        { "args": [[0.0, 0.0]], "expected": 0.0 },
+        { "args": [[0.5, 0.0]], "expected": 0.5 },
+        { "args": [[-0.5, 0.0]], "expected": 0.0 },
+        { "args": [[2.0, 0.0]], "expected": 1.0 },
+        { "args": [[0.25, 0.5]], "expected": 0.25 },
+        { "args": [[-0.25, 0.5]], "expected": 0.0 },
+        { "args": [[-0.25, -0.5]], "expected": 0.0 },
+        { "args": [[0.25, -0.5]], "expected": 0.25 },
+        { "args": [[0.0, 1.5]], "expected": 0.0 },
+        { "args": [[0.0, -0.75]], "expected": 0.0 },
+        { "args": [[0.5, -0.001]], "expected": 0.5 }
+      ]
+    },
+    {
+      "name": "gradient_radial_from_local",
+      "signature": "gradient_radial_from_local(local: vec2f) -> f32",
+      "arguments": ["local"],
+      "result": "f32",
+      "tolerance": 0.00001,
+      "reference": "transliterated — the parameterization is its own definition",
+      "probes": [
+        { "args": [[0.0, 0.0]], "expected": 0.0 },
+        { "args": [[0.5, 0.0]], "expected": 0.5 },
+        { "args": [[-0.5, 0.0]], "expected": 0.5 },
+        { "args": [[2.0, 0.0]], "expected": 1.0 },
+        { "args": [[0.25, 0.5]], "expected": 0.55901700258255 },
+        { "args": [[-0.25, 0.5]], "expected": 0.55901700258255 },
+        { "args": [[-0.25, -0.5]], "expected": 0.55901700258255 },
+        { "args": [[0.25, -0.5]], "expected": 0.55901700258255 },
+        { "args": [[0.0, 1.5]], "expected": 1.0 },
+        { "args": [[0.0, -0.75]], "expected": 0.75 },
+        { "args": [[0.5, -0.001]], "expected": 0.5000010132789612 }
+      ]
+    },
+    {
+      "name": "gradient_angular_from_local",
+      "signature": "gradient_angular_from_local(local: vec2f) -> f32",
+      "arguments": ["local"],
+      "result": "f32",
+      "tolerance": 0.00001,
+      "reference": "transliterated — the parameterization is its own definition",
+      "probes": [
+        { "args": [[0.0, 0.0]], "expected": 0.0 },
+        { "args": [[0.5, 0.0]], "expected": 0.0 },
+        { "args": [[-0.5, 0.0]], "expected": 0.5 },
+        { "args": [[2.0, 0.0]], "expected": 0.0 },
+        { "args": [[0.25, 0.5]], "expected": 0.1762082576751709 },
+        { "args": [[-0.25, 0.5]], "expected": 0.3237917423248291 },
+        { "args": [[-0.25, -0.5]], "expected": 0.6762082576751709 },
+        { "args": [[0.25, -0.5]], "expected": 0.8237918019294739 },
+        { "args": [[0.0, 1.5]], "expected": 0.25 },
+        { "args": [[0.0, -0.75]], "expected": 0.75 },
+        { "args": [[0.5, -0.001]], "expected": 0.9996817111968994 }
+      ]
+    },
+    {
+      "name": "gradient_angular_snapped_from_local",
+      "signature": "gradient_angular_snapped_from_local(local: vec2f, tolerance: vec2f) -> f32",
+      "arguments": ["local", "tolerance"],
+      "result": "f32",
+      "tolerance": 0.00001,
+      "reference": "transliterated — the parameterization is its own definition, and the snap is stated as a comparison of each component with its tolerance",
+      "probes": [
+        { "args": [[0.5, 0.0099], [0.01, 0.01]], "expected": 0.0 },
+        { "args": [[0.5, -0.0099], [0.01, 0.01]], "expected": 0.0 },
+        {
+          "args": [[0.5, 0.0101], [0.01, 0.01]],
+          "expected": 0.0032144784927368164
+        },
+        {
+          "args": [[0.5, -0.0101], [0.01, 0.01]],
+          "expected": 0.9967855215072632
+        },
+        { "args": [[0.5, 0.0], [0.01, 0.01]], "expected": 0.0 },
+        { "args": [[-0.5, 0.0099], [0.01, 0.01]], "expected": 0.5 },
+        { "args": [[-0.5, -0.0099], [0.01, 0.01]], "expected": 0.5 },
+        {
+          "args": [[-0.5, 0.0101], [0.01, 0.01]],
+          "expected": 0.4967855215072632
+        },
+        {
+          "args": [[-0.5, -0.0101], [0.01, 0.01]],
+          "expected": 0.5032144784927368
+        },
+        { "args": [[-0.0099, 0.0099], [0.01, 0.01]], "expected": 0.0 },
+        { "args": [[-0.0099, -0.0099], [0.01, 0.01]], "expected": 0.0 },
+        { "args": [[0.015, 0.015], [0.02, 0.01]], "expected": 0.25 },
+        { "args": [[0.015, 0.015], [0.01, 0.02]], "expected": 0.0 },
+        {
+          "args": [[0.5, 0.001], [0.0, 0.0]],
+          "expected": 0.00031828880310058594
+        },
+        { "args": [[0.5, -0.001], [0.0, 0.0]], "expected": 0.9996817111968994 },
+        {
+          "args": [[-0.5, -0.001], [0.0, 0.0]],
+          "expected": 0.5003182888031006
+        },
+        { "args": [[0.5, 0.0], [0.0, 0.0]], "expected": 0.0 },
+        { "args": [[0.0, 0.0], [0.0, 0.0]], "expected": 0.0 }
+      ]
+    },
+    {
+      "name": "gradient_diamond_from_local",
+      "signature": "gradient_diamond_from_local(local: vec2f) -> f32",
+      "arguments": ["local"],
+      "result": "f32",
+      "tolerance": 0.00001,
+      "reference": "transliterated — the parameterization is its own definition",
+      "probes": [
+        { "args": [[0.0, 0.0]], "expected": 0.0 },
+        { "args": [[0.5, 0.0]], "expected": 0.5 },
+        { "args": [[-0.5, 0.0]], "expected": 0.5 },
+        { "args": [[2.0, 0.0]], "expected": 1.0 },
+        { "args": [[0.25, 0.5]], "expected": 0.75 },
+        { "args": [[-0.25, 0.5]], "expected": 0.75 },
+        { "args": [[-0.25, -0.5]], "expected": 0.75 },
+        { "args": [[0.25, -0.5]], "expected": 0.75 },
+        { "args": [[0.0, 1.5]], "expected": 1.0 },
+        { "args": [[0.0, -0.75]], "expected": 0.75 },
+        { "args": [[0.5, -0.001]], "expected": 0.5009999871253967 }
       ]
     },
     {
@@ -2542,6 +2931,79 @@
       ]
     },
     {
+      "name": "stroke_band",
+      "signature": "stroke_band(width: f32, align: f32) -> vec2f",
+      "arguments": ["width", "align"],
+      "result": "vec2f",
+      "tolerance": 1e-6,
+      "reference": "independent — the two limits each alignment means, rather than half the width on each side of a centre line",
+      "probes": [
+        { "args": [0.0, 0.0], "expected": [0.0, 0.0] },
+        { "args": [0.0, 1.0], "expected": [0.0, 0.0] },
+        { "args": [0.0, 2.0], "expected": [0.0, 0.0] },
+        { "args": [0.5, 0.0], "expected": [-0.5, 0.0] },
+        { "args": [0.5, 1.0], "expected": [-0.25, 0.25] },
+        { "args": [0.5, 2.0], "expected": [0.0, 0.5] },
+        { "args": [4.0, 0.0], "expected": [-4.0, 0.0] },
+        { "args": [4.0, 1.0], "expected": [-2.0, 2.0] },
+        { "args": [4.0, 2.0], "expected": [0.0, 4.0] }
+      ]
+    },
+    {
+      "name": "stroke_band_coverage",
+      "signature": "stroke_band_coverage(past_hi: f32, past_lo: f32) -> f32",
+      "arguments": ["past_hi", "past_lo"],
+      "result": "f32",
+      "tolerance": 1e-6,
+      "reference": "independent in form — the band's overlap with a footprint one unit wide, rather than the shader's difference of two edge ramps",
+      "probes": [
+        { "args": [-5.0, -5.0], "expected": 0.0 },
+        { "args": [-4.25, -4.25], "expected": 0.0 },
+        { "args": [-4.0, -4.0], "expected": 0.0 },
+        { "args": [-3.5, -3.5], "expected": 0.0 },
+        { "args": [-1.0, -1.0], "expected": 0.0 },
+        { "args": [-0.5, -0.5], "expected": 0.0 },
+        { "args": [-0.25, -0.25], "expected": 0.0 },
+        { "args": [0.0, 0.0], "expected": 0.0 },
+        { "args": [0.25, 0.25], "expected": 0.0 },
+        { "args": [0.5, 0.5], "expected": 0.0 },
+        { "args": [1.0, 1.0], "expected": 0.0 },
+        { "args": [-5.0, -4.75], "expected": 0.0 },
+        { "args": [-4.25, -4.0], "expected": 0.0 },
+        { "args": [-4.0, -3.75], "expected": 0.0 },
+        { "args": [-3.5, -3.25], "expected": 0.0 },
+        { "args": [-1.0, -0.75], "expected": 0.0 },
+        { "args": [-0.5, -0.25], "expected": 0.25 },
+        { "args": [-0.25, 0.0], "expected": 0.25 },
+        { "args": [0.0, 0.25], "expected": 0.25 },
+        { "args": [0.25, 0.5], "expected": 0.25 },
+        { "args": [0.5, 0.75], "expected": 0.0 },
+        { "args": [1.0, 1.25], "expected": 0.0 },
+        { "args": [-5.0, -4.0], "expected": 0.0 },
+        { "args": [-4.25, -3.25], "expected": 0.0 },
+        { "args": [-4.0, -3.0], "expected": 0.0 },
+        { "args": [-3.5, -2.5], "expected": 0.0 },
+        { "args": [-1.0, 0.0], "expected": 0.5 },
+        { "args": [-0.5, 0.5], "expected": 1.0 },
+        { "args": [-0.25, 0.75], "expected": 0.75 },
+        { "args": [0.0, 1.0], "expected": 0.5 },
+        { "args": [0.25, 1.25], "expected": 0.25 },
+        { "args": [0.5, 1.5], "expected": 0.0 },
+        { "args": [1.0, 2.0], "expected": 0.0 },
+        { "args": [-5.0, -1.0], "expected": 0.0 },
+        { "args": [-4.25, -0.25], "expected": 0.25 },
+        { "args": [-4.0, 0.0], "expected": 0.5 },
+        { "args": [-3.5, 0.5], "expected": 1.0 },
+        { "args": [-1.0, 3.0], "expected": 1.0 },
+        { "args": [-0.5, 3.5], "expected": 1.0 },
+        { "args": [-0.25, 3.75], "expected": 0.75 },
+        { "args": [0.0, 4.0], "expected": 0.5 },
+        { "args": [0.25, 4.25], "expected": 0.25 },
+        { "args": [0.5, 4.5], "expected": 0.0 },
+        { "args": [1.0, 5.0], "expected": 0.0 }
+      ]
+    },
+    {
       "name": "stroke_coverage",
       "signature": "stroke_coverage(d: f32, width: f32, align: f32, aa: f32) -> f32",
       "arguments": ["d", "width", "align", "aa"],
@@ -2761,7 +3223,37 @@
         { "args": [0.0, 0.5, 1.0, 1.0], "expected": 0.5 },
         { "args": [0.0, 1.0, 1.0, 1.0], "expected": 1.0 },
         { "args": [0.0, 2.0, 1.0, 1.0], "expected": 1.0 },
-        { "args": [0.0, 4.0, 1.0, 1.0], "expected": 1.0 }
+        { "args": [0.0, 4.0, 1.0, 1.0], "expected": 1.0 },
+        { "args": [-3.0, 4.0, 0.0, 0.0], "expected": 1.0 },
+        { "args": [-1.0, 4.0, 0.0, 0.0], "expected": 1.0 },
+        { "args": [0.0, 4.0, 0.0, 0.0], "expected": 1.0 },
+        { "args": [1.0, 4.0, 0.0, 0.0], "expected": 0.0 },
+        { "args": [3.0, 4.0, 0.0, 0.0], "expected": 0.0 },
+        { "args": [-3.0, 4.0, 1.0, 0.0], "expected": 0.0 },
+        { "args": [-1.0, 4.0, 1.0, 0.0], "expected": 1.0 },
+        { "args": [0.0, 4.0, 1.0, 0.0], "expected": 1.0 },
+        { "args": [1.0, 4.0, 1.0, 0.0], "expected": 1.0 },
+        { "args": [3.0, 4.0, 1.0, 0.0], "expected": 0.0 },
+        { "args": [-3.0, 4.0, 2.0, 0.0], "expected": 0.0 },
+        { "args": [-1.0, 4.0, 2.0, 0.0], "expected": 0.0 },
+        { "args": [0.0, 4.0, 2.0, 0.0], "expected": 0.0 },
+        { "args": [1.0, 4.0, 2.0, 0.0], "expected": 1.0 },
+        { "args": [3.0, 4.0, 2.0, 0.0], "expected": 1.0 },
+        { "args": [-3.0, 4.0, 0.0, -1.0], "expected": 1.0 },
+        { "args": [-1.0, 4.0, 0.0, -1.0], "expected": 1.0 },
+        { "args": [0.0, 4.0, 0.0, -1.0], "expected": 1.0 },
+        { "args": [1.0, 4.0, 0.0, -1.0], "expected": 0.0 },
+        { "args": [3.0, 4.0, 0.0, -1.0], "expected": 0.0 },
+        { "args": [-3.0, 4.0, 1.0, -1.0], "expected": 0.0 },
+        { "args": [-1.0, 4.0, 1.0, -1.0], "expected": 1.0 },
+        { "args": [0.0, 4.0, 1.0, -1.0], "expected": 1.0 },
+        { "args": [1.0, 4.0, 1.0, -1.0], "expected": 1.0 },
+        { "args": [3.0, 4.0, 1.0, -1.0], "expected": 0.0 },
+        { "args": [-3.0, 4.0, 2.0, -1.0], "expected": 0.0 },
+        { "args": [-1.0, 4.0, 2.0, -1.0], "expected": 0.0 },
+        { "args": [0.0, 4.0, 2.0, -1.0], "expected": 0.0 },
+        { "args": [1.0, 4.0, 2.0, -1.0], "expected": 1.0 },
+        { "args": [3.0, 4.0, 2.0, -1.0], "expected": 1.0 }
       ]
     },
     {

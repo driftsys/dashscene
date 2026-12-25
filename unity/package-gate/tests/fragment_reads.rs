@@ -2,13 +2,15 @@
 //! stroke and glyph tables on the ordered draw path (story #1504).
 //!
 //! Every value of a `_DsInstances` row is constant over its instance, and so
-//! are the two table rows its kind reads. The vertex stage reads them and passes
-//! the values on as `nointerpolation` interpolants, and the fragment stage reads
-//! none of those buffers. The shading computes from the same names on both draw
-//! paths; only where their values come from differs.
+//! are the two table rows its kind reads. The vertex stage reads them and
+//! computes every shading value that is constant over the quad or linear in the
+//! position. The first cross as `nointerpolation` interpolants, and the second
+//! are interpolated. The fragment stage reads none of those buffers, and calls
+//! the per-pixel parts of `Sdf.hlsl` only.
 //!
-//! On the BatchRendererGroup path the fragment stage reads the tables itself,
-//! and each arm of the shading reads the rows of its own kind only.
+//! On the BatchRendererGroup path the fragment stage reads the tables itself and
+//! calls the whole functions of `Sdf.hlsl`, and each arm of the shading reads
+//! the rows of its own kind only.
 //!
 //! **Text, so it says nothing about what the compiler keeps.** `just
 //! unity-editor` reads the compiled GLES text, and fails where the fragment
@@ -26,24 +28,55 @@ const HLSL: &str = "unity/com.driftsys.dashscene/Runtime/Shaders/DashsceneInstan
 const VERTEX: &str = "DsVaryings DsVertex(DsAttributes input)";
 const SHADE: &str = "float4 DsShade(DsVaryings input)";
 const ROWS: &str = "DsRows DsFixedRows(uint kind, uint row)";
-const SHADE_ROWS: &str = "DsRows DsShadeRows(DsVaryings input, uint kind, uint row)";
+const ORDERED_SHADE: &str = "float4 DsShadeOrdered(DsVaryings input)";
+const GRADIENT_T: &str = "float DsGradientT(uint shape, float2 at, float2 tolerance)";
+const ANGULAR_TOLERANCE: &str = "float2 DsAngularTolerance(DsHandles handles)";
+const SCALED_DISTANCE: &str = "float DsScaledDistance(float d)";
+const KIND: &str = "uint DsKind(uint tag)";
+const CLIP: &str = "float DsClipCoverage(uint offset, uint count, float2 p)";
+const CLIP_BOX: &str = "DsClipBox DsClipBoxAt(uint row)";
+const ATLAS_MAP: &str =
+    "DsAtlasMap DsMsdfMap(float4 rect, float4 quad, float2 half_texel, float2 p)";
+const ATLAS_TEXEL: &str = "float3 DsMsdfTexel(float2 uv, float4 limits)";
+const STRIP_ROW: &str = "float DsStripRow(uint row)";
+const STRIP_COLOUR: &str = "float4 DsStripColour(float t, float v)";
+const HANDLES: &str = "DsHandles DsGradientHandles(float4 handles, float4 frame, float4 bounds)";
 
-/// The functions of `HLSL` the fragment stage runs on the ordered path.
-/// `every_function_is_checked_or_is_vertex_only` holds this list complete.
-const FRAGMENT_FUNCTIONS: [&str; 5] = [
-    SHADE,
-    SHADE_ROWS,
-    "float4 DsGradientColour(uint row, float4 handles, float4 frame, float4 bounds, float2 p)",
-    "float3 DsMsdfSample(float4 rect, float4 quad, float2 half_texel, float2 p)",
-    "float DsClipCoverage(uint offset, uint count, float2 p)",
+/// The functions of `HLSL` the fragment stage runs on the ordered path, beside
+/// `SHADE`, whose ordered branch is one call. The vertex stage runs `KIND` too,
+/// and in a program for one clip box it runs `CLIP_BOX` in place of the fragment
+/// stage.
+/// `every_function_is_named_with_the_stage_that_runs_it` holds the three lists
+/// complete.
+const FRAGMENT_FUNCTIONS: [&str; 8] = [
+    ORDERED_SHADE,
+    KIND,
+    GRADIENT_T,
+    SCALED_DISTANCE,
+    STRIP_COLOUR,
+    ATLAS_TEXEL,
+    CLIP,
+    CLIP_BOX,
 ];
 
-/// The functions of `HLSL` the fragment stage does not run on the ordered path.
-const VERTEX_FUNCTIONS: [&str; 4] = [
+/// The functions of `HLSL` the vertex stage runs on the ordered path.
+const VERTEX_FUNCTIONS: [&str; 8] = [
     "void DsLoad(uint instanceId)",
     "float2 DsProceduralCorner(uint vertexId)",
     ROWS,
+    HANDLES,
+    ANGULAR_TOLERANCE,
+    STRIP_ROW,
+    ATLAS_MAP,
     VERTEX,
+];
+
+/// The functions of `HLSL` that run on the BatchRendererGroup path alone, in the
+/// fragment stage.
+const BRG_FUNCTIONS: [&str; 3] = [
+    SHADE,
+    "float4 DsGradientColour(uint row, float4 handles, float4 frame, float4 bounds, float2 p)",
+    "float3 DsMsdfSample(float4 rect, float4 quad, float2 half_texel, float2 p)",
 ];
 
 /// The two shaders that draw on the ordered path, and their fragment stage.
@@ -69,7 +102,7 @@ const BUFFERS: [(&str, &str); 6] = [
 const MOST_VERTEX_BUFFERS: usize = 4;
 
 /// The file, the signature and the squeezed body of everything the fragment
-/// stage runs.
+/// stage runs on the ordered path.
 fn fragment_bodies() -> Vec<(&'static str, &'static str, String)> {
     let shared = FRAGMENT_FUNCTIONS.map(|signature| (HLSL, signature));
     let stages = SHADERS.map(|path| (path, STAGE));
@@ -77,6 +110,10 @@ fn fragment_bodies() -> Vec<(&'static str, &'static str, String)> {
         .into_iter()
         .chain(stages)
         .map(|(path, signature)| (path, signature, hlsl_function(path, signature)))
+        .chain([(HLSL, SHADE, {
+            let shade = hlsl_function(HLSL, SHADE);
+            ordered_branches(&shade).0.to_owned()
+        })])
         .collect()
 }
 
@@ -106,27 +143,81 @@ fn shading_code() -> Vec<(String, String)> {
         .collect()
 }
 
-/// The first `#ifdef DASHSCENE_PROCEDURAL` branch of a squeezed body, up to its
-/// `#else`.
-fn procedural_branch(body: &str) -> &str {
-    body.split_once("#ifdef DASHSCENE_PROCEDURAL ")
-        .and_then(|(_, rest)| rest.split_once(" #else "))
-        .unwrap_or_else(|| panic!("no `#ifdef DASHSCENE_PROCEDURAL` with an `#else` in: {body}"))
-        .0
+/// The two branches of the one `#if DS_ORDERED` of a squeezed body: the ordered
+/// path's and the BatchRendererGroup path's.
+///
+/// A conditional inside a branch is part of that branch, so the `#else` and the
+/// `#endif` taken are the ones at the outer level.
+fn ordered_branches(body: &str) -> (&str, &str) {
+    const OPEN: &str = "#if DS_ORDERED ";
+    assert_eq!(
+        body.matches(OPEN).count(),
+        1,
+        "not one `#if DS_ORDERED` in: {body}"
+    );
+    let rest = body.split_once(OPEN).unwrap().1;
+    let mut depth = 0;
+    let mut otherwise = None;
+    for (at, _) in rest.match_indices('#') {
+        let directive = &rest[at..];
+        if directive.starts_with("#if") {
+            depth += 1;
+        } else if depth > 0 {
+            depth -= usize::from(directive.starts_with("#endif"));
+        } else if directive.starts_with("#else") {
+            otherwise = Some(at);
+        } else if directive.starts_with("#endif") {
+            let split = otherwise.unwrap_or_else(|| panic!("no `#else` in: {body}"));
+            return (rest[..split].trim(), rest[split + "#else".len()..at].trim());
+        }
+    }
+    panic!("the `#if DS_ORDERED` never closes in: {body}")
 }
 
-/// A function added to the shading is named in one of the two lists, so a new
-/// helper of `DsShade` cannot be left out of the scans below.
 #[test]
-fn every_function_is_checked_or_is_vertex_only() {
-    let mut named = [&FRAGMENT_FUNCTIONS[..], &VERTEX_FUNCTIONS[..]].concat();
+fn a_branch_ends_at_its_own_directive() {
+    let body = "a #if DS_ORDERED b #if X c #else d #endif e #else f #ifdef Y g #endif #endif h";
+    assert_eq!(
+        ordered_branches(body),
+        ("b #if X c #else d #endif e", "f #ifdef Y g #endif")
+    );
+}
+
+/// `DS_ORDERED` is 1 exactly where `DASHSCENE_PROCEDURAL` is set.
+///
+/// The scans of this file read the branches of `#if DS_ORDERED`, so with another
+/// definition they would read text that the ordered path does not compile.
+#[test]
+fn the_ordered_macro_follows_the_procedural_keyword() {
+    let raw = std::fs::read_to_string(package_gate::root().join(HLSL)).unwrap();
+    let code = squeeze(&hlsl_code(HLSL, &raw));
+    assert!(
+        code.contains(
+            "#ifdef DASHSCENE_PROCEDURAL #define DS_ORDERED 1 #else #define DS_ORDERED 0 #endif"
+        ),
+        "{HLSL} does not define `DS_ORDERED` from `DASHSCENE_PROCEDURAL` alone."
+    );
+    assert_eq!(code.matches("#define DS_ORDERED").count(), 2);
+}
+
+/// A function added to the shading is named in one of the three lists, so a new
+/// helper of `DsShadeOrdered` cannot be left out of the scans below.
+#[test]
+fn every_function_is_named_with_the_stage_that_runs_it() {
+    let mut named = [
+        &FRAGMENT_FUNCTIONS[..],
+        &VERTEX_FUNCTIONS[..],
+        &BRG_FUNCTIONS[..],
+    ]
+    .concat();
     let mut defined = hlsl_function_signatures(HLSL);
     named.sort_unstable();
     defined.sort_unstable();
     assert_eq!(
         defined, named,
         "{HLSL}'s functions are not exactly the ones named here. Put a new one in \
-         `FRAGMENT_FUNCTIONS` unless the fragment stage never calls it."
+         `FRAGMENT_FUNCTIONS` unless the fragment stage of the ordered path never \
+         calls it."
     );
 }
 
@@ -169,17 +260,21 @@ fn every_storage_buffer_is_named_here() {
 }
 
 /// Each storage buffer is read by the one function named here, and the vertex
-/// stage of the ordered path reads four with every keyword of its shader set.
+/// stage of the ordered path reads four with every keyword of its shader set but
+/// the one for one clip box.
 ///
 /// Four is what Vulkan guarantees per stage. The vertex functions name five; the
-/// stroke rows are compiled for a shader that declares `DS_HAS_STROKES` and the
-/// glyph rows for the text class, and no shader has both.
+/// stroke rows are compiled for a shader that declares `DS_HAS_STROKES` or
+/// `DS_ONLY_STROKE`, and the glyph rows for the text class, and no shader has
+/// both. A program for one kind reads fewer, which `just unity-editor` shows.
+/// With one clip box the kind is a constant, so the program reads one kind's
+/// table and the clip boxes are the fourth buffer. That gate counts those too.
 #[test]
 fn the_vertex_stage_reads_no_more_buffers_than_vulkan_guarantees() {
     let reader = |buffer: &str| match buffer {
         "_DsInstances" => "void DsLoad(uint instanceId)",
         "_DsExtents" => VERTEX,
-        "_DsClipBoxes" => "float DsClipCoverage(uint offset, uint count, float2 p)",
+        "_DsClipBoxes" => CLIP_BOX,
         _ => ROWS,
     };
     for signature in hlsl_function_signatures(HLSL) {
@@ -199,7 +294,7 @@ fn the_vertex_stage_reads_no_more_buffers_than_vulkan_guarantees() {
             continue;
         }
         let compiled = |buffer: &str| match buffer {
-            "_DsStrokes" => code.contains("DS_HAS_STROKES"),
+            "_DsStrokes" => code.contains("DS_HAS_STROKES") || code.contains("DS_ONLY_STROKE"),
             "_DsGlyphs" => code.contains("#define DASHSCENE_CLASS_TEXT"),
             _ => true,
         };
@@ -247,59 +342,545 @@ fn the_editor_gates_sample_has_every_storage_buffer() {
     }
 }
 
-/// Each value crosses flat, is written from its own `_Ds*` name and is restored
-/// to the same one.
-///
-/// **Exact, on all three sides.** Five of the six are 16 bytes wide, so a
-/// value written from another name or restored from another interpolant can
-/// compile, and an interpolated one is exact only up to rounding.
-#[test]
-fn the_varyings_carry_the_instance_row_flat() {
-    let varyings = hlsl_function(HLSL, "struct DsVaryings");
-    assert_eq!(
-        procedural_branch(&varyings),
-        "nointerpolation float4 quad : TEXCOORD2; \
-         nointerpolation float4 corners : TEXCOORD3; \
-         nointerpolation float opacity : TEXCOORD4; \
-         nointerpolation uint4 paint : TEXCOORD5; \
-         nointerpolation float4 row0 : TEXCOORD6; \
-         nointerpolation float4 row1 : TEXCOORD7;",
-        "{HLSL}'s procedural `DsVaryings` does not declare exactly the six \
-         values the fragment stage needs from the instance row and its kind's \
-         table, each `nointerpolation`."
-    );
+/// The most interpolant locations a program of the ordered path uses: without
+/// clip code, with one clip box, and with the loop.
+const MOST_LOCATIONS: [usize; 3] = [5, 8, 6];
 
-    let vertex = hlsl_function(HLSL, VERTEX);
+/// What is linear in the position is interpolated, what is constant over the
+/// quad is flat, and `DsVertex` computes each from its own source.
+///
+/// **Exact, on both sides.** Most members are 16 bytes wide, so a value written
+/// from another one can compile. A constant that is interpolated is exact only
+/// up to rounding, and a linear value that is flat draws one value over the
+/// whole quad.
+#[test]
+fn the_varyings_carry_what_the_vertex_stage_computes() {
+    let varyings = hlsl_function(HLSL, "struct DsVaryings");
+    let (members, _) = ordered_branches(&varyings);
+    let (shared, clipped) = members.split_once("#if DS_CLIP_LOOP ").unwrap();
+    let (looped, one_box) = clipped.split_once("#elif DS_CLIP_BOX ").unwrap();
+    let locations = |text: &str| text.matches("TEXCOORD").count();
     assert_eq!(
-        procedural_branch(&vertex),
-        "DsLoad(input.instanceID); DsVaryings output = (DsVaryings)0; \
-         output.quad = _DsQuad; output.corners = _DsCorners; \
-         output.opacity = _DsShade.x; output.paint = _DsPaint; \
-         DsRows rows = DsFixedRows(_DsPaint.x, _DsPaint.y); \
-         output.row0 = rows.row0; output.row1 = rows.row1;",
-        "{HLSL}'s DsVertex does not write each flat value from its own name."
+        [
+            locations(shared),
+            locations(shared) + locations(one_box),
+            locations(shared) + locations(looped),
+        ],
+        MOST_LOCATIONS,
+        "{HLSL}'s ordered `DsVaryings` has another number of locations in one of \
+         the three clip states."
     );
-    for name in ["quad", "corners", "opacity", "paint", "row0", "row1"] {
+    assert_eq!(
+        members,
+        "float4 position : TEXCOORD0; \
+         nointerpolation float4 box : TEXCOORD1; \
+         nointerpolation float4 radii : TEXCOORD2; \
+         nointerpolation float4 colour : TEXCOORD3; \
+         nointerpolation uint4 paint : TEXCOORD4; \
+         #if DS_CLIP_LOOP float2 placed : TEXCOORD5; \
+         #elif DS_CLIP_BOX float2 clipPosition : TEXCOORD5; \
+         nointerpolation float2 clipHalfSize : TEXCOORD6; \
+         nointerpolation float4 clipRadii : TEXCOORD7; #endif",
+        "{HLSL}'s ordered `DsVaryings` does not declare exactly the interpolated \
+         and the flat values the fragment stage needs."
+    );
+    let vertex = hlsl_function(HLSL, VERTEX);
+    let (ordered, brg) = ordered_branches(&vertex);
+    assert_eq!(
+        ordered,
+        "float width = _DsGlobals.x > 0.0 ? _DsGlobals.x : 1.0; \
+         uint4 paint = _DsPaint; \
+         uint kind = DsKind(paint.x); \
+         float4 corners = _DsCorners; \
+         DsRows rows = DsFixedRows(kind, paint.y); \
+         float4 position = float4(0.0, 0.0, 0.0, 0.0); \
+         float4 box = float4(0.0, 0.0, 0.0, 0.0); \
+         float4 radii; \
+         float4 colour = float4(rows.row0.rgb, rows.row0.a * shade.x); \
+         uint shape = 0u; \
+         #ifdef DASHSCENE_CLASS_TEXT if (kind == DS_KIND_TEXT) { \
+         float4 msdf = rows.row1; \
+         float2 scale = msdf.xy; \
+         float4 rect = float4(corners.xy * scale, corners.zw * scale); \
+         DsAtlasMap map = DsMsdfMap(rect, quad, 0.5 * scale, local); \
+         position.xy = map.uv; radii = map.limits; box.z = msdf.z; \
+         if (msdf.w == 0.0) { colour.a = 0.0; } } else #endif { \
+         float2 halfSize = quad.zw * 0.5; \
+         position.xy = (local - (quad.xy + halfSize)) / width; \
+         box.xy = halfSize / width; \
+         radii = clamp_radii(halfSize, corners) / width; \
+         #if DS_DRAWS_STROKES if (kind == DS_KIND_STROKE) { \
+         box.zw = stroke_band(rows.row1.x, rows.row1.y) / width; } #endif \
+         if (kind == DS_KIND_FILL_GRADIENT) { \
+         DsHandles handles = DsGradientHandles(rows.row0, rows.row1, quad); \
+         position.zw = gradient_local( local, handles.origin, handles.primary, handles.secondary); \
+         shape = (uint)rows.row1.z; box.z = DsStripRow(paint.y); \
+         colour = float4(DsAngularTolerance(handles), 0.0, shade.x); } } \
+         output.position = position; output.box = box; output.radii = radii; \
+         output.colour = colour; output.paint = uint4(paint.x, shape, paint.zw); \
+         #if DS_CLIP_LOOP output.placed = placed; \
+         #elif DS_CLIP_BOX DsClipBox clipBox = DsClipBoxAt(paint.z); \
+         output.clipPosition = (placed - clipBox.centre) / width; \
+         output.clipHalfSize = clipBox.halfSize / width; \
+         output.clipRadii = clamp_radii(clipBox.halfSize, clipBox.corners) / width; #endif",
+        "{HLSL}'s DsVertex does not compute each value that crosses from its own \
+         source."
+    );
+    assert_eq!(brg, "output.local = local; output.placed = placed;");
+    for name in [
+        "position",
+        "box",
+        "radii",
+        "colour",
+        "paint",
+        "placed",
+        "clipPosition",
+        "clipHalfSize",
+        "clipRadii",
+    ] {
+        let written = format!("output.{name} =");
         assert_eq!(
-            vertex.matches(&format!("output.{name}")).count(),
+            ordered.matches(&written).count(),
             1,
-            "{HLSL}'s DsVertex names `output.{name}` other than where it writes \
-             it in the procedural branch."
+            "{HLSL}'s DsVertex does not write `output.{name}` once on the ordered path."
+        );
+        assert_eq!(
+            vertex.matches(&written).count(),
+            1 + brg.matches(&written).count(),
+            "{HLSL}'s DsVertex writes `output.{name}` outside its `#if DS_ORDERED`."
+        );
+    }
+}
+
+/// How many times `body` calls `function`. A longer name that ends with it, as
+/// `stroke_coverage` ends with `coverage`, is another function.
+fn calls(body: &str, function: &str) -> usize {
+    body.match_indices(&format!("{function}("))
+        .filter(|(at, _)| !body[..*at].ends_with(|c: char| c.is_ascii_alphanumeric() || c == '_'))
+        .count()
+}
+
+/// The fragment stage of the ordered path calls the per-pixel parts of
+/// `Sdf.hlsl`, and the vertex stage the per-corner parts (story #1504).
+///
+/// `DsClipCoverage` is the one exception. Its loop has no constant length, so it
+/// computes each box from the table and calls the whole functions, as both paths
+/// did before. With one clip box the vertex stage calls the per-corner part of
+/// the same distance, and the fragment stage the two per-pixel parts.
+#[test]
+fn the_ordered_fragment_stage_only_evaluates() {
+    let per_corner = ["clamp_radii", "stroke_band", "gradient_local"];
+    let whole = [
+        "rounded_box_sdf",
+        "stroke_coverage",
+        "gradient_linear_t",
+        "gradient_radial_t",
+        "gradient_angular_t",
+        "gradient_diamond_t",
+    ];
+    let shade = hlsl_function(HLSL, SHADE);
+    let (ordered, brg) = ordered_branches(&shade);
+    assert_eq!(
+        ordered, "return DsShadeOrdered(input);",
+        "{HLSL}'s DsShade does more on the ordered path than call `DsShadeOrdered`."
+    );
+    assert_eq!(calls(brg, "DsShadeOrdered"), 0);
+
+    let bodies = fragment_bodies();
+    for (path, signature, body) in &bodies {
+        for name in per_corner.into_iter().chain(whole) {
+            let expected = usize::from(*signature == CLIP && name == "rounded_box_sdf");
+            assert_eq!(
+                calls(body, name),
+                expected,
+                "{path}'s `{signature}` calls `{name}` other than {expected} time(s): \
+                 a value that is constant or linear over the quad is computed for \
+                 every pixel."
+            );
+        }
+        for other in VERTEX_FUNCTIONS.into_iter().chain(BRG_FUNCTIONS) {
+            let name = other
+                .split('(')
+                .next()
+                .unwrap()
+                .split(' ')
+                .next_back()
+                .unwrap();
+            if other == SHADE {
+                continue;
+            }
+            assert_eq!(
+                calls(&body[body.find('{').unwrap_or(0)..], name),
+                0,
+                "{path}'s `{signature}` calls `{name}`, which the fragment stage of \
+                 the ordered path does not run."
+            );
+        }
+    }
+    // The shape's own call, and the one clip box's.
+    for (part, expected) in [
+        ("rounded_box_sdf_clamped", 2),
+        ("coverage_ramp", 2),
+        ("stroke_band_coverage", 1),
+        ("msdf_coverage", 1),
+        ("gradient_linear_from_local", 1),
+        ("gradient_radial_from_local", 1),
+        ("gradient_angular_snapped_from_local", 1),
+        ("gradient_diamond_from_local", 1),
+    ] {
+        let count: usize = bodies.iter().map(|(_, _, body)| calls(body, part)).sum();
+        assert_eq!(
+            count, expected,
+            "the ordered fragment stage calls `{part}` {count} time(s)."
+        );
+    }
+    let vertex = hlsl_function(HLSL, VERTEX);
+    for (part, expected) in per_corner.into_iter().zip([2, 1, 1]) {
+        assert_eq!(
+            calls(ordered_branches(&vertex).0, part),
+            expected,
+            "{HLSL}'s DsVertex does not call `{part}` {expected} time(s) on the ordered path."
         );
     }
 
-    let restore = format!(
-        "{SHADE} {{ #ifdef DASHSCENE_PROCEDURAL \
-         _DsQuad = input.quad; _DsCorners = input.corners; \
-         _DsShade.x = input.opacity; _DsPaint = input.paint; \
-         #else UNITY_SETUP_INSTANCE_ID(input); #endif "
+    // Each arm reads the parts of an interpolant its own kind wrote.
+    assert_eq!(
+        hlsl_function(HLSL, ORDERED_SHADE),
+        format!(
+            "{ORDERED_SHADE} {{ uint kind = DsKind(input.paint.x); float4 colour = input.colour; \
+             float shape; \
+             #ifdef DASHSCENE_CLASS_TEXT if (kind == DS_KIND_TEXT) {{ \
+             shape = msdf_coverage(DsMsdfTexel(input.position.xy, input.radii), input.box.z); \
+             }} else #endif {{ \
+             float d = rounded_box_sdf_clamped(input.position.xy, input.box.xy, input.radii); \
+             #if DS_DRAWS_STROKES if (kind == DS_KIND_STROKE) {{ \
+             shape = stroke_band_coverage( \
+             DsScaledDistance(d - input.box.w), DsScaledDistance(d - input.box.z)); \
+             }} else #endif {{ shape = coverage_ramp(DsScaledDistance(d)); }} \
+             if (kind == DS_KIND_FILL_GRADIENT) {{ \
+             float t = DsGradientT(input.paint.y, input.position.zw, colour.xy); \
+             float4 stop = DsStripColour(t, input.box.z); \
+             colour = float4(stop.rgb, stop.a * colour.a); }} }} \
+             #if DS_CLIP_LOOP \
+             shape *= DsClipCoverage(input.paint.z, input.paint.w, input.placed); \
+             #elif DS_CLIP_BOX float past = rounded_box_sdf_clamped( \
+             input.clipPosition, input.clipHalfSize, input.clipRadii); \
+             shape *= coverage_ramp(DsScaledDistance(past)); #endif \
+             return float4(colour.rgb, colour.a * shape);"
+        ),
+        "{HLSL}'s DsShadeOrdered does not shade each kind from its own values."
     );
-    let shade = hlsl_function(HLSL, SHADE);
+    // The angular part jumps by a whole ramp where `y` changes sign, so it is
+    // the one that takes the tolerance.
+    assert_eq!(
+        hlsl_function(HLSL, GRADIENT_T),
+        format!(
+            "{GRADIENT_T} {{ float t; \
+             [branch] if (shape == DS_GRADIENT_ANGULAR) {{ \
+             t = gradient_angular_snapped_from_local(at, tolerance); }} \
+             else if (shape == DS_GRADIENT_RADIAL) {{ t = gradient_radial_from_local(at); }} \
+             else if (shape == DS_GRADIENT_DIAMOND) {{ t = gradient_diamond_from_local(at); }} \
+             else {{ t = gradient_linear_from_local(at); }} return t;"
+        ),
+        "{HLSL}'s DsGradientT does not evaluate each parameterization's own part."
+    );
+}
+
+/// The per-pixel parts of `Sdf.hlsl` do no per-corner work themselves.
+///
+/// The test above holds what the package's own shading calls. A part that calls
+/// `clamp_radii` draws the same picture, because a second clamp changes nothing,
+/// and computes it for every pixel. So this follows the calls inside the
+/// generated file.
+///
+/// **A division stands for the clamp written out in place**, in the one part
+/// whose per-corner half is a clamp. `rounded_box_sdf_clamped` has none.
+#[test]
+fn the_per_pixel_parts_do_no_per_corner_work() {
+    const PER_PIXEL: [&str; 9] = [
+        "rounded_box_sdf_clamped",
+        "coverage_ramp",
+        "coverage",
+        "stroke_band_coverage",
+        "msdf_coverage",
+        "gradient_linear_from_local",
+        "gradient_radial_from_local",
+        "gradient_angular_snapped_from_local",
+        "gradient_diamond_from_local",
+    ];
+    let functions: Vec<(String, String)> = hlsl_function_signatures(package_gate::HLSL_PATH)
+        .into_iter()
+        .map(|signature| {
+            let name = signature.split('(').next().unwrap();
+            let name = name.split(' ').next_back().unwrap().to_owned();
+            let text = hlsl_function(package_gate::HLSL_PATH, &signature);
+            let body = text[text.find('{').unwrap()..].to_owned();
+            (name, body)
+        })
+        .collect();
+    let body_of = |name: &str| {
+        &functions
+            .iter()
+            .find(|(defined, _)| defined == name)
+            .unwrap_or_else(|| panic!("{} has no `{name}`", package_gate::HLSL_PATH))
+            .1
+    };
+    for part in PER_PIXEL {
+        let mut reached = vec![part.to_owned()];
+        let mut at = 0;
+        while at < reached.len() {
+            let body = body_of(&reached[at]);
+            for (name, _) in &functions {
+                if calls(body, name) > 0 && !reached.contains(name) {
+                    reached.push(name.clone());
+                }
+            }
+            at += 1;
+        }
+        for name in ["clamp_radii", "stroke_band", "gradient_local"] {
+            assert!(
+                !reached.iter().any(|called| called == name),
+                "{}'s `{part}` reaches `{name}` through {reached:?}: a value that is \
+                 constant or linear over the quad is computed for every pixel.",
+                package_gate::HLSL_PATH
+            );
+        }
+    }
     assert!(
-        shade.starts_with(&restore),
-        "{HLSL}'s DsShade does not restore each value from its own interpolant \
-         before it reads anything: {}",
-        &shade[..shade.len().min(restore.len())]
+        !body_of("rounded_box_sdf_clamped").contains('/'),
+        "{}'s `rounded_box_sdf_clamped` divides, which only the radius clamp needs.",
+        package_gate::HLSL_PATH
+    );
+}
+
+/// A `DS_ONLY_*` keyword makes the kind a constant, on the ordered path alone, and
+/// `DS_ONLY_STROKE` compiles the stroke arms without `DS_HAS_STROKES`.
+///
+/// Both stages take the kind from `DsKind`, which the bodies pinned above show, so
+/// the compiler removes the arms of the other kinds from both. The names of the
+/// keywords are held to the pragma by `kind_set_keywords.rs`. **Each name occurs
+/// nowhere else**, so none changes the BatchRendererGroup path.
+#[test]
+fn a_kind_keyword_makes_the_kind_a_constant_on_the_ordered_path_alone() {
+    assert_eq!(
+        hlsl_function(HLSL, KIND),
+        format!(
+            "{KIND} {{ \
+             #if DS_ORDERED && DS_ONLY_SOLID return DS_KIND_FILL_SOLID; \
+             #elif DS_ORDERED && DS_ONLY_GRADIENT return DS_KIND_FILL_GRADIENT; \
+             #elif DS_ORDERED && DS_ONLY_STROKE return DS_KIND_STROKE; \
+             #elif DS_ORDERED && DS_ONE_CLIP_BOX && defined(DASHSCENE_CLASS_TEXT) \
+             return DS_KIND_TEXT; \
+             #else return tag; #endif"
+        ),
+        "{HLSL}'s DsKind does not give each keyword's own kind, and the \
+         instance's kind without one."
+    );
+    let raw = std::fs::read_to_string(package_gate::root().join(HLSL)).unwrap();
+    let code = squeeze(&hlsl_code(HLSL, &raw));
+    let strokes = "#if DS_HAS_STROKES || (DS_ORDERED && DS_ONLY_STROKE) \
+                   #define DS_DRAWS_STROKES 1 #else #define DS_DRAWS_STROKES 0 #endif";
+    assert!(
+        code.contains(strokes),
+        "{HLSL} does not contain `{strokes}`: the stroke program has no stroke arm, \
+         or a kind keyword changes the BatchRendererGroup path."
+    );
+    assert_eq!(code.matches("#define DS_DRAWS_STROKES").count(), 2);
+    assert_eq!(
+        code.matches("DS_ONLY_").count(),
+        7,
+        "{HLSL} names a `DS_ONLY_*` keyword outside `DsKind`, `DS_DRAWS_STROKES` and \
+         `DS_CLIP_BOX`."
+    );
+}
+
+/// The clip code is chosen by the clip keywords on the ordered path, and a clip
+/// box is read by one function for the loop and for the one-box program.
+///
+/// Two macros choose it, `DS_CLIP_BOX` and `DS_CLIP_LOOP`, and the ordered
+/// branches that the tests above pin test those. `DS_ONE_CLIP_BOX` occurs in the
+/// two definitions and in `DsKind`. **It occurs nowhere else**, and each use is
+/// behind `DS_ORDERED`, so it does not change the BatchRendererGroup path. In
+/// `DsKind` it makes the kind of a glyph a constant: the text vertex stage reads
+/// four storage buffers when it can draw every kind, and the clip boxes would be a
+/// fifth.
+///
+/// **The general program of the overlay takes the loop under that keyword too.**
+/// With `DS_HAS_STROKES` its vertex stage reads four storage buffers already. No
+/// material draws with the combination, but a player ships it.
+#[test]
+fn one_function_reads_a_clip_box_for_the_loop_and_for_the_one_box_program() {
+    assert_eq!(
+        hlsl_function(HLSL, CLIP_BOX),
+        format!(
+            "{CLIP_BOX} {{ DsClipBox clipBox; \
+             float4 bounds = _DsClipBoxes[row * DS_CLIP_WORDS]; \
+             clipBox.corners = _DsClipBoxes[row * DS_CLIP_WORDS + 1u]; \
+             clipBox.halfSize = bounds.zw * 0.5; \
+             clipBox.centre = bounds.xy + clipBox.halfSize; return clipBox;"
+        ),
+        "{HLSL}'s DsClipBoxAt does not read the two rows of one clip box."
+    );
+    assert_eq!(
+        hlsl_function(HLSL, CLIP),
+        format!(
+            "{CLIP} {{ #if DS_CLIP_LOOP float cover = 1.0; \
+             for (uint i = 0u; i < count; i = i + 1u) {{ \
+             DsClipBox clipBox = DsClipBoxAt(offset + i); \
+             float d = rounded_box_sdf(p - clipBox.centre, clipBox.halfSize, clipBox.corners); \
+             cover = min(cover, coverage(d, _DsGlobals.x)); }} return cover; \
+             #else return 1.0; #endif"
+        ),
+        "{HLSL}'s DsClipCoverage is not the smallest coverage of the instance's boxes."
+    );
+    let raw = std::fs::read_to_string(package_gate::root().join(HLSL)).unwrap();
+    let code = squeeze(&hlsl_code(HLSL, &raw));
+    for (chosen, what) in [
+        (
+            "#if DS_ORDERED && DS_ONE_CLIP_BOX && (defined(DASHSCENE_CLASS_TEXT) || \
+             DS_ONLY_SOLID || DS_ONLY_GRADIENT || DS_ONLY_STROKE) \
+             #define DS_CLIP_BOX 1 #else #define DS_CLIP_BOX 0 #endif",
+            "a program that draws every kind can read a clip box in the vertex stage, \
+             as a fifth storage buffer",
+        ),
+        (
+            "#if DS_HAS_CLIPS || (DS_ORDERED && DS_ONE_CLIP_BOX && !DS_CLIP_BOX) \
+             #define DS_CLIP_LOOP 1 #else #define DS_CLIP_LOOP 0 #endif",
+            "a program with clip boxes to test has no clip code",
+        ),
+    ] {
+        assert!(
+            code.contains(chosen),
+            "{HLSL} does not contain `{chosen}`: {what}."
+        );
+    }
+    assert_eq!(code.matches("DS_ONE_CLIP_BOX").count(), 3);
+    assert_eq!(code.matches("DS_HAS_CLIPS").count(), 1);
+    assert_eq!(code.matches("#define DS_CLIP_BOX").count(), 2);
+    assert_eq!(code.matches("#define DS_CLIP_LOOP").count(), 2);
+}
+
+/// The angular ramp's snap is 1/64 of the edge width, in the units of the handle
+/// frame, and zero for an edge width of zero or less.
+///
+/// `gradient_local` gives the units, so the frame's arithmetic is not repeated.
+/// **No picture gate shows a wrong fraction**: a far smaller one draws the same
+/// picture on a GPU that interpolates more exactly than the target's.
+#[test]
+fn the_angular_tolerance_is_a_fraction_of_a_pixel_in_the_handle_frame() {
+    assert_eq!(
+        hlsl_function(HLSL, ANGULAR_TOLERANCE),
+        format!(
+            "{ANGULAR_TOLERANCE} {{ \
+             float edge = max(_DsGlobals.x, 0.0); \
+             float2 across = gradient_local( \
+             handles.origin + float2(edge, 0.0), \
+             handles.origin, handles.primary, handles.secondary); \
+             float2 down = gradient_local( \
+             handles.origin + float2(0.0, edge), \
+             handles.origin, handles.primary, handles.secondary); \
+             return sqrt(across * across + down * down) / 64.0;"
+        ),
+        "{HLSL}'s DsAngularTolerance is not 1/64 of the edge width along each axis \
+         of the handle frame."
+    );
+}
+
+/// Both paths place a gradient's handles and sample its strip through the same
+/// two functions, so a wrong one draws every gradient wrong on both.
+#[test]
+fn both_paths_read_a_gradient_with_the_same_two_functions() {
+    assert_eq!(
+        hlsl_function(HLSL, HANDLES),
+        format!(
+            "{HANDLES} {{ DsHandles axes; \
+             axes.origin = bounds.xy + handles.xy * bounds.zw; \
+             axes.primary = bounds.xy + handles.zw * bounds.zw; \
+             axes.secondary = bounds.xy + frame.xy * bounds.zw; return axes;"
+        )
+    );
+    assert_eq!(
+        hlsl_function(HLSL, STRIP_COLOUR),
+        format!(
+            "{STRIP_COLOUR} {{ return SAMPLE_TEXTURE2D_LOD( \
+             _DsGradientStrip, sampler_DsGradientStrip, float2(t, v), 0);"
+        )
+    );
+}
+
+/// On the ordered path an edge width of zero or less gives a hard edge.
+///
+/// `BrgPainter.EdgeWidth` is a public float. A division by it gives an infinity
+/// or a NaN at zero, and turns the shape inside out below zero. The vertex stage
+/// then divides by one, and the fragment stage takes the coverage of a zero width
+/// from `coverage`. **No picture gate draws with such a width**, so this text is
+/// what holds it.
+#[test]
+fn an_edge_width_of_zero_or_less_is_a_hard_edge_on_the_ordered_path() {
+    assert_eq!(
+        hlsl_function(HLSL, SCALED_DISTANCE),
+        format!(
+            "{SCALED_DISTANCE} {{ \
+             return _DsGlobals.x > 0.0 ? d : 0.5 - coverage(d, 0.0);"
+        ),
+        "{HLSL}'s DsScaledDistance does not give the ramps the distance whose \
+         coverage is that of a zero edge width."
+    );
+    let vertex = hlsl_function(HLSL, VERTEX);
+    let ordered = ordered_branches(&vertex).0;
+    assert!(ordered.starts_with("float width = _DsGlobals.x > 0.0 ? _DsGlobals.x : 1.0; "));
+    assert_eq!(
+        (
+            ordered.matches("_DsGlobals.x").count(),
+            ordered.matches("/ width").count()
+        ),
+        (2, 7),
+        "{HLSL}'s DsVertex divides by an edge width that can be zero."
+    );
+    // Every argument of the two ramps passes through the guard.
+    let shade = hlsl_function(HLSL, ORDERED_SHADE);
+    assert_eq!(calls(&shade, "DsScaledDistance"), 4);
+    for guarded in [
+        "coverage_ramp(DsScaledDistance(d))",
+        "coverage_ramp(DsScaledDistance(past))",
+        "stroke_band_coverage( DsScaledDistance(d - input.box.w), \
+         DsScaledDistance(d - input.box.z))",
+    ] {
+        assert!(
+            shade.contains(guarded),
+            "{HLSL}'s DsShadeOrdered does not contain `{guarded}`."
+        );
+    }
+}
+
+/// `DsMsdfSample` is the composition of the two parts the ordered path calls in
+/// two stages, so the glyph's mapping is written once.
+#[test]
+fn both_paths_map_a_glyph_with_the_same_two_functions() {
+    let sample = BRG_FUNCTIONS[2];
+    assert_eq!(
+        hlsl_function(HLSL, sample),
+        format!(
+            "{sample} {{ DsAtlasMap map = DsMsdfMap(rect, quad, half_texel, p); \
+             return DsMsdfTexel(map.uv, map.limits);"
+        )
+    );
+    assert_eq!(
+        hlsl_function(HLSL, ATLAS_MAP),
+        format!(
+            "{ATLAS_MAP} {{ DsAtlasMap map; float2 t = (p - quad.xy) / quad.zw; \
+             map.uv = float2(rect.x + t.x * rect.z, rect.y + rect.w - t.y * rect.w); \
+             float2 lo = rect.xy + half_texel; \
+             float2 hi = rect.xy + rect.zw - half_texel; \
+             map.limits = float4(min(lo, hi), max(lo, hi)); return map;"
+        )
+    );
+    assert_eq!(
+        hlsl_function(HLSL, ATLAS_TEXEL),
+        format!(
+            "{ATLAS_TEXEL} {{ uv = clamp(uv, limits.xy, limits.zw); \
+             return SAMPLE_TEXTURE2D_LOD(_DsAtlas, sampler_DsAtlas, uv, 0).rgb;"
+        )
     );
 }
 
@@ -356,32 +937,43 @@ fn an_assignment_is_told_from_a_read() {
 
 /// Nothing the fragment stage runs changes a value after it crosses.
 ///
-/// `the_varyings_carry_the_instance_row_flat` pins where `DsShade` restores each
-/// value. A second assignment, to an interpolant, to a restored name or to one of
-/// the locals taken from them, draws from another value with that text in place.
+/// A second assignment, to an interpolant or to one of the locals taken from
+/// them, draws from another value. On the ordered path the fragment stage has
+/// only its input; on the BatchRendererGroup path `DsShade` has the per-instance
+/// names and the locals it copies them to.
 #[test]
 fn the_fragment_stage_changes_no_value_that_crosses() {
-    let restored = ["_DsQuad", "_DsCorners", "_DsShade", "_DsPaint"];
-    let locals = ["quad", "paint", "aa", "kind", "row", "corners", "msdf"];
     for (path, signature, body) in fragment_bodies() {
-        let in_shade = signature == SHADE;
-        for name in restored.into_iter().chain(["input"]).chain(locals) {
-            if !in_shade && locals.contains(&name) {
-                continue;
-            }
-            // One restore or one declaration, both in `DsShade`.
-            let expected = usize::from(in_shade && name != "input");
+        assert_eq!(
+            writes(&body, "input"),
+            0,
+            "{path}'s `{signature}` assigns to an interpolant."
+        );
+    }
+    let instanced = ["_DsQuad", "_DsCorners", "_DsShade", "_DsPaint", "input"];
+    let locals = ["quad", "paint", "aa", "kind", "row", "corners", "msdf"];
+    for signature in BRG_FUNCTIONS {
+        let body = hlsl_function(HLSL, signature);
+        for name in instanced {
             assert_eq!(
                 writes(&body, name),
-                expected,
-                "{path}'s `{signature}` assigns to `{name}` other than {expected} time(s)."
+                0,
+                "{HLSL}'s `{signature}` assigns to `{name}`."
             );
         }
+    }
+    let shade = hlsl_function(HLSL, SHADE);
+    for name in locals {
+        assert_eq!(
+            writes(&shade, name),
+            1,
+            "{HLSL}'s DsShade assigns to `{name}` other than where it declares it."
+        );
     }
 }
 
 /// One function reads the paint, stroke and glyph tables. The vertex stage calls
-/// it on the ordered path and `DsShadeRows` on the BatchRendererGroup path, and
+/// it on the ordered path and `DsShade` on the BatchRendererGroup path, and
 /// nothing else does.
 #[test]
 fn one_function_reads_the_fixed_rows() {
@@ -396,29 +988,19 @@ fn one_function_reads_the_fixed_rows() {
                  This is about `{signature}`."
             );
         }
-        let calls = body.matches("DsFixedRows(").count();
-        let expected = [ROWS, VERTEX, SHADE_ROWS].contains(&signature.as_str());
+        let expected = [ROWS, VERTEX, SHADE].contains(&signature.as_str());
         assert_eq!(
-            calls,
-            usize::from(expected),
-            "{HLSL}'s `{signature}` names `DsFixedRows` {calls} time(s)."
+            body.contains("DsFixedRows("),
+            expected,
+            "{HLSL}'s `{signature}` must name `DsFixedRows`: {expected}."
         );
     }
-    assert!(
-        procedural_branch(&hlsl_function(HLSL, VERTEX)).contains("DsFixedRows("),
-        "{HLSL}'s DsVertex does not call `DsFixedRows` in its procedural branch."
-    );
+    let vertex = hlsl_function(HLSL, VERTEX);
+    assert_eq!(calls(&vertex, "DsFixedRows"), 1);
     assert_eq!(
-        hlsl_function(HLSL, SHADE_ROWS),
-        format!(
-            "{SHADE_ROWS} {{ #ifdef DASHSCENE_PROCEDURAL \
-             DsRows rows; rows.row0 = input.row0; rows.row1 = input.row1; \
-             return rows; \
-             #else return DsFixedRows(kind, row); #endif"
-        ),
-        "{HLSL}'s DsShadeRows does not take each fixed row from its own \
-         interpolant on the ordered path, or does not read the tables on the \
-         BatchRendererGroup path alone."
+        calls(ordered_branches(&vertex).0, "DsFixedRows"),
+        1,
+        "{HLSL}'s DsVertex does not call `DsFixedRows` on the ordered path alone."
     );
 }
 
@@ -434,12 +1016,12 @@ fn one_function_reads_the_fixed_rows() {
 fn each_arm_asks_for_its_own_kinds_rows() {
     let shade = hlsl_function(HLSL, SHADE);
     let arms = [
-        "if (kind == DS_KIND_TEXT) { DsRows rows = DsShadeRows(input, DS_KIND_TEXT, row);",
-        "float4 plainColour = DsShadeRows(input, DS_KIND_FILL_SOLID, row).row0; return ",
-        "if (kind == DS_KIND_STROKE) { DsRows rows = DsShadeRows(input, DS_KIND_STROKE, row);",
+        "if (kind == DS_KIND_TEXT) { DsRows rows = DsFixedRows(DS_KIND_TEXT, row);",
+        "float4 plainColour = DsFixedRows(DS_KIND_FILL_SOLID, row).row0; return ",
+        "if (kind == DS_KIND_STROKE) { DsRows rows = DsFixedRows(DS_KIND_STROKE, row);",
         "if (kind == DS_KIND_FILL_GRADIENT) { \
-         DsRows rows = DsShadeRows(input, DS_KIND_FILL_GRADIENT, row);",
-        "else { colour = DsShadeRows(input, DS_KIND_FILL_SOLID, row).row0; }",
+         DsRows rows = DsFixedRows(DS_KIND_FILL_GRADIENT, row);",
+        "else { colour = DsFixedRows(DS_KIND_FILL_SOLID, row).row0; }",
     ];
     for arm in arms {
         assert_eq!(
@@ -450,10 +1032,146 @@ fn each_arm_asks_for_its_own_kinds_rows() {
         );
     }
     assert_eq!(
-        shade.matches("DsShadeRows(").count(),
+        shade.matches("DsFixedRows(").count(),
         arms.len(),
         "{HLSL}'s DsShade asks for table rows outside the arms named here."
     );
+}
+
+/// The BatchRendererGroup branch keeps the terms listed here: how it multiplies
+/// the coverage, the opacity and the alpha, and how it takes a shape and a gradient
+/// from their own values.
+///
+/// The lit classes draw with this branch, and no gate holds its colours to a
+/// tolerance. Each needle is one term, so that the message names what is missing.
+///
+/// **It holds the terms it lists and no others**, so a wrong term that is not in
+/// the list passes. The glyph arm is one known omission: an `if (true)` in place of its test of
+/// `msdf.w` passes this test. No painter draws glyphs with this branch: every
+/// glyph run draws on the ordered path.
+#[test]
+fn the_batch_renderer_group_branch_keeps_the_listed_terms() {
+    let shade = hlsl_function(HLSL, SHADE);
+    let brg = ordered_branches(&shade).1;
+    let gradient = hlsl_function(HLSL, BRG_FUNCTIONS[1]);
+    for (body, needle, what) in [
+        (
+            brg,
+            "shape * DsClipCoverage(paint.z, paint.w, input.placed)",
+            "the clip's coverage does not multiply the shape's",
+        ),
+        (
+            brg,
+            "input.placed) * _DsShade.x;",
+            "the node's opacity does not multiply the coverage",
+        ),
+        (
+            brg,
+            "float plainCover = coverage(plainD, aa) * _DsShade.x;",
+            "the node's opacity does not multiply a plain fill's coverage",
+        ),
+        (
+            brg,
+            "kind == DS_KIND_FILL_SOLID && paint.w == 0u &&",
+            "a clipped fill takes the plain fill's return, which has no clip",
+        ),
+        (
+            brg,
+            "&& all(_DsCorners == 0.0))",
+            "a rounded fill takes the plain fill's return, which has square corners",
+        ),
+        (
+            brg,
+            "input.local - (quad.xy + plainHalf), plainHalf,",
+            "a plain fill is not placed about the centre of its box",
+        ),
+        (
+            brg,
+            "return float4(plainColour.rgb, plainColour.a * plainCover);",
+            "a plain fill's own alpha does not multiply its coverage",
+        ),
+        (
+            brg,
+            "return float4(colour.rgb, colour.a * cover);",
+            "the paint's own alpha does not multiply the coverage",
+        ),
+        (
+            brg,
+            "{ shape = coverage(d, aa); if (kind == DS_KIND_FILL_GRADIENT)",
+            "a fill does not take its coverage from the distance to its box",
+        ),
+        (
+            brg,
+            "float2 plainHalf = quad.zw * 0.5;",
+            "a plain fill does not have half the size of its box",
+        ),
+        (
+            brg,
+            "float2 halfSize = quad.zw * 0.5;",
+            "the shape does not have half the size of its box",
+        ),
+        (
+            brg,
+            "float d = rounded_box_sdf(input.local - centre, halfSize, _DsCorners);",
+            "the shape does not have the corners of its node",
+        ),
+        (
+            brg,
+            "float2 centre = quad.xy + halfSize;",
+            "the shape is not placed about the centre of its box",
+        ),
+        (
+            &gradient,
+            "else { t = gradient_linear_t(p, axes.origin, axes.primary, axes.secondary); }",
+            "a linear gradient is drawn with another parameterization",
+        ),
+        (
+            &gradient,
+            "if (kind == DS_GRADIENT_RADIAL) { t = gradient_radial_t(",
+            "a radial gradient is drawn with another parameterization",
+        ),
+        (
+            &gradient,
+            "gradient_radial_t(p, axes.origin, axes.primary, axes.secondary);",
+            "a radial gradient does not take its two axes in order",
+        ),
+        (
+            &gradient,
+            "if (kind == DS_GRADIENT_ANGULAR) { t = gradient_angular_t(",
+            "an angular gradient is drawn with another parameterization",
+        ),
+        (
+            &gradient,
+            "gradient_angular_t(p, axes.origin, axes.primary, axes.secondary);",
+            "an angular gradient does not take its two axes in order",
+        ),
+        (
+            &gradient,
+            "if (kind == DS_GRADIENT_DIAMOND) { t = gradient_diamond_t(",
+            "a diamond gradient is drawn with another parameterization",
+        ),
+        (
+            &gradient,
+            "gradient_diamond_t(p, axes.origin, axes.primary, axes.secondary);",
+            "a diamond gradient does not take its two axes in order",
+        ),
+        (
+            &gradient,
+            "return DsStripColour(t, DsStripRow(row));",
+            "a gradient does not read its own row of the strip",
+        ),
+        (
+            &gradient,
+            "uint kind = (uint)frame.z;",
+            "the gradient's parameterization is not read from its own word",
+        ),
+    ] {
+        assert_eq!(
+            body.matches(needle).count(),
+            1,
+            "{HLSL}'s BatchRendererGroup branch does not contain `{needle}` once: {what}."
+        );
+    }
 }
 
 /// Each kind reads two rows of its own table with that table's own stride and
@@ -478,7 +1196,7 @@ fn each_kind_reads_its_own_rows() {
              #ifdef DASHSCENE_CLASS_TEXT if (kind == DS_KIND_TEXT) {{ \
              rows.row0 = _DsGlyphs[row * DS_GLYPH_WORDS]; \
              rows.row1 = _DsGlyphs[row * DS_GLYPH_WORDS + 1u]; }} else #endif \
-             #if DS_HAS_STROKES if (kind == DS_KIND_STROKE) {{ \
+             #if DS_DRAWS_STROKES if (kind == DS_KIND_STROKE) {{ \
              rows.row0 = _DsStrokes[row * DS_STROKE_WORDS]; \
              rows.row1 = _DsStrokes[row * DS_STROKE_WORDS + 1u]; }} else #endif \
              {{ uint first = (uint)_DsGlobals.y + row; uint next = 0u; \
@@ -492,10 +1210,10 @@ fn each_kind_reads_its_own_rows() {
 
     let shade = hlsl_function(HLSL, SHADE);
     for needle in [
-        "DsShadeRows(input, DS_KIND_TEXT, row); colour = rows.row0; float4 msdf = rows.row1;",
-        "DsShadeRows(input, DS_KIND_STROKE, row); \
+        "DsFixedRows(DS_KIND_TEXT, row); colour = rows.row0; float4 msdf = rows.row1;",
+        "DsFixedRows(DS_KIND_STROKE, row); \
          colour = rows.row0; float4 params = rows.row1;",
-        "DsShadeRows(input, DS_KIND_FILL_GRADIENT, row); \
+        "DsFixedRows(DS_KIND_FILL_GRADIENT, row); \
          colour = DsGradientColour(row, rows.row0, rows.row1, quad, input.local);",
     ] {
         assert!(
@@ -506,33 +1224,26 @@ fn each_kind_reads_its_own_rows() {
     }
 }
 
-/// The fragment stage reads no part of the instance row that does not cross.
+/// The fragment stage of the ordered path names no part of the instance row.
 ///
-/// `_DsPivot` and the last three components of `_DsShade` are not passed. A
-/// read of one compiles on the ordered path and gives a value nothing set. The
-/// row itself, `ds_Instance`, is refused because it reaches both without those
-/// names.
+/// The per-instance names expand to `ds_Instance` there, which only the vertex
+/// stage fills, so a read of one compiles and gives a value nothing set. The row
+/// itself is refused because it reaches every part without those names.
 #[test]
 fn the_fragment_stage_reads_only_what_crosses() {
     for (path, signature, body) in fragment_bodies() {
-        assert!(
-            !body.contains("_DsPivot"),
-            "{path}'s `{signature}` reads `_DsPivot`, which no interpolant carries."
-        );
-        assert!(
-            !body.contains("ds_Instance"),
-            "{path}'s `{signature}` names `ds_Instance`. Read a value by its `_Ds*` \
-             name, which this scan checks."
-        );
-        for (at, name) in body.match_indices("_DsShade") {
-            let member: String = body[at + name.len()..]
-                .chars()
-                .take_while(|c| c.is_alphanumeric() || matches!(c, '.' | '_'))
-                .collect();
-            assert_eq!(
-                member, ".x",
-                "{path}'s `{signature}` reads `_DsShade{member}`; only `_DsShade.x` \
-                 crosses to the fragment stage."
+        for name in [
+            "_DsQuad",
+            "_DsCorners",
+            "_DsShade",
+            "_DsPivot",
+            "_DsPaint",
+            "ds_Instance",
+        ] {
+            assert!(
+                !body.contains(name),
+                "{path}'s `{signature}` reads `{name}`, which only the vertex stage \
+                 fills on the ordered path."
             );
         }
     }
@@ -689,7 +1400,7 @@ fn the_entry_points_are_the_pinned_stage_functions() {
 /// and `DsShade`.
 ///
 /// **Exact.** The scans above pin what those two functions write and read, so a
-/// wrapper that changes an interpolant between them, `row0` for `row1` or an
+/// wrapper that changes an interpolant between them, `radii` for `box` or an
 /// opacity of 1, would draw a wrong picture with every one of them green.
 #[test]
 fn the_stage_wrappers_pass_the_interpolants_through() {

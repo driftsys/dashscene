@@ -1,0 +1,4 @@
+product, tile: rows 335 to 342, x 1022 to 1148 (127 px): 0 of 1016 pixels differ; largest colour step across the seam 150
+product, clipped circle: rows 617 to 624, x 1586 to 1682 (97 px): 0 of 776 pixels differ; largest colour step across the seam 157
+bound0, tile: rows 335 to 342, x 1022 to 1148 (127 px): 0 of 1016 pixels differ; largest colour step across the seam 150
+bound0, clipped circle: rows 617 to 624, x 1586 to 1682 (97 px): 0 of 776 pixels differ; largest colour step across the seam 157

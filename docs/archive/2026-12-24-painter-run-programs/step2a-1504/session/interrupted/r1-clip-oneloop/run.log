@@ -1,0 +1,8 @@
+unity-frame-cost: device Pixel 5, commit e4281870, 1 sweep(s) of 25s per entry, player arguments '-renderer painter -pulse 0 -clip-state onebox-as-loop'
+unity-frame-cost: sweep A
+unity-frame-cost: sweep A: 0 sample(s) over 8 entries
+unity-frame-cost: sweep A: extent(s) 2340x1080 
+unity-frame-cost: held at rest (-pulse 0): no frame-cost or thread-cost table
+unity-frame-cost: wrote docs/archive/2026-12-24-painter-run-programs/step2a-1504/session/r1-clip-oneloop/unity-cpu.md — 8 row(s) from 8 dump(s)
+unity-frame-cost: wrote docs/archive/2026-12-24-painter-run-programs/step2a-1504/session/r1-clip-oneloop/unity-gpu.md — 48 row(s) from 48 captured line(s)
+unity-frame-cost: one extent (2340x1080 ) and one API (Vulkan ) across every sweep

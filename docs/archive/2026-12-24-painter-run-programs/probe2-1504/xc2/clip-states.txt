@@ -1,0 +1,15 @@
+scene layout arm de: none 91 one 0 loop 0 | SOLID/nonex87 STROKE/nonex1 SOLID/nonex3
+scene layout arm e: none 91 one 0 loop 0 | SOLID/nonex87 STROKE/nonex1 SOLID/nonex3
+scene layout arm ec: none 91 one 0 loop 0 | SOLID/nonex87 STROKE/nonex1 SOLID/nonex3
+scene layout arm xc: none 91 one 0 loop 0 | SOLID/nonex87 STROKE/nonex1 SOLID/nonex3
+scene layout arm xc2: none 91 one 0 loop 0 | SOLID/nonex87 STROKE/nonex1 SOLID/nonex3
+scene surfaces arm de: none 0 one 0 loop 88 | GRADIENT/loopx32 STROKE/loopx1 TEXT/loopx9 TEXT/loopx20 SOLID/loopx1 STROKE/loopx1 GRADIENT/loopx1 STROKE/loopx1 GRADIENT/loopx1 STROKE/loopx1 GRADIENT/loopx2 SOLID/loopx5 GRADIENT/loopx3 SOLID/loopx1 GRADIENT/loopx1 SOLID/loopx5 STROKE/loopx1 SOLID/loopx2
+scene surfaces arm e: none 0 one 0 loop 88 | GRADIENT/loopx32 STROKE/loopx1 TEXT/loopx9 TEXT/loopx20 SOLID/loopx1 STROKE/loopx1 GRADIENT/loopx1 STROKE/loopx1 GRADIENT/loopx1 STROKE/loopx1 GRADIENT/loopx2 SOLID/loopx5 GRADIENT/loopx3 SOLID/loopx1 GRADIENT/loopx1 SOLID/loopx5 STROKE/loopx1 SOLID/loopx2
+scene surfaces arm ec: none 84 one 4 loop 0 | GRADIENT/nonex32 STROKE/nonex1 TEXT/nonex9 TEXT/nonex20 SOLID/nonex1 STROKE/nonex1 GRADIENT/nonex1 STROKE/nonex1 GRADIENT/nonex1 STROKE/nonex1 GRADIENT/nonex2 SOLID/nonex5 GRADIENT/onex3 SOLID/nonex1 GRADIENT/onex1 SOLID/nonex5 STROKE/nonex1 SOLID/nonex2
+scene surfaces arm xc: none 84 one 4 loop 0 | GRADIENT/nonex32 STROKE/nonex1 TEXT/nonex9 TEXT/nonex20 SOLID/nonex1 STROKE/nonex1 GRADIENT/nonex1 STROKE/nonex1 GRADIENT/nonex1 STROKE/nonex1 GRADIENT/nonex2 SOLID/nonex5 GRADIENT/onex3 SOLID/nonex1 GRADIENT/onex1 SOLID/nonex5 STROKE/nonex1 SOLID/nonex2
+scene surfaces arm xc2: none 84 one 0 loop 4 | GRADIENT/nonex32 STROKE/nonex1 TEXT/nonex9 TEXT/nonex20 SOLID/nonex1 STROKE/nonex1 GRADIENT/nonex1 STROKE/nonex1 GRADIENT/nonex1 STROKE/nonex1 GRADIENT/nonex2 SOLID/nonex5 GRADIENT/loopx3 SOLID/nonex1 GRADIENT/loopx1 SOLID/nonex5 STROKE/nonex1 SOLID/nonex2
+scene typography arm de: none 0 one 0 loop 393 | SOLID/loopx10 TEXT/loopx9 TEXT/loopx59 SOLID/loopx1 TEXT/loopx30 SOLID/loopx5 TEXT/loopx5 TEXT/loopx215 SOLID/loopx1 TEXT/loopx57 SOLID/loopx1
+scene typography arm e: none 0 one 0 loop 393 | SOLID/loopx10 TEXT/loopx9 TEXT/loopx59 SOLID/loopx1 TEXT/loopx30 SOLID/loopx5 TEXT/loopx5 TEXT/loopx215 SOLID/loopx1 TEXT/loopx57 SOLID/loopx1
+scene typography arm ec: none 392 one 1 loop 0 | SOLID/nonex10 TEXT/nonex9 TEXT/nonex59 SOLID/nonex1 TEXT/nonex30 SOLID/nonex5 TEXT/nonex5 TEXT/nonex215 SOLID/nonex1 TEXT/onex1 TEXT/nonex56 SOLID/nonex1
+scene typography arm xc: none 392 one 1 loop 0 | SOLID/nonex10 TEXT/nonex9 TEXT/nonex59 SOLID/nonex1 TEXT/nonex30 SOLID/nonex5 TEXT/nonex5 TEXT/nonex215 SOLID/nonex1 TEXT/onex1 TEXT/nonex56 SOLID/nonex1
+scene typography arm xc2: none 392 one 0 loop 1 | SOLID/nonex10 TEXT/nonex9 TEXT/nonex59 SOLID/nonex1 TEXT/nonex30 SOLID/nonex5 TEXT/nonex5 TEXT/nonex215 SOLID/nonex1 TEXT/loopx1 TEXT/nonex56 SOLID/nonex1

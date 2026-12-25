@@ -261,12 +261,16 @@ the Canvas's on all six rows, and its process CPU per presented frame was lower
 on five rows of six. **Two items hold the epic open**:
 
 - **The GPU rows, all six.** Story #1504, an eleventh story, works on the
-  painter's cost per shaded pixel, and the rows are taken again after it. Its
-  first step is built: on the ordered path the vertex stage reads the instance
-  and parameter tables, and an interim reading at rest is 1.7 to 3.2 times the
-  Canvas on the three scenes, so the clause is still not met. The next step is
-  the per-corner arithmetic, within R-T5, and one fragment program per kind of
-  paint.
+  painter's cost per shaded pixel, and the rows are taken again after it. Two
+  steps are built, both on the ordered path: the vertex stage reads the instance
+  and parameter tables, and then step 2a computes the per-corner arithmetic
+  there, within R-T5, and draws each run with a program for its kind of paint
+  and its clip state. An interim reading after step 2a at rest is below the
+  Canvas on `layout`, and 1.24 and 1.07 times the Canvas on `surfaces` and
+  `typography`. It does not rule on the clause: the verdict of 2026-12-23 stands
+  until the rows are taken again after step 2b. What waits is step 2b: programs
+  per gradient type and for square solids, and strokes drawn without their empty
+  middle.
 - **The process-CPU row on `layout` at rest**, where the painter is not lower:
   6.83 against 6.74 ms. The row stands as recorded, and is read with the CPU
   band the owner set when the rows are retaken after story #1504.

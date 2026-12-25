@@ -61,10 +61,10 @@ split at all, because one is never more than 256.
 
 Text was what made more than one material necessary. A glyph is sampled from a
 font atlas, an atlas is a texture, and a texture is bound to a material — so a
-document naming three typefaces needs three text materials over one shader,
-alongside the class material that draws every non-text node. The material
-therefore changed along the command list for a real document: a stretch of class
-commands, then a stretch of text commands, and so on.
+document naming three typefaces needs at least three text materials over one
+shader, alongside the class material that draws every non-text node. The
+material therefore changed along the command list for a real document: a stretch
+of class commands, then a stretch of text commands, and so on.
 
 ## 3. The contract — what BRG does and does not promise
 

@@ -1,0 +1,12 @@
+Physical size: 1080x2340
+0
+0
+  AC powered: true
+  USB powered: false
+  Wireless powered: false
+  Dock powered: false
+  level: 100
+  temperature: 184
+  mCurrentFocus=Window{3ff0ee3 u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}
+    mShowingDream=false mDreamingLockscreen=false
+ 15:53:49 up 4 days,  9:01,  0 users,  load average: 0.20, 0.25, 0.35

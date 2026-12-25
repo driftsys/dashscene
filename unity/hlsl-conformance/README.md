@@ -100,11 +100,31 @@ consumer on the same machine:
 `ProbeJson.SelfCheck` passed on that editor's runtime, so its `double.Parse`
 lands all six adversarial literals on the correctly-rounded double.
 
+The table has gained the per-corner and per-pixel parts of those functions since
+(2026-12-24, issue #1504). On the same machine with Unity `6000.3.23f1`, the
+thirteen HLSL figures above are unchanged, and the added functions measured as
+below. The WGSL column is the output of
+`cargo nextest run -p dashscene-gpu --test layer2_conformance --no-capture`,
+kept in
+`docs/archive/2026-12-24-painter-run-programs/step2a-1504/evidence/wgsl-figures.txt`:
+
+    function                             tolerance    HLSL/Unity   WGSL/wgpu
+    rounded_box_sdf_clamped                2.0e-2        3.815e-6     3.815e-6
+    coverage_ramp                          1.0e-6        0            0
+    gradient_linear_from_local             1.0e-5        0            0
+    gradient_radial_from_local             1.0e-5        0            0
+    gradient_angular_from_local            1.0e-5        5.364e-7     1.192e-7
+    gradient_angular_snapped_from_local    1.0e-5        4.172e-7     5.960e-8
+    gradient_diamond_from_local            1.0e-5        0            0
+    stroke_band                            1.0e-6        0            0
+    stroke_band_coverage                   1.0e-6        0            0
+
 Two readings are worth keeping, and neither was predicted:
 
-- **The worst error is the same figure on eleven of the thirteen.** The two that
-  move do so for different reasons, and only one of them is understood.
-  `gradient_angular_t`'s generated body is the WGSL operation for operation —
+- **The worst error is the same figure on eleven of the first table's
+  thirteen.** The two that move do so for different reasons, and only one of
+  them is understood. `gradient_angular_t`'s generated arithmetic, which is now
+  in `gradient_angular_from_local`, is the WGSL operation for operation —
   `frac(atan2(y, x) / 6.2831855 + 1.0)` against `fract(atan2(…) / tau + 1.0)` —
   so what differs is the platform's own `atan2` and `frac`, and it is about 15
   times worse through the HLSL: 1.8e-6 against a tolerance of 1e-5, five times
@@ -134,7 +154,7 @@ comparing, and each had already been a real defect in this repository's own
 consumer. They are met here rather than rediscovered:
 
 - **The counts are pinned outside the file.** `DashsceneHlslConformance.Pinned`
-  states thirteen functions, their probe counts, their component counts, their
+  states 22 functions, their probe counts, their component counts, their
   positional argument names **and their tolerances**; `PinnedProbes` and
   `PinnedValues` state the two totals separately, so a typo in one statement is
   caught by the other. The set comparison runs both ways — **a function in the
@@ -192,11 +212,11 @@ run after the parse, beside the pins:
   parser; this measures the runtime rather than trusting the framework's
   documentation.
 - **`CheckSymbols`** asserts each function is defined in the generated HLSL
-  under the symbol the compute shader calls. Twelve of thirteen are the WGSL
-  name; `median3` is `median3_`, because naga appends an underscore to a name
-  ending in a digit. Without this, a naga version that renamed something else
-  would fail as an undeclared-identifier compile error with nothing saying that
-  the translator's namer is where to look.
+  under the symbol the compute shader calls. All but one are the WGSL name;
+  `median3` is `median3_`, because naga appends an underscore to a name ending
+  in a digit. Without this, a naga version that renamed something else would
+  fail as an undeclared-identifier compile error with nothing saying that the
+  translator's namer is where to look.
 - **`CheckComputeStruct`** reads `SdfConformance.compute`'s own `Probe` and
   requires its member list to be exactly the four this harness packs. The
   `Marshal.SizeOf<Probe>()` check beside it compares the C# struct against a C#
@@ -220,7 +240,7 @@ of 1e-3, and component 2 of `gradient_ramp`'s probe 3, a `vec4f` row against
    agrees with the right one. `gradient_ramp`'s probe 3 component 2 is flat
    index 14, which a dropped divisor reports as probe 14 and a swapped mapping
    as `probe 2[3]`;
-3. **exactly two of 2555 values differing.** Without it, any mutation that makes
+3. **exactly two of 2750 values differing.** Without it, any mutation that makes
    the gate reject _everything_ — a zeroed tolerance, a broken readback — passes
    the control, because the corrupted probes are among the failures too.
 

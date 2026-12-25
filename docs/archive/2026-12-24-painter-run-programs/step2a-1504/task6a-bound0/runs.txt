@@ -1,0 +1,11 @@
+SCRATCH-RUNS class=UnlitOverlay doc=Loop runs=1 instances=42 none=41 loop=1 name-a-clip=18 : General/Loopx42
+SCRATCH-RUNS class=LitCutout doc=Loop runs=0 instances=42 none=0 loop=0 name-a-clip=0 :
+SCRATCH-RUNS class=UnlitOverlay doc=Loop runs=1 instances=42 none=41 loop=1 name-a-clip=18 : General/Loopx42
+SCRATCH-RUNS class=UnlitOverlay doc=Loop runs=5 instances=27 none=27 loop=0 name-a-clip=20 : General/Loopx8 atlas0/General/Loopx12 General/Loopx4 atlas1/General/Loopx2 General/Loopx1
+SCRATCH-RUNS class=UnlitOverlay doc=Loop runs=4 instances=58 none=54 loop=4 name-a-clip=4 : General/Loopx3 atlas1/General/Loopx9 atlas0/General/Loopx20 General/Loopx26
+SCRATCH-RUNS class=UnlitOverlay doc=Loop runs=11 instances=393 none=382 loop=11 name-a-clip=57 : General/Loopx10 atlas1/General/Loopx9 atlas0/General/Loopx59 General/Loopx1 atlas2/General/Loopx30 General/Loopx5 atlas1/General/Loopx5 atlas0/General/Loopx215 General/Loopx1 atlas0/General/Loopx57 General/Loopx1
+SCRATCH-RUNS class=UnlitOverlay doc=None runs=1 instances=93 none=93 loop=0 name-a-clip=0 : General/Nonex93
+SCRATCH-RUNS class=UnlitOverlay doc=Loop runs=1 instances=42 none=41 loop=1 name-a-clip=18 : General/Loopx42
+SCRATCH-RUNS class=UnlitOverlay doc=Loop runs=1 instances=4 none=4 loop=0 name-a-clip=0 : General/Loopx4
+SCRATCH-RUNS class=UnlitOverlay doc=None runs=1 instances=3 none=3 loop=0 name-a-clip=0 : General/Nonex3
+SCRATCH-RUNS class=UnlitOverlay doc=Loop runs=2 instances=22 none=22 loop=0 name-a-clip=18 : General/Loopx9 atlas0/General/Loopx13

@@ -557,6 +557,11 @@ public static class RenderGateBuild
             // failure — which is why the option carries this measurement
             // rather than a claim about a verdict.
             options = BuildOptions.Development,
+
+            // The package compiles `BrgPainter.CutForGate` with this alone. The
+            // gate's clip phase uses it to draw with the general program and
+            // with every clip loop, which its documents do not select.
+            extraScriptingDefines = new[] { "DASHSCENE_RENDER_GATE" },
         };
 
         BuildReport report;

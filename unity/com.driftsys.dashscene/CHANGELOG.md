@@ -8,6 +8,25 @@ the Cargo workspace rather than moving on its own.
 
 ### Added
 
+- **The overlay class draws each run with a program for its kind of paint**
+  (story #1504). `UnlitOverlay.shader` has the local keywords `DS_ONLY_SOLID`,
+  `DS_ONLY_GRADIENT` and `DS_ONLY_STROKE`, one group, so at most one is set.
+  Each makes the kind a constant in both stages of the ordered path, so the
+  program holds the code of that kind alone. With none the program is the
+  general one, which draws every kind. An overlay painter has class materials
+  for each program, and `DrawRouting.CutRuns` also ends a run where the kind
+  changes, so a document takes more draws than before. A frame that would need
+  more than 64 runs that way (`DrawRouting.MostOrderedRuns`) is cut by material
+  alone, as before, and its nodes are drawn with the general program. No picture
+  changes, except that a pixel on the edge of a single clip box can change by
+  rounding, because the general program has no code for one box and uses the
+  clip loop. `BrgPainter.KindSetKeywordAgreement` takes the document's kind set
+  and compares each material with the keywords of its own program, and
+  `BrgPainter.OrderedRunAgreement` does the same for the material of each run.
+  Both are for a test. `Runtime/KindSetKeywords.cs` spells the names. The group
+  multiplies the shader's keyword combinations by four, and R-E6's `KeepAll`
+  compiles them all into a player.
+
 - **A GPU-time instrument, beside the frame-cost and thread-cost lines** (story
   #1451). `Runtime/Engine/DashsceneGpuTime.cs` reads `gpuFrameTime` from Unity's
   `FrameTimingManager`, and `DashsceneCanvasBaseline` logs
@@ -109,22 +128,24 @@ the Cargo workspace rather than moving on its own.
   one texture sample** (story #1449). `DashsceneRuntime.KindSet()` wraps
   `ds_runtime_kind_set` — bit 0 the document clips, bit 1 it strokes — and
   `BrgPainter.ApplyKindSet` toggles `DS_HAS_CLIPS` and `DS_HAS_STROKES` on the
-  materials it draws with, on every drawn frame and only when the bits moved.
-  With the keyword undefined the clip loop, or the stroke arm and its table
-  read, are compiled out. `Runtime/KindSetKeywords.cs` carries the bits-to-
-  keywords mapping, in `Runtime/` rather than beside the painter because
-  `unity/ffi-check` compiles `Runtime/**` and excludes `Runtime/Engine/**`.
-  `Text.shader` declares no `DS_HAS_STROKES`: its arm returns before that
-  branch, so the keyword would remove no code and R-E6's `KeepAll` would compile
-  both halves of it anyway. `DashsceneRuntime.GradientStrip()` wraps
-  `ds_runtime_gradient_strip`, and `DsGradientColour` now takes one filtered
-  texel of `_DsGradientStrip` — a 256-texel row per gradient row of the paint
-  heap, baked by the library and copied into a
+  class materials, on every drawn frame and only when the bits moved; a material
+  for one kind of paint never takes the second, and since story #1504 a material
+  of the ordered path takes the first from its clip state. With the keyword
+  undefined the clip loop, or the stroke arm and its table read, are compiled
+  out; the `DS_ONLY_STROKE` program keeps its stroke arm.
+  `Runtime/KindSetKeywords.cs` carries the bits-to-keywords mapping, in
+  `Runtime/` rather than beside the painter because `unity/ffi-check` compiles
+  `Runtime/**` and excludes `Runtime/Engine/**`. `Text.shader` declares no
+  `DS_HAS_STROKES`: its arm returns before that branch, so the keyword would
+  remove no code and R-E6's `KeepAll` would compile both halves of it anyway.
+  `DashsceneRuntime.GradientStrip()` wraps `ds_runtime_gradient_strip`, and a
+  gradient now takes one filtered texel of `_DsGradientStrip` — a 256-texel row
+  per gradient row of the paint heap, baked by the library and copied into a
   `Texture2D(256, rows, RGBA32, linear)` when the strip's generation moves — in
   place of the walk over eight offsets and up to eight colours it did per
-  fragment. Nothing on the C# side evaluates a ramp. `DsShade` also returns
-  early for a solid fill on a sharp box that nothing clips, computing the
-  general path's own arithmetic in the same grouping.
+  fragment. Nothing on the C# side evaluates a ramp. On the `BatchRendererGroup`
+  path `DsShade` also returns early for a solid fill on a sharp box that nothing
+  clips, computing the general path's own arithmetic in the same grouping.
 
 - **A thread-time instrument, beside the frame-cost line** (story #1443).
   `Runtime/Engine/DashsceneThreadCost.cs` reads five of Unity's own
@@ -296,9 +317,9 @@ the Cargo workspace rather than moving on its own.
   atlas index and carrying the sheet as well as the per-glyph placement, because
   an atlas index is the typesetter's font slot and not the index of the face a
   host passed (story #1123). `DashsceneRuntime.ReadAtlases` wraps it and
-  `BrgPainter.SetAtlases` consumes it, one linear texture and one material over
-  `Dashscene/Text` per sheet. Read the atlases after each load, not each frame:
-  the set is installed by a load and is not part of a commit.
+  `BrgPainter.SetAtlases` consumes it, one linear texture and three materials
+  over `Dashscene/Text` per sheet. Read the atlases after each load, not each
+  frame: the set is installed by a load and is not part of a commit.
 - `DashsceneRuntime.LoadDocumentWithText` and `TextFontFace` — the loader that
   takes a font cascade, which the package had left unwrapped, and without which
   a document's text shapes to nothing (story #1123).
@@ -361,19 +382,57 @@ the Cargo workspace rather than moving on its own.
 
 ### Changed
 
+- **On the ordered path the clip code follows the run and not the document**
+  (story #1504). `DrawRouting.ClipStateOf` tests each instance on every
+  `BrgPainter.Draw`, and an instance that lies fully inside its clip boxes is
+  drawn by a material without clip code. The test takes the packed arrays and
+  the current `EdgeWidth`, and anything it cannot decide keeps clip code, as
+  does a clipped instance when that width is zero or less, or not greater than
+  2^-16 of the largest coordinate among its quad, its clip box and its pivot.
+  Rounding in the shader's distance grows with the coordinates, and half an edge
+  width is the test's only margin against it. An instance that keeps it and
+  names exactly one clip box draws with the local keyword `DS_ONE_CLIP_BOX`: the
+  vertex stage reads the box and passes it in three more interpolant locations,
+  and the fragment stage reads no table. One that names more has the loop over
+  the boxes, `DS_HAS_CLIPS`. The two are one keyword group, which
+  `UnlitOverlay.shader` and `Text.shader` declare, so `UnlitOverlay.shader` has
+  96 keyword combinations and `Text.shader` 12. The general program takes the
+  loop for one box as well, because its vertex stage has no storage buffer left.
+  An overlay painter has eleven class materials, and every painter three text
+  materials per atlas. `DrawRouting.CutRuns` also ends a run where the clip
+  state changes. A frame past `DrawRouting.MostOrderedRuns` takes the clip state
+  of the document. `BrgPainter.ApplyKindSet` now sets `DS_HAS_CLIPS` on a lit
+  painter's class material alone. `BrgPainter.EnabledKindSetKeywords` reads the
+  general class material that the document's clip bit names, and
+  `BrgPainter.OrderedRunAgreement` also counts the runs with the clip loop and
+  those with the code for one clip box. A pixel on the edge of a single clip box
+  can move by a level or two at an edge width near one pixel, and by more where
+  the edge width is very small against the coordinates, because its position in
+  the box is now interpolated after a division.
+- **The ordered path computes in the vertex stage every shading value that is
+  constant or linear over a quad** (story #1504): the radius clamp, a stroke's
+  two limits, a gradient's local coordinate, a glyph's atlas coordinate, and the
+  colour times the node's opacity. The fragment stage evaluates the rest and
+  divides by no edge width outside the clip loop. An `EdgeWidth` of zero or less
+  still gives a hard edge. A pixel on an anti-aliased edge or a glyph can move
+  by a level or two, because a value is now interpolated after a division.
+  `DsStripColour` takes the gradient strip's texel on both paths, and the early
+  return for a plain fill is on the `BatchRendererGroup` path alone. An angular
+  gradient takes a point within 1/64 of `EdgeWidth` of either axis of its handle
+  frame as being on that axis, so such a point on the line where the gradient
+  starts takes the first stop. The `BatchRendererGroup` path is unchanged.
 - **The ordered path reads its tables in the vertex stage, once per vertex and
   not once per pixel** (story #1504). `DsVertex` loads the instance row and the
-  two paint, stroke or glyph rows of its kind and passes them to the fragment
-  stage as `nointerpolation` interpolants, so that stage reads no storage buffer
-  except the clip boxes. The vertex stage now reads up to four, which widens the
-  OpenGL ES 3.x limit issue #1492 records: a device that exposes two or three
-  there could draw this path before and may not now. `_DsGradientStrip` and
-  `_DsAtlas` are declared `TEXTURE2D_FLOAT`, which removes the wrong
-  anti-aliased edges seen on a Pixel 5 (issue #1509); a colour can move by a
-  level or two. The compiled GLES text held a document coordinate at 16 bits in
-  the temporary that takes the strip's sample. That the phone's Vulkan binary
-  does the same is inference. `docs/design/android-toolchain.md` has the interim
-  reading.
+  two paint, stroke or glyph rows of its kind, so the fragment stage reads no
+  storage buffer except the clip boxes. The vertex stage now reads up to four,
+  which widens the OpenGL ES 3.x limit issue #1492 records: a device that
+  exposes two or three there could draw this path before and may not now.
+  `_DsGradientStrip` and `_DsAtlas` are declared `TEXTURE2D_FLOAT`, which
+  removes the wrong anti-aliased edges seen on a Pixel 5 (issue #1509); a colour
+  can move by a level or two. The compiled GLES text held a document coordinate
+  at 16 bits in the temporary that takes the strip's sample. That the phone's
+  Vulkan binary does the same is inference. `docs/design/android-toolchain.md`
+  has the interim reading.
 
 - **The overlay class and text draw in document order through a render-graph
   pass** (story #1448). `UnlitOverlay` nodes and every glyph run, in every

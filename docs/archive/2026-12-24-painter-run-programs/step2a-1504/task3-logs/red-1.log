@@ -1,0 +1,487 @@
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.15s
+────────────
+ Nextest run ID d16297d9-6aa8-4461-b053-1fbc22f05194 with nextest profile: default
+    Starting 215 tests across 29 binaries
+        PASS [   0.010s] (  1/215) package-gate cs_scan::tests::a_range_is_carried_to_the_source_in_chars
+        PASS [   0.010s] (  2/215) package-gate cs_scan::tests::a_comment_cannot_contribute_a_token
+        PASS [   0.011s] (  3/215) package-gate cs_scan::tests::an_arm_ends_at_the_next_label_not_at_a_return
+        PASS [   0.012s] (  4/215) package-gate cs_scan::tests::a_body_is_bounded_by_its_own_braces
+        PASS [   0.013s] (  5/215) package-gate cs_scan::tests::a_verbatim_string_is_refused_rather_than_mis_read
+        PASS [   0.013s] (  6/215) package-gate cs_scan::tests::a_doubled_brace_survives_only_when_the_string_is_kept
+        PASS [   0.014s] (  7/215) package-gate cs_scan::tests::a_double_slash_inside_a_string_is_not_a_comment
+        PASS [   0.015s] (  8/215) package-gate cs_scan::tests::an_assignment_is_counted_however_it_is_spaced
+        PASS [   0.009s] (  9/215) package-gate cs_scan::tests::an_escape_survives_only_when_the_string_is_kept
+        PASS [   0.014s] ( 10/215) package-gate cs_scan::tests::an_interpolation_hole_is_kept_but_the_prose_is_not
+        PASS [   0.016s] ( 11/215) package-gate cs_scan::tests::blanking_only_comments_keeps_the_literal_and_drops_the_quotation_of_it
+        PASS [   0.019s] ( 12/215) package-gate cs_scan::tests::blanking_only_comments_does_not_read_a_slash_inside_a_string
+        PASS [   0.017s] ( 13/215) package-gate cs_scan::tests::call_arguments_ignores_a_match_that_does_not_begin_an_identifier
+        PASS [   0.019s] ( 14/215) package-gate cs_scan::tests::call_arguments_matches_every_call_not_only_the_first
+        PASS [   0.021s] ( 15/215) package-gate cs_scan::tests::call_arguments_is_empty_when_the_call_never_appears
+        PASS [   0.018s] ( 16/215) package-gate cs_scan::tests::parenthesized_panics_on_an_unbalanced_list
+        PASS [   0.018s] ( 17/215) package-gate cs_scan::tests::squeeze_keeps_no_leading_space
+        PASS [   0.014s] ( 18/215) package-gate cs_scan::tests::squeeze_makes_a_multi_line_expression_one_line
+        PASS [   0.013s] ( 19/215) package-gate hlsl_tests::a_condition_over_two_lines_is_refused
+        PASS [   0.012s] ( 20/215) package-gate hlsl_tests::a_function_that_returns_a_named_struct_is_a_definition
+        PASS [   0.012s] ( 21/215) package-gate hlsl_tests::a_macro_that_contains_a_body_is_refused
+        PASS [   0.011s] ( 22/215) package-gate hlsl_tests::a_signature_is_read_at_column_zero_and_control_flow_is_not_one
+        PASS [   0.009s] ( 23/215) package-gate hlsl_tests::an_indented_definition_is_refused
+        PASS [   0.006s] ( 24/215) package-gate hlsl_tests::an_indented_definition_with_a_semantic_is_refused
+        PASS [   0.012s] ( 25/215) package-gate hlsl_tests::an_indented_definition_on_one_line_is_refused
+        PASS [   0.012s] ( 26/215) package-gate hlsl_tests::an_indented_definition_with_its_semantic_below_the_colon_is_refused
+        PASS [   0.009s] ( 27/215) package-gate hlsl_tests::an_indented_definition_with_its_semantic_on_its_own_line_is_refused
+        PASS [   0.009s] ( 28/215) package-gate recipe_tests::a_missing_recipe_is_refused
+        PASS [   0.010s] ( 29/215) package-gate hlsl_tests::control_flow_behind_an_attribute_is_not_a_definition
+        PASS [   0.009s] ( 30/215) package-gate recipe_tests::a_name_that_is_a_prefix_of_another_recipe_takes_its_own_body
+        PASS [   0.009s] ( 31/215) package-gate recipe_tests::recipe_code_drops_comment_lines_and_keeps_shell
+        PASS [   0.013s] ( 32/215) package-gate recipe_tests::a_recipe_body_is_its_own_lines_and_no_others
+        PASS [   0.008s] ( 33/215) package-gate::android_player_settings the_specification_names_this_scan_beside_each_requirement
+        PASS [   0.008s] ( 34/215) package-gate::android_probe_negative_control every_mutation_still_matches_its_source_exactly_once
+        PASS [   0.009s] ( 35/215) package-gate::android_probe_negative_control the_recipe_reads_this_table_and_unity_android_takes_its_sources_from_it
+        PASS [   0.014s] ( 36/215) package-gate::android_probe_negative_control every_expected_diagnostic_is_still_emitted_somewhere
+        PASS [   0.015s] ( 37/215) package-gate::android_player_settings every_recipe_passes_the_justfiles_own_floor
+        PASS [   0.030s] ( 38/215) package-gate::android_player_settings every_android_player_build_selects_il2cpp
+        PASS [   0.017s] ( 39/215) package-gate::batch_windows the_batch_offset_is_folded_into_the_metadata_offsets
+        PASS [   0.028s] ( 40/215) package-gate::android_player_settings every_android_player_build_takes_its_sdk_floor_from_the_justfile
+        PASS [   0.014s] ( 41/215) package-gate::canvas_baseline apply_walks_the_dirty_set_and_never_the_element_list
+        PASS [   0.030s] ( 42/215) package-gate::android_player_settings every_android_player_build_targets_arm64_and_nothing_else
+        PASS [   0.021s] ( 43/215) package-gate::batch_windows both_window_arguments_are_conditioned_on_the_rung
+        PASS [   0.015s] ( 44/215) package-gate::canvas_baseline both_demo_recipes_stage_the_bake_shader_into_resources
+        PASS [   0.016s] ( 45/215) package-gate::canvas_baseline every_project_that_compiles_the_samples_resolves_ugui
+        PASS [   0.011s] ( 46/215) package-gate::canvas_baseline the_baseline_logs_the_drew_line_the_cycle_recipe_reads
+        PASS [   0.011s] ( 47/215) package-gate::canvas_baseline the_baseline_reads_streaming_assets_only_through_the_shared_resolver
+        PASS [   0.010s] ( 48/215) package-gate::canvas_baseline the_shared_reader_resolves_and_reads_the_range_it_resolved
+        PASS [   0.012s] ( 49/215) package-gate::canvas_baseline the_font_assets_the_canvas_loads_are_the_ones_the_recipes_build
+        PASS [   0.015s] ( 50/215) package-gate::canvas_baseline no_sample_this_story_adds_declares_unsafe
+        PASS [   0.015s] ( 51/215) package-gate::dirty_range_upload nothing_reaches_the_instance_buffer_except_the_one_wrapper_that_counts_it
+        PASS [   0.019s] ( 52/215) package-gate::canvas_baseline the_showcase_reads_streaming_assets_only_through_the_shared_resolver
+        PASS [   0.020s] ( 53/215) package-gate::canvas_baseline the_pulse_period_is_the_argument_and_zero_never_pulses
+        PASS [   0.014s] ( 54/215) package-gate::dirty_range_upload the_painters_byte_layout_and_the_word_layout_are_the_same_layout
+        PASS [   0.015s] ( 55/215) package-gate::dirty_range_upload the_partial_pack_judges_the_run_table_before_it_writes_a_row
+        PASS [   0.014s] ( 56/215) package-gate::editor_gate_claims the_editor_gate_still_asks_what_a_missing_entry_point_raises
+        PASS [   0.008s] ( 57/215) package-gate::editor_gate_claims the_records_that_claim_that_measurement_still_name_it
+        PASS [   0.016s] ( 58/215) package-gate::dirty_range_upload the_ranged_decision_is_delegated_with_the_painters_own_readings
+        PASS [   0.009s] ( 59/215) package-gate::fragment_reads a_branch_ends_at_its_own_directive
+        PASS [   0.009s] ( 60/215) package-gate::fragment_reads an_assignment_is_told_from_a_read
+        PASS [   0.018s] ( 61/215) package-gate::dirty_range_upload the_whole_array_upload_sits_inside_the_full_pack_branch_and_nowhere_else
+        FAIL [   0.009s] ( 62/215) package-gate::fragment_reads an_edge_width_of_zero_or_less_is_a_hard_edge_on_the_ordered_path
+  stdout ───
+
+    running 1 test
+    test an_edge_width_of_zero_or_less_is_a_hard_edge_on_the_ordered_path ... FAILED
+
+    failures:
+
+    failures:
+        an_edge_width_of_zero_or_less_is_a_hard_edge_on_the_ordered_path
+
+    test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 21 filtered out; finished in 0.00s
+
+  stderr ───
+
+    thread 'an_edge_width_of_zero_or_less_is_a_hard_edge_on_the_ordered_path' (142817265) panicked at unity/package-gate/src/lib.rs:839:28:
+    unity/com.driftsys.dashscene/Runtime/Shaders/DashsceneInstance.hlsl no longer declares `float DsScaledDistance(float d)`
+    note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+        FAIL [   0.009s] ( 63/215) package-gate::fragment_reads each_arm_asks_for_its_own_kinds_rows
+  stdout ───
+
+    running 1 test
+    test each_arm_asks_for_its_own_kinds_rows ... FAILED
+
+    failures:
+
+    failures:
+        each_arm_asks_for_its_own_kinds_rows
+
+    test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 21 filtered out; finished in 0.00s
+
+  stderr ───
+
+    thread 'each_arm_asks_for_its_own_kinds_rows' (142817273) panicked at unity/package-gate/tests/fragment_reads.rs:742:9:
+    assertion `left == right` failed: unity/com.driftsys.dashscene/Runtime/Shaders/DashsceneInstance.hlsl's DsShade does not contain `if (kind == DS_KIND_TEXT) { DsRows rows = DsFixedRows(DS_KIND_TEXT, row);` once: the rows of a kind are not read in that kind's arm.
+      left: 0
+     right: 1
+    note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+        FAIL [   0.009s] ( 64/215) package-gate::fragment_reads each_kind_reads_its_own_rows
+  stdout ───
+
+    running 1 test
+    test each_kind_reads_its_own_rows ... FAILED
+
+    failures:
+
+    failures:
+        each_kind_reads_its_own_rows
+
+    test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 21 filtered out; finished in 0.00s
+
+  stderr ───
+
+    thread 'each_kind_reads_its_own_rows' (142817274) panicked at unity/package-gate/tests/fragment_reads.rs:798:9:
+    unity/com.driftsys.dashscene/Runtime/Shaders/DashsceneInstance.hlsl's DsShade does not contain `DsFixedRows(DS_KIND_TEXT, row); colour = rows.row0; float4 msdf = rows.row1;`: an arm does not take its kind's rows in order.
+    note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+        FAIL [   0.011s] ( 65/215) package-gate::fragment_reads both_paths_map_a_glyph_with_the_same_two_functions
+  stdout ───
+
+    running 1 test
+    test both_paths_map_a_glyph_with_the_same_two_functions ... FAILED
+
+    failures:
+
+    failures:
+        both_paths_map_a_glyph_with_the_same_two_functions
+
+    test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 21 filtered out; finished in 0.00s
+
+  stderr ───
+
+    thread 'both_paths_map_a_glyph_with_the_same_two_functions' (142817271) panicked at unity/package-gate/tests/fragment_reads.rs:593:5:
+    assertion `left == right` failed
+      left: "float3 DsMsdfSample(float4 rect, float4 quad, float2 half_texel, float2 p) { float2 t = (p - quad.xy) / quad.zw; float2 uv = float2(rect.x + t.x * rect.z, rect.y + rect.w - t.y * rect.w); float2 lo = rect.xy + half_texel; float2 hi = rect.xy + rect.zw - half_texel; uv = clamp(uv, min(lo, hi), max(lo, hi)); return SAMPLE_TEXTURE2D_LOD(_DsAtlas, sampler_DsAtlas, uv, 0).rgb;"
+     right: "float3 DsMsdfSample(float4 rect, float4 quad, float2 half_texel, float2 p) { DsAtlasMap map = DsMsdfMap(rect, quad, half_texel, p); return DsMsdfTexel(map.uv, map.limits);"
+    note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+        FAIL [   0.011s] ( 66/215) package-gate::fragment_reads every_function_is_named_with_the_stage_that_runs_it
+  stdout ───
+
+    running 1 test
+    test every_function_is_named_with_the_stage_that_runs_it ... FAILED
+
+    failures:
+
+    failures:
+        every_function_is_named_with_the_stage_that_runs_it
+
+    test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 21 filtered out; finished in 0.00s
+
+  stderr ───
+
+    thread 'every_function_is_named_with_the_stage_that_runs_it' (142817285) panicked at unity/package-gate/tests/fragment_reads.rs:208:5:
+    assertion `left == right` failed: unity/com.driftsys.dashscene/Runtime/Shaders/DashsceneInstance.hlsl's functions are not exactly the ones named here. Put a new one in `FRAGMENT_FUNCTIONS` unless the fragment stage of the ordered path never calls it.
+      left: ["DsRows DsFixedRows(uint kind, uint row)", "DsRows DsShadeRows(DsVaryings input, uint kind, uint row)", "DsVaryings DsVertex(DsAttributes input)", "float DsClipCoverage(uint offset, uint count, float2 p)", "float2 DsProceduralCorner(uint vertexId)", "float3 DsMsdfSample(float4 rect, float4 quad, float2 half_texel, float2 p)", "float4 DsGradientColour(uint row, float4 handles, float4 frame, float4 bounds, float2 p)", "float4 DsShade(DsVaryings input)", "void DsLoad(uint instanceId)"]
+     right: ["DsAtlasMap DsMsdfMap(float4 rect, float4 quad, float2 half_texel, float2 p)", "DsHandles DsGradientHandles(float4 handles, float4 frame, float4 bounds)", "DsRows DsFixedRows(uint kind, uint row)", "DsVaryings DsVertex(DsAttributes input)", "float DsClipCoverage(uint offset, uint count, float2 p)", "float DsGradientT(uint shape, float2 at)", "float DsScaledDistance(float d)", "float DsStripRow(uint row)", "float2 DsProceduralCorner(uint vertexId)", "float3 DsMsdfSample(float4 rect, float4 quad, float2 half_texel, float2 p)", "float3 DsMsdfTexel(float2 uv, float4 limits)", "float4 DsGradientColour(uint row, float4 handles, float4 frame, float4 bounds, float2 p)", "float4 DsShade(DsVaryings input)", "float4 DsShadeOrdered(DsVaryings input)", "float4 DsStripColour(float t, float v)", "void DsLoad(uint instanceId)"]
+    note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+        PASS [   0.013s] ( 67/215) package-gate::fragment_reads each_sampled_texture_is_declared_once_at_full_precision
+        PASS [   0.011s] ( 68/215) package-gate::fragment_reads no_macro_replaces_a_name_that_is_not_the_packages
+        PASS [   0.012s] ( 69/215) package-gate::fragment_reads every_storage_buffer_is_named_here
+        PASS [   0.011s] ( 70/215) package-gate::fragment_reads the_entry_points_are_the_pinned_stage_functions
+        PASS [   0.012s] ( 71/215) package-gate::fragment_reads no_other_file_and_no_macro_reaches_the_instance_row_or_a_table
+        FAIL [   0.007s] ( 72/215) package-gate::fragment_reads the_fragment_stage_changes_no_value_that_crosses
+  stdout ───
+
+    running 1 test
+    test the_fragment_stage_changes_no_value_that_crosses ... FAILED
+
+    failures:
+
+    failures:
+        the_fragment_stage_changes_no_value_that_crosses
+
+    test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 21 filtered out; finished in 0.00s
+
+  stderr ───
+
+    thread 'the_fragment_stage_changes_no_value_that_crosses' (142817304) panicked at unity/package-gate/tests/fragment_reads.rs:145:5:
+    assertion `left == right` failed: not one `#if DS_ORDERED` in: float4 DsShade(DsVaryings input) { #ifdef DASHSCENE_PROCEDURAL _DsQuad = input.quad; _DsCorners = input.corners; _DsShade.x = input.opacity; _DsPaint = input.paint; #else UNITY_SETUP_INSTANCE_ID(input); #endif float4 quad = _DsQuad; uint4 paint = _DsPaint; float aa = _DsGlobals.x; uint kind = paint.x; uint row = paint.y; float4 colour; float shape; #ifdef DASHSCENE_CLASS_TEXT if (kind == DS_KIND_TEXT) { DsRows rows = DsShadeRows(input, DS_KIND_TEXT, row); colour = rows.row0; float4 msdf = rows.row1; float4 corners = _DsCorners; float2 scale = msdf.xy; float4 rect = float4(corners.xy * scale, corners.zw * scale); shape = 0.0; if (msdf.w != 0.0) { shape = msdf_coverage( DsMsdfSample(rect, quad, 0.5 * scale, input.local), msdf.z); } } else #endif { if (kind == DS_KIND_FILL_SOLID && paint.w == 0u && all(_DsCorners == 0.0)) { float2 plainHalf = quad.zw * 0.5; float plainD = rounded_box_sdf( input.local - (quad.xy + plainHalf), plainHalf, float4(0.0, 0.0, 0.0, 0.0)); float plainCover = coverage(plainD, aa) * _DsShade.x; float4 plainColour = DsShadeRows(input, DS_KIND_FILL_SOLID, row).row0; return float4(plainColour.rgb, plainColour.a * plainCover); } float2 halfSize = quad.zw * 0.5; float2 centre = quad.xy + halfSize; float d = rounded_box_sdf(input.local - centre, halfSize, _DsCorners); #if DS_HAS_STROKES if (kind == DS_KIND_STROKE) { DsRows rows = DsShadeRows(input, DS_KIND_STROKE, row); colour = rows.row0; float4 params = rows.row1; shape = stroke_coverage(d, params.x, params.y, aa); } else #endif { shape = coverage(d, aa); if (kind == DS_KIND_FILL_GRADIENT) { DsRows rows = DsShadeRows(input, DS_KIND_FILL_GRADIENT, row); colour = DsGradientColour(row, rows.row0, rows.row1, quad, input.local); } else { colour = DsShadeRows(input, DS_KIND_FILL_SOLID, row).row0; } } } float cover = shape * DsClipCoverage(paint.z, paint.w, input.placed) * _DsShade.x; return float4(colour.rgb, colour.a * cover);
+      left: 0
+     right: 1
+    note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+        FAIL [   0.009s] ( 73/215) package-gate::fragment_reads the_fragment_stage_loads_no_instance_row
+  stdout ───
+
+    running 1 test
+    test the_fragment_stage_loads_no_instance_row ... FAILED
+
+    failures:
+
+    failures:
+        the_fragment_stage_loads_no_instance_row
+
+    test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 21 filtered out; finished in 0.00s
+
+  stderr ───
+
+    thread 'the_fragment_stage_loads_no_instance_row' (142817305) panicked at unity/package-gate/tests/fragment_reads.rs:145:5:
+    assertion `left == right` failed: not one `#if DS_ORDERED` in: float4 DsShade(DsVaryings input) { #ifdef DASHSCENE_PROCEDURAL _DsQuad = input.quad; _DsCorners = input.corners; _DsShade.x = input.opacity; _DsPaint = input.paint; #else UNITY_SETUP_INSTANCE_ID(input); #endif float4 quad = _DsQuad; uint4 paint = _DsPaint; float aa = _DsGlobals.x; uint kind = paint.x; uint row = paint.y; float4 colour; float shape; #ifdef DASHSCENE_CLASS_TEXT if (kind == DS_KIND_TEXT) { DsRows rows = DsShadeRows(input, DS_KIND_TEXT, row); colour = rows.row0; float4 msdf = rows.row1; float4 corners = _DsCorners; float2 scale = msdf.xy; float4 rect = float4(corners.xy * scale, corners.zw * scale); shape = 0.0; if (msdf.w != 0.0) { shape = msdf_coverage( DsMsdfSample(rect, quad, 0.5 * scale, input.local), msdf.z); } } else #endif { if (kind == DS_KIND_FILL_SOLID && paint.w == 0u && all(_DsCorners == 0.0)) { float2 plainHalf = quad.zw * 0.5; float plainD = rounded_box_sdf( input.local - (quad.xy + plainHalf), plainHalf, float4(0.0, 0.0, 0.0, 0.0)); float plainCover = coverage(plainD, aa) * _DsShade.x; float4 plainColour = DsShadeRows(input, DS_KIND_FILL_SOLID, row).row0; return float4(plainColour.rgb, plainColour.a * plainCover); } float2 halfSize = quad.zw * 0.5; float2 centre = quad.xy + halfSize; float d = rounded_box_sdf(input.local - centre, halfSize, _DsCorners); #if DS_HAS_STROKES if (kind == DS_KIND_STROKE) { DsRows rows = DsShadeRows(input, DS_KIND_STROKE, row); colour = rows.row0; float4 params = rows.row1; shape = stroke_coverage(d, params.x, params.y, aa); } else #endif { shape = coverage(d, aa); if (kind == DS_KIND_FILL_GRADIENT) { DsRows rows = DsShadeRows(input, DS_KIND_FILL_GRADIENT, row); colour = DsGradientColour(row, rows.row0, rows.row1, quad, input.local); } else { colour = DsShadeRows(input, DS_KIND_FILL_SOLID, row).row0; } } } float cover = shape * DsClipCoverage(paint.z, paint.w, input.placed) * _DsShade.x; return float4(colour.rgb, colour.a * cover);
+      left: 0
+     right: 1
+    note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+        PASS [   0.014s] ( 74/215) package-gate::fragment_reads the_editor_gates_sample_has_every_storage_buffer
+        FAIL [   0.008s] ( 75/215) package-gate::fragment_reads the_ordered_fragment_stage_only_evaluates
+  stdout ───
+
+    running 1 test
+    test the_ordered_fragment_stage_only_evaluates ... FAILED
+
+    failures:
+
+    failures:
+        the_ordered_fragment_stage_only_evaluates
+
+    test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 21 filtered out; finished in 0.00s
+
+  stderr ───
+
+    thread 'the_ordered_fragment_stage_only_evaluates' (142817313) panicked at unity/package-gate/tests/fragment_reads.rs:145:5:
+    assertion `left == right` failed: not one `#if DS_ORDERED` in: float4 DsShade(DsVaryings input) { #ifdef DASHSCENE_PROCEDURAL _DsQuad = input.quad; _DsCorners = input.corners; _DsShade.x = input.opacity; _DsPaint = input.paint; #else UNITY_SETUP_INSTANCE_ID(input); #endif float4 quad = _DsQuad; uint4 paint = _DsPaint; float aa = _DsGlobals.x; uint kind = paint.x; uint row = paint.y; float4 colour; float shape; #ifdef DASHSCENE_CLASS_TEXT if (kind == DS_KIND_TEXT) { DsRows rows = DsShadeRows(input, DS_KIND_TEXT, row); colour = rows.row0; float4 msdf = rows.row1; float4 corners = _DsCorners; float2 scale = msdf.xy; float4 rect = float4(corners.xy * scale, corners.zw * scale); shape = 0.0; if (msdf.w != 0.0) { shape = msdf_coverage( DsMsdfSample(rect, quad, 0.5 * scale, input.local), msdf.z); } } else #endif { if (kind == DS_KIND_FILL_SOLID && paint.w == 0u && all(_DsCorners == 0.0)) { float2 plainHalf = quad.zw * 0.5; float plainD = rounded_box_sdf( input.local - (quad.xy + plainHalf), plainHalf, float4(0.0, 0.0, 0.0, 0.0)); float plainCover = coverage(plainD, aa) * _DsShade.x; float4 plainColour = DsShadeRows(input, DS_KIND_FILL_SOLID, row).row0; return float4(plainColour.rgb, plainColour.a * plainCover); } float2 halfSize = quad.zw * 0.5; float2 centre = quad.xy + halfSize; float d = rounded_box_sdf(input.local - centre, halfSize, _DsCorners); #if DS_HAS_STROKES if (kind == DS_KIND_STROKE) { DsRows rows = DsShadeRows(input, DS_KIND_STROKE, row); colour = rows.row0; float4 params = rows.row1; shape = stroke_coverage(d, params.x, params.y, aa); } else #endif { shape = coverage(d, aa); if (kind == DS_KIND_FILL_GRADIENT) { DsRows rows = DsShadeRows(input, DS_KIND_FILL_GRADIENT, row); colour = DsGradientColour(row, rows.row0, rows.row1, quad, input.local); } else { colour = DsShadeRows(input, DS_KIND_FILL_SOLID, row).row0; } } } float cover = shape * DsClipCoverage(paint.z, paint.w, input.placed) * _DsShade.x; return float4(colour.rgb, colour.a * cover);
+      left: 0
+     right: 1
+    note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+        FAIL [   0.009s] ( 76/215) package-gate::fragment_reads the_fragment_stage_reads_only_what_crosses
+  stdout ───
+
+    running 1 test
+    test the_fragment_stage_reads_only_what_crosses ... FAILED
+
+    failures:
+
+    failures:
+        the_fragment_stage_reads_only_what_crosses
+
+    test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 21 filtered out; finished in 0.00s
+
+  stderr ───
+
+    thread 'the_fragment_stage_reads_only_what_crosses' (142817309) panicked at unity/package-gate/tests/fragment_reads.rs:145:5:
+    assertion `left == right` failed: not one `#if DS_ORDERED` in: float4 DsShade(DsVaryings input) { #ifdef DASHSCENE_PROCEDURAL _DsQuad = input.quad; _DsCorners = input.corners; _DsShade.x = input.opacity; _DsPaint = input.paint; #else UNITY_SETUP_INSTANCE_ID(input); #endif float4 quad = _DsQuad; uint4 paint = _DsPaint; float aa = _DsGlobals.x; uint kind = paint.x; uint row = paint.y; float4 colour; float shape; #ifdef DASHSCENE_CLASS_TEXT if (kind == DS_KIND_TEXT) { DsRows rows = DsShadeRows(input, DS_KIND_TEXT, row); colour = rows.row0; float4 msdf = rows.row1; float4 corners = _DsCorners; float2 scale = msdf.xy; float4 rect = float4(corners.xy * scale, corners.zw * scale); shape = 0.0; if (msdf.w != 0.0) { shape = msdf_coverage( DsMsdfSample(rect, quad, 0.5 * scale, input.local), msdf.z); } } else #endif { if (kind == DS_KIND_FILL_SOLID && paint.w == 0u && all(_DsCorners == 0.0)) { float2 plainHalf = quad.zw * 0.5; float plainD = rounded_box_sdf( input.local - (quad.xy + plainHalf), plainHalf, float4(0.0, 0.0, 0.0, 0.0)); float plainCover = coverage(plainD, aa) * _DsShade.x; float4 plainColour = DsShadeRows(input, DS_KIND_FILL_SOLID, row).row0; return float4(plainColour.rgb, plainColour.a * plainCover); } float2 halfSize = quad.zw * 0.5; float2 centre = quad.xy + halfSize; float d = rounded_box_sdf(input.local - centre, halfSize, _DsCorners); #if DS_HAS_STROKES if (kind == DS_KIND_STROKE) { DsRows rows = DsShadeRows(input, DS_KIND_STROKE, row); colour = rows.row0; float4 params = rows.row1; shape = stroke_coverage(d, params.x, params.y, aa); } else #endif { shape = coverage(d, aa); if (kind == DS_KIND_FILL_GRADIENT) { DsRows rows = DsShadeRows(input, DS_KIND_FILL_GRADIENT, row); colour = DsGradientColour(row, rows.row0, rows.row1, quad, input.local); } else { colour = DsShadeRows(input, DS_KIND_FILL_SOLID, row).row0; } } } float cover = shape * DsClipCoverage(paint.z, paint.w, input.placed) * _DsShade.x; return float4(colour.rgb, colour.a * cover);
+      left: 0
+     right: 1
+    note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+        FAIL [   0.015s] ( 77/215) package-gate::fragment_reads one_function_reads_the_fixed_rows
+  stdout ───
+
+    running 1 test
+    test one_function_reads_the_fixed_rows ... FAILED
+
+    failures:
+
+    failures:
+        one_function_reads_the_fixed_rows
+
+    test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 21 filtered out; finished in 0.01s
+
+  stderr ───
+
+    thread 'one_function_reads_the_fixed_rows' (142817301) panicked at unity/package-gate/tests/fragment_reads.rs:707:9:
+    assertion `left == right` failed: unity/com.driftsys.dashscene/Runtime/Shaders/DashsceneInstance.hlsl's `DsRows DsShadeRows(DsVaryings input, uint kind, uint row)` must name `DsFixedRows`: false.
+      left: true
+     right: false
+    note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+        PASS [   0.007s] ( 78/215) package-gate::frame_cost_instrument every_reported_row_names_the_extent_it_was_drawn_at
+        PASS [   0.007s] ( 79/215) package-gate::frame_cost_instrument the_instrument_names_the_definition_it_is_stated_against_and_it_exists
+        FAIL [   0.009s] ( 80/215) package-gate::fragment_reads the_ordered_macro_follows_the_procedural_keyword
+  stdout ───
+
+    running 1 test
+    test the_ordered_macro_follows_the_procedural_keyword ... FAILED
+
+    failures:
+
+    failures:
+        the_ordered_macro_follows_the_procedural_keyword
+
+    test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 21 filtered out; finished in 0.00s
+
+  stderr ───
+
+    thread 'the_ordered_macro_follows_the_procedural_keyword' (142817327) panicked at unity/package-gate/tests/fragment_reads.rs:186:5:
+    unity/com.driftsys.dashscene/Runtime/Shaders/DashsceneInstance.hlsl does not define `DS_ORDERED` from `DASHSCENE_PROCEDURAL` alone.
+    note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+        PASS [   0.009s] ( 81/215) package-gate::fragment_reads the_stage_wrappers_pass_the_interpolants_through
+        PASS [   0.008s] ( 82/215) package-gate::frame_cost_instrument the_reported_line_format_is_pinned_whole_and_its_readers_are_named
+        FAIL [   0.011s] ( 83/215) package-gate::fragment_reads the_varyings_carry_what_the_vertex_stage_computes
+  stdout ───
+
+    running 1 test
+    test the_varyings_carry_what_the_vertex_stage_computes ... FAILED
+
+    failures:
+
+    failures:
+        the_varyings_carry_what_the_vertex_stage_computes
+
+    test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 21 filtered out; finished in 0.00s
+
+  stderr ───
+
+    thread 'the_varyings_carry_what_the_vertex_stage_computes' (142817339) panicked at unity/package-gate/tests/fragment_reads.rs:145:5:
+    assertion `left == right` failed: not one `#if DS_ORDERED` in: struct DsVaryings { float4 positionCS : SV_POSITION; float2 local : TEXCOORD0; float2 placed : TEXCOORD1; #ifdef DASHSCENE_PROCEDURAL nointerpolation float4 quad : TEXCOORD2; nointerpolation float4 corners : TEXCOORD3; nointerpolation float opacity : TEXCOORD4; nointerpolation uint4 paint : TEXCOORD5; nointerpolation float4 row0 : TEXCOORD6; nointerpolation float4 row1 : TEXCOORD7; #else UNITY_VERTEX_INPUT_INSTANCE_ID #endif
+      left: 0
+     right: 1
+    note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+        PASS [   0.010s] ( 84/215) package-gate::frame_cost_instrument the_unity_figure_does_not_borrow_a_name_that_already_means_something_else
+        PASS [   0.013s] ( 85/215) package-gate::fragment_reads the_vertex_stage_reads_no_more_buffers_than_vulkan_guarantees
+        PASS [   0.009s] ( 86/215) package-gate::frame_cost_instrument the_unity_sample_reports_over_the_same_number_of_frames_as_the_rust_hosts
+        PASS [   0.008s] ( 87/215) package-gate::gpu_time_instrument a_judged_entry_ends_before_a_window_closes
+        PASS [   0.012s] ( 88/215) package-gate::frame_pacing the_android_player_is_built_with_optimized_frame_pacing_on
+        PASS [   0.008s] ( 89/215) package-gate::gpu_time_instrument push_captures_then_reads_one_timing_and_forwards_whether_it_was_new
+        PASS [   0.013s] ( 90/215) package-gate::gpu_time_instrument a_renderer_change_discards_the_open_window
+        PASS [   0.015s] ( 91/215) package-gate::gpu_time_instrument a_disarmed_instrument_says_so_at_start_up
+        PASS [   0.009s] ( 92/215) package-gate::gpu_time_instrument the_android_player_is_built_with_frame_timing_stats_on
+        PASS [   0.013s] ( 93/215) package-gate::gpu_time_instrument the_baseline_pushes_on_every_frame_whether_or_not_it_drew
+        PASS [   0.013s] ( 94/215) package-gate::gpu_time_instrument the_instrument_disarms_on_the_flag_and_on_a_player_without_the_feature
+        PASS [   0.010s] ( 95/215) package-gate::gpu_time_instrument the_line_format_the_table_parses_is_pinned_whole
+        PASS [   0.012s] ( 96/215) package-gate::gpu_time_instrument the_parser_carries_the_window_and_the_renderer_names
+        PASS [   0.014s] ( 97/215) package-gate::gpu_time_instrument the_pushed_index_and_label_are_set_when_the_entry_changes_and_not_per_frame
+        PASS [   0.009s] ( 98/215) package-gate::host_project_status every_host_project_requirement_names_the_file_that_reads_player_settings
+        PASS [   0.008s] ( 99/215) package-gate::kind_set_keywords every_class_that_reaches_an_arm_declares_the_keyword_that_removes_it
+        PASS [   0.035s] (100/215) package-gate::frame_pacing the_showcase_sample_asks_for_sixty_before_its_first_frame
+        PASS [   0.018s] (101/215) package-gate::gpu_time_instrument the_renderer_line_the_table_parses_is_pinned
+        PASS [   0.012s] (102/215) package-gate::host_project_status r_e8_s_status_names_the_equality_asserted_on_the_built_apk
+        PASS [   0.037s] (103/215) package-gate::frame_pacing the_target_is_assigned_once_in_the_package_and_only_before_the_first_frame
+        PASS [   0.010s] (104/215) package-gate::kind_set_keywords the_reach_table_names_every_keyword_the_shading_guards
+        PASS [   0.009s] (105/215) package-gate::order_fixture the_order_fixture_keeps_its_six_nodes_and_their_colours
+        PASS [   0.012s] (106/215) package-gate::kind_set_keywords the_painter_spells_the_keywords_the_shading_guards
+        PASS [   0.015s] (107/215) package-gate::kind_set_keywords keywords_for_is_a_pure_static_outside_the_engine_half
+        PASS [   0.013s] (108/215) package-gate::order_gate_claims the_order_phase_is_reached_judged_and_controlled_per_probe
+        PASS [   0.012s] (109/215) package-gate::order_gate_claims the_seven_probes_keep_their_names
+        PASS [   0.013s] (110/215) package-gate::order_gate_claims the_recipe_stages_the_fixture_and_both_faces
+        PASS [   0.018s] (111/215) package-gate::order_fixture the_order_fixture_is_what_its_source_compiles_to
+        PASS [   0.009s] (112/215) package-gate::order_gate_claims the_veil_bound_and_the_clear_colour_stay_equal
+        PASS [   0.016s] (113/215) package-gate::ordered_draw_path a_grown_ordered_buffer_is_the_one_the_block_binds
+        PASS [   0.016s] (114/215) package-gate::ordered_draw_path a_painter_registers_while_it_lives_and_drops_stale_runs
+        PASS [   0.024s] (115/215) package-gate::ordered_draw_path the_ordered_materials_and_only_those_take_the_procedural_variant
+        PASS [   0.017s] (116/215) package-gate::ordered_draw_path the_runtime_assembly_references_the_pipeline_it_records_into
+        PASS [   0.020s] (117/215) package-gate::ordered_draw_path the_ordered_row_is_ds_instance_in_field_order
+        PASS [   0.025s] (118/215) package-gate::ordered_draw_path the_ordered_rows_are_uploaded_whole_or_by_dirty_range
+        PASS [   0.024s] (119/215) package-gate::paint_heap_binding both_painters_address_the_strip_row_the_same_way
+        PASS [   0.016s] (120/215) package-gate::paint_heap_binding paint_bindings_declares_exactly_the_scanned_classes
+        PASS [   0.048s] (121/215) package-gate::ordered_draw_path the_pass_is_injected_by_the_package_for_game_and_scene_cameras
+        PASS [   0.030s] (122/215) package-gate::paint_heap_binding no_paint_binding_in_the_package_is_process_wide
+        PASS [   0.043s] (123/215) package-gate::paint_heap_binding draw_binds_the_heap_on_every_material_the_painter_registered
+        PASS [   0.030s] (124/215) package-gate::paint_heap_binding the_glyph_rows_are_bound_on_the_text_materials_alone
+        PASS [   0.041s] (125/215) package-gate::paint_heap_binding every_name_the_painter_binds_reaches_a_setter_through_a_static_property_id
+        PASS [   0.013s] (126/215) package-gate::painter_diagnostics selecting_rung_three_reports_it
+        PASS [   0.017s] (127/215) package-gate::painter_diagnostics r_e5_is_latched_on_the_pipeline_instance_not_on_a_flag
+        PASS [   0.026s] (128/215) package-gate::paint_heap_binding the_heap_buffers_are_freed_after_the_materials_that_name_them
+        PASS [   0.009s] (129/215) package-gate::plugin_meta a_correct_android_meta_matches_d3s_row
+        PASS [   0.015s] (130/215) package-gate::painter_diagnostics the_srp_batcher_read_is_taken_where_it_can_be_a_verdict
+        PASS [   0.009s] (131/215) package-gate::plugin_meta a_correct_macos_meta_matches_d3s_row
+        PASS [   0.020s] (132/215) package-gate::painter_diagnostics the_batcher_is_reported_from_draw_after_the_rung_three_return
+        PASS [   0.009s] (133/215) package-gate::plugin_meta a_cpu_value_in_the_wrong_case_is_a_failure
+        PASS [   0.009s] (134/215) package-gate::plugin_meta a_disabled_platform_entry_is_a_failure
+        PASS [   0.007s] (135/215) package-gate::plugin_meta a_group_entry_for_a_target_the_row_does_not_name_is_not_the_rows_entry
+        PASS [   0.007s] (136/215) package-gate::plugin_meta a_key_the_row_states_and_the_meta_omits_is_a_failure
+        PASS [   0.008s] (137/215) package-gate::plugin_meta a_library_named_for_another_rows_file_is_a_failure
+        PASS [   0.007s] (138/215) package-gate::plugin_meta a_library_of_the_shape_its_row_states_passes
+        PASS [   0.008s] (139/215) package-gate::plugin_meta a_library_whose_header_contradicts_its_row_is_a_failure
+        PASS [   0.011s] (140/215) package-gate::plugin_meta a_library_the_table_has_no_row_for_is_a_failure
+        PASS [   0.008s] (141/215) package-gate::plugin_meta a_meta_for_another_platform_is_a_failure
+        PASS [   0.007s] (142/215) package-gate::plugin_meta a_meta_with_no_plugin_importer_block_is_a_failure
+        PASS [   0.006s] (143/215) package-gate::plugin_meta a_setting_the_row_does_not_state_is_not_compared
+        PASS [   0.008s] (144/215) package-gate::plugin_meta a_platform_the_row_does_not_name_may_not_be_enabled
+        PASS [   0.009s] (145/215) package-gate::plugin_meta every_native_library_the_package_ships_matches_d3s_row
+        PASS [   0.007s] (146/215) package-gate::plugin_meta the_any_platform_named_as_a_build_target_is_a_failure
+        PASS [   0.007s] (147/215) package-gate::plugin_meta every_shape_the_d3_parser_refuses_is_refused
+        PASS [   0.013s] (148/215) package-gate::plugin_meta every_shape_the_reader_refuses_is_refused
+        PASS [   0.010s] (149/215) package-gate::plugin_meta the_d3_parser_reads_a_row_of_the_shape_the_record_writes
+        PASS [   0.012s] (150/215) package-gate::plugin_meta the_any_platform_turned_on_is_a_failure
+        PASS [   0.013s] (151/215) package-gate::plugin_meta the_package_ships_exactly_the_native_libraries_this_branch_expects
+        PASS [   0.014s] (152/215) package-gate::plugin_meta the_older_serialization_of_the_same_row_is_read_the_same_way
+        PASS [   0.012s] (153/215) package-gate::plugin_meta the_walk_and_the_comparison_run_end_to_end_over_files
+        PASS [   0.012s] (154/215) package-gate::procedural_variant a_multi_byte_literal_above_a_member_does_not_shift_its_text
+        PASS [   0.013s] (155/215) package-gate::plugin_meta two_enabled_entries_for_one_row_platform_are_refused
+        PASS [   0.007s] (156/215) package-gate::procedural_variant the_blended_shaders_declare_the_procedural_variant_and_the_lit_shaders_do_not
+        PASS [   0.010s] (157/215) package-gate::procedural_variant ds_vertex_decodes_a_piece_and_selects_its_corners_on_both_paths
+        PASS [   0.024s] (158/215) package-gate::plugin_meta the_transcribed_rows_are_d3s_table
+        PASS [   0.012s] (159/215) package-gate::procedural_variant the_editor_gate_compiles_the_procedural_variant
+        PASS [   0.009s] (160/215) package-gate::runtime_split every_file_in_the_engine_directory_references_the_engine
+        PASS [   0.009s] (161/215) package-gate::runtime_split every_project_globbing_runtime_excludes_the_engine_directory_and_nothing_wider
+        PASS [   0.017s] (162/215) package-gate::procedural_variant the_unit_quad_and_the_procedural_corner_agree_on_exact_corners
+        PASS [   0.027s] (163/215) package-gate::procedural_variant the_editor_gate_counts_the_rows_a_pixel_loads
+        PASS [   0.019s] (164/215) package-gate::sdf_hlsl_is_generated every_function_the_wgsl_declares_survives_into_the_hlsl
+        PASS [   0.009s] (165/215) package-gate::sdf_hlsl_is_generated the_path_this_gate_reads_is_the_one_dashscene_gpu_includes
+        FAIL [   0.018s] (166/215) package-gate::sdf_hlsl_is_generated the_heap_row_widths_agree_across_the_three_places_that_state_them
+  stdout ───
+
+    running 1 test
+    test the_heap_row_widths_agree_across_the_three_places_that_state_them ... FAILED
+
+    failures:
+
+    failures:
+        the_heap_row_widths_agree_across_the_three_places_that_state_them
+
+    test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 6 filtered out; finished in 0.00s
+
+  stderr ───
+
+    thread 'the_heap_row_widths_agree_across_the_three_places_that_state_them' (142817686) panicked at unity/package-gate/tests/sdf_hlsl_is_generated.rs:393:5:
+    the Unity shading does not take the stroke's colour from the first row and its width and alignment from the second.
+    note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+        PASS [   0.039s] (167/215) package-gate::procedural_variant the_editor_gate_refuses_a_16_bit_value
+        PASS [   0.011s] (168/215) package-gate::sdf_hlsl_is_generated the_piece_grow_bits_agree_across_the_three_places_that_state_them
+        PASS [   0.044s] (169/215) package-gate::procedural_variant the_editor_gate_reads_the_compiled_gles_text
+        PASS [   0.008s] (170/215) package-gate::sdf_hlsl_is_generated the_two_renamed_symbols_are_the_ones_the_record_names
+        PASS [   0.026s] (171/215) package-gate::sdf_hlsl_is_generated the_committed_hlsl_is_what_the_wgsl_compiles_to
+        PASS [   0.017s] (172/215) package-gate::sdf_hlsl_is_generated the_shading_includes_the_generated_file_and_redefines_nothing_in_it
+        PASS [   0.010s] (173/215) package-gate::shader_pragmas each_material_class_draws_with_the_shader_that_declares_it
+        PASS [   0.010s] (174/215) package-gate::shader_pragmas every_absolute_shader_include_resolves_to_a_file_the_package_ships
+        PASS [   0.018s] (175/215) package-gate::settle_path draw_binds_the_heap_exactly_once_and_only_when_pending
+        PASS [   0.017s] (176/215) package-gate::settle_path every_host_loop_decides_through_settle_loop
+        PASS [   0.022s] (177/215) package-gate::settle_path the_pending_flag_is_raised_by_every_reason_the_binding_can_go_stale
+        PASS [   0.011s] (178/215) package-gate::shader_pragmas every_per_instance_name_is_declared_as_a_dots_instanced_prop
+        PASS [   0.015s] (179/215) package-gate::shader_pragmas every_name_the_painter_binds_is_declared_by_the_shading
+        PASS [   0.010s] (180/215) package-gate::shader_pragmas every_shader_program_declares_the_dots_instancing_variant
+        PASS [   0.013s] (181/215) package-gate::shader_pragmas every_shader_program_declares_target_4_5_or_higher
+        PASS [   0.016s] (182/215) package-gate::shader_pragmas every_per_material_member_is_declared_by_every_shader
+        PASS [   0.010s] (183/215) package-gate::shader_pragmas no_shader_uses_a_cgprogram_block
+        PASS [   0.012s] (184/215) package-gate::shader_pragmas every_shader_sits_where_resources_load_will_find_it
+        PASS [   0.012s] (185/215) package-gate::shader_pragmas every_shader_the_painter_names_exists_and_every_shader_is_named
+        PASS [   0.009s] (186/215) package-gate::shader_pragmas the_per_instance_properties_are_the_same_set_on_both_sides
+        PASS [   0.015s] (187/215) package-gate::shader_pragmas the_package_loads_its_shaders_through_resources_and_never_finds_them
+        PASS [   0.018s] (188/215) package-gate::single_instance_commands each_class_takes_the_path_the_spec_names
+        PASS [   0.021s] (189/215) package-gate::single_instance_commands the_command_count_is_the_brg_path_instance_count
+        PASS [   0.019s] (190/215) package-gate::single_instance_commands the_culling_callback_emits_only_brg_path_instances
+        PASS [   0.024s] (191/215) package-gate::single_instance_commands no_material_run_walk_survives_anywhere_in_the_painter
+        PASS [   0.027s] (192/215) package-gate::single_instance_commands every_flagged_draw_command_names_one_visible_instance
+        PASS [   0.021s] (193/215) package-gate::single_instance_commands the_ordered_pass_issues_one_draw_per_material_run_in_run_order
+        PASS [   0.007s] (194/215) package-gate::sorting_key_arithmetic the_pre_repair_step_collapsed_keys_at_a_far_placement
+        PASS [   0.009s] (195/215) package-gate::sorting_key_arithmetic the_floor_keeps_instance_scale_command_counts_distinct
+        PASS [   0.011s] (196/215) package-gate::sorting_key_arithmetic the_layout_ranks_commands_the_same_way_the_old_one_did_where_it_held
+        PASS [   0.014s] (197/215) package-gate::sorting_keys every_draw_command_is_initialised_with_a_sorting_position_flag
+        PASS [   0.015s] (198/215) package-gate::sorting_keys all_three_floats_of_each_key_are_written_to_their_own_slot
+        PASS [   0.018s] (199/215) package-gate::sorting_keys a_short_frame_is_bounded_and_named
+        PASS [   0.023s] (200/215) package-gate::sorting_key_arithmetic the_step_keeps_every_key_distinct_wherever_the_document_sits
+        PASS [   0.022s] (201/215) package-gate::sorting_keys every_key_is_built_from_the_one_shared_base_point_and_varies_by_index
+        PASS [   0.046s] (202/215) package-gate::sorting_key_arithmetic distance_from_the_camera_falls_with_the_command_index_at_any_span
+        PASS [   0.021s] (203/215) package-gate::sorting_keys every_reported_length_is_the_emitted_one
+        PASS [   0.019s] (204/215) package-gate::sorting_keys the_sorting_positions_are_sized_and_addressed_off_the_command_count
+        PASS [   0.022s] (205/215) package-gate::sorting_keys the_sort_direction_is_guarded_at_both_sites_and_defaults_backwards
+        PASS [   0.017s] (206/215) package-gate::sorting_keys the_step_is_floored_by_precision_and_the_keys_sit_behind_the_sheet
+        PASS [   0.013s] (207/215) package-gate::thread_cost_instrument an_unrecorded_term_is_an_em_dash_on_the_line_and_never_a_zero
+        PASS [   0.011s] (208/215) package-gate::thread_cost_instrument both_pipeline_builders_set_the_five_floor_fields_explicitly
+        PASS [   0.010s] (209/215) package-gate::thread_cost_instrument the_arithmetic_and_the_accumulator_have_no_unity_dependency
+        PASS [   0.010s] (210/215) package-gate::thread_cost_instrument the_instrument_reads_unitys_recorders_and_refuses_a_player_without_a_main_thread
+        PASS [   0.010s] (211/215) package-gate::thread_cost_instrument the_reported_line_format_is_pinned_whole_and_its_reader_is_named
+        PASS [   0.009s] (212/215) package-gate::thread_cost_instrument the_window_and_the_warm_up_are_derived_from_one_pair_of_constants
+        PASS [   0.017s] (213/215) package-gate::thread_cost_instrument the_render_gate_judges_the_instrument_and_reads_the_asset_back
+        PASS [   0.265s] (214/215) package-gate::paint_heap_binding each_name_is_bound_to_the_buffer_it_means
+        PASS [   0.302s] (215/215) package-gate::paint_heap_binding every_ordered_draw_name_reaches_its_setter_through_a_static_property_id
+────────────
+     Summary [   0.508s] 215 tests run: 202 passed, 13 failed, 0 skipped
+        FAIL [   0.009s] ( 62/215) package-gate::fragment_reads an_edge_width_of_zero_or_less_is_a_hard_edge_on_the_ordered_path
+        FAIL [   0.009s] ( 63/215) package-gate::fragment_reads each_arm_asks_for_its_own_kinds_rows
+        FAIL [   0.009s] ( 64/215) package-gate::fragment_reads each_kind_reads_its_own_rows
+        FAIL [   0.011s] ( 65/215) package-gate::fragment_reads both_paths_map_a_glyph_with_the_same_two_functions
+        FAIL [   0.011s] ( 66/215) package-gate::fragment_reads every_function_is_named_with_the_stage_that_runs_it
+        FAIL [   0.007s] ( 72/215) package-gate::fragment_reads the_fragment_stage_changes_no_value_that_crosses
+        FAIL [   0.009s] ( 73/215) package-gate::fragment_reads the_fragment_stage_loads_no_instance_row
+        FAIL [   0.008s] ( 75/215) package-gate::fragment_reads the_ordered_fragment_stage_only_evaluates
+        FAIL [   0.009s] ( 76/215) package-gate::fragment_reads the_fragment_stage_reads_only_what_crosses
+        FAIL [   0.015s] ( 77/215) package-gate::fragment_reads one_function_reads_the_fixed_rows
+        FAIL [   0.009s] ( 80/215) package-gate::fragment_reads the_ordered_macro_follows_the_procedural_keyword
+        FAIL [   0.011s] ( 83/215) package-gate::fragment_reads the_varyings_carry_what_the_vertex_stage_computes
+        FAIL [   0.018s] (166/215) package-gate::sdf_hlsl_is_generated the_heap_row_widths_agree_across_the_three_places_that_state_them
+error: test run failed

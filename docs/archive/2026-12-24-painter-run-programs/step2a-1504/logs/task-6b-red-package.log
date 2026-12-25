@@ -1,0 +1,588 @@
+   Compiling package-gate v0.0.0 (<worktrees>/v021-fragment-cost-2/unity/package-gate)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 4.81s
+     Running unittests src/lib.rs (target/debug/deps/package_gate-29b6cb98238c69af)
+
+running 32 tests
+test cs_scan::tests::a_comment_cannot_contribute_a_token ... ok
+test cs_scan::tests::a_body_is_bounded_by_its_own_braces ... ok
+test cs_scan::tests::a_doubled_brace_survives_only_when_the_string_is_kept ... ok
+test cs_scan::tests::a_range_is_carried_to_the_source_in_chars ... ok
+test cs_scan::tests::a_double_slash_inside_a_string_is_not_a_comment ... ok
+test cs_scan::tests::an_arm_ends_at_the_next_label_not_at_a_return ... ok
+test cs_scan::tests::a_verbatim_string_is_refused_rather_than_mis_read - should panic ... ok
+test cs_scan::tests::an_assignment_is_counted_however_it_is_spaced ... ok
+test cs_scan::tests::an_escape_survives_only_when_the_string_is_kept ... ok
+test cs_scan::tests::an_interpolation_hole_is_kept_but_the_prose_is_not ... ok
+test cs_scan::tests::blanking_only_comments_does_not_read_a_slash_inside_a_string ... ok
+test cs_scan::tests::blanking_only_comments_keeps_the_literal_and_drops_the_quotation_of_it ... ok
+test cs_scan::tests::call_arguments_ignores_a_match_that_does_not_begin_an_identifier ... ok
+test cs_scan::tests::call_arguments_is_empty_when_the_call_never_appears ... ok
+test cs_scan::tests::call_arguments_matches_every_call_not_only_the_first ... ok
+test cs_scan::tests::squeeze_keeps_no_leading_space ... ok
+test cs_scan::tests::parenthesized_panics_on_an_unbalanced_list - should panic ... ok
+test cs_scan::tests::squeeze_makes_a_multi_line_expression_one_line ... ok
+test hlsl_tests::a_function_that_returns_a_named_struct_is_a_definition ... ok
+test hlsl_tests::a_condition_over_two_lines_is_refused - should panic ... ok
+test hlsl_tests::a_macro_that_contains_a_body_is_refused - should panic ... ok
+test hlsl_tests::an_indented_definition_is_refused - should panic ... ok
+test hlsl_tests::a_signature_is_read_at_column_zero_and_control_flow_is_not_one ... ok
+test hlsl_tests::an_indented_definition_on_one_line_is_refused - should panic ... ok
+test hlsl_tests::an_indented_definition_with_a_semantic_is_refused - should panic ... ok
+test hlsl_tests::an_indented_definition_with_its_semantic_on_its_own_line_is_refused - should panic ... ok
+test hlsl_tests::an_indented_definition_with_its_semantic_below_the_colon_is_refused - should panic ... ok
+test hlsl_tests::control_flow_behind_an_attribute_is_not_a_definition ... ok
+test recipe_tests::a_missing_recipe_is_refused - should panic ... ok
+test recipe_tests::a_name_that_is_a_prefix_of_another_recipe_takes_its_own_body ... ok
+test recipe_tests::recipe_code_drops_comment_lines_and_keeps_shell ... ok
+test recipe_tests::a_recipe_body_is_its_own_lines_and_no_others ... ok
+
+test result: ok. 32 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/main.rs (target/debug/deps/package_gate-49b35580e59f341e)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/android_player_settings.rs (target/debug/deps/android_player_settings-15fe37c2a50a237b)
+
+running 5 tests
+test the_specification_names_this_scan_beside_each_requirement ... ok
+test every_recipe_passes_the_justfiles_own_floor ... ok
+test every_android_player_build_takes_its_sdk_floor_from_the_justfile ... ok
+test every_android_player_build_selects_il2cpp ... ok
+test every_android_player_build_targets_arm64_and_nothing_else ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+     Running tests/android_probe_negative_control.rs (target/debug/deps/android_probe_negative_control-1d1160f4112a480d)
+
+running 3 tests
+test every_mutation_still_matches_its_source_exactly_once ... ok
+test the_recipe_reads_this_table_and_unity_android_takes_its_sources_from_it ... ok
+test every_expected_diagnostic_is_still_emitted_somewhere ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/batch_windows.rs (target/debug/deps/batch_windows-031396d253a41608)
+
+running 2 tests
+test the_batch_offset_is_folded_into_the_metadata_offsets ... ok
+test both_window_arguments_are_conditioned_on_the_rung ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests/canvas_baseline.rs (target/debug/deps/canvas_baseline-d9f31fd4c51e15c1)
+
+running 10 tests
+test every_project_that_compiles_the_samples_resolves_ugui ... ok
+test apply_walks_the_dirty_set_and_never_the_element_list ... ok
+test the_baseline_logs_the_drew_line_the_cycle_recipe_reads ... ok
+test the_shared_reader_resolves_and_reads_the_range_it_resolved ... ok
+test both_demo_recipes_stage_the_bake_shader_into_resources ... ok
+test the_baseline_reads_streaming_assets_only_through_the_shared_resolver ... ok
+test the_showcase_reads_streaming_assets_only_through_the_shared_resolver ... ok
+test the_font_assets_the_canvas_loads_are_the_ones_the_recipes_build ... ok
+test no_sample_this_story_adds_declares_unsafe ... ok
+test the_pulse_period_is_the_argument_and_zero_never_pulses ... ok
+
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests/dirty_range_upload.rs (target/debug/deps/dirty_range_upload-3f755223c5283bc8)
+
+running 5 tests
+test the_partial_pack_judges_the_run_table_before_it_writes_a_row ... ok
+test nothing_reaches_the_instance_buffer_except_the_one_wrapper_that_counts_it ... ok
+test the_ranged_decision_is_delegated_with_the_painters_own_readings ... ok
+test the_whole_array_upload_sits_inside_the_full_pack_branch_and_nowhere_else ... ok
+test the_painters_byte_layout_and_the_word_layout_are_the_same_layout ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests/editor_gate_claims.rs (target/debug/deps/editor_gate_claims-ad35f9d80ca2098d)
+
+running 2 tests
+test the_records_that_claim_that_measurement_still_name_it ... ok
+test the_editor_gate_still_asks_what_a_missing_entry_point_raises ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests/fragment_reads.rs (target/debug/deps/fragment_reads-bc43cf91a0216904)
+
+running 26 tests
+test a_branch_ends_at_its_own_directive ... ok
+test an_assignment_is_told_from_a_read ... ok
+test a_kind_keyword_makes_the_kind_a_constant_on_the_ordered_path_alone ... FAILED
+test each_kind_reads_its_own_rows ... ok
+test an_edge_width_of_zero_or_less_is_a_hard_edge_on_the_ordered_path ... FAILED
+test both_paths_map_a_glyph_with_the_same_two_functions ... ok
+test each_arm_asks_for_its_own_kinds_rows ... ok
+test both_paths_read_a_gradient_with_the_same_two_functions ... ok
+test one_function_reads_a_clip_box_for_the_loop_and_for_the_one_box_program ... FAILED
+test every_function_is_named_with_the_stage_that_runs_it ... FAILED
+test no_macro_replaces_a_name_that_is_not_the_packages ... ok
+test the_angular_tolerance_is_a_fraction_of_a_pixel_in_the_handle_frame ... ok
+test each_sampled_texture_is_declared_once_at_full_precision ... ok
+test every_storage_buffer_is_named_here ... ok
+test the_entry_points_are_the_pinned_stage_functions ... ok
+test no_other_file_and_no_macro_reaches_the_instance_row_or_a_table ... ok
+test the_editor_gates_sample_has_every_storage_buffer ... ok
+test the_stage_wrappers_pass_the_interpolants_through ... ok
+test the_fragment_stage_reads_only_what_crosses ... FAILED
+test the_ordered_macro_follows_the_procedural_keyword ... ok
+test the_varyings_carry_what_the_vertex_stage_computes ... FAILED
+test the_fragment_stage_loads_no_instance_row ... FAILED
+test the_fragment_stage_changes_no_value_that_crosses ... FAILED
+test one_function_reads_the_fixed_rows ... ok
+test the_vertex_stage_reads_no_more_buffers_than_vulkan_guarantees ... FAILED
+test the_ordered_fragment_stage_only_evaluates ... FAILED
+
+failures:
+
+---- a_kind_keyword_makes_the_kind_a_constant_on_the_ordered_path_alone stdout ----
+
+thread 'a_kind_keyword_makes_the_kind_a_constant_on_the_ordered_path_alone' (156872370) panicked at unity/package-gate/tests/fragment_reads.rs:598:5:
+assertion `left == right` failed: unity/com.driftsys.dashscene/Runtime/Shaders/DashsceneInstance.hlsl's DsKind does not give each keyword's own kind, and the instance's kind without one.
+  left: "uint DsKind(uint tag) { #if DS_ORDERED && DS_ONLY_SOLID return DS_KIND_FILL_SOLID; #elif DS_ORDERED && DS_ONLY_GRADIENT return DS_KIND_FILL_GRADIENT; #elif DS_ORDERED && DS_ONLY_STROKE return DS_KIND_STROKE; #else return tag; #endif"
+ right: "uint DsKind(uint tag) { #if DS_ORDERED && DS_ONLY_SOLID return DS_KIND_FILL_SOLID; #elif DS_ORDERED && DS_ONLY_GRADIENT return DS_KIND_FILL_GRADIENT; #elif DS_ORDERED && DS_ONLY_STROKE return DS_KIND_STROKE; #elif DS_ORDERED && DS_ONE_CLIP_BOX && defined(DASHSCENE_CLASS_TEXT) return DS_KIND_TEXT; #else return tag; #endif"
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- an_edge_width_of_zero_or_less_is_a_hard_edge_on_the_ordered_path stdout ----
+
+thread 'an_edge_width_of_zero_or_less_is_a_hard_edge_on_the_ordered_path' (156872372) panicked at unity/package-gate/tests/fragment_reads.rs:737:5:
+assertion `left == right` failed: unity/com.driftsys.dashscene/Runtime/Shaders/DashsceneInstance.hlsl's DsVertex divides by an edge width that can be zero.
+  left: (2, 4)
+ right: (2, 7)
+
+---- one_function_reads_a_clip_box_for_the_loop_and_for_the_one_box_program stdout ----
+
+thread 'one_function_reads_a_clip_box_for_the_loop_and_for_the_one_box_program' (156872382) panicked at unity/package-gate/src/lib.rs:839:28:
+unity/com.driftsys.dashscene/Runtime/Shaders/DashsceneInstance.hlsl no longer declares `DsClipBox DsClipBoxAt(uint row)`
+
+---- every_function_is_named_with_the_stage_that_runs_it stdout ----
+
+thread 'every_function_is_named_with_the_stage_that_runs_it' (156872378) panicked at unity/package-gate/tests/fragment_reads.rs:216:5:
+assertion `left == right` failed: unity/com.driftsys.dashscene/Runtime/Shaders/DashsceneInstance.hlsl's functions are not exactly the ones named here. Put a new one in `FRAGMENT_FUNCTIONS` unless the fragment stage of the ordered path never calls it.
+  left: ["DsAtlasMap DsMsdfMap(float4 rect, float4 quad, float2 half_texel, float2 p)", "DsHandles DsGradientHandles(float4 handles, float4 frame, float4 bounds)", "DsRows DsFixedRows(uint kind, uint row)", "DsVaryings DsVertex(DsAttributes input)", "float DsClipCoverage(uint offset, uint count, float2 p)", "float DsGradientT(uint shape, float2 at, float2 tolerance)", "float DsScaledDistance(float d)", "float DsStripRow(uint row)", "float2 DsAngularTolerance(DsHandles handles)", "float2 DsProceduralCorner(uint vertexId)", "float3 DsMsdfSample(float4 rect, float4 quad, float2 half_texel, float2 p)", "float3 DsMsdfTexel(float2 uv, float4 limits)", "float4 DsGradientColour(uint row, float4 handles, float4 frame, float4 bounds, float2 p)", "float4 DsShade(DsVaryings input)", "float4 DsShadeOrdered(DsVaryings input)", "float4 DsStripColour(float t, float v)", "uint DsKind(uint tag)", "void DsLoad(uint instanceId)"]
+ right: ["DsAtlasMap DsMsdfMap(float4 rect, float4 quad, float2 half_texel, float2 p)", "DsClipBox DsClipBoxAt(uint row)", "DsHandles DsGradientHandles(float4 handles, float4 frame, float4 bounds)", "DsRows DsFixedRows(uint kind, uint row)", "DsVaryings DsVertex(DsAttributes input)", "float DsClipCoverage(uint offset, uint count, float2 p)", "float DsGradientT(uint shape, float2 at, float2 tolerance)", "float DsScaledDistance(float d)", "float DsStripRow(uint row)", "float2 DsAngularTolerance(DsHandles handles)", "float2 DsProceduralCorner(uint vertexId)", "float3 DsMsdfSample(float4 rect, float4 quad, float2 half_texel, float2 p)", "float3 DsMsdfTexel(float2 uv, float4 limits)", "float4 DsGradientColour(uint row, float4 handles, float4 frame, float4 bounds, float2 p)", "float4 DsShade(DsVaryings input)", "float4 DsShadeOrdered(DsVaryings input)", "float4 DsStripColour(float t, float v)", "uint DsKind(uint tag)", "void DsLoad(uint instanceId)"]
+
+---- the_fragment_stage_reads_only_what_crosses stdout ----
+
+thread 'the_fragment_stage_reads_only_what_crosses' (156872391) panicked at unity/package-gate/src/lib.rs:839:28:
+unity/com.driftsys.dashscene/Runtime/Shaders/DashsceneInstance.hlsl no longer declares `DsClipBox DsClipBoxAt(uint row)`
+
+---- the_varyings_carry_what_the_vertex_stage_computes stdout ----
+
+thread 'the_varyings_carry_what_the_vertex_stage_computes' (156872395) panicked at unity/package-gate/tests/fragment_reads.rs:361:74:
+called `Option::unwrap()` on a `None` value
+
+---- the_fragment_stage_loads_no_instance_row stdout ----
+
+thread 'the_fragment_stage_loads_no_instance_row' (156872390) panicked at unity/package-gate/src/lib.rs:839:28:
+unity/com.driftsys.dashscene/Runtime/Shaders/DashsceneInstance.hlsl no longer declares `DsClipBox DsClipBoxAt(uint row)`
+
+---- the_fragment_stage_changes_no_value_that_crosses stdout ----
+
+thread 'the_fragment_stage_changes_no_value_that_crosses' (156872389) panicked at unity/package-gate/src/lib.rs:839:28:
+unity/com.driftsys.dashscene/Runtime/Shaders/DashsceneInstance.hlsl no longer declares `DsClipBox DsClipBoxAt(uint row)`
+
+---- the_vertex_stage_reads_no_more_buffers_than_vulkan_guarantees stdout ----
+
+thread 'the_vertex_stage_reads_no_more_buffers_than_vulkan_guarantees' (156872396) panicked at unity/package-gate/tests/fragment_reads.rs:283:13:
+assertion `left == right` failed: unity/com.driftsys.dashscene/Runtime/Shaders/DashsceneInstance.hlsl: `DsClipBox DsClipBoxAt(uint row)` must read `_DsClipBoxes` and no other function may. This is about `float DsClipCoverage(uint offset, uint count, float2 p)`.
+  left: true
+ right: false
+
+---- the_ordered_fragment_stage_only_evaluates stdout ----
+
+thread 'the_ordered_fragment_stage_only_evaluates' (156872392) panicked at unity/package-gate/src/lib.rs:839:28:
+unity/com.driftsys.dashscene/Runtime/Shaders/DashsceneInstance.hlsl no longer declares `DsClipBox DsClipBoxAt(uint row)`
+
+
+failures:
+    a_kind_keyword_makes_the_kind_a_constant_on_the_ordered_path_alone
+    an_edge_width_of_zero_or_less_is_a_hard_edge_on_the_ordered_path
+    every_function_is_named_with_the_stage_that_runs_it
+    one_function_reads_a_clip_box_for_the_loop_and_for_the_one_box_program
+    the_fragment_stage_changes_no_value_that_crosses
+    the_fragment_stage_loads_no_instance_row
+    the_fragment_stage_reads_only_what_crosses
+    the_ordered_fragment_stage_only_evaluates
+    the_varyings_carry_what_the_vertex_stage_computes
+    the_vertex_stage_reads_no_more_buffers_than_vulkan_guarantees
+
+test result: FAILED. 16 passed; 10 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+error: test failed, to rerun pass `-p package-gate --test fragment_reads`
+     Running tests/frame_cost_instrument.rs (target/debug/deps/frame_cost_instrument-1f528f52b18f6faf)
+
+running 5 tests
+test the_instrument_names_the_definition_it_is_stated_against_and_it_exists ... ok
+test every_reported_row_names_the_extent_it_was_drawn_at ... ok
+test the_unity_sample_reports_over_the_same_number_of_frames_as_the_rust_hosts ... ok
+test the_unity_figure_does_not_borrow_a_name_that_already_means_something_else ... ok
+test the_reported_line_format_is_pinned_whole_and_its_readers_are_named ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/frame_pacing.rs (target/debug/deps/frame_pacing-73a150c94b09d10c)
+
+running 3 tests
+test the_android_player_is_built_with_optimized_frame_pacing_on ... ok
+test the_target_is_assigned_once_in_the_package_and_only_before_the_first_frame ... ok
+test the_showcase_sample_asks_for_sixty_before_its_first_frame ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+     Running tests/gpu_time_instrument.rs (target/debug/deps/gpu_time_instrument-018c03364ce59d9c)
+
+running 11 tests
+test the_line_format_the_table_parses_is_pinned_whole ... ok
+test a_judged_entry_ends_before_a_window_closes ... ok
+test push_captures_then_reads_one_timing_and_forwards_whether_it_was_new ... ok
+test the_instrument_disarms_on_the_flag_and_on_a_player_without_the_feature ... ok
+test the_android_player_is_built_with_frame_timing_stats_on ... ok
+test the_parser_carries_the_window_and_the_renderer_names ... ok
+test a_renderer_change_discards_the_open_window ... ok
+test the_baseline_pushes_on_every_frame_whether_or_not_it_drew ... ok
+test the_pushed_index_and_label_are_set_when_the_entry_changes_and_not_per_frame ... ok
+test a_disarmed_instrument_says_so_at_start_up ... ok
+test the_renderer_line_the_table_parses_is_pinned ... ok
+
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests/host_project_status.rs (target/debug/deps/host_project_status-85ccd61d6f1d7c03)
+
+running 2 tests
+test every_host_project_requirement_names_the_file_that_reads_player_settings ... ok
+test r_e8_s_status_names_the_equality_asserted_on_the_built_apk ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/kind_set_keywords.rs (target/debug/deps/kind_set_keywords-1227de110d228f39)
+
+running 9 tests
+test the_reach_table_names_every_keyword_the_shading_guards ... ok
+test the_blended_shaders_alone_declare_the_one_box_clip_state ... FAILED
+test every_class_that_reaches_an_arm_declares_the_keyword_that_removes_it ... FAILED
+test the_painter_spells_the_keywords_the_shading_guards ... ok
+test the_overlay_shader_alone_declares_one_program_per_kind ... ok
+test the_keyword_readback_covers_every_material_and_the_kind_keywords ... FAILED
+test keywords_for_is_a_pure_static_outside_the_engine_half ... ok
+test the_run_readback_compares_each_run_and_no_frame_calls_it ... FAILED
+test the_render_gate_judges_the_kinds_the_runs_and_the_class_materials ... FAILED
+
+failures:
+
+---- the_blended_shaders_alone_declare_the_one_box_clip_state stdout ----
+
+thread 'the_blended_shaders_alone_declare_the_one_box_clip_state' (156873276) panicked at unity/package-gate/tests/kind_set_keywords.rs:298:13:
+assertion `left == right` failed: unity/com.driftsys.dashscene/Runtime/Resources/Dashscene/Text.shader: the HLSLPROGRAM at byte 6245 must declare `#pragma multi_compile_local _ DS_ONE_CLIP_BOX DS_HAS_CLIPS` once.
+  left: ["#pragma multi_compile_local _ DS_HAS_CLIPS"]
+ right: ["#pragma multi_compile_local _ DS_ONE_CLIP_BOX DS_HAS_CLIPS"]
+
+---- every_class_that_reaches_an_arm_declares_the_keyword_that_removes_it stdout ----
+
+thread 'every_class_that_reaches_an_arm_declares_the_keyword_that_removes_it' (156873274) panicked at unity/package-gate/tests/kind_set_keywords.rs:206:21:
+unity/com.driftsys.dashscene/Runtime/Resources/Dashscene/Text.shader: the HLSLPROGRAM at byte 6245 does not declare `#pragma multi_compile_local _ DS_ONE_CLIP_BOX DS_HAS_CLIPS`, and DASHSCENE_CLASS_TEXT reaches the `DS_HAS_CLIPS` arm. Unity then builds only the variant with `DS_HAS_CLIPS` undefined, so the arm is removed from every document — a wrong picture rather than a failure, because `Material.EnableKeyword` on an undeclared keyword selects nothing and says nothing.
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- the_keyword_readback_covers_every_material_and_the_kind_keywords stdout ----
+
+thread 'the_keyword_readback_covers_every_material_and_the_kind_keywords' (156873277) panicked at unity/package-gate/tests/kind_set_keywords.rs:526:9:
+Runtime/Engine/BrgPainter.cs's `KindSetKeywordAgreement` does not contain `for (var i = 0; i < _classMaterials.Length; i++) { compared++; if (!CarriesKeywordsOf( _classMaterials[i], bits, PathFor(_materialClass), DrawRouting.ProgramAt(i), DrawRouting.ClassClipAt(i))) { disagreeing++; } }`.
+
+---- the_run_readback_compares_each_run_and_no_frame_calls_it stdout ----
+
+thread 'the_run_readback_compares_each_run_and_no_frame_calls_it' (156873282) panicked at unity/package-gate/tests/kind_set_keywords.rs:570:13:
+Runtime/Engine/BrgPainter.cs's `OrderedRunAgreement` does not contain `for (var r = 0; r < _runs.Count; r++) { var run = _keyedRuns[r]; runs[(int)run.Program]++; clips[(int)run.Clip]++; if (!CarriesKeywordsOf( _runs[r].Material, bits, DrawPath.Ordered, run.Program, run.Clip)) { disagreeing++; } }`.
+
+---- the_render_gate_judges_the_kinds_the_runs_and_the_class_materials stdout ----
+
+thread 'the_render_gate_judges_the_kinds_the_runs_and_the_class_materials' (156873281) panicked at unity/package-gate/tests/kind_set_keywords.rs:650:13:
+unity/render-gate/DashsceneRenderGate.cs: `void Update(` does not contain `_clipRuns = _painter.OrderedRunAgreement(_runtime.KindSet());`.
+
+
+failures:
+    every_class_that_reaches_an_arm_declares_the_keyword_that_removes_it
+    the_blended_shaders_alone_declare_the_one_box_clip_state
+    the_keyword_readback_covers_every_material_and_the_kind_keywords
+    the_render_gate_judges_the_kinds_the_runs_and_the_class_materials
+    the_run_readback_compares_each_run_and_no_frame_calls_it
+
+test result: FAILED. 4 passed; 5 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+error: test failed, to rerun pass `-p package-gate --test kind_set_keywords`
+     Running tests/order_fixture.rs (target/debug/deps/order_fixture-506009802709c461)
+
+running 4 tests
+test the_order_fixture_keeps_its_six_nodes_and_their_colours ... ok
+test the_clip_fixture_is_what_its_source_compiles_to ... ok
+test the_clip_fixture_keeps_its_boxes_and_colours ... ok
+test the_order_fixture_is_what_its_source_compiles_to ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/order_gate_claims.rs (target/debug/deps/order_gate_claims-daa64948db0996ea)
+
+running 4 tests
+test the_veil_bound_and_the_clear_colour_stay_equal ... ok
+test the_recipe_stages_the_fixture_and_both_faces ... FAILED
+test the_seven_probes_keep_their_names ... ok
+test the_order_phase_is_reached_judged_and_controlled_per_probe ... ok
+
+failures:
+
+---- the_recipe_stages_the_fixture_and_both_faces stdout ----
+
+thread 'the_recipe_stages_the_fixture_and_both_faces' (156873547) panicked at unity/package-gate/tests/order_gate_claims.rs:223:9:
+the `unity-render` recipe no longer copies `${clip}` to `StreamingAssets/clip.dsb`, so the order phase or the clip phase would load nothing, or one sheet.
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    the_recipe_stages_the_fixture_and_both_faces
+
+test result: FAILED. 3 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+error: test failed, to rerun pass `-p package-gate --test order_gate_claims`
+     Running tests/ordered_draw_path.rs (target/debug/deps/ordered_draw_path-c69bf07ebcb6d815)
+
+running 7 tests
+test the_runtime_assembly_references_the_pipeline_it_records_into ... ok
+test a_painter_registers_while_it_lives_and_drops_stale_runs ... ok
+test the_pass_is_injected_by_the_package_for_game_and_scene_cameras ... ok
+test the_ordered_rows_are_uploaded_whole_or_by_dirty_range ... ok
+test a_grown_ordered_buffer_is_the_one_the_block_binds ... ok
+test the_ordered_row_is_ds_instance_in_field_order ... ok
+test the_ordered_materials_and_only_those_take_the_procedural_variant ... FAILED
+
+failures:
+
+---- the_ordered_materials_and_only_those_take_the_procedural_variant stdout ----
+
+thread 'the_ordered_materials_and_only_those_take_the_procedural_variant' (156873656) panicked at unity/package-gate/tests/ordered_draw_path.rs:692:5:
+Runtime/Engine/BrgPainter.cs's constructor no longer makes one class material per program and clip state, with the procedural variant and the keywords of both on each one of an ordered class, and on that class alone.
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    the_ordered_materials_and_only_those_take_the_procedural_variant
+
+test result: FAILED. 6 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+error: test failed, to rerun pass `-p package-gate --test ordered_draw_path`
+     Running tests/paint_heap_binding.rs (target/debug/deps/paint_heap_binding-0d538f46a48a42e3)
+
+running 9 tests
+test both_painters_address_the_strip_row_the_same_way ... ok
+test paint_bindings_declares_exactly_the_scanned_classes ... ok
+test draw_binds_the_heap_on_every_material_the_painter_registered ... ok
+test no_paint_binding_in_the_package_is_process_wide ... ok
+test the_glyph_rows_are_bound_on_the_text_materials_alone ... ok
+test the_heap_buffers_are_freed_after_the_materials_that_name_them ... ok
+test every_name_the_painter_binds_reaches_a_setter_through_a_static_property_id ... ok
+test each_name_is_bound_to_the_buffer_it_means ... ok
+test every_ordered_draw_name_reaches_its_setter_through_a_static_property_id ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.09s
+
+     Running tests/painter_diagnostics.rs (target/debug/deps/painter_diagnostics-1e18562f91506317)
+
+running 4 tests
+test the_batcher_is_reported_from_draw_after_the_rung_three_return ... ok
+test r_e5_is_latched_on_the_pipeline_instance_not_on_a_flag ... ok
+test the_srp_batcher_read_is_taken_where_it_can_be_a_verdict ... ok
+test selecting_rung_three_reports_it ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests/plugin_meta.rs (target/debug/deps/plugin_meta-d6510d28a5d915d6)
+
+running 25 tests
+test a_cpu_value_in_the_wrong_case_is_a_failure ... ok
+test a_correct_android_meta_matches_d3s_row ... ok
+test a_library_of_the_shape_its_row_states_passes ... ok
+test a_disabled_platform_entry_is_a_failure ... ok
+test a_key_the_row_states_and_the_meta_omits_is_a_failure ... ok
+test a_correct_macos_meta_matches_d3s_row ... ok
+test a_library_the_table_has_no_row_for_is_a_failure ... ok
+test a_group_entry_for_a_target_the_row_does_not_name_is_not_the_rows_entry ... ok
+test a_meta_with_no_plugin_importer_block_is_a_failure ... ok
+test a_library_whose_header_contradicts_its_row_is_a_failure ... ok
+test a_meta_for_another_platform_is_a_failure ... ok
+test a_setting_the_row_does_not_state_is_not_compared ... ok
+test the_any_platform_named_as_a_build_target_is_a_failure ... ok
+test the_any_platform_turned_on_is_a_failure ... ok
+test a_platform_the_row_does_not_name_may_not_be_enabled ... ok
+test the_d3_parser_reads_a_row_of_the_shape_the_record_writes ... ok
+test the_older_serialization_of_the_same_row_is_read_the_same_way ... ok
+test the_package_ships_exactly_the_native_libraries_this_branch_expects ... ok
+test every_shape_the_d3_parser_refuses_is_refused ... ok
+test two_enabled_entries_for_one_row_platform_are_refused ... ok
+test a_library_named_for_another_rows_file_is_a_failure ... ok
+test the_transcribed_rows_are_d3s_table ... ok
+test every_native_library_the_package_ships_matches_d3s_row ... ok
+test every_shape_the_reader_refuses_is_refused ... ok
+test the_walk_and_the_comparison_run_end_to_end_over_files ... ok
+
+test result: ok. 25 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/procedural_variant.rs (target/debug/deps/procedural_variant-8380635d9dc54677)
+
+running 8 tests
+test a_multi_byte_literal_above_a_member_does_not_shift_its_text ... ok
+test ds_vertex_decodes_a_piece_and_selects_its_corners_on_both_paths ... ok
+test the_blended_shaders_declare_the_procedural_variant_and_the_lit_shaders_do_not ... FAILED
+test the_editor_gate_compiles_the_procedural_variant ... FAILED
+test the_editor_gate_reads_the_compiled_gles_text ... FAILED
+test the_editor_gate_counts_the_rows_a_pixel_loads ... FAILED
+test the_unit_quad_and_the_procedural_corner_agree_on_exact_corners ... ok
+test the_editor_gate_refuses_a_16_bit_value ... ok
+
+failures:
+
+---- the_blended_shaders_declare_the_procedural_variant_and_the_lit_shaders_do_not stdout ----
+
+thread 'the_blended_shaders_declare_the_procedural_variant_and_the_lit_shaders_do_not' (156874438) panicked at unity/package-gate/tests/procedural_variant.rs:105:17:
+assertion `left == right` failed: unity/com.driftsys.dashscene/Runtime/Resources/Dashscene/Text.shader: the HLSLPROGRAM at byte 6245 does not declare exactly these keyword groups.
+  left: ["#pragma multi_compile _ DOTS_INSTANCING_ON", "#pragma multi_compile_local _ DS_HAS_CLIPS", "#pragma multi_compile_local _ DASHSCENE_PROCEDURAL"]
+ right: ["#pragma multi_compile _ DOTS_INSTANCING_ON", "#pragma multi_compile_local _ DS_ONE_CLIP_BOX DS_HAS_CLIPS", "#pragma multi_compile_local _ DASHSCENE_PROCEDURAL"]
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- the_editor_gate_compiles_the_procedural_variant stdout ----
+
+thread 'the_editor_gate_compiles_the_procedural_variant' (156874439) panicked at unity/package-gate/tests/procedural_variant.rs:196:9:
+unity/editor-compat/DashsceneEditorCompat.cs does not contain `RequiredOnlySets = { "DASHSCENE_PROCEDURAL + DS_ONLY_SOLID", "DOTS_INSTANCING_ON + DASHSCENE_PROCEDURAL + DS_ONLY_SOLID", "DASHSCENE_PROCEDURAL + DS_ONLY_GRADIENT", "DOTS_INSTANCING_ON + DASHSCENE_PROCEDURAL + DS_ONLY_GRADIENT", "DASHSCENE_PROCEDURAL + DS_ONLY_STROKE", "DOTS_INSTANCING_ON + DASHSCENE_PROCEDURAL + DS_ONLY_STROKE", "DASHSCENE_PROCEDURAL + DS_ONE_CLIP_BOX + DS_ONLY_SOLID", "DOTS_INSTANCING_ON + DASHSCENE_PROCEDURAL + DS_ONE_CLIP_BOX + DS_ONLY_SOLID", "DASHSCENE_PROCEDURAL + DS_ONE_CLIP_BOX + DS_ONLY_GRADIENT", "DOTS_INSTANCING_ON + DASHSCENE_PROCEDURAL + DS_ONE_CLIP_BOX + DS_ONLY_GRADIENT", "DASHSCENE_PROCEDURAL + DS_ONE_CLIP_BOX + DS_ONLY_STROKE", "DOTS_INSTANCING_ON + DASHSCENE_PROCEDURAL + DS_ONE_CLIP_BOX + DS_ONLY_STROKE", };` outside its comments: the keyword sets UnlitOverlay.shader must also yield bytes for are not each kind's program, without clip code and with the code for one box, alone and with DOTS_INSTANCING_ON.
+
+---- the_editor_gate_reads_the_compiled_gles_text stdout ----
+
+thread 'the_editor_gate_reads_the_compiled_gles_text' (156874441) panicked at unity/package-gate/tests/procedural_variant.rs:448:9:
+unity/editor-compat/DashsceneEditorCompat.cs does not contain `GlesTextSets = { ("Text.shader", 3), ("UnlitOverlay.shader", 13), };` outside its comments: the number of keyword sets each blended shader must be read under is not every program the ordered path can draw with.
+
+---- the_editor_gate_counts_the_rows_a_pixel_loads stdout ----
+
+thread 'the_editor_gate_counts_the_rows_a_pixel_loads' (156874440) panicked at unity/package-gate/tests/procedural_variant.rs:304:5:
+unity/editor-compat/DashsceneEditorCompat.cs's Run does not run the two counters and the two parsers on their fixed samples on every run, after the shader loop.
+
+
+failures:
+    the_blended_shaders_declare_the_procedural_variant_and_the_lit_shaders_do_not
+    the_editor_gate_compiles_the_procedural_variant
+    the_editor_gate_counts_the_rows_a_pixel_loads
+    the_editor_gate_reads_the_compiled_gles_text
+
+test result: FAILED. 4 passed; 4 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+error: test failed, to rerun pass `-p package-gate --test procedural_variant`
+     Running tests/runtime_split.rs (target/debug/deps/runtime_split-1348d2912dd05545)
+
+running 2 tests
+test every_project_globbing_runtime_excludes_the_engine_directory_and_nothing_wider ... ok
+test every_file_in_the_engine_directory_references_the_engine ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/sdf_hlsl_is_generated.rs (target/debug/deps/sdf_hlsl_is_generated-4bc2324b76148447)
+
+running 7 tests
+test the_two_renamed_symbols_are_the_ones_the_record_names ... ok
+test the_path_this_gate_reads_is_the_one_dashscene_gpu_includes ... ok
+test every_function_the_wgsl_declares_survives_into_the_hlsl ... ok
+test the_heap_row_widths_agree_across_the_three_places_that_state_them ... ok
+test the_piece_grow_bits_agree_across_the_three_places_that_state_them ... ok
+test the_committed_hlsl_is_what_the_wgsl_compiles_to ... ok
+test the_shading_includes_the_generated_file_and_redefines_nothing_in_it ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests/settle_path.rs (target/debug/deps/settle_path-6c5fdc1ea82a9d58)
+
+running 4 tests
+test draw_binds_the_heap_exactly_once_and_only_when_pending ... ok
+test no_material_is_made_after_the_constructor_or_set_atlases ... ok
+test every_host_loop_decides_through_settle_loop ... ok
+test the_pending_flag_is_raised_by_every_reason_the_binding_can_go_stale ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+     Running tests/shader_pragmas.rs (target/debug/deps/shader_pragmas-3cb96f6ec822db0c)
+
+running 12 tests
+test every_shader_program_declares_the_dots_instancing_variant ... ok
+test every_shader_program_declares_target_4_5_or_higher ... ok
+test every_absolute_shader_include_resolves_to_a_file_the_package_ships ... ok
+test each_material_class_draws_with_the_shader_that_declares_it ... ok
+test every_per_instance_name_is_declared_as_a_dots_instanced_prop ... ok
+test every_shader_the_painter_names_exists_and_every_shader_is_named ... ok
+test the_per_instance_properties_are_the_same_set_on_both_sides ... ok
+test every_per_material_member_is_declared_by_every_shader ... ok
+test every_shader_sits_where_resources_load_will_find_it ... ok
+test no_shader_uses_a_cgprogram_block ... ok
+test the_package_loads_its_shaders_through_resources_and_never_finds_them ... ok
+test every_name_the_painter_binds_is_declared_by_the_shading ... ok
+
+test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests/single_instance_commands.rs (target/debug/deps/single_instance_commands-3a890d52f334ab4d)
+
+running 6 tests
+test the_culling_callback_emits_only_brg_path_instances ... ok
+test every_flagged_draw_command_names_one_visible_instance ... ok
+test the_command_count_is_the_brg_path_instance_count ... ok
+test the_ordered_pass_issues_one_draw_per_material_run_in_run_order ... ok
+test each_class_takes_the_path_the_spec_names ... ok
+test no_material_run_walk_survives_anywhere_in_the_painter ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests/sorting_key_arithmetic.rs (target/debug/deps/sorting_key_arithmetic-c5e7e126ea1570a2)
+
+running 5 tests
+test the_layout_ranks_commands_the_same_way_the_old_one_did_where_it_held ... ok
+test the_pre_repair_step_collapsed_keys_at_a_far_placement ... ok
+test the_floor_keeps_instance_scale_command_counts_distinct ... ok
+test distance_from_the_camera_falls_with_the_command_index_at_any_span ... ok
+test the_step_keeps_every_key_distinct_wherever_the_document_sits ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+     Running tests/sorting_keys.rs (target/debug/deps/sorting_keys-5b673ff8ce719762)
+
+running 8 tests
+test every_draw_command_is_initialised_with_a_sorting_position_flag ... ok
+test every_reported_length_is_the_emitted_one ... ok
+test every_key_is_built_from_the_one_shared_base_point_and_varies_by_index ... ok
+test the_sort_direction_is_guarded_at_both_sites_and_defaults_backwards ... ok
+test the_sorting_positions_are_sized_and_addressed_off_the_command_count ... ok
+test a_short_frame_is_bounded_and_named ... ok
+test all_three_floats_of_each_key_are_written_to_their_own_slot ... ok
+test the_step_is_floored_by_precision_and_the_keys_sit_behind_the_sheet ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+     Running tests/thread_cost_instrument.rs (target/debug/deps/thread_cost_instrument-cb0e797417f7e2ec)
+
+running 7 tests
+test the_reported_line_format_is_pinned_whole_and_its_reader_is_named ... ok
+test the_window_and_the_warm_up_are_derived_from_one_pair_of_constants ... ok
+test the_arithmetic_and_the_accumulator_have_no_unity_dependency ... ok
+test an_unrecorded_term_is_an_em_dash_on_the_line_and_never_a_zero ... ok
+test the_instrument_reads_unitys_recorders_and_refuses_a_player_without_a_main_thread ... ok
+test both_pipeline_builders_set_the_five_floor_fields_explicitly ... ok
+test the_render_gate_judges_the_instrument_and_reads_the_asset_back ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+   Doc-tests package_gate
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+error: 5 targets failed:
+    `-p package-gate --test fragment_reads`
+    `-p package-gate --test kind_set_keywords`
+    `-p package-gate --test order_gate_claims`
+    `-p package-gate --test ordered_draw_path`
+    `-p package-gate --test procedural_variant`

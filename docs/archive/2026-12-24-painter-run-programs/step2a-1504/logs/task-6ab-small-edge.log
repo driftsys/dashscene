@@ -1,0 +1,11 @@
+edge 0: none 1997312, none with coverage below 1: 6100, lowest coverage 0
+edge 1e-07: none 1997097, none with coverage below 1: 188076, lowest coverage 0.0
+edge 1e-06: none 1997522, none with coverage below 1: 176568, lowest coverage 0.0
+edge 4e-06: none 1996116, none with coverage below 1: 114988, lowest coverage 0.0
+edge 1e-05: none 1996598, none with coverage below 1: 45547, lowest coverage 0.0
+edge 0.0001: none 1996706, none with coverage below 1: 0, lowest coverage 1.0
+edge 0.001: none 1997049, none with coverage below 1: 0, lowest coverage 1.0
+edge 0.01: none 1996221, none with coverage below 1: 0, lowest coverage 1.0
+edge 0.1: none 1995263, none with coverage below 1: 0, lowest coverage 1.0
+edge 0.5: none 1983691, none with coverage below 1: 0, lowest coverage 1.0
+edge 1: none 1960607, none with coverage below 1: 0, lowest coverage 1.0

@@ -1,0 +1,9 @@
+HEAD e42818705ce2e1008c92277866b64ddf90c69c25 started Fri Dec 25 11:33:55 CET 2026
+[11:42:52] rc=0 | just build | record-check: both device tables re-derive from the archive (9 Unity sample(s), 9 lean row(s))
+[11:42:53] rc=0 | just sdf-hlsl | sdf-hlsl: unity/com.driftsys.dashscene/Runtime/Shaders/Sdf.hlsl is already current
+[11:43:07] rc=0 | just unity-ffi | ffi-check: 111 checks passed
+[11:44:27] rc=0 | just unity-editor | unity-editor: OK
+[11:45:23] rc=0 | just unity-conformance | unity-conformance: OK
+[11:46:15] rc=0 | just unity-conformance-negative | [unity-conformance] 2 of 2750 value(s) differ from <worktrees>/v021-fragment-cost-2/target/unity-hlsl-conformance-negative/corrupted-probes.json, measured through Metal (Apple M3).
+[11:50:42] rc=0 | bash docs/archive/2026-12-24-painter-run-programs/step2a-1504/scripts/take.sh <worktrees>/v021-fragment-cost-2 docs/archive/2026-12-24-painter-run-programs/step2a-1504/task7 | [11:50:42] copy the painter's pictures rc=0
+finished Fri Dec 25 11:50:42 CET 2026

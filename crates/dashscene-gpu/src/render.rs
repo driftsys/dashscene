@@ -147,8 +147,8 @@ struct GpuStroke {
 /// (`crates/dashscene-gpu/src/instance.rs`). A new alignment is a compile error
 /// here.
 ///
-/// The numbers are the ones `sdf.wgsl`'s `stroke_coverage` documents, and the
-/// ones its layer-2 conformance suite is stated over.
+/// The numbers are the ones `sdf.wgsl`'s `stroke_band` documents, and the ones
+/// its layer-2 conformance suite is stated over.
 const fn stroke_align(align: dashpaint::StrokeAlign) -> u32 {
     match align {
         dashpaint::StrokeAlign::Inside => 0,

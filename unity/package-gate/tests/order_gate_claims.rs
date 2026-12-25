@@ -36,11 +36,12 @@ const PROBES: [&str; 7] = [
     "bold-glyph",
 ];
 
-/// What the `unity-render` recipe copies for the order phase, as (a token of
-/// the source, the destination under `StreamingAssets`): the fixture and the
-/// two faces, each with its sheet.
-const STAGED: [(&str, &str); 7] = [
+/// What the `unity-render` recipe copies for the order phase and the clip phase,
+/// as (a token of the source, the destination under `StreamingAssets`): the two
+/// fixtures and the two faces, each with its sheet.
+const STAGED: [(&str, &str); 8] = [
     ("${order}", "StreamingAssets/order.dsb"),
+    ("${clip}", "StreamingAssets/clip.dsb"),
     (
         "Inter-Regular.otf",
         "StreamingAssets/cascade/Inter-Regular.otf",
@@ -222,7 +223,7 @@ fn the_recipe_stages_the_fixture_and_both_faces() {
         assert!(
             copied,
             "the `unity-render` recipe no longer copies `{source}` to `{destination}`, so \
-             the order phase would load nothing, or one sheet."
+             the order phase or the clip phase would load nothing, or one sheet."
         );
     }
 }

@@ -1,0 +1,8 @@
+test the_order_fixture_keeps_its_six_nodes_and_their_colours ... ok
+test the_clip_fixture_keeps_its_boxes_and_colours ... FAILED
+test the_order_fixture_is_what_its_source_compiles_to ... ok
+test the_clip_fixture_is_what_its_source_compiles_to ... ok
+assertion `left == right` failed
+  left: [("clip", false, [0, 0, 960, 680], Some([0, 0, 1])), ("solid-clip", true, [60, 60, 200, 160], None), ("solid", false, [100, 100, 240, 160], Some([1, 0, 0])), ("gradient-clip", true, [60, 300, 200, 160], None), ("gradient", false, [100, 340, 240, 160], Some([0, 1, 0])), ("stroke-clip", true, [360, 60, 200, 160], None), ("stroke", false, [400, 100, 240, 160], Some([1, 1, 1])), ("glyph-clip", true, [360, 300, 260, 135], None), ("glyphs", false, [380, 360, 160, 146], Some([0, 0, 0])), ("outer-clip", true, [660, 60, 240, 240], None), ("inner-clip", true, [700, 100, 160, 120], None), ("nested", false, [720, 120, 170, 170], Some([0, 1, 1]))]
+ right: [("clip", false, [0, 0, 960, 680], Some([0, 0, 1])), ("solid-clip", true, [60, 60, 200, 160], None), ("solid", false, [100, 100, 240, 160], Some([1, 0, 0])), ("gradient-clip", true, [60, 300, 200, 160], None), ("gradient", false, [100, 340, 240, 160], Some([0, 1, 0])), ("stroke-clip", true, [360, 60, 200, 160], None), ("stroke", false, [400, 100, 240, 160], Some([1, 1, 1])), ("glyph-clip", true, [360, 300, 260, 135], None), ("glyphs", false, [380, 360, 160, 146], Some([0, 0, 0])), ("outer-clip", true, [660, 60, 240, 240], None), ("inner-clip", true, [700, 100, 160, 260], None), ("nested", false, [720, 120, 170, 280], Some([0, 1, 1]))]
+test result: FAILED. 3 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s

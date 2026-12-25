@@ -1,0 +1,9 @@
+== generated-hlsl-names-a-function-nowhere | cargo nextest run -p package-gate --no-fail-fast | rc=100
+   FAIL [   0.020s] (177/227) package-gate::sdf_hlsl_is_generated every_function_the_wgsl_declares_survives_into_the_hlsl
+   thread 'every_function_the_wgsl_declares_survives_into_the_hlsl' (159464083) panicked at unity/package-gate/tests/sdf_hlsl_is_generated.rs:107:9:
+   FAIL [   0.027s] (181/227) package-gate::sdf_hlsl_is_generated the_committed_hlsl_is_what_the_wgsl_compiles_to
+   thread 'the_committed_hlsl_is_what_the_wgsl_compiles_to' (159464093) panicked at unity/package-gate/tests/sdf_hlsl_is_generated.rs:53:9:
+   first difference at line 75:
+   Summary [   0.439s] 227 tests run: 225 passed, 2 failed, 0 skipped
+   error: test run failed
+tree clean after the last restore

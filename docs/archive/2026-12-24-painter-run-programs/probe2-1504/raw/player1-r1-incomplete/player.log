@@ -1,0 +1,525 @@
+         1704208043.513 13593 13612 W Unity   : [showcase] thread cost counters this player cannot record: Render Thread, Canvas.SendWillRenderCanvases, Canvas.BuildBatch, GC Allocated In Frame
+         1704208043.584 13593 13612 I Unity   : [showcase] entries: 7 (3 scene(s), 4 document(s))
+         1704208043.585 13593 13612 I Unity   : [showcase] drawable: 2340x1080 px, document framing 400
+         1704208043.586 13593 13612 I Unity   : [showcase] graphics: Vulkan, Adreno (TM) 620, Vulkan 1.1.0 [512.490.0 (0x801ea000)]
+         1704208043.617 13593 13612 W Unity   : [showcase] thread cost counters this player cannot record: Render Thread, Canvas.SendWillRenderCanvases, Canvas.BuildBatch, GC Allocated In Frame
+         1704208043.617 13593 13612 I Unity   : [showcase] pulse: off
+         1704208043.618 13593 13612 I Unity   : [showcase] entries: 7 (3 scene(s), 4 document(s))
+         1704208043.618 13593 13612 I Unity   : [showcase] renderer: painter
+         1704208043.619 13593 13612 I Unity   : [showcase] graphics: Vulkan, Adreno (TM) 620
+         1704208043.619 13593 13612 I Unity   : [showcase] renderer: painter
+         1704208043.651 13593 13612 W Unity   : [dashscene] shadows: not drawn — this painter emits no shadow instance.
+         1704208043.651 13593 13612 W Unity   : [dashscene] backdrop blurs: not drawn, and not fixable by adding a pass — a backdrop reads what the painter itself composited, and this painter's target also holds the engine's scene.
+         1704208043.652 13593 13612 W Unity   : [dashscene] image fills: not drawn — no texture is uploaded from the payload.
+         1704208043.652 13593 13612 W Unity   : [dashscene] baked vector nodes: not drawn — their outline is a coverage field rather than the parametric rounded box shaded here.
+         1704208043.653 13593 13612 W Unity   : [dashscene] render-target groups: not composited — a translucent group's overlapping children are drawn twice.
+         1704208043.653 13593 13612 W Unity   : [dashscene] 9 rect(s) affected, first at index 2. The document asked for these and this painter did not draw them.
+         1704208043.655 13593 13612 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704208043.655 13593 13612 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704208043.656 13593 13612 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704208043.658 13593 13612 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704208043.658 13593 13612 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704208043.659 13593 13612 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704208043.659 13593 13612 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704208043.660 13593 13612 I Unity   : [showcase] drew scene surfaces: 88 instance(s), rung RawBuffer, refused shadows: not drawn — this painter emits no shadow instance. backdrop blurs: not drawn, and not fixable by adding a pass — a backdrop reads what the painter itself composited, and this painter's target also holds the engine's scene. image fills: not drawn — no texture is uploaded from the payload. baked vector nodes: not drawn — their outline is a coverage field rather than the parametric rounded box shaded here. render-target groups: not composited — a translucent group's overlapping children are drawn twice. 9 rect(s) affected, first at index 2. The document asked for these and this painter did not draw them.
+         1704208047.853 13593 13612 I Unity   : [showcase] gpu time — scene surfaces at 2340x1080 over 235 frames — gpu mean 7.05 p50 6.92 p95 8.34 max 15.02 ms, unread 5 | arm a, renderer painter, materials 4::
+         1704208051.850 13593 13612 I Unity   : [showcase] gpu time — scene surfaces at 2340x1080 over 240 frames — gpu mean 6.92 p50 6.92 p95 6.95 max 7.00 ms, unread 0 | arm a, renderer painter, materials 4::
+         1704208055.848 13593 13612 I Unity   : [showcase] gpu time — scene surfaces at 2340x1080 over 240 frames — gpu mean 6.92 p50 6.93 p95 6.95 max 6.98 ms, unread 0 | arm a, renderer painter, materials 4::
+         1704208059.848 13593 13612 I Unity   : [showcase] gpu time — scene surfaces at 2340x1080 over 240 frames — gpu mean 6.92 p50 6.92 p95 6.95 max 6.98 ms, unread 0 | arm a, renderer painter, materials 4::
+         1704208063.843 13593 13612 I Unity   : [showcase] gpu time — scene surfaces at 2340x1080 over 240 frames — gpu mean 6.91 p50 6.91 p95 6.95 max 6.97 ms, unread 0 | arm a, renderer painter, materials 4::
+         1704208067.840 13593 13612 I Unity   : [showcase] gpu time — scene surfaces at 2340x1080 over 240 frames — gpu mean 6.91 p50 6.91 p95 6.94 max 6.97 ms, unread 0 | arm a, renderer painter, materials 4::
+         1704208068.154 13593 13612 I Unity   : [showcase] renderer: painter
+         1704208068.182 13593 13612 W Unity   : [dashscene] shadows: not drawn — this painter emits no shadow instance.
+         1704208068.183 13593 13612 W Unity   : [dashscene] backdrop blurs: not drawn, and not fixable by adding a pass — a backdrop reads what the painter itself composited, and this painter's target also holds the engine's scene.
+         1704208068.183 13593 13612 W Unity   : [dashscene] image fills: not drawn — no texture is uploaded from the payload.
+         1704208068.183 13593 13612 W Unity   : [dashscene] baked vector nodes: not drawn — their outline is a coverage field rather than the parametric rounded box shaded here.
+         1704208068.183 13593 13612 W Unity   : [dashscene] render-target groups: not composited — a translucent group's overlapping children are drawn twice.
+         1704208068.184 13593 13612 W Unity   : [dashscene] 9 rect(s) affected, first at index 2. The document asked for these and this painter did not draw them.
+         1704208068.184 13593 13612 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704208068.184 13593 13612 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704208068.185 13593 13612 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704208068.186 13593 13612 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704208068.186 13593 13612 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704208068.187 13593 13612 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704208068.187 13593 13612 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704208068.187 13593 13612 I Unity   : [showcase] drew scene surfaces: 88 instance(s), rung RawBuffer, refused shadows: not drawn — this painter emits no shadow instance. backdrop blurs: not drawn, and not fixable by adding a pass — a backdrop reads what the painter itself composited, and this painter's target also holds the engine's scene. image fills: not drawn — no texture is uploaded from the payload. baked vector nodes: not drawn — their outline is a coverage field rather than the parametric rounded box shaded here. render-target groups: not composited — a translucent group's overlapping children are drawn twice. 9 rect(s) affected, first at index 2. The document asked for these and this painter did not draw them.
+         1704208072.238 13593 13612 I Unity   : [showcase] gpu time — scene surfaces at 2340x1080 over 240 frames — gpu mean 6.97 p50 6.95 p95 6.99 max 12.25 ms, unread 0 | arm a0, renderer painter, materials 4:MEDIUM:
+         1704208076.235 13593 13612 I Unity   : [showcase] gpu time — scene surfaces at 2340x1080 over 240 frames — gpu mean 6.95 p50 6.95 p95 6.99 max 7.02 ms, unread 0 | arm a0, renderer painter, materials 4:MEDIUM:
+         1704208080.233 13593 13612 I Unity   : [showcase] gpu time — scene surfaces at 2340x1080 over 240 frames — gpu mean 6.95 p50 6.95 p95 6.98 max 7.02 ms, unread 0 | arm a0, renderer painter, materials 4:MEDIUM:
+         1704208084.231 13593 13612 I Unity   : [showcase] gpu time — scene surfaces at 2340x1080 over 240 frames — gpu mean 6.95 p50 6.95 p95 6.99 max 7.02 ms, unread 0 | arm a0, renderer painter, materials 4:MEDIUM:
+         1704208088.228 13593 13612 I Unity   : [showcase] gpu time — scene surfaces at 2340x1080 over 240 frames — gpu mean 6.95 p50 6.95 p95 6.99 max 7.02 ms, unread 0 | arm a0, renderer painter, materials 4:MEDIUM:
+         1704208088.358 13593 13612 I Unity   : [showcase] renderer: painter
+         1704208088.395 13593 13612 W Unity   : [dashscene] shadows: not drawn — this painter emits no shadow instance.
+         1704208088.395 13593 13612 W Unity   : [dashscene] backdrop blurs: not drawn, and not fixable by adding a pass — a backdrop reads what the painter itself composited, and this painter's target also holds the engine's scene.
+         1704208088.395 13593 13612 W Unity   : [dashscene] image fills: not drawn — no texture is uploaded from the payload.
+         1704208088.396 13593 13612 W Unity   : [dashscene] baked vector nodes: not drawn — their outline is a coverage field rather than the parametric rounded box shaded here.
+         1704208088.396 13593 13612 W Unity   : [dashscene] render-target groups: not composited — a translucent group's overlapping children are drawn twice.
+         1704208088.396 13593 13612 W Unity   : [dashscene] 9 rect(s) affected, first at index 2. The document asked for these and this painter did not draw them.
+         1704208088.396 13593 13612 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704208088.397 13593 13612 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704208088.397 13593 13612 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704208088.397 13593 13612 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704208088.398 13593 13612 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704208088.398 13593 13612 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704208088.398 13593 13612 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704208088.399 13593 13612 I Unity   : [showcase] drew scene surfaces: 88 instance(s), rung RawBuffer, refused shadows: not drawn — this painter emits no shadow instance. backdrop blurs: not drawn, and not fixable by adding a pass — a backdrop reads what the painter itself composited, and this painter's target also holds the engine's scene. image fills: not drawn — no texture is uploaded from the payload. baked vector nodes: not drawn — their outline is a coverage field rather than the parametric rounded box shaded here. render-target groups: not composited — a translucent group's overlapping children are drawn twice. 9 rect(s) affected, first at index 2. The document asked for these and this painter did not draw them.
+         1704208092.458 13593 13612 I Unity   : [showcase] gpu time — scene surfaces at 2340x1080 over 240 frames — gpu mean 4.23 p50 4.16 p95 4.19 max 7.22 ms, unread 0 | arm d, renderer painter, materials 4:LEAN:
+         1704208096.456 13593 13612 I Unity   : [showcase] gpu time — scene surfaces at 2340x1080 over 240 frames — gpu mean 4.16 p50 4.15 p95 4.19 max 4.23 ms, unread 0 | arm d, renderer painter, materials 4:LEAN:
+         1704208100.453 13593 13612 I Unity   : [showcase] gpu time — scene surfaces at 2340x1080 over 240 frames — gpu mean 4.16 p50 4.16 p95 4.20 max 4.23 ms, unread 0 | arm d, renderer painter, materials 4:LEAN:
+         1704208104.451 13593 13612 I Unity   : [showcase] gpu time — scene surfaces at 2340x1080 over 240 frames — gpu mean 4.16 p50 4.16 p95 4.19 max 4.22 ms, unread 0 | arm d, renderer painter, materials 4:LEAN:
+         1704208108.448 13593 13612 I Unity   : [showcase] gpu time — scene surfaces at 2340x1080 over 240 frames — gpu mean 4.07 p50 4.03 p95 4.18 max 4.21 ms, unread 0 | arm d, renderer painter, materials 4:LEAN:
+         1704208108.779 13593 13612 I Unity   : [showcase] renderer: painter
+         1704208108.813 13593 13612 W Unity   : [dashscene] shadows: not drawn — this painter emits no shadow instance.
+         1704208108.813 13593 13612 W Unity   : [dashscene] backdrop blurs: not drawn, and not fixable by adding a pass — a backdrop reads what the painter itself composited, and this painter's target also holds the engine's scene.
+         1704208108.813 13593 13612 W Unity   : [dashscene] image fills: not drawn — no texture is uploaded from the payload.
+         1704208108.814 13593 13612 W Unity   : [dashscene] baked vector nodes: not drawn — their outline is a coverage field rather than the parametric rounded box shaded here.
+         1704208108.814 13593 13612 W Unity   : [dashscene] render-target groups: not composited — a translucent group's overlapping children are drawn twice.
+         1704208108.815 13593 13612 W Unity   : [dashscene] 9 rect(s) affected, first at index 2. The document asked for these and this painter did not draw them.
+         1704208108.815 13593 13612 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704208108.815 13593 13612 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704208108.816 13593 13612 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704208108.816 13593 13612 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704208108.816 13593 13612 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704208108.817 13593 13612 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704208108.817 13593 13612 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704208108.818 13593 13612 I Unity   : [showcase] drew scene surfaces: 88 instance(s), rung RawBuffer, refused shadows: not drawn — this painter emits no shadow instance. backdrop blurs: not drawn, and not fixable by adding a pass — a backdrop reads what the painter itself composited, and this painter's target also holds the engine's scene. image fills: not drawn — no texture is uploaded from the payload. baked vector nodes: not drawn — their outline is a coverage field rather than the parametric rounded box shaded here. render-target groups: not composited — a translucent group's overlapping children are drawn twice. 9 rect(s) affected, first at index 2. The document asked for these and this painter did not draw them.
+         1704208112.947 13593 13612 I Unity   : [showcase] gpu time — scene surfaces at 2340x1080 over 240 frames — gpu mean 4.95 p50 4.93 p95 4.97 max 8.61 ms, unread 0 | arm e, renderer painter, materials 18:KIND:GRADIENT+SOLID+STROKE+TEXT
+         1704208116.944 13593 13612 I Unity   : [showcase] gpu time — scene surfaces at 2340x1080 over 240 frames — gpu mean 4.94 p50 4.93 p95 4.97 max 4.99 ms, unread 0 | arm e, renderer painter, materials 18:KIND:GRADIENT+SOLID+STROKE+TEXT
+         1704208120.942 13593 13612 I Unity   : [showcase] gpu time — scene surfaces at 2340x1080 over 240 frames — gpu mean 4.94 p50 4.93 p95 4.97 max 4.99 ms, unread 0 | arm e, renderer painter, materials 18:KIND:GRADIENT+SOLID+STROKE+TEXT
+         1704208124.939 13593 13612 I Unity   : [showcase] gpu time — scene surfaces at 2340x1080 over 240 frames — gpu mean 4.94 p50 4.93 p95 4.97 max 5.03 ms, unread 0 | arm e, renderer painter, materials 18:KIND:GRADIENT+SOLID+STROKE+TEXT
+         1704208128.939 13593 13612 I Unity   : [showcase] gpu time — scene surfaces at 2340x1080 over 240 frames — gpu mean 4.94 p50 4.93 p95 4.97 max 5.02 ms, unread 0 | arm e, renderer painter, materials 18:KIND:GRADIENT+SOLID+STROKE+TEXT
+         1704208129.200 13593 13612 I Unity   : [showcase] renderer: painter
+         1704208129.233 13593 13612 W Unity   : [dashscene] shadows: not drawn — this painter emits no shadow instance.
+         1704208129.233 13593 13612 W Unity   : [dashscene] backdrop blurs: not drawn, and not fixable by adding a pass — a backdrop reads what the painter itself composited, and this painter's target also holds the engine's scene.
+         1704208129.233 13593 13612 W Unity   : [dashscene] image fills: not drawn — no texture is uploaded from the payload.
+         1704208129.234 13593 13612 W Unity   : [dashscene] baked vector nodes: not drawn — their outline is a coverage field rather than the parametric rounded box shaded here.
+         1704208129.234 13593 13612 W Unity   : [dashscene] render-target groups: not composited — a translucent group's overlapping children are drawn twice.
+         1704208129.234 13593 13612 W Unity   : [dashscene] 9 rect(s) affected, first at index 2. The document asked for these and this painter did not draw them.
+         1704208129.234 13593 13612 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704208129.235 13593 13612 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704208129.235 13593 13612 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704208129.236 13593 13612 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704208129.236 13593 13612 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704208129.236 13593 13612 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704208129.237 13593 13612 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704208129.240 13593 13612 I Unity   : [showcase] drew scene surfaces: 88 instance(s), rung RawBuffer, refused shadows: not drawn — this painter emits no shadow instance. backdrop blurs: not drawn, and not fixable by adding a pass — a backdrop reads what the painter itself composited, and this painter's target also holds the engine's scene. image fills: not drawn — no texture is uploaded from the payload. baked vector nodes: not drawn — their outline is a coverage field rather than the parametric rounded box shaded here. render-target groups: not composited — a translucent group's overlapping children are drawn twice. 9 rect(s) affected, first at index 2. The document asked for these and this painter did not draw them.
+         1704208133.351 13593 13612 I Unity   : [showcase] gpu time — scene surfaces at 2340x1080 over 240 frames — gpu mean 4.33 p50 4.30 p95 4.33 max 7.42 ms, unread 0 | arm de, renderer painter, materials 18:KIND+LEAN:GRADIENT+SOLID+STROKE+TEXT
+         1704208137.349 13593 13612 I Unity   : [showcase] gpu time — scene surfaces at 2340x1080 over 240 frames — gpu mean 4.28 p50 4.28 p95 4.32 max 4.34 ms, unread 0 | arm de, renderer painter, materials 18:KIND+LEAN:GRADIENT+SOLID+STROKE+TEXT
+         1704208141.346 13593 13612 I Unity   : [showcase] gpu time — scene surfaces at 2340x1080 over 240 frames — gpu mean 4.28 p50 4.28 p95 4.32 max 4.35 ms, unread 0 | arm de, renderer painter, materials 18:KIND+LEAN:GRADIENT+SOLID+STROKE+TEXT
+         1704208145.344 13593 13612 I Unity   : [showcase] gpu time — scene surfaces at 2340x1080 over 240 frames — gpu mean 4.28 p50 4.28 p95 4.32 max 4.34 ms, unread 0 | arm de, renderer painter, materials 18:KIND+LEAN:GRADIENT+SOLID+STROKE+TEXT
+         1704208149.341 13593 13612 I Unity   : [showcase] gpu time — scene surfaces at 2340x1080 over 240 frames — gpu mean 4.28 p50 4.28 p95 4.32 max 4.33 ms, unread 0 | arm de, renderer painter, materials 18:KIND+LEAN:GRADIENT+SOLID+STROKE+TEXT
+         1704208149.587 13593 13612 I Unity   : [showcase] renderer: painter
+         1704208149.621 13593 13612 W Unity   : [dashscene] shadows: not drawn — this painter emits no shadow instance.
+         1704208149.622 13593 13612 W Unity   : [dashscene] backdrop blurs: not drawn, and not fixable by adding a pass — a backdrop reads what the painter itself composited, and this painter's target also holds the engine's scene.
+         1704208149.622 13593 13612 W Unity   : [dashscene] image fills: not drawn — no texture is uploaded from the payload.
+         1704208149.622 13593 13612 W Unity   : [dashscene] baked vector nodes: not drawn — their outline is a coverage field rather than the parametric rounded box shaded here.
+         1704208149.622 13593 13612 W Unity   : [dashscene] render-target groups: not composited — a translucent group's overlapping children are drawn twice.
+         1704208149.623 13593 13612 W Unity   : [dashscene] 9 rect(s) affected, first at index 2. The document asked for these and this painter did not draw them.
+         1704208149.623 13593 13612 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704208149.623 13593 13612 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704208149.624 13593 13612 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704208149.624 13593 13612 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704208149.624 13593 13612 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704208149.625 13593 13612 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704208149.625 13593 13612 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704208149.626 13593 13612 I Unity   : [showcase] drew scene surfaces: 88 instance(s), rung RawBuffer, refused shadows: not drawn — this painter emits no shadow instance. backdrop blurs: not drawn, and not fixable by adding a pass — a backdrop reads what the painter itself composited, and this painter's target also holds the engine's scene. image fills: not drawn — no texture is uploaded from the payload. baked vector nodes: not drawn — their outline is a coverage field rather than the parametric rounded box shaded here. render-target groups: not composited — a translucent group's overlapping children are drawn twice. 9 rect(s) affected, first at index 2. The document asked for these and this painter did not draw them.
+         1704208153.738 13593 13612 I Unity   : [showcase] gpu time — scene surfaces at 2340x1080 over 240 frames — gpu mean 3.16 p50 3.12 p95 3.16 max 5.32 ms, unread 0 | arm xc, renderer painter, materials 18:KIND+LEAN:CLIP1+GRADIENT+SOLID+STROKE+TEXT
+         1704208157.735 13593 13612 I Unity   : [showcase] gpu time — scene surfaces at 2340x1080 over 240 frames — gpu mean 3.12 p50 3.12 p95 3.15 max 3.17 ms, unread 0 | arm xc, renderer painter, materials 18:KIND+LEAN:CLIP1+GRADIENT+SOLID+STROKE+TEXT
+         1704208161.734 13593 13612 I Unity   : [showcase] gpu time — scene surfaces at 2340x1080 over 240 frames — gpu mean 3.12 p50 3.12 p95 3.15 max 3.32 ms, unread 0 | arm xc, renderer painter, materials 18:KIND+LEAN:CLIP1+GRADIENT+SOLID+STROKE+TEXT
+         1704208165.732 13593 13612 I Unity   : [showcase] gpu time — scene surfaces at 2340x1080 over 240 frames — gpu mean 3.12 p50 3.12 p95 3.15 max 3.21 ms, unread 0 | arm xc, renderer painter, materials 18:KIND+LEAN:CLIP1+GRADIENT+SOLID+STROKE+TEXT
+         1704208169.730 13593 13612 I Unity   : [showcase] gpu time — scene surfaces at 2340x1080 over 240 frames — gpu mean 3.12 p50 3.11 p95 3.15 max 3.19 ms, unread 0 | arm xc, renderer painter, materials 18:KIND+LEAN:CLIP1+GRADIENT+SOLID+STROKE+TEXT
+         1704208170.009 13593 13612 I Unity   : [showcase] renderer: painter
+         1704208170.044 13593 13612 W Unity   : [dashscene] shadows: not drawn — this painter emits no shadow instance.
+         1704208170.044 13593 13612 W Unity   : [dashscene] backdrop blurs: not drawn, and not fixable by adding a pass — a backdrop reads what the painter itself composited, and this painter's target also holds the engine's scene.
+         1704208170.044 13593 13612 W Unity   : [dashscene] image fills: not drawn — no texture is uploaded from the payload.
+         1704208170.045 13593 13612 W Unity   : [dashscene] baked vector nodes: not drawn — their outline is a coverage field rather than the parametric rounded box shaded here.
+         1704208170.045 13593 13612 W Unity   : [dashscene] render-target groups: not composited — a translucent group's overlapping children are drawn twice.
+         1704208170.045 13593 13612 W Unity   : [dashscene] 9 rect(s) affected, first at index 2. The document asked for these and this painter did not draw them.
+         1704208170.046 13593 13612 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704208170.046 13593 13612 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704208170.046 13593 13612 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704208170.047 13593 13612 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704208170.047 13593 13612 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704208170.048 13593 13612 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704208170.048 13593 13612 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704208170.048 13593 13612 I Unity   : [showcase] drew scene surfaces: 88 instance(s), rung RawBuffer, refused shadows: not drawn — this painter emits no shadow instance. backdrop blurs: not drawn, and not fixable by adding a pass — a backdrop reads what the painter itself composited, and this painter's target also holds the engine's scene. image fills: not drawn — no texture is uploaded from the payload. baked vector nodes: not drawn — their outline is a coverage field rather than the parametric rounded box shaded here. render-target groups: not composited — a translucent group's overlapping children are drawn twice. 9 rect(s) affected, first at index 2. The document asked for these and this painter did not draw them.
+         1704208174.028 13593 13612 I Unity   : [showcase] gpu time — scene surfaces at 2340x1080 over 240 frames — gpu mean 2.39 p50 2.37 p95 2.41 max 3.15 ms, unread 0 | arm xf, renderer painter, materials 18:KIND+LEAN:CLIP1+GRADIENT+LINEAR+SOLID+STROKE+TEXT
+         1704208178.025 13593 13612 I Unity   : [showcase] gpu time — scene surfaces at 2340x1080 over 240 frames — gpu mean 2.39 p50 2.39 p95 2.42 max 2.43 ms, unread 0 | arm xf, renderer painter, materials 18:KIND+LEAN:CLIP1+GRADIENT+LINEAR+SOLID+STROKE+TEXT
+         1704208182.026 13593 13612 I Unity   : [showcase] gpu time — scene surfaces at 2340x1080 over 240 frames — gpu mean 2.38 p50 2.39 p95 2.41 max 2.43 ms, unread 0 | arm xf, renderer painter, materials 18:KIND+LEAN:CLIP1+GRADIENT+LINEAR+SOLID+STROKE+TEXT
+         1704208186.020 13593 13612 I Unity   : [showcase] gpu time — scene surfaces at 2340x1080 over 240 frames — gpu mean 2.38 p50 2.38 p95 2.42 max 2.44 ms, unread 0 | arm xf, renderer painter, materials 18:KIND+LEAN:CLIP1+GRADIENT+LINEAR+SOLID+STROKE+TEXT
+         1704208190.019 13593 13612 I Unity   : [showcase] gpu time — scene surfaces at 2340x1080 over 240 frames — gpu mean 2.38 p50 2.38 p95 2.41 max 2.44 ms, unread 0 | arm xf, renderer painter, materials 18:KIND+LEAN:CLIP1+GRADIENT+LINEAR+SOLID+STROKE+TEXT
+         1704208190.249 13593 13612 I Unity   : [showcase] renderer: painter
+         1704208190.283 13593 13612 W Unity   : [dashscene] shadows: not drawn — this painter emits no shadow instance.
+         1704208190.283 13593 13612 W Unity   : [dashscene] backdrop blurs: not drawn, and not fixable by adding a pass — a backdrop reads what the painter itself composited, and this painter's target also holds the engine's scene.
+         1704208190.284 13593 13612 W Unity   : [dashscene] image fills: not drawn — no texture is uploaded from the payload.
+         1704208190.284 13593 13612 W Unity   : [dashscene] baked vector nodes: not drawn — their outline is a coverage field rather than the parametric rounded box shaded here.
+         1704208190.284 13593 13612 W Unity   : [dashscene] render-target groups: not composited — a translucent group's overlapping children are drawn twice.
+         1704208190.284 13593 13612 W Unity   : [dashscene] 9 rect(s) affected, first at index 2. The document asked for these and this painter did not draw them.
+         1704208190.285 13593 13612 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704208190.285 13593 13612 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704208190.285 13593 13612 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704208190.285 13593 13612 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704208190.286 13593 13612 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704208190.286 13593 13612 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704208190.286 13593 13612 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704208190.287 13593 13612 I Unity   : [showcase] drew scene surfaces: 88 instance(s), rung RawBuffer, refused shadows: not drawn — this painter emits no shadow instance. backdrop blurs: not drawn, and not fixable by adding a pass — a backdrop reads what the painter itself composited, and this painter's target also holds the engine's scene. image fills: not drawn — no texture is uploaded from the payload. baked vector nodes: not drawn — their outline is a coverage field rather than the parametric rounded box shaded here. render-target groups: not composited — a translucent group's overlapping children are drawn twice. 9 rect(s) affected, first at index 2. The document asked for these and this painter did not draw them.
+         1704208194.282 13593 13612 I Unity   : [showcase] gpu time — scene surfaces at 2340x1080 over 240 frames — gpu mean 1.75 p50 1.73 p95 1.77 max 2.38 ms, unread 0 | arm k, renderer painter, materials 4:CONST:
+         1704208198.279 13593 13612 I Unity   : [showcase] gpu time — scene surfaces at 2340x1080 over 240 frames — gpu mean 1.75 p50 1.74 p95 1.78 max 1.81 ms, unread 0 | arm k, renderer painter, materials 4:CONST:
+         1704208202.277 13593 13612 I Unity   : [showcase] gpu time — scene surfaces at 2340x1080 over 240 frames — gpu mean 1.75 p50 1.75 p95 1.78 max 1.81 ms, unread 0 | arm k, renderer painter, materials 4:CONST:
+         1704208206.275 13593 13612 I Unity   : [showcase] gpu time — scene surfaces at 2340x1080 over 240 frames — gpu mean 1.75 p50 1.75 p95 1.77 max 1.79 ms, unread 0 | arm k, renderer painter, materials 4:CONST:
+         1704208210.273 13593 13612 I Unity   : [showcase] gpu time — scene surfaces at 2340x1080 over 240 frames — gpu mean 1.75 p50 1.74 p95 1.77 max 1.81 ms, unread 0 | arm k, renderer painter, materials 4:CONST:
+         1704208210.424 13593 13612 I Unity   : [showcase] renderer: painter
+         1704208210.455 13593 13612 W Unity   : [dashscene] shadows: not drawn — this painter emits no shadow instance.
+         1704208210.456 13593 13612 W Unity   : [dashscene] backdrop blurs: not drawn, and not fixable by adding a pass — a backdrop reads what the painter itself composited, and this painter's target also holds the engine's scene.
+         1704208210.456 13593 13612 W Unity   : [dashscene] image fills: not drawn — no texture is uploaded from the payload.
+         1704208210.456 13593 13612 W Unity   : [dashscene] baked vector nodes: not drawn — their outline is a coverage field rather than the parametric rounded box shaded here.
+         1704208210.456 13593 13612 W Unity   : [dashscene] render-target groups: not composited — a translucent group's overlapping children are drawn twice.
+         1704208210.457 13593 13612 W Unity   : [dashscene] 9 rect(s) affected, first at index 2. The document asked for these and this painter did not draw them.
+         1704208210.457 13593 13612 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704208210.458 13593 13612 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704208210.458 13593 13612 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704208210.458 13593 13612 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704208210.459 13593 13612 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704208210.459 13593 13612 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704208210.459 13593 13612 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704208210.460 13593 13612 I Unity   : [showcase] drew scene surfaces: 88 instance(s), rung RawBuffer, refused shadows: not drawn — this painter emits no shadow instance. backdrop blurs: not drawn, and not fixable by adding a pass — a backdrop reads what the painter itself composited, and this painter's target also holds the engine's scene. image fills: not drawn — no texture is uploaded from the payload. baked vector nodes: not drawn — their outline is a coverage field rather than the parametric rounded box shaded here. render-target groups: not composited — a translucent group's overlapping children are drawn twice. 9 rect(s) affected, first at index 2. The document asked for these and this painter did not draw them.
+         1704208214.505 13593 13612 I Unity   : [showcase] gpu time — scene surfaces at 2340x1080 over 240 frames — gpu mean 1.79 p50 1.78 p95 1.81 max 2.96 ms, unread 0 | arm kx, renderer painter, materials 18:CONST+KIND+LEAN:CLIP1+GRADIENT+LINEAR+SOLID+STROKE+TEXT
+         1704208218.503 13593 13612 I Unity   : [showcase] gpu time — scene surfaces at 2340x1080 over 240 frames — gpu mean 1.78 p50 1.78 p95 1.81 max 1.82 ms, unread 0 | arm kx, renderer painter, materials 18:CONST+KIND+LEAN:CLIP1+GRADIENT+LINEAR+SOLID+STROKE+TEXT
+         1704208222.501 13593 13612 I Unity   : [showcase] gpu time — scene surfaces at 2340x1080 over 240 frames — gpu mean 1.78 p50 1.78 p95 1.81 max 1.83 ms, unread 0 | arm kx, renderer painter, materials 18:CONST+KIND+LEAN:CLIP1+GRADIENT+LINEAR+SOLID+STROKE+TEXT
+         1704208226.499 13593 13612 I Unity   : [showcase] gpu time — scene surfaces at 2340x1080 over 240 frames — gpu mean 1.78 p50 1.77 p95 1.80 max 1.84 ms, unread 0 | arm kx, renderer painter, materials 18:CONST+KIND+LEAN:CLIP1+GRADIENT+LINEAR+SOLID+STROKE+TEXT
+         1704208230.497 13593 13612 I Unity   : [showcase] gpu time — scene surfaces at 2340x1080 over 240 frames — gpu mean 1.78 p50 1.78 p95 1.80 max 1.82 ms, unread 0 | arm kx, renderer painter, materials 18:CONST+KIND+LEAN:CLIP1+GRADIENT+LINEAR+SOLID+STROKE+TEXT
+         1704208230.860 13593 13612 I Unity   : [showcase] renderer: canvas
+         1704208231.096 13593 13612 I Unity   : [showcase] drew scene surfaces: 33 element(s) through the canvas, 12 sprite(s), 0 isolated, 0 run(s) without text, refused shadows: not drawn — this painter emits no shadow instance. backdrop blurs: not drawn, and not fixable by adding a pass — a backdrop reads what the painter itself composited, and this painter's target also holds the engine's scene. image fills: not drawn — no texture is uploaded from the payload. baked vector nodes: not drawn — their outline is a coverage field rather than the parametric rounded box shaded here. render-target groups: not composited — a translucent group's overlapping children are drawn twice. 9 rect(s) affected, first at index 2. The document asked for these and this painter did not draw them.
+         1704208235.159 13593 13612 I Unity   : [showcase] gpu time — scene surfaces at 2340x1080 over 240 frames — gpu mean 76861433557.65 p50 2.19 p95 2.23 max 18446744053314.00 ms, unread 0 | arm canvas, renderer canvas, materials -
+         1704208239.158 13593 13612 I Unity   : [showcase] gpu time — scene surfaces at 2340x1080 over 240 frames — gpu mean 2.20 p50 2.19 p95 2.22 max 2.29 ms, unread 0 | arm canvas, renderer canvas, materials -
+         1704208243.155 13593 13612 I Unity   : [showcase] gpu time — scene surfaces at 2340x1080 over 240 frames — gpu mean 2.20 p50 2.20 p95 2.22 max 2.25 ms, unread 0 | arm canvas, renderer canvas, materials -
+         1704208247.153 13593 13612 I Unity   : [showcase] gpu time — scene surfaces at 2340x1080 over 240 frames — gpu mean 2.19 p50 2.19 p95 2.22 max 2.26 ms, unread 0 | arm canvas, renderer canvas, materials -
+         1704208251.151 13593 13612 I Unity   : [showcase] gpu time — scene surfaces at 2340x1080 over 240 frames — gpu mean 2.19 p50 2.19 p95 2.22 max 2.24 ms, unread 0 | arm canvas, renderer canvas, materials -
+         1704208251.448 13593 13612 I Unity   : [showcase] renderer: none
+         1704208251.450 13593 13612 I Unity   : [showcase] drew scene surfaces: the empty floor
+         1704208255.433 13593 13612 I Unity   : [showcase] gpu time — scene surfaces at 2340x1080 over 240 frames — gpu mean 0.70 p50 0.67 p95 0.71 max 2.37 ms, unread 0 | arm none, renderer none, materials -
+         1704208259.431 13593 13612 I Unity   : [showcase] gpu time — scene surfaces at 2340x1080 over 240 frames — gpu mean 0.69 p50 0.69 p95 0.71 max 0.74 ms, unread 0 | arm none, renderer none, materials -
+         1704208263.429 13593 13612 I Unity   : [showcase] gpu time — scene surfaces at 2340x1080 over 240 frames — gpu mean 0.69 p50 0.68 p95 0.71 max 0.72 ms, unread 0 | arm none, renderer none, materials -
+         1704208267.426 13593 13612 I Unity   : [showcase] gpu time — scene surfaces at 2340x1080 over 240 frames — gpu mean 0.69 p50 0.69 p95 0.71 max 0.75 ms, unread 0 | arm none, renderer none, materials -
+         1704208271.425 13593 13612 I Unity   : [showcase] gpu time — scene surfaces at 2340x1080 over 240 frames — gpu mean 0.69 p50 0.69 p95 0.71 max 0.72 ms, unread 0 | arm none, renderer none, materials -
+         1704208271.606 13593 13612 I Unity   : [showcase] drew scene typography: the empty floor
+         1704208272.856 13593 13612 I Unity   : [showcase] renderer: painter
+         1704208272.869 13593 13612 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704208272.870 13593 13612 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704208272.870 13593 13612 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704208272.870 13593 13612 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704208272.870 13593 13612 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704208272.871 13593 13612 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704208272.871 13593 13612 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704208272.871 13593 13612 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704208272.872 13593 13612 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704208272.872 13593 13612 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704208272.872 13593 13612 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704208272.872 13593 13612 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704208272.873 13593 13612 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704208272.873 13593 13612 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704208272.873 13593 13612 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704208272.874 13593 13612 I Unity   : [showcase] drew scene typography: 393 instance(s), rung RawBuffer
+         1704208276.873 13593 13612 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 240 frames — gpu mean 2.96 p50 3.00 p95 3.03 max 3.10 ms, unread 0 | arm a, renderer painter, materials 11::
+         1704208280.871 13593 13612 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 240 frames — gpu mean 3.00 p50 3.00 p95 3.03 max 3.05 ms, unread 0 | arm a, renderer painter, materials 11::
+         1704208284.869 13593 13612 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 240 frames — gpu mean 3.00 p50 3.00 p95 3.03 max 3.05 ms, unread 0 | arm a, renderer painter, materials 11::
+         1704208288.868 13593 13612 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 240 frames — gpu mean 3.00 p50 3.00 p95 3.03 max 3.06 ms, unread 0 | arm a, renderer painter, materials 11::
+         1704208292.865 13593 13612 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 240 frames — gpu mean 3.00 p50 3.00 p95 3.03 max 3.05 ms, unread 0 | arm a, renderer painter, materials 11::
+         1704208293.014 13593 13612 I Unity   : [showcase] renderer: painter
+         1704208293.047 13593 13612 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704208293.048 13593 13612 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704208293.048 13593 13612 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704208293.049 13593 13612 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704208293.049 13593 13612 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704208293.049 13593 13612 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704208293.049 13593 13612 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704208293.050 13593 13612 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704208293.050 13593 13612 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704208293.050 13593 13612 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704208293.051 13593 13612 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704208293.052 13593 13612 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704208293.053 13593 13612 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704208293.053 13593 13612 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704208293.053 13593 13612 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704208293.054 13593 13612 I Unity   : [showcase] drew scene typography: 393 instance(s), rung RawBuffer
+         1704208297.063 13593 13612 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 239 frames — gpu mean 3.03 p50 3.03 p95 3.06 max 3.10 ms, unread 1 | arm a0, renderer painter, materials 11:MEDIUM:
+         1704208301.062 13593 13612 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 240 frames — gpu mean 3.03 p50 3.03 p95 3.06 max 3.09 ms, unread 0 | arm a0, renderer painter, materials 11:MEDIUM:
+         1704208305.060 13593 13612 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 240 frames — gpu mean 3.03 p50 3.03 p95 3.06 max 3.11 ms, unread 0 | arm a0, renderer painter, materials 11:MEDIUM:
+         1704208309.057 13593 13612 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 240 frames — gpu mean 3.03 p50 3.03 p95 3.06 max 3.08 ms, unread 0 | arm a0, renderer painter, materials 11:MEDIUM:
+         1704208313.055 13593 13612 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 240 frames — gpu mean 3.03 p50 3.03 p95 3.06 max 3.09 ms, unread 0 | arm a0, renderer painter, materials 11:MEDIUM:
+         1704208313.287 13593 13612 I Unity   : [showcase] renderer: painter
+         1704208313.322 13593 13612 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704208313.322 13593 13612 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704208313.322 13593 13612 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704208313.322 13593 13612 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704208313.323 13593 13612 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704208313.323 13593 13612 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704208313.323 13593 13612 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704208313.324 13593 13612 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704208313.324 13593 13612 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704208313.324 13593 13612 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704208313.324 13593 13612 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704208313.325 13593 13612 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704208313.325 13593 13612 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704208313.325 13593 13612 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704208313.325 13593 13612 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704208313.326 13593 13612 I Unity   : [showcase] drew scene typography: 393 instance(s), rung RawBuffer
+         1704208317.336 13593 13612 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 240 frames — gpu mean 2.37 p50 2.35 p95 2.40 max 3.11 ms, unread 0 | arm d, renderer painter, materials 11:LEAN:
+         1704208321.335 13593 13612 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 240 frames — gpu mean 2.36 p50 2.36 p95 2.39 max 2.41 ms, unread 0 | arm d, renderer painter, materials 11:LEAN:
+         1704208325.332 13593 13612 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 240 frames — gpu mean 2.36 p50 2.36 p95 2.39 max 2.41 ms, unread 0 | arm d, renderer painter, materials 11:LEAN:
+         1704208329.332 13593 13612 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 240 frames — gpu mean 2.37 p50 2.36 p95 2.40 max 2.42 ms, unread 0 | arm d, renderer painter, materials 11:LEAN:
+         1704208333.329 13593 13612 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 240 frames — gpu mean 2.36 p50 2.36 p95 2.39 max 2.41 ms, unread 0 | arm d, renderer painter, materials 11:LEAN:
+         1704208333.695 13593 13612 I Unity   : [showcase] renderer: painter
+         1704208333.728 13593 13612 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704208333.729 13593 13612 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704208333.729 13593 13612 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704208333.729 13593 13612 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704208333.730 13593 13612 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704208333.730 13593 13612 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704208333.731 13593 13612 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704208333.731 13593 13612 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704208333.731 13593 13612 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704208333.731 13593 13612 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704208333.732 13593 13612 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704208333.732 13593 13612 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704208333.732 13593 13612 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704208333.733 13593 13612 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704208333.733 13593 13612 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704208333.733 13593 13612 I Unity   : [showcase] drew scene typography: 393 instance(s), rung RawBuffer
+         1704208337.689 13593 13612 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 240 frames — gpu mean 2.41 p50 2.41 p95 2.45 max 2.48 ms, unread 0 | arm e, renderer painter, materials 11:KIND:SOLID+TEXT
+         1704208341.686 13593 13612 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 240 frames — gpu mean 2.43 p50 2.42 p95 2.46 max 2.48 ms, unread 0 | arm e, renderer painter, materials 11:KIND:SOLID+TEXT
+         1704208345.684 13593 13612 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 240 frames — gpu mean 2.43 p50 2.42 p95 2.46 max 2.48 ms, unread 0 | arm e, renderer painter, materials 11:KIND:SOLID+TEXT
+         1704208349.682 13593 13612 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 237 frames — gpu mean 2.43 p50 2.43 p95 2.46 max 2.47 ms, unread 3 | arm e, renderer painter, materials 11:KIND:SOLID+TEXT
+         1704208353.680 13593 13612 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 240 frames — gpu mean 2.43 p50 2.42 p95 2.46 max 2.52 ms, unread 0 | arm e, renderer painter, materials 11:KIND:SOLID+TEXT
+         1704208353.945 13593 13612 I Unity   : [showcase] renderer: painter
+         1704208353.964 13593 13612 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704208353.964 13593 13612 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704208353.964 13593 13612 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704208353.965 13593 13612 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704208353.965 13593 13612 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704208353.966 13593 13612 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704208353.966 13593 13612 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704208353.966 13593 13612 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704208353.967 13593 13612 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704208353.967 13593 13612 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704208353.967 13593 13612 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704208353.967 13593 13612 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704208353.968 13593 13612 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704208353.968 13593 13612 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704208353.968 13593 13612 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704208353.969 13593 13612 I Unity   : [showcase] drew scene typography: 393 instance(s), rung RawBuffer
+         1704208357.928 13593 13612 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 237 frames — gpu mean 2.32 p50 2.32 p95 2.36 max 2.51 ms, unread 3 | arm de, renderer painter, materials 11:KIND+LEAN:SOLID+TEXT
+         1704208361.927 13593 13612 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 235 frames — gpu mean 2.33 p50 2.33 p95 2.36 max 2.38 ms, unread 5 | arm de, renderer painter, materials 11:KIND+LEAN:SOLID+TEXT
+         1704208365.924 13593 13612 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 237 frames — gpu mean 2.33 p50 2.33 p95 2.36 max 2.39 ms, unread 3 | arm de, renderer painter, materials 11:KIND+LEAN:SOLID+TEXT
+         1704208369.921 13593 13612 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 232 frames — gpu mean 2.33 p50 2.33 p95 2.37 max 2.43 ms, unread 8 | arm de, renderer painter, materials 11:KIND+LEAN:SOLID+TEXT
+         1704208373.919 13593 13612 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 230 frames — gpu mean 2.33 p50 2.33 p95 2.37 max 2.39 ms, unread 10 | arm de, renderer painter, materials 11:KIND+LEAN:SOLID+TEXT
+         1704208374.051 13593 13612 I Unity   : [showcase] renderer: painter
+         1704208374.071 13593 13612 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704208374.072 13593 13612 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704208374.072 13593 13612 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704208374.073 13593 13612 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704208374.073 13593 13612 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704208374.073 13593 13612 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704208374.073 13593 13612 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704208374.074 13593 13612 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704208374.074 13593 13612 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704208374.074 13593 13612 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704208374.075 13593 13612 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704208374.075 13593 13612 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704208374.075 13593 13612 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704208374.076 13593 13612 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704208374.076 13593 13612 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704208374.076 13593 13612 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704208374.077 13593 13612 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704208374.077 13593 13612 I Unity   : [showcase] drew scene typography: 393 instance(s), rung RawBuffer
+         1704208378.074 13593 13612 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 239 frames — gpu mean 1.56 p50 1.55 p95 1.60 max 2.39 ms, unread 1 | arm xc, renderer painter, materials 12:KIND+LEAN:CLIP1+SOLID+TEXT
+         1704208382.071 13593 13612 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 240 frames — gpu mean 1.56 p50 1.56 p95 1.60 max 1.69 ms, unread 0 | arm xc, renderer painter, materials 12:KIND+LEAN:CLIP1+SOLID+TEXT
+         1704208386.069 13593 13612 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 240 frames — gpu mean 1.56 p50 1.56 p95 1.60 max 1.62 ms, unread 0 | arm xc, renderer painter, materials 12:KIND+LEAN:CLIP1+SOLID+TEXT
+         1704208390.068 13593 13612 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 240 frames — gpu mean 1.56 p50 1.56 p95 1.60 max 1.63 ms, unread 0 | arm xc, renderer painter, materials 12:KIND+LEAN:CLIP1+SOLID+TEXT
+         1704208394.065 13593 13612 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 240 frames — gpu mean 1.56 p50 1.56 p95 1.60 max 1.62 ms, unread 0 | arm xc, renderer painter, materials 12:KIND+LEAN:CLIP1+SOLID+TEXT
+         1704208394.396 13593 13612 I Unity   : [showcase] renderer: painter
+         1704208394.429 13593 13612 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704208394.430 13593 13612 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704208394.430 13593 13612 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704208394.430 13593 13612 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704208394.430 13593 13612 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704208394.433 13593 13612 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704208394.434 13593 13612 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704208394.434 13593 13612 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704208394.435 13593 13612 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704208394.435 13593 13612 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704208394.435 13593 13612 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704208394.435 13593 13612 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704208394.436 13593 13612 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704208394.436 13593 13612 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704208394.436 13593 13612 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704208394.436 13593 13612 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704208394.437 13593 13612 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704208394.437 13593 13612 I Unity   : [showcase] drew scene typography: 393 instance(s), rung RawBuffer
+         1704208398.423 13593 13612 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 235 frames — gpu mean 1.57 p50 1.57 p95 1.62 max 1.65 ms, unread 5 | arm xf, renderer painter, materials 12:KIND+LEAN:CLIP1+SOLID+SQUARE+TEXT
+         1704208402.421 13593 13612 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 238 frames — gpu mean 1.59 p50 1.59 p95 1.62 max 1.66 ms, unread 2 | arm xf, renderer painter, materials 12:KIND+LEAN:CLIP1+SOLID+SQUARE+TEXT
+         1704208406.419 13593 13612 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 240 frames — gpu mean 1.59 p50 1.59 p95 1.62 max 1.66 ms, unread 0 | arm xf, renderer painter, materials 12:KIND+LEAN:CLIP1+SOLID+SQUARE+TEXT
+         1704208410.417 13593 13612 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 239 frames — gpu mean 1.59 p50 1.59 p95 1.63 max 1.68 ms, unread 1 | arm xf, renderer painter, materials 12:KIND+LEAN:CLIP1+SOLID+SQUARE+TEXT
+         1704208414.414 13593 13612 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 240 frames — gpu mean 1.59 p50 1.59 p95 1.63 max 1.65 ms, unread 0 | arm xf, renderer painter, materials 12:KIND+LEAN:CLIP1+SOLID+SQUARE+TEXT
+         1704208418.411 13593 13612 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 239 frames — gpu mean 1.59 p50 1.59 p95 1.62 max 1.65 ms, unread 1 | arm xf, renderer painter, materials 12:KIND+LEAN:CLIP1+SOLID+SQUARE+TEXT
+         1704208422.409 13593 13612 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 239 frames — gpu mean 1.59 p50 1.59 p95 1.63 max 1.65 ms, unread 1 | arm xf, renderer painter, materials 12:KIND+LEAN:CLIP1+SOLID+SQUARE+TEXT
+         1704208426.407 13593 13612 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 239 frames — gpu mean 1.56 p50 1.58 p95 1.63 max 1.65 ms, unread 1 | arm xf, renderer painter, materials 12:KIND+LEAN:CLIP1+SOLID+SQUARE+TEXT
+         1704208430.405 13593 13612 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 240 frames — gpu mean 1.47 p50 1.42 p95 1.60 max 1.63 ms, unread 0 | arm xf, renderer painter, materials 12:KIND+LEAN:CLIP1+SOLID+SQUARE+TEXT
+         1704208434.402 13593 13612 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 238 frames — gpu mean 1.59 p50 1.59 p95 1.62 max 1.65 ms, unread 2 | arm xf, renderer painter, materials 12:KIND+LEAN:CLIP1+SOLID+SQUARE+TEXT
+         1704208438.401 13593 13612 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 239 frames — gpu mean 1.59 p50 1.59 p95 1.63 max 1.65 ms, unread 1 | arm xf, renderer painter, materials 12:KIND+LEAN:CLIP1+SOLID+SQUARE+TEXT
+         1704208442.398 13593 13612 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 236 frames — gpu mean 1.59 p50 1.59 p95 1.62 max 1.64 ms, unread 4 | arm xf, renderer painter, materials 12:KIND+LEAN:CLIP1+SOLID+SQUARE+TEXT
+         1704208446.397 13593 13612 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 239 frames — gpu mean 1.59 p50 1.59 p95 1.63 max 1.65 ms, unread 1 | arm xf, renderer painter, materials 12:KIND+LEAN:CLIP1+SOLID+SQUARE+TEXT
+         1704208450.394 13593 13612 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 235 frames — gpu mean 1.59 p50 1.59 p95 1.64 max 1.67 ms, unread 5 | arm xf, renderer painter, materials 12:KIND+LEAN:CLIP1+SOLID+SQUARE+TEXT
+         1704208454.392 13593 13612 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 240 frames — gpu mean 1.59 p50 1.59 p95 1.62 max 1.65 ms, unread 0 | arm xf, renderer painter, materials 12:KIND+LEAN:CLIP1+SOLID+SQUARE+TEXT
+         1704208458.390 13593 13612 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 236 frames — gpu mean 1.58 p50 1.58 p95 1.62 max 1.64 ms, unread 4 | arm xf, renderer painter, materials 12:KIND+LEAN:CLIP1+SOLID+SQUARE+TEXT
+         1704208462.386 13593 13612 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 239 frames — gpu mean 1.59 p50 1.59 p95 1.62 max 1.66 ms, unread 1 | arm xf, renderer painter, materials 12:KIND+LEAN:CLIP1+SOLID+SQUARE+TEXT
+         1704208466.384 13593 13612 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 240 frames — gpu mean 1.59 p50 1.59 p95 1.62 max 1.66 ms, unread 0 | arm xf, renderer painter, materials 12:KIND+LEAN:CLIP1+SOLID+SQUARE+TEXT
+         1704208470.382 13593 13612 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 238 frames — gpu mean 1.59 p50 1.59 p95 1.62 max 1.67 ms, unread 2 | arm xf, renderer painter, materials 12:KIND+LEAN:CLIP1+SOLID+SQUARE+TEXT
+         1704208474.379 13593 13612 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 237 frames — gpu mean 1.59 p50 1.59 p95 1.63 max 1.65 ms, unread 3 | arm xf, renderer painter, materials 12:KIND+LEAN:CLIP1+SOLID+SQUARE+TEXT
+         1704208478.378 13593 13612 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 240 frames — gpu mean 1.59 p50 1.59 p95 1.62 max 1.68 ms, unread 0 | arm xf, renderer painter, materials 12:KIND+LEAN:CLIP1+SOLID+SQUARE+TEXT
+         1704208482.375 13593 13612 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 238 frames — gpu mean 1.58 p50 1.58 p95 1.62 max 1.64 ms, unread 2 | arm xf, renderer painter, materials 12:KIND+LEAN:CLIP1+SOLID+SQUARE+TEXT
+         1704208486.372 13593 13612 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 240 frames — gpu mean 1.59 p50 1.59 p95 1.63 max 1.66 ms, unread 0 | arm xf, renderer painter, materials 12:KIND+LEAN:CLIP1+SOLID+SQUARE+TEXT
+         1704208490.369 13593 13612 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 238 frames — gpu mean 1.59 p50 1.59 p95 1.63 max 1.66 ms, unread 2 | arm xf, renderer painter, materials 12:KIND+LEAN:CLIP1+SOLID+SQUARE+TEXT
+         1704208494.367 13593 13612 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 239 frames — gpu mean 1.59 p50 1.59 p95 1.63 max 1.67 ms, unread 1 | arm xf, renderer painter, materials 12:KIND+LEAN:CLIP1+SOLID+SQUARE+TEXT
+         1704208498.365 13593 13612 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 239 frames — gpu mean 1.59 p50 1.59 p95 1.62 max 1.66 ms, unread 1 | arm xf, renderer painter, materials 12:KIND+LEAN:CLIP1+SOLID+SQUARE+TEXT
+         1704208502.362 13593 13612 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 239 frames — gpu mean 1.59 p50 1.59 p95 1.62 max 1.66 ms, unread 1 | arm xf, renderer painter, materials 12:KIND+LEAN:CLIP1+SOLID+SQUARE+TEXT
+         1704208506.359 13593 13612 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 236 frames — gpu mean 1.59 p50 1.59 p95 1.63 max 1.67 ms, unread 4 | arm xf, renderer painter, materials 12:KIND+LEAN:CLIP1+SOLID+SQUARE+TEXT
+         1704208510.357 13593 13612 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 240 frames — gpu mean 1.59 p50 1.59 p95 1.62 max 1.64 ms, unread 0 | arm xf, renderer painter, materials 12:KIND+LEAN:CLIP1+SOLID+SQUARE+TEXT
+         1704208514.357 13593 13612 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 240 frames — gpu mean 1.59 p50 1.59 p95 1.63 max 1.67 ms, unread 0 | arm xf, renderer painter, materials 12:KIND+LEAN:CLIP1+SOLID+SQUARE+TEXT
+         1704208518.351 13593 13612 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 237 frames — gpu mean 1.58 p50 1.58 p95 1.62 max 1.64 ms, unread 3 | arm xf, renderer painter, materials 12:KIND+LEAN:CLIP1+SOLID+SQUARE+TEXT
+         1704208522.349 13593 13612 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 238 frames — gpu mean 1.59 p50 1.59 p95 1.62 max 1.66 ms, unread 2 | arm xf, renderer painter, materials 12:KIND+LEAN:CLIP1+SOLID+SQUARE+TEXT
+         1704208526.347 13593 13612 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 238 frames — gpu mean 1.59 p50 1.59 p95 1.63 max 1.68 ms, unread 2 | arm xf, renderer painter, materials 12:KIND+LEAN:CLIP1+SOLID+SQUARE+TEXT
+         1704208530.345 13593 13612 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 238 frames — gpu mean 1.58 p50 1.58 p95 1.62 max 1.66 ms, unread 2 | arm xf, renderer painter, materials 12:KIND+LEAN:CLIP1+SOLID+SQUARE+TEXT
+         1704208534.343 13593 13612 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 236 frames — gpu mean 1.59 p50 1.58 p95 1.62 max 1.65 ms, unread 4 | arm xf, renderer painter, materials 12:KIND+LEAN:CLIP1+SOLID+SQUARE+TEXT
+         1704208538.340 13593 13612 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 239 frames — gpu mean 1.58 p50 1.59 p95 1.61 max 1.63 ms, unread 1 | arm xf, renderer painter, materials 12:KIND+LEAN:CLIP1+SOLID+SQUARE+TEXT
+         1704208542.338 13593 13612 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 240 frames — gpu mean 1.59 p50 1.59 p95 1.62 max 1.64 ms, unread 0 | arm xf, renderer painter, materials 12:KIND+LEAN:CLIP1+SOLID+SQUARE+TEXT
+         1704208546.337 13593 13612 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 237 frames — gpu mean 1.58 p50 1.58 p95 1.62 max 1.66 ms, unread 3 | arm xf, renderer painter, materials 12:KIND+LEAN:CLIP1+SOLID+SQUARE+TEXT
+         1704208550.334 13593 13612 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 239 frames — gpu mean 1.58 p50 1.58 p95 1.62 max 1.67 ms, unread 1 | arm xf, renderer painter, materials 12:KIND+LEAN:CLIP1+SOLID+SQUARE+TEXT
+         1704208554.332 13593 13612 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 234 frames — gpu mean 1.59 p50 1.59 p95 1.62 max 1.64 ms, unread 6 | arm xf, renderer painter, materials 12:KIND+LEAN:CLIP1+SOLID+SQUARE+TEXT
+         1704208558.330 13593 13612 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 240 frames — gpu mean 1.59 p50 1.59 p95 1.63 max 1.65 ms, unread 0 | arm xf, renderer painter, materials 12:KIND+LEAN:CLIP1+SOLID+SQUARE+TEXT
+         1704208562.327 13593 13612 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 240 frames — gpu mean 1.59 p50 1.59 p95 1.63 max 1.64 ms, unread 0 | arm xf, renderer painter, materials 12:KIND+LEAN:CLIP1+SOLID+SQUARE+TEXT
+         1704208566.326 13593 13612 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 237 frames — gpu mean 1.59 p50 1.59 p95 1.63 max 1.65 ms, unread 3 | arm xf, renderer painter, materials 12:KIND+LEAN:CLIP1+SOLID+SQUARE+TEXT
+         1704208570.323 13593 13612 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 235 frames — gpu mean 1.59 p50 1.58 p95 1.62 max 1.68 ms, unread 5 | arm xf, renderer painter, materials 12:KIND+LEAN:CLIP1+SOLID+SQUARE+TEXT
+         1704208574.321 13593 13612 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 237 frames — gpu mean 1.59 p50 1.59 p95 1.62 max 1.65 ms, unread 3 | arm xf, renderer painter, materials 12:KIND+LEAN:CLIP1+SOLID+SQUARE+TEXT
+         1704208578.319 13593 13612 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 239 frames — gpu mean 1.59 p50 1.59 p95 1.62 max 1.66 ms, unread 1 | arm xf, renderer painter, materials 12:KIND+LEAN:CLIP1+SOLID+SQUARE+TEXT
+         1704208582.316 13593 13612 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 238 frames — gpu mean 1.58 p50 1.58 p95 1.62 max 1.66 ms, unread 2 | arm xf, renderer painter, materials 12:KIND+LEAN:CLIP1+SOLID+SQUARE+TEXT
+         1704208586.316 13593 13612 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 239 frames — gpu mean 1.57 p50 1.59 p95 1.62 max 1.65 ms, unread 1 | arm xf, renderer painter, materials 12:KIND+LEAN:CLIP1+SOLID+SQUARE+TEXT
+         1704208590.312 13593 13612 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 240 frames — gpu mean 1.47 p50 1.42 p95 1.61 max 1.63 ms, unread 0 | arm xf, renderer painter, materials 12:KIND+LEAN:CLIP1+SOLID+SQUARE+TEXT
+         1704208594.309 13593 13612 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 238 frames — gpu mean 1.59 p50 1.59 p95 1.62 max 1.65 ms, unread 2 | arm xf, renderer painter, materials 12:KIND+LEAN:CLIP1+SOLID+SQUARE+TEXT
+         1704208598.308 13593 13612 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 238 frames — gpu mean 1.59 p50 1.59 p95 1.63 max 1.67 ms, unread 2 | arm xf, renderer painter, materials 12:KIND+LEAN:CLIP1+SOLID+SQUARE+TEXT
+         1704208602.305 13593 13612 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 233 frames — gpu mean 1.59 p50 1.59 p95 1.63 max 1.68 ms, unread 7 | arm xf, renderer painter, materials 12:KIND+LEAN:CLIP1+SOLID+SQUARE+TEXT
+         1704208606.303 13593 13612 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 238 frames — gpu mean 1.59 p50 1.59 p95 1.62 max 1.67 ms, unread 2 | arm xf, renderer painter, materials 12:KIND+LEAN:CLIP1+SOLID+SQUARE+TEXT
+         1704208610.301 13593 13612 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 239 frames — gpu mean 1.58 p50 1.59 p95 1.62 max 1.65 ms, unread 1 | arm xf, renderer painter, materials 12:KIND+LEAN:CLIP1+SOLID+SQUARE+TEXT
+         1704208614.298 13593 13612 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 238 frames — gpu mean 1.59 p50 1.59 p95 1.62 max 1.65 ms, unread 2 | arm xf, renderer painter, materials 12:KIND+LEAN:CLIP1+SOLID+SQUARE+TEXT
+         1704208618.296 13593 13612 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 239 frames — gpu mean 1.59 p50 1.59 p95 1.62 max 1.64 ms, unread 1 | arm xf, renderer painter, materials 12:KIND+LEAN:CLIP1+SOLID+SQUARE+TEXT
+         1704208622.294 13593 13612 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 240 frames — gpu mean 1.59 p50 1.59 p95 1.63 max 1.65 ms, unread 0 | arm xf, renderer painter, materials 12:KIND+LEAN:CLIP1+SOLID+SQUARE+TEXT
+         1704208626.291 13593 13612 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 239 frames — gpu mean 1.59 p50 1.59 p95 1.62 max 1.65 ms, unread 1 | arm xf, renderer painter, materials 12:KIND+LEAN:CLIP1+SOLID+SQUARE+TEXT
+         1704208630.289 13593 13612 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 239 frames — gpu mean 1.59 p50 1.59 p95 1.62 max 1.64 ms, unread 1 | arm xf, renderer painter, materials 12:KIND+LEAN:CLIP1+SOLID+SQUARE+TEXT
+         1704208634.287 13593 13612 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 239 frames — gpu mean 1.59 p50 1.59 p95 1.63 max 1.65 ms, unread 1 | arm xf, renderer painter, materials 12:KIND+LEAN:CLIP1+SOLID+SQUARE+TEXT
+         1704208638.285 13593 13612 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 237 frames — gpu mean 1.59 p50 1.59 p95 1.62 max 1.65 ms, unread 3 | arm xf, renderer painter, materials 12:KIND+LEAN:CLIP1+SOLID+SQUARE+TEXT
+         1704208642.283 13593 13612 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 240 frames — gpu mean 1.59 p50 1.59 p95 1.62 max 1.64 ms, unread 0 | arm xf, renderer painter, materials 12:KIND+LEAN:CLIP1+SOLID+SQUARE+TEXT
+         1704208646.280 13593 13612 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 237 frames — gpu mean 1.59 p50 1.59 p95 1.62 max 1.64 ms, unread 3 | arm xf, renderer painter, materials 12:KIND+LEAN:CLIP1+SOLID+SQUARE+TEXT
+         1704208650.278 13593 13612 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 239 frames — gpu mean 1.59 p50 1.59 p95 1.62 max 1.64 ms, unread 1 | arm xf, renderer painter, materials 12:KIND+LEAN:CLIP1+SOLID+SQUARE+TEXT
+         1704208654.275 13593 13612 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 237 frames — gpu mean 1.59 p50 1.59 p95 1.62 max 1.66 ms, unread 3 | arm xf, renderer painter, materials 12:KIND+LEAN:CLIP1+SOLID+SQUARE+TEXT
+         1704208658.275 13593 13612 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 234 frames — gpu mean 1.59 p50 1.59 p95 1.63 max 1.64 ms, unread 6 | arm xf, renderer painter, materials 12:KIND+LEAN:CLIP1+SOLID+SQUARE+TEXT
+         1704208662.273 13593 13612 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 235 frames — gpu mean 1.59 p50 1.59 p95 1.62 max 1.68 ms, unread 5 | arm xf, renderer painter, materials 12:KIND+LEAN:CLIP1+SOLID+SQUARE+TEXT
+         1704208666.267 13593 13612 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 237 frames — gpu mean 1.59 p50 1.59 p95 1.63 max 1.70 ms, unread 3 | arm xf, renderer painter, materials 12:KIND+LEAN:CLIP1+SOLID+SQUARE+TEXT
+         1704208670.265 13593 13612 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 236 frames — gpu mean 1.59 p50 1.59 p95 1.62 max 1.65 ms, unread 4 | arm xf, renderer painter, materials 12:KIND+LEAN:CLIP1+SOLID+SQUARE+TEXT
+         1704208674.263 13593 13612 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 236 frames — gpu mean 1.59 p50 1.59 p95 1.63 max 1.65 ms, unread 4 | arm xf, renderer painter, materials 12:KIND+LEAN:CLIP1+SOLID+SQUARE+TEXT
+         1704208678.260 13593 13612 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 237 frames — gpu mean 1.58 p50 1.58 p95 1.62 max 1.64 ms, unread 3 | arm xf, renderer painter, materials 12:KIND+LEAN:CLIP1+SOLID+SQUARE+TEXT
+         1704208682.259 13593 13612 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 239 frames — gpu mean 1.59 p50 1.59 p95 1.63 max 1.67 ms, unread 1 | arm xf, renderer painter, materials 12:KIND+LEAN:CLIP1+SOLID+SQUARE+TEXT
+         1704208686.257 13593 13612 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 237 frames — gpu mean 1.59 p50 1.59 p95 1.63 max 1.65 ms, unread 3 | arm xf, renderer painter, materials 12:KIND+LEAN:CLIP1+SOLID+SQUARE+TEXT
+         1704208690.255 13593 13612 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 239 frames — gpu mean 1.59 p50 1.59 p95 1.63 max 1.65 ms, unread 1 | arm xf, renderer painter, materials 12:KIND+LEAN:CLIP1+SOLID+SQUARE+TEXT
+         1704208694.253 13593 13612 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 232 frames — gpu mean 1.59 p50 1.59 p95 1.62 max 1.64 ms, unread 8 | arm xf, renderer painter, materials 12:KIND+LEAN:CLIP1+SOLID+SQUARE+TEXT
+         1704208698.250 13593 13612 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 237 frames — gpu mean 1.59 p50 1.59 p95 1.62 max 1.66 ms, unread 3 | arm xf, renderer painter, materials 12:KIND+LEAN:CLIP1+SOLID+SQUARE+TEXT
+         1704208702.248 13593 13612 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 238 frames — gpu mean 1.59 p50 1.59 p95 1.62 max 1.65 ms, unread 2 | arm xf, renderer painter, materials 12:KIND+LEAN:CLIP1+SOLID+SQUARE+TEXT
+         1704208706.245 13593 13612 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 236 frames — gpu mean 1.59 p50 1.59 p95 1.62 max 1.66 ms, unread 4 | arm xf, renderer painter, materials 12:KIND+LEAN:CLIP1+SOLID+SQUARE+TEXT
+         1704208710.243 13593 13612 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 237 frames — gpu mean 1.59 p50 1.59 p95 1.63 max 1.66 ms, unread 3 | arm xf, renderer painter, materials 12:KIND+LEAN:CLIP1+SOLID+SQUARE+TEXT
+         1704208714.241 13593 13612 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 238 frames — gpu mean 1.59 p50 1.59 p95 1.63 max 1.66 ms, unread 2 | arm xf, renderer painter, materials 12:KIND+LEAN:CLIP1+SOLID+SQUARE+TEXT
+         1704208718.239 13593 13612 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 237 frames — gpu mean 1.59 p50 1.59 p95 1.63 max 1.64 ms, unread 3 | arm xf, renderer painter, materials 12:KIND+LEAN:CLIP1+SOLID+SQUARE+TEXT
+         1704208722.237 13593 13612 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 236 frames — gpu mean 1.59 p50 1.59 p95 1.62 max 1.64 ms, unread 4 | arm xf, renderer painter, materials 12:KIND+LEAN:CLIP1+SOLID+SQUARE+TEXT
+         1704208726.235 13593 13612 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 236 frames — gpu mean 1.59 p50 1.59 p95 1.63 max 1.67 ms, unread 4 | arm xf, renderer painter, materials 12:KIND+LEAN:CLIP1+SOLID+SQUARE+TEXT
+         1704208730.232 13593 13612 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 237 frames — gpu mean 1.59 p50 1.59 p95 1.62 max 1.65 ms, unread 3 | arm xf, renderer painter, materials 12:KIND+LEAN:CLIP1+SOLID+SQUARE+TEXT
+         1704208734.230 13593 13612 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 236 frames — gpu mean 1.59 p50 1.59 p95 1.63 max 1.67 ms, unread 4 | arm xf, renderer painter, materials 12:KIND+LEAN:CLIP1+SOLID+SQUARE+TEXT
+         1704208738.228 13593 13612 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 239 frames — gpu mean 1.59 p50 1.59 p95 1.63 max 1.70 ms, unread 1 | arm xf, renderer painter, materials 12:KIND+LEAN:CLIP1+SOLID+SQUARE+TEXT
+         1704208742.226 13593 13612 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 238 frames — gpu mean 1.59 p50 1.59 p95 1.62 max 1.65 ms, unread 2 | arm xf, renderer painter, materials 12:KIND+LEAN:CLIP1+SOLID+SQUARE+TEXT
+         1704208746.223 13593 13612 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 238 frames — gpu mean 1.58 p50 1.59 p95 1.63 max 1.65 ms, unread 2 | arm xf, renderer painter, materials 12:KIND+LEAN:CLIP1+SOLID+SQUARE+TEXT
+         1704208750.221 13593 13612 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 240 frames — gpu mean 1.46 p50 1.42 p95 1.61 max 1.66 ms, unread 0 | arm xf, renderer painter, materials 12:KIND+LEAN:CLIP1+SOLID+SQUARE+TEXT
+         1704208754.219 13593 13612 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 233 frames — gpu mean 1.59 p50 1.59 p95 1.62 max 1.65 ms, unread 7 | arm xf, renderer painter, materials 12:KIND+LEAN:CLIP1+SOLID+SQUARE+TEXT
+         1704208758.217 13593 13612 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 239 frames — gpu mean 1.59 p50 1.59 p95 1.62 max 1.65 ms, unread 1 | arm xf, renderer painter, materials 12:KIND+LEAN:CLIP1+SOLID+SQUARE+TEXT
+         1704208762.214 13593 13612 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 240 frames — gpu mean 1.59 p50 1.59 p95 1.62 max 1.65 ms, unread 0 | arm xf, renderer painter, materials 12:KIND+LEAN:CLIP1+SOLID+SQUARE+TEXT
+         1704208766.212 13593 13612 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 237 frames — gpu mean 1.59 p50 1.59 p95 1.62 max 1.70 ms, unread 3 | arm xf, renderer painter, materials 12:KIND+LEAN:CLIP1+SOLID+SQUARE+TEXT
+         1704208770.210 13593 13612 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 238 frames — gpu mean 1.59 p50 1.59 p95 1.63 max 1.67 ms, unread 2 | arm xf, renderer painter, materials 12:KIND+LEAN:CLIP1+SOLID+SQUARE+TEXT
+         1704208774.207 13593 13612 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 239 frames — gpu mean 1.59 p50 1.59 p95 1.63 max 1.66 ms, unread 1 | arm xf, renderer painter, materials 12:KIND+LEAN:CLIP1+SOLID+SQUARE+TEXT
+         1704208778.205 13593 13612 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 239 frames — gpu mean 1.59 p50 1.59 p95 1.63 max 1.65 ms, unread 1 | arm xf, renderer painter, materials 12:KIND+LEAN:CLIP1+SOLID+SQUARE+TEXT
+         1704208782.203 13593 13612 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 240 frames — gpu mean 1.59 p50 1.59 p95 1.62 max 1.67 ms, unread 0 | arm xf, renderer painter, materials 12:KIND+LEAN:CLIP1+SOLID+SQUARE+TEXT
+         1704208786.201 13593 13612 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 237 frames — gpu mean 1.58 p50 1.58 p95 1.62 max 1.65 ms, unread 3 | arm xf, renderer painter, materials 12:KIND+LEAN:CLIP1+SOLID+SQUARE+TEXT
+         1704208790.199 13593 13612 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 238 frames — gpu mean 1.58 p50 1.58 p95 1.62 max 1.64 ms, unread 2 | arm xf, renderer painter, materials 12:KIND+LEAN:CLIP1+SOLID+SQUARE+TEXT
+         1704208794.196 13593 13612 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 239 frames — gpu mean 1.59 p50 1.59 p95 1.62 max 1.64 ms, unread 1 | arm xf, renderer painter, materials 12:KIND+LEAN:CLIP1+SOLID+SQUARE+TEXT
+         1704208798.197 13593 13612 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 238 frames — gpu mean 1.59 p50 1.59 p95 1.63 max 1.64 ms, unread 2 | arm xf, renderer painter, materials 12:KIND+LEAN:CLIP1+SOLID+SQUARE+TEXT
+         1704208802.192 13593 13612 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 236 frames — gpu mean 1.59 p50 1.59 p95 1.62 max 1.64 ms, unread 4 | arm xf, renderer painter, materials 12:KIND+LEAN:CLIP1+SOLID+SQUARE+TEXT
+         1704208806.190 13593 13612 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 237 frames — gpu mean 1.59 p50 1.59 p95 1.62 max 1.65 ms, unread 3 | arm xf, renderer painter, materials 12:KIND+LEAN:CLIP1+SOLID+SQUARE+TEXT
+         1704208810.187 13593 13612 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 238 frames — gpu mean 1.59 p50 1.59 p95 1.63 max 1.65 ms, unread 2 | arm xf, renderer painter, materials 12:KIND+LEAN:CLIP1+SOLID+SQUARE+TEXT
+         1704208814.184 13593 13612 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 240 frames — gpu mean 1.59 p50 1.59 p95 1.62 max 1.65 ms, unread 0 | arm xf, renderer painter, materials 12:KIND+LEAN:CLIP1+SOLID+SQUARE+TEXT
+         1704208818.182 13593 13612 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 230 frames — gpu mean 1.59 p50 1.59 p95 1.62 max 1.65 ms, unread 10 | arm xf, renderer painter, materials 12:KIND+LEAN:CLIP1+SOLID+SQUARE+TEXT
+         1704208822.180 13593 13612 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 239 frames — gpu mean 1.59 p50 1.59 p95 1.63 max 1.65 ms, unread 1 | arm xf, renderer painter, materials 12:KIND+LEAN:CLIP1+SOLID+SQUARE+TEXT
+         1704208826.177 13593 13612 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 234 frames — gpu mean 1.59 p50 1.59 p95 1.62 max 1.65 ms, unread 6 | arm xf, renderer painter, materials 12:KIND+LEAN:CLIP1+SOLID+SQUARE+TEXT
+         1704208830.175 13593 13612 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 235 frames — gpu mean 1.59 p50 1.59 p95 1.63 max 1.66 ms, unread 5 | arm xf, renderer painter, materials 12:KIND+LEAN:CLIP1+SOLID+SQUARE+TEXT
+         1704208834.173 13593 13612 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 237 frames — gpu mean 1.59 p50 1.59 p95 1.62 max 1.68 ms, unread 3 | arm xf, renderer painter, materials 12:KIND+LEAN:CLIP1+SOLID+SQUARE+TEXT
+         1704208838.170 13593 13612 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 238 frames — gpu mean 1.59 p50 1.59 p95 1.62 max 1.65 ms, unread 2 | arm xf, renderer painter, materials 12:KIND+LEAN:CLIP1+SOLID+SQUARE+TEXT
+         1704208842.168 13593 13612 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 231 frames — gpu mean 1.59 p50 1.59 p95 1.63 max 1.64 ms, unread 9 | arm xf, renderer painter, materials 12:KIND+LEAN:CLIP1+SOLID+SQUARE+TEXT
+         1704208846.165 13593 13612 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 237 frames — gpu mean 1.58 p50 1.59 p95 1.62 max 1.70 ms, unread 3 | arm xf, renderer painter, materials 12:KIND+LEAN:CLIP1+SOLID+SQUARE+TEXT
+         1704208850.162 13593 13612 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 235 frames — gpu mean 1.59 p50 1.59 p95 1.63 max 1.64 ms, unread 5 | arm xf, renderer painter, materials 12:KIND+LEAN:CLIP1+SOLID+SQUARE+TEXT
+         1704208854.160 13593 13612 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 235 frames — gpu mean 1.59 p50 1.59 p95 1.62 max 1.66 ms, unread 5 | arm xf, renderer painter, materials 12:KIND+LEAN:CLIP1+SOLID+SQUARE+TEXT
+         1704208858.158 13593 13612 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 226 frames — gpu mean 1.58 p50 1.58 p95 1.62 max 1.67 ms, unread 14 | arm xf, renderer painter, materials 12:KIND+LEAN:CLIP1+SOLID+SQUARE+TEXT
+         1704208862.155 13593 13612 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 234 frames — gpu mean 1.59 p50 1.59 p95 1.62 max 1.64 ms, unread 6 | arm xf, renderer painter, materials 12:KIND+LEAN:CLIP1+SOLID+SQUARE+TEXT
+         1704208866.153 13593 13612 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 240 frames — gpu mean 1.59 p50 1.59 p95 1.62 max 1.66 ms, unread 0 | arm xf, renderer painter, materials 12:KIND+LEAN:CLIP1+SOLID+SQUARE+TEXT
+         1704208870.153 13593 13612 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 237 frames — gpu mean 1.59 p50 1.59 p95 1.63 max 1.67 ms, unread 3 | arm xf, renderer painter, materials 12:KIND+LEAN:CLIP1+SOLID+SQUARE+TEXT
+         1704208874.149 13593 13612 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 236 frames — gpu mean 1.59 p50 1.59 p95 1.63 max 1.67 ms, unread 4 | arm xf, renderer painter, materials 12:KIND+LEAN:CLIP1+SOLID+SQUARE+TEXT
+         1704208878.146 13593 13612 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 236 frames — gpu mean 1.59 p50 1.59 p95 1.62 max 1.67 ms, unread 4 | arm xf, renderer painter, materials 12:KIND+LEAN:CLIP1+SOLID+SQUARE+TEXT
+         1704208882.143 13593 13612 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 233 frames — gpu mean 1.59 p50 1.59 p95 1.62 max 1.65 ms, unread 7 | arm xf, renderer painter, materials 12:KIND+LEAN:CLIP1+SOLID+SQUARE+TEXT
+         1704208886.141 13593 13612 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 236 frames — gpu mean 1.59 p50 1.59 p95 1.63 max 1.66 ms, unread 4 | arm xf, renderer painter, materials 12:KIND+LEAN:CLIP1+SOLID+SQUARE+TEXT
+         1704208890.138 13593 13612 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 239 frames — gpu mean 1.59 p50 1.59 p95 1.62 max 1.64 ms, unread 1 | arm xf, renderer painter, materials 12:KIND+LEAN:CLIP1+SOLID+SQUARE+TEXT
+         1704208894.135 13593 13612 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 232 frames — gpu mean 1.59 p50 1.59 p95 1.63 max 1.68 ms, unread 8 | arm xf, renderer painter, materials 12:KIND+LEAN:CLIP1+SOLID+SQUARE+TEXT
+         1704208898.133 13593 13612 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 234 frames — gpu mean 1.59 p50 1.59 p95 1.63 max 1.69 ms, unread 6 | arm xf, renderer painter, materials 12:KIND+LEAN:CLIP1+SOLID+SQUARE+TEXT
+         1704208902.131 13593 13612 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 239 frames — gpu mean 1.58 p50 1.58 p95 1.63 max 1.70 ms, unread 1 | arm xf, renderer painter, materials 12:KIND+LEAN:CLIP1+SOLID+SQUARE+TEXT
+         1704208906.128 13593 13612 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 240 frames — gpu mean 1.59 p50 1.59 p95 1.63 max 1.65 ms, unread 0 | arm xf, renderer painter, materials 12:KIND+LEAN:CLIP1+SOLID+SQUARE+TEXT
+         1704208910.126 13593 13612 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 240 frames — gpu mean 1.45 p50 1.42 p95 1.61 max 1.65 ms, unread 0 | arm xf, renderer painter, materials 12:KIND+LEAN:CLIP1+SOLID+SQUARE+TEXT
+         1704208914.124 13593 13612 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 238 frames — gpu mean 1.59 p50 1.59 p95 1.63 max 1.66 ms, unread 2 | arm xf, renderer painter, materials 12:KIND+LEAN:CLIP1+SOLID+SQUARE+TEXT
+         1704208918.122 13593 13612 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 240 frames — gpu mean 1.59 p50 1.59 p95 1.62 max 1.63 ms, unread 0 | arm xf, renderer painter, materials 12:KIND+LEAN:CLIP1+SOLID+SQUARE+TEXT
+         1704208922.119 13593 13612 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 238 frames — gpu mean 1.59 p50 1.59 p95 1.62 max 1.65 ms, unread 2 | arm xf, renderer painter, materials 12:KIND+LEAN:CLIP1+SOLID+SQUARE+TEXT
+         1704208926.116 13593 13612 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 239 frames — gpu mean 1.59 p50 1.59 p95 1.63 max 1.65 ms, unread 1 | arm xf, renderer painter, materials 12:KIND+LEAN:CLIP1+SOLID+SQUARE+TEXT
+         1704208930.114 13593 13612 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 238 frames — gpu mean 1.59 p50 1.59 p95 1.63 max 1.66 ms, unread 2 | arm xf, renderer painter, materials 12:KIND+LEAN:CLIP1+SOLID+SQUARE+TEXT
+         1704208934.112 13593 13612 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 238 frames — gpu mean 1.59 p50 1.59 p95 1.63 max 1.65 ms, unread 2 | arm xf, renderer painter, materials 12:KIND+LEAN:CLIP1+SOLID+SQUARE+TEXT
+         1704208938.110 13593 13612 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 240 frames — gpu mean 1.59 p50 1.59 p95 1.63 max 1.68 ms, unread 0 | arm xf, renderer painter, materials 12:KIND+LEAN:CLIP1+SOLID+SQUARE+TEXT
+         1704208942.109 13593 13612 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 240 frames — gpu mean 1.59 p50 1.59 p95 1.63 max 1.66 ms, unread 0 | arm xf, renderer painter, materials 12:KIND+LEAN:CLIP1+SOLID+SQUARE+TEXT
+         1704208946.104 13593 13612 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 239 frames — gpu mean 1.59 p50 1.59 p95 1.62 max 1.65 ms, unread 1 | arm xf, renderer painter, materials 12:KIND+LEAN:CLIP1+SOLID+SQUARE+TEXT
+         1704208950.102 13593 13612 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 240 frames — gpu mean 1.60 p50 1.60 p95 1.63 max 1.67 ms, unread 0 | arm xf, renderer painter, materials 12:KIND+LEAN:CLIP1+SOLID+SQUARE+TEXT
+         1704208954.099 13593 13612 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 235 frames — gpu mean 1.59 p50 1.59 p95 1.63 max 1.66 ms, unread 5 | arm xf, renderer painter, materials 12:KIND+LEAN:CLIP1+SOLID+SQUARE+TEXT
+         1704208958.097 13593 13612 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 239 frames — gpu mean 1.59 p50 1.59 p95 1.62 max 1.67 ms, unread 1 | arm xf, renderer painter, materials 12:KIND+LEAN:CLIP1+SOLID+SQUARE+TEXT
+         1704208962.095 13593 13612 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 240 frames — gpu mean 1.59 p50 1.59 p95 1.62 max 1.66 ms, unread 0 | arm xf, renderer painter, materials 12:KIND+LEAN:CLIP1+SOLID+SQUARE+TEXT
+         1704208966.092 13593 13612 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 239 frames — gpu mean 1.59 p50 1.59 p95 1.62 max 1.65 ms, unread 1 | arm xf, renderer painter, materials 12:KIND+LEAN:CLIP1+SOLID+SQUARE+TEXT
+         1704208970.089 13593 13612 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 238 frames — gpu mean 1.59 p50 1.59 p95 1.62 max 1.65 ms, unread 2 | arm xf, renderer painter, materials 12:KIND+LEAN:CLIP1+SOLID+SQUARE+TEXT
+         1704208974.087 13593 13612 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 240 frames — gpu mean 1.59 p50 1.59 p95 1.63 max 1.66 ms, unread 0 | arm xf, renderer painter, materials 12:KIND+LEAN:CLIP1+SOLID+SQUARE+TEXT
+         1704208978.085 13593 13612 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 239 frames — gpu mean 1.59 p50 1.59 p95 1.62 max 1.63 ms, unread 1 | arm xf, renderer painter, materials 12:KIND+LEAN:CLIP1+SOLID+SQUARE+TEXT
+         1704208982.082 13593 13612 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 237 frames — gpu mean 1.58 p50 1.58 p95 1.62 max 1.67 ms, unread 3 | arm xf, renderer painter, materials 12:KIND+LEAN:CLIP1+SOLID+SQUARE+TEXT
+         1704208986.080 13593 13612 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 240 frames — gpu mean 1.59 p50 1.59 p95 1.63 max 1.65 ms, unread 0 | arm xf, renderer painter, materials 12:KIND+LEAN:CLIP1+SOLID+SQUARE+TEXT
+         1704208990.078 13593 13612 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 240 frames — gpu mean 1.59 p50 1.59 p95 1.63 max 1.68 ms, unread 0 | arm xf, renderer painter, materials 12:KIND+LEAN:CLIP1+SOLID+SQUARE+TEXT
+         1704208994.075 13593 13612 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 237 frames — gpu mean 1.59 p50 1.59 p95 1.62 max 1.65 ms, unread 3 | arm xf, renderer painter, materials 12:KIND+LEAN:CLIP1+SOLID+SQUARE+TEXT
+         1704208998.072 13593 13612 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 235 frames — gpu mean 1.59 p50 1.59 p95 1.63 max 1.66 ms, unread 5 | arm xf, renderer painter, materials 12:KIND+LEAN:CLIP1+SOLID+SQUARE+TEXT
+         1704209002.070 13593 13612 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 240 frames — gpu mean 1.59 p50 1.59 p95 1.62 max 1.64 ms, unread 0 | arm xf, renderer painter, materials 12:KIND+LEAN:CLIP1+SOLID+SQUARE+TEXT
+         1704209006.068 13593 13612 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 238 frames — gpu mean 1.59 p50 1.59 p95 1.63 max 1.68 ms, unread 2 | arm xf, renderer painter, materials 12:KIND+LEAN:CLIP1+SOLID+SQUARE+TEXT
+         1704209010.068 13593 13612 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 238 frames — gpu mean 1.59 p50 1.59 p95 1.62 max 1.65 ms, unread 2 | arm xf, renderer painter, materials 12:KIND+LEAN:CLIP1+SOLID+SQUARE+TEXT
+         1704209014.064 13593 13612 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 239 frames — gpu mean 1.59 p50 1.59 p95 1.62 max 1.65 ms, unread 1 | arm xf, renderer painter, materials 12:KIND+LEAN:CLIP1+SOLID+SQUARE+TEXT
+         1704209018.060 13593 13612 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 239 frames — gpu mean 1.59 p50 1.59 p95 1.62 max 1.68 ms, unread 1 | arm xf, renderer painter, materials 12:KIND+LEAN:CLIP1+SOLID+SQUARE+TEXT
+         1704209022.058 13593 13612 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 238 frames — gpu mean 1.59 p50 1.59 p95 1.63 max 1.67 ms, unread 2 | arm xf, renderer painter, materials 12:KIND+LEAN:CLIP1+SOLID+SQUARE+TEXT
+         1704209026.056 13593 13612 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 238 frames — gpu mean 1.59 p50 1.59 p95 1.62 max 1.67 ms, unread 2 | arm xf, renderer painter, materials 12:KIND+LEAN:CLIP1+SOLID+SQUARE+TEXT
+         1704209030.053 13593 13612 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 238 frames — gpu mean 1.59 p50 1.59 p95 1.63 max 1.64 ms, unread 2 | arm xf, renderer painter, materials 12:KIND+LEAN:CLIP1+SOLID+SQUARE+TEXT
+         1704209034.052 13593 13612 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 240 frames — gpu mean 1.59 p50 1.59 p95 1.63 max 1.64 ms, unread 0 | arm xf, renderer painter, materials 12:KIND+LEAN:CLIP1+SOLID+SQUARE+TEXT
+         1704209038.050 13593 13612 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 238 frames — gpu mean 1.59 p50 1.59 p95 1.62 max 1.67 ms, unread 2 | arm xf, renderer painter, materials 12:KIND+LEAN:CLIP1+SOLID+SQUARE+TEXT
+         1704209042.047 13593 13612 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 240 frames — gpu mean 1.59 p50 1.59 p95 1.63 max 1.66 ms, unread 0 | arm xf, renderer painter, materials 12:KIND+LEAN:CLIP1+SOLID+SQUARE+TEXT
+         1704209046.044 13593 13612 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 239 frames — gpu mean 1.59 p50 1.59 p95 1.62 max 1.67 ms, unread 1 | arm xf, renderer painter, materials 12:KIND+LEAN:CLIP1+SOLID+SQUARE+TEXT
+         1704209050.042 13593 13612 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 238 frames — gpu mean 1.59 p50 1.59 p95 1.62 max 1.65 ms, unread 2 | arm xf, renderer painter, materials 12:KIND+LEAN:CLIP1+SOLID+SQUARE+TEXT
+         1704209054.040 13593 13612 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 236 frames — gpu mean 1.59 p50 1.59 p95 1.62 max 1.66 ms, unread 4 | arm xf, renderer painter, materials 12:KIND+LEAN:CLIP1+SOLID+SQUARE+TEXT
+         1704209058.037 13593 13612 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 237 frames — gpu mean 1.59 p50 1.59 p95 1.62 max 1.64 ms, unread 3 | arm xf, renderer painter, materials 12:KIND+LEAN:CLIP1+SOLID+SQUARE+TEXT
+         1704209062.034 13593 13612 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 239 frames — gpu mean 1.59 p50 1.59 p95 1.62 max 1.68 ms, unread 1 | arm xf, renderer painter, materials 12:KIND+LEAN:CLIP1+SOLID+SQUARE+TEXT

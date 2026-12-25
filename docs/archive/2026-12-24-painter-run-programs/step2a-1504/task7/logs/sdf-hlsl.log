@@ -1,0 +1,2 @@
+cargo run -q -p package-gate
+sdf-hlsl: unity/com.driftsys.dashscene/Runtime/Shaders/Sdf.hlsl is already current

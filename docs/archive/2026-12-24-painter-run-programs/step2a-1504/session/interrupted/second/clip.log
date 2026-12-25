@@ -1,0 +1,5 @@
+13:50:52 cost r1-clip-product start: -renderer painter -pulse 0; hash ok; battery 29.9 C, Thermal Status: 0, cores 0-7, governor schedutil
+13:54:25 cost r1-clip-product end: exit 0; hash ok; battery 31.3 C, Thermal Status: 0, cores 0-7, governor schedutil
+docs/archive/2026-12-24-painter-run-programs/step2a-1504/session/r1-clip-noneloop exists
+failed r1-clip-noneloop
+13:54:33 cost r1-clip-oneloop start: -renderer painter -pulse 0 -clip-state onebox-as-loop; hash ok; battery 31.3 C, Thermal Status: 0, cores 0-7, governor schedutil

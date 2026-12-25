@@ -1,0 +1,173 @@
+unity-render: building the player in 6000.3.23f1 (log: <worktrees>/v021-fragment-cost-2/target/unity-render-gate/editor.log)
+[render-gate-build] URP defaults before the floor: supportsHDR True, msaa 1, depthTexture False, opaqueTexture False, postProcessData null
+[render-gate-build] URP asset useSRPBatcher True (R-E5); GraphicsSettings.useScriptableRenderPipelineBatching reads False in this editor, which is not the check — no pipeline instance exists here to assign it.
+[render-gate-build] 7 always-included shader(s), 0 from com.driftsys.dashscene
+[render-gate-build] m_BrgStripping = 2 (KeepAll), per R-E6
+[render-gate-build] 1 of 2 shipped native library(ies) compatible with StandaloneOSX: libdashscene_ffi.dylib, from the package's own .meta
+[render-gate-build] build Succeeded, 0 error(s)
+[render-gate-build] libdashscene_ffi.dylib reached the player at Build/RenderGate.app/Contents/PlugIns/ARM64/libdashscene_ffi.dylib
+[render-gate-build] player Build/RenderGate.app/Contents/MacOS/RenderGate
+[render-gate-build] OK
+unity-render: running <worktrees>/v021-fragment-cost-2/target/unity-render-gate/Build/RenderGate.app/Contents/MacOS/RenderGate
+[UnityMemory] Configuration Parameters - Can be set up in boot.config
+    "memorysetup-allocator-temp-initial-block-size-main=262144"
+    "memorysetup-allocator-temp-initial-block-size-worker=262144"
+    "memorysetup-temp-allocator-size-background-worker=32768"
+    "memorysetup-temp-allocator-size-job-worker=262144"
+    "memorysetup-temp-allocator-size-preload-manager=262144"
+    "memorysetup-remapper-allocator-initial-capacity=32768"
+    "memorysetup-temp-allocator-size-nav-mesh-worker=65536"
+    "memorysetup-temp-allocator-size-audio-worker=65536"
+    "memorysetup-temp-allocator-size-cloud-worker=32768"
+    "memorysetup-bucket-allocator-granularity=16"
+    "memorysetup-bucket-allocator-bucket-count=8"
+    "memorysetup-bucket-allocator-block-size=4194304"
+    "memorysetup-bucket-allocator-block-count=1"
+    "memorysetup-main-allocator-block-size=16777216"
+    "memorysetup-thread-allocator-block-size=16777216"
+    "memorysetup-gfx-main-allocator-block-size=16777216"
+    "memorysetup-gfx-thread-allocator-block-size=16777216"
+    "memorysetup-cache-allocator-block-size=4194304"
+    "memorysetup-typetree-allocator-block-size=2097152"
+    "memorysetup-profiler-bucket-allocator-granularity=16"
+    "memorysetup-profiler-bucket-allocator-bucket-count=8"
+    "memorysetup-profiler-bucket-allocator-block-size=4194304"
+    "memorysetup-profiler-bucket-allocator-block-count=1"
+    "memorysetup-profiler-allocator-block-size=16777216"
+    "memorysetup-profiler-editor-allocator-block-size=1048576"
+    "memorysetup-temp-allocator-size-main=4194304"
+    "memorysetup-job-temp-allocator-block-size=2097152"
+    "memorysetup-job-temp-allocator-block-size-background=1048576"
+    "memorysetup-job-temp-allocator-reduction-small-platforms=262144"
+    "memorysetup-temp-allocator-size-gfx=262144"
+unity-render: unity 6000.3.23f1
+unity-render: graphics api Metal
+unity-render: graphics device Apple M3
+unity-render: render pipeline RenderGateURP (UnityEngine.Rendering.Universal.UniversalRenderPipelineAsset)
+unity-render: UnlitOverlay: rung RawBuffer, cutoff 0.5, edge width 1.0417 document units per pixel
+unity-render: captured control -> <worktrees>/v021-fragment-cost-2/target/unity-render-gate/frames/control.png
+unity-render: render pipeline instance live True
+unity-render: srp batcher after the first render True
+unity-render: step overlay: UnlitOverlay, cutoff 0.5, draw True
+unity-render: instances: 42 on UnlitOverlay, 42 on LitCutout
+unity-render: pieces: 28 instance(s) cut to an occlusion piece, 28 extent row(s)
+unity-render: sampled: 39 node centres, 0 outside-the-corner probes
+unity-render: excluded: 3 stroke(s), 0 clipped centre(s), 0 transparent
+unity-render: diagnostics: image fills: not drawn — no texture is uploaded from the payload. 1 rect(s) affected, first at index 6. The document asked for these and this painter did not draw them.
+unity-render: captured overlay -> <worktrees>/v021-fragment-cost-2/target/unity-render-gate/frames/overlay.png
+unity-render: LitCutout: rung RawBuffer, cutoff 0.5, edge width 1.0417 document units per pixel
+unity-render: captured cutout-low -> <worktrees>/v021-fragment-cost-2/target/unity-render-gate/frames/cutout-low.png
+unity-render: step cutout-high: LitCutout, cutoff 2, draw True
+unity-render: captured cutout-high -> <worktrees>/v021-fragment-cost-2/target/unity-render-gate/frames/cutout-high.png
+unity-render: UnlitOverlay: rung RawBuffer, cutoff 0.5, edge width 1.0417 document units per pixel
+unity-render: captured thread-cost -> <worktrees>/v021-fragment-cost-2/target/unity-render-gate/frames/thread-cost.png
+unity-render: step settle: UnlitOverlay, cutoff 0.5, draw True
+unity-render: captured settle-1 -> <worktrees>/v021-fragment-cost-2/target/unity-render-gate/frames/settle-1.png
+unity-render: captured settle-60 -> <worktrees>/v021-fragment-cost-2/target/unity-render-gate/frames/settle-60.png
+unity-render: captured settle -> <worktrees>/v021-fragment-cost-2/target/unity-render-gate/frames/settle.png
+unity-render: painter R-E5 warnings 0
+unity-render: kind set 3 — keywords enabled [DS_HAS_CLIPS, DS_HAS_STROKES], expected [DS_HAS_CLIPS, DS_HAS_STROKES]
+unity-render: kind set — 11 class material(s) compared, 0 disagreeing
+unity-render: instance upload — Whole (1 call(s), 840 word(s), 42 row(s)), over 42 packed instance(s)
+unity-render: control: ink at 0 of 39 sampled centres
+unity-render: overlay: ink at 39 of 39 sampled centres, smallest distance from the clear colour 0.514 (epsilon 0.016)
+unity-render: overlay: 5 of 39 centres judged against the instance's own colour, the rest against the clear colour; smallest advantage over the clear colour 0.599 (threshold 0.000)
+unity-render: overlay: the per-instance assertion assumes a lower-indexed node cannot cover a centre; the order phase below measures that order on order.dsb, so a PASS here depends on a PASS there.
+unity-render: overlay: colour space Gamma
+unity-render: overlay: gradient probe, instance 25 reads (0.898, 0.298, 0.451), expected (0.900, 0.300, 0.450), distance 0.002 (tolerance 0.016); undrawn 0.751
+unity-render: overlay: stroke probe, instance 30 reads (0.851, 0.251, 0.349), expected (0.850, 0.250, 0.350), distance 0.001 (tolerance 0.016); undrawn 0.701
+unity-render: overlay: stroke probe, instance 32 reads (0.851, 0.251, 0.349), expected (0.850, 0.250, 0.350), distance 0.001 (tolerance 0.016); undrawn 0.701
+unity-render: overlay: stroke probe, instance 34 reads (0.851, 0.251, 0.349), expected (0.850, 0.250, 0.350), distance 0.001 (tolerance 0.016); undrawn 0.701
+unity-render: overlay: 3 of 3 stroke row(s) and 1 linear gradient(s) probed
+unity-render: overlay: 10 ordered run(s) — general 0, solid 6, gradient 1, stroke 3; 0 with the code for one clip box, 1 with the clip loop; 0 with a material of another program or clip state
+unity-render: overlay: 0 of 0 outside-the-corner probes carry ink
+unity-render: overlay: no outside-the-corner probe reached the assertion — a radius outside the band a probe is meaningful in, or a point another instance's quad reaches, and this line does not say which — so this run says nothing about whether corner radii are drawn round.
+unity-render: thread cost armed True
+unity-render: thread cost counters this player cannot record: Render Thread, Canvas.SendWillRenderCanvases
+unity-render: thread cost — thread-cost at 1024x768 over 240 frames — main mean 17.28 p50 16.96 p95 18.57 max 19.39 ms, render mean — p50 — p95 — max — ms, canvas — ms, gc 864 B/frame
+unity-render: urp floor: supportsHDR False, msaa 1, depthTexture False, opaqueTexture False, postProcessData null
+unity-render: settle — drew 1 of 60 frames, skipped 59
+unity-render: settle — 0 of 786432 pixels differ between the capture after frame 1 and the capture after frame 60
+unity-render: settle — managed allocation per Unity frame: skipped max 144 B over 58 frame(s), drawn min 928 B over 2 frame(s)
+unity-render: settle — the skipped frame is 784 B/frame cheaper than the cheapest drawn one, both carrying this gate's own frame; that difference is also this comparison's detection floor
+unity-render: settle — heap bound 2 time(s) after the resize, 1 after the forced redraw, 1 before the step
+unity-render: cutout at 0.5: ink at 39 of 39 centres, 0 of 0 outside-the-corner probes, smallest distance from the clear colour 0.655 (epsilon 0.016)
+unity-render: cutout at 2: ink at 0 of 39 centres, 0 of 0 outside-the-corner probes
+unity-render: cutout: 601144 of 786432 pixels differ between the two cutoffs
+unity-render: cutout: _DsCutoff RESOLVES under DOTS_INSTANCING_ON
+unity-render: UnlitOverlay: rung RawBuffer, cutoff 0.5, edge width 1.0417 document units per pixel
+unity-render: step order: UnlitOverlay, order.dsb through 2 atlases
+unity-render: captured order -> <worktrees>/v021-fragment-cost-2/target/unity-render-gate/frames/order.png
+unity-render: kind set — 17 material(s) compared, 0 disagreeing
+unity-render: order: 27 instances, diagnostics no construct was skipped
+unity-render: order: 11 instance(s) cut to an occlusion piece, 11 extent row(s)
+unity-render: order: instance 0 backdrop kind 0 box (0.0, 0.0, 960.0, 680.0) solid (0.0, 0.0, 1.0, 1.0) opacity 1.0
+unity-render: order: instance 1 backdrop kind 0 box (0.0, 0.0, 960.0, 680.0) solid (0.0, 0.0, 1.0, 1.0) opacity 1.0
+unity-render: order: instance 2 backdrop kind 0 box (0.0, 0.0, 960.0, 680.0) solid (0.0, 0.0, 1.0, 1.0) opacity 1.0
+unity-render: order: instance 3 backdrop kind 0 box (0.0, 0.0, 960.0, 680.0) solid (0.0, 0.0, 1.0, 1.0) opacity 1.0
+unity-render: order: instance 4 backdrop kind 0 box (0.0, 0.0, 960.0, 680.0) solid (0.0, 0.0, 1.0, 1.0) opacity 1.0
+unity-render: order: instance 5 backdrop kind 0 box (0.0, 0.0, 960.0, 680.0) solid (0.0, 0.0, 1.0, 1.0) opacity 1.0
+unity-render: order: instance 6 backdrop kind 0 box (0.0, 0.0, 960.0, 680.0) solid (0.0, 0.0, 1.0, 1.0) opacity 1.0
+unity-render: order: instance 7 fill kind 0 box (160.0, 160.0, 480.0, 260.0) solid (1.0, 1.0, 0.0, 1.0) opacity 1.0
+unity-render: order: instance 8 regular kind 3 box (202.7, 220.6, 26.3, 105.0) solid none opacity 1.0
+unity-render: order: instance 9 regular kind 3 box (234.4, 220.6, 26.3, 105.0) solid none opacity 1.0
+unity-render: order: instance 10 regular kind 3 box (266.1, 220.6, 26.3, 105.0) solid none opacity 1.0
+unity-render: order: instance 11 regular kind 3 box (297.8, 220.6, 26.3, 105.0) solid none opacity 1.0
+unity-render: order: instance 12 regular kind 3 box (329.5, 220.6, 26.3, 105.0) solid none opacity 1.0
+unity-render: order: instance 13 regular kind 3 box (361.3, 220.6, 26.3, 105.0) solid none opacity 1.0
+unity-render: order: instance 14 regular kind 3 box (393.0, 220.6, 26.3, 105.0) solid none opacity 1.0
+unity-render: order: instance 15 regular kind 3 box (424.7, 220.6, 26.3, 105.0) solid none opacity 1.0
+unity-render: order: instance 16 regular kind 3 box (456.4, 220.6, 26.3, 105.0) solid none opacity 1.0
+unity-render: order: instance 17 regular kind 3 box (488.1, 220.6, 26.3, 105.0) solid none opacity 1.0
+unity-render: order: instance 18 regular kind 3 box (519.8, 220.6, 26.3, 105.0) solid none opacity 1.0
+unity-render: order: instance 19 regular kind 3 box (551.5, 220.6, 26.3, 105.0) solid none opacity 1.0
+unity-render: order: instance 20 veil kind 0 box (420.3, 60.0, 479.8, 440.0) solid (1.0, 0.0, 0.0, 0.5) opacity 1.0
+unity-render: order: instance 21 veil kind 0 box (420.3, 60.0, 479.8, 440.0) solid (1.0, 0.0, 0.0, 0.5) opacity 1.0
+unity-render: order: instance 22 veil kind 0 box (420.3, 60.0, 479.8, 440.0) solid (1.0, 0.0, 0.0, 0.5) opacity 1.0
+unity-render: order: instance 23 veil kind 0 box (420.3, 60.0, 479.8, 440.0) solid (1.0, 0.0, 0.0, 0.5) opacity 1.0
+unity-render: order: instance 24 bold kind 3 box (699.9, 170.6, 33.8, 105.0) solid none opacity 1.0
+unity-render: order: instance 25 bold kind 3 box (733.6, 170.6, 33.8, 105.0) solid none opacity 1.0
+unity-render: order: instance 26 plug kind 0 box (820.0, 420.0, 60.0, 60.0) solid (0.0, 1.0, 0.0, 1.0) opacity 1.0
+unity-render: order: the regular run samples atlas 0, the bold run atlas 1
+unity-render: order: control backdrop reads (0.149, 0.149, 0.180): fails
+unity-render: order: control fill reads (0.149, 0.149, 0.180): fails
+unity-render: order: control regular-glyph reads (0.149, 0.149, 0.180): fails
+unity-render: order: control veil-over-backdrop reads (0.149, 0.149, 0.180): fails
+unity-render: order: control veil-over-fill reads (0.149, 0.149, 0.180): fails
+unity-render: order: control veil-over-regular-glyph reads (0.149, 0.149, 0.180): fails
+unity-render: order: control bold-glyph reads (0.149, 0.149, 0.180): fails
+unity-render: order: control frame satisfies 0 of 7 probes
+unity-render: order: backdrop at (80.0, 600.0) reads (0.000, 0.000, 1.000) — expected blue: the backdrop drew: OK
+unity-render: order: fill at (180.0, 400.0) reads (1.000, 1.000, 0.000) — expected yellow: the fill is over the backdrop: OK
+unity-render: order: regular-glyph at (215.9, 273.1) reads (0.000, 0.000, 0.000) — expected black: the regular glyph is over the fill and the backdrop: OK
+unity-render: order: veil-over-backdrop at (800.0, 400.0) reads (0.502, 0.000, 0.502) — expected half red over blue: the veil is over the backdrop and translucent: OK
+unity-render: order: veil-over-fill at (560.0, 400.0) reads (1.000, 0.502, 0.000) — expected half red over yellow: the veil is over the fill: OK
+unity-render: order: veil-over-regular-glyph at (564.6, 273.1) reads (0.502, 0.000, 0.000) — expected half red over black: the veil is over the regular glyph: OK
+unity-render: order: bold-glyph at (716.8, 223.1) reads (1.000, 1.000, 1.000) — expected white: the bold glyph, from the second atlas, is over the veil: OK
+unity-render: order: 7 of 7 probes composite in the painter's order
+unity-render: order: seam at y = 421.0, reference reads (0.502, 0.000, 0.502)
+unity-render: order: seam-above at (720.0, 420.8) reads (0.502, 0.000, 0.502), 0.000 from the reference: OK
+unity-render: order: seam-below at (720.0, 421.3) reads (0.502, 0.000, 0.502), 0.000 from the reference: OK
+unity-render: order: edge-left at (420.1, 450.0) reads (0.180, 0.000, 0.820), the top piece's row reads (0.180, 0.000, 0.820), 0.000 apart: OK
+unity-render: order: edge-right at (900.3, 450.0) reads (0.098, 0.000, 0.902), the top piece's row reads (0.098, 0.000, 0.902), 0.000 apart: OK
+unity-render: UnlitOverlay: rung RawBuffer, cutoff 0.5, edge width 1.0417 document units per pixel
+unity-render: step clip: UnlitOverlay, clip.dsb
+unity-render: captured clip -> <worktrees>/v021-fragment-cost-2/target/unity-render-gate/frames/clip.png
+unity-render: clip: 6 ordered run(s); 4 with the code for one clip box, 1 with the clip loop; 0 with a material of another program or clip state
+unity-render: clip: solid probe, kept, instance 9 at (180.0, 160.0) reads (1.000, 0.000, 0.000), expected (1.000, 0.000, 0.000), distance 0.000 (tolerance 0.016); undrawn 0.851
+unity-render: clip: solid probe, cut, instance 9 at (300.0, 160.0) reads (0.000, 0.000, 1.000), expected (0.000, 0.000, 1.000), distance 0.000 (tolerance 0.016); undrawn 0.820
+unity-render: clip: gradient probe, kept, instance 10 at (180.0, 400.0) reads (0.149, 0.149, 0.180), expected (0.000, 1.000, 0.000), distance 0.851 (tolerance 0.016); undrawn 0.851
+unity-render: FAILURE: clip: gradient probe, kept: the point reads (0.149, 0.149, 0.180), not (0.000, 1.000, 0.000). The clip removed a part of the node that its boxes keep, or the node drew nothing.
+unity-render: clip: gradient probe, cut, instance 10 at (300.0, 400.0) reads (0.000, 0.000, 1.000), expected (0.000, 0.000, 1.000), distance 0.000 (tolerance 0.016); undrawn 0.820
+unity-render: clip: stroke probe, kept, instance 11 at (410.0, 160.0) reads (0.000, 0.000, 1.000), expected (1.000, 1.000, 1.000), distance 1.000 (tolerance 0.016); undrawn 0.851
+unity-render: FAILURE: clip: stroke probe, kept: the point reads (0.000, 0.000, 1.000), not (1.000, 1.000, 1.000). The clip removed a part of the node that its boxes keep, or the node drew nothing.
+unity-render: clip: stroke probe, cut, instance 11 at (630.0, 160.0) reads (0.000, 0.000, 1.000), expected (0.000, 0.000, 1.000), distance 0.000 (tolerance 0.016); undrawn 0.820
+unity-render: clip: glyph probe, kept, instance 12 at (395.9, 415.0) reads (0.000, 0.000, 1.000), expected (0.000, 0.000, 0.000), distance 1.000 (tolerance 0.016); undrawn 0.180
+unity-render: FAILURE: clip: glyph probe, kept: the point reads (0.000, 0.000, 1.000), not (0.000, 0.000, 0.000). The clip removed a part of the node that its boxes keep, or the node drew nothing.
+unity-render: clip: glyph probe, cut, instance 12 at (395.9, 455.0) reads (0.000, 0.000, 1.000), expected (0.000, 0.000, 1.000), distance 0.000 (tolerance 0.016); undrawn 0.820
+unity-render: clip: nested probe, kept, instance 16 at (780.0, 160.0) reads (0.000, 1.000, 1.000), expected (0.000, 1.000, 1.000), distance 0.000 (tolerance 0.016); undrawn 0.851
+unity-render: clip: nested probe, cut, instance 16 at (875.0, 160.0) reads (0.000, 0.000, 1.000), expected (0.000, 0.000, 1.000), distance 0.000 (tolerance 0.016); undrawn 0.820
+unity-render: FAIL with 3 problem(s)
+unity-render: FAILED (player exit 1).
+unity-render: frames <worktrees>/v021-fragment-cost-2/target/unity-render-gate/frames, log <worktrees>/v021-fragment-cost-2/target/unity-render-gate/player.log
+error: recipe `unity-render` failed with exit code 1

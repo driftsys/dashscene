@@ -1,0 +1,51 @@
+Ordered runs per scene, Task 6b, three clip states. Source: a scratch log line in BrgPainter (not committed).
+Program/clip state x instances; atlasN = text material of that atlas. none/onebox/loop count instances; name-a-clip counts instances that name a clip box, name-one-box those that name exactly one.
+
+== Render gate (v03-paint overlay, cutout, settle; order; clip)
+  class=UnlitOverlay doc=Loop runs=10 instances=42 none=41 onebox=0 loop=1 name-a-clip=18 name-one-box=17 : Solid/Nonex25 Gradient/Nonex4 Solid/Nonex1 Stroke/Nonex1 Solid/Nonex1 Stroke/Nonex1 Solid/Nonex1 Stroke/Nonex1 Solid/Nonex6 Solid/Loopx1
+       i=41 Loop quad=-28,494,520,180 boxes=0,0,960,680,0,0,0,0;32,524,440,120,0,0,0,0;
+  class=LitCutout doc=Loop runs=0 instances=42 none=0 onebox=0 loop=0 name-a-clip=18 name-one-box=17 :
+  class=UnlitOverlay doc=Loop runs=10 instances=42 none=41 onebox=0 loop=1 name-a-clip=18 name-one-box=17 : Solid/Nonex25 Gradient/Nonex4 Solid/Nonex1 Stroke/Nonex1 Solid/Nonex1 Stroke/Nonex1 Solid/Nonex1 Stroke/Nonex1 Solid/Nonex6 Solid/Loopx1
+       i=41 Loop quad=-28,494,520,180 boxes=0,0,960,680,0,0,0,0;32,524,440,120,0,0,0,0;
+  class=UnlitOverlay doc=Loop runs=5 instances=27 none=27 onebox=0 loop=0 name-a-clip=20 name-one-box=20 : Solid/Nonex8 atlas0/General/Nonex12 Solid/Nonex4 atlas1/General/Nonex2 Solid/Nonex1
+  class=UnlitOverlay doc=Loop runs=6 instances=17 none=9 onebox=7 loop=1 name-a-clip=8 name-one-box=7 : Solid/Nonex9 Solid/OneBoxx1 Gradient/OneBoxx1 Stroke/OneBoxx1 atlas0/General/OneBoxx4 Solid/Loopx1
+       i=9 OneBox quad=100,100,240,160 boxes=60,60,200,160,0,0,0,0;
+       i=10 OneBox quad=100,340,240,160 boxes=60,300,200,160,0,0,0,0;
+       i=11 OneBox quad=400,100,240,160 boxes=360,60,200,160,0,0,0,0;
+       i=12 OneBox quad=382.7273,380.625,26.25,105 boxes=360,300,260,135,0,0,0,0;
+       i=13 OneBox quad=414.4318,380.625,26.25,105 boxes=360,300,260,135,0,0,0,0;
+       i=14 OneBox quad=446.1364,380.625,26.25,105 boxes=360,300,260,135,0,0,0,0;
+       i=15 OneBox quad=477.8409,380.625,26.25,105 boxes=360,300,260,135,0,0,0,0;
+       i=16 Loop quad=720,120,170,170 boxes=660,60,240,240,0,0,0,0;700,100,160,120,0,0,0,0;
+
+== Showcase (compare, 640x480)
+00.png scene surfaces
+  class=UnlitOverlay doc=Loop runs=18 instances=58 none=54 onebox=4 loop=0 name-a-clip=4 name-one-box=4 : Gradient/Nonex2 Stroke/Nonex1 atlas1/General/Nonex9 atlas0/General/Nonex20 Solid/Nonex1 Stroke/Nonex1 Gradient/Nonex1 Stroke/Nonex1 Gradient/Nonex1 Stroke/Nonex1 Gradient/Nonex2 Solid/Nonex5 Gradient/OneBoxx3 Solid/Nonex1 Gradient/OneBoxx1 Solid/Nonex5 Stroke/Nonex1 Solid/Nonex2
+       i=45 OneBox quad=-4.083332,259.25,136.5,136.5 boxes=18.66667,282,91,91,45.5,45.5,45.5,45.5;
+       i=46 OneBox quad=-4.083332,259.25,136.5,136.5 boxes=18.66667,282,91,91,45.5,45.5,45.5,45.5;
+       i=47 OneBox quad=-4.083332,259.25,136.5,136.5 boxes=18.66667,282,91,91,45.5,45.5,45.5,45.5;
+       i=49 OneBox quad=120.3333,282,91,91 boxes=131.2533,292.92,69.16,69.16,34.58,34.58,34.58,34.58;
+01.png scene typography
+  class=UnlitOverlay doc=Loop runs=13 instances=393 none=382 onebox=11 loop=0 name-a-clip=57 name-one-box=57 : Solid/Nonex10 atlas1/General/Nonex9 atlas0/General/Nonex59 Solid/Nonex1 atlas2/General/Nonex30 Solid/Nonex5 atlas1/General/Nonex5 atlas0/General/Nonex215 Solid/Nonex1 atlas0/General/OneBoxx2 atlas0/General/Nonex46 atlas0/General/OneBoxx9 Solid/Nonex1
+       i=335 OneBox quad=22.11743,281.3068,5.833333,11.25 boxes=22.66667,273.3333,368.6934,26.66667,6.666667,6.666667,6.666667,6.666667;
+       i=336 OneBox quad=27.85606,280.8902,7.5,11.66667 boxes=22.66667,273.3333,368.6934,26.66667,6.666667,6.666667,6.666667,6.666667;
+       i=383 OneBox quad=381.0852,282.9735,7.5,9.583334 boxes=22.66667,273.3333,368.6934,26.66667,6.666667,6.666667,6.666667,6.666667;
+       i=384 OneBox quad=388.2159,281.3068,5.833333,11.25 boxes=22.66667,273.3333,368.6934,26.66667,6.666667,6.666667,6.666667,6.666667;
+       i=385 OneBox quad=397.1174,282.9735,7.5,9.583334 boxes=22.66667,273.3333,368.6934,26.66667,6.666667,6.666667,6.666667,6.666667;
+       i=386 OneBox quad=403.7841,281.3068,5.833333,11.25 boxes=22.66667,273.3333,368.6934,26.66667,6.666667,6.666667,6.666667,6.666667;
+       i=387 OneBox quad=408.9167,282.9735,8.333334,9.583334 boxes=22.66667,273.3333,368.6934,26.66667,6.666667,6.666667,6.666667,6.666667;
+       i=388 OneBox quad=417.1269,282.9735,8.333333,12.5 boxes=22.66667,273.3333,368.6934,26.66667,6.666667,6.666667,6.666667,6.666667;
+       i=389 OneBox quad=424.9394,282.9735,7.5,9.583334 boxes=22.66667,273.3333,368.6934,26.66667,6.666667,6.666667,6.666667,6.666667;
+       i=390 OneBox quad=435.8296,280.4735,3.333333,12.08333 boxes=22.66667,273.3333,368.6934,26.66667,6.666667,6.666667,6.666667,6.666667;
+       i=391 OneBox quad=438.519,281.3068,5.833333,11.25 boxes=22.66667,273.3333,368.6934,26.66667,6.666667,6.666667,6.666667,6.666667;
+02.png scene layout
+  class=UnlitOverlay doc=None runs=3 instances=93 none=93 onebox=0 loop=0 name-a-clip=0 name-one-box=0 : Solid/Nonex89 Stroke/Nonex1 Solid/Nonex3
+03.png paint: fills, strokes, corners, and one image fill the painter refuses
+  class=UnlitOverlay doc=Loop runs=10 instances=42 none=41 onebox=0 loop=1 name-a-clip=18 name-one-box=17 : Solid/Nonex25 Gradient/Nonex4 Solid/Nonex1 Stroke/Nonex1 Solid/Nonex1 Stroke/Nonex1 Solid/Nonex1 Stroke/Nonex1 Solid/Nonex6 Solid/Loopx1
+       i=41 Loop quad=-28,494,520,180 boxes=0,0,960,680,0,0,0,0;32,524,440,120,0,0,0,0;
+04.png layout: a variant set, at rest — nothing here can switch it
+  class=UnlitOverlay doc=Loop runs=1 instances=4 none=4 onebox=0 loop=0 name-a-clip=0 name-one-box=0 : Solid/Nonex4
+05.png layout: the variant shelf
+  class=UnlitOverlay doc=None runs=1 instances=3 none=3 onebox=0 loop=0 name-a-clip=0 name-one-box=0 : Solid/Nonex3
+06.png text: MSDF glyphs through the cascade
+  class=UnlitOverlay doc=Loop runs=2 instances=22 none=22 onebox=0 loop=0 name-a-clip=18 name-one-box=4 : Solid/Nonex9 atlas0/General/Nonex13

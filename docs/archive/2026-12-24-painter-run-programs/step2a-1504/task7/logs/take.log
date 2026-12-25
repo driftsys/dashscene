@@ -1,0 +1,18 @@
+[11:46:15] copy DumpGles.cs rc=0
+[11:46:41] DumpGles.Run rc=0
+files       30 empty        0 True 30 procedural 16 dots 14
+unity-render: OK — frames in <worktrees>/v021-fragment-cost-2/target/unity-render-gate/frames
+[11:48:06] just unity-render rc=0
+[11:48:06] copy the frames rc=0
+PASS 03.png fraction 0.241595 max_channel_delta 173
+PASS 04.png fraction 0.016367 max_channel_delta 1
+PASS 05.png fraction 0.000000 max_channel_delta 0
+PASS 06.png fraction 0.005166 max_channel_delta 216
+unity-demo: PASS — every entry within the 0.28 band
+[11:50:41] just unity-demo compare rc=0
+the run's last lines:
+PASS 04.png fraction 0.016367 max_channel_delta 1
+PASS 05.png fraction 0.000000 max_channel_delta 0
+PASS 06.png fraction 0.005166 max_channel_delta 216
+unity-demo: PASS — every entry within the 0.28 band
+[11:50:42] copy the painter's pictures rc=0

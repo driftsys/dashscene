@@ -1,0 +1,33 @@
+bound 64; scratch log line in BrgPainter.CutRuns, just unity-demo 6000.3.23f1 compare
+Mono path[0] = '<worktrees>/v021-fragment-cost-2/target/unity-demo/Build/DashsceneShowcase.app/Contents/Resources/Data/Managed'
+Mono config path = '<worktrees>/v021-fragment-cost-2/target/unity-demo/Build/DashsceneShowcase.app/Contents/MonoBleedingEdge/etc'
+[Subsystems] Discovering subsystems at path <worktrees>/v021-fragment-cost-2/target/unity-demo/Build/DashsceneShowcase.app/Contents/Resources/Data/UnitySubsystems
+[showcase] entries: 7 (3 scene(s), 4 document(s))
+[showcase] entries: 7 (3 scene(s), 4 document(s))
+[dashscene] shadows: not drawn — this painter emits no shadow instance.
+[dashscene] backdrop blurs: not drawn, and not fixable by adding a pass — a backdrop reads what the painter itself composited, and this painter's target also holds the engine's scene.
+[dashscene] image fills: not drawn — no texture is uploaded from the payload.
+[dashscene] baked vector nodes: not drawn — their outline is a coverage field rather than the parametric rounded box shaded here.
+[dashscene] render-target groups: not composited — a translucent group's overlapping children are drawn twice.
+[dashscene] 9 rect(s) affected, first at index 2. The document asked for these and this painter did not draw them.
+SCRATCH-RUNS 18 Gradientx2 Strokex1 atlas1/Generalx9 atlas0/Generalx20 Solidx1 Strokex1 Gradientx1 Strokex1 Gradientx1 Strokex1 Gradientx2 Solidx5 Gradientx3 Solidx1 Gradientx1 Solidx5 Strokex1 Solidx2
+[showcase] drew scene surfaces: 58 instance(s), rung RawBuffer, refused shadows: not drawn — this painter emits no shadow instance. backdrop blurs: not drawn, and not fixable by adding a pass — a backdrop reads what the painter itself composited, and this painter's target also holds the engine's scene. image fills: not drawn — no texture is uploaded from the payload. baked vector nodes: not drawn — their outline is a coverage field rather than the parametric rounded box shaded here. render-target groups: not composited — a translucent group's overlapping children are drawn twice. 9 rect(s) affected, first at index 2. The document asked for these and this painter did not draw them.
+[showcase] judged scene surfaces -> <worktrees>/v021-fragment-cost-2/target/unity-demo/compare/painter/00.png
+SCRATCH-RUNS 11 Solidx10 atlas1/Generalx9 atlas0/Generalx59 Solidx1 atlas2/Generalx30 Solidx5 atlas1/Generalx5 atlas0/Generalx215 Solidx1 atlas0/Generalx57 Solidx1
+[showcase] drew scene typography: 393 instance(s), rung RawBuffer
+[showcase] judged scene typography -> <worktrees>/v021-fragment-cost-2/target/unity-demo/compare/painter/01.png
+SCRATCH-RUNS 3 Solidx89 Strokex1 Solidx3
+[showcase] drew scene layout: 93 instance(s), rung RawBuffer
+[showcase] judged scene layout -> <worktrees>/v021-fragment-cost-2/target/unity-demo/compare/painter/02.png
+[dashscene] image fills: not drawn — no texture is uploaded from the payload.
+[dashscene] 1 rect(s) affected, first at index 6. The document asked for these and this painter did not draw them.
+SCRATCH-RUNS 9 Solidx25 Gradientx4 Solidx1 Strokex1 Solidx1 Strokex1 Solidx1 Strokex1 Solidx7
+[showcase] judged paint: fills, strokes, corners, and one image fill the painter refuses -> <worktrees>/v021-fragment-cost-2/target/unity-demo/compare/painter/03.png
+SCRATCH-RUNS 1 Solidx4
+[showcase] judged layout: a variant set, at rest — nothing here can switch it -> <worktrees>/v021-fragment-cost-2/target/unity-demo/compare/painter/04.png
+SCRATCH-RUNS 1 Solidx3
+[showcase] judged layout: the variant shelf -> <worktrees>/v021-fragment-cost-2/target/unity-demo/compare/painter/05.png
+SCRATCH-RUNS 2 Solidx9 atlas0/Generalx13
+[showcase] all 7 entries drew (3 scene(s), 4 document(s))
+[showcase] judged text: MSDF glyphs through the cascade -> <worktrees>/v021-fragment-cost-2/target/unity-demo/compare/painter/06.png
+[showcase] judged 7 entries into <worktrees>/v021-fragment-cost-2/target/unity-demo/compare/painter

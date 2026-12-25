@@ -1,0 +1,100 @@
+CPU REFUSED r1-rest-bound0 diag A6: cpu 7.08: the layer has 1439 presented frames of 1506 composed
+CPU REFUSED r1-rest-unbounded scene layout: cpu 7.14: the layer has 1439 presented frames of 1506 composed
+CPU REFUSED r2-rest-unbounded scene layout: cpu 7.14: the layer has 1441 presented frames of 1508 composed
+CPU REFUSED r1-every-bound0 diag RR1: cpu 7.26: the layer has 1438 presented frames of 1506 composed
+CPU REFUSED r2-every-bound0 diag G1: cpu 7.31: the layer has 1443 presented frames of 1510 composed
+CPU REFUSED r1-every-unbounded diag G1: cpu 7.26: the layer has 1441 presented frames of 1508 composed
+CPU REFUSED r2-every-unbounded scene surfaces: cpu 7.88: the layer has 1437 presented frames of 1503 composed
+CPU REFUSED r1-every-product scene layout: cpu 7.36: the layer has 1442 presented frames of 1509 composed
+
+## scene surfaces
+  rest-bound0      runs ['4']  cpu 6.91 (6.95 / 6.87; spread 0.08; 2 r)  gpu 3.942 (3.940 / 3.944; spread 0.004; 2 r)
+  rest-unbounded   runs ['18']  cpu 7.22 (7.21 / 7.23; spread 0.02; 2 r)  gpu 2.711 (2.712 / 2.710; spread 0.002; 2 r)
+  every-bound0     runs ['4']  cpu 7.28 (7.34 / 7.21; spread 0.13; 2 r)  gpu 3.913 (3.924 / 3.902; spread 0.022; 2 r)
+                   routing us 16.28 (16.28 / 16.27; spread 0.02; 2 r)
+                   with materials us 19.77 (19.61 / 19.93; spread 0.32; 2 r)
+                   Draw ms 0.249 (0.242 / 0.256; spread 0.014; 2 r)
+                   thread cost: scene surfaces at 2340x1080 over 240 frames — main mean 16.68 p50 16.69 p95 17.53 max 18.04 ms, render mean — p50 — p95 — max — ms, canvas — ms, gc — B/frame; main-thread cores 7:48
+                   thread cost: scene surfaces at 2340x1080 over 240 frames — main mean 16.67 p50 16.67 p95 17.32 max 18.21 ms, render mean — p50 — p95 — max — ms, canvas — ms, gc — B/frame; main-thread cores 7:48
+  every-unbounded  runs ['18']  cpu 7.59 (7.59; spread 0.00; 1 r)  gpu 2.690 (2.690 / 2.690; spread 0.000; 2 r)
+                   routing us 16.39 (16.33 / 16.45; spread 0.12; 2 r)
+                   with materials us 21.06 (21.14 / 20.98; spread 0.16; 2 r)
+                   Draw ms 0.241 (0.252 / 0.230; spread 0.022; 2 r)
+                   thread cost: scene surfaces at 2340x1080 over 240 frames — main mean 16.68 p50 16.75 p95 17.60 max 19.10 ms, render mean — p50 — p95 — max — ms, canvas — ms, gc — B/frame; main-thread cores 6:48
+                   thread cost: scene surfaces at 2340x1080 over 240 frames — main mean 16.67 p50 16.70 p95 17.58 max 18.58 ms, render mean — p50 — p95 — max — ms, canvas — ms, gc — B/frame; main-thread cores 7:48
+  every-product    runs ['18']  cpu 7.63 (7.69 / 7.57; spread 0.12; 2 r)  gpu 2.698 (2.704 / 2.692; spread 0.012; 2 r)
+                   routing us 17.24 (17.81 / 16.68; spread 1.13; 2 r)
+                   with materials us 22.60 (23.82 / 21.38; spread 2.44; 2 r)
+                   Draw ms 0.260 (0.274 / 0.246; spread 0.028; 2 r)
+                   thread cost: scene surfaces at 2340x1080 over 240 frames — main mean 16.67 p50 16.69 p95 17.37 max 18.28 ms, render mean — p50 — p95 — max — ms, canvas — ms, gc — B/frame; main-thread cores 7:48
+                   thread cost: scene surfaces at 2340x1080 over 240 frames — main mean 16.68 p50 16.68 p95 17.75 max 18.51 ms, render mean — p50 — p95 — max — ms, canvas — ms, gc — B/frame; main-thread cores 7:48
+
+## scene typography
+  rest-bound0      runs ['11']  cpu 6.99 (7.06 / 6.93; spread 0.13; 2 r)  gpu 2.292 (2.308 / 2.276; spread 0.032; 2 r)
+  rest-unbounded   runs ['12']  cpu 7.01 (7.02 / 7.01; spread 0.01; 2 r)  gpu 1.758 (1.756 / 1.760; spread 0.004; 2 r)
+  every-bound0     runs ['11']  cpu 7.50 (7.53 / 7.47; spread 0.06; 2 r)  gpu 2.291 (2.302 / 2.280; spread 0.022; 2 r)
+                   routing us 31.11 (31.06 / 31.17; spread 0.11; 2 r)
+                   with materials us 35.64 (35.93 / 35.35; spread 0.58; 2 r)
+                   Draw ms 0.375 (0.386 / 0.364; spread 0.022; 2 r)
+                   thread cost: scene typography at 2340x1080 over 240 frames — main mean 16.68 p50 16.65 p95 17.45 max 17.96 ms, render mean — p50 — p95 — max — ms, canvas — ms, gc — B/frame; main-thread cores 6:48
+                   thread cost: scene typography at 2340x1080 over 240 frames — main mean 16.67 p50 16.72 p95 17.51 max 18.38 ms, render mean — p50 — p95 — max — ms, canvas — ms, gc — B/frame; main-thread cores 6:48
+  every-unbounded  runs ['12']  cpu 7.50 (7.54 / 7.45; spread 0.09; 2 r)  gpu 1.759 (1.760 / 1.758; spread 0.002; 2 r)
+                   routing us 51.42 (53.30 / 49.54; spread 3.76; 2 r)
+                   with materials us 56.56 (58.42 / 54.70; spread 3.72; 2 r)
+                   Draw ms 0.410 (0.418 / 0.402; spread 0.016; 2 r)
+                   thread cost: scene typography at 2340x1080 over 240 frames — main mean 16.68 p50 16.68 p95 17.26 max 18.67 ms, render mean — p50 — p95 — max — ms, canvas — ms, gc — B/frame; main-thread cores 6:48
+                   thread cost: scene typography at 2340x1080 over 240 frames — main mean 16.67 p50 16.66 p95 17.37 max 18.08 ms, render mean — p50 — p95 — max — ms, canvas — ms, gc — B/frame; main-thread cores 1:48
+  every-product    runs ['12']  cpu 7.48 (7.45 / 7.52; spread 0.07; 2 r)  gpu 1.754 (1.752 / 1.756; spread 0.004; 2 r)
+                   routing us 53.43 (53.78 / 53.09; spread 0.69; 2 r)
+                   with materials us 58.90 (59.29 / 58.52; spread 0.77; 2 r)
+                   Draw ms 0.419 (0.416 / 0.422; spread 0.006; 2 r)
+                   thread cost: scene typography at 2340x1080 over 240 frames — main mean 16.68 p50 16.68 p95 17.40 max 17.73 ms, render mean — p50 — p95 — max — ms, canvas — ms, gc — B/frame; main-thread cores 6:48
+                   thread cost: scene typography at 2340x1080 over 240 frames — main mean 16.67 p50 16.68 p95 17.39 max 17.83 ms, render mean — p50 — p95 — max — ms, canvas — ms, gc — B/frame; main-thread cores 7:48
+
+## scene layout
+  rest-bound0      runs ['1']  cpu 6.75 (6.74 / 6.76; spread 0.02; 2 r)  gpu 2.337 (2.340 / 2.334; spread 0.006; 2 r)
+  rest-unbounded   runs ['3']  cpu -  gpu 1.648 (1.648 / 1.648; spread 0.000; 2 r)
+  every-bound0     runs ['1']  cpu 7.14 (7.18 / 7.10; spread 0.08; 2 r)  gpu 2.340 (2.340 / 2.340; spread 0.000; 2 r)
+                   routing us 21.20 (21.37 / 21.02; spread 0.34; 2 r)
+                   with materials us 24.80 (24.90 / 24.69; spread 0.21; 2 r)
+                   Draw ms 0.237 (0.234 / 0.240; spread 0.006; 2 r)
+                   thread cost: scene layout at 2340x1080 over 240 frames — main mean 16.68 p50 16.71 p95 17.42 max 17.95 ms, render mean — p50 — p95 — max — ms, canvas — ms, gc — B/frame; main-thread cores 6:47
+                   thread cost: scene layout at 2340x1080 over 240 frames — main mean 16.67 p50 16.65 p95 17.29 max 17.91 ms, render mean — p50 — p95 — max — ms, canvas — ms, gc — B/frame; main-thread cores 6:47
+  every-unbounded  runs ['3']  cpu 7.06 (7.02 / 7.10; spread 0.08; 2 r)  gpu 1.627 (1.640 / 1.614; spread 0.026; 2 r)
+                   routing us 15.34 (15.21 / 15.47; spread 0.26; 2 r)
+                   with materials us 19.29 (19.34 / 19.24; spread 0.10; 2 r)
+                   Draw ms 0.231 (0.236 / 0.226; spread 0.010; 2 r)
+                   thread cost: scene layout at 2340x1080 over 240 frames — main mean 16.68 p50 16.67 p95 17.37 max 18.42 ms, render mean — p50 — p95 — max — ms, canvas — ms, gc — B/frame; main-thread cores 6:47
+                   thread cost: scene layout at 2340x1080 over 240 frames — main mean 16.67 p50 16.69 p95 17.24 max 17.95 ms, render mean — p50 — p95 — max — ms, canvas — ms, gc — B/frame; main-thread cores 6:47
+  every-product    runs ['3']  cpu 7.07 (7.07; spread 0.00; 1 r)  gpu 1.639 (1.640 / 1.638; spread 0.002; 2 r)
+                   routing us 15.41 (15.42 / 15.40; spread 0.02; 2 r)
+                   with materials us 19.59 (19.58 / 19.60; spread 0.01; 2 r)
+                   Draw ms 0.236 (0.238 / 0.234; spread 0.004; 2 r)
+                   thread cost: scene layout at 2340x1080 over 240 frames — main mean 16.68 p50 16.68 p95 17.30 max 18.63 ms, render mean — p50 — p95 — max — ms, canvas — ms, gc — B/frame; main-thread cores 7:47
+                   thread cost: scene layout at 2340x1080 over 240 frames — main mean 16.67 p50 16.66 p95 17.35 max 18.72 ms, render mean — p50 — p95 — max — ms, canvas — ms, gc — B/frame; main-thread cores 6:47
+
+## diag K400
+  rest-bound0      runs ['1']  cpu 6.75 (6.84 / 6.66; spread 0.18; 2 r)  gpu 0.795 (0.810 / 0.780; spread 0.030; 2 r)
+  rest-unbounded   runs ['400']  cpu 11.07 (11.13 / 11.01; spread 0.12; 2 r)  gpu 4.085 (4.092 / 4.078; spread 0.014; 2 r)
+  every-bound0     runs ['1']  cpu 7.21 (7.19 / 7.22; spread 0.03; 2 r)  gpu 0.760 (0.762 / 0.758; spread 0.004; 2 r)
+                   routing us 33.26 (33.00 / 33.52; spread 0.52; 2 r)
+                   with materials us 36.32 (36.03 / 36.61; spread 0.57; 2 r)
+                   Draw ms 0.356 (0.354 / 0.358; spread 0.004; 2 r)
+                   thread cost: diag K400 at 2340x1080 over 240 frames — main mean 16.68 p50 16.68 p95 17.34 max 18.38 ms, render mean — p50 — p95 — max — ms, canvas — ms, gc — B/frame; main-thread cores 6:48
+                   thread cost: diag K400 at 2340x1080 over 240 frames — main mean 16.67 p50 16.67 p95 17.33 max 18.81 ms, render mean — p50 — p95 — max — ms, canvas — ms, gc — B/frame; main-thread cores 6:47
+  every-unbounded  runs ['400']  cpu 11.38 (11.38 / 11.37; spread 0.01; 2 r)  gpu 4.039 (4.044 / 4.034; spread 0.010; 2 r)
+                   routing us 38.90 (38.71 / 39.09; spread 0.38; 2 r)
+                   with materials us 70.56 (70.70 / 70.41; spread 0.29; 2 r)
+                   Draw ms 0.350 (0.352 / 0.348; spread 0.004; 2 r)
+                   thread cost: diag K400 at 2340x1080 over 240 frames — main mean 16.67 p50 16.68 p95 20.16 max 20.92 ms, render mean — p50 — p95 — max — ms, canvas — ms, gc — B/frame; main-thread cores 6:47
+                   thread cost: diag K400 at 2340x1080 over 240 frames — main mean 16.66 p50 16.69 p95 20.11 max 21.03 ms, render mean — p50 — p95 — max — ms, canvas — ms, gc — B/frame; main-thread cores 6:47
+  every-product    runs ['1']  cpu 7.20 (7.19 / 7.21; spread 0.02; 2 r)  gpu 0.751 (0.742 / 0.760; spread 0.018; 2 r)
+                   routing us 40.02 (40.22 / 39.82; spread 0.40; 2 r)
+                   with materials us 43.21 (43.44 / 42.97; spread 0.47; 2 r)
+                   Draw ms 0.362 (0.362 / 0.362; spread 0.000; 2 r)
+                   thread cost: diag K400 at 2340x1080 over 240 frames — main mean 16.66 p50 16.66 p95 17.38 max 18.84 ms, render mean — p50 — p95 — max — ms, canvas — ms, gc — B/frame; main-thread cores 7:47
+                   thread cost: diag K400 at 2340x1080 over 240 frames — main mean 16.67 p50 16.65 p95 17.43 max 18.72 ms, render mean — p50 — p95 — max — ms, canvas — ms, gc — B/frame; main-thread cores 0:47
+
+## CPU per draw, K400: unbounded minus bound 0, 400 - 1 = 399 draws
+rest: 10.83 us a draw; per round [10.75, 10.9]; extremes 10.45 to 11.20; 64 draws 0.69 ms, 128 draws 1.39 ms, 256 draws 2.77 ms
+every: 10.45 us a draw; per round [10.5, 10.4]; extremes 10.40 to 10.50; 64 draws 0.67 ms, 128 draws 1.34 ms, 256 draws 2.68 ms

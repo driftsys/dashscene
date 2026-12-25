@@ -1,0 +1,7 @@
+A against confirm S1 0
+A against confirm RR1 0
+A against confirm G1 0
+A against confirm A6 0
+A against confirm surfaces 0
+A against confirm typography 0
+A against confirm layout 0

@@ -1,0 +1,36 @@
+== own pivot, 10M per scale
+coordinates to 1 (x2 with the box size): none 2574950 (edge below twice the limit: 1523786), coverage below 1: 0, lowest 1, largest failing edge/coordinate 0
+coordinates to 10 (x2 with the box size): none 2568042 (edge below twice the limit: 1517049), coverage below 1: 0, lowest 1, largest failing edge/coordinate 0
+coordinates to 100 (x2 with the box size): none 2569891 (edge below twice the limit: 1519953), coverage below 1: 0, lowest 1, largest failing edge/coordinate 0
+coordinates to 1300 (x2 with the box size): none 2570470 (edge below twice the limit: 1520890), coverage below 1: 0, lowest 1, largest failing edge/coordinate 0
+coordinates to 10000 (x2 with the box size): none 2570217 (edge below twice the limit: 1520072), coverage below 1: 0, lowest 1, largest failing edge/coordinate 0
+coordinates to 100000 (x2 with the box size): none 2567905 (edge below twice the limit: 1520329), coverage below 1: 0, lowest 1, largest failing edge/coordinate 0
+total none 15421475, failing 0
+== own pivot, fused multiply-add
+coordinates to 1 (x2 with the box size): none 2574950 (edge below twice the limit: 1523786), coverage below 1: 0, lowest 1, largest failing edge/coordinate 0
+coordinates to 10 (x2 with the box size): none 2568042 (edge below twice the limit: 1517049), coverage below 1: 0, lowest 1, largest failing edge/coordinate 0
+coordinates to 100 (x2 with the box size): none 2569891 (edge below twice the limit: 1519953), coverage below 1: 0, lowest 1, largest failing edge/coordinate 0
+coordinates to 1300 (x2 with the box size): none 2570470 (edge below twice the limit: 1520890), coverage below 1: 0, lowest 1, largest failing edge/coordinate 0
+coordinates to 10000 (x2 with the box size): none 2570217 (edge below twice the limit: 1520072), coverage below 1: 0, lowest 1, largest failing edge/coordinate 0
+coordinates to 100000 (x2 with the box size): none 2567905 (edge below twice the limit: 1520329), coverage below 1: 0, lowest 1, largest failing edge/coordinate 0
+total none 15421475, failing 0
+== far pivot, rule as ruled
+  FAIL quad (-0.519312441, -0.812690794, 0.0422432981, 0.00675678393) outset 0 pivot (-6980.19922, -2157.33423) box (-0.614134192, -0.812739432, 0.16656138, 0.00685411273) radii (0.00151966978, 0.00433010003, 0.000860437576, 0.000158694136) edge 2.43445047e-05 coverage 0.307706
+  FAIL quad (-0.0830172375, -0.746755004, 0.000575184997, 0.00497531984) outset 0.000225926808 pivot (-1747.71985, 973.033569) box (-0.0833817199, -0.747599185, 0.00120085478, 0.00667685457) radii (0, 0.000600427389, 0, 0) edge 1.7629769e-05 coverage 0
+  FAIL quad (-0.0713302046, 0.195729241, 0.440712422, 0.00378572941) outset 0 pivot (-25217.4688, 11491.9844) box (-0.0718617588, 0.192428201, 0.441775531, 0.00761832204) radii (0, 0, 0, 0) edge 0.000265775074 coverage 0
+  FAIL quad (0.565149844, -0.345230401, 0.186775088, 0.202046126) outset 5.43022688e-05 pivot (-878.024048, 21391.5352) box (0.471606523, -0.345331907, 0.3738617, 0.569702685) radii (0.0934654251, 0.0934654251, 0.0934654251, 0.0934654251) edge 2.35699063e-05 coverage 0
+coordinates to 1 (x2 with the box size): none 2572840 (edge below twice the limit: 1523218), coverage below 1: 1031690, lowest 0, largest failing edge/coordinate 0.0663
+coordinates to 10 (x2 with the box size): none 2569295 (edge below twice the limit: 1518361), coverage below 1: 512991, lowest 0, largest failing edge/coordinate 0.0095
+coordinates to 100 (x2 with the box size): none 2569977 (edge below twice the limit: 1519094), coverage below 1: 142155, lowest 0, largest failing edge/coordinate 0.00181
+coordinates to 1300 (x2 with the box size): none 2567054 (edge below twice the limit: 1517897), coverage below 1: 1435, lowest 0, largest failing edge/coordinate 8.7e-05
+coordinates to 10000 (x2 with the box size): none 2570976 (edge below twice the limit: 1519794), coverage below 1: 3, lowest 0.668611, largest failing edge/coordinate 1.63e-05
+coordinates to 100000 (x2 with the box size): none 2568371 (edge below twice the limit: 1518115), coverage below 1: 0, lowest 1, largest failing edge/coordinate 0
+total none 15418513, failing 1688274
+== far pivot, pivot counted in largest (information only, not implemented)
+coordinates to 1 (x2 with the box size): none 8337 (edge below twice the limit: 0), coverage below 1: 0, lowest 1, largest failing edge/coordinate 0
+coordinates to 10 (x2 with the box size): none 60015 (edge below twice the limit: 0), coverage below 1: 0, lowest 1, largest failing edge/coordinate 0
+coordinates to 100 (x2 with the box size): none 241077 (edge below twice the limit: 2978), coverage below 1: 0, lowest 1, largest failing edge/coordinate 0
+coordinates to 1300 (x2 with the box size): none 832433 (edge below twice the limit: 214651), coverage below 1: 0, lowest 1, largest failing edge/coordinate 0
+coordinates to 10000 (x2 with the box size): none 1602083 (edge below twice the limit: 677856), coverage below 1: 0, lowest 1, largest failing edge/coordinate 0
+coordinates to 100000 (x2 with the box size): none 2484458 (edge below twice the limit: 1436434), coverage below 1: 0, lowest 1, largest failing edge/coordinate 0
+total none 5228403, failing 0

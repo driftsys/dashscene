@@ -1,0 +1,141 @@
+         1704211844.384 16488 16506 W Unity   : [showcase] thread cost counters this player cannot record: Render Thread, Canvas.SendWillRenderCanvases, Canvas.BuildBatch, GC Allocated In Frame
+         1704211844.468 16488 16506 I Unity   : [showcase] entries: 7 (3 scene(s), 4 document(s))
+         1704211844.469 16488 16506 I Unity   : [showcase] drawable: 2340x1080 px, document framing 400
+         1704211844.469 16488 16506 I Unity   : [showcase] graphics: Vulkan, Adreno (TM) 620, Vulkan 1.1.0 [512.490.0 (0x801ea000)]
+         1704211844.501 16488 16506 W Unity   : [showcase] thread cost counters this player cannot record: Render Thread, Canvas.SendWillRenderCanvases, Canvas.BuildBatch, GC Allocated In Frame
+         1704211844.501 16488 16506 I Unity   : [showcase] pulse: off
+         1704211844.502 16488 16506 I Unity   : [showcase] entries: 7 (3 scene(s), 4 document(s))
+         1704211844.502 16488 16506 I Unity   : [showcase] renderer: painter
+         1704211844.503 16488 16506 I Unity   : [showcase] graphics: Vulkan, Adreno (TM) 620
+         1704211844.503 16488 16506 I Unity   : [showcase] renderer: painter
+         1704211844.543 16488 16506 W Unity   : [dashscene] shadows: not drawn — this painter emits no shadow instance.
+         1704211844.543 16488 16506 W Unity   : [dashscene] backdrop blurs: not drawn, and not fixable by adding a pass — a backdrop reads what the painter itself composited, and this painter's target also holds the engine's scene.
+         1704211844.543 16488 16506 W Unity   : [dashscene] image fills: not drawn — no texture is uploaded from the payload.
+         1704211844.544 16488 16506 W Unity   : [dashscene] baked vector nodes: not drawn — their outline is a coverage field rather than the parametric rounded box shaded here.
+         1704211844.544 16488 16506 W Unity   : [dashscene] render-target groups: not composited — a translucent group's overlapping children are drawn twice.
+         1704211844.544 16488 16506 W Unity   : [dashscene] 9 rect(s) affected, first at index 2. The document asked for these and this painter did not draw them.
+         1704211844.546 16488 16506 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704211844.547 16488 16506 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704211844.547 16488 16506 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704211844.550 16488 16506 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704211844.550 16488 16506 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704211844.550 16488 16506 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704211844.550 16488 16506 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704211844.552 16488 16506 I Unity   : [showcase] drew scene surfaces: 88 instance(s), rung RawBuffer, refused shadows: not drawn — this painter emits no shadow instance. backdrop blurs: not drawn, and not fixable by adding a pass — a backdrop reads what the painter itself composited, and this painter's target also holds the engine's scene. image fills: not drawn — no texture is uploaded from the payload. baked vector nodes: not drawn — their outline is a coverage field rather than the parametric rounded box shaded here. render-target groups: not composited — a translucent group's overlapping children are drawn twice. 9 rect(s) affected, first at index 2. The document asked for these and this painter did not draw them.
+         1704211848.760 16488 16506 I Unity   : [showcase] gpu time — scene surfaces at 2340x1080 over 235 frames — gpu mean 7.04 p50 6.93 p95 8.32 max 14.78 ms, unread 5 | arm a, renderer painter, materials 4::
+         1704211850.858 16488 16506 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704211850.858 16488 16506 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704211850.858 16488 16506 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704211850.859 16488 16506 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704211850.859 16488 16506 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704211850.860 16488 16506 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704211850.860 16488 16506 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704211850.860 16488 16506 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704211850.861 16488 16506 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704211850.861 16488 16506 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704211850.861 16488 16506 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704211850.862 16488 16506 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704211850.862 16488 16506 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704211850.862 16488 16506 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704211850.862 16488 16506 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704211850.864 16488 16506 I Unity   : [showcase] drew scene typography: 393 instance(s), rung RawBuffer
+         1704211852.106 16488 16506 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704211852.108 16488 16506 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704211852.109 16488 16506 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704211852.110 16488 16506 I Unity   : [showcase] drew scene layout: 91 instance(s), rung RawBuffer
+         1704211853.376 16488 16506 I Unity   : [showcase] drew diag S1: 1 instance(s), rung RawBuffer
+         1704211854.639 16488 16506 I Unity   : [showcase] drew diag RR1: 1 instance(s), rung RawBuffer
+         1704211855.905 16488 16506 I Unity   : [showcase] drew diag G1: 1 instance(s), rung RawBuffer
+         1704211859.871 16488 16506 I Unity   : [showcase] gpu time — diag G1 at 2340x1080 over 240 frames — gpu mean 2.61 p50 2.62 p95 2.66 max 2.71 ms, unread 0 | arm a, renderer painter, materials 1::
+         1704211863.869 16488 16506 I Unity   : [showcase] gpu time — diag G1 at 2340x1080 over 240 frames — gpu mean 2.64 p50 2.64 p95 2.66 max 2.68 ms, unread 0 | arm a, renderer painter, materials 1::
+         1704211867.867 16488 16506 I Unity   : [showcase] gpu time — diag G1 at 2340x1080 over 240 frames — gpu mean 2.64 p50 2.64 p95 2.66 max 2.68 ms, unread 0 | arm a, renderer painter, materials 1::
+         1704211871.865 16488 16506 I Unity   : [showcase] gpu time — diag G1 at 2340x1080 over 240 frames — gpu mean 2.63 p50 2.64 p95 2.67 max 2.71 ms, unread 0 | arm a, renderer painter, materials 1::
+         1704211875.863 16488 16506 I Unity   : [showcase] gpu time — diag G1 at 2340x1080 over 240 frames — gpu mean 2.64 p50 2.64 p95 2.67 max 2.69 ms, unread 0 | arm a, renderer painter, materials 1::
+         1704211876.194 16488 16506 I Unity   : [showcase] renderer: painter
+         1704211876.213 16488 16506 I Unity   : [showcase] drew diag G1: 1 instance(s), rung RawBuffer
+         1704211880.211 16488 16506 I Unity   : [showcase] gpu time — diag G1 at 2340x1080 over 240 frames — gpu mean 2.66 p50 2.66 p95 2.70 max 2.75 ms, unread 0 | arm a0, renderer painter, materials 1:MEDIUM:
+         1704211884.209 16488 16506 I Unity   : [showcase] gpu time — diag G1 at 2340x1080 over 240 frames — gpu mean 2.67 p50 2.68 p95 2.70 max 2.73 ms, unread 0 | arm a0, renderer painter, materials 1:MEDIUM:
+         1704211888.207 16488 16506 I Unity   : [showcase] gpu time — diag G1 at 2340x1080 over 240 frames — gpu mean 2.67 p50 2.68 p95 2.70 max 2.72 ms, unread 0 | arm a0, renderer painter, materials 1:MEDIUM:
+         1704211892.206 16488 16506 I Unity   : [showcase] gpu time — diag G1 at 2340x1080 over 240 frames — gpu mean 2.67 p50 2.68 p95 2.70 max 2.74 ms, unread 0 | arm a0, renderer painter, materials 1:MEDIUM:
+         1704211896.203 16488 16506 I Unity   : [showcase] gpu time — diag G1 at 2340x1080 over 240 frames — gpu mean 2.67 p50 2.68 p95 2.70 max 2.72 ms, unread 0 | arm a0, renderer painter, materials 1:MEDIUM:
+         1704211896.468 16488 16506 I Unity   : [showcase] renderer: painter
+         1704211896.488 16488 16506 I Unity   : [showcase] drew diag G1: 1 instance(s), rung RawBuffer
+         1704211900.484 16488 16506 I Unity   : [showcase] gpu time — diag G1 at 2340x1080 over 240 frames — gpu mean 1.53 p50 1.51 p95 1.55 max 2.66 ms, unread 0 | arm d, renderer painter, materials 1:LEAN:
+         1704211904.482 16488 16506 I Unity   : [showcase] gpu time — diag G1 at 2340x1080 over 240 frames — gpu mean 1.53 p50 1.53 p95 1.56 max 1.60 ms, unread 0 | arm d, renderer painter, materials 1:LEAN:
+         1704211908.480 16488 16506 I Unity   : [showcase] gpu time — diag G1 at 2340x1080 over 240 frames — gpu mean 1.53 p50 1.53 p95 1.56 max 1.59 ms, unread 0 | arm d, renderer painter, materials 1:LEAN:
+         1704211912.479 16488 16506 I Unity   : [showcase] gpu time — diag G1 at 2340x1080 over 240 frames — gpu mean 1.53 p50 1.53 p95 1.56 max 1.59 ms, unread 0 | arm d, renderer painter, materials 1:LEAN:
+         1704211916.477 16488 16506 I Unity   : [showcase] gpu time — diag G1 at 2340x1080 over 240 frames — gpu mean 1.53 p50 1.53 p95 1.56 max 1.60 ms, unread 0 | arm d, renderer painter, materials 1:LEAN:
+         1704211916.792 16488 16506 I Unity   : [showcase] renderer: painter
+         1704211916.809 16488 16506 I Unity   : [showcase] drew diag G1: 1 instance(s), rung RawBuffer
+         1704211920.808 16488 16506 I Unity   : [showcase] gpu time — diag G1 at 2340x1080 over 240 frames — gpu mean 1.81 p50 1.81 p95 1.85 max 1.91 ms, unread 0 | arm e, renderer painter, materials 1:KIND:GRADIENT
+         1704211924.807 16488 16506 I Unity   : [showcase] gpu time — diag G1 at 2340x1080 over 240 frames — gpu mean 1.83 p50 1.83 p95 1.85 max 1.87 ms, unread 0 | arm e, renderer painter, materials 1:KIND:GRADIENT
+         1704211928.805 16488 16506 I Unity   : [showcase] gpu time — diag G1 at 2340x1080 over 240 frames — gpu mean 1.83 p50 1.83 p95 1.85 max 1.89 ms, unread 0 | arm e, renderer painter, materials 1:KIND:GRADIENT
+         1704211932.803 16488 16506 I Unity   : [showcase] gpu time — diag G1 at 2340x1080 over 240 frames — gpu mean 1.83 p50 1.83 p95 1.86 max 1.90 ms, unread 0 | arm e, renderer painter, materials 1:KIND:GRADIENT
+         1704211936.802 16488 16506 I Unity   : [showcase] gpu time — diag G1 at 2340x1080 over 240 frames — gpu mean 1.83 p50 1.83 p95 1.86 max 1.89 ms, unread 0 | arm e, renderer painter, materials 1:KIND:GRADIENT
+         1704211936.885 16488 16506 I Unity   : [showcase] renderer: painter
+         1704211936.901 16488 16506 I Unity   : [showcase] drew diag G1: 1 instance(s), rung RawBuffer
+         1704211940.900 16488 16506 I Unity   : [showcase] gpu time — diag G1 at 2340x1080 over 240 frames — gpu mean 1.49 p50 1.49 p95 1.54 max 1.94 ms, unread 0 | arm de, renderer painter, materials 1:KIND+LEAN:GRADIENT
+         1704211944.899 16488 16506 I Unity   : [showcase] gpu time — diag G1 at 2340x1080 over 240 frames — gpu mean 1.50 p50 1.50 p95 1.53 max 1.55 ms, unread 0 | arm de, renderer painter, materials 1:KIND+LEAN:GRADIENT
+         1704211948.897 16488 16506 I Unity   : [showcase] gpu time — diag G1 at 2340x1080 over 240 frames — gpu mean 1.43 p50 1.40 p95 1.52 max 1.54 ms, unread 0 | arm de, renderer painter, materials 1:KIND+LEAN:GRADIENT
+         1704211952.894 16488 16506 I Unity   : [showcase] gpu time — diag G1 at 2340x1080 over 240 frames — gpu mean 1.48 p50 1.50 p95 1.53 max 1.57 ms, unread 0 | arm de, renderer painter, materials 1:KIND+LEAN:GRADIENT
+         1704211956.892 16488 16506 I Unity   : [showcase] gpu time — diag G1 at 2340x1080 over 240 frames — gpu mean 1.50 p50 1.50 p95 1.53 max 1.56 ms, unread 0 | arm de, renderer painter, materials 1:KIND+LEAN:GRADIENT
+         1704211957.207 16488 16506 I Unity   : [showcase] renderer: painter
+         1704211957.224 16488 16506 I Unity   : [showcase] drew diag G1: 1 instance(s), rung RawBuffer
+         1704211958.473 16488 16506 I Unity   : [showcase] renderer: painter
+         1704211958.491 16488 16506 I Unity   : [showcase] drew diag G1: 1 instance(s), rung RawBuffer
+         1704211959.739 16488 16506 I Unity   : [showcase] renderer: painter
+         1704211959.757 16488 16506 I Unity   : [showcase] drew diag G1: 1 instance(s), rung RawBuffer
+         1704211963.722 16488 16506 I Unity   : [showcase] gpu time — diag G1 at 2340x1080 over 240 frames — gpu mean 1.49 p50 1.48 p95 1.53 max 1.86 ms, unread 0 | arm xc, renderer painter, materials 1:KIND+LEAN:GRADIENT
+         1704211967.721 16488 16506 I Unity   : [showcase] gpu time — diag G1 at 2340x1080 over 240 frames — gpu mean 1.49 p50 1.49 p95 1.53 max 1.54 ms, unread 0 | arm xc, renderer painter, materials 1:KIND+LEAN:GRADIENT
+         1704211971.719 16488 16506 I Unity   : [showcase] gpu time — diag G1 at 2340x1080 over 240 frames — gpu mean 1.50 p50 1.50 p95 1.53 max 1.56 ms, unread 0 | arm xc, renderer painter, materials 1:KIND+LEAN:GRADIENT
+         1704211975.717 16488 16506 I Unity   : [showcase] gpu time — diag G1 at 2340x1080 over 240 frames — gpu mean 1.50 p50 1.50 p95 1.53 max 1.55 ms, unread 0 | arm xc, renderer painter, materials 1:KIND+LEAN:GRADIENT
+         1704211979.715 16488 16506 I Unity   : [showcase] gpu time — diag G1 at 2340x1080 over 240 frames — gpu mean 1.50 p50 1.50 p95 1.53 max 1.56 ms, unread 0 | arm xc, renderer painter, materials 1:KIND+LEAN:GRADIENT
+         1704211980.066 16488 16506 I Unity   : [showcase] renderer: painter
+         1704211980.080 16488 16506 I Unity   : [showcase] drew diag G1: 1 instance(s), rung RawBuffer
+         1704211984.064 16488 16506 I Unity   : [showcase] gpu time — diag G1 at 2340x1080 over 240 frames — gpu mean 1.08 p50 1.08 p95 1.13 max 1.59 ms, unread 0 | arm xf, renderer painter, materials 1:KIND+LEAN:LINEAR
+         1704211988.062 16488 16506 I Unity   : [showcase] gpu time — diag G1 at 2340x1080 over 240 frames — gpu mean 1.10 p50 1.10 p95 1.14 max 1.16 ms, unread 0 | arm xf, renderer painter, materials 1:KIND+LEAN:LINEAR
+         1704211992.061 16488 16506 I Unity   : [showcase] gpu time — diag G1 at 2340x1080 over 240 frames — gpu mean 1.09 p50 1.10 p95 1.13 max 1.16 ms, unread 0 | arm xf, renderer painter, materials 1:KIND+LEAN:LINEAR
+         1704211996.058 16488 16506 I Unity   : [showcase] gpu time — diag G1 at 2340x1080 over 240 frames — gpu mean 1.10 p50 1.10 p95 1.13 max 1.16 ms, unread 0 | arm xf, renderer painter, materials 1:KIND+LEAN:LINEAR
+         1704212000.057 16488 16506 I Unity   : [showcase] gpu time — diag G1 at 2340x1080 over 240 frames — gpu mean 1.09 p50 1.09 p95 1.13 max 1.16 ms, unread 0 | arm xf, renderer painter, materials 1:KIND+LEAN:LINEAR
+         1704212000.387 16488 16506 I Unity   : [showcase] renderer: painter
+         1704212000.405 16488 16506 I Unity   : [showcase] drew diag G1: 1 instance(s), rung RawBuffer
+         1704212004.372 16488 16506 I Unity   : [showcase] gpu time — diag G1 at 2340x1080 over 240 frames — gpu mean 1.08 p50 1.08 p95 1.12 max 1.21 ms, unread 0 | arm xg, renderer painter, materials 1:KIND+LEAN:LINEAR
+         1704212008.370 16488 16506 I Unity   : [showcase] gpu time — diag G1 at 2340x1080 over 240 frames — gpu mean 1.09 p50 1.09 p95 1.13 max 1.16 ms, unread 0 | arm xg, renderer painter, materials 1:KIND+LEAN:LINEAR
+         1704212012.369 16488 16506 I Unity   : [showcase] gpu time — diag G1 at 2340x1080 over 240 frames — gpu mean 1.10 p50 1.10 p95 1.13 max 1.15 ms, unread 0 | arm xg, renderer painter, materials 1:KIND+LEAN:LINEAR
+         1704212016.368 16488 16506 I Unity   : [showcase] gpu time — diag G1 at 2340x1080 over 240 frames — gpu mean 1.10 p50 1.09 p95 1.13 max 1.15 ms, unread 0 | arm xg, renderer painter, materials 1:KIND+LEAN:LINEAR
+         1704212020.365 16488 16506 I Unity   : [showcase] gpu time — diag G1 at 2340x1080 over 240 frames — gpu mean 1.09 p50 1.09 p95 1.13 max 1.18 ms, unread 0 | arm xg, renderer painter, materials 1:KIND+LEAN:LINEAR
+         1704212020.679 16488 16506 I Unity   : [showcase] renderer: painter
+         1704212020.697 16488 16506 I Unity   : [showcase] drew diag G1: 1 instance(s), rung RawBuffer
+         1704212024.680 16488 16506 I Unity   : [showcase] gpu time — diag G1 at 2340x1080 over 240 frames — gpu mean 0.97 p50 0.97 p95 1.02 max 1.11 ms, unread 0 | arm k, renderer painter, materials 1:CONST:
+         1704212028.677 16488 16506 I Unity   : [showcase] gpu time — diag G1 at 2340x1080 over 240 frames — gpu mean 0.99 p50 0.99 p95 1.01 max 1.03 ms, unread 0 | arm k, renderer painter, materials 1:CONST:
+         1704212032.676 16488 16506 I Unity   : [showcase] gpu time — diag G1 at 2340x1080 over 240 frames — gpu mean 0.99 p50 0.99 p95 1.02 max 1.05 ms, unread 0 | arm k, renderer painter, materials 1:CONST:
+         1704212036.674 16488 16506 I Unity   : [showcase] gpu time — diag G1 at 2340x1080 over 240 frames — gpu mean 0.99 p50 0.99 p95 1.02 max 1.06 ms, unread 0 | arm k, renderer painter, materials 1:CONST:
+         1704212040.672 16488 16506 I Unity   : [showcase] gpu time — diag G1 at 2340x1080 over 240 frames — gpu mean 0.99 p50 0.99 p95 1.02 max 1.06 ms, unread 0 | arm k, renderer painter, materials 1:CONST:
+         1704212041.005 16488 16506 I Unity   : [showcase] renderer: painter
+         1704212041.021 16488 16506 I Unity   : [showcase] drew diag G1: 1 instance(s), rung RawBuffer
+         1704212045.004 16488 16506 I Unity   : [showcase] gpu time — diag G1 at 2340x1080 over 240 frames — gpu mean 0.97 p50 0.97 p95 1.02 max 1.05 ms, unread 0 | arm kx, renderer painter, materials 1:CONST+KIND+LEAN:LINEAR
+         1704212049.002 16488 16506 I Unity   : [showcase] gpu time — diag G1 at 2340x1080 over 240 frames — gpu mean 0.99 p50 0.99 p95 1.02 max 1.05 ms, unread 0 | arm kx, renderer painter, materials 1:CONST+KIND+LEAN:LINEAR
+         1704212053.000 16488 16506 I Unity   : [showcase] gpu time — diag G1 at 2340x1080 over 240 frames — gpu mean 0.98 p50 0.98 p95 1.02 max 1.04 ms, unread 0 | arm kx, renderer painter, materials 1:CONST+KIND+LEAN:LINEAR
+         1704212056.999 16488 16506 I Unity   : [showcase] gpu time — diag G1 at 2340x1080 over 240 frames — gpu mean 0.99 p50 0.99 p95 1.02 max 1.06 ms, unread 0 | arm kx, renderer painter, materials 1:CONST+KIND+LEAN:LINEAR
+         1704212060.997 16488 16506 I Unity   : [showcase] gpu time — diag G1 at 2340x1080 over 240 frames — gpu mean 0.99 p50 0.98 p95 1.02 max 1.06 ms, unread 0 | arm kx, renderer painter, materials 1:CONST+KIND+LEAN:LINEAR
+         1704212061.112 16488 16506 I Unity   : [showcase] renderer: painter
+         1704212061.130 16488 16506 I Unity   : [showcase] drew diag G1: 1 instance(s), rung RawBuffer
+         1704212065.096 16488 16506 I Unity   : [showcase] gpu time — diag G1 at 2340x1080 over 240 frames — gpu mean 0.97 p50 0.97 p95 1.01 max 1.03 ms, unread 0 | arm kg, renderer painter, materials 1:CONST+KIND+LEAN:LINEAR
+         1704212069.093 16488 16506 I Unity   : [showcase] gpu time — diag G1 at 2340x1080 over 240 frames — gpu mean 0.99 p50 0.99 p95 1.02 max 1.05 ms, unread 0 | arm kg, renderer painter, materials 1:CONST+KIND+LEAN:LINEAR
+         1704212073.091 16488 16506 I Unity   : [showcase] gpu time — diag G1 at 2340x1080 over 240 frames — gpu mean 0.99 p50 0.99 p95 1.03 max 1.04 ms, unread 0 | arm kg, renderer painter, materials 1:CONST+KIND+LEAN:LINEAR
+         1704212077.090 16488 16506 I Unity   : [showcase] gpu time — diag G1 at 2340x1080 over 240 frames — gpu mean 0.99 p50 0.99 p95 1.02 max 1.07 ms, unread 0 | arm kg, renderer painter, materials 1:CONST+KIND+LEAN:LINEAR
+         1704212081.088 16488 16506 I Unity   : [showcase] gpu time — diag G1 at 2340x1080 over 240 frames — gpu mean 0.99 p50 0.99 p95 1.02 max 1.06 ms, unread 0 | arm kg, renderer painter, materials 1:CONST+KIND+LEAN:LINEAR
+         1704212081.419 16488 16506 I Unity   : [showcase] renderer: canvas
+         1704212081.514 16488 16506 I Unity   : [showcase] drew diag G1: 2 element(s) through the canvas, 0 sprite(s), 0 isolated, 0 run(s) without text
+         1704212085.485 16488 16506 I Unity   : [showcase] gpu time — diag G1 at 2340x1080 over 240 frames — gpu mean 1.22 p50 1.06 p95 1.12 max 40.88 ms, unread 0 | arm canvas, renderer canvas, materials -
+         1704212089.484 16488 16506 I Unity   : [showcase] gpu time — diag G1 at 2340x1080 over 240 frames — gpu mean 1.08 p50 1.08 p95 1.12 max 1.14 ms, unread 0 | arm canvas, renderer canvas, materials -
+         1704212093.483 16488 16506 I Unity   : [showcase] gpu time — diag G1 at 2340x1080 over 240 frames — gpu mean 1.09 p50 1.08 p95 1.13 max 1.15 ms, unread 0 | arm canvas, renderer canvas, materials -
+         1704212097.481 16488 16506 I Unity   : [showcase] gpu time — diag G1 at 2340x1080 over 240 frames — gpu mean 1.08 p50 1.08 p95 1.12 max 1.16 ms, unread 0 | arm canvas, renderer canvas, materials -
+         1704212101.479 16488 16506 I Unity   : [showcase] gpu time — diag G1 at 2340x1080 over 240 frames — gpu mean 1.09 p50 1.09 p95 1.12 max 1.19 ms, unread 0 | arm canvas, renderer canvas, materials -
+         1704212101.844 16488 16506 I Unity   : [showcase] renderer: none
+         1704212101.848 16488 16506 I Unity   : [showcase] drew diag G1: the empty floor
+         1704212105.827 16488 16506 I Unity   : [showcase] gpu time — diag G1 at 2340x1080 over 240 frames — gpu mean 0.69 p50 0.67 p95 0.72 max 1.48 ms, unread 0 | arm none, renderer none, materials -
+         1704212109.826 16488 16506 I Unity   : [showcase] gpu time — diag G1 at 2340x1080 over 240 frames — gpu mean 0.69 p50 0.70 p95 0.71 max 0.74 ms, unread 0 | arm none, renderer none, materials -
+         1704212113.824 16488 16506 I Unity   : [showcase] gpu time — diag G1 at 2340x1080 over 240 frames — gpu mean 0.69 p50 0.70 p95 0.72 max 0.73 ms, unread 0 | arm none, renderer none, materials -
+         1704212117.822 16488 16506 I Unity   : [showcase] gpu time — diag G1 at 2340x1080 over 240 frames — gpu mean 0.69 p50 0.70 p95 0.72 max 0.75 ms, unread 0 | arm none, renderer none, materials -
+         1704212121.821 16488 16506 I Unity   : [showcase] gpu time — diag G1 at 2340x1080 over 240 frames — gpu mean 0.69 p50 0.70 p95 0.72 max 0.74 ms, unread 0 | arm none, renderer none, materials -

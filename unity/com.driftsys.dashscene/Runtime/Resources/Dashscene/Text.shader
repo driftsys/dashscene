@@ -9,10 +9,11 @@
 // painter draws its nodes with, and `PaintShaders.For` does not answer it
 // because no class selects it.
 //
-// **One material per atlas, not one per class.** A sheet is a texture and a
-// texture is a per-material binding, so a document naming two faces mints two
-// materials over this one shader, and the ordered pass draws each contiguous
-// run of glyphs on one sheet with one `DrawProcedural`.
+// **Three materials per atlas, and none per class.** A sheet is a texture and a
+// texture is a per-material binding, and each atlas has one for each clip state
+// (story #1504). So a document naming two faces mints six materials over this one
+// shader, and the ordered pass draws each contiguous
+// run of glyphs on one sheet and in one clip state with one `DrawProcedural`.
 //
 // It sits in `Runtime/Resources/Dashscene/` with the three class shaders and is
 // loaded the same way, for the reason issue #1313 measured: a player build
@@ -29,7 +30,7 @@
 //
 // **The order is document order, on the ordered pass** (story #1448). Text
 // takes that pass in every painter: one `DrawProcedural` per contiguous
-// same-material run, in instance order, with no sorting key, after URP's
+// run of glyphs with one material, in instance order, with no sorting key, after URP's
 // transparent queue — `docs/design/unity-csharp-host.md`, "Two draw paths".
 // Until that story the painter emitted one BatchRendererGroup command per
 // glyph and ordered them with sorting keys, which
@@ -80,7 +81,7 @@ Shader "Dashscene/Text"
         _DsCutoff("Coverage below which a fragment is discarded", Range(0, 1)) = 0.5
 
         // The sheet this material's runs sample. Set with
-        // `Material.SetTexture`, one material per atlas.
+        // `Material.SetTexture`, on every material of an atlas.
         //
         // **"black" and not "white" as the default.** An unbound sampler reads
         // the default, and a black sample resolves through `msdf_coverage` to
@@ -124,10 +125,14 @@ Shader "Dashscene/Text"
             #pragma multi_compile _ DOTS_INSTANCING_ON
             // Story #1449. LOCAL, so it takes no slot in Unity's
             // process-wide keyword budget: nothing here varies per
-            // anything but a material. Undefined, `DsClipCoverage`'s
-            // loop is compiled out; `BrgPainter.ApplyKindSet` enables it
-            // on a frame whose document reports a clip box.
-            #pragma multi_compile_local _ DS_HAS_CLIPS
+            // anything but a material. Story #1504: the clip code of a
+            // run, on ONE line because the names exclude each other. The
+            // empty choice has none, DS_ONE_CLIP_BOX has the code for
+            // exactly one clip box, which the vertex stage reads, and
+            // DS_HAS_CLIPS has the loop in `DsClipCoverage`.
+            // `DrawRouting.ClipStateOf` says which a glyph needs.
+            // DS_ONE_CLIP_BOX has an effect with DASHSCENE_PROCEDURAL alone.
+            #pragma multi_compile_local _ DS_ONE_CLIP_BOX DS_HAS_CLIPS
             // Story #1448. The variant the ordered pass draws with
             // `DrawProcedural`: no mesh, the corner from the vertex id, the
             // instance row from `_DsInstances`. LOCAL, like `DS_HAS_CLIPS`

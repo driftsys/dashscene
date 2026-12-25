@@ -1,0 +1,18 @@
+wide top     pixel  179 exact 0.320 picture 0.319..0.319 over 41 samples, contrast 188, rule exact, off by 0.0009
+wide bottom  pixel  274 exact 0.347 picture 0.346..0.346 over 41 samples, contrast 188, rule exact, off by 0.0009
+wide left    pixel  126 exact 0.333 picture 0.335..0.335 over 41 samples, contrast 188, rule exact, off by 0.0018
+wide right   pixel  613 exact 0.333 picture 0.335..0.335 over 41 samples, contrast 188, rule exact, off by 0.0018
+one  top     pixel  281 exact 0.987 picture 0.992..0.992 over 41 samples, contrast 132, rule exact, off by 0.0058
+one  bottom  pixel  375 exact 0.680 picture 0.682..0.682 over 41 samples, contrast 132, rule exact, off by 0.0018
+one  left    pixel  126 exact 0.333 picture 0.333..0.333 over 41 samples, contrast 132, rule exact, off by 0.0000
+one  right   pixel  286 exact 0.667 picture 0.667..0.667 over 41 samples, contrast 132, rule exact, off by 0.0000
+two  top     pixel  281 exact 0.987 picture 0.992..0.992 over 41 samples, contrast 132, rule exact, off by 0.0058
+two  bottom  pixel  307 exact 0.680 picture 0.682..0.682 over 41 samples, contrast 132, rule exact, off by 0.0018
+two  left    pixel  293 exact 0.667 picture 0.667..0.667 over 17 samples, contrast 132, rule exact, off by 0.0000
+two  right   pixel  373 exact 0.333 picture 0.333..0.333 over 17 samples, contrast 132, rule exact, off by 0.0000
+tall top     pixel  179 exact 0.320 picture 0.323..0.323 over 41 samples, contrast 158, rule exact, off by 0.0028
+tall bottom  pixel  375 exact 0.680 picture 0.684..0.684 over 41 samples, contrast 158, rule exact, off by 0.0035
+tall left    pixel   26 exact 0.333 picture 0.335..0.335 over 41 samples, contrast 158, rule exact, off by 0.0021
+tall right   pixel  119 exact 1.000 picture 1.000..1.000 over 41 samples, contrast 158, rule exact, off by 0.0000
+tall right   pixel  120 exact 0.000 picture 0.000..0.000 over 41 samples, contrast 158, rule exact, off by 0.0000
+17 edge pixels, 0 over 0.015 from the exact value, 0 failed

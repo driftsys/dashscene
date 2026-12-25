@@ -563,8 +563,7 @@ fn the_ordered_row_is_ds_instance_in_field_order() {
     );
 
     // **Each name reads its own field, whole** (story #1450). `DsVertex` reads
-    // the row through these five names, and `DsShade` the values it restores
-    // into them (`fragment_reads.rs`). The occlusion piece
+    // the row through these five names. The occlusion piece
     // word is `_DsShade.w`: a `#define` that names the wrong field, or rebuilds
     // `Shade` with a constant fourth lane, compiles and keeps every row width,
     // and every piece of an overlay rect would then draw as its whole box.
@@ -687,26 +686,92 @@ fn the_ordered_materials_and_only_those_take_the_procedural_variant() {
         "public BrgPainter(MaterialClass materialClass = MaterialClass.UnlitOverlay)",
     );
     let constructor = squeeze(&painter[s..=e]);
+    // **Each material is in the field before anything can throw**, so the
+    // constructor's `catch` destroys the ones it made. `DrawRouting` gives the
+    // program and the clip state of an index, and `CutRuns` the index of both.
     assert!(
         constructor.contains(
-            "if (PathFor(materialClass) == DrawPath.Ordered) { EnableProcedural(_material); }"
+            "try { _classMaterials = new Material[DrawRouting.ClassMaterials(materialClass)]; \
+             for (var i = 0; i < _classMaterials.Length; i++) { \
+             _classMaterials[i] = new Material(shader) { hideFlags = HideFlags.HideAndDontSave }; \
+             if (PathFor(materialClass) == DrawPath.Ordered) { \
+             EnableProcedural(_classMaterials[i]); \
+             EnableProgram(_classMaterials[i], DrawRouting.ProgramAt(i)); \
+             SetClipState(_classMaterials[i], DrawRouting.ClassClipAt(i)); } }"
         ),
-        "{PAINTER}'s constructor no longer enables the procedural variant on \
-         the class material of an ordered class, and on that class alone."
+        "{PAINTER}'s constructor no longer makes one class material per program \
+         and clip state, with the procedural variant and the keywords of both on \
+         each one of an ordered class, and on that class alone."
+    );
+    assert!(
+        constructor.contains("catch { ReleaseUnityObjects(); throw; }"),
+        "{PAINTER}'s constructor no longer releases what it made when it throws."
+    );
+    // The refusal is a throw here too. Without the keyword the material would
+    // draw with the general program, and report nothing.
+    let program = squeezed_body(
+        &painter,
+        "private static void EnableProgram(Material material, OrderedProgram program)",
+    );
+    let refused = "{ var name = KindSetKeywords.ProgramKeyword(program); if (name == null) { \
+                   return; } if (!Declares(material, name, out var keyword)) { throw new \
+                   DashscenePainterException(";
+    assert!(
+        program.starts_with(refused) && program.ends_with("material.SetKeyword(keyword, true); }"),
+        "{PAINTER}'s EnableProgram no longer sets the keyword that \
+         `KindSetKeywords.ProgramKeyword` names, after a refusal that throws."
     );
     assert!(
         constructor.contains(
-            "if (PathFor(materialClass) == DrawPath.Brg) { _materialId = _brg.RegisterMaterial(_material); }"
+            "if (PathFor(materialClass) == DrawPath.Brg) { _materialId = _brg.RegisterMaterial(_classMaterials[0]); }"
         ),
-        "{PAINTER}'s constructor registers the class material with the group \
+        "{PAINTER}'s constructor registers a class material with the group \
          on a class that does not draw through it."
+    );
+
+    // Without its clip code a run that a clip box cuts would draw outside it, so
+    // a shader that lacks one of the two keywords is refused as well. The two are
+    // set together, so no material keeps the keyword of another state.
+    let clip = squeezed_body(
+        &painter,
+        "private static void SetClipState(Material material, OrderedClip clip)",
+    );
+    let refused = "{ foreach (OrderedClip state in Enum.GetValues(typeof(OrderedClip))) { \
+                   var name = KindSetKeywords.ClipKeyword(state); if (name == null) { continue; } \
+                   if (!Declares(material, name, out var keyword)) { throw new \
+                   DashscenePainterException(";
+    assert!(
+        clip.starts_with(refused)
+            && clip.ends_with("material.SetKeyword(keyword, state == clip); } }"),
+        "{PAINTER}'s SetClipState no longer sets each clip keyword from the \
+         material's clip state, after a refusal that throws."
     );
 
     let set_atlases = squeezed_body(&painter, "public void SetAtlases(TextAtlasSet atlases)");
     assert!(
-        set_atlases.contains("EnableProcedural(materials[i]);"),
-        "{PAINTER}'s SetAtlases no longer enables the procedural variant on \
-         every text material."
+        set_atlases.contains(
+            "for (var i = 0; i < materials.Length; i++) { \
+             materials[i] = new Material(shader) { hideFlags = HideFlags.HideAndDontSave }; \
+             materials[i].SetTexture(AtlasId, textures[DrawRouting.AtlasAt(i)]); \
+             EnableProcedural(materials[i]); \
+             SetClipState(materials[i], DrawRouting.TextClipAt(i)); }"
+        ) && set_atlases
+            .contains("var materials = new Material[DrawRouting.TextMaterials(atlases.Count)];"),
+        "{PAINTER}'s SetAtlases no longer makes one text material per atlas and \
+         clip state, with its atlas's sheet, the procedural variant and the clip \
+         keyword of its state."
+    );
+    // `HideAndDontSave` keeps each one until something destroys it, and the
+    // painter's fields do not have them yet.
+    assert!(
+        set_atlases.contains(
+            "catch { foreach (var material in materials) { if (material != null) { \
+             UnityEngine.Object.DestroyImmediate(material); } } \
+             foreach (var texture in textures) { if (texture != null) { \
+             UnityEngine.Object.DestroyImmediate(texture); } } throw; }"
+        ),
+        "{PAINTER}'s SetAtlases no longer destroys the materials and the sheets it \
+         made when it throws."
     );
     assert!(
         !painter.contains("RegisterMaterial(materials[i])"),

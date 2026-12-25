@@ -1,0 +1,85 @@
+== bound0 render rc=0
+unity-render: kind set — 8 class material(s) compared, 0 disagreeing
+unity-render: control: ink at 0 of 39 sampled centres
+unity-render: overlay: ink at 39 of 39 sampled centres, smallest distance from the clear colour 0.514 (epsilon 0.016)
+unity-render: overlay: 3 of 3 stroke row(s) and 1 linear gradient(s) probed
+unity-render: overlay: 1 ordered run(s) — general 1, solid 0, gradient 0, stroke 0; 1 with the clip loop; 0 with a material of another program or clip state
+unity-render: cutout at 0.5: ink at 39 of 39 centres, 0 of 0 outside-the-corner probes, smallest distance from the clear colour 0.655 (epsilon 0.016)
+unity-render: cutout at 2: ink at 0 of 39 centres, 0 of 0 outside-the-corner probes
+unity-render: kind set — 12 material(s) compared, 0 disagreeing
+unity-render: PASS
+== bound0 demo rc=0
+unity-demo: PASS — every entry within the 0.28 band
+9 pictures compared, 0 failed, limits 0 pixels and 0 levels
+compare render rc=0
+7 pictures compared, 0 failed, limits 0 pixels and 0 levels
+compare compare rc=0
+SCRATCH-RUNS class=UnlitOverlay doc=Loop runs=1 instances=42 none=41 loop=1 name-a-clip=18 : General/Loopx42
+SCRATCH-RUNS class=LitCutout doc=Loop runs=0 instances=42 none=0 loop=0 name-a-clip=0 :
+SCRATCH-RUNS class=UnlitOverlay doc=Loop runs=1 instances=42 none=41 loop=1 name-a-clip=18 : General/Loopx42
+SCRATCH-RUNS class=UnlitOverlay doc=Loop runs=5 instances=27 none=27 loop=0 name-a-clip=20 : General/Loopx8 atlas0/General/Loopx12 General/Loopx4 atlas1/General/Loopx2 General/Loopx1
+SCRATCH-RUNS class=UnlitOverlay doc=Loop runs=4 instances=58 none=54 loop=4 name-a-clip=4 : General/Loopx3 atlas1/General/Loopx9 atlas0/General/Loopx20 General/Loopx26
+SCRATCH-RUNS class=UnlitOverlay doc=Loop runs=11 instances=393 none=382 loop=11 name-a-clip=57 : General/Loopx10 atlas1/General/Loopx9 atlas0/General/Loopx59 General/Loopx1 atlas2/General/Loopx30 General/Loopx5 atlas1/General/Loopx5 atlas0/General/Loopx215 General/Loopx1 atlas0/General/Loopx57 General/Loopx1
+SCRATCH-RUNS class=UnlitOverlay doc=None runs=1 instances=93 none=93 loop=0 name-a-clip=0 : General/Nonex93
+SCRATCH-RUNS class=UnlitOverlay doc=Loop runs=1 instances=42 none=41 loop=1 name-a-clip=18 : General/Loopx42
+SCRATCH-RUNS class=UnlitOverlay doc=Loop runs=1 instances=4 none=4 loop=0 name-a-clip=0 : General/Loopx4
+SCRATCH-RUNS class=UnlitOverlay doc=None runs=1 instances=3 none=3 loop=0 name-a-clip=0 : General/Nonex3
+SCRATCH-RUNS class=UnlitOverlay doc=Loop runs=2 instances=22 none=22 loop=0 name-a-clip=18 : General/Loopx9 atlas0/General/Loopx13
+restored
+== loop render rc=0
+unity-render: kind set — 8 class material(s) compared, 0 disagreeing
+unity-render: control: ink at 0 of 39 sampled centres
+unity-render: overlay: ink at 39 of 39 sampled centres, smallest distance from the clear colour 0.514 (epsilon 0.016)
+unity-render: overlay: 3 of 3 stroke row(s) and 1 linear gradient(s) probed
+unity-render: overlay: 9 ordered run(s) — general 0, solid 5, gradient 1, stroke 3; 9 with the clip loop; 0 with a material of another program or clip state
+unity-render: cutout at 0.5: ink at 39 of 39 centres, 0 of 0 outside-the-corner probes, smallest distance from the clear colour 0.655 (epsilon 0.016)
+unity-render: cutout at 2: ink at 0 of 39 centres, 0 of 0 outside-the-corner probes
+unity-render: kind set — 12 material(s) compared, 0 disagreeing
+unity-render: PASS
+== loop demo rc=0
+unity-demo: PASS — every entry within the 0.28 band
+9 pictures compared, 0 failed, limits 0 pixels and 0 levels
+compare render rc=0
+7 pictures compared, 0 failed, limits 0 pixels and 0 levels
+compare compare rc=0
+SCRATCH-RUNS class=UnlitOverlay doc=Loop runs=9 instances=42 none=0 loop=42 name-a-clip=18 : Solid/Loopx25 Gradient/Loopx4 Solid/Loopx1 Stroke/Loopx1 Solid/Loopx1 Stroke/Loopx1 Solid/Loopx1 Stroke/Loo
+SCRATCH-RUNS class=LitCutout doc=Loop runs=0 instances=42 none=0 loop=0 name-a-clip=0 :
+SCRATCH-RUNS class=UnlitOverlay doc=Loop runs=9 instances=42 none=0 loop=42 name-a-clip=18 : Solid/Loopx25 Gradient/Loopx4 Solid/Loopx1 Stroke/Loopx1 Solid/Loopx1 Stroke/Loopx1 Solid/Loopx1 Stroke/Loo
+SCRATCH-RUNS class=UnlitOverlay doc=Loop runs=5 instances=27 none=0 loop=27 name-a-clip=20 : Solid/Loopx8 atlas0/General/Loopx12 Solid/Loopx4 atlas1/General/Loopx2 Solid/Loopx1
+SCRATCH-RUNS class=UnlitOverlay doc=Loop runs=18 instances=58 none=0 loop=58 name-a-clip=4 : Gradient/Loopx2 Stroke/Loopx1 atlas1/General/Loopx9 atlas0/General/Loopx20 Solid/Loopx1 Stroke/Loopx1 Gradi
+SCRATCH-RUNS class=UnlitOverlay doc=Loop runs=11 instances=393 none=0 loop=393 name-a-clip=57 : Solid/Loopx10 atlas1/General/Loopx9 atlas0/General/Loopx59 Solid/Loopx1 atlas2/General/Loopx30 Solid/Loo
+SCRATCH-RUNS class=UnlitOverlay doc=None runs=3 instances=93 none=0 loop=93 name-a-clip=0 : Solid/Loopx89 Stroke/Loopx1 Solid/Loopx3
+SCRATCH-RUNS class=UnlitOverlay doc=Loop runs=9 instances=42 none=0 loop=42 name-a-clip=18 : Solid/Loopx25 Gradient/Loopx4 Solid/Loopx1 Stroke/Loopx1 Solid/Loopx1 Stroke/Loopx1 Solid/Loopx1 Stroke/Loo
+SCRATCH-RUNS class=UnlitOverlay doc=Loop runs=1 instances=4 none=0 loop=4 name-a-clip=0 : Solid/Loopx4
+SCRATCH-RUNS class=UnlitOverlay doc=None runs=1 instances=3 none=0 loop=3 name-a-clip=0 : Solid/Loopx3
+SCRATCH-RUNS class=UnlitOverlay doc=Loop runs=2 instances=22 none=0 loop=22 name-a-clip=18 : Solid/Loopx9 atlas0/General/Loopx13
+restored
+== radius demo rc=0
+unity-demo: PASS — every entry within the 0.28 band
+9 pictures compared, 0 failed, limits 0 pixels and 0 levels
+compare render rc=0
+7 pictures compared, 0 failed, limits 0 pixels and 0 levels
+compare compare rc=0
+restored
+== text-document render rc=1
+unity-render: kind set — 8 class material(s) compared, 0 disagreeing
+unity-render: control: ink at 0 of 39 sampled centres
+unity-render: overlay: ink at 39 of 39 sampled centres, smallest distance from the clear colour 0.514 (epsilon 0.016)
+unity-render: overlay: 3 of 3 stroke row(s) and 1 linear gradient(s) probed
+unity-render: overlay: 10 ordered run(s) — general 0, solid 6, gradient 1, stroke 3; 1 with the clip loop; 0 with a material of another program or clip state
+unity-render: cutout at 0.5: ink at 39 of 39 centres, 0 of 0 outside-the-corner probes, smallest distance from the clear colour 0.655 (epsilon 0.016)
+unity-render: cutout at 2: ink at 0 of 39 centres, 0 of 0 outside-the-corner probes
+unity-render: kind set — 12 material(s) compared, 2 disagreeing
+unity-render: FAILURE: 2 of 12 materials do not carry the keywords of their own program, of their clip state and of the document's kind set. Unity selects a variant per material, so a text material without the clip keyword of its state draws clipped glyphs outside their clip, and a class material without the keyword of its kind 
+unity-render: FAIL with 1 problem(s)
+unity-render: FAILED (player exit 1).
+== two-strokes-dropped render rc=1
+unity-render: kind set — 8 class material(s) compared, 0 disagreeing
+unity-render: control: ink at 0 of 39 sampled centres
+unity-render: overlay: ink at 39 of 39 sampled centres, smallest distance from the clear colour 0.514 (epsilon 0.016)
+unity-render: overlay: 1 of 3 stroke row(s) and 1 linear gradient(s) probed
+unity-render: FAILURE: 1 of the 3 row(s) of the document's stroke table have a probe. R-E22 says that each stroke of this document is held to the tolerance.
+unity-render: overlay: 10 ordered run(s) — general 0, solid 6, gradient 1, stroke 3; 1 with the clip loop; 0 with a material of another program or clip state
+unity-render: FAIL with 1 problem(s)
+unity-render: FAILED (player exit 1).
+restored

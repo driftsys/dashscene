@@ -1,0 +1,41 @@
+=== corner test: right half removed
+  FAIL  the clip test keeps an instance clear of the squares of all four rounded corners: a quad in the top right corner square is drawn without the clip loop
+ffi-check: 1 of 102 checks failed
+=== corner test: bottom half removed
+  FAIL  the clip test keeps an instance clear of the squares of all four rounded corners: a quad in the bottom right corner square is drawn without the clip loop
+ffi-check: 1 of 102 checks failed
+=== corner test: left half removed
+  FAIL  an instance that a clip box may cut takes the clip loop: a quad in the corner square, radius 1 of 4 is drawn without the clip loop
+  FAIL  the clip test keeps an instance clear of the squares of all four rounded corners: a quad in the top left corner square is drawn without the clip loop
+ffi-check: 2 of 102 checks failed
+=== corner test: top half removed
+  FAIL  an instance that a clip box may cut takes the clip loop: a quad in the corner square, radius 1 of 4 is drawn without the clip loop
+  FAIL  the clip test keeps an instance clear of the squares of all four rounded corners: a quad in the top left corner square is drawn without the clip loop
+ffi-check: 2 of 102 checks failed
+=== corner test: right and bottom halves removed
+  FAIL  the clip test keeps an instance clear of the squares of all four rounded corners: a quad in the top right corner square is drawn without the clip loop
+ffi-check: 1 of 102 checks failed
+=== corner test: ungrown edges on the x axis
+  FAIL  the clip test keeps an instance clear of the squares of all four rounded corners: a quad one step past the left limit of the squares is drawn without the clip loop
+ffi-check: 1 of 102 checks failed
+=== corner test: ungrown edges on the y axis
+  FAIL  the clip test keeps an instance clear of the squares of all four rounded corners: a quad one step past the top limit of the squares is drawn without the clip loop
+ffi-check: 1 of 102 checks failed
+=== corner test: ungrown right edge only
+  FAIL  the clip test keeps an instance clear of the squares of all four rounded corners: a quad one step past the right limit of the squares is drawn without the clip loop
+ffi-check: 1 of 102 checks failed
+=== corner test: ungrown bottom edge only
+  FAIL  the clip test keeps an instance clear of the squares of all four rounded corners: a quad one step past the bottom limit of the squares is drawn without the clip loop
+ffi-check: 1 of 102 checks failed
+=== edge width: zero allowed
+  FAIL  a clipped instance takes the clip loop when the edge width is not above zero: an instance well inside its box, with an edge width of 0 is drawn without the clip loop
+ffi-check: 1 of 102 checks failed
+=== edge width: below zero allowed
+  FAIL  a clipped instance takes the clip loop when the edge width is not above zero: an instance well inside its box, with an edge width below 0 is drawn without the clip loop
+ffi-check: 1 of 102 checks failed
+=== edge width: a NaN allowed
+ffi-check: 102 checks passed
+ffi-check: 108 checks passed
+=== edge width: smallest positive refused
+  FAIL  a clipped instance takes the clip loop when the edge width is not above zero: an instance well inside its box, with the smallest edge width takes the clip loop, and no clip box cuts it
+ffi-check: 1 of 102 checks failed

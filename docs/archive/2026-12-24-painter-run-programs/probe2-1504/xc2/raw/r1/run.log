@@ -1,0 +1,30 @@
+== launch a hash 355b30c1aec9 22:08:49 temp temperature: 195 rot 1 Physical size: 1080x2340
+1|scene typography|a|3.015|3.010|3.020|4|unread 0/960|11::LOOP|p50 3.01 3.02 3.01 3.02|scene typography: 393 instance(s), rung RawBuffer
+1|scene typography|e|2.397|2.340|2.430|4|unread 0/960|11:KIND:LOOP+SOLID+TEXT|p50 2.43 2.42 2.29 2.41|scene typography: 393 instance(s), rung RawBuffer
+1|scene typography|de|2.322|2.320|2.330|4|unread 0/960|11:KIND+LEAN:LOOP+SOLID+TEXT|p50 2.32 2.32 2.32 2.32|scene typography: 393 instance(s), rung RawBuffer
+1|scene typography|ec|2.612|2.610|2.620|4|unread 15/960|12:KIND:CLIP1+NOCLIP+SOLID+TEXT|p50 2.61 2.61 2.61 2.61|scene typography: 393 instance(s), rung RawBuffer
+1|scene typography|xc|1.575|1.570|1.580|4|unread 0/960|12:KIND+LEAN:CLIP1+NOCLIP+SOLID+TEXT|p50 1.57 1.57 1.57 1.57|scene typography: 393 instance(s), rung RawBuffer
+1|scene typography|xc2|1.600|1.590|1.610|4|unread 27/960|12:KIND+LEAN:LOOP+NOCLIP+SOLID+TEXT|p50 1.61 1.60 1.59 1.60|scene typography: 393 instance(s), rung RawBuffer
+1|scene typography|canvas|1.620|1.620|1.620|4|unread 0/960|-|p50 1.62 1.62 1.62 1.62|scene typography: 16 element(s) through the canvas, 3 sprite
+1|scene typography|none|0.692|0.690|0.700|4|unread 0/960|-|p50 0.70 0.70 0.70 0.70|scene typography: the empty floor
+== done 22:11:41 temperature: 197
+== launch a hash 355b30c1aec9 22:11:54 temp temperature: 197 rot 1 Physical size: 1080x2340
+1|scene surfaces|a|6.888|6.790|6.920|4|unread 0/960|4::LOOP|p50 6.91 6.92 6.76 6.92|scene surfaces: 88 instance(s), rung RawBuffer, refused shad
+1|scene surfaces|e|4.945|4.940|4.950|4|unread 0/960|18:KIND:GRADIENT+LOOP+SOLID+STROKE+TEXT|p50 4.94 4.95 4.95 4.94|scene surfaces: 88 instance(s), rung RawBuffer, refused shad
+1|scene surfaces|de|4.293|4.290|4.300|4|unread 0/960|18:KIND+LEAN:GRADIENT+LOOP+SOLID+STROKE+TEXT|p50 4.30 4.30 4.29 4.30|scene surfaces: 88 instance(s), rung RawBuffer, refused shad
+1|scene surfaces|ec|4.870|4.870|4.870|4|unread 0/960|18:KIND:CLIP1+GRADIENT+NOCLIP+SOLID+STROKE+TEXT|p50 4.87 4.87 4.87 4.87|scene surfaces: 88 instance(s), rung RawBuffer, refused shad
+1|scene surfaces|xc|3.130|3.130|3.130|4|unread 0/960|18:KIND+LEAN:CLIP1+GRADIENT+NOCLIP+SOLID+STROKE+TEXT|p50 3.13 3.13 3.13 3.13|scene surfaces: 88 instance(s), rung RawBuffer, refused shad
+1|scene surfaces|xc2|3.360|3.360|3.360|4|unread 25/960|18:KIND+LEAN:GRADIENT+LOOP+NOCLIP+SOLID+STROKE+TEXT|p50 3.35 3.35 3.35 3.36|scene surfaces: 88 instance(s), rung RawBuffer, refused shad
+1|scene surfaces|canvas|2.195|2.190|2.200|4|unread 0/960|-|p50 2.19 2.20 2.20 2.19|scene surfaces: 33 element(s) through the canvas, 12 sprite(
+1|scene surfaces|none|0.690|0.690|0.690|4|unread 0/960|-|p50 0.69 0.69 0.70 0.69|scene surfaces: the empty floor
+== done 22:14:45 temperature: 202
+== launch a hash 355b30c1aec9 22:14:59 temp temperature: 202 rot 1 Physical size: 1080x2340
+1|scene layout|a|3.730|3.730|3.730|4|unread 0/960|1::NOCLIP|p50 3.72 3.73 3.73 3.72|scene layout: 91 instance(s), rung RawBuffer
+1|scene layout|e|3.118|3.110|3.120|4|unread 0/960|3:KIND:NOCLIP+SOLID+STROKE|p50 3.11 3.12 3.11 3.11|scene layout: 91 instance(s), rung RawBuffer
+1|scene layout|de|1.498|1.490|1.500|4|unread 0/960|3:KIND+LEAN:NOCLIP+SOLID+STROKE|p50 1.50 1.50 1.49 1.49|scene layout: 91 instance(s), rung RawBuffer
+1|scene layout|ec|3.112|3.110|3.120|4|unread 9/960|3:KIND:NOCLIP+SOLID+STROKE|p50 3.11 3.12 3.11 3.11|scene layout: 91 instance(s), rung RawBuffer
+1|scene layout|xc|1.520|1.520|1.520|4|unread 4/960|3:KIND+LEAN:NOCLIP+SOLID+STROKE|p50 1.51 1.51 1.51 1.52|scene layout: 91 instance(s), rung RawBuffer
+1|scene layout|xc2|1.518|1.510|1.520|4|unread 4/960|3:KIND+LEAN:NOCLIP+SOLID+STROKE|p50 1.52 1.52 1.51 1.51|scene layout: 91 instance(s), rung RawBuffer
+1|scene layout|canvas|2.147|2.100|2.170|4|unread 4/960|-|p50 2.17 2.17 2.06 2.17|scene layout: 30 element(s) through the canvas, 5 sprite(s),
+1|scene layout|none|0.690|0.690|0.690|4|unread 1/960|-|p50 0.68 0.70 0.69 0.68|scene layout: the empty floor
+== done 22:17:52 temperature: 203

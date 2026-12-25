@@ -1,0 +1,55 @@
+CPU REFUSED r1-clip-product scene surfaces: cpu 7.85: the layer has 1371 presented frames of 1503 composed
+CPU REFUSED r1-clip-product diag S1: cpu 7.03: the layer has 1439 presented frames of 1506 composed
+CPU REFUSED r2-clip-product diag G1: cpu 6.99: the layer has 1442 presented frames of 1509 composed
+CPU REFUSED r2-clip-oneloop diag RR1: cpu 7.16: the layer has 1439 presented frames of 1495 composed
+CPU REFUSED r2-clip-oneloop diag A6: cpu 7.17: the layer has 1439 presented frames of 1506 composed
+CPU REFUSED r1-clip-noneloop diag A6: cpu 7.21: the layer has 1442 presented frames of 1508 composed
+CPU REFUSED r2-clip-noneloop diag S1: cpu 7.03: the layer has 1440 presented frames of 1507 composed
+gpu scene surfaces   clip-product   2.700 (2.710 / 2.690; spread 0.020; 2 r)  minus product +0.000
+gpu scene surfaces   clip-oneloop   2.859 (2.860 / 2.858; spread 0.002; 2 r)  minus product +0.159
+gpu scene surfaces   clip-noneloop  3.196 (3.198 / 3.194; spread 0.004; 2 r)  minus product +0.496
+gpu scene typography clip-product   1.764 (1.768 / 1.760; spread 0.008; 2 r)  minus product +0.000
+gpu scene typography clip-oneloop   1.749 (1.738 / 1.760; spread 0.022; 2 r)  minus product -0.015
+gpu scene typography clip-noneloop  2.084 (2.084 / 2.084; spread 0.000; 2 r)  minus product +0.320
+gpu scene layout     clip-product   1.654 (1.660 / 1.648; spread 0.012; 2 r)  minus product +0.000
+gpu scene layout     clip-oneloop   1.647 (1.648 / 1.646; spread 0.002; 2 r)  minus product -0.007
+gpu scene layout     clip-noneloop  1.889 (1.896 / 1.882; spread 0.014; 2 r)  minus product +0.235
+gpu diag S1          clip-product   1.050 (1.050 / 1.050; spread 0.000; 2 r)  minus product +0.000
+gpu diag S1          clip-oneloop   1.050 (1.050 / 1.050; spread 0.000; 2 r)  minus product +0.000
+gpu diag S1          clip-noneloop  1.144 (1.138 / 1.150; spread 0.012; 2 r)  minus product +0.094
+gpu diag RR1         clip-product   1.050 (1.050 / 1.050; spread 0.000; 2 r)  minus product +0.000
+gpu diag RR1         clip-oneloop   1.049 (1.050 / 1.048; spread 0.002; 2 r)  minus product -0.001
+gpu diag RR1         clip-noneloop  1.159 (1.162 / 1.156; spread 0.006; 2 r)  minus product +0.109
+gpu diag G1          clip-product   1.244 (1.248 / 1.240; spread 0.008; 2 r)  minus product +0.000
+gpu diag G1          clip-oneloop   1.231 (1.240 / 1.222; spread 0.018; 2 r)  minus product -0.013
+gpu diag G1          clip-noneloop  1.435 (1.440 / 1.430; spread 0.010; 2 r)  minus product +0.191
+gpu diag A6          clip-product   2.996 (3.004 / 2.988; spread 0.016; 2 r)  minus product +0.000
+gpu diag A6          clip-oneloop   3.007 (3.006 / 3.008; spread 0.002; 2 r)  minus product +0.011
+gpu diag A6          clip-noneloop  3.605 (3.608 / 3.602; spread 0.006; 2 r)  minus product +0.609
+gpu diag K400        clip-product   0.784 (0.786 / 0.782; spread 0.004; 2 r)  minus product +0.000
+gpu diag K400        clip-oneloop   0.771 (0.762 / 0.780; spread 0.018; 2 r)  minus product -0.013
+gpu diag K400        clip-noneloop  0.789 (0.796 / 0.782; spread 0.014; 2 r)  minus product +0.005
+cpu scene surfaces   clip-product   7.12 (7.12; spread 0.00; 1 r)  minus product +0.00
+cpu scene surfaces   clip-oneloop   7.22 (7.19 / 7.25; spread 0.06; 2 r)  minus product +0.10
+cpu scene surfaces   clip-noneloop  7.21 (7.21 / 7.20; spread 0.01; 2 r)  minus product +0.08
+cpu scene typography clip-product   6.96 (6.94 / 6.99; spread 0.05; 2 r)  minus product +0.00
+cpu scene typography clip-oneloop   7.12 (7.03 / 7.22; spread 0.19; 2 r)  minus product +0.16
+cpu scene typography clip-noneloop  7.03 (7.00 / 7.05; spread 0.05; 2 r)  minus product +0.06
+cpu scene layout     clip-product   6.79 (6.80 / 6.79; spread 0.01; 2 r)  minus product +0.00
+cpu scene layout     clip-oneloop   6.90 (6.84 / 6.97; spread 0.13; 2 r)  minus product +0.11
+cpu scene layout     clip-noneloop  6.79 (6.79 / 6.78; spread 0.01; 2 r)  minus product -0.01
+cpu diag S1          clip-product   6.79 (6.79; spread 0.00; 1 r)  minus product +0.00
+cpu diag S1          clip-oneloop   6.84 (6.80 / 6.89; spread 0.09; 2 r)  minus product +0.05
+cpu diag S1          clip-noneloop  6.80 (6.80; spread 0.00; 1 r)  minus product +0.01
+cpu diag RR1         clip-product   6.76 (6.75 / 6.77; spread 0.02; 2 r)  minus product +0.00
+cpu diag RR1         clip-oneloop   6.74 (6.74; spread 0.00; 1 r)  minus product -0.02
+cpu diag RR1         clip-noneloop  6.75 (6.76 / 6.74; spread 0.02; 2 r)  minus product -0.01
+cpu diag G1          clip-product   6.73 (6.73; spread 0.00; 1 r)  minus product +0.00
+cpu diag G1          clip-oneloop   6.78 (6.71 / 6.84; spread 0.13; 2 r)  minus product +0.04
+cpu diag G1          clip-noneloop  6.69 (6.71 / 6.67; spread 0.04; 2 r)  minus product -0.04
+cpu diag A6          clip-product   6.69 (6.65 / 6.73; spread 0.08; 2 r)  minus product +0.00
+cpu diag A6          clip-oneloop   6.76 (6.76; spread 0.00; 1 r)  minus product +0.07
+cpu diag A6          clip-noneloop  6.77 (6.77; spread 0.00; 1 r)  minus product +0.08
+cpu diag K400        clip-product   6.72 (6.68 / 6.76; spread 0.08; 2 r)  minus product +0.00
+cpu diag K400        clip-oneloop   6.77 (6.67 / 6.86; spread 0.19; 2 r)  minus product +0.05
+cpu diag K400        clip-noneloop  6.85 (6.90 / 6.80; spread 0.10; 2 r)  minus product +0.13

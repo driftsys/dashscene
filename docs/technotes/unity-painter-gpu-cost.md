@@ -1,7 +1,7 @@
 # Technote — where the Unity painter's GPU time goes
 
-    status   informative. Measured 2026-12-23 on one device, with a probe of
-             2026-12-24 on the same one. The shader changed after both, in story
+    status   informative. Measured 2026-12-23 on one device, with two probes of
+             2026-12-24 on the same one. The shader changed after them, in story
              #1504, so the rates here are not the current ones. Nothing depends on
              this note: the criterion, the verdicts and the rulings are in
              docs/decisions/the-unity-painter-is-measured-against-a-faithful-canvas.md,
@@ -116,7 +116,7 @@ What stands is the fragment shader's own work: 87 % of a solid pixel, 92 % of a
 gradient pixel, and 90 %, 88 % and 87 % of the measured excess over the floor on
 `surfaces`, `typography` and `layout`.
 
-## What the probe of 2026-12-24 settled
+## What the first probe of 2026-12-24 settled
 
 The session above ended with a suspect: `DsShade` in
 `unity/com.driftsys.dashscene/Runtime/Shaders/DashsceneInstance.hlsl` loaded the
@@ -150,27 +150,67 @@ shaded megapixel above the floor:
   same values from interpolants, no coverage" at 0.26 on a solid, computes no
   coverage.
 
-The painter passes the rows flat since story #1504, and the readings of that
-change are in `docs/design/android-toolchain.md`, "The vertex-stage reads, an
-interim reading (2026-12-24)". The two painter arms after that row are not
-shipped. They are the next step of that story: per-corner arithmetic, which R-T5
-requires in the WGSL source, and one fragment program per kind of paint.
+The first step of story #1504 passed the rows flat, and its readings are in
+`docs/design/android-toolchain.md`, "The vertex-stage reads, an interim reading
+(2026-12-24)". The two painter arms after that row are shipped too, by a later
+step: per-corner arithmetic, by parts of the WGSL source as R-T5 requires, and
+one program per kind of paint (`docs/design/unity-csharp-host.md`, "Two draw
+paths"). A run that no clip box cuts also draws without clip code, and one whose
+instances name one clip box each reads the box in the vertex stage. The reading
+of the shipped form is in `docs/design/android-toolchain.md`, "The run programs,
+an interim reading (2026-12-25)".
+
+## What the second probe of 2026-12-24 settled
+
+It was taken on the shader of that first step, with its arms alternated inside
+one launch and one launch per entry. Raw, with every arm:
+`docs/archive/2026-12-24-painter-run-programs/probe2-1504/`. GPU frame time at
+rest, in milliseconds, mean of two rounds:
+
+| arm                                                 | `surfaces` | `typography` | `layout` |
+| --------------------------------------------------- | ---------: | -----------: | -------: |
+| the shader after the first step                     |      6.915 |        3.006 |    3.732 |
+| per-corner arithmetic in the vertex stage           |      4.179 |        2.361 |    2.127 |
+| one program per kind of paint                       |      4.963 |        2.431 |    3.120 |
+| both                                                |      4.311 |        2.324 |    1.515 |
+| both, and the clip code chosen per run              |      3.123 |        1.567 |    1.504 |
+| that, and the added programs and strokes of step 2b |      2.111 |        1.590 |    1.507 |
+| the Canvas                                          |      2.192 |        1.611 |    2.166 |
+
+- **Clip code was most of what the first two changes leave** on `surfaces` and
+  `typography`. One clipped instance put the clip loop in every program of the
+  document, and 4 of 88 instances of `surfaces` and one of 375 glyphs of
+  `typography` are cut by a clip.
+- **A clip state for one box is worth its program on `surfaces`.** Drawing those
+  4 instances with the loop cost 0.220 ms more there, and nothing measurable on
+  `typography` (`xc2/` in the same directory).
+- **Refuted: that the two full-precision texture declarations cost time on that
+  shader.** Plain `TEXTURE2D` was slower on every entry, by 0.035 to 0.329 ms.
+- **The effects do not add up.** Both changes together are slower than the
+  per-corner arithmetic alone on `surfaces`, by 0.132 ms, and choosing the clip
+  code per run made the kind programs without the per-corner arithmetic slower
+  on `typography`, by 0.179 ms. Neither is explained by a measurement, so a
+  change has to be measured as a whole.
+
+The last painter arm is not shipped. It has a program per gradient type and for
+square solids, and draws a stroke without its empty middle. Step 2b of story
+#1504 is to build it.
 
 ## What is inference
 
 - **Why code that does not run costs time.** Compiling the solid path alone
   takes a solid from 0.60 to 0.29 ms/Mpx with the same picture. A larger
   register footprint is the usual explanation; no register count was read.
-- **Why the two full-precision texture declarations cost time on the three
-  scenes** (0.06 to 0.29 ms, interim) **and save it on `RR1`, `G1` and `A6`.**
-  The same explanation is the likely one, with the same gap.
+- **Why the two full-precision texture declarations, added to the shader of
+  before story #1504, cost time on the three scenes** (0.06 to 0.29 ms, interim)
+  **and save it on `RR1`, `G1` and `A6`.** The same explanation is the likely
+  one, with the same gap.
 - **Why the change, as measured at `85c93064`, reads above the probe's arm that
   passes the same rows**, by up to about 0.75 ms on `surfaces` (interim).
   Precision is the only shader difference found that could plausibly account for
   it: the arm kept its texture samples and a shared colour temporary at 16 bits.
-  The two were never read in one player. An arm that differs in the two
-  declarations alone decides it, and is the first reading of the next step's
-  probe.
+  The second probe read the declarations in one player and does not support
+  this: without them the shader was slower. So the excess has no explanation.
 - **Where the two misses come from.** The painter's second to sixth layers cost
   1.70 ms/Mpx against 1.95 for the first, which would act on `surfaces`, where
   layers overlap. `typography` is the scene with glyphs and clips, and neither
@@ -188,9 +228,9 @@ requires in the WGSL source, and one fragment program per kind of paint.
   the shader's share is understated.
 - **The compiled shader of the constant-fragment player was not inspected.** Its
   fragment stage can reach no buffer read, so the compiler can remove them all.
-- **The compiled shader of the Vulkan player was never read**, in either
-  session. What the probe says about which stage reads which buffer comes from
-  the GLES text.
+- **The compiled shader of the Vulkan player was never read**, in any session.
+  What the probes say about which stage reads which buffer comes from the GLES
+  text.
 - One device, one driver, one graphics API, at rest.
 - The per-kind sweep of 2026-10-11 in `docs/design/android-toolchain.md` divides
   a whole frame by its area, from the `frameReady` cadence. It is another

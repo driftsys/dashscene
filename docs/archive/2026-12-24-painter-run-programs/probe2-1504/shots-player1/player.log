@@ -1,0 +1,528 @@
+         1704207240.522 12011 12031 W Unity   : [showcase] thread cost counters this player cannot record: Render Thread, Canvas.SendWillRenderCanvases, Canvas.BuildBatch, GC Allocated In Frame
+         1704207240.590 12011 12031 I Unity   : [showcase] entries: 7 (3 scene(s), 4 document(s))
+         1704207240.591 12011 12031 I Unity   : [showcase] drawable: 2340x1080 px, document framing 400
+         1704207240.592 12011 12031 I Unity   : [showcase] graphics: Vulkan, Adreno (TM) 620, Vulkan 1.1.0 [512.490.0 (0x801ea000)]
+         1704207240.624 12011 12031 W Unity   : [showcase] thread cost counters this player cannot record: Render Thread, Canvas.SendWillRenderCanvases, Canvas.BuildBatch, GC Allocated In Frame
+         1704207240.624 12011 12031 I Unity   : [showcase] pulse: off
+         1704207240.625 12011 12031 I Unity   : [showcase] entries: 7 (3 scene(s), 4 document(s))
+         1704207240.625 12011 12031 I Unity   : [showcase] renderer: painter
+         1704207240.625 12011 12031 I Unity   : [showcase] graphics: Vulkan, Adreno (TM) 620
+         1704207240.626 12011 12031 I Unity   : [showcase] renderer: painter
+         1704207240.664 12011 12031 W Unity   : [dashscene] shadows: not drawn — this painter emits no shadow instance.
+         1704207240.664 12011 12031 W Unity   : [dashscene] backdrop blurs: not drawn, and not fixable by adding a pass — a backdrop reads what the painter itself composited, and this painter's target also holds the engine's scene.
+         1704207240.664 12011 12031 W Unity   : [dashscene] image fills: not drawn — no texture is uploaded from the payload.
+         1704207240.665 12011 12031 W Unity   : [dashscene] baked vector nodes: not drawn — their outline is a coverage field rather than the parametric rounded box shaded here.
+         1704207240.665 12011 12031 W Unity   : [dashscene] render-target groups: not composited — a translucent group's overlapping children are drawn twice.
+         1704207240.665 12011 12031 W Unity   : [dashscene] 9 rect(s) affected, first at index 2. The document asked for these and this painter did not draw them.
+         1704207240.666 12011 12031 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704207240.667 12011 12031 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704207240.667 12011 12031 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704207240.669 12011 12031 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704207240.670 12011 12031 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704207240.670 12011 12031 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704207240.670 12011 12031 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704207240.671 12011 12031 I Unity   : [showcase] drew scene surfaces: 88 instance(s), rung RawBuffer, refused shadows: not drawn — this painter emits no shadow instance. backdrop blurs: not drawn, and not fixable by adding a pass — a backdrop reads what the painter itself composited, and this painter's target also holds the engine's scene. image fills: not drawn — no texture is uploaded from the payload. baked vector nodes: not drawn — their outline is a coverage field rather than the parametric rounded box shaded here. render-target groups: not composited — a translucent group's overlapping children are drawn twice. 9 rect(s) affected, first at index 2. The document asked for these and this painter did not draw them.
+         1704207244.874 12011 12031 I Unity   : [showcase] gpu time — scene surfaces at 2340x1080 over 235 frames — gpu mean 7.03 p50 6.91 p95 8.31 max 15.00 ms, unread 5 | arm a, renderer painter, materials 4::
+         1704207248.869 12011 12031 I Unity   : [showcase] gpu time — scene surfaces at 2340x1080 over 240 frames — gpu mean 6.90 p50 6.91 p95 6.95 max 7.00 ms, unread 0 | arm a, renderer painter, materials 4::
+         1704207251.264 12011 12031 I Unity   : [showcase] renderer: painter
+         1704207251.297 12011 12031 W Unity   : [dashscene] shadows: not drawn — this painter emits no shadow instance.
+         1704207251.298 12011 12031 W Unity   : [dashscene] backdrop blurs: not drawn, and not fixable by adding a pass — a backdrop reads what the painter itself composited, and this painter's target also holds the engine's scene.
+         1704207251.298 12011 12031 W Unity   : [dashscene] image fills: not drawn — no texture is uploaded from the payload.
+         1704207251.298 12011 12031 W Unity   : [dashscene] baked vector nodes: not drawn — their outline is a coverage field rather than the parametric rounded box shaded here.
+         1704207251.298 12011 12031 W Unity   : [dashscene] render-target groups: not composited — a translucent group's overlapping children are drawn twice.
+         1704207251.299 12011 12031 W Unity   : [dashscene] 9 rect(s) affected, first at index 2. The document asked for these and this painter did not draw them.
+         1704207251.299 12011 12031 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704207251.299 12011 12031 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704207251.300 12011 12031 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704207251.300 12011 12031 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704207251.300 12011 12031 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704207251.301 12011 12031 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704207251.301 12011 12031 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704207251.302 12011 12031 I Unity   : [showcase] drew scene surfaces: 88 instance(s), rung RawBuffer, refused shadows: not drawn — this painter emits no shadow instance. backdrop blurs: not drawn, and not fixable by adding a pass — a backdrop reads what the painter itself composited, and this painter's target also holds the engine's scene. image fills: not drawn — no texture is uploaded from the payload. baked vector nodes: not drawn — their outline is a coverage field rather than the parametric rounded box shaded here. render-target groups: not composited — a translucent group's overlapping children are drawn twice. 9 rect(s) affected, first at index 2. The document asked for these and this painter did not draw them.
+         1704207255.347 12011 12031 I Unity   : [showcase] gpu time — scene surfaces at 2340x1080 over 240 frames — gpu mean 6.99 p50 6.95 p95 6.99 max 12.25 ms, unread 0 | arm a0, renderer painter, materials 4:MEDIUM:
+         1704207256.892 12011 12031 I Unity   : [showcase] renderer: painter
+         1704207256.928 12011 12031 W Unity   : [dashscene] shadows: not drawn — this painter emits no shadow instance.
+         1704207256.928 12011 12031 W Unity   : [dashscene] backdrop blurs: not drawn, and not fixable by adding a pass — a backdrop reads what the painter itself composited, and this painter's target also holds the engine's scene.
+         1704207256.929 12011 12031 W Unity   : [dashscene] image fills: not drawn — no texture is uploaded from the payload.
+         1704207256.929 12011 12031 W Unity   : [dashscene] baked vector nodes: not drawn — their outline is a coverage field rather than the parametric rounded box shaded here.
+         1704207256.929 12011 12031 W Unity   : [dashscene] render-target groups: not composited — a translucent group's overlapping children are drawn twice.
+         1704207256.929 12011 12031 W Unity   : [dashscene] 9 rect(s) affected, first at index 2. The document asked for these and this painter did not draw them.
+         1704207256.930 12011 12031 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704207256.930 12011 12031 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704207256.930 12011 12031 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704207256.931 12011 12031 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704207256.931 12011 12031 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704207256.931 12011 12031 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704207256.931 12011 12031 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704207256.934 12011 12031 I Unity   : [showcase] drew scene surfaces: 88 instance(s), rung RawBuffer, refused shadows: not drawn — this painter emits no shadow instance. backdrop blurs: not drawn, and not fixable by adding a pass — a backdrop reads what the painter itself composited, and this painter's target also holds the engine's scene. image fills: not drawn — no texture is uploaded from the payload. baked vector nodes: not drawn — their outline is a coverage field rather than the parametric rounded box shaded here. render-target groups: not composited — a translucent group's overlapping children are drawn twice. 9 rect(s) affected, first at index 2. The document asked for these and this painter did not draw them.
+         1704207260.991 12011 12031 I Unity   : [showcase] gpu time — scene surfaces at 2340x1080 over 240 frames — gpu mean 4.23 p50 4.16 p95 4.20 max 7.23 ms, unread 0 | arm d, renderer painter, materials 4:LEAN:
+         1704207262.538 12011 12031 I Unity   : [showcase] renderer: painter
+         1704207262.569 12011 12031 W Unity   : [dashscene] shadows: not drawn — this painter emits no shadow instance.
+         1704207262.570 12011 12031 W Unity   : [dashscene] backdrop blurs: not drawn, and not fixable by adding a pass — a backdrop reads what the painter itself composited, and this painter's target also holds the engine's scene.
+         1704207262.570 12011 12031 W Unity   : [dashscene] image fills: not drawn — no texture is uploaded from the payload.
+         1704207262.570 12011 12031 W Unity   : [dashscene] baked vector nodes: not drawn — their outline is a coverage field rather than the parametric rounded box shaded here.
+         1704207262.570 12011 12031 W Unity   : [dashscene] render-target groups: not composited — a translucent group's overlapping children are drawn twice.
+         1704207262.571 12011 12031 W Unity   : [dashscene] 9 rect(s) affected, first at index 2. The document asked for these and this painter did not draw them.
+         1704207262.571 12011 12031 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704207262.571 12011 12031 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704207262.571 12011 12031 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704207262.574 12011 12031 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704207262.574 12011 12031 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704207262.575 12011 12031 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704207262.575 12011 12031 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704207262.575 12011 12031 I Unity   : [showcase] drew scene surfaces: 88 instance(s), rung RawBuffer, refused shadows: not drawn — this painter emits no shadow instance. backdrop blurs: not drawn, and not fixable by adding a pass — a backdrop reads what the painter itself composited, and this painter's target also holds the engine's scene. image fills: not drawn — no texture is uploaded from the payload. baked vector nodes: not drawn — their outline is a coverage field rather than the parametric rounded box shaded here. render-target groups: not composited — a translucent group's overlapping children are drawn twice. 9 rect(s) affected, first at index 2. The document asked for these and this painter did not draw them.
+         1704207266.704 12011 12031 I Unity   : [showcase] gpu time — scene surfaces at 2340x1080 over 239 frames — gpu mean 4.95 p50 4.93 p95 4.98 max 8.60 ms, unread 1 | arm e, renderer painter, materials 18:KIND:GRADIENT+SOLID+STROKE+TEXT
+         1704207268.183 12011 12031 I Unity   : [showcase] renderer: painter
+         1704207268.216 12011 12031 W Unity   : [dashscene] shadows: not drawn — this painter emits no shadow instance.
+         1704207268.216 12011 12031 W Unity   : [dashscene] backdrop blurs: not drawn, and not fixable by adding a pass — a backdrop reads what the painter itself composited, and this painter's target also holds the engine's scene.
+         1704207268.216 12011 12031 W Unity   : [dashscene] image fills: not drawn — no texture is uploaded from the payload.
+         1704207268.217 12011 12031 W Unity   : [dashscene] baked vector nodes: not drawn — their outline is a coverage field rather than the parametric rounded box shaded here.
+         1704207268.217 12011 12031 W Unity   : [dashscene] render-target groups: not composited — a translucent group's overlapping children are drawn twice.
+         1704207268.217 12011 12031 W Unity   : [dashscene] 9 rect(s) affected, first at index 2. The document asked for these and this painter did not draw them.
+         1704207268.217 12011 12031 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704207268.218 12011 12031 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704207268.218 12011 12031 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704207268.218 12011 12031 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704207268.219 12011 12031 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704207268.219 12011 12031 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704207268.219 12011 12031 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704207268.220 12011 12031 I Unity   : [showcase] drew scene surfaces: 88 instance(s), rung RawBuffer, refused shadows: not drawn — this painter emits no shadow instance. backdrop blurs: not drawn, and not fixable by adding a pass — a backdrop reads what the painter itself composited, and this painter's target also holds the engine's scene. image fills: not drawn — no texture is uploaded from the payload. baked vector nodes: not drawn — their outline is a coverage field rather than the parametric rounded box shaded here. render-target groups: not composited — a translucent group's overlapping children are drawn twice. 9 rect(s) affected, first at index 2. The document asked for these and this painter did not draw them.
+         1704207272.317 12011 12031 I Unity   : [showcase] gpu time — scene surfaces at 2340x1080 over 240 frames — gpu mean 4.36 p50 4.30 p95 4.42 max 8.86 ms, unread 0 | arm de, renderer painter, materials 18:KIND+LEAN:GRADIENT+SOLID+STROKE+TEXT
+         1704207273.794 12011 12031 I Unity   : [showcase] renderer: painter
+         1704207273.829 12011 12031 W Unity   : [dashscene] shadows: not drawn — this painter emits no shadow instance.
+         1704207273.830 12011 12031 W Unity   : [dashscene] backdrop blurs: not drawn, and not fixable by adding a pass — a backdrop reads what the painter itself composited, and this painter's target also holds the engine's scene.
+         1704207273.830 12011 12031 W Unity   : [dashscene] image fills: not drawn — no texture is uploaded from the payload.
+         1704207273.830 12011 12031 W Unity   : [dashscene] baked vector nodes: not drawn — their outline is a coverage field rather than the parametric rounded box shaded here.
+         1704207273.830 12011 12031 W Unity   : [dashscene] render-target groups: not composited — a translucent group's overlapping children are drawn twice.
+         1704207273.830 12011 12031 W Unity   : [dashscene] 9 rect(s) affected, first at index 2. The document asked for these and this painter did not draw them.
+         1704207273.831 12011 12031 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704207273.831 12011 12031 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704207273.831 12011 12031 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704207273.832 12011 12031 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704207273.832 12011 12031 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704207273.832 12011 12031 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704207273.833 12011 12031 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704207273.833 12011 12031 I Unity   : [showcase] drew scene surfaces: 88 instance(s), rung RawBuffer, refused shadows: not drawn — this painter emits no shadow instance. backdrop blurs: not drawn, and not fixable by adding a pass — a backdrop reads what the painter itself composited, and this painter's target also holds the engine's scene. image fills: not drawn — no texture is uploaded from the payload. baked vector nodes: not drawn — their outline is a coverage field rather than the parametric rounded box shaded here. render-target groups: not composited — a translucent group's overlapping children are drawn twice. 9 rect(s) affected, first at index 2. The document asked for these and this painter did not draw them.
+         1704207277.945 12011 12031 I Unity   : [showcase] gpu time — scene surfaces at 2340x1080 over 240 frames — gpu mean 3.17 p50 3.14 p95 3.26 max 5.38 ms, unread 0 | arm xc, renderer painter, materials 18:KIND+LEAN:CLIP1+GRADIENT+SOLID+STROKE+TEXT
+         1704207279.423 12011 12031 I Unity   : [showcase] renderer: painter
+         1704207279.459 12011 12031 W Unity   : [dashscene] shadows: not drawn — this painter emits no shadow instance.
+         1704207279.459 12011 12031 W Unity   : [dashscene] backdrop blurs: not drawn, and not fixable by adding a pass — a backdrop reads what the painter itself composited, and this painter's target also holds the engine's scene.
+         1704207279.459 12011 12031 W Unity   : [dashscene] image fills: not drawn — no texture is uploaded from the payload.
+         1704207279.460 12011 12031 W Unity   : [dashscene] baked vector nodes: not drawn — their outline is a coverage field rather than the parametric rounded box shaded here.
+         1704207279.460 12011 12031 W Unity   : [dashscene] render-target groups: not composited — a translucent group's overlapping children are drawn twice.
+         1704207279.460 12011 12031 W Unity   : [dashscene] 9 rect(s) affected, first at index 2. The document asked for these and this painter did not draw them.
+         1704207279.461 12011 12031 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704207279.461 12011 12031 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704207279.461 12011 12031 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704207279.462 12011 12031 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704207279.462 12011 12031 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704207279.462 12011 12031 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704207279.463 12011 12031 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704207279.463 12011 12031 I Unity   : [showcase] drew scene surfaces: 88 instance(s), rung RawBuffer, refused shadows: not drawn — this painter emits no shadow instance. backdrop blurs: not drawn, and not fixable by adding a pass — a backdrop reads what the painter itself composited, and this painter's target also holds the engine's scene. image fills: not drawn — no texture is uploaded from the payload. baked vector nodes: not drawn — their outline is a coverage field rather than the parametric rounded box shaded here. render-target groups: not composited — a translucent group's overlapping children are drawn twice. 9 rect(s) affected, first at index 2. The document asked for these and this painter did not draw them.
+         1704207283.450 12011 12031 I Unity   : [showcase] gpu time — scene surfaces at 2340x1080 over 240 frames — gpu mean 2.40 p50 2.39 p95 2.48 max 3.09 ms, unread 0 | arm xf, renderer painter, materials 18:KIND+LEAN:CLIP1+GRADIENT+LINEAR+SOLID+STROKE+TEXT
+         1704207285.030 12011 12031 I Unity   : [showcase] renderer: painter
+         1704207285.046 12011 12031 W Unity   : [dashscene] shadows: not drawn — this painter emits no shadow instance.
+         1704207285.047 12011 12031 W Unity   : [dashscene] backdrop blurs: not drawn, and not fixable by adding a pass — a backdrop reads what the painter itself composited, and this painter's target also holds the engine's scene.
+         1704207285.047 12011 12031 W Unity   : [dashscene] image fills: not drawn — no texture is uploaded from the payload.
+         1704207285.047 12011 12031 W Unity   : [dashscene] baked vector nodes: not drawn — their outline is a coverage field rather than the parametric rounded box shaded here.
+         1704207285.047 12011 12031 W Unity   : [dashscene] render-target groups: not composited — a translucent group's overlapping children are drawn twice.
+         1704207285.047 12011 12031 W Unity   : [dashscene] 9 rect(s) affected, first at index 2. The document asked for these and this painter did not draw them.
+         1704207285.047 12011 12031 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704207285.048 12011 12031 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704207285.048 12011 12031 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704207285.048 12011 12031 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704207285.048 12011 12031 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704207285.049 12011 12031 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704207285.049 12011 12031 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704207285.049 12011 12031 I Unity   : [showcase] drew scene surfaces: 88 instance(s), rung RawBuffer, refused shadows: not drawn — this painter emits no shadow instance. backdrop blurs: not drawn, and not fixable by adding a pass — a backdrop reads what the painter itself composited, and this painter's target also holds the engine's scene. image fills: not drawn — no texture is uploaded from the payload. baked vector nodes: not drawn — their outline is a coverage field rather than the parametric rounded box shaded here. render-target groups: not composited — a translucent group's overlapping children are drawn twice. 9 rect(s) affected, first at index 2. The document asked for these and this painter did not draw them.
+         1704207289.045 12011 12031 I Unity   : [showcase] gpu time — scene surfaces at 2340x1080 over 238 frames — gpu mean 1.76 p50 1.75 p95 1.80 max 2.21 ms, unread 2 | arm k, renderer painter, materials 4:CONST:
+         1704207290.674 12011 12031 I Unity   : [showcase] renderer: painter
+         1704207290.692 12011 12031 W Unity   : [dashscene] shadows: not drawn — this painter emits no shadow instance.
+         1704207290.692 12011 12031 W Unity   : [dashscene] backdrop blurs: not drawn, and not fixable by adding a pass — a backdrop reads what the painter itself composited, and this painter's target also holds the engine's scene.
+         1704207290.692 12011 12031 W Unity   : [dashscene] image fills: not drawn — no texture is uploaded from the payload.
+         1704207290.693 12011 12031 W Unity   : [dashscene] baked vector nodes: not drawn — their outline is a coverage field rather than the parametric rounded box shaded here.
+         1704207290.693 12011 12031 W Unity   : [dashscene] render-target groups: not composited — a translucent group's overlapping children are drawn twice.
+         1704207290.693 12011 12031 W Unity   : [dashscene] 9 rect(s) affected, first at index 2. The document asked for these and this painter did not draw them.
+         1704207290.693 12011 12031 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704207290.693 12011 12031 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704207290.694 12011 12031 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704207290.694 12011 12031 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704207290.694 12011 12031 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704207290.694 12011 12031 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704207290.695 12011 12031 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704207290.695 12011 12031 I Unity   : [showcase] drew scene surfaces: 88 instance(s), rung RawBuffer, refused shadows: not drawn — this painter emits no shadow instance. backdrop blurs: not drawn, and not fixable by adding a pass — a backdrop reads what the painter itself composited, and this painter's target also holds the engine's scene. image fills: not drawn — no texture is uploaded from the payload. baked vector nodes: not drawn — their outline is a coverage field rather than the parametric rounded box shaded here. render-target groups: not composited — a translucent group's overlapping children are drawn twice. 9 rect(s) affected, first at index 2. The document asked for these and this painter did not draw them.
+         1704207294.730 12011 12031 I Unity   : [showcase] gpu time — scene surfaces at 2340x1080 over 239 frames — gpu mean 1.79 p50 1.77 p95 1.82 max 2.95 ms, unread 1 | arm kx, renderer painter, materials 18:CONST+KIND+LEAN:CLIP1+GRADIENT+LINEAR+SOLID+STROKE+TEXT
+         1704207296.210 12011 12031 I Unity   : [showcase] renderer: canvas
+         1704207296.484 12011 12031 I Unity   : [showcase] drew scene surfaces: 33 element(s) through the canvas, 12 sprite(s), 0 isolated, 0 run(s) without text, refused shadows: not drawn — this painter emits no shadow instance. backdrop blurs: not drawn, and not fixable by adding a pass — a backdrop reads what the painter itself composited, and this painter's target also holds the engine's scene. image fills: not drawn — no texture is uploaded from the payload. baked vector nodes: not drawn — their outline is a coverage field rather than the parametric rounded box shaded here. render-target groups: not composited — a translucent group's overlapping children are drawn twice. 9 rect(s) affected, first at index 2. The document asked for these and this painter did not draw them.
+         1704207300.557 12011 12031 I Unity   : [showcase] gpu time — scene surfaces at 2340x1080 over 240 frames — gpu mean 76861433619.65 p50 2.20 p95 2.28 max 18446744068188.00 ms, unread 0 | arm canvas, renderer canvas, materials -
+         1704207302.083 12011 12031 I Unity   : [showcase] drew scene typography: 16 element(s) through the canvas, 3 sprite(s), 0 isolated, 0 run(s) without text
+         1704207303.249 12011 12031 I Unity   : [showcase] renderer: none
+         1704207303.251 12011 12031 I Unity   : [showcase] drew scene typography: the empty floor
+         1704207304.528 12011 12031 I Unity   : [showcase] renderer: painter
+         1704207304.540 12011 12031 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704207304.540 12011 12031 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704207304.541 12011 12031 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704207304.541 12011 12031 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704207304.541 12011 12031 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704207304.541 12011 12031 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704207304.541 12011 12031 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704207304.542 12011 12031 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704207304.542 12011 12031 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704207304.542 12011 12031 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704207304.542 12011 12031 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704207304.543 12011 12031 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704207304.543 12011 12031 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704207304.543 12011 12031 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704207304.543 12011 12031 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704207304.543 12011 12031 I Unity   : [showcase] drew scene typography: 393 instance(s), rung RawBuffer
+         1704207308.549 12011 12031 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 239 frames — gpu mean 2.86 p50 2.86 p95 3.00 max 3.01 ms, unread 1 | arm a, renderer painter, materials 11::
+         1704207310.128 12011 12031 I Unity   : [showcase] renderer: painter
+         1704207310.165 12011 12031 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704207310.165 12011 12031 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704207310.165 12011 12031 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704207310.166 12011 12031 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704207310.166 12011 12031 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704207310.167 12011 12031 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704207310.167 12011 12031 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704207310.167 12011 12031 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704207310.168 12011 12031 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704207310.168 12011 12031 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704207310.168 12011 12031 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704207310.169 12011 12031 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704207310.169 12011 12031 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704207310.169 12011 12031 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704207310.170 12011 12031 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704207310.170 12011 12031 I Unity   : [showcase] drew scene typography: 393 instance(s), rung RawBuffer
+         1704207314.162 12011 12031 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 240 frames — gpu mean 3.04 p50 3.03 p95 3.08 max 3.18 ms, unread 0 | arm a0, renderer painter, materials 11:MEDIUM:
+         1704207315.524 12011 12031 I Unity   : [showcase] renderer: painter
+         1704207315.560 12011 12031 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704207315.560 12011 12031 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704207315.560 12011 12031 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704207315.561 12011 12031 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704207315.561 12011 12031 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704207315.562 12011 12031 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704207315.562 12011 12031 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704207315.563 12011 12031 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704207315.563 12011 12031 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704207315.563 12011 12031 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704207315.563 12011 12031 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704207315.564 12011 12031 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704207315.564 12011 12031 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704207315.564 12011 12031 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704207315.565 12011 12031 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704207315.565 12011 12031 I Unity   : [showcase] drew scene typography: 393 instance(s), rung RawBuffer
+         1704207319.566 12011 12031 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 237 frames — gpu mean 2.37 p50 2.36 p95 2.42 max 2.88 ms, unread 3 | arm d, renderer painter, materials 11:LEAN:
+         1704207321.131 12011 12031 I Unity   : [showcase] renderer: painter
+         1704207321.152 12011 12031 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704207321.152 12011 12031 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704207321.152 12011 12031 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704207321.153 12011 12031 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704207321.153 12011 12031 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704207321.153 12011 12031 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704207321.153 12011 12031 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704207321.154 12011 12031 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704207321.154 12011 12031 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704207321.154 12011 12031 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704207321.154 12011 12031 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704207321.155 12011 12031 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704207321.155 12011 12031 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704207321.155 12011 12031 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704207321.155 12011 12031 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704207321.156 12011 12031 I Unity   : [showcase] drew scene typography: 393 instance(s), rung RawBuffer
+         1704207325.112 12011 12031 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 238 frames — gpu mean 2.42 p50 2.42 p95 2.47 max 2.57 ms, unread 2 | arm e, renderer painter, materials 11:KIND:SOLID+TEXT
+         1704207326.709 12011 12031 I Unity   : [showcase] renderer: painter
+         1704207326.726 12011 12031 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704207326.726 12011 12031 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704207326.726 12011 12031 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704207326.726 12011 12031 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704207326.727 12011 12031 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704207326.727 12011 12031 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704207326.727 12011 12031 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704207326.727 12011 12031 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704207326.727 12011 12031 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704207326.728 12011 12031 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704207326.728 12011 12031 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704207326.728 12011 12031 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704207326.728 12011 12031 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704207326.728 12011 12031 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704207326.729 12011 12031 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704207326.729 12011 12031 I Unity   : [showcase] drew scene typography: 393 instance(s), rung RawBuffer
+         1704207330.691 12011 12031 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 239 frames — gpu mean 2.35 p50 2.33 p95 2.45 max 4.31 ms, unread 1 | arm de, renderer painter, materials 11:KIND+LEAN:SOLID+TEXT
+         1704207332.304 12011 12031 I Unity   : [showcase] renderer: painter
+         1704207332.327 12011 12031 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704207332.327 12011 12031 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704207332.327 12011 12031 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704207332.328 12011 12031 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704207332.328 12011 12031 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704207332.328 12011 12031 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704207332.328 12011 12031 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704207332.329 12011 12031 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704207332.329 12011 12031 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704207332.329 12011 12031 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704207332.329 12011 12031 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704207332.330 12011 12031 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704207332.330 12011 12031 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704207332.330 12011 12031 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704207332.331 12011 12031 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704207332.331 12011 12031 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704207332.331 12011 12031 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704207332.331 12011 12031 I Unity   : [showcase] drew scene typography: 393 instance(s), rung RawBuffer
+         1704207336.325 12011 12031 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 239 frames — gpu mean 1.58 p50 1.56 p95 1.66 max 2.35 ms, unread 1 | arm xc, renderer painter, materials 12:KIND+LEAN:CLIP1+SOLID+TEXT
+         1704207337.888 12011 12031 I Unity   : [showcase] renderer: painter
+         1704207337.922 12011 12031 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704207337.922 12011 12031 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704207337.922 12011 12031 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704207337.923 12011 12031 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704207337.923 12011 12031 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704207337.923 12011 12031 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704207337.924 12011 12031 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704207337.924 12011 12031 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704207337.924 12011 12031 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704207337.925 12011 12031 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704207337.925 12011 12031 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704207337.925 12011 12031 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704207337.925 12011 12031 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704207337.926 12011 12031 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704207337.926 12011 12031 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704207337.926 12011 12031 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704207337.926 12011 12031 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704207337.927 12011 12031 I Unity   : [showcase] drew scene typography: 393 instance(s), rung RawBuffer
+         1704207341.914 12011 12031 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 240 frames — gpu mean 1.57 p50 1.58 p95 1.62 max 1.72 ms, unread 0 | arm xf, renderer painter, materials 12:KIND+LEAN:CLIP1+SOLID+SQUARE+TEXT
+         1704207343.561 12011 12031 I Unity   : [showcase] renderer: painter
+         1704207343.584 12011 12031 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704207343.584 12011 12031 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704207343.584 12011 12031 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704207343.585 12011 12031 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704207343.585 12011 12031 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704207343.585 12011 12031 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704207343.586 12011 12031 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704207343.586 12011 12031 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704207343.587 12011 12031 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704207343.587 12011 12031 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704207343.587 12011 12031 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704207343.587 12011 12031 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704207343.588 12011 12031 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704207343.588 12011 12031 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704207343.588 12011 12031 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704207343.589 12011 12031 I Unity   : [showcase] drew scene typography: 393 instance(s), rung RawBuffer
+         1704207347.558 12011 12031 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 239 frames — gpu mean 1.47 p50 1.47 p95 1.52 max 1.62 ms, unread 1 | arm k, renderer painter, materials 11:CONST:
+         1704207349.155 12011 12031 I Unity   : [showcase] renderer: painter
+         1704207349.172 12011 12031 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704207349.172 12011 12031 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704207349.172 12011 12031 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704207349.173 12011 12031 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704207349.173 12011 12031 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704207349.173 12011 12031 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704207349.174 12011 12031 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704207349.174 12011 12031 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704207349.174 12011 12031 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704207349.174 12011 12031 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704207349.175 12011 12031 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704207349.175 12011 12031 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704207349.175 12011 12031 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704207349.175 12011 12031 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704207349.176 12011 12031 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704207349.176 12011 12031 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704207349.176 12011 12031 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704207349.176 12011 12031 I Unity   : [showcase] drew scene typography: 393 instance(s), rung RawBuffer
+         1704207353.157 12011 12031 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 236 frames — gpu mean 1.47 p50 1.47 p95 1.52 max 1.54 ms, unread 4 | arm kx, renderer painter, materials 12:CONST+KIND+LEAN:CLIP1+SOLID+SQUARE+TEXT
+         1704207354.751 12011 12031 I Unity   : [showcase] renderer: canvas
+         1704207354.771 12011 12031 I Unity   : [showcase] drew scene typography: 16 element(s) through the canvas, 3 sprite(s), 0 isolated, 0 run(s) without text
+         1704207358.731 12011 12031 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 239 frames — gpu mean 1.67 p50 1.62 p95 1.67 max 15.85 ms, unread 1 | arm canvas, renderer canvas, materials -
+         1704207360.376 12011 12031 I Unity   : [showcase] drew scene layout: 30 element(s) through the canvas, 5 sprite(s), 0 isolated, 0 run(s) without text
+         1704207361.645 12011 12031 I Unity   : [showcase] renderer: none
+         1704207361.646 12011 12031 I Unity   : [showcase] drew scene layout: the empty floor
+         1704207363.029 12011 12031 I Unity   : [showcase] renderer: painter
+         1704207363.044 12011 12031 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704207363.045 12011 12031 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704207363.045 12011 12031 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704207363.048 12011 12031 I Unity   : [showcase] drew scene layout: 91 instance(s), rung RawBuffer
+         1704207367.048 12011 12031 I Unity   : [showcase] gpu time — scene layout at 2340x1080 over 239 frames — gpu mean 3.69 p50 3.72 p95 3.75 max 3.80 ms, unread 1 | arm a, renderer painter, materials 1::
+         1704207368.478 12011 12031 I Unity   : [showcase] renderer: painter
+         1704207368.508 12011 12031 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704207368.508 12011 12031 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704207368.508 12011 12031 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704207368.509 12011 12031 I Unity   : [showcase] drew scene layout: 91 instance(s), rung RawBuffer
+         1704207372.509 12011 12031 I Unity   : [showcase] gpu time — scene layout at 2340x1080 over 240 frames — gpu mean 3.89 p50 3.89 p95 3.92 max 3.97 ms, unread 0 | arm a0, renderer painter, materials 1:MEDIUM:
+         1704207374.072 12011 12031 I Unity   : [showcase] renderer: painter
+         1704207374.106 12011 12031 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704207374.106 12011 12031 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704207374.106 12011 12031 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704207374.107 12011 12031 I Unity   : [showcase] drew scene layout: 91 instance(s), rung RawBuffer
+         1704207378.105 12011 12031 I Unity   : [showcase] gpu time — scene layout at 2340x1080 over 240 frames — gpu mean 2.14 p50 2.10 p95 2.14 max 3.88 ms, unread 0 | arm d, renderer painter, materials 1:LEAN:
+         1704207379.701 12011 12031 I Unity   : [showcase] renderer: painter
+         1704207379.734 12011 12031 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704207379.734 12011 12031 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704207379.735 12011 12031 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704207379.735 12011 12031 I Unity   : [showcase] drew scene layout: 91 instance(s), rung RawBuffer
+         1704207383.767 12011 12031 I Unity   : [showcase] gpu time — scene layout at 2340x1080 over 240 frames — gpu mean 3.08 p50 3.09 p95 3.13 max 3.15 ms, unread 0 | arm e, renderer painter, materials 3:KIND:SOLID+STROKE
+         1704207385.447 12011 12031 I Unity   : [showcase] renderer: painter
+         1704207385.478 12011 12031 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704207385.479 12011 12031 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704207385.479 12011 12031 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704207385.479 12011 12031 I Unity   : [showcase] drew scene layout: 91 instance(s), rung RawBuffer
+         1704207389.439 12011 12031 I Unity   : [showcase] gpu time — scene layout at 2340x1080 over 240 frames — gpu mean 1.52 p50 1.50 p95 1.55 max 3.21 ms, unread 0 | arm de, renderer painter, materials 3:KIND+LEAN:SOLID+STROKE
+         1704207391.036 12011 12031 I Unity   : [showcase] renderer: painter
+         1704207391.053 12011 12031 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704207391.053 12011 12031 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704207391.054 12011 12031 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704207391.054 12011 12031 I Unity   : [showcase] drew scene layout: 91 instance(s), rung RawBuffer
+         1704207395.017 12011 12031 I Unity   : [showcase] gpu time — scene layout at 2340x1080 over 239 frames — gpu mean 1.50 p50 1.50 p95 1.54 max 1.56 ms, unread 1 | arm xc, renderer painter, materials 3:KIND+LEAN:SOLID+STROKE
+         1704207396.448 12011 12031 I Unity   : [showcase] renderer: painter
+         1704207396.472 12011 12031 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704207396.472 12011 12031 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704207396.473 12011 12031 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704207396.474 12011 12031 I Unity   : [showcase] drew scene layout: 91 instance(s), rung RawBuffer
+         1704207400.430 12011 12031 I Unity   : [showcase] gpu time — scene layout at 2340x1080 over 239 frames — gpu mean 1.50 p50 1.51 p95 1.55 max 1.58 ms, unread 1 | arm xf, renderer painter, materials 4:KIND+LEAN:SOLID+SQUARE+STROKE
+         1704207402.078 12011 12031 I Unity   : [showcase] renderer: painter
+         1704207402.092 12011 12031 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704207402.093 12011 12031 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704207402.093 12011 12031 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704207402.094 12011 12031 I Unity   : [showcase] drew scene layout: 91 instance(s), rung RawBuffer
+         1704207406.058 12011 12031 I Unity   : [showcase] gpu time — scene layout at 2340x1080 over 238 frames — gpu mean 1.47 p50 1.47 p95 1.51 max 1.67 ms, unread 2 | arm k, renderer painter, materials 1:CONST:
+         1704207407.688 12011 12031 I Unity   : [showcase] renderer: painter
+         1704207407.706 12011 12031 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704207407.706 12011 12031 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704207407.707 12011 12031 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704207407.707 12011 12031 I Unity   : [showcase] drew scene layout: 91 instance(s), rung RawBuffer
+         1704207411.670 12011 12031 I Unity   : [showcase] gpu time — scene layout at 2340x1080 over 239 frames — gpu mean 1.47 p50 1.47 p95 1.51 max 1.54 ms, unread 1 | arm kx, renderer painter, materials 4:CONST+KIND+LEAN:SOLID+SQUARE+STROKE
+         1704207413.151 12011 12031 I Unity   : [showcase] renderer: canvas
+         1704207413.174 12011 12031 I Unity   : [showcase] drew scene layout: 30 element(s) through the canvas, 5 sprite(s), 0 isolated, 0 run(s) without text
+         1704207417.132 12011 12031 I Unity   : [showcase] gpu time — scene layout at 2340x1080 over 238 frames — gpu mean 2.22 p50 2.16 p95 2.20 max 17.93 ms, unread 2 | arm canvas, renderer canvas, materials -
+         1704207418.751 12011 12031 I Unity   : [showcase] drew diag S1: 2 element(s) through the canvas, 1 sprite(s), 0 isolated, 0 run(s) without text
+         1704207420.029 12011 12031 I Unity   : [showcase] renderer: none
+         1704207420.029 12011 12031 I Unity   : [showcase] drew diag S1: the empty floor
+         1704207421.312 12011 12031 I Unity   : [showcase] renderer: painter
+         1704207421.314 12011 12031 I Unity   : [showcase] drew diag S1: 1 instance(s), rung RawBuffer
+         1704207425.315 12011 12031 I Unity   : [showcase] gpu time — diag S1 at 2340x1080 over 239 frames — gpu mean 1.43 p50 1.43 p95 1.47 max 1.51 ms, unread 1 | arm a, renderer painter, materials 1::
+         1704207426.896 12011 12031 I Unity   : [showcase] renderer: painter
+         1704207426.914 12011 12031 I Unity   : [showcase] drew diag S1: 1 instance(s), rung RawBuffer
+         1704207430.911 12011 12031 I Unity   : [showcase] gpu time — diag S1 at 2340x1080 over 240 frames — gpu mean 1.48 p50 1.48 p95 1.52 max 1.55 ms, unread 0 | arm a0, renderer painter, materials 1:MEDIUM:
+         1704207432.474 12011 12031 I Unity   : [showcase] renderer: painter
+         1704207432.491 12011 12031 I Unity   : [showcase] drew diag S1: 1 instance(s), rung RawBuffer
+         1704207436.494 12011 12031 I Unity   : [showcase] gpu time — diag S1 at 2340x1080 over 240 frames — gpu mean 1.14 p50 1.13 p95 1.18 max 1.64 ms, unread 0 | arm d, renderer painter, materials 1:LEAN:
+         1704207437.871 12011 12031 I Unity   : [showcase] renderer: painter
+         1704207437.888 12011 12031 I Unity   : [showcase] drew diag S1: 1 instance(s), rung RawBuffer
+         1704207441.853 12011 12031 I Unity   : [showcase] gpu time — diag S1 at 2340x1080 over 240 frames — gpu mean 1.31 p50 1.31 p95 1.35 max 1.37 ms, unread 0 | arm e, renderer painter, materials 1:KIND:SOLID
+         1704207443.432 12011 12031 I Unity   : [showcase] renderer: painter
+         1704207443.451 12011 12031 I Unity   : [showcase] drew diag S1: 1 instance(s), rung RawBuffer
+         1704207447.416 12011 12031 I Unity   : [showcase] gpu time — diag S1 at 2340x1080 over 240 frames — gpu mean 0.98 p50 0.98 p95 1.03 max 1.35 ms, unread 0 | arm de, renderer painter, materials 1:KIND+LEAN:SOLID
+         1704207449.028 12011 12031 I Unity   : [showcase] renderer: painter
+         1704207449.046 12011 12031 I Unity   : [showcase] drew diag S1: 1 instance(s), rung RawBuffer
+         1704207453.010 12011 12031 I Unity   : [showcase] gpu time — diag S1 at 2340x1080 over 240 frames — gpu mean 0.97 p50 0.97 p95 1.02 max 1.07 ms, unread 0 | arm xc, renderer painter, materials 1:KIND+LEAN:SOLID
+         1704207456.806 12011 12031 I Unity   : [showcase] renderer: painter
+         1704207456.824 12011 12031 I Unity   : [showcase] drew diag S1: 1 instance(s), rung RawBuffer
+         1704207460.788 12011 12031 I Unity   : [showcase] gpu time — diag S1 at 2340x1080 over 240 frames — gpu mean 0.98 p50 0.98 p95 1.01 max 1.15 ms, unread 0 | arm xf, renderer painter, materials 1:KIND+LEAN:SQUARE
+         1704207464.786 12011 12031 I Unity   : [showcase] gpu time — diag S1 at 2340x1080 over 240 frames — gpu mean 1.00 p50 0.99 p95 1.02 max 4.47 ms, unread 0 | arm xf, renderer painter, materials 1:KIND+LEAN:SQUARE
+         1704207467.181 12011 12031 I Unity   : [showcase] renderer: painter
+         1704207467.198 12011 12031 I Unity   : [showcase] drew diag S1: 1 instance(s), rung RawBuffer
+         1704207471.164 12011 12031 I Unity   : [showcase] gpu time — diag S1 at 2340x1080 over 240 frames — gpu mean 0.93 p50 0.97 p95 1.02 max 1.04 ms, unread 0 | arm k, renderer painter, materials 1:CONST:
+         1704207475.161 12011 12031 I Unity   : [showcase] gpu time — diag S1 at 2340x1080 over 240 frames — gpu mean 0.99 p50 0.99 p95 1.02 max 4.47 ms, unread 0 | arm k, renderer painter, materials 1:CONST:
+         1704207475.841 12011 12031 I Unity   : [showcase] renderer: painter
+         1704207475.858 12011 12031 I Unity   : [showcase] drew diag S1: 1 instance(s), rung RawBuffer
+         1704207479.824 12011 12031 I Unity   : [showcase] gpu time — diag S1 at 2340x1080 over 240 frames — gpu mean 0.98 p50 0.98 p95 1.02 max 1.13 ms, unread 0 | arm kx, renderer painter, materials 1:CONST+KIND+LEAN:SQUARE
+         1704207483.819 12011 12031 I Unity   : [showcase] gpu time — diag S1 at 2340x1080 over 240 frames — gpu mean 0.98 p50 0.99 p95 1.02 max 1.05 ms, unread 0 | arm kx, renderer painter, materials 1:CONST+KIND+LEAN:SQUARE
+         1704207485.834 12011 12031 I Unity   : [showcase] renderer: canvas
+         1704207485.853 12011 12031 I Unity   : [showcase] drew diag S1: 2 element(s) through the canvas, 1 sprite(s), 0 isolated, 0 run(s) without text
+         1704207489.816 12011 12031 I Unity   : [showcase] gpu time — diag S1 at 2340x1080 over 240 frames — gpu mean 1.03 p50 1.00 p95 1.06 max 5.75 ms, unread 0 | arm canvas, renderer canvas, materials -
+         1704207493.812 12011 12031 I Unity   : [showcase] gpu time — diag S1 at 2340x1080 over 240 frames — gpu mean 1.02 p50 1.02 p95 1.06 max 1.08 ms, unread 0 | arm canvas, renderer canvas, materials -
+         1704207495.860 12011 12031 I Unity   : [showcase] drew diag RR1: 2 element(s) through the canvas, 1 sprite(s), 0 isolated, 0 run(s) without text
+         1704207498.690 12011 12031 I Unity   : [showcase] renderer: none
+         1704207498.691 12011 12031 I Unity   : [showcase] drew diag RR1: the empty floor
+         1704207501.407 12011 12031 I Unity   : [showcase] renderer: painter
+         1704207501.411 12011 12031 I Unity   : [showcase] drew diag RR1: 1 instance(s), rung RawBuffer
+         1704207505.386 12011 12031 I Unity   : [showcase] gpu time — diag RR1 at 2340x1080 over 240 frames — gpu mean 1.93 p50 1.94 p95 1.98 max 2.02 ms, unread 0 | arm a, renderer painter, materials 1::
+         1704207508.234 12011 12031 I Unity   : [showcase] renderer: painter
+         1704207508.250 12011 12031 I Unity   : [showcase] drew diag RR1: 1 instance(s), rung RawBuffer
+         1704207512.215 12011 12031 I Unity   : [showcase] gpu time — diag RR1 at 2340x1080 over 240 frames — gpu mean 2.03 p50 2.02 p95 2.06 max 2.09 ms, unread 0 | arm a0, renderer painter, materials 1:MEDIUM:
+         1704207513.810 12011 12031 I Unity   : [showcase] renderer: painter
+         1704207513.828 12011 12031 I Unity   : [showcase] drew diag RR1: 1 instance(s), rung RawBuffer
+         1704207517.794 12011 12031 I Unity   : [showcase] gpu time — diag RR1 at 2340x1080 over 240 frames — gpu mean 1.15 p50 1.14 p95 1.18 max 1.98 ms, unread 0 | arm d, renderer painter, materials 1:LEAN:
+         1704207519.207 12011 12031 I Unity   : [showcase] renderer: painter
+         1704207519.225 12011 12031 I Unity   : [showcase] drew diag RR1: 1 instance(s), rung RawBuffer
+         1704207523.188 12011 12031 I Unity   : [showcase] gpu time — diag RR1 at 2340x1080 over 240 frames — gpu mean 1.69 p50 1.69 p95 1.73 max 1.75 ms, unread 0 | arm e, renderer painter, materials 1:KIND:SOLID
+         1704207524.802 12011 12031 I Unity   : [showcase] renderer: painter
+         1704207524.820 12011 12031 I Unity   : [showcase] drew diag RR1: 1 instance(s), rung RawBuffer
+         1704207528.784 12011 12031 I Unity   : [showcase] gpu time — diag RR1 at 2340x1080 over 240 frames — gpu mean 0.99 p50 0.98 p95 1.02 max 1.69 ms, unread 0 | arm de, renderer painter, materials 1:KIND+LEAN:SOLID
+         1704207530.380 12011 12031 I Unity   : [showcase] renderer: painter
+         1704207530.400 12011 12031 I Unity   : [showcase] drew diag RR1: 1 instance(s), rung RawBuffer
+         1704207534.363 12011 12031 I Unity   : [showcase] gpu time — diag RR1 at 2340x1080 over 240 frames — gpu mean 0.98 p50 0.98 p95 1.03 max 1.06 ms, unread 0 | arm xc, renderer painter, materials 1:KIND+LEAN:SOLID
+         1704207535.993 12011 12031 I Unity   : [showcase] renderer: painter
+         1704207536.010 12011 12031 I Unity   : [showcase] drew diag RR1: 1 instance(s), rung RawBuffer
+         1704207539.976 12011 12031 I Unity   : [showcase] gpu time — diag RR1 at 2340x1080 over 240 frames — gpu mean 0.97 p50 0.98 p95 1.02 max 1.03 ms, unread 0 | arm xf, renderer painter, materials 1:KIND+LEAN:SOLID
+         1704207541.555 12011 12031 I Unity   : [showcase] renderer: painter
+         1704207541.574 12011 12031 I Unity   : [showcase] drew diag RR1: 1 instance(s), rung RawBuffer
+         1704207545.538 12011 12031 I Unity   : [showcase] gpu time — diag RR1 at 2340x1080 over 240 frames — gpu mean 0.97 p50 0.97 p95 1.01 max 1.04 ms, unread 0 | arm k, renderer painter, materials 1:CONST:
+         1704207547.118 12011 12031 I Unity   : [showcase] renderer: painter
+         1704207547.135 12011 12031 I Unity   : [showcase] drew diag RR1: 1 instance(s), rung RawBuffer
+         1704207551.100 12011 12031 I Unity   : [showcase] gpu time — diag RR1 at 2340x1080 over 240 frames — gpu mean 0.97 p50 0.98 p95 1.02 max 1.09 ms, unread 0 | arm kx, renderer painter, materials 1:CONST+KIND+LEAN:SOLID
+         1704207552.763 12011 12031 I Unity   : [showcase] renderer: canvas
+         1704207552.784 12011 12031 I Unity   : [showcase] drew diag RR1: 2 element(s) through the canvas, 1 sprite(s), 0 isolated, 0 run(s) without text
+         1704207556.745 12011 12031 I Unity   : [showcase] gpu time — diag RR1 at 2340x1080 over 240 frames — gpu mean 1.03 p50 1.01 p95 1.05 max 5.47 ms, unread 0 | arm canvas, renderer canvas, materials -
+         1704207558.473 12011 12031 I Unity   : [showcase] drew diag G1: 2 element(s) through the canvas, 0 sprite(s), 0 isolated, 0 run(s) without text
+         1704207559.718 12011 12031 I Unity   : [showcase] renderer: none
+         1704207559.719 12011 12031 I Unity   : [showcase] drew diag G1: the empty floor
+         1704207561.000 12011 12031 I Unity   : [showcase] renderer: painter
+         1704207561.002 12011 12031 I Unity   : [showcase] drew diag G1: 1 instance(s), rung RawBuffer
+         1704207564.982 12011 12031 I Unity   : [showcase] gpu time — diag G1 at 2340x1080 over 240 frames — gpu mean 2.60 p50 2.62 p95 2.66 max 2.68 ms, unread 0 | arm a, renderer painter, materials 1::
+         1704207566.579 12011 12031 I Unity   : [showcase] renderer: painter
+         1704207566.585 12011 12031 I Unity   : [showcase] drew diag G1: 1 instance(s), rung RawBuffer
+         1704207570.561 12011 12031 I Unity   : [showcase] gpu time — diag G1 at 2340x1080 over 239 frames — gpu mean 2.66 p50 2.66 p95 2.70 max 2.72 ms, unread 1 | arm a0, renderer painter, materials 1:MEDIUM:
+         1704207572.159 12011 12031 I Unity   : [showcase] renderer: painter
+         1704207572.168 12011 12031 I Unity   : [showcase] drew diag G1: 1 instance(s), rung RawBuffer
+         1704207576.140 12011 12031 I Unity   : [showcase] gpu time — diag G1 at 2340x1080 over 240 frames — gpu mean 1.54 p50 1.53 p95 1.58 max 2.55 ms, unread 0 | arm d, renderer painter, materials 1:LEAN:
+         1704207577.837 12011 12031 I Unity   : [showcase] renderer: painter
+         1704207577.843 12011 12031 I Unity   : [showcase] drew diag G1: 1 instance(s), rung RawBuffer
+         1704207581.842 12011 12031 I Unity   : [showcase] gpu time — diag G1 at 2340x1080 over 239 frames — gpu mean 1.81 p50 1.81 p95 1.85 max 1.86 ms, unread 1 | arm e, renderer painter, materials 1:KIND:GRADIENT
+         1704207583.288 12011 12031 I Unity   : [showcase] renderer: painter
+         1704207583.306 12011 12031 I Unity   : [showcase] drew diag G1: 1 instance(s), rung RawBuffer
+         1704207587.270 12011 12031 I Unity   : [showcase] gpu time — diag G1 at 2340x1080 over 240 frames — gpu mean 1.49 p50 1.48 p95 1.53 max 1.92 ms, unread 0 | arm de, renderer painter, materials 1:KIND+LEAN:GRADIENT
+         1704207588.934 12011 12031 I Unity   : [showcase] renderer: painter
+         1704207588.952 12011 12031 I Unity   : [showcase] drew diag G1: 1 instance(s), rung RawBuffer
+         1704207592.916 12011 12031 I Unity   : [showcase] gpu time — diag G1 at 2340x1080 over 240 frames — gpu mean 1.48 p50 1.48 p95 1.53 max 1.61 ms, unread 0 | arm xc, renderer painter, materials 1:KIND+LEAN:GRADIENT
+         1704207594.579 12011 12031 I Unity   : [showcase] renderer: painter
+         1704207594.598 12011 12031 I Unity   : [showcase] drew diag G1: 1 instance(s), rung RawBuffer
+         1704207598.563 12011 12031 I Unity   : [showcase] gpu time — diag G1 at 2340x1080 over 240 frames — gpu mean 1.09 p50 1.08 p95 1.13 max 1.59 ms, unread 0 | arm xf, renderer painter, materials 1:KIND+LEAN:LINEAR
+         1704207600.041 12011 12031 I Unity   : [showcase] renderer: painter
+         1704207600.059 12011 12031 I Unity   : [showcase] drew diag G1: 1 instance(s), rung RawBuffer
+         1704207604.025 12011 12031 I Unity   : [showcase] gpu time — diag G1 at 2340x1080 over 240 frames — gpu mean 0.97 p50 0.98 p95 1.02 max 1.10 ms, unread 0 | arm k, renderer painter, materials 1:CONST:
+         1704207605.721 12011 12031 I Unity   : [showcase] renderer: painter
+         1704207605.740 12011 12031 I Unity   : [showcase] drew diag G1: 1 instance(s), rung RawBuffer
+         1704207609.705 12011 12031 I Unity   : [showcase] gpu time — diag G1 at 2340x1080 over 240 frames — gpu mean 0.97 p50 0.97 p95 1.02 max 1.14 ms, unread 0 | arm kx, renderer painter, materials 1:CONST+KIND+LEAN:LINEAR
+         1704207611.302 12011 12031 I Unity   : [showcase] renderer: canvas
+         1704207611.336 12011 12031 I Unity   : [showcase] drew diag G1: 2 element(s) through the canvas, 0 sprite(s), 0 isolated, 0 run(s) without text
+         1704207615.293 12011 12031 I Unity   : [showcase] gpu time — diag G1 at 2340x1080 over 240 frames — gpu mean 1.13 p50 1.09 p95 1.14 max 16.16 ms, unread 0 | arm canvas, renderer canvas, materials -
+         1704207616.830 12011 12031 I Unity   : [showcase] drew diag A6: 7 element(s) through the canvas, 1 sprite(s), 0 isolated, 0 run(s) without text
+         1704207616.831 12011 12031 I Unity   : [showcase] all 7 entries drew (3 scene(s), 4 document(s))
+         1704207618.090 12011 12031 I Unity   : [showcase] renderer: none
+         1704207618.091 12011 12031 I Unity   : [showcase] drew diag A6: the empty floor
+         1704207619.355 12011 12031 I Unity   : [showcase] renderer: painter
+         1704207619.357 12011 12031 I Unity   : [showcase] drew diag A6: 6 instance(s), rung RawBuffer
+         1704207623.336 12011 12031 I Unity   : [showcase] gpu time — diag A6 at 2340x1080 over 240 frames — gpu mean 5.51 p50 5.57 p95 5.62 max 5.64 ms, unread 0 | arm a, renderer painter, materials 1::
+         1704207624.935 12011 12031 I Unity   : [showcase] renderer: painter
+         1704207624.940 12011 12031 I Unity   : [showcase] drew diag A6: 6 instance(s), rung RawBuffer
+         1704207628.915 12011 12031 I Unity   : [showcase] gpu time — diag A6 at 2340x1080 over 240 frames — gpu mean 5.79 p50 5.79 p95 5.87 max 5.92 ms, unread 0 | arm a0, renderer painter, materials 1:MEDIUM:
+         1704207630.546 12011 12031 I Unity   : [showcase] renderer: painter
+         1704207630.552 12011 12031 I Unity   : [showcase] drew diag A6: 6 instance(s), rung RawBuffer
+         1704207634.528 12011 12031 I Unity   : [showcase] gpu time — diag A6 at 2340x1080 over 240 frames — gpu mean 3.70 p50 3.67 p95 3.71 max 5.89 ms, unread 0 | arm d, renderer painter, materials 1:LEAN:
+         1704207636.142 12011 12031 I Unity   : [showcase] renderer: painter
+         1704207636.148 12011 12031 I Unity   : [showcase] drew diag A6: 6 instance(s), rung RawBuffer
+         1704207640.124 12011 12031 I Unity   : [showcase] gpu time — diag A6 at 2340x1080 over 237 frames — gpu mean 4.78 p50 4.79 p95 4.83 max 4.86 ms, unread 3 | arm e, renderer painter, materials 1:KIND:SOLID
+         1704207641.720 12011 12031 I Unity   : [showcase] renderer: painter
+         1704207641.726 12011 12031 I Unity   : [showcase] drew diag A6: 6 instance(s), rung RawBuffer
+         1704207645.701 12011 12031 I Unity   : [showcase] gpu time — diag A6 at 2340x1080 over 240 frames — gpu mean 2.60 p50 2.57 p95 2.61 max 4.71 ms, unread 0 | arm de, renderer painter, materials 1:KIND+LEAN:SOLID
+         1704207647.117 12011 12031 I Unity   : [showcase] renderer: painter
+         1704207647.125 12011 12031 I Unity   : [showcase] drew diag A6: 6 instance(s), rung RawBuffer
+         1704207651.097 12011 12031 I Unity   : [showcase] gpu time — diag A6 at 2340x1080 over 240 frames — gpu mean 2.57 p50 2.56 p95 2.61 max 2.62 ms, unread 0 | arm xc, renderer painter, materials 1:KIND+LEAN:SOLID
+         1704207652.729 12011 12031 I Unity   : [showcase] renderer: painter
+         1704207652.736 12011 12031 I Unity   : [showcase] drew diag A6: 6 instance(s), rung RawBuffer
+         1704207656.710 12011 12031 I Unity   : [showcase] gpu time — diag A6 at 2340x1080 over 239 frames — gpu mean 2.53 p50 2.52 p95 2.56 max 2.59 ms, unread 1 | arm xf, renderer painter, materials 1:KIND+LEAN:SQUARE
+         1704207658.358 12011 12031 I Unity   : [showcase] renderer: painter
+         1704207658.364 12011 12031 I Unity   : [showcase] drew diag A6: 6 instance(s), rung RawBuffer
+         1704207662.339 12011 12031 I Unity   : [showcase] gpu time — diag A6 at 2340x1080 over 238 frames — gpu mean 2.53 p50 2.52 p95 2.56 max 2.58 ms, unread 2 | arm k, renderer painter, materials 1:CONST:
+         1704207664.020 12011 12031 I Unity   : [showcase] renderer: painter
+         1704207664.025 12011 12031 I Unity   : [showcase] drew diag A6: 6 instance(s), rung RawBuffer
+         1704207668.001 12011 12031 I Unity   : [showcase] gpu time — diag A6 at 2340x1080 over 240 frames — gpu mean 2.53 p50 2.52 p95 2.56 max 2.57 ms, unread 0 | arm kx, renderer painter, materials 1:CONST+KIND+LEAN:SQUARE
+         1704207669.615 12011 12031 I Unity   : [showcase] renderer: canvas
+         1704207669.628 12011 12031 I Unity   : [showcase] drew diag A6: 7 element(s) through the canvas, 1 sprite(s), 0 isolated, 0 run(s) without text
+         1704207673.596 12011 12031 I Unity   : [showcase] gpu time — diag A6 at 2340x1080 over 240 frames — gpu mean 2.58 p50 2.56 p95 2.60 max 6.70 ms, unread 0 | arm canvas, renderer canvas, materials -

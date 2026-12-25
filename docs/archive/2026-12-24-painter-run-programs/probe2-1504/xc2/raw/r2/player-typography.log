@@ -1,0 +1,315 @@
+         1704216515.179 20921 20939 W Unity   : [showcase] thread cost counters this player cannot record: Render Thread, Canvas.SendWillRenderCanvases, Canvas.BuildBatch, GC Allocated In Frame
+         1704216515.267 20921 20939 I Unity   : [showcase] entries: 7 (3 scene(s), 4 document(s))
+         1704216515.267 20921 20939 I Unity   : [showcase] drawable: 2340x1080 px, document framing 400
+         1704216515.268 20921 20939 I Unity   : [showcase] graphics: Vulkan, Adreno (TM) 620, Vulkan 1.1.0 [512.490.0 (0x801ea000)]
+         1704216515.300 20921 20939 W Unity   : [showcase] thread cost counters this player cannot record: Render Thread, Canvas.SendWillRenderCanvases, Canvas.BuildBatch, GC Allocated In Frame
+         1704216515.300 20921 20939 I Unity   : [showcase] pulse: off
+         1704216515.301 20921 20939 I Unity   : [showcase] entries: 7 (3 scene(s), 4 document(s))
+         1704216515.301 20921 20939 I Unity   : [showcase] renderer: painter
+         1704216515.302 20921 20939 I Unity   : [showcase] graphics: Vulkan, Adreno (TM) 620
+         1704216515.302 20921 20939 I Unity   : [showcase] renderer: none
+         1704216515.311 20921 20939 I Unity   : [showcase] drew scene surfaces: the empty floor
+         1704216519.376 20921 20939 I Unity   : [showcase] gpu time — scene surfaces at 2340x1080 over 236 frames — gpu mean 0.88 p50 0.68 p95 2.56 max 3.54 ms, unread 4 | arm none, renderer none, materials -
+         1704216521.623 20921 20939 I Unity   : [showcase] drew diag A6: the empty floor
+         1704216522.889 20921 20939 I Unity   : [showcase] drew diag G1: the empty floor
+         1704216524.172 20921 20939 I Unity   : [showcase] drew diag RR1: the empty floor
+         1704216525.437 20921 20939 I Unity   : [showcase] drew diag S1: the empty floor
+         1704216526.521 20921 20939 I Unity   : [showcase] drew scene layout: the empty floor
+         1704216527.786 20921 20939 I Unity   : [showcase] drew scene typography: the empty floor
+         1704216527.787 20921 20939 I Unity   : [showcase] all 7 entries drew (3 scene(s), 4 document(s))
+         1704216531.768 20921 20939 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 240 frames — gpu mean 0.68 p50 0.67 p95 0.71 max 0.82 ms, unread 0 | arm none, renderer none, materials -
+         1704216535.766 20921 20939 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 240 frames — gpu mean 0.69 p50 0.68 p95 0.72 max 0.83 ms, unread 0 | arm none, renderer none, materials -
+         1704216539.763 20921 20939 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 239 frames — gpu mean 0.69 p50 0.69 p95 0.72 max 0.83 ms, unread 1 | arm none, renderer none, materials -
+         1704216543.762 20921 20939 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 240 frames — gpu mean 0.69 p50 0.68 p95 0.71 max 0.80 ms, unread 0 | arm none, renderer none, materials -
+         1704216547.759 20921 20939 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 240 frames — gpu mean 0.69 p50 0.68 p95 0.71 max 0.82 ms, unread 0 | arm none, renderer none, materials -
+         1704216548.091 20921 20939 I Unity   : [showcase] renderer: canvas
+         1704216548.215 20921 20939 I Unity   : [showcase] drew scene typography: 16 element(s) through the canvas, 3 sprite(s), 0 isolated, 0 run(s) without text
+         1704216552.297 20921 20939 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 239 frames — gpu mean 77183029461.81 p50 1.61 p95 1.65 max 18446744040991.10 ms, unread 1 | arm canvas, renderer canvas, materials -
+         1704216556.295 20921 20939 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 240 frames — gpu mean 1.61 p50 1.61 p95 1.64 max 1.67 ms, unread 0 | arm canvas, renderer canvas, materials -
+         1704216560.293 20921 20939 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 240 frames — gpu mean 1.61 p50 1.61 p95 1.64 max 1.74 ms, unread 0 | arm canvas, renderer canvas, materials -
+         1704216564.290 20921 20939 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 240 frames — gpu mean 1.62 p50 1.61 p95 1.65 max 1.75 ms, unread 0 | arm canvas, renderer canvas, materials -
+         1704216568.288 20921 20939 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 240 frames — gpu mean 1.61 p50 1.62 p95 1.64 max 1.70 ms, unread 0 | arm canvas, renderer canvas, materials -
+         1704216568.469 20921 20939 I Unity   : [showcase] renderer: painter
+         1704216568.492 20921 20939 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216568.493 20921 20939 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216568.493 20921 20939 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216568.494 20921 20939 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216568.494 20921 20939 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216568.495 20921 20939 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216568.495 20921 20939 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216568.495 20921 20939 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216568.495 20921 20939 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216568.496 20921 20939 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216568.496 20921 20939 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216568.496 20921 20939 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216568.497 20921 20939 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216568.497 20921 20939 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216568.497 20921 20939 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216568.497 20921 20939 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216568.498 20921 20939 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216568.499 20921 20939 I Unity   : [showcase] drew scene typography: 393 instance(s), rung RawBuffer
+         1704216569.547 20921 20939 I Unity   : [showcase] renderer: painter
+         1704216569.571 20921 20939 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216569.571 20921 20939 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216569.572 20921 20939 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216569.572 20921 20939 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216569.572 20921 20939 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216569.573 20921 20939 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216569.573 20921 20939 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216569.573 20921 20939 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216569.574 20921 20939 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216569.574 20921 20939 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216569.574 20921 20939 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216569.575 20921 20939 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216569.575 20921 20939 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216569.575 20921 20939 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216569.576 20921 20939 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216569.576 20921 20939 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216569.576 20921 20939 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216569.577 20921 20939 I Unity   : [showcase] drew scene typography: 393 instance(s), rung RawBuffer
+         1704216570.812 20921 20939 I Unity   : [showcase] renderer: painter
+         1704216570.824 20921 20939 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216570.825 20921 20939 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216570.825 20921 20939 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216570.825 20921 20939 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216570.825 20921 20939 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216570.826 20921 20939 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216570.826 20921 20939 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216570.826 20921 20939 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216570.826 20921 20939 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216570.826 20921 20939 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216570.827 20921 20939 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216570.827 20921 20939 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216570.827 20921 20939 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216570.827 20921 20939 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216570.827 20921 20939 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216570.828 20921 20939 I Unity   : [showcase] drew scene typography: 393 instance(s), rung RawBuffer
+         1704216572.087 20921 20939 I Unity   : [showcase] renderer: painter
+         1704216572.118 20921 20939 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216572.119 20921 20939 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216572.119 20921 20939 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216572.120 20921 20939 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216572.120 20921 20939 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216572.120 20921 20939 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216572.121 20921 20939 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216572.121 20921 20939 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216572.121 20921 20939 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216572.122 20921 20939 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216572.122 20921 20939 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216572.122 20921 20939 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216572.123 20921 20939 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216572.123 20921 20939 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216572.123 20921 20939 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216572.124 20921 20939 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216572.124 20921 20939 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216572.125 20921 20939 I Unity   : [showcase] drew scene typography: 393 instance(s), rung RawBuffer
+         1704216573.349 20921 20939 I Unity   : [showcase] renderer: painter
+         1704216573.384 20921 20939 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216573.384 20921 20939 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216573.385 20921 20939 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216573.385 20921 20939 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216573.385 20921 20939 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216573.386 20921 20939 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216573.386 20921 20939 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216573.386 20921 20939 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216573.387 20921 20939 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216573.387 20921 20939 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216573.387 20921 20939 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216573.388 20921 20939 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216573.388 20921 20939 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216573.388 20921 20939 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216573.389 20921 20939 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216573.389 20921 20939 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216573.389 20921 20939 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216573.390 20921 20939 I Unity   : [showcase] drew scene typography: 393 instance(s), rung RawBuffer
+         1704216574.610 20921 20939 I Unity   : [showcase] renderer: painter
+         1704216574.627 20921 20939 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216574.627 20921 20939 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216574.627 20921 20939 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216574.627 20921 20939 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216574.628 20921 20939 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216574.628 20921 20939 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216574.628 20921 20939 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216574.628 20921 20939 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216574.628 20921 20939 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216574.629 20921 20939 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216574.629 20921 20939 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216574.629 20921 20939 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216574.629 20921 20939 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216574.629 20921 20939 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216574.630 20921 20939 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216574.630 20921 20939 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216574.630 20921 20939 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216574.630 20921 20939 I Unity   : [showcase] drew scene typography: 393 instance(s), rung RawBuffer
+         1704216578.626 20921 20939 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 237 frames — gpu mean 1.58 p50 1.59 p95 1.63 max 1.72 ms, unread 3 | arm xc2, renderer painter, materials 12:KIND+LEAN:LOOP+NOCLIP+SOLID+TEXT
+         1704216582.624 20921 20939 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 239 frames — gpu mean 1.60 p50 1.60 p95 1.64 max 1.75 ms, unread 1 | arm xc2, renderer painter, materials 12:KIND+LEAN:LOOP+NOCLIP+SOLID+TEXT
+         1704216586.621 20921 20939 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 233 frames — gpu mean 1.60 p50 1.60 p95 1.63 max 1.77 ms, unread 7 | arm xc2, renderer painter, materials 12:KIND+LEAN:LOOP+NOCLIP+SOLID+TEXT
+         1704216590.619 20921 20939 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 240 frames — gpu mean 1.46 p50 1.43 p95 1.61 max 1.66 ms, unread 0 | arm xc2, renderer painter, materials 12:KIND+LEAN:LOOP+NOCLIP+SOLID+TEXT
+         1704216594.617 20921 20939 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 240 frames — gpu mean 1.60 p50 1.60 p95 1.64 max 1.77 ms, unread 0 | arm xc2, renderer painter, materials 12:KIND+LEAN:LOOP+NOCLIP+SOLID+TEXT
+         1704216594.949 20921 20939 I Unity   : [showcase] renderer: painter
+         1704216594.971 20921 20939 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216594.971 20921 20939 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216594.972 20921 20939 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216594.972 20921 20939 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216594.972 20921 20939 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216594.973 20921 20939 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216594.973 20921 20939 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216594.973 20921 20939 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216594.974 20921 20939 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216594.974 20921 20939 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216594.974 20921 20939 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216594.975 20921 20939 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216594.975 20921 20939 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216594.975 20921 20939 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216594.976 20921 20939 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216594.976 20921 20939 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216594.976 20921 20939 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216594.976 20921 20939 I Unity   : [showcase] drew scene typography: 393 instance(s), rung RawBuffer
+         1704216598.931 20921 20939 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 239 frames — gpu mean 1.58 p50 1.58 p95 1.63 max 1.69 ms, unread 1 | arm xc, renderer painter, materials 12:KIND+LEAN:CLIP1+NOCLIP+SOLID+TEXT
+         1704216602.929 20921 20939 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 239 frames — gpu mean 1.60 p50 1.59 p95 1.63 max 1.74 ms, unread 1 | arm xc, renderer painter, materials 12:KIND+LEAN:CLIP1+NOCLIP+SOLID+TEXT
+         1704216606.926 20921 20939 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 239 frames — gpu mean 1.60 p50 1.60 p95 1.64 max 1.70 ms, unread 1 | arm xc, renderer painter, materials 12:KIND+LEAN:CLIP1+NOCLIP+SOLID+TEXT
+         1704216610.925 20921 20939 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 239 frames — gpu mean 1.60 p50 1.60 p95 1.64 max 1.75 ms, unread 1 | arm xc, renderer painter, materials 12:KIND+LEAN:CLIP1+NOCLIP+SOLID+TEXT
+         1704216614.922 20921 20939 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 234 frames — gpu mean 1.60 p50 1.60 p95 1.64 max 1.66 ms, unread 6 | arm xc, renderer painter, materials 12:KIND+LEAN:CLIP1+NOCLIP+SOLID+TEXT
+         1704216615.220 20921 20939 I Unity   : [showcase] renderer: painter
+         1704216615.240 20921 20939 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216615.240 20921 20939 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216615.240 20921 20939 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216615.241 20921 20939 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216615.242 20921 20939 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216615.242 20921 20939 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216615.242 20921 20939 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216615.243 20921 20939 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216615.243 20921 20939 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216615.243 20921 20939 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216615.243 20921 20939 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216615.244 20921 20939 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216615.244 20921 20939 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216615.245 20921 20939 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216615.245 20921 20939 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216615.245 20921 20939 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216615.245 20921 20939 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216615.246 20921 20939 I Unity   : [showcase] drew scene typography: 393 instance(s), rung RawBuffer
+         1704216619.309 20921 20939 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 239 frames — gpu mean 2.60 p50 2.59 p95 2.63 max 4.36 ms, unread 1 | arm ec, renderer painter, materials 12:KIND:CLIP1+NOCLIP+SOLID+TEXT
+         1704216623.307 20921 20939 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 240 frames — gpu mean 2.60 p50 2.60 p95 2.63 max 2.73 ms, unread 0 | arm ec, renderer painter, materials 12:KIND:CLIP1+NOCLIP+SOLID+TEXT
+         1704216627.304 20921 20939 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 240 frames — gpu mean 2.60 p50 2.60 p95 2.63 max 2.76 ms, unread 0 | arm ec, renderer painter, materials 12:KIND:CLIP1+NOCLIP+SOLID+TEXT
+         1704216631.302 20921 20939 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 240 frames — gpu mean 2.60 p50 2.60 p95 2.63 max 2.71 ms, unread 0 | arm ec, renderer painter, materials 12:KIND:CLIP1+NOCLIP+SOLID+TEXT
+         1704216635.299 20921 20939 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 240 frames — gpu mean 2.60 p50 2.59 p95 2.63 max 2.73 ms, unread 0 | arm ec, renderer painter, materials 12:KIND:CLIP1+NOCLIP+SOLID+TEXT
+         1704216635.545 20921 20939 I Unity   : [showcase] renderer: painter
+         1704216635.583 20921 20939 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216635.583 20921 20939 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216635.584 20921 20939 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216635.584 20921 20939 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216635.585 20921 20939 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216635.585 20921 20939 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216635.585 20921 20939 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216635.586 20921 20939 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216635.586 20921 20939 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216635.586 20921 20939 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216635.587 20921 20939 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216635.587 20921 20939 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216635.587 20921 20939 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216635.587 20921 20939 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216635.588 20921 20939 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216635.588 20921 20939 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216635.588 20921 20939 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216635.589 20921 20939 I Unity   : [showcase] drew scene typography: 393 instance(s), rung RawBuffer
+         1704216636.830 20921 20939 I Unity   : [showcase] renderer: painter
+         1704216636.865 20921 20939 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216636.865 20921 20939 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216636.865 20921 20939 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216636.866 20921 20939 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216636.866 20921 20939 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216636.866 20921 20939 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216636.867 20921 20939 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216636.867 20921 20939 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216636.867 20921 20939 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216636.867 20921 20939 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216636.868 20921 20939 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216636.868 20921 20939 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216636.868 20921 20939 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216636.868 20921 20939 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216636.869 20921 20939 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216636.869 20921 20939 I Unity   : [showcase] drew scene typography: 393 instance(s), rung RawBuffer
+         1704216640.864 20921 20939 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 240 frames — gpu mean 2.31 p50 2.31 p95 2.35 max 2.37 ms, unread 0 | arm de, renderer painter, materials 11:KIND+LEAN:LOOP+SOLID+TEXT
+         1704216644.861 20921 20939 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 240 frames — gpu mean 2.32 p50 2.32 p95 2.35 max 2.46 ms, unread 0 | arm de, renderer painter, materials 11:KIND+LEAN:LOOP+SOLID+TEXT
+         1704216648.859 20921 20939 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 240 frames — gpu mean 2.32 p50 2.32 p95 2.35 max 2.39 ms, unread 0 | arm de, renderer painter, materials 11:KIND+LEAN:LOOP+SOLID+TEXT
+         1704216652.857 20921 20939 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 240 frames — gpu mean 2.32 p50 2.32 p95 2.35 max 2.39 ms, unread 0 | arm de, renderer painter, materials 11:KIND+LEAN:LOOP+SOLID+TEXT
+         1704216656.854 20921 20939 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 240 frames — gpu mean 2.32 p50 2.32 p95 2.35 max 2.47 ms, unread 0 | arm de, renderer painter, materials 11:KIND+LEAN:LOOP+SOLID+TEXT
+         1704216657.169 20921 20939 I Unity   : [showcase] renderer: painter
+         1704216657.203 20921 20939 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216657.203 20921 20939 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216657.204 20921 20939 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216657.205 20921 20939 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216657.205 20921 20939 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216657.205 20921 20939 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216657.206 20921 20939 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216657.206 20921 20939 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216657.206 20921 20939 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216657.207 20921 20939 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216657.207 20921 20939 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216657.207 20921 20939 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216657.207 20921 20939 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216657.208 20921 20939 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216657.208 20921 20939 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216657.208 20921 20939 I Unity   : [showcase] drew scene typography: 393 instance(s), rung RawBuffer
+         1704216661.212 20921 20939 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 239 frames — gpu mean 2.42 p50 2.42 p95 2.46 max 2.48 ms, unread 1 | arm e, renderer painter, materials 11:KIND:LOOP+SOLID+TEXT
+         1704216665.209 20921 20939 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 239 frames — gpu mean 2.44 p50 2.43 p95 2.47 max 2.53 ms, unread 1 | arm e, renderer painter, materials 11:KIND:LOOP+SOLID+TEXT
+         1704216669.208 20921 20939 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 236 frames — gpu mean 2.44 p50 2.43 p95 2.47 max 2.62 ms, unread 4 | arm e, renderer painter, materials 11:KIND:LOOP+SOLID+TEXT
+         1704216673.205 20921 20939 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 238 frames — gpu mean 2.43 p50 2.43 p95 2.47 max 2.61 ms, unread 2 | arm e, renderer painter, materials 11:KIND:LOOP+SOLID+TEXT
+         1704216677.203 20921 20939 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 239 frames — gpu mean 2.43 p50 2.43 p95 2.47 max 2.60 ms, unread 1 | arm e, renderer painter, materials 11:KIND:LOOP+SOLID+TEXT
+         1704216677.467 20921 20939 I Unity   : [showcase] renderer: painter
+         1704216677.484 20921 20939 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216677.485 20921 20939 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216677.485 20921 20939 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216677.485 20921 20939 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216677.486 20921 20939 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216677.486 20921 20939 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216677.486 20921 20939 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216677.486 20921 20939 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216677.487 20921 20939 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216677.487 20921 20939 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216677.487 20921 20939 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216677.487 20921 20939 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216677.487 20921 20939 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216677.488 20921 20939 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216677.488 20921 20939 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216677.488 20921 20939 I Unity   : [showcase] drew scene typography: 393 instance(s), rung RawBuffer
+         1704216678.539 20921 20939 I Unity   : [showcase] renderer: painter
+         1704216678.575 20921 20939 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216678.575 20921 20939 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216678.576 20921 20939 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216678.577 20921 20939 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216678.577 20921 20939 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216678.577 20921 20939 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216678.578 20921 20939 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216678.578 20921 20939 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216678.578 20921 20939 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216678.579 20921 20939 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216678.579 20921 20939 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216678.579 20921 20939 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216678.580 20921 20939 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216678.580 20921 20939 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216678.580 20921 20939 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216678.581 20921 20939 I Unity   : [showcase] drew scene typography: 393 instance(s), rung RawBuffer
+         1704216679.800 20921 20939 I Unity   : [showcase] renderer: painter
+         1704216679.819 20921 20939 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216679.819 20921 20939 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216679.819 20921 20939 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216679.819 20921 20939 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216679.820 20921 20939 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216679.820 20921 20939 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216679.820 20921 20939 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216679.820 20921 20939 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216679.820 20921 20939 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216679.821 20921 20939 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216679.821 20921 20939 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216679.821 20921 20939 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216679.821 20921 20939 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216679.822 20921 20939 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216679.822 20921 20939 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216679.822 20921 20939 I Unity   : [showcase] drew scene typography: 393 instance(s), rung RawBuffer
+         1704216683.873 20921 20939 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 239 frames — gpu mean 3.03 p50 3.02 p95 3.05 max 5.07 ms, unread 1 | arm a, renderer painter, materials 11::LOOP
+         1704216687.871 20921 20939 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 240 frames — gpu mean 3.00 p50 3.00 p95 3.03 max 3.05 ms, unread 0 | arm a, renderer painter, materials 11::LOOP
+         1704216691.869 20921 20939 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 240 frames — gpu mean 3.00 p50 3.00 p95 3.03 max 3.05 ms, unread 0 | arm a, renderer painter, materials 11::LOOP
+         1704216695.865 20921 20939 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 240 frames — gpu mean 3.01 p50 3.00 p95 3.04 max 3.07 ms, unread 0 | arm a, renderer painter, materials 11::LOOP
+         1704216699.864 20921 20939 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 240 frames — gpu mean 3.01 p50 3.00 p95 3.03 max 3.14 ms, unread 0 | arm a, renderer painter, materials 11::LOOP

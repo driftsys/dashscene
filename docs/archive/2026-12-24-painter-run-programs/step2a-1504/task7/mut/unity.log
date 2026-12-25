@@ -1,0 +1,133 @@
+== C-band-and-snap-kernels | just unity-conformance | rc=1
+   [unity-conformance] 14 of 2750 value(s) differ from <worktrees>/v021-fragment-cost-2/conformance/layer2-probes.json, measured through Metal (Apple M3).
+   [unity-conformance] FAILED with 15 problem(s).
+   error: recipe `unity-conformance` failed with exit code 1
+tree clean after the last restore
+== E-one-box-vertex-reads-no-clip-box | just unity-editor | rc=1
+   [unity-editor] Packages/com.driftsys.dashscene/Runtime/Resources/Dashscene/Text.shader pass 0 GLES3x with DASHSCENE_PROCEDURAL: vertex reads [_DsExtents, _DsGlyphs, _DsInstances, _DsPaints] and at most 2 table row(s), and passes 5 location(s), fragment reads [] and samples [_DsAtlas, _DsGradientStrip], fragment mediump []
+   [unity-editor] Packages/com.driftsys.dashscene/Runtime/Resources/Dashscene/Text.shader pass 0 GLES3x with DASHSCENE_PROCEDURAL + DS_HAS_CLIPS: vertex reads [_DsExtents, _DsGlyphs, _DsInstances, _DsPaints] and at most 2 table row(s), and passes 6 location(s), fragment reads [_DsClipBoxes] and samples [_DsAtlas, _DsGradientStrip], fragment mediump []
+   [unity-editor] Packages/com.driftsys.dashscene/Runtime/Resources/Dashscene/Text.shader pass 0 GLES3x with DASHSCENE_PROCEDURAL + DS_ONE_CLIP_BOX: vertex reads [_DsExtents, _DsGlyphs, _DsInstances] and at most 2 table row(s), and passes 8 location(s), fragment reads [] and samples [_DsAtlas], fragment mediump []
+   [unity-editor] Packages/com.driftsys.dashscene/Runtime/Resources/Dashscene/UnlitOverlay.shader pass 0 GLES3x with DASHSCENE_PROCEDURAL: vertex reads [_DsExtents, _DsInstances, _DsPaints] and at most 2 table row(s), and passes 5 location(s), fragment reads [] and samples [_DsGradientStrip], fragment mediump []
+   [unity-editor] Packages/com.driftsys.dashscene/Runtime/Resources/Dashscene/UnlitOverlay.shader pass 0 GLES3x with DASHSCENE_PROCEDURAL + DS_HAS_CLIPS: vertex reads [_DsExtents, _DsInstances, _DsPaints] and at most 2 table row(s), and passes 6 location(s), fragment reads [_DsClipBoxes] and samples [_DsGradientStrip], fragment mediump []
+   [unity-editor] Packages/com.driftsys.dashscene/Runtime/Resources/Dashscene/UnlitOverlay.shader pass 0 GLES3x with DASHSCENE_PROCEDURAL + DS_HAS_STROKES: vertex reads [_DsExtents, _DsInstances, _DsPaints, _DsStrokes] and at most 2 table row(s), and passes 5 location(s), fragment reads [] and samples [_DsGradientStrip], fragment mediump []
+   [unity-editor] Packages/com.driftsys.dashscene/Runtime/Resources/Dashscene/UnlitOverlay.shader pass 0 GLES3x with DASHSCENE_PROCEDURAL + DS_HAS_CLIPS + DS_HAS_STROKES: vertex reads [_DsExtents, _DsInstances, _DsPaints, _DsStrokes] and at most 2 table row(s), and passes 6 location(s), fragment reads [_DsClipBoxes] and samples [_DsGradientStrip], fragment mediump []
+   [unity-editor] Packages/com.driftsys.dashscene/Runtime/Resources/Dashscene/UnlitOverlay.shader pass 0 GLES3x with DASHSCENE_PROCEDURAL + DS_ONLY_SOLID: vertex reads [_DsExtents, _DsInstances, _DsPaints] and at most 1 table row(s), and passes 5 location(s), fragment reads [] and samples [], fragment mediump []
+   [unity-editor] Packages/com.driftsys.dashscene/Runtime/Resources/Dashscene/UnlitOverlay.shader pass 0 GLES3x with DASHSCENE_PROCEDURAL + DS_HAS_CLIPS + DS_ONLY_SOLID: vertex reads [_DsExtents, _DsInstances, _DsPaints] and at most 1 table row(s), and passes 6 location(s), fragment reads [_DsClipBoxes] and samples [], fragment mediump []
+   [unity-editor] Packages/com.driftsys.dashscene/Runtime/Resources/Dashscene/UnlitOverlay.shader pass 0 GLES3x with DASHSCENE_PROCEDURAL + DS_ONE_CLIP_BOX + DS_ONLY_SOLID: vertex reads [_DsExtents, _DsInstances, _DsPaints] and at most 1 table row(s), and passes 8 location(s), fragment reads [] and samples [], fragment mediump []
+   [unity-editor] Packages/com.driftsys.dashscene/Runtime/Resources/Dashscene/UnlitOverlay.shader pass 0 GLES3x with DASHSCENE_PROCEDURAL + DS_ONLY_GRADIENT: vertex reads [_DsExtents, _DsInstances, _DsPaints] and at most 2 table row(s), and passes 5 location(s), fragment reads [] and samples [_DsGradientStrip], fragment mediump []
+   [unity-editor] Packages/com.driftsys.dashscene/Runtime/Resources/Dashscene/UnlitOverlay.shader pass 0 GLES3x with DASHSCENE_PROCEDURAL + DS_HAS_CLIPS + DS_ONLY_GRADIENT: vertex reads [_DsExtents, _DsInstances, _DsPaints] and at most 2 table row(s), and passes 6 location(s), fragment reads [_DsClipBoxes] and samples [_DsGradientStrip], fragment mediump []
+   [unity-editor] Packages/com.driftsys.dashscene/Runtime/Resources/Dashscene/UnlitOverlay.shader pass 0 GLES3x with DASHSCENE_PROCEDURAL + DS_ONE_CLIP_BOX + DS_ONLY_GRADIENT: vertex reads [_DsExtents, _DsInstances, _DsPaints] and at most 2 table row(s), and passes 8 location(s), fragment reads [] and samples [_DsGradientStrip], fragment mediump []
+   [unity-editor] Packages/com.driftsys.dashscene/Runtime/Resources/Dashscene/UnlitOverlay.shader pass 0 GLES3x with DASHSCENE_PROCEDURAL + DS_ONLY_STROKE: vertex reads [_DsExtents, _DsInstances, _DsStrokes] and at most 2 table row(s), and passes 5 location(s), fragment reads [] and samples [], fragment mediump []
+   [unity-editor] Packages/com.driftsys.dashscene/Runtime/Resources/Dashscene/UnlitOverlay.shader pass 0 GLES3x with DASHSCENE_PROCEDURAL + DS_HAS_CLIPS + DS_ONLY_STROKE: vertex reads [_DsExtents, _DsInstances, _DsStrokes] and at most 2 table row(s), and passes 6 location(s), fragment reads [_DsClipBoxes] and samples [], fragment mediump []
+   [unity-editor] Packages/com.driftsys.dashscene/Runtime/Resources/Dashscene/UnlitOverlay.shader pass 0 GLES3x with DASHSCENE_PROCEDURAL + DS_ONE_CLIP_BOX + DS_ONLY_STROKE: vertex reads [_DsExtents, _DsInstances, _DsStrokes] and at most 2 table row(s), and passes 8 location(s), fragment reads [] and samples [], fragment mediump []
+   [unity-editor] FAILED with 4 problem(s).
+   error: recipe `unity-editor` failed with exit code 1
+tree clean after the last restore
+== E-location-parser-finds-nothing | just unity-editor | rc=1
+   [unity-editor] Packages/com.driftsys.dashscene/Runtime/Resources/Dashscene/Text.shader pass 0 GLES3x with DASHSCENE_PROCEDURAL: vertex reads [_DsExtents, _DsGlyphs, _DsInstances, _DsPaints] and at most 2 table row(s), and passes 0 location(s), fragment reads [] and samples [_DsAtlas, _DsGradientStrip], fragment mediump []
+   [unity-editor] Packages/com.driftsys.dashscene/Runtime/Resources/Dashscene/Text.shader pass 0 GLES3x with DASHSCENE_PROCEDURAL + DS_HAS_CLIPS: vertex reads [_DsExtents, _DsGlyphs, _DsInstances, _DsPaints] and at most 2 table row(s), and passes 0 location(s), fragment reads [_DsClipBoxes] and samples [_DsAtlas, _DsGradientStrip], fragment mediump []
+   [unity-editor] Packages/com.driftsys.dashscene/Runtime/Resources/Dashscene/Text.shader pass 0 GLES3x with DASHSCENE_PROCEDURAL + DS_ONE_CLIP_BOX: vertex reads [_DsClipBoxes, _DsExtents, _DsGlyphs, _DsInstances] and at most 2 table row(s), and passes 0 location(s), fragment reads [] and samples [_DsAtlas], fragment mediump []
+   [unity-editor] Packages/com.driftsys.dashscene/Runtime/Resources/Dashscene/UnlitOverlay.shader pass 0 GLES3x with DASHSCENE_PROCEDURAL: vertex reads [_DsExtents, _DsInstances, _DsPaints] and at most 2 table row(s), and passes 0 location(s), fragment reads [] and samples [_DsGradientStrip], fragment mediump []
+   [unity-editor] Packages/com.driftsys.dashscene/Runtime/Resources/Dashscene/UnlitOverlay.shader pass 0 GLES3x with DASHSCENE_PROCEDURAL + DS_HAS_CLIPS: vertex reads [_DsExtents, _DsInstances, _DsPaints] and at most 2 table row(s), and passes 0 location(s), fragment reads [_DsClipBoxes] and samples [_DsGradientStrip], fragment mediump []
+   [unity-editor] Packages/com.driftsys.dashscene/Runtime/Resources/Dashscene/UnlitOverlay.shader pass 0 GLES3x with DASHSCENE_PROCEDURAL + DS_HAS_STROKES: vertex reads [_DsExtents, _DsInstances, _DsPaints, _DsStrokes] and at most 2 table row(s), and passes 0 location(s), fragment reads [] and samples [_DsGradientStrip], fragment mediump []
+   [unity-editor] Packages/com.driftsys.dashscene/Runtime/Resources/Dashscene/UnlitOverlay.shader pass 0 GLES3x with DASHSCENE_PROCEDURAL + DS_HAS_CLIPS + DS_HAS_STROKES: vertex reads [_DsExtents, _DsInstances, _DsPaints, _DsStrokes] and at most 2 table row(s), and passes 0 location(s), fragment reads [_DsClipBoxes] and samples [_DsGradientStrip], fragment mediump []
+   [unity-editor] Packages/com.driftsys.dashscene/Runtime/Resources/Dashscene/UnlitOverlay.shader pass 0 GLES3x with DASHSCENE_PROCEDURAL + DS_ONLY_SOLID: vertex reads [_DsExtents, _DsInstances, _DsPaints] and at most 1 table row(s), and passes 0 location(s), fragment reads [] and samples [], fragment mediump []
+   [unity-editor] Packages/com.driftsys.dashscene/Runtime/Resources/Dashscene/UnlitOverlay.shader pass 0 GLES3x with DASHSCENE_PROCEDURAL + DS_HAS_CLIPS + DS_ONLY_SOLID: vertex reads [_DsExtents, _DsInstances, _DsPaints] and at most 1 table row(s), and passes 0 location(s), fragment reads [_DsClipBoxes] and samples [], fragment mediump []
+   [unity-editor] Packages/com.driftsys.dashscene/Runtime/Resources/Dashscene/UnlitOverlay.shader pass 0 GLES3x with DASHSCENE_PROCEDURAL + DS_ONE_CLIP_BOX + DS_ONLY_SOLID: vertex reads [_DsClipBoxes, _DsExtents, _DsInstances, _DsPaints] and at most 1 table row(s), and passes 0 location(s), fragment reads [] and samples [], fragment mediump []
+   [unity-editor] Packages/com.driftsys.dashscene/Runtime/Resources/Dashscene/UnlitOverlay.shader pass 0 GLES3x with DASHSCENE_PROCEDURAL + DS_ONLY_GRADIENT: vertex reads [_DsExtents, _DsInstances, _DsPaints] and at most 2 table row(s), and passes 0 location(s), fragment reads [] and samples [_DsGradientStrip], fragment mediump []
+   [unity-editor] Packages/com.driftsys.dashscene/Runtime/Resources/Dashscene/UnlitOverlay.shader pass 0 GLES3x with DASHSCENE_PROCEDURAL + DS_HAS_CLIPS + DS_ONLY_GRADIENT: vertex reads [_DsExtents, _DsInstances, _DsPaints] and at most 2 table row(s), and passes 0 location(s), fragment reads [_DsClipBoxes] and samples [_DsGradientStrip], fragment mediump []
+   [unity-editor] Packages/com.driftsys.dashscene/Runtime/Resources/Dashscene/UnlitOverlay.shader pass 0 GLES3x with DASHSCENE_PROCEDURAL + DS_ONE_CLIP_BOX + DS_ONLY_GRADIENT: vertex reads [_DsClipBoxes, _DsExtents, _DsInstances, _DsPaints] and at most 2 table row(s), and passes 0 location(s), fragment reads [] and samples [_DsGradientStrip], fragment mediump []
+   [unity-editor] Packages/com.driftsys.dashscene/Runtime/Resources/Dashscene/UnlitOverlay.shader pass 0 GLES3x with DASHSCENE_PROCEDURAL + DS_ONLY_STROKE: vertex reads [_DsExtents, _DsInstances, _DsStrokes] and at most 2 table row(s), and passes 0 location(s), fragment reads [] and samples [], fragment mediump []
+   [unity-editor] Packages/com.driftsys.dashscene/Runtime/Resources/Dashscene/UnlitOverlay.shader pass 0 GLES3x with DASHSCENE_PROCEDURAL + DS_HAS_CLIPS + DS_ONLY_STROKE: vertex reads [_DsExtents, _DsInstances, _DsStrokes] and at most 2 table row(s), and passes 0 location(s), fragment reads [_DsClipBoxes] and samples [], fragment mediump []
+   [unity-editor] Packages/com.driftsys.dashscene/Runtime/Resources/Dashscene/UnlitOverlay.shader pass 0 GLES3x with DASHSCENE_PROCEDURAL + DS_ONE_CLIP_BOX + DS_ONLY_STROKE: vertex reads [_DsClipBoxes, _DsExtents, _DsInstances, _DsStrokes] and at most 2 table row(s), and passes 0 location(s), fragment reads [] and samples [], fragment mediump []
+   [unity-editor] the location count does not read its fixed sample of GLES text: it counts 0 location(s), not 4.
+   [unity-editor] FAILED with 1 problem(s).
+   error: recipe `unity-editor` failed with exit code 1
+tree clean after the last restore
+== E-one-box-sets-not-compiled | just unity-editor | rc=1
+   [unity-editor] Packages/com.driftsys.dashscene/Runtime/Resources/Dashscene/Text.shader pass 0 GLES3x with DASHSCENE_PROCEDURAL: vertex reads [_DsExtents, _DsGlyphs, _DsInstances, _DsPaints] and at most 2 table row(s), and passes 5 location(s), fragment reads [] and samples [_DsAtlas, _DsGradientStrip], fragment mediump []
+   [unity-editor] Packages/com.driftsys.dashscene/Runtime/Resources/Dashscene/Text.shader pass 0 GLES3x with DASHSCENE_PROCEDURAL + DS_HAS_CLIPS: vertex reads [_DsExtents, _DsGlyphs, _DsInstances, _DsPaints] and at most 2 table row(s), and passes 6 location(s), fragment reads [_DsClipBoxes] and samples [_DsAtlas, _DsGradientStrip], fragment mediump []
+   [unity-editor] Packages/com.driftsys.dashscene/Runtime/Resources/Dashscene/Text.shader pass 0 GLES3x with DASHSCENE_PROCEDURAL + DS_ONE_CLIP_BOX: vertex reads [_DsClipBoxes, _DsExtents, _DsGlyphs, _DsInstances] and at most 2 table row(s), and passes 8 location(s), fragment reads [] and samples [_DsAtlas], fragment mediump []
+   [unity-editor] Packages/com.driftsys.dashscene/Runtime/Resources/Dashscene/UnlitOverlay.shader pass 0 GLES3x with DASHSCENE_PROCEDURAL: vertex reads [_DsExtents, _DsInstances, _DsPaints] and at most 2 table row(s), and passes 5 location(s), fragment reads [] and samples [_DsGradientStrip], fragment mediump []
+   [unity-editor] Packages/com.driftsys.dashscene/Runtime/Resources/Dashscene/UnlitOverlay.shader pass 0 GLES3x with DASHSCENE_PROCEDURAL + DS_HAS_CLIPS: vertex reads [_DsExtents, _DsInstances, _DsPaints] and at most 2 table row(s), and passes 6 location(s), fragment reads [_DsClipBoxes] and samples [_DsGradientStrip], fragment mediump []
+   [unity-editor] Packages/com.driftsys.dashscene/Runtime/Resources/Dashscene/UnlitOverlay.shader pass 0 GLES3x with DASHSCENE_PROCEDURAL + DS_HAS_STROKES: vertex reads [_DsExtents, _DsInstances, _DsPaints, _DsStrokes] and at most 2 table row(s), and passes 5 location(s), fragment reads [] and samples [_DsGradientStrip], fragment mediump []
+   [unity-editor] Packages/com.driftsys.dashscene/Runtime/Resources/Dashscene/UnlitOverlay.shader pass 0 GLES3x with DASHSCENE_PROCEDURAL + DS_HAS_CLIPS + DS_HAS_STROKES: vertex reads [_DsExtents, _DsInstances, _DsPaints, _DsStrokes] and at most 2 table row(s), and passes 6 location(s), fragment reads [_DsClipBoxes] and samples [_DsGradientStrip], fragment mediump []
+   [unity-editor] Packages/com.driftsys.dashscene/Runtime/Resources/Dashscene/UnlitOverlay.shader pass 0 GLES3x with DASHSCENE_PROCEDURAL + DS_ONLY_SOLID: vertex reads [_DsExtents, _DsInstances, _DsPaints] and at most 1 table row(s), and passes 5 location(s), fragment reads [] and samples [], fragment mediump []
+   [unity-editor] Packages/com.driftsys.dashscene/Runtime/Resources/Dashscene/UnlitOverlay.shader pass 0 GLES3x with DASHSCENE_PROCEDURAL + DS_HAS_CLIPS + DS_ONLY_SOLID: vertex reads [_DsExtents, _DsInstances, _DsPaints] and at most 1 table row(s), and passes 6 location(s), fragment reads [_DsClipBoxes] and samples [], fragment mediump []
+   [unity-editor] Packages/com.driftsys.dashscene/Runtime/Resources/Dashscene/UnlitOverlay.shader pass 0 GLES3x with DASHSCENE_PROCEDURAL + DS_ONE_CLIP_BOX + DS_ONLY_SOLID: vertex reads [_DsClipBoxes, _DsExtents, _DsInstances, _DsPaints] and at most 1 table row(s), and passes 8 location(s), fragment reads [] and samples [], fragment mediump []
+   [unity-editor] Packages/com.driftsys.dashscene/Runtime/Resources/Dashscene/UnlitOverlay.shader pass 0 GLES3x with DASHSCENE_PROCEDURAL + DS_ONLY_GRADIENT: vertex reads [_DsExtents, _DsInstances, _DsPaints] and at most 2 table row(s), and passes 5 location(s), fragment reads [] and samples [_DsGradientStrip], fragment mediump []
+   [unity-editor] Packages/com.driftsys.dashscene/Runtime/Resources/Dashscene/UnlitOverlay.shader pass 0 GLES3x with DASHSCENE_PROCEDURAL + DS_HAS_CLIPS + DS_ONLY_GRADIENT: vertex reads [_DsExtents, _DsInstances, _DsPaints] and at most 2 table row(s), and passes 6 location(s), fragment reads [_DsClipBoxes] and samples [_DsGradientStrip], fragment mediump []
+   [unity-editor] Packages/com.driftsys.dashscene/Runtime/Resources/Dashscene/UnlitOverlay.shader pass 0 GLES3x with DASHSCENE_PROCEDURAL + DS_ONE_CLIP_BOX + DS_ONLY_GRADIENT: vertex reads [_DsClipBoxes, _DsExtents, _DsInstances, _DsPaints] and at most 2 table row(s), and passes 8 location(s), fragment reads [] and samples [_DsGradientStrip], fragment mediump []
+   [unity-editor] Packages/com.driftsys.dashscene/Runtime/Resources/Dashscene/UnlitOverlay.shader pass 0 GLES3x with DASHSCENE_PROCEDURAL + DS_ONLY_STROKE: vertex reads [_DsExtents, _DsInstances, _DsStrokes] and at most 2 table row(s), and passes 5 location(s), fragment reads [] and samples [], fragment mediump []
+   [unity-editor] Packages/com.driftsys.dashscene/Runtime/Resources/Dashscene/UnlitOverlay.shader pass 0 GLES3x with DASHSCENE_PROCEDURAL + DS_HAS_CLIPS + DS_ONLY_STROKE: vertex reads [_DsExtents, _DsInstances, _DsStrokes] and at most 2 table row(s), and passes 6 location(s), fragment reads [_DsClipBoxes] and samples [], fragment mediump []
+   [unity-editor] Packages/com.driftsys.dashscene/Runtime/Resources/Dashscene/UnlitOverlay.shader pass 0 GLES3x with DASHSCENE_PROCEDURAL + DS_ONE_CLIP_BOX + DS_ONLY_STROKE: vertex reads [_DsClipBoxes, _DsExtents, _DsInstances, _DsStrokes] and at most 2 table row(s), and passes 8 location(s), fragment reads [] and samples [], fragment mediump []
+   [unity-editor] FAILED with 8 problem(s).
+   error: recipe `unity-editor` failed with exit code 1
+tree clean after the last restore
+== R-readback-skips-a-class-material | just unity-render | rc=1
+   unity-render: FAILURE: 0 of 10 materials do not carry the keywords of their own program and clip state for this document, and an overlay painter with no atlas has 11 materials. DS_HAS_STROKES belongs on the two general ones alone, DS_HAS_CLIPS on the four with the clip loop, and DS_ONE_CLIP_BOX on the three for one clip box.
+   unity-render: settle — 0 of 786432 pixels differ between the capture after frame 1 and the capture after frame 60
+   unity-render: settle — the skipped frame is 784 B/frame cheaper than the cheapest drawn one, both carrying this gate's own frame; that difference is also this comparison's detection floor
+   unity-render: FAIL with 1 problem(s)
+   error: recipe `unity-render` failed with exit code 1
+tree clean after the last restore
+== R-readback-skips-a-text-material | just unity-render | rc=1
+   unity-render: settle — 0 of 786432 pixels differ between the capture after frame 1 and the capture after frame 60
+   unity-render: settle — the skipped frame is 784 B/frame cheaper than the cheapest drawn one, both carrying this gate's own frame; that difference is also this comparison's detection floor
+   unity-render: cutout: 601144 of 786432 pixels differ between the two cutoffs
+   unity-render: FAILURE: the order phase compared 16 material(s), not 17, so this run cannot tell a painter that sets the keywords of every material from one that leaves some out. An overlay painter has one class material per program and clip state, and the order fixture's two atlases are what mint the text materials, three for each.
+   unity-render: FAIL with 1 problem(s)
+   error: recipe `unity-render` failed with exit code 1
+tree clean after the last restore
+== R-one-box-runs-draw-with-the-loop-material | just unity-render | rc=1
+   unity-render: settle — 0 of 786432 pixels differ between the capture after frame 1 and the capture after frame 60
+   unity-render: settle — the skipped frame is 784 B/frame cheaper than the cheapest drawn one, both carrying this gate's own frame; that difference is also this comparison's detection floor
+   unity-render: cutout: 601144 of 786432 pixels differ between the two cutoffs
+   unity-render: FAILURE: 4 ordered run(s) of the clip frame name a material that does not carry the keywords of the run's program and clip state.
+   unity-render: FAIL with 1 problem(s)
+   error: recipe `unity-render` failed with exit code 1
+tree clean after the last restore
+== R-clip-fixture-not-staged | just unity-render | rc=1
+   unity-render: settle — 0 of 786432 pixels differ between the capture after frame 1 and the capture after frame 60
+   unity-render: settle — the skipped frame is 784 B/frame cheaper than the cheapest drawn one, both carrying this gate's own frame; that difference is also this comparison's detection floor
+   unity-render: cutout: 601144 of 786432 pixels differ between the two cutoffs
+   unity-render: FAILURE: clip.dsb could not be loaded and given a painter, so the one-box programs are judged by nothing: FileNotFoundException: Could not find file "<worktrees>/v021-fragment-cost-2/target/unity-render-gate/Build/RenderGate.app/Contents/Resources/Data/StreamingAssets/clip.dsb"
+   unity-render: FAIL with 1 problem(s)
+   error: recipe `unity-render` failed with exit code 1
+tree clean after the last restore
+== R-kind-probe-refusals | just unity-render | rc=1
+   unity-render: FAILURE: the undrawn frame already has the colour of the stroke at instance 30, so this probe says nothing about the drawn frame.
+   unity-render: FAILURE: the undrawn frame already has the colour of the stroke at instance 32, so this probe says nothing about the drawn frame.
+   unity-render: FAILURE: the undrawn frame already has the colour of the stroke at instance 34, so this probe says nothing about the drawn frame.
+   unity-render: FAILURE: the document has no point of a linear gradient that this gate can judge, so nothing holds the gradient material to the tolerance.
+   unity-render: settle — 0 of 786432 pixels differ between the capture after frame 1 and the capture after frame 60
+   unity-render: settle — the skipped frame is 784 B/frame cheaper than the cheapest drawn one, both carrying this gate's own frame; that difference is also this comparison's detection floor
+   unity-render: FAIL with 4 problem(s)
+   error: recipe `unity-render` failed with exit code 1
+tree clean after the last restore
+== R-clip-probe-refusals | just unity-render | rc=1
+   unity-render: settle — 0 of 786432 pixels differ between the capture after frame 1 and the capture after frame 60
+   unity-render: settle — the skipped frame is 784 B/frame cheaper than the cheapest drawn one, both carrying this gate's own frame; that difference is also this comparison's detection floor
+   unity-render: cutout: 601144 of 786432 pixels differ between the two cutoffs
+   unity-render: FAILURE: clip: solid probe, kept: instance 11 names 1 clip box(es), not 2, or does not reach the point. The fixture and the probes no longer agree.
+   unity-render: FAILURE: clip: solid probe, cut: the undrawn frame already has the expected colour, so this probe says nothing about the drawn frame.
+   unity-render: FAILURE: clip: gradient probe, kept: the undrawn frame already has the expected colour, so this probe says nothing about the drawn frame.
+   unity-render: FAILURE: clip: gradient probe, cut: the undrawn frame already has the expected colour, so this probe says nothing about the drawn frame.
+   unity-render: FAILURE: clip: stroke probe, kept: the undrawn frame already has the expected colour, so this probe says nothing about the drawn frame.
+   unity-render: FAILURE: clip: stroke probe, cut: the undrawn frame already has the expected colour, so this probe says nothing about the drawn frame.
+   unity-render: FAILURE: clip: glyph probe, kept: the undrawn frame already has the expected colour, so this probe says nothing about the drawn frame.
+   unity-render: FAILURE: clip: glyph probe, cut: the undrawn frame already has the expected colour, so this probe says nothing about the drawn frame.
+   unity-render: FAILURE: clip: nested probe, kept: the undrawn frame already has the expected colour, so this probe says nothing about the drawn frame.
+   unity-render: FAILURE: clip: nested inner box probe, cut: the undrawn frame already has the expected colour, so this probe says nothing about the drawn frame.
+   unity-render: FAILURE: clip: nested outer box probe, cut: the undrawn frame already has the expected colour, so this probe says nothing about the drawn frame.
+   unity-render: FAIL with 11 problem(s)
+   error: recipe `unity-render` failed with exit code 1
+tree clean after the last restore
+== R-clip-node-not-found | just unity-render | rc=1
+   unity-render: settle — 0 of 786432 pixels differ between the capture after frame 1 and the capture after frame 60
+   unity-render: settle — the skipped frame is 784 B/frame cheaper than the cheapest drawn one, both carrying this gate's own frame; that difference is also this comparison's detection floor
+   unity-render: cutout: 601144 of 786432 pixels differ between the two cutoffs
+   unity-render: FAILURE: the clip fixture packs solid 11, gradient 12, stroke 13, glyph 14 and nested -1, and -1 is a node its packing does not have.
+   unity-render: FAIL with 1 problem(s)
+   error: recipe `unity-render` failed with exit code 1
+tree clean after the last restore

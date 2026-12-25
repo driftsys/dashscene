@@ -1,0 +1,7 @@
+unity-frame-cost: device Pixel 5, commit e4281870, 1 sweep(s) of 25s per entry, player arguments '-renderer painter -pulse 0'
+unity-frame-cost: sweep A
+unity-frame-cost: sweep A: 0 sample(s) over 8 entries
+unity-frame-cost: sweep A: extent(s) 2340x1080 
+unity-frame-cost: held at rest (-pulse 0): no frame-cost or thread-cost table
+unity-frame-cost: unity-cpu.md holds 1 row(s) and none has a numeric cpu ms per presented frame.
+unity-frame-cost: Each row shows which of cpu %, window s or presented frames is missing: docs/archive/2026-12-24-painter-run-programs/step2a-1504/session/r1-clip-product/unity-cpu.md

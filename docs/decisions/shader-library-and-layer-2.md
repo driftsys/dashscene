@@ -68,10 +68,10 @@ consumer** (2026-08-23, issue #828). `conformance/layer2-probes.json` carries
 the inputs, the expected values and the tolerances for every function
 `tests/shaders/conformance.wgsl` has an entry point for. `layer2_conformance.rs`
 reads those expectations rather than deriving what the shader owes while judging
-it. The references still run — thirteen `the_recorded_*` tests run them against
-the same file — which is a different thing from computing an expectation at
-judging time, and is what says the file is right. **Not everything moved**: the
-file carries the claims that are one value at one input, and the rest stay
+it. The references still run — one `the_recorded_*` test per function runs them
+against the same file — which is a different thing from computing an expectation
+at judging time, and is what says the file is right. **Not everything moved**:
+the file carries the claims that are one value at one input, and the rest stay
 properties in the suite. The rule for which is which is stated in
 `docs/design/dashscene-gpu.md` under "The probe table, and what stays a
 property" and is not restated here.

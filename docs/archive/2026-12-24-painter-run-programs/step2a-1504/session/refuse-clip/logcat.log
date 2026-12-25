@@ -1,0 +1,6 @@
+         1704268193.232  1840  6976 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.driftsys.dashscene.showcase/com.unity3d.player.UnityPlayerActivity (has extras)} with LAUNCH_SINGLE_TASK from uid 2000 (BAL_ALLOW_PERMISSION) result code=0
+         1704268195.779 26631 26649 W Unity   : [showcase] thread cost counters this player cannot record: Render Thread, Canvas.SendWillRenderCanvases, Canvas.BuildBatch, GC Allocated In Frame
+         1704268195.813 26631 26649 I Unity   : [showcase] entries: 8 (3 scene(s), 5 document(s))
+         1704268195.814 26631 26649 I Unity   : [showcase] drawable: 2340x1080 px, document framing 400
+         1704268195.815 26631 26649 I Unity   : [showcase] graphics: Vulkan, Adreno (TM) 620, Vulkan 1.1.0 [512.490.0 (0x801ea000)]
+         1704268195.850 26631 26649 E Unity   : [dashscene] -clip-state takes none-as-loop or onebox-as-loop, and got 'foo'.

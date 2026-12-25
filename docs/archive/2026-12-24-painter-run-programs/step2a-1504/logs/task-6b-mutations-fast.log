@@ -1,0 +1,27 @@
+== count2
+  FAIL  a clipped instance takes the clip code when the edge width is small against its coordinates: a distant edge of the second box: OneBox, expected Loop
+  FAIL  an instance that a clip box may cut takes the one-box state with one box, and the loop with two: an instance inside the first of two boxes and cut by the second has the clip state OneBox, not Loop
+  FAIL  a NaN in any input of the clip test selects the clip code: a NaN in word 0 of the second clip box has the clip state OneBox, not Loop
+  FAIL  the ordered runs are cut where the clip state changes, for nodes and for glyphs: runs by clip state: got (-1, None, 0, 2), (-1, OneBox, 2, 2), (-1, None, 4, 1), (-1, OneBox, 5, 1), (0, None, 6, 1), (0, OneBox, 7, 3), (0, None, 10, 1), expected (-1, None, 0, 2), (-1, OneBox, 2, 1), (-1, Loop, 3, 1), (-1, None, 4, 1), (-1,
+ffi-check: 4 of 105 checks failed
+== general
+  FAIL  the general program takes the loop for an instance with one clip box: an unknown kind, a solid and a glyph: got (-1, None, 0, 1), (-1, OneBox, 1, 1), (-1, OneBox, 2, 1), (0, OneBox, 3, 1)
+ffi-check: 1 of 105 checks failed
+== cut
+  FAIL  the ordered runs are cut where the clip state changes, for nodes and for glyphs: runs by clip state: got (-1, None, 0, 2), (-1, OneBox, 2, 2), (-1, None, 4, 1), (-1, OneBox, 5, 1), (0, None, 6, 1), (0, OneBox, 7, 3), (0, None, 10, 1), expected (-1, None, 0, 2), (-1, OneBox, 2, 1), (-1, Loop, 3, 1), (-1, None, 4, 1), (-1,
+ffi-check: 1 of 105 checks failed
+== pragmaO
+test every_class_that_reaches_an_arm_declares_the_keyword_that_removes_it ... FAILED
+test result: FAILED. 7 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+test result: FAILED. 7 passed; 2 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+test the_blended_shaders_alone_declare_the_one_box_clip_state ... FAILED
+test the_blended_shaders_declare_the_procedural_variant_and_the_lit_shaders_do_not ... FAILED
+== pragmaT
+test every_class_that_reaches_an_arm_declares_the_keyword_that_removes_it ... FAILED
+test result: FAILED. 7 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+test result: FAILED. 7 passed; 2 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+test the_blended_shaders_alone_declare_the_one_box_clip_state ... FAILED
+test the_blended_shaders_declare_the_procedural_variant_and_the_lit_shaders_do_not ... FAILED
+== bind
+test draw_binds_the_heap_on_every_material_the_painter_registered ... FAILED
+test result: FAILED. 8 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s

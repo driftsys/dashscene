@@ -1,0 +1,10 @@
+## swap the two arguments at the call
+test the_per_pixel_stroke_part_agrees_with_stroke_coverage ... FAILED
+stroke_band_coverage and stroke_coverage differ at 184 of 729 input(s); the first is (d, width, align, aa) = [-4.0, 4.0, 0.0, 0.5]: the part gives 0, the whole gives 0.5
+test result: FAILED. 36 passed; 1 failed; 1 ignored; 0 measured; 0 filtered out; finished in 11.14s
+## distances not divided
+test the_per_pixel_stroke_part_agrees_with_stroke_coverage ... FAILED
+stroke_band_coverage and stroke_coverage differ at 33 of 729 input(s); the first is (d, width, align, aa) = [-0.5, 0.5, 1.0, 0.5]: the part gives 0.25, the whole gives 0
+test result: FAILED. 36 passed; 1 failed; 1 ignored; 0 measured; 0 filtered out; finished in 12.34s
+## none
+test result: ok. 37 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 11.32s

@@ -93,7 +93,7 @@ struct ClipBox {
 
 // Mirrors `dashscene_gpu::render::GpuStroke`, which is `dashpaint::Stroke` in
 // std430 order. `align` is 0 = Inside, 1 = Center, 2 = Outside — the numbers
-// `sdf.wgsl`'s `stroke_coverage` is written against, assigned on the Rust side
+// `sdf.wgsl`'s `stroke_band` is written against, assigned on the Rust side
 // by an exhaustive match so a reordered variant is a compile error rather than
 // a silently different band.
 struct Stroke {

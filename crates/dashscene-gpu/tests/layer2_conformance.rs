@@ -63,10 +63,11 @@
 //! function from integrating its own definition, the blurred box from a
 //! 512-row quadrature.
 //!
-//! Not all of them are, and saying so is the point. `coverage` and the four
-//! gradient parameterizations have expectations transliterated from the same
-//! expression the shader uses, because those functions *are* their definitions
-//! and there is no second derivation to write. They still catch a WGSL-side
+//! Not all of them are, and saying so is the point. `coverage`, the four
+//! gradient parameterizations and the per-pixel parts of those five have
+//! expectations transliterated from the same expression the shader uses,
+//! because those functions *are* their definitions and there is no second
+//! derivation to write. They still catch a WGSL-side
 //! error, which mutation testing confirms, but they check the transliteration
 //! and not the mathematics, and a reader should not think otherwise. Every case
 //! in the file carries a `reference` field saying which it is.
@@ -133,7 +134,7 @@ struct FunctionCase {
     signature: String,
     /// The names of the positional entries in each probe's `args`, in order.
     arguments: Vec<String>,
-    /// `f32` or `vec4f` — how many components each `expected` carries.
+    /// `f32`, `vec2f` or `vec4f` — how many components each `expected` carries.
     result: String,
     tolerance: f64,
     /// Whether this function's expectation was derived independently of the
@@ -170,6 +171,7 @@ impl FunctionCase {
     fn components(&self) -> usize {
         match self.result.as_str() {
             "f32" => 1,
+            "vec2f" => 2,
             "vec4f" => 4,
             other => panic!("{}: unknown result type {other}", self.name),
         }
@@ -182,7 +184,7 @@ impl FunctionCase {
         for (index, probe) in self.probes.iter().enumerate() {
             match (&probe.expected, components) {
                 (Value::Number(_), 1) => out.push(number(&probe.expected)),
-                (Value::Array(values), 4) if values.len() == 4 => {
+                (Value::Array(values), 2 | 4) if values.len() == components => {
                     out.extend(values.iter().map(number));
                 }
                 _ => panic!(
@@ -814,6 +816,75 @@ fn reference_coverage(d: f32, width: f32) -> f32 {
     }
 }
 
+/// The two limits of a stroke's band, (`lo`, `hi`), from what each alignment
+/// means: an Inside stroke lies within the shape, an Outside stroke without, and
+/// a Center stroke has half its width on each side of the outline.
+///
+/// The shader instead finds the band's centre line and takes half the width from
+/// it on each side.
+fn reference_stroke_band(width: f32, align: f32) -> [f32; 2] {
+    match align as i32 {
+        // `0.0 -` rather than a negation, so a width of zero records 0.0 and
+        // not -0.0.
+        0 => [0.0 - width, 0.0],
+        1 => [0.0 - width / 2.0, width / 2.0],
+        _ => [0.0, width],
+    }
+}
+
+/// The coverage between a band's two limits, for distances past them already
+/// divided by the edge width.
+///
+/// In those units the sample's footprint is one wide and centred on zero, and
+/// the band runs from `-past_lo` to `-past_hi`. The answer is their overlap,
+/// which is the derivation [`reference_stroke_coverage`] uses, and not the
+/// shader's difference of two ramps.
+fn reference_stroke_band_coverage(past_hi: f32, past_lo: f32) -> f32 {
+    ((-past_hi).min(0.5) - (-past_lo).max(-0.5)).clamp(0.0, 1.0)
+}
+
+/// One gradient parameterization at a point of the handle frame —
+/// transliterated, because each is its own definition.
+///
+/// `function` is either name of the parameterization: the one that takes the
+/// point and the handles, or the one that takes the local coordinate.
+fn reference_gradient_t(function: &str, local: [f32; 2]) -> f32 {
+    match function {
+        "gradient_linear_t" | "gradient_linear_from_local" => local[0].clamp(0.0, 1.0),
+        "gradient_radial_t" | "gradient_radial_from_local" => (local[0] * local[0]
+            + local[1] * local[1])
+            .sqrt()
+            .clamp(0.0, 1.0),
+        "gradient_angular_t" | "gradient_angular_from_local" => {
+            if local[0] == 0.0 && local[1] == 0.0 {
+                0.0
+            } else {
+                (local[1].atan2(local[0]) / std::f32::consts::TAU + 1.0).fract()
+            }
+        }
+        "gradient_diamond_t" | "gradient_diamond_from_local" => {
+            (local[0].abs() + local[1].abs()).clamp(0.0, 1.0)
+        }
+        other => panic!("{other} is not a gradient parameterization"),
+    }
+}
+
+/// The angular parameterization with each component of the local coordinate that
+/// is nearer zero than its tolerance taken as zero.
+///
+/// Stated as that rule, one component at a time, where the shader multiplies by
+/// a step.
+fn reference_gradient_angular_snapped(local: [f32; 2], tolerance: [f32; 2]) -> f32 {
+    let snapped = [0, 1].map(|axis| {
+        if local[axis].abs() < tolerance[axis] {
+            0.0
+        } else {
+            local[axis]
+        }
+    });
+    reference_gradient_t("gradient_angular_from_local", snapped)
+}
+
 /// Coverage of a stroke band, from the band's overlap with the pixel footprint.
 ///
 /// Derived from the geometry rather than from the shader's arrangement: the
@@ -882,10 +953,13 @@ fn reference_value(function: &str, args: &[Value]) -> Vec<f64> {
             .iter()
             .map(|&v| v as f64)
             .collect(),
-        "rounded_box_sdf" => {
+        // The reference clamps the radii itself. The recorded radii of
+        // `rounded_box_sdf_clamped` are already clamped, so that changes nothing.
+        "rounded_box_sdf" | "rounded_box_sdf_clamped" => {
             vec![reference_rounded_box_sdf(vec2(args, 0), vec2(args, 1), vec4(args, 2)) as f64]
         }
         "coverage" => vec![reference_coverage(scalar(args, 0), scalar(args, 1)) as f64],
+        "coverage_ramp" => vec![(0.5 - scalar(args, 0)).clamp(0.0, 1.0) as f64],
         "median3" => vec![reference_median3(vec3(args, 0)) as f64],
         "msdf_coverage" => {
             let median = reference_median3(vec3(args, 0));
@@ -894,21 +968,16 @@ fn reference_value(function: &str, args: &[Value]) -> Vec<f64> {
         }
         "gradient_linear_t" | "gradient_radial_t" | "gradient_angular_t" | "gradient_diamond_t" => {
             let local = gradient_local(vec2(args, 0), vec2(args, 1), vec2(args, 2), vec2(args, 3));
-            let t = match function {
-                "gradient_linear_t" => local[0].clamp(0.0, 1.0),
-                "gradient_radial_t" => (local[0] * local[0] + local[1] * local[1])
-                    .sqrt()
-                    .clamp(0.0, 1.0),
-                "gradient_angular_t" => {
-                    if local[0] == 0.0 && local[1] == 0.0 {
-                        0.0
-                    } else {
-                        (local[1].atan2(local[0]) / std::f32::consts::TAU + 1.0).fract()
-                    }
-                }
-                _ => (local[0].abs() + local[1].abs()).clamp(0.0, 1.0),
-            };
-            vec![t as f64]
+            vec![reference_gradient_t(function, local) as f64]
+        }
+        "gradient_linear_from_local"
+        | "gradient_radial_from_local"
+        | "gradient_angular_from_local"
+        | "gradient_diamond_from_local" => {
+            vec![reference_gradient_t(function, vec2(args, 0)) as f64]
+        }
+        "gradient_angular_snapped_from_local" => {
+            vec![reference_gradient_angular_snapped(vec2(args, 0), vec2(args, 1)) as f64]
         }
         "gradient_ramp" => {
             let stops = ramp_stops(args);
@@ -927,6 +996,13 @@ fn reference_value(function: &str, args: &[Value]) -> Vec<f64> {
                 colour.b as f64,
                 colour.a as f64,
             ]
+        }
+        "stroke_band" => reference_stroke_band(scalar(args, 0), scalar(args, 1))
+            .iter()
+            .map(|&v| v as f64)
+            .collect(),
+        "stroke_band_coverage" => {
+            vec![reference_stroke_band_coverage(scalar(args, 0), scalar(args, 1)) as f64]
         }
         "stroke_coverage" => vec![reference_stroke_coverage(
             scalar(args, 0),
@@ -993,14 +1069,23 @@ macro_rules! probed_functions {
 probed_functions! {
     the_recorded_clamp_radii_match_the_reference => "clamp_radii",
     the_recorded_rounded_box_distances_match_the_reference => "rounded_box_sdf",
+    the_recorded_clamped_box_distances_match_the_reference => "rounded_box_sdf_clamped",
     the_recorded_coverage_matches_the_reference => "coverage",
+    the_recorded_coverage_ramp_matches_the_reference => "coverage_ramp",
     the_recorded_medians_match_the_reference => "median3",
     the_recorded_msdf_coverage_matches_the_reference => "msdf_coverage",
     the_recorded_linear_gradients_match_the_reference => "gradient_linear_t",
     the_recorded_radial_gradients_match_the_reference => "gradient_radial_t",
     the_recorded_angular_gradients_match_the_reference => "gradient_angular_t",
     the_recorded_diamond_gradients_match_the_reference => "gradient_diamond_t",
+    the_recorded_linear_gradients_from_local_match_the_reference => "gradient_linear_from_local",
+    the_recorded_radial_gradients_from_local_match_the_reference => "gradient_radial_from_local",
+    the_recorded_angular_gradients_from_local_match_the_reference => "gradient_angular_from_local",
+    the_recorded_snapped_angular_gradients_match_the_reference => "gradient_angular_snapped_from_local",
+    the_recorded_diamond_gradients_from_local_match_the_reference => "gradient_diamond_from_local",
     the_recorded_stop_ramps_match_the_reference => "gradient_ramp",
+    the_recorded_stroke_bands_match_the_reference => "stroke_band",
+    the_recorded_stroke_band_coverage_matches_the_reference => "stroke_band_coverage",
     the_recorded_stroke_coverage_matches_the_reference => "stroke_coverage",
     the_recorded_error_function_matches_the_reference => "erf_approx",
     the_recorded_blurred_boxes_match_the_reference => "blurred_rounded_box",
@@ -1016,14 +1101,23 @@ fn entry_point_for(function: &str) -> &'static str {
     match function {
         "clamp_radii" => "probe_clamp_radii",
         "rounded_box_sdf" => "probe_rounded_box_sdf",
+        "rounded_box_sdf_clamped" => "probe_rounded_box_sdf_clamped",
         "coverage" => "probe_coverage",
+        "coverage_ramp" => "probe_coverage_ramp",
         "median3" => "probe_median3",
         "msdf_coverage" => "probe_msdf_coverage",
         "gradient_linear_t" => "probe_gradient_linear",
         "gradient_radial_t" => "probe_gradient_radial",
         "gradient_angular_t" => "probe_gradient_angular",
         "gradient_diamond_t" => "probe_gradient_diamond",
+        "gradient_linear_from_local" => "probe_gradient_linear_from_local",
+        "gradient_radial_from_local" => "probe_gradient_radial_from_local",
+        "gradient_angular_from_local" => "probe_gradient_angular_from_local",
+        "gradient_angular_snapped_from_local" => "probe_gradient_angular_snapped_from_local",
+        "gradient_diamond_from_local" => "probe_gradient_diamond_from_local",
         "gradient_ramp" => "probe_gradient_ramp",
+        "stroke_band" => "probe_stroke_band",
+        "stroke_band_coverage" => "probe_stroke_band_coverage",
         "stroke_coverage" => "probe_stroke_coverage",
         "erf_approx" => "probe_erf",
         "blurred_rounded_box" => "probe_blurred_rounded_box",
@@ -1035,8 +1129,9 @@ fn entry_point_for(function: &str) -> &'static str {
 /// the table's arguments into it, and the stop-colour table it reads.
 ///
 /// One [`Probe`] per expected component: `clamp_radii` and `gradient_ramp`
-/// return four floats and their entry points write one, selected by an index
-/// the probe carries, so a four-component row becomes four dispatched probes.
+/// return four floats, `stroke_band` returns two, and their entry points write
+/// one, selected by an index the probe carries. So a four-component row becomes
+/// four dispatched probes and a two-component row becomes two.
 fn dispatch(case: &FunctionCase) -> (&'static str, Vec<Probe>, Vec<[f32; 4]>) {
     let mut probes = Vec::with_capacity(case.probes.len() * case.components());
     let mut colours: Vec<[f32; 4]> = Vec::new();
@@ -1054,7 +1149,7 @@ fn dispatch(case: &FunctionCase) -> (&'static str, Vec<Probe>, Vec<[f32; 4]>) {
             }
             "probe_clamp_radii"
         }
-        "rounded_box_sdf" => {
+        "rounded_box_sdf" | "rounded_box_sdf_clamped" => {
             for probe in &case.probes {
                 probes.push(Probe {
                     v0: vec4(&probe.args, 2),
@@ -1063,16 +1158,22 @@ fn dispatch(case: &FunctionCase) -> (&'static str, Vec<Probe>, Vec<[f32; 4]>) {
                     ..Probe::default()
                 });
             }
-            "probe_rounded_box_sdf"
+            match case.name.as_str() {
+                "rounded_box_sdf" => "probe_rounded_box_sdf",
+                _ => "probe_rounded_box_sdf_clamped",
+            }
         }
-        "coverage" => {
+        "coverage" | "stroke_band_coverage" => {
             for probe in &case.probes {
                 probes.push(Probe {
                     v1: [scalar(&probe.args, 0), scalar(&probe.args, 1), 0.0, 0.0],
                     ..Probe::default()
                 });
             }
-            "probe_coverage"
+            match case.name.as_str() {
+                "coverage" => "probe_coverage",
+                _ => "probe_stroke_band_coverage",
+            }
         }
         "median3" => {
             for probe in &case.probes {
@@ -1112,6 +1213,33 @@ fn dispatch(case: &FunctionCase) -> (&'static str, Vec<Probe>, Vec<[f32; 4]>) {
                 _ => "probe_gradient_diamond",
             }
         }
+        "gradient_linear_from_local"
+        | "gradient_radial_from_local"
+        | "gradient_angular_from_local"
+        | "gradient_diamond_from_local" => {
+            for probe in &case.probes {
+                probes.push(Probe {
+                    p: vec2(&probe.args, 0),
+                    ..Probe::default()
+                });
+            }
+            match case.name.as_str() {
+                "gradient_linear_from_local" => "probe_gradient_linear_from_local",
+                "gradient_radial_from_local" => "probe_gradient_radial_from_local",
+                "gradient_angular_from_local" => "probe_gradient_angular_from_local",
+                _ => "probe_gradient_diamond_from_local",
+            }
+        }
+        "gradient_angular_snapped_from_local" => {
+            for probe in &case.probes {
+                probes.push(Probe {
+                    p: vec2(&probe.args, 0),
+                    q: vec2(&probe.args, 1),
+                    ..Probe::default()
+                });
+            }
+            "probe_gradient_angular_snapped_from_local"
+        }
         "gradient_ramp" => {
             for probe in &case.probes {
                 let offsets = floats(&probe.args, 1, MAX_GRADIENT_STOPS);
@@ -1130,6 +1258,22 @@ fn dispatch(case: &FunctionCase) -> (&'static str, Vec<Probe>, Vec<[f32; 4]>) {
             }
             "probe_gradient_ramp"
         }
+        "stroke_band" => {
+            for probe in &case.probes {
+                for which in 0..2u32 {
+                    probes.push(Probe {
+                        v1: [
+                            scalar(&probe.args, 0),
+                            scalar(&probe.args, 1),
+                            which as f32,
+                            0.0,
+                        ],
+                        ..Probe::default()
+                    });
+                }
+            }
+            "probe_stroke_band"
+        }
         "stroke_coverage" => {
             for probe in &case.probes {
                 probes.push(Probe {
@@ -1144,14 +1288,17 @@ fn dispatch(case: &FunctionCase) -> (&'static str, Vec<Probe>, Vec<[f32; 4]>) {
             }
             "probe_stroke_coverage"
         }
-        "erf_approx" => {
+        "coverage_ramp" | "erf_approx" => {
             for probe in &case.probes {
                 probes.push(Probe {
                     v1: [scalar(&probe.args, 0), 0.0, 0.0, 0.0],
                     ..Probe::default()
                 });
             }
-            "probe_erf"
+            match case.name.as_str() {
+                "coverage_ramp" => "probe_coverage_ramp",
+                _ => "probe_erf",
+            }
         }
         "blurred_rounded_box" => {
             for probe in &case.probes {
@@ -1417,7 +1564,7 @@ fn the_shader_matches_the_committed_probe_table() {
         // Capped per case, not across the run: `clamp_radii` is the first case
         // and a total regression in it would otherwise fill the list before
         // `rounded_box_sdf` was dispatched, so the message could not tell one
-        // broken function from thirteen.
+        // broken function from a library where every function is broken.
         let widened: Vec<f64> = measured.iter().map(|&got| got as f64).collect();
         let (named, bad) = compare(case, &widened);
         differing += bad;
@@ -1439,7 +1586,7 @@ fn the_shader_matches_the_committed_probe_table() {
         // The mean and the worst probe are both in D4's table, so both are
         // printed rather than only the verdict's own number.
         println!(
-            "{:<22} {:>5} probe(s), worst {worst:.3e} of {:.3e}, mean {:.3e}",
+            "{:<35} {:>5} probe(s), worst {worst:.3e} of {:.3e}, mean {:.3e}",
             case.name,
             case.probes.len(),
             case.tolerance,
@@ -1905,9 +2052,27 @@ const CASE_SPECS: &[CaseSpec] = &[
                     1.6 times the 0.0122 sample spacing, which is the bound that always holds",
     },
     CaseSpec {
+        name: "rounded_box_sdf_clamped",
+        signature: "rounded_box_sdf_clamped(p: vec2f, half_size: vec2f, radii: vec4f) -> f32",
+        arguments: &["p", "half_size", "radii"],
+        result: "f32",
+        tolerance: 0.02,
+        reference: "independent — the same outline sampling as rounded_box_sdf, over radii that are \
+                    already clamped, which is what this function requires of its caller",
+    },
+    CaseSpec {
         name: "coverage",
         signature: "coverage(d: f32, width: f32) -> f32",
         arguments: &["d", "width"],
+        result: "f32",
+        tolerance: 1e-6,
+        reference: "transliterated — the ramp is its own definition, so this checks the \
+                    transliteration and not the mathematics",
+    },
+    CaseSpec {
+        name: "coverage_ramp",
+        signature: "coverage_ramp(scaled: f32) -> f32",
+        arguments: &["scaled"],
         result: "f32",
         tolerance: 1e-6,
         reference: "transliterated — the ramp is its own definition, so this checks the \
@@ -1967,6 +2132,47 @@ const CASE_SPECS: &[CaseSpec] = &[
         reference: "transliterated — the parameterization is its own definition",
     },
     CaseSpec {
+        name: "gradient_linear_from_local",
+        signature: "gradient_linear_from_local(local: vec2f) -> f32",
+        arguments: &["local"],
+        result: "f32",
+        tolerance: 1e-5,
+        reference: "transliterated — the parameterization is its own definition",
+    },
+    CaseSpec {
+        name: "gradient_radial_from_local",
+        signature: "gradient_radial_from_local(local: vec2f) -> f32",
+        arguments: &["local"],
+        result: "f32",
+        tolerance: 1e-5,
+        reference: "transliterated — the parameterization is its own definition",
+    },
+    CaseSpec {
+        name: "gradient_angular_from_local",
+        signature: "gradient_angular_from_local(local: vec2f) -> f32",
+        arguments: &["local"],
+        result: "f32",
+        tolerance: 1e-5,
+        reference: "transliterated — the parameterization is its own definition",
+    },
+    CaseSpec {
+        name: "gradient_angular_snapped_from_local",
+        signature: "gradient_angular_snapped_from_local(local: vec2f, tolerance: vec2f) -> f32",
+        arguments: &["local", "tolerance"],
+        result: "f32",
+        tolerance: 1e-5,
+        reference: "transliterated — the parameterization is its own definition, and the snap is \
+                    stated as a comparison of each component with its tolerance",
+    },
+    CaseSpec {
+        name: "gradient_diamond_from_local",
+        signature: "gradient_diamond_from_local(local: vec2f) -> f32",
+        arguments: &["local"],
+        result: "f32",
+        tolerance: 1e-5,
+        reference: "transliterated — the parameterization is its own definition",
+    },
+    CaseSpec {
         name: "gradient_ramp",
         signature: "gradient_ramp(t: f32, offsets: array<f32, 8>, colours: array<vec4f, 8>, \
                     count: u32) -> vec4f",
@@ -1975,6 +2181,24 @@ const CASE_SPECS: &[CaseSpec] = &[
         tolerance: 1e-6,
         reference: "independent — the first stop past t and the segment before it, rather \
                     than the shader's overwriting walk",
+    },
+    CaseSpec {
+        name: "stroke_band",
+        signature: "stroke_band(width: f32, align: f32) -> vec2f",
+        arguments: &["width", "align"],
+        result: "vec2f",
+        tolerance: 1e-6,
+        reference: "independent — the two limits each alignment means, rather than half the width \
+                    on each side of a centre line",
+    },
+    CaseSpec {
+        name: "stroke_band_coverage",
+        signature: "stroke_band_coverage(past_hi: f32, past_lo: f32) -> f32",
+        arguments: &["past_hi", "past_lo"],
+        result: "f32",
+        tolerance: 1e-6,
+        reference: "independent in form — the band's overlap with a footprint one unit wide, \
+                    rather than the shader's difference of two edge ramps",
     },
     CaseSpec {
         name: "stroke_coverage",
@@ -2086,14 +2310,52 @@ fn fixture_args(function: &str) -> Vec<Vec<Value>> {
             }
             rows
         }
+        "rounded_box_sdf_clamped" => {
+            // The centre, a point just inside each corner and a point past each
+            // corner, over radii that differ from corner to corner, so a shader
+            // that picked the wrong corner lands on a different value. The
+            // second and third boxes start from radii the clamp changes; what
+            // is recorded is the clamp's result, because this function does not
+            // clamp.
+            let boxes: [([f32; 2], [f32; 4]); 3] = [
+                ([50.0, 30.0], [10.0, 4.0, 16.0, 8.0]),
+                ([50.0, 30.0], [9999.0, 9999.0, 9999.0, 9999.0]),
+                ([20.0, 20.0], [36.0, 36.0, 12.0, 24.0]),
+            ];
+            let mut rows = Vec::new();
+            for (half, authored) in boxes {
+                let radii = reference_clamp_radii(half, authored).map(|r| r as f64);
+                let half = half.map(|h| h as f64);
+                let mut points = vec![[0.0f64, 0.0]];
+                for scale in [0.95f64, 1.2] {
+                    for [sx, sy] in [[-1.0f64, -1.0], [1.0, -1.0], [1.0, 1.0], [-1.0, 1.0]] {
+                        points.push([round6(sx * scale * half[0]), round6(sy * scale * half[1])]);
+                    }
+                }
+                for p in points {
+                    rows.push(vec![json!(p), json!(half), json!(radii)]);
+                }
+            }
+            rows
+        }
         "coverage" => {
             let widths = [0.0f64, 0.5, 1.0, 2.0];
             let distances = [-4.0f64, -1.0, -0.5, -0.25, 0.0, 0.25, 0.5, 1.0, 4.0];
             widths
                 .iter()
                 .flat_map(|&width| distances.iter().map(move |&d| vec![json!(d), json!(width)]))
+                // A width below zero is a hard edge too. `coverage`'s guard is
+                // `<=`, and the rows at zero alone would pass one that is `==`.
+                .chain([-1.0f64, 0.0, 1.0].map(|d| vec![json!(d), json!(-1.0)]))
                 .collect()
         }
+        // Past both ends of the ramp, at them, just inside them, and between.
+        "coverage_ramp" => [
+            -4.0f64, -1.0, -0.5, -0.499, -0.25, 0.0, 0.25, 0.499, 0.5, 1.0, 4.0,
+        ]
+        .iter()
+        .map(|&scaled| vec![json!(scaled)])
+        .collect(),
         "median3" => msdf_samples().iter().map(|s| vec![json!(s)]).collect(),
         "msdf_coverage" => {
             // Every sample at three different ranges. A single range lets a
@@ -2154,6 +2416,67 @@ fn fixture_args(function: &str) -> Vec<Vec<Value>> {
                 })
                 .collect()
         }
+        "gradient_linear_from_local"
+        | "gradient_radial_from_local"
+        | "gradient_angular_from_local"
+        | "gradient_diamond_from_local" => [
+            // The origin, which is also what a degenerate frame gives.
+            [0.0f64, 0.0],
+            // Along the primary axis: inside, below and above the clamp.
+            [0.5, 0.0],
+            [-0.5, 0.0],
+            [2.0, 0.0],
+            // One point in each quadrant, so a sign that is dropped shows.
+            [0.25, 0.5],
+            [-0.25, 0.5],
+            [-0.25, -0.5],
+            [0.25, -0.5],
+            // On the secondary axis, past one and short of it.
+            [0.0, 1.5],
+            [0.0, -0.75],
+            // Just before the angular seam, where the answer is just under one.
+            // Not nearer: at `[0.5, -1e-9]` the lifted sum rounds to one and
+            // `fract` gives zero through wgpu, and Unity's Metal translation of
+            // the same expression gives one. Both name the same angle, and a
+            // row holds one value.
+            [0.5, -0.001],
+        ]
+        .iter()
+        .map(|local| vec![json!(local)])
+        .collect(),
+        "gradient_angular_snapped_from_local" => [
+            // Just inside and just outside the tolerance, on both sides of the
+            // seam. Inside, both sides take the first stop.
+            ([0.5f64, 0.0099], [0.01f64, 0.01]),
+            ([0.5, -0.0099], [0.01, 0.01]),
+            ([0.5, 0.0101], [0.01, 0.01]),
+            ([0.5, -0.0101], [0.01, 0.01]),
+            // On the line itself.
+            ([0.5, 0.0], [0.01, 0.01]),
+            // The same four at a negative `x`, where the ramp has no seam: the
+            // snap gives one half on both sides, between the two results
+            // outside it.
+            ([-0.5, 0.0099], [0.01, 0.01]),
+            ([-0.5, -0.0099], [0.01, 0.01]),
+            ([-0.5, 0.0101], [0.01, 0.01]),
+            ([-0.5, -0.0101], [0.01, 0.01]),
+            // Both components inside: the origin, whatever their signs.
+            ([-0.0099, 0.0099], [0.01, 0.01]),
+            ([-0.0099, -0.0099], [0.01, 0.01]),
+            // Two different tolerances, and a point between them on each axis,
+            // so a shader that swapped them or used one for both shows.
+            ([0.015, 0.015], [0.02, 0.01]),
+            ([0.015, 0.015], [0.01, 0.02]),
+            // A tolerance of zero snaps nothing, on the line or beside it.
+            ([0.5, 0.001], [0.0, 0.0]),
+            ([0.5, -0.001], [0.0, 0.0]),
+            ([-0.5, -0.001], [0.0, 0.0]),
+            ([0.5, 0.0], [0.0, 0.0]),
+            ([0.0, 0.0], [0.0, 0.0]),
+        ]
+        .iter()
+        .map(|(local, tolerance)| vec![json!(local), json!(tolerance)])
+        .collect(),
         "gradient_ramp" => {
             let mut rows = Vec::new();
             for (stops, samples) in ramp_cases() {
@@ -2198,11 +2521,29 @@ fn fixture_args(function: &str) -> Vec<Vec<Value>> {
             ]);
             rows
         }
+        "stroke_band" => [0.0f64, 0.5, 4.0]
+            .iter()
+            .flat_map(|&width| [0.0f64, 1.0, 2.0].map(|align| vec![json!(width), json!(align)]))
+            .collect(),
+        "stroke_band_coverage" => {
+            // The band's width in edge widths: none, narrower than one, one, and
+            // wide enough that the two ramps do not meet. The distances reach
+            // past both ends of both ramps of the widest.
+            let mut rows = Vec::new();
+            for band in [0.0f64, 0.25, 1.0, 4.0] {
+                for past_hi in [
+                    -5.0f64, -4.25, -4.0, -3.5, -1.0, -0.5, -0.25, 0.0, 0.25, 0.5, 1.0,
+                ] {
+                    rows.push(vec![json!(past_hi), json!(past_hi + band)]);
+                }
+            }
+            rows
+        }
         "stroke_coverage" => {
             let mut rows = Vec::new();
-            // A soft edge, where the band's two ramps do not tie at its
-            // endpoints. The hard edge is a property test rather than a table
-            // for exactly that reason — see `reference_stroke_coverage`.
+            // A soft edge. The sweep over a hard one is a property test,
+            // `a_stroke_band_sits_where_its_alignment_puts_it`; a few points of
+            // it are recorded at the end.
             let aa = 1.0f64;
             for align in [0.0f64, 1.0, 2.0] {
                 for width in [4.0f64, 0.5] {
@@ -2228,6 +2569,16 @@ fn fixture_args(function: &str) -> Vec<Vec<Value>> {
             // measured 0.625 where 0.25 is correct.
             for width in [0.125f64, 0.25, 0.5, 1.0, 2.0, 4.0] {
                 rows.push(vec![json!(0.0), json!(width), json!(1.0), json!(aa)]);
+            }
+            // An edge width of zero, and one below zero. Both are a hard edge,
+            // and a shader that divided by either would answer with a NaN or
+            // with a ramp that runs the wrong way.
+            for aa in [0.0f64, -1.0] {
+                for align in [0.0f64, 1.0, 2.0] {
+                    for d in [-3.0f64, -1.0, 0.0, 1.0, 3.0] {
+                        rows.push(vec![json!(d), json!(4.0), json!(align), json!(aa)]);
+                    }
+                }
             }
             rows
         }
@@ -2525,10 +2876,9 @@ fn a_stroke_band_sits_where_its_alignment_puts_it() {
         let (d, align) = (probe.v1[0], probe.v1[2]);
         let (lo, hi) = band(align);
         // Through `reference_stroke_coverage`, not a second expression here.
-        // Its `aa <= 0` branch is reachable from nowhere else — every recorded
-        // probe carries `aa = 1`, because a hard edge ties at both band
-        // endpoints and a table row cannot say "either answer is right" — so
-        // computing the expectation twice left that branch unable to fail. The
+        // Its `aa <= 0` branch is otherwise reached only by the few hard-edged
+        // rows the table records, so computing the expectation a second time
+        // would leave that branch checked at those points alone. The
         // interval below is still what says the band is *where the alignment
         // puts it*; this is the same claim, evaluated by the reference a second
         // painter would port.
@@ -2565,6 +2915,81 @@ fn a_stroke_band_sits_where_its_alignment_puts_it() {
             );
         }
     }
+}
+
+/// `stroke_band_coverage`, given the two distances divided by the edge width,
+/// answers what `stroke_coverage` answers.
+///
+/// `stroke_coverage` does not call it, so nothing else holds the two together: a
+/// painter that computes `stroke_band` per corner calls the per-pixel part, and
+/// every other painter calls the whole function. The limits come from the
+/// shader's own `stroke_band`.
+///
+/// Every distance, width and alignment the table records for `stroke_coverage`,
+/// each at three edge widths. The table's only edge width above zero is one, and
+/// dividing by one would not show a part that was given undivided distances.
+#[test]
+fn the_per_pixel_stroke_part_agrees_with_stroke_coverage() {
+    let table = table();
+    let case = table
+        .functions
+        .iter()
+        .find(|case| case.name == "stroke_coverage")
+        .expect("the table records stroke_coverage");
+    let whole: Vec<Probe> = [0.5f32, 1.0, 2.0]
+        .iter()
+        .flat_map(|&aa| {
+            case.probes.iter().map(move |probe| Probe {
+                v1: [
+                    scalar(&probe.args, 0),
+                    scalar(&probe.args, 1),
+                    scalar(&probe.args, 2),
+                    aa,
+                ],
+                ..Probe::default()
+            })
+        })
+        .collect();
+    let bands: Vec<Probe> = whole
+        .iter()
+        .flat_map(|probe| {
+            [0.0f32, 1.0].map(|which| Probe {
+                v1: [probe.v1[1], probe.v1[2], which, 0.0],
+                ..Probe::default()
+            })
+        })
+        .collect();
+
+    let gpu = Gpu::new();
+    let limits = gpu.run("probe_stroke_band", &bands);
+    let parts: Vec<Probe> = whole
+        .iter()
+        .zip(limits.chunks_exact(2))
+        .map(|(probe, limit)| {
+            let (d, aa) = (probe.v1[0], probe.v1[3]);
+            let (lo, hi) = (limit[0], limit[1]);
+            Probe {
+                v1: [(d - hi) / aa, (d - lo) / aa, 0.0, 0.0],
+                ..Probe::default()
+            }
+        })
+        .collect();
+    let want = gpu.run("probe_stroke_coverage", &whole);
+    let got = gpu.run("probe_stroke_band_coverage", &parts);
+    assert_eq!(got.len(), want.len(), "one part per whole");
+
+    let widen = |values: &[f32]| values.iter().map(|&v| v as f64).collect::<Vec<f64>>();
+    let bad = outside(&widen(&got), &widen(&want), |_| case.tolerance);
+    assert!(
+        bad.is_empty(),
+        "stroke_band_coverage and stroke_coverage differ at {} of {} input(s); the first \
+         is (d, width, align, aa) = {:?}: the part gives {}, the whole gives {}",
+        bad.len(),
+        want.len(),
+        whole[bad[0]].v1,
+        got[bad[0]],
+        want[bad[0]]
+    );
 }
 
 /// Well inside the shape the blurred coverage is one, and well outside it is

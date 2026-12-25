@@ -1,0 +1,6 @@
+         1704268180.962  1840  6969 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.driftsys.dashscene.showcase/com.unity3d.player.UnityPlayerActivity (has extras)} with LAUNCH_SINGLE_TASK from uid 2000 (BAL_ALLOW_PERMISSION) result code=0
+         1704268183.509 26446 26464 W Unity   : [showcase] thread cost counters this player cannot record: Render Thread, Canvas.SendWillRenderCanvases, Canvas.BuildBatch, GC Allocated In Frame
+         1704268183.544 26446 26464 I Unity   : [showcase] entries: 8 (3 scene(s), 5 document(s))
+         1704268183.545 26446 26464 I Unity   : [showcase] drawable: 2340x1080 px, document framing 400
+         1704268183.546 26446 26464 I Unity   : [showcase] graphics: Vulkan, Adreno (TM) 620, Vulkan 1.1.0 [512.490.0 (0x801ea000)]
+         1704268183.579 26446 26464 E Unity   : [dashscene] -most-runs takes a whole number, zero or more, and got 'abc'.

@@ -21,6 +21,14 @@
 //! [`the_reach_table_names_every_keyword_the_shading_guards`] rather than
 //! passing unchecked, which is the direction a gate that can be incomplete has
 //! to fail in.
+//!
+//! **The `DS_ONLY_*` keywords are another group** (story #1504). One of them, or
+//! none, selects the overlay program that draws one kind of paint. They are held
+//! by [`the_overlay_shader_alone_declares_one_program_per_kind`].
+//!
+//! **`DS_ONE_CLIP_BOX` shares a group with `DS_HAS_CLIPS`** on the two blended
+//! shaders (story #1504), because the two exclude each other. It is held by
+//! [`the_blended_shaders_alone_declare_the_one_box_clip_state`].
 
 use std::collections::BTreeMap;
 use std::collections::BTreeSet;
@@ -73,6 +81,11 @@ fn reach() -> BTreeMap<&'static str, Option<BTreeSet<&'static str>>> {
 /// prose in this file names both keywords, and a scan over the whole text would
 /// report a paragraph as an arm.
 fn guarded() -> BTreeSet<String> {
+    tested("DS_HAS_")
+}
+
+/// The names that start with `prefix` in the shading's `#if` and `#elif` lines.
+fn tested(prefix: &str) -> BTreeSet<String> {
     let source = shading();
     let mut names = BTreeSet::new();
     for line in source.lines() {
@@ -82,7 +95,7 @@ fn guarded() -> BTreeSet<String> {
         }
         let line = line.split("//").next().unwrap_or("");
         let mut rest = line;
-        while let Some(at) = rest.find("DS_HAS_") {
+        while let Some(at) = rest.find(prefix) {
             rest = &rest[at..];
             let end = rest
                 .find(|c: char| !(c.is_ascii_alphanumeric() || c == '_'))
@@ -167,13 +180,18 @@ fn every_class_that_reaches_an_arm_declares_the_keyword_that_removes_it() {
     let shaders = shaders();
 
     for (keyword, classes) in &table {
-        let pragma = format!("#pragma multi_compile_local _ {keyword}");
         let mut declared_by = 0usize;
 
         for (path, class, source) in &shaders {
             let reaches = classes
                 .as_ref()
                 .is_none_or(|set| set.contains(class.as_str()));
+
+            let pragma = if *keyword == "DS_HAS_CLIPS" && BLENDED.contains(&class.as_str()) {
+                CLIP_GROUP.to_string()
+            } else {
+                format!("#pragma multi_compile_local _ {keyword}")
+            };
 
             let programs = package_gate::hlsl_programs(source);
             assert!(
@@ -211,8 +229,8 @@ fn every_class_that_reaches_an_arm_declares_the_keyword_that_removes_it() {
 
         assert!(
             declared_by > 0,
-            "no shader declares `{pragma}`, so the `{keyword}` arm is compiled \
-             in one form on every class."
+            "no shader declares `{keyword}`, so its arm is compiled in one form \
+             on every class."
         );
     }
 }
@@ -241,6 +259,157 @@ fn the_painter_spells_the_keywords_the_shading_guards() {
              that arm is removed from every document."
         );
     }
+}
+
+/// The classes that draw on the ordered path.
+const BLENDED: [&str; 2] = ["TEXT", "UNLIT_OVERLAY"];
+
+/// The clip states of the ordered path: no clip code, the code for one box, and
+/// the loop.
+const CLIP_GROUP: &str = "#pragma multi_compile_local _ DS_ONE_CLIP_BOX DS_HAS_CLIPS";
+
+/// The two blended shaders alone declare `DS_ONE_CLIP_BOX`, in one group with
+/// `DS_HAS_CLIPS` and with the empty choice first, and the C# spells it.
+///
+/// **One line, because the names exclude each other**: a material that carried
+/// both would read the clip boxes in both stages. The empty choice is first
+/// because Unity selects the first one for a material that enables none. The lit
+/// shaders keep `DS_HAS_CLIPS` alone: they draw with BatchRendererGroup, where
+/// the one-box state has no code.
+#[test]
+fn the_blended_shaders_alone_declare_the_one_box_clip_state() {
+    let mut declaring = BTreeSet::new();
+    for (path, class, source) in shaders() {
+        let blended = BLENDED.contains(&class.as_str());
+        for (at, body) in package_gate::hlsl_programs(&source) {
+            let lines: Vec<&str> = body
+                .lines()
+                .map(str::trim)
+                .filter(|line| {
+                    line.starts_with("#pragma")
+                        && (line.contains("DS_HAS_CLIPS") || line.contains("DS_ONE_CLIP_BOX"))
+                })
+                .collect();
+            let expected = if blended {
+                CLIP_GROUP
+            } else {
+                "#pragma multi_compile_local _ DS_HAS_CLIPS"
+            };
+            assert_eq!(
+                lines,
+                [expected],
+                "{path}: the HLSLPROGRAM at byte {at} must declare `{expected}` once."
+            );
+            if blended {
+                declaring.insert(class.clone());
+            }
+        }
+    }
+    assert_eq!(declaring, BLENDED.map(str::to_string).into());
+
+    assert_eq!(
+        tested("DS_ONE_"),
+        BTreeSet::from(["DS_ONE_CLIP_BOX".to_string()]),
+        "{SHADING} does not test exactly the name the pragma declares."
+    );
+    let raw = package_gate::package_cs_files();
+    let source = &raw
+        .iter()
+        .find(|(path, _)| path.ends_with(KEYWORDS))
+        .unwrap_or_else(|| panic!("the package no longer ships {KEYWORDS}"))
+        .1;
+    let source = package_gate::cs_scan::blank_comments_only(source);
+    for declared in [
+        "public const string OneClipBox = \"DS_ONE_CLIP_BOX\";",
+        "public const string Clips = \"DS_HAS_CLIPS\";",
+    ] {
+        assert!(
+            source.contains(declared),
+            "{KEYWORDS} does not contain `{declared}`."
+        );
+    }
+    assert_eq!(source.matches("\"DS_ONE_").count(), 1);
+}
+
+/// The keywords of the overlay programs that draw one kind of paint each, in the
+/// order the pragma declares them.
+const ONLY: [&str; 3] = ["DS_ONLY_SOLID", "DS_ONLY_GRADIENT", "DS_ONLY_STROKE"];
+
+/// The overlay shader alone declares the `DS_ONLY_*` group, on one line with the
+/// empty choice first. The shading tests each name, and the C# spells each.
+///
+/// **One line, because the names exclude each other.** On three lines Unity
+/// builds eight combinations in place of four, and a material can carry two. The
+/// empty choice is first because Unity selects the first one for a material that
+/// enables none, and that is the program that draws every kind.
+///
+/// A name the shading does not test selects a second copy of that program, and
+/// one the C# does not spell is a program that nothing can select. Neither is an
+/// error to Unity.
+#[test]
+fn the_overlay_shader_alone_declares_one_program_per_kind() {
+    let pragma = format!("#pragma multi_compile_local _ {}", ONLY.join(" "));
+    let mut declaring = Vec::new();
+    for (path, class, source) in shaders() {
+        for (at, body) in package_gate::hlsl_programs(&source) {
+            let lines: Vec<&str> = body
+                .lines()
+                .map(str::trim)
+                .filter(|line| line.starts_with("#pragma") && line.contains("DS_ONLY_"))
+                .collect();
+            if class == "UNLIT_OVERLAY" {
+                assert_eq!(
+                    lines,
+                    [pragma.as_str()],
+                    "{path}: the HLSLPROGRAM at byte {at} must declare `{pragma}` once."
+                );
+                declaring.push(path.clone());
+            } else {
+                assert!(
+                    lines.is_empty(),
+                    "{path}: the HLSLPROGRAM at byte {at} has {lines:?}. \
+                     DASHSCENE_CLASS_{class} has no program per kind of paint, and R-E6 \
+                     keeps every variant."
+                );
+            }
+        }
+    }
+    assert_eq!(declaring.len(), 1, "the overlay programs: {declaring:?}");
+
+    let named: BTreeSet<String> = ONLY.iter().map(|name| name.to_string()).collect();
+    assert_eq!(
+        tested("DS_ONLY_"),
+        named,
+        "{SHADING} does not test exactly the names the pragma declares."
+    );
+    let raw = package_gate::package_cs_files();
+    let source = &raw
+        .iter()
+        .find(|(path, _)| path.ends_with(KEYWORDS))
+        .unwrap_or_else(|| panic!("the package no longer ships {KEYWORDS}"))
+        .1;
+    let source = package_gate::cs_scan::blank_comments_only(source);
+    // Each constant with its own value: exchanged values draw one kind of paint
+    // with the program of another.
+    for (constant, name) in ["OnlySolid", "OnlyGradient", "OnlyStroke"]
+        .into_iter()
+        .zip(ONLY)
+    {
+        let declared = format!("public const string {constant} = \"{name}\";");
+        assert!(
+            source.contains(&declared),
+            "{KEYWORDS} does not contain `{declared}`."
+        );
+    }
+    let spelled: BTreeSet<String> = source
+        .split('"')
+        .filter(|text| text.starts_with("DS_ONLY_"))
+        .map(str::to_string)
+        .collect();
+    assert_eq!(
+        spelled, named,
+        "{KEYWORDS} does not spell exactly the names the pragma declares."
+    );
 }
 
 /// `KeywordsFor` is a pure static, and it lives where a check without Unity can
@@ -288,11 +457,280 @@ fn keywords_for_is_a_pure_static_outside_the_engine_half() {
         .as_str();
     let painter = blank_comments_and_strings(painter);
     let (start, end) = member_body(&painter, "private void ApplyKindSet(uint bits)");
+    let apply = package_gate::cs_scan::squeeze(&painter[start..=end]);
     assert!(
-        painter[start..=end].contains("KindSetKeywords.KeywordsFor("),
+        apply.contains("KindSetKeywords.KeywordsFor("),
         "{PAINTER}'s `ApplyKindSet` does not call \
          `KindSetKeywords.KeywordsFor`. A second mapping in the engine half is \
          one `unity/ffi-check` cannot execute, so the bits it applies would be \
          checked by nothing."
+    );
+    // **Each class material by its own program** (story #1504).
+    // `DocumentBits` leaves out the keywords that the document does not decide:
+    // `DS_HAS_CLIPS` on the ordered path, and `DS_HAS_STROKES` for a program
+    // that draws one kind, a combination `just unity-editor` does not compile.
+    let walked = "for (var i = 0; i < _classMaterials.Length; i++) { var own = \
+                  KindSetKeywords.DocumentBits( PathFor(_materialClass), DrawRouting.ProgramAt(i)); \
+                  SetKeywords( _classMaterials[i], KindSetKeywords.KeywordsFor(own), \
+                  KindSetKeywords.KeywordsFor(bits & own)); }";
+    assert!(
+        apply.contains(walked),
+        "{PAINTER}'s `ApplyKindSet` does not contain `{walked}`."
+    );
+    // **The painter keeps the bits it applied.** Past `MostOrderedRuns` every
+    // run takes its clip state from `_kindSet`, so a painter that does not store
+    // them draws a clipped document with no clip code. A return that does not
+    // compare them keeps the first document's set.
+    let kept = "{ bits &= KindSetKeywords.Known; \
+                if (_kindSetApplied && bits == _kindSet) { return; }";
+    assert!(
+        apply.starts_with(kept) && apply.matches("return").count() == 1,
+        "{PAINTER}'s `ApplyKindSet` does not return early for an unchanged set alone: \
+         expected `{kept}`."
+    );
+    assert!(
+        apply.ends_with("_kindSet = bits; _kindSetApplied = true; }"),
+        "{PAINTER}'s `ApplyKindSet` does not store the bits it applied."
+    );
+    // A text material's only `DS_HAS_*` keyword is the one of its clip state,
+    // which is set when it is made.
+    assert!(
+        !apply.contains("_textMaterials"),
+        "{PAINTER}'s `ApplyKindSet` writes a keyword on the text materials, and \
+         the document decides none of theirs."
+    );
+
+    // The keyword that selects a program is mapped in the same file, for the
+    // same reason. `ordered_draw_path.rs` pins the call in the painter.
+    assert!(
+        squeezed.contains("internal static string ProgramKeyword(OrderedProgram program)"),
+        "{KEYWORDS} does not map a program to its keyword."
+    );
+}
+
+/// The readback compares every material with the keywords of its own program and
+/// clip state, and with the kind keywords as well as the `DS_HAS_*` ones (story
+/// #1504).
+///
+/// **A solid or a gradient material without its keyword looks the same**: it
+/// draws with the general program, at the general program's cost. A material with
+/// a clip loop it should not have draws the same picture, up to rounding. So no
+/// picture shows them, and `just unity-render` reads this member instead.
+#[test]
+fn the_keyword_readback_covers_every_material_and_the_kind_keywords() {
+    let raw = package_gate::package_cs_files();
+    let painter = blank_comments_and_strings(
+        &raw.iter()
+            .find(|(path, _)| path.ends_with(PAINTER))
+            .unwrap_or_else(|| panic!("the package no longer ships {PAINTER}"))
+            .1,
+    );
+    let (start, end) = member_body(
+        &painter,
+        "public (int Compared, int Disagreeing) KindSetKeywordAgreement(uint bits)",
+    );
+    let walk = package_gate::cs_scan::squeeze(&painter[start..=end]);
+    for needle in [
+        "for (var i = 0; i < _classMaterials.Length; i++) { compared++; if \
+         (!CarriesKeywordsOf( _classMaterials[i], bits, PathFor(_materialClass), \
+         DrawRouting.ProgramAt(i), DrawRouting.ClassClipAt(i))) { disagreeing++; } }",
+        "for (var i = 0; i < _textMaterials.Length; i++) { compared++; if \
+         (!CarriesKeywordsOf( _textMaterials[i], bits, TextPath, \
+         OrderedProgram.General, DrawRouting.TextClipAt(i))) { disagreeing++; } }",
+    ] {
+        assert!(
+            walk.contains(needle),
+            "{PAINTER}'s `KindSetKeywordAgreement` does not contain `{needle}`."
+        );
+    }
+
+    let (start, end) = member_body(&painter, "private static bool CarriesKeywordsOf(");
+    let one = package_gate::cs_scan::squeeze(&painter[start..=end]);
+    for needle in [
+        "KindSetKeywords.KeywordsFor(bits, path, program, clip)",
+        "if (Declares(material, KindSetKeywords.OneClipBox, out var oneBox) \
+         && material.IsKeywordEnabled(oneBox) \
+         != (Array.IndexOf(expected, KindSetKeywords.OneClipBox) >= 0)) { return false; }",
+        "foreach (OrderedProgram other in Enum.GetValues(typeof(OrderedProgram)))",
+        "KindSetKeywords.ProgramKeyword(other)",
+        "other == program",
+    ] {
+        assert!(
+            one.contains(needle),
+            "{PAINTER}'s `CarriesKeywordsOf` does not contain `{needle}`, so a \
+             keyword of one of the groups is not compared."
+        );
+    }
+}
+
+/// The readback of the ordered runs compares each run's own material with the
+/// run's own program and clip state, and nothing in the package calls it.
+///
+/// It is for `just unity-render`, and it allocates, so a call from a normal
+/// frame would allocate on every frame.
+#[test]
+fn the_run_readback_compares_each_run_and_no_frame_calls_it() {
+    let raw = package_gate::package_cs_files();
+    let mut named = Vec::new();
+    for (path, text) in &raw {
+        let code = blank_comments_and_strings(text);
+        for _ in code.matches("OrderedRunAgreement") {
+            named.push(path.clone());
+        }
+        if path.ends_with(PAINTER) {
+            let (start, end) = member_body(&code, "OrderedRunAgreement(uint bits)");
+            let walk = package_gate::cs_scan::squeeze(&code[start..=end]);
+            let needle = "for (var r = 0; r < _runs.Count; r++) { var run = _keyedRuns[r]; \
+                          runs[(int)run.Program]++; clips[(int)run.Clip]++; \
+                          if (!CarriesKeywordsOf( _runs[r].Material, bits, \
+                          DrawPath.Ordered, run.Program, run.Clip)) { disagreeing++; } }";
+            assert!(
+                walk.contains(needle),
+                "{PAINTER}'s `OrderedRunAgreement` does not contain `{needle}`."
+            );
+        }
+    }
+    assert!(
+        named.len() == 1 && named[0].ends_with(PAINTER),
+        "`OrderedRunAgreement` is named in {named:?}. It is declared once in {PAINTER} and \
+         called by the render gate alone."
+    );
+}
+
+/// `just unity-render` reads the stroke and gradient points, the runs and the
+/// class materials. That gate is not in CI, and this test is.
+#[test]
+fn the_render_gate_judges_the_kinds_the_runs_and_the_class_materials() {
+    const GATE: &str = "unity/render-gate/DashsceneRenderGate.cs";
+    let path = package_gate::root().join(GATE);
+    let code = blank_comments_and_strings(
+        &std::fs::read_to_string(&path).unwrap_or_else(|e| panic!("cannot read {GATE}: {e}")),
+    );
+    for (member, needles) in [
+        (
+            "void Update(",
+            &[
+                "_overlayRuns = _painter.OrderedRunAgreement(_runtime.KindSet());",
+                "_clipRuns = _painter.OrderedRunAgreement(_runtime.KindSet());",
+                "JudgeClip(ClipTakes[_clipTake]);",
+                "if (_clipTake + 1 == ClipTakes.Length || !BeginClipTake(_clipTake + 1))",
+                "if (!BeginClip())",
+            ][..],
+        ),
+        ("void BuildSamples(", &["BuildKindProbes(probe);"][..]),
+        (
+            "void Judge(",
+            &[
+                "JudgeKindSetKeywords();",
+                "JudgeKindProbes(overlay, control);",
+                "JudgeOverlayRuns();",
+            ][..],
+        ),
+        (
+            "bool BeginClip(",
+            &["_clipPhase = true;", "return BeginClipTake(0);"][..],
+        ),
+        (
+            "bool BeginClipTake(",
+            &[
+                "_painter.CutForGate = (BrgPainter.GateCut)Enum.Parse(typeof(BrgPainter.GateCut), take.Cut);",
+            ][..],
+        ),
+        (
+            "void JudgeClip(",
+            &[
+                "if (r.Disagreeing != 0)",
+                "var counts = new[] { r.General, r.Solid, r.Gradient, r.Stroke, r.OneBox, r.Loop };",
+                "if (!counts.SequenceEqual(take.Runs))",
+                "var expected = probe.Kept || !take.Clips ? probe.Own : ClipBackdrop;",
+                "if (boxes != probe.Boxes || !Reaches(packer, probe.Instance, probe.Document))",
+                "if (undrawn <= ColourEpsilon)",
+                "if (distance > ColourEpsilon)",
+            ][..],
+        ),
+        (
+            "void JudgeKindProbes(",
+            &[
+                "if (distance > ColourEpsilon)",
+                "if (undrawn <= ColourEpsilon)",
+                "if (gradients == 0)",
+                "if (_strokeRows == 0 || strokes.Count != _strokeRows)",
+            ][..],
+        ),
+        (
+            "void JudgeOverlayRuns(",
+            &[
+                "if (r.Disagreeing != 0)",
+                "if (ofOneKind == 0)",
+                "if (r.Loop == 0 || r.OneBox != 0 || r.Loop == total)",
+            ][..],
+        ),
+        (
+            "void JudgeKindSetKeywords(",
+            &[
+                "_painter.KindSetKeywordAgreement(bits);",
+                "agreement.Compared != OverlayClassMaterials || agreement.Disagreeing != 0",
+            ][..],
+        ),
+    ] {
+        let (start, end) = member_body(&code, member);
+        let body = package_gate::cs_scan::squeeze(&code[start..=end]);
+        for needle in needles {
+            assert!(
+                body.contains(needle),
+                "{GATE}: `{member}` does not contain `{needle}`."
+            );
+        }
+    }
+}
+
+/// The render gate draws the clip fixture with the general program, with it and no
+/// clip code, and with every clip loop, and expects each cut's own runs.
+///
+/// R-E22 names those programs as held by that gate. Without one of the takes, no
+/// picture of any gate shows its program.
+#[test]
+fn the_render_gate_draws_the_programs_that_no_document_selects() {
+    const GATE: &str = "unity/render-gate/DashsceneRenderGate.cs";
+    let raw = std::fs::read_to_string(package_gate::root().join(GATE))
+        .unwrap_or_else(|e| panic!("cannot read {GATE}: {e}"));
+    let code = package_gate::cs_scan::squeeze(&package_gate::cs_scan::blank_comments_only(&raw));
+    let takes = "ClipTake[] ClipTakes = { \
+                 new ClipTake(\"clip\", \"None\", true, 1, 3, 1, 1, 4, 1), \
+                 new ClipTake(\"clip-general\", \"General\", true, 3, 0, 0, 0, 0, 3), \
+                 new ClipTake(\"clip-general-unclipped\", \"GeneralWithoutClips\", false, 3, 0, 0, 0, 0, 0), \
+                 new ClipTake(\"clip-loop\", \"LoopForOneBox\", true, 1, 3, 1, 1, 0, 5), };";
+    assert!(code.contains(takes), "{GATE} does not contain `{takes}`.");
+}
+
+/// Every frame of the clip fixture is read at a point that a box keeps and at one
+/// that it cuts, on a node of each kind and on a glyph.
+///
+/// Without the points of the gradient, the stroke and the glyph, the clip loops of
+/// their programs are in no picture that a gate judges.
+#[test]
+fn the_render_gate_reads_each_kind_inside_and_outside_its_clip_box() {
+    const GATE: &str = "unity/render-gate/DashsceneRenderGate.cs";
+    let raw = std::fs::read_to_string(package_gate::root().join(GATE))
+        .unwrap_or_else(|e| panic!("cannot read {GATE}: {e}"));
+    let code = package_gate::cs_scan::blank_comments_only(&raw);
+    let (start, end) = member_body(&code, "void JudgeClip(");
+    let body = package_gate::cs_scan::squeeze(&code[start..=end]);
+    let points = "var points = new[] { \
+                  ClipAt(\"solid\", solid, 1, 180, 160, true, red), \
+                  ClipAt(\"solid\", solid, 1, 300, 160, false, red), \
+                  ClipAt(\"gradient\", gradient, 1, 180, 400, true, green), \
+                  ClipAt(\"gradient\", gradient, 1, 300, 400, false, green), \
+                  ClipAt(\"stroke\", stroke, 1, 410, 160, true, Color.white), \
+                  ClipAt(\"stroke\", stroke, 1, 630, 160, false, Color.white), \
+                  ClipAt(\"glyph\", glyph, 1, stem, 415, true, Color.black), \
+                  ClipAt(\"glyph\", glyph, 1, stem, 455, false, Color.black), \
+                  ClipAt(\"nested\", nested, 2, 780, 160, true, cyan), \
+                  ClipAt(\"nested inner box\", nested, 2, 875, 160, false, cyan), \
+                  ClipAt(\"nested outer box\", nested, 2, 780, 330, false, cyan), \
+                  }; foreach (var probe in points)";
+    assert!(
+        body.contains(points),
+        "{GATE}: `JudgeClip` does not read exactly the points `{points}`."
     );
 }

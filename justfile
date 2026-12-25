@@ -1908,20 +1908,25 @@ unity-render unity_version="6000.3.23f1" timeout="180":
     # committed ones `unity-demo` stages, plus the bold face for the second
     # atlas. Every input is committed; nothing here is generated at build
     # time.
+    #
+    # `unity/render-gate/clip.dsb` is the clip phase's fixture (story #1504), from
+    # `clip.json` in the same way, and it is drawn through the same cascade.
     order="${root}/unity/render-gate/order.dsb"
+    clip="${root}/unity/render-gate/clip.dsb"
     fonts="${root}/corpus/fonts/inter"
     atlases="${root}/corpus/atlas"
-    for input in "${order}" "${fonts}/Inter-Regular.otf" "${fonts}/Inter-Bold.otf" \
+    for input in "${order}" "${clip}" "${fonts}/Inter-Regular.otf" "${fonts}/Inter-Bold.otf" \
       "${atlases}/inter-ascii/atlas.png" "${atlases}/inter-ascii/atlas.metrics" \
       "${atlases}/inter-ascii-bold/atlas.png" "${atlases}/inter-ascii-bold/atlas.metrics"; do
       if [ ! -f "${input}" ]; then
-        echo "unity-render: ${input} is missing; the order fixture cannot be drawn" >&2
+        echo "unity-render: ${input} is missing; the order and clip fixtures cannot be drawn" >&2
         exit 1
       fi
     done
     mkdir -p "${project}/Assets/StreamingAssets/cascade/regular" \
       "${project}/Assets/StreamingAssets/cascade/bold"
     cp "${order}" "${project}/Assets/StreamingAssets/order.dsb"
+    cp "${clip}" "${project}/Assets/StreamingAssets/clip.dsb"
     cp "${fonts}/Inter-Regular.otf" "${project}/Assets/StreamingAssets/cascade/Inter-Regular.otf"
     cp "${fonts}/Inter-Bold.otf" "${project}/Assets/StreamingAssets/cascade/Inter-Bold.otf"
     cp "${atlases}/inter-ascii/atlas.png" "${project}/Assets/StreamingAssets/cascade/regular/atlas.png"
@@ -2284,7 +2289,7 @@ unity-conformance table="conformance/layer2-probes.json" unity_version="6000.3.2
 #   2. BOTH corrupted values named, which pins the index arithmetic that maps a
 #      flat value back to a probe and a component. A one-component corruption
 #      alone cannot: `at / 1` equals `at`, so a broken mapping is invisible;
-#   3. **exactly two of 2555 values differing.** Without this, any mutation that
+#   3. **exactly two of 2750 values differing.** Without this, any mutation that
 #      makes the gate reject EVERYTHING passes the control — setting the
 #      tolerance to zero, say — because the corrupted probes are then among the
 #      failures too. **It is a tight assertion on purpose and it can go red for
@@ -2389,8 +2394,8 @@ unity-conformance-negative unity_version="6000.3.23f1":
     # Exactly the two, and nothing else. A gate that rejects everything names
     # them too, so without this the control passes over one with no teeth at
     # all — a zeroed tolerance, a broken readback, a wrong kernel everywhere.
-    if ! grep -q "^\\[unity-conformance\\] 2 of 2555 value(s) differ" "${log}"; then
-      echo "negative: unity-conformance did not report exactly 2 of 2555 values as" >&2
+    if ! grep -q "^\\[unity-conformance\\] 2 of 2750 value(s) differ" "${log}"; then
+      echo "negative: unity-conformance did not report exactly 2 of 2750 values as" >&2
       echo "negative: differing. It named the corrupted probes, but it is failing on" >&2
       echo "negative: more than them. Full log: ${log}" >&2
       grep -m 1 "value(s) differ" "${log}" >&2 || true

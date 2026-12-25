@@ -52,10 +52,16 @@ fill **is** the BRG instance buffer.
 and its lit half stands.** `UnlitOverlay` nodes and every glyph run no longer
 draw through BatchRendererGroup. They draw through an ordered render-graph pass:
 one `DrawProcedural` per contiguous run of instances that share a material, in
-document order. `LitOpaque` and `LitCutout` stay on BatchRendererGroup, as D1
-chose. Both paths draw from the same packed eighty-byte instance rows, and both
-upload only a commit's dirty ranges where `InstanceUpload.CanSendRanges` allows
-it, so the data model and the R-T4 mapping this clause buys hold for both.
+document order. Since story #1504 a node draws with the material of its kind of
+paint and its clip state, and a glyph with the material of its atlas and its
+clip state, so a run also ends where the kind or the clip state changes. When
+that gives more than 64 runs, neither ends a run in that frame: a general
+program draws every node but the glyphs, the glyph program draws the glyphs, and
+every run has the clip state of the document. `LitOpaque` and `LitCutout` stay
+on BatchRendererGroup, as D1 chose. Both paths draw from the same packed
+eighty-byte instance rows, and both upload only a commit's dirty ranges where
+`InstanceUpload.CanSendRanges` allows it, so the data model and the R-T4 mapping
+this clause buys hold for both.
 [`../design/unity-csharp-host.md`](../design/unity-csharp-host.md), "Two draw
 paths", describes how each path is built, and records the behaviours that
 changed with the path: the pass records after URP's transparent pass, so an

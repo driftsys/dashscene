@@ -25,10 +25,10 @@ fn the_committed_hlsl_is_what_the_wgsl_compiles_to() {
         )
     });
 
-    // **Not `assert_eq!` on the two strings.** This file is nine kilobytes,
-    // and the standard comparison prints both of them in full — twenty
-    // kilobytes of escaped source for a one-line difference, which buries the
-    // line that actually moved. Reporting the first differing line instead is
+    // **Not `assert_eq!` on the two strings.** This file is over ten
+    // kilobytes, and the standard comparison prints both of them in full — over
+    // twenty kilobytes of escaped source for a one-line difference, which
+    // buries the line that actually moved. Reporting the first differing line instead is
     // what makes the failure readable, and the length line below is what keeps
     // it honest when the difference is a truncation rather than an edit.
     if committed != generated {
@@ -93,7 +93,7 @@ fn every_function_the_wgsl_declares_survives_into_the_hlsl() {
     // byte comparison. The number below is what the library carries; raising
     // it when a function is added is the point, and lowering it is a decision
     // someone has to write down.
-    const DECLARED_TODAY: usize = 17;
+    const DECLARED_TODAY: usize = 26;
     assert!(
         names.len() >= DECLARED_TODAY,
         "the WGSL shader library declares {} top-level functions and this gate \
@@ -393,13 +393,27 @@ fn the_heap_row_widths_agree_across_the_three_places_that_state_them() {
     assert!(
         shade.contains(
             "if (kind == DS_KIND_STROKE) { \
-             DsRows rows = DsShadeRows(input, DS_KIND_STROKE, row); \
+             DsRows rows = DsFixedRows(DS_KIND_STROKE, row); \
              colour = rows.row0; float4 params = rows.row1; \
              shape = stroke_coverage(d, params.x, params.y, aa); }"
         ),
         "the Unity shading does not take the stroke's colour from the first row \
          and its width and alignment from the second."
     );
+    // On the ordered path the vertex stage takes them.
+    let vertex = package_gate::hlsl_function(SHADING, "DsVaryings DsVertex(DsAttributes input)");
+    for taken in [
+        "float4 colour = float4(rows.row0.rgb, rows.row0.a * shade.x);",
+        "if (kind == DS_KIND_STROKE) { \
+         box.zw = stroke_band(rows.row1.x, rows.row1.y) / width; }",
+    ] {
+        assert!(
+            vertex.contains(taken),
+            "the ordered path does not contain `{taken}`: it does not take the \
+             stroke's colour from the first row and its width and alignment from \
+             the second."
+        );
+    }
 
     // The rows the C# and the HLSL state and `paint.wgsl` does not — it
     // expresses them as structs rather than as a word count, so these are held

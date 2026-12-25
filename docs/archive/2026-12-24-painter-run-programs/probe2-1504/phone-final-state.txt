@@ -1,0 +1,6 @@
+Thu Dec 24 21:50:56 CET 2026
+Physical size: 1080x2340
+auto-rotate 0
+user_rotation 0
+pid
+1259e9b4c050693a4d03c81fdb076490ed22918cd5eedf2f26a46cea505c6f61  /data/app/~~mNDfO9qu7imBcN8gDM_Q8A==/com.driftsys.dashscene.showcase-WuwKrhOIHkoQVtLGtLNyow==/base.apk

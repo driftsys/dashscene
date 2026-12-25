@@ -259,6 +259,13 @@ fairness rules and the results are in
 `docs/decisions/the-unity-painter-is-measured-against-a-faithful-canvas.md`, and
 the readings are in `docs/design/android-toolchain.md`.
 
+**Twelve on the branch of story #1504's step 2a, and ten at its head.** The
+specification and the plan of that step were held here while the branch was
+built, without a row in the table below. The commit that wrote their records
+archived both, as `2026-12-24-painter-run-programs.md` and
+`2026-12-24-painter-run-programs-plan.md`. The story is still open: its step 2b
+has no file here yet.
+
 **Two prompts for one slice has happened before and is not a supersession.**
 v0.19 carried an Android prompt and a debt prompt at once, each for a different
 half of the slice. **Both were archived together on 2026-08-16**, at the close,

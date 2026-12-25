@@ -291,6 +291,32 @@ fn the_pending_flag_is_raised_by_every_reason_the_binding_can_go_stale() {
     );
 }
 
+/// The painter makes its materials in the constructor and in `SetAtlases`, and
+/// nowhere else.
+///
+/// **A material made later draws from unbound tables.** `BindHeap` runs only
+/// while the flag is raised, and a new material raises nothing. So the material
+/// of a kind that a document draws for the first time in its tenth frame must
+/// already exist (story #1504).
+#[test]
+fn no_material_is_made_after_the_constructor_or_set_atlases() {
+    let scanned = painter_source();
+    let inside = [
+        "public BrgPainter(MaterialClass materialClass = MaterialClass.UnlitOverlay)",
+        "public void SetAtlases(TextAtlasSet atlases)",
+    ]
+    .map(|member| {
+        let (start, end) = member_body(&scanned, member);
+        scanned[start..=end].matches("new Material(").count()
+    });
+    assert_eq!(
+        (inside, scanned.matches("new Material(").count()),
+        ([1, 1], 2),
+        "{PAINTER_PATH} makes a material somewhere other than once in its \
+         constructor's loop and once in `SetAtlases`'s."
+    );
+}
+
 /// The body an `if (…)` opens, braces matched, taken from the start of the
 /// `if` itself.
 ///

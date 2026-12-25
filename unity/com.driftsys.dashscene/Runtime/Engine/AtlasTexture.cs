@@ -32,7 +32,7 @@ namespace Driftsys.Dashscene
         /// after the decode, because `LoadImage` reinitialises the texture and
         /// a read-back alone cannot tell a preserved value from a default that
         /// matches. The third cannot be set after the fact and is read back
-        /// instead. `DsMsdfSample` clamps every sample half a texel inside the
+        /// instead. `DsMsdfTexel` clamps every sample half a texel inside the
         /// glyph's own rectangle, which is what makes a bilinear footprint safe
         /// without a gutter between glyphs; a mip level would average distances
         /// across those boundaries, and nothing selects a level for a 2D quad
@@ -106,7 +106,7 @@ namespace Driftsys.Dashscene
             // match". Setting them is what makes the values true; reading them
             // back is what catches the one that cannot be set, the mip chain.
             //
-            // `DsMsdfSample`'s half-texel clamp is calibrated for a bilinear
+            // `DsMsdfTexel`'s half-texel clamp is calibrated for a bilinear
             // sample of level 0 with no neighbour bleeding in: a mip chain
             // averages distances across glyphs, point filtering steps between
             // them, and a wrapping sampler resolves the opposite edge of the

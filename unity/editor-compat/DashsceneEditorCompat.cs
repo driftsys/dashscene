@@ -71,24 +71,76 @@ public static class DashsceneEditorCompat
         "DOTS_INSTANCING_ON + DASHSCENE_PROCEDURAL",
     };
 
+    /// The same for the overlay's programs for one kind of paint (story #1504),
+    /// which `UnlitOverlay.shader` alone declares, without clip code and with the
+    /// code for one clip box, and for its general program under the one-box
+    /// keyword. No material draws with that last one, but a host that warms up
+    /// every variant builds it.
+    ///
+    /// `CheckGlesText` compiles them for GLES3x only. A program that compiles
+    /// there can still fail for Metal. `CompileVariant` returns no data for a
+    /// Vulkan fragment stage, so an error in that stage alone shows in neither.
+    private static readonly string[] RequiredOnlySets =
+    {
+        "DASHSCENE_PROCEDURAL + DS_ONLY_SOLID",
+        "DOTS_INSTANCING_ON + DASHSCENE_PROCEDURAL + DS_ONLY_SOLID",
+        "DASHSCENE_PROCEDURAL + DS_ONLY_GRADIENT",
+        "DOTS_INSTANCING_ON + DASHSCENE_PROCEDURAL + DS_ONLY_GRADIENT",
+        "DASHSCENE_PROCEDURAL + DS_ONLY_STROKE",
+        "DOTS_INSTANCING_ON + DASHSCENE_PROCEDURAL + DS_ONLY_STROKE",
+        "DASHSCENE_PROCEDURAL + DS_ONE_CLIP_BOX + DS_ONLY_SOLID",
+        "DOTS_INSTANCING_ON + DASHSCENE_PROCEDURAL + DS_ONE_CLIP_BOX + DS_ONLY_SOLID",
+        "DASHSCENE_PROCEDURAL + DS_ONE_CLIP_BOX + DS_ONLY_GRADIENT",
+        "DOTS_INSTANCING_ON + DASHSCENE_PROCEDURAL + DS_ONE_CLIP_BOX + DS_ONLY_GRADIENT",
+        "DASHSCENE_PROCEDURAL + DS_ONE_CLIP_BOX + DS_ONLY_STROKE",
+        "DOTS_INSTANCING_ON + DASHSCENE_PROCEDURAL + DS_ONE_CLIP_BOX + DS_ONLY_STROKE",
+        "DASHSCENE_PROCEDURAL + DS_ONE_CLIP_BOX",
+        "DOTS_INSTANCING_ON + DASHSCENE_PROCEDURAL + DS_ONE_CLIP_BOX",
+        "DASHSCENE_PROCEDURAL + DS_ONE_CLIP_BOX + DS_HAS_STROKES",
+        "DOTS_INSTANCING_ON + DASHSCENE_PROCEDURAL + DS_ONE_CLIP_BOX + DS_HAS_STROKES",
+    };
+
+    /// The same for the glyph's program for one clip box.
+    private static readonly string[] RequiredGlyphSets =
+    {
+        "DASHSCENE_PROCEDURAL + DS_ONE_CLIP_BOX",
+        "DOTS_INSTANCING_ON + DASHSCENE_PROCEDURAL + DS_ONE_CLIP_BOX",
+    };
+
     /// What the per-document kind keywords start with, `DS_HAS_CLIPS` and
-    /// `DS_HAS_STROKES`. The GLES text is read under every combination of the
-    /// ones a shader declares.
+    /// `DS_HAS_STROKES`. The GLES text of a program that draws every kind is read
+    /// under every combination of the ones a shader declares.
     private const string KindKeywordPrefix = "DS_HAS_";
 
+    /// What the keywords of the overlay programs that draw one kind of paint
+    /// start with (story #1504). They exclude each other, so they are never
+    /// combined.
+    private const string OnlyKeywordPrefix = "DS_ONLY_";
+
+    /// The keyword of the ordered programs for exactly one clip box, which the
+    /// vertex stage reads (story #1504). It excludes `DS_HAS_CLIPS`, so it does
+    /// not start with `KindKeywordPrefix`. In the overlay's general program it
+    /// selects the clip loop, `LoopsForOneBox`.
+    private const string OneClipKeyword = "DS_ONE_CLIP_BOX";
+
     /// How many keyword sets the GLES text of each blended shader is read
-    /// under: two to the power of the kind keywords it declares.
+    /// under on the ordered path: the general program under two to the power of
+    /// the `DS_HAS_*` keywords, and under the one-box keyword with and without
+    /// `DS_HAS_STROKES`; and the program of each kind, and of a glyph, in the
+    /// three clip states. `BrgPainter` draws with all of them but the general
+    /// program under the one-box keyword.
     ///
     /// **Stated, not only derived.** The keywords come from each shader's own
     /// `#pragma` lines, and a detection that matched none would read one set
     /// and report success.
     private static readonly (string Shader, int Sets)[] GlesTextSets =
     {
-        ("Text.shader", 2),
-        ("UnlitOverlay.shader", 4),
+        ("Text.shader", 3),
+        ("UnlitOverlay.shader", 15),
     };
 
-    /// The same for the BatchRendererGroup path, which every shader has.
+    /// The same for the BatchRendererGroup path, which every shader has. A
+    /// `DS_ONLY_*` keyword has no effect there, so none is in these sets.
     private static readonly (string Shader, int Sets)[] DotsTextSets =
     {
         ("LitCutout.shader", 4),
@@ -100,14 +152,46 @@ public static class DashsceneEditorCompat
     /// The keyword of the BatchRendererGroup path.
     private const string DotsKeyword = "DOTS_INSTANCING_ON";
 
-    /// The most paint, stroke and glyph rows one path of a stage may load: the
-    /// two of a gradient, a stroke or a glyph. It holds for a pixel on the
-    /// BatchRendererGroup path and for a vertex on the ordered path.
-    private const int RowsPerPath = 2;
+    /// The most paint, stroke and glyph rows one path of a stage loads, by the
+    /// program `ProgramOf` names: the one of a solid, and the two of a gradient,
+    /// a stroke or a glyph. It holds for a pixel on the BatchRendererGroup path
+    /// and for a vertex on the ordered path.
+    private static readonly (string Program, int Rows)[] RowsPerPath =
+    {
+        ("DS_ONLY_SOLID", 1),
+        ("DS_ONLY_GRADIENT", 2),
+        ("DS_ONLY_STROKE", 2),
+        ("glyph", 2),
+        ("general", 2),
+    };
+
+    /// Exactly the textures the fragment stage of each program for one kind
+    /// samples.
+    private static readonly (string Program, string[] Textures)[] ProgramTextures =
+    {
+        ("DS_ONLY_SOLID", new string[0]),
+        ("DS_ONLY_GRADIENT", new[] { "_DsGradientStrip" }),
+        ("DS_ONLY_STROKE", new string[0]),
+    };
+
+    /// The tables of other kinds, which a program for one kind may read in
+    /// neither stage. Sorted, as `StorageBuffers` sorts. A solid and a gradient
+    /// read the same table, `_DsPaints`.
+    private static readonly (string Program, string[] Buffers)[] ForeignBuffers =
+    {
+        ("DS_ONLY_SOLID", new[] { "_DsGlyphs", "_DsStrokes" }),
+        ("DS_ONLY_GRADIENT", new[] { "_DsGlyphs", "_DsStrokes" }),
+        ("DS_ONLY_STROKE", new[] { "_DsGlyphs", "_DsPaints" }),
+    };
 
     /// The most storage buffers the ordered path's vertex stage may declare: the
     /// minimum Vulkan guarantees for `maxPerStageDescriptorStorageBuffers`.
     private const int MostVertexBuffers = 4;
+
+    /// The most interpolant locations a program of the ordered path may use, and
+    /// the most one for a single clip box may.
+    private const int MostLocations = 6;
+    private const int MostOneClipLocations = 9;
 
     /// GLES text in the form Unity writes it, in which `MostRowLoads` counts
     /// four rows: one before the first `if`, one in it, and two in one statement
@@ -138,8 +222,8 @@ public static class DashsceneEditorCompat
         "}",
     };
 
-    /// What `MostRowLoads` counts in `RowSample`. Not `RowsPerPath`, which is
-    /// the correct count of every shader.
+    /// What `MostRowLoads` counts in `RowSample`. Not a count of `RowsPerPath`,
+    /// which are the correct ones of the programs.
     private const int RowSampleLoads = 4;
 
     /// GLES declarations in the form Unity writes them: one storage buffer of
@@ -160,6 +244,22 @@ public static class DashsceneEditorCompat
         "uniform int _DsFirstInstance;",
     };
 
+    /// Lines of a vertex stage's GLES text that `InterpolantLocations` is run on:
+    /// the forms Unity writes, and lines that are no interpolant.
+    private static readonly string[] LocationSample =
+    {
+        "in highp vec4 in_POSITION0;",
+        "layout(location = 0) out highp vec4 vs_TEXCOORD0;",
+        "layout(location = 1) flat out highp vec4 vs_TEXCOORD1;",
+        "layout(location = 2) flat out highp uvec4 vs_TEXCOORD2;",
+        "out highp vec2 vs_TEXCOORD3;",
+        "void hlslcc_mtx(out highp vec4 value);",
+        "        vs_TEXCOORD0.x = u_xlat2.x;",
+    };
+
+    /// How many `InterpolantLocations` finds there.
+    private const int LocationSampleCount = 4;
+
     /// Exactly what `StorageBuffers` finds in `BufferSample`.
     private static readonly string[] BufferSampleNames =
     {
@@ -171,6 +271,39 @@ public static class DashsceneEditorCompat
         "_DsStrokes",
         "ds_Tint",
         "unity_Other",
+    };
+
+    /// GLES text in the form Unity writes it, with samples of four textures: one
+    /// sampled twice, one by a call with no level, one inside another expression
+    /// and one by a fetch. `_DsUnsampled` is declared and its size is read, and
+    /// neither is a sample.
+    private static readonly string[] TextureSample =
+    {
+        "#ifdef FRAGMENT",
+        "UNITY_LOCATION(0) uniform highp sampler2D _DsGradientStrip;",
+        "UNITY_LOCATION(1) uniform highp sampler2D _DsAtlas;",
+        "UNITY_LOCATION(2) uniform highp sampler2D _DsUnsampled;",
+        "UNITY_LOCATION(3) uniform highp sampler2D _DsPlain;",
+        "UNITY_LOCATION(4) uniform highp sampler2D _DsFetched;",
+        "void main()",
+        "{",
+        "    u_xlat0 = textureLod(_DsGradientStrip, u_xlat0.xy, 0.0);",
+        "    u_xlat1 = textureLod(_DsGradientStrip, u_xlat1.xy, 0.0).wxyz;",
+        "    u_xlat2.xyz = u_xlat1.xyz * textureLod(_DsAtlas, u_xlat2.xy, 0.0).xyz;",
+        "    u_xlat3 = texture(_DsPlain, u_xlat3.xy);",
+        "    u_xlat4 = texelFetch(_DsFetched, ivec2(0, 0), 0);",
+        "    u_xlati5.xy = textureSize(_DsUnsampled, 0);",
+        "    return;",
+        "}",
+    };
+
+    /// Exactly what `SampledTextures` finds in `TextureSample`.
+    private static readonly string[] TextureSampleNames =
+    {
+        "_DsAtlas",
+        "_DsFetched",
+        "_DsGradientStrip",
+        "_DsPlain",
     };
 
     /// GLES text in the form Unity writes it, with a fault of each kind
@@ -455,7 +588,12 @@ public static class DashsceneEditorCompat
             // this no gate compiles the code path those draws use. The
             // combination with `DOTS_INSTANCING_ON` is compiled as well,
             // because the two pragmas make Unity build it for a player and
-            // the shading has to decide which keyword wins there.
+            // the shading has to decide which keyword wins there. Each program
+            // for one kind of paint that the shader declares is compiled in the
+            // same two ways, without clip code and with the code for one clip
+            // box. The program under the one-box keyword alone is compiled for
+            // both shaders, and beside each other `DS_HAS_*` keyword that the
+            // shader declares.
             //
             // Whether a shader declares the keyword is read from its own
             // `#pragma` lines and compared with `ProceduralShaders`, so a shader
@@ -471,6 +609,19 @@ public static class DashsceneEditorCompat
                 declaringShaders.Add(Path.GetFileName(path));
                 keywordSets.Add(new[] { ProceduralKeyword });
                 keywordSets.Add(new[] { "DOTS_INSTANCING_ON", ProceduralKeyword });
+                var onlys = DeclaredKeywords(path, OnlyKeywordPrefix);
+                foreach (var only in onlys)
+                {
+                    keywordSets.Add(new[] { ProceduralKeyword, only });
+                    keywordSets.Add(new[] { DotsKeyword, ProceduralKeyword, only });
+                    keywordSets.Add(new[] { ProceduralKeyword, OneClipKeyword, only });
+                    keywordSets.Add(new[] { DotsKeyword, ProceduralKeyword, OneClipKeyword, only });
+                }
+                foreach (var set in OneClipSets(path))
+                {
+                    keywordSets.Add(set);
+                    keywordSets.Add(set.Prepend(DotsKeyword).ToArray());
+                }
             }
             var proceduralVariants = 0;
 
@@ -576,7 +727,11 @@ public static class DashsceneEditorCompat
                 // above is compiled by nothing and would leave the total
                 // non-zero while the combination Unity builds for a player
                 // went unchecked.
-                foreach (var set in RequiredProceduralSets)
+                var requiredSets = RequiredProceduralSets.Concat(
+                    Path.GetFileName(path) == "UnlitOverlay.shader"
+                        ? RequiredOnlySets
+                        : RequiredGlyphSets);
+                foreach (var set in requiredSets)
                 {
                     if (!proceduralBySet.TryGetValue(set, out var compiled) || compiled == 0)
                     {
@@ -598,6 +753,8 @@ public static class DashsceneEditorCompat
         CheckPrecisionSamples(failures);
         CheckRowLoadSample(failures);
         CheckBufferSample(failures);
+        CheckTextureSample(failures);
+        CheckLocationSample(failures);
 
         // **The declaring shaders are the expected two, by name.** The
         // per-shader rules above hold over the shaders the pragma scan found,
@@ -672,7 +829,7 @@ public static class DashsceneEditorCompat
     /// <summary>
     /// Reads the GLES text of every procedural variant `path` can draw with,
     /// logs what each stage reads, and refuses a fragment stage that can hold a
-    /// value at 16 bits.
+    /// value at 16 bits, and a program for one kind that holds another's reads.
     /// </summary>
     ///
     /// Which buffers a stage declares, and at which precision a value is held,
@@ -689,10 +846,21 @@ public static class DashsceneEditorCompat
     /// and a keyword set that was not read fail it too.
     ///
     /// **The fragment stage may read one storage buffer, `_DsClipBoxes`, and
-    /// only with `DS_HAS_CLIPS`.** The vertex stage passes the instance row and
-    /// the paint, stroke and glyph rows as flat interpolants (story #1504).
+    /// only with the clip loop.** The vertex stage reads the instance row and
+    /// the paint, stroke and glyph rows, and passes on what it computes from
+    /// them (story #1504). In a one-box program it reads the clip box too, and
+    /// in every other it may not. The overlay's general program has the loop
+    /// under `DS_ONE_CLIP_BOX`, because its vertex stage has no buffer left.
     ///
-    /// **The vertex stage loads the two rows of the instance's own kind.** Where
+    /// **The interpolant locations are bounded.** The clip box needs more of
+    /// them, so a one-box program has its own limit.
+    ///
+    /// **A program for one kind reads that kind's table and texture only.** It
+    /// has a `DS_ONLY_*` keyword, and the compiler removes the arms of the other
+    /// kinds from both stages. An arm that stays shows as a sampled texture, as
+    /// another kind's table or as a row too many.
+    ///
+    /// **The vertex stage loads the rows of the instance's own kind.** Where
     /// the compiler does the loads of two kinds and selects, one of them has an
     /// index taken from a row number of another table, which can be past the end
     /// of its own. That shows as a third row on one path. `MostRowLoads` states
@@ -710,7 +878,7 @@ public static class DashsceneEditorCompat
             for (var p = 0; p < subshader.PassCount; p++)
             {
                 var pass = subshader.GetPass(p);
-                foreach (var set in KindSets(path, ProceduralKeyword))
+                foreach (var set in OrderedSets(path))
                 {
                     // Unity compiles both GLES stages into the vertex program,
                     // each under its own `#ifdef`.
@@ -748,17 +916,37 @@ public static class DashsceneEditorCompat
                             + $"{MostVertexBuffers} per stage.");
                     }
 
+                    var loopsForOneBox = LoopsForOneBox(path, set);
+                    var oneBox = set.Contains(OneClipKeyword) && !loopsForOneBox;
+                    if (vertexBuffers.Contains("_DsClipBoxes") != oneBox)
+                    {
+                        failures.Add(
+                            $"{name}: the vertex stage declares [{string.Join(", ", vertexBuffers)}]. "
+                            + $"It reads _DsClipBoxes with {OneClipKeyword} in a program for one "
+                            + "kind of paint or for glyphs, and in no other.");
+                    }
+
+                    var locations = InterpolantLocations(vertex);
+                    var mostLocations = oneBox ? MostOneClipLocations : MostLocations;
+                    if (locations > mostLocations)
+                    {
+                        failures.Add(
+                            $"{name}: the vertex stage passes values in {locations} interpolant "
+                            + $"locations, more than {mostLocations}.");
+                    }
+
                     var vertexRows = MostRowLoads(vertex);
-                    if (vertexRows != RowsPerPath)
+                    var expectedRows = ExpectedRows(path, set);
+                    if (vertexRows != expectedRows)
                     {
                         failures.Add(
                             $"{name}: one path of the vertex stage loads {vertexRows} table row(s), "
-                            + $"not {RowsPerPath}. A row of a kind the instance does not have can be "
+                            + $"not {expectedRows}. A row of a kind the instance does not have can be "
                             + "past the end of its table.");
                     }
 
                     var fragmentBuffers = StorageBuffers(fragment);
-                    var allowedBuffers = set.Contains("DS_HAS_CLIPS")
+                    var allowedBuffers = set.Contains("DS_HAS_CLIPS") || loopsForOneBox
                         ? new[] { "_DsClipBoxes" }
                         : Array.Empty<string>();
                     if (!fragmentBuffers.SequenceEqual(allowedBuffers))
@@ -768,8 +956,31 @@ public static class DashsceneEditorCompat
                             + $"[{string.Join(", ", fragmentBuffers)}] and not "
                             + $"[{string.Join(", ", allowedBuffers)}]. Still read once per pixel: "
                             + $"[{string.Join(", ", fragmentBuffers.Except(allowedBuffers))}]. The "
-                            + "vertex stage passes the instance row and its kind's two table rows "
-                            + "as flat interpolants.");
+                            + "vertex stage reads the instance row and its kind's table rows, "
+                            + "and passes on what it computes from them.");
+                    }
+
+                    var program = ProgramOf(path, set);
+                    var foreign = ReadsOfAnotherKind(
+                        program, vertexBuffers.Concat(fragmentBuffers));
+                    if (foreign.Count > 0)
+                    {
+                        failures.Add(
+                            $"{name}: the program reads [{string.Join(", ", foreign)}], which only "
+                            + "another kind of paint needs.");
+                    }
+
+                    var textures = SampledTextures(fragment);
+                    foreach (var row in ProgramTextures.Where(row => row.Program == program))
+                    {
+                        if (!textures.SequenceEqual(row.Textures))
+                        {
+                            failures.Add(
+                                $"{name}: the fragment stage samples "
+                                + $"[{string.Join(", ", textures)}] and not "
+                                + $"[{string.Join(", ", row.Textures)}], so the program holds the "
+                                + "code of another kind of paint, or not its own.");
+                        }
                     }
 
                     foreach (var fault in PrecisionFaults(fragment))
@@ -782,8 +993,9 @@ public static class DashsceneEditorCompat
                     Debug.Log(
                         $"[unity-editor] {name}: vertex reads "
                         + $"[{string.Join(", ", vertexBuffers)}] and at most {vertexRows} table "
-                        + "row(s), fragment reads "
-                        + $"[{string.Join(", ", fragmentBuffers)}], fragment mediump "
+                        + $"row(s), and passes {locations} location(s), fragment reads "
+                        + $"[{string.Join(", ", fragmentBuffers)}] and samples "
+                        + $"[{string.Join(", ", textures)}], fragment mediump "
                         + $"[{string.Join("; ", MediumpAssignments(fragment))}]");
                 }
             }
@@ -844,11 +1056,12 @@ public static class DashsceneEditorCompat
                     }
 
                     var loads = MostRowLoads(fragment);
-                    if (loads != RowsPerPath)
+                    var expectedRows = ExpectedRows(path, set);
+                    if (loads != expectedRows)
                     {
                         failures.Add(
                             $"{name}: one path of the fragment stage loads {loads} table row(s), "
-                            + $"not {RowsPerPath}. A pixel loads the rows of its own kind only.");
+                            + $"not {expectedRows}. A pixel loads the rows of its own kind only.");
                     }
 
                     var faults = PrecisionFaults(fragment);
@@ -888,8 +1101,8 @@ public static class DashsceneEditorCompat
     /// **Two things this does not see.** Two blocks that follow each other are
     /// not added, because the compiler writes the arms of an early return that
     /// way: a pixel that loads two rows in one block and a third after it counts
-    /// as two. And this is the maximum over all paths, so a kind that needs one
-    /// row and loads two is not reported.
+    /// as two. And this is the maximum over all paths, so in a program that draws
+    /// every kind, one that needs one row and loads two is not reported.
     private static int MostRowLoads(string section)
     {
         var loads = new Stack<int>();
@@ -921,8 +1134,8 @@ public static class DashsceneEditorCompat
 
     /// Runs `MostRowLoads` on the fixed sample.
     ///
-    /// The correct count is the same for every shader, so the shaders alone
-    /// cannot show that the counter counts.
+    /// No program has a correct count above two, so the shaders alone cannot
+    /// show that the counter counts past it.
     private static void CheckRowLoadSample(List<string> failures)
     {
         var loads = MostRowLoads(string.Join("\n", RowSample));
@@ -934,10 +1147,13 @@ public static class DashsceneEditorCompat
         }
     }
 
-    /// Runs `StorageBuffers` on the fixed sample.
+    /// Runs `StorageBuffers` on the fixed sample, and `ReadsOfAnotherKind` on the
+    /// buffers found there for each program.
     ///
     /// A pattern that no longer finds one of the names reports a fragment stage
-    /// that still reads that buffer as one that does not.
+    /// that still reads that buffer as one that does not. `UnlitOverlay.shader`
+    /// does not declare `_DsGlyphs`, so its own text cannot show that a program
+    /// that reads that table is refused. The sample has every table.
     private static void CheckBufferSample(List<string> failures)
     {
         var buffers = StorageBuffers(string.Join("\n", BufferSample));
@@ -947,22 +1163,153 @@ public static class DashsceneEditorCompat
                 "the buffer check does not read its fixed sample of GLES text: it finds "
                 + $"[{string.Join(", ", buffers)}], not [{string.Join(", ", BufferSampleNames)}].");
         }
+        foreach (var (program, expected) in ForeignBuffers)
+        {
+            var foreign = ReadsOfAnotherKind(program, buffers);
+            if (!foreign.SequenceEqual(expected))
+            {
+                failures.Add(
+                    $"the check of the tables a {program} program reads finds "
+                    + $"[{string.Join(", ", foreign)}] in its fixed sample, not "
+                    + $"[{string.Join(", ", expected)}].");
+            }
+        }
+    }
+
+    /// Runs `SampledTextures` on the fixed sample.
+    ///
+    /// The correct list of a solid and of a stroke program is empty, which a
+    /// parser that finds nothing returns as well.
+    private static void CheckTextureSample(List<string> failures)
+    {
+        var textures = SampledTextures(string.Join("\n", TextureSample));
+        if (!textures.SequenceEqual(TextureSampleNames))
+        {
+            failures.Add(
+                "the texture check does not read its fixed sample of GLES text: it finds "
+                + $"[{string.Join(", ", textures)}], not [{string.Join(", ", TextureSampleNames)}].");
+        }
+    }
+
+    /// The interpolant locations a vertex stage's GLES text writes: its `out`
+    /// variables, each of which takes one.
+    private static int InterpolantLocations(string section)
+    {
+        return Regex.Matches(section, "\\bout\\s[^;{}()]*\\b(vs_\\w+)\\s*;")
+            .Cast<Match>()
+            .Select(match => match.Groups[1].Value)
+            .Distinct()
+            .Count();
+    }
+
+    /// Runs `InterpolantLocations` on the fixed sample.
+    ///
+    /// Every program has fewer locations than its limit or as many, which a
+    /// parser that finds none returns as well.
+    private static void CheckLocationSample(List<string> failures)
+    {
+        var locations = InterpolantLocations(string.Join("\n", LocationSample));
+        if (locations != LocationSampleCount)
+        {
+            failures.Add(
+                "the location count does not read its fixed sample of GLES text: it counts "
+                + $"{locations} location(s), not {LocationSampleCount}.");
+        }
+    }
+
+    /// The keywords starting with `prefix` that the `#pragma` lines of `path`
+    /// declare.
+    private static List<string> DeclaredKeywords(string path, string prefix)
+    {
+        return File.ReadAllLines(path)
+            .Where(line => line.TrimStart().StartsWith("#pragma", StringComparison.Ordinal))
+            .SelectMany(line => line.Split(' '))
+            .Where(word => word.StartsWith(prefix, StringComparison.Ordinal))
+            .Distinct()
+            .ToList();
     }
 
     /// `keyword` with every combination of the kind keywords `path` declares.
     private static List<string[]> KindSets(string path, string keyword)
     {
-        var kinds = File.ReadAllLines(path)
-            .Where(line => line.TrimStart().StartsWith("#pragma", StringComparison.Ordinal))
-            .SelectMany(line => line.Split(' '))
-            .Where(word => word.StartsWith(KindKeywordPrefix, StringComparison.Ordinal))
-            .Distinct();
         var sets = new List<string[]> { new[] { keyword } };
-        foreach (var kind in kinds)
+        foreach (var kind in DeclaredKeywords(path, KindKeywordPrefix))
         {
             sets.AddRange(sets.ConvertAll(set => set.Append(kind).ToArray()));
         }
         return sets;
+    }
+
+    /// The one-box keyword with no `DS_ONLY_*` keyword: alone, and beside each
+    /// `DS_HAS_*` keyword of `path` that it does not exclude. For the text shader
+    /// that is the glyph's program, and for the overlay the general one.
+    private static List<string[]> OneClipSets(string path)
+    {
+        var sets = new List<string[]> { new[] { ProceduralKeyword, OneClipKeyword } };
+        foreach (var kind in DeclaredKeywords(path, KindKeywordPrefix)
+            .Where(k => k != "DS_HAS_CLIPS"))
+        {
+            sets.Add(new[] { ProceduralKeyword, OneClipKeyword, kind });
+        }
+        return sets;
+    }
+
+    /// Whether `set` selects the overlay's general program with the one-box
+    /// keyword. That program then has the clip loop: with `DS_HAS_STROKES` its
+    /// vertex stage reads four storage buffers without the clip boxes.
+    private static bool LoopsForOneBox(string path, string[] set)
+    {
+        return set.Contains(OneClipKeyword) && ProgramOf(path, set) == "general";
+    }
+
+    /// Every keyword set of `path` with a program of its own on the ordered path.
+    ///
+    /// The general program honours each `DS_HAS_*` keyword. The program of one
+    /// kind honours the clip state alone, because `DS_HAS_STROKES` changes
+    /// nothing in it. The text shader has no such program and has the one-box
+    /// state too. `BrgPainter` gives the overlay's general program no material
+    /// with the one-box keyword, and those two sets are read because a player
+    /// ships them.
+    private static List<string[]> OrderedSets(string path)
+    {
+        var sets = KindSets(path, ProceduralKeyword);
+        var onlys = DeclaredKeywords(path, OnlyKeywordPrefix);
+        foreach (var only in onlys)
+        {
+            sets.Add(new[] { ProceduralKeyword, only });
+            sets.Add(new[] { ProceduralKeyword, "DS_HAS_CLIPS", only });
+            sets.Add(new[] { ProceduralKeyword, OneClipKeyword, only });
+        }
+        sets.AddRange(OneClipSets(path));
+        return sets;
+    }
+
+    /// The name `RowsPerPath` has for the program `path` compiles to under `set`:
+    /// its `DS_ONLY_*` keyword, or without one `glyph` for the text shader and
+    /// `general` for the others.
+    private static string ProgramOf(string path, string[] set)
+    {
+        return set.FirstOrDefault(
+                word => word.StartsWith(OnlyKeywordPrefix, StringComparison.Ordinal))
+            ?? (Path.GetFileName(path) == "Text.shader" ? "glyph" : "general");
+    }
+
+    /// The rows one path must load in that program, or 0, which no program
+    /// loads, where `RowsPerPath` does not name it.
+    private static int ExpectedRows(string path, string[] set)
+    {
+        return RowsPerPath
+            .Where(row => row.Program == ProgramOf(path, set))
+            .Sum(row => row.Rows);
+    }
+
+    /// The buffers among `buffers` that `ForeignBuffers` refuses to `program`.
+    private static List<string> ReadsOfAnotherKind(string program, IEnumerable<string> buffers)
+    {
+        return ForeignBuffers
+            .Where(row => row.Program == program)
+            .SelectMany(row => row.Buffers.Intersect(buffers))
+            .ToList();
     }
 
     /// One stage's part of Unity's GLES text: from `from` to `to`, or to the end
@@ -988,6 +1335,18 @@ public static class DashsceneEditorCompat
             .Select(match => match.Groups[1].Value)
             .Distinct()
             .OrderBy(buffer => buffer, StringComparer.Ordinal)
+            .ToList();
+    }
+
+    /// Every texture one stage's GLES text samples or fetches from, sorted. One
+    /// that is only declared, or whose size is read, is not in it.
+    private static List<string> SampledTextures(string section)
+    {
+        return Regex.Matches(section, "\\b(?:texture(?!Size)|texelFetch)\\w*\\s*\\(\\s*(\\w+)")
+            .Cast<Match>()
+            .Select(match => match.Groups[1].Value)
+            .Distinct()
+            .OrderBy(texture => texture, StringComparer.Ordinal)
             .ToList();
     }
 

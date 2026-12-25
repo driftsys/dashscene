@@ -1,0 +1,19 @@
+== launch a hash ad1f3876aa7e 20:03:08 temp temperature: 201 rot 1 Physical size: 1080x2340
+1|scene surfaces|a|6.915|6.910|6.920|4|unread 0/960|4::|scene surfaces: 88 instance(s), rung RawBuffer, refused shad
+1|scene surfaces|a0|6.950|6.950|6.950|4|unread 0/960|4:MEDIUM:|scene surfaces: 88 instance(s), rung RawBuffer, refused shad
+1|scene surfaces|d|4.138|4.070|4.160|4|unread 0/960|4:LEAN:|scene surfaces: 88 instance(s), rung RawBuffer, refused shad
+1|scene surfaces|e|4.940|4.940|4.940|4|unread 0/960|18:KIND:GRADIENT+SOLID+STROKE+TEXT|scene surfaces: 88 instance(s), rung RawBuffer, refused shad
+1|scene surfaces|de|4.280|4.280|4.280|4|unread 0/960|18:KIND+LEAN:GRADIENT+SOLID+STROKE+TEXT|scene surfaces: 88 instance(s), rung RawBuffer, refused shad
+1|scene surfaces|xc|3.120|3.120|3.120|4|unread 0/960|18:KIND+LEAN:CLIP1+GRADIENT+SOLID+STROKE+TEXT|scene surfaces: 88 instance(s), rung RawBuffer, refused shad
+1|scene surfaces|xf|2.382|2.380|2.390|4|unread 0/960|18:KIND+LEAN:CLIP1+GRADIENT+LINEAR+SOLID+STROKE+TEXT|scene surfaces: 88 instance(s), rung RawBuffer, refused shad
+1|scene surfaces|k|1.750|1.750|1.750|4|unread 0/960|4:CONST:|scene surfaces: 88 instance(s), rung RawBuffer, refused shad
+1|scene surfaces|kx|1.780|1.780|1.780|4|unread 0/960|18:CONST+KIND+LEAN:CLIP1+GRADIENT+LINEAR+SOLID+STROKE+TEXT|scene surfaces: 88 instance(s), rung RawBuffer, refused shad
+1|scene surfaces|canvas|2.195|2.190|2.200|4|unread 0/960|-|scene surfaces: 33 element(s) through the canvas, 12 sprite(
+1|scene surfaces|none|0.690|0.690|0.690|4|unread 0/960|-|scene surfaces: the empty floor
+1|scene typography|a|3.000|3.000|3.000|4|unread 0/960|11::|scene typography: 393 instance(s), rung RawBuffer
+1|scene typography|a0|3.030|3.030|3.030|4|unread 0/960|11:MEDIUM:|scene typography: 393 instance(s), rung RawBuffer
+1|scene typography|d|2.362|2.360|2.370|4|unread 0/960|11:LEAN:|scene typography: 393 instance(s), rung RawBuffer
+1|scene typography|e|2.430|2.430|2.430|4|unread 3/960|11:KIND:SOLID+TEXT|scene typography: 393 instance(s), rung RawBuffer
+1|scene typography|de|2.330|2.330|2.330|4|unread 26/960|11:KIND+LEAN:SOLID+TEXT|scene typography: 393 instance(s), rung RawBuffer
+1|scene typography|xc|1.560|1.560|1.560|4|unread 0/960|12:KIND+LEAN:CLIP1+SOLID+TEXT|scene typography: 393 instance(s), rung RawBuffer
+TIMEOUT waiting for windows scene typography xf

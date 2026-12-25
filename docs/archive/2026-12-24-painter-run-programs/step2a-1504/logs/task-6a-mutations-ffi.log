@@ -1,0 +1,90 @@
+=== NaN form: right side
+  FAIL  a NaN in any input of the clip test selects the clip loop: a NaN in word 2 of the clip box is drawn without the clip loop
+error: recipe `unity-ffi` failed with exit code 1
+ffi-check: 1 of 100 checks failed
+=== NaN form: edge clamp
+  FAIL  a NaN in any input of the clip test selects the clip loop: a NaN edge width is drawn without the clip loop
+error: recipe `unity-ffi` failed with exit code 1
+ffi-check: 1 of 100 checks failed
+=== NaN form: left side (expected masked)
+ffi-check: 100 checks passed
+ffi-check: 106 checks passed
+=== NaN form: rotation
+  FAIL  a NaN in any input of the clip test selects the clip loop: a NaN rotation is drawn without the clip loop
+error: recipe `unity-ffi` failed with exit code 1
+ffi-check: 1 of 100 checks failed
+=== NaN form: corners
+  FAIL  a NaN in any input of the clip test selects the clip loop: a NaN in word 4 of the clip box is drawn without the clip loop
+error: recipe `unity-ffi` failed with exit code 1
+ffi-check: 1 of 100 checks failed
+=== inset: right
+  FAIL  an instance that a clip box may cut takes the clip loop: a quad one step past the right limit is drawn without the clip loop
+error: recipe `unity-ffi` failed with exit code 1
+ffi-check: 1 of 100 checks failed
+=== inset: left
+  FAIL  an instance that a clip box may cut takes the clip loop: a quad one step past the left limit is drawn without the clip loop
+  FAIL  the same frame cut again with a larger edge width takes the clip loop: at a width of 1.5: (-1, None, 0, 1)
+error: recipe `unity-ffi` failed with exit code 1
+ffi-check: 2 of 100 checks failed
+=== inset: top
+  FAIL  an instance that a clip box may cut takes the clip loop: a quad one step past the top limit is drawn without the clip loop
+error: recipe `unity-ffi` failed with exit code 1
+ffi-check: 1 of 100 checks failed
+=== inset: bottom
+  FAIL  an instance that a clip box may cut takes the clip loop: a quad one step past the bottom limit is drawn without the clip loop
+error: recipe `unity-ffi` failed with exit code 1
+ffi-check: 1 of 100 checks failed
+=== no edge in the growth
+  FAIL  an instance that a clip box may cut takes the clip loop: a quad one step past the left limit is drawn without the clip loop
+  FAIL  the same frame cut again with a larger edge width takes the clip loop: at a width of 1.5: (-1, None, 0, 1)
+error: recipe `unity-ffi` failed with exit code 1
+ffi-check: 2 of 100 checks failed
+=== no outset in the growth
+  FAIL  an instance that a clip box may cut takes the clip loop: a quad whose outset takes it past the limit is drawn without the clip loop
+error: recipe `unity-ffi` failed with exit code 1
+ffi-check: 1 of 100 checks failed
+=== radius on neither axis
+  FAIL  a NaN in any input of the clip test selects the clip loop: a NaN in word 4 of the clip box is drawn without the clip loop
+  FAIL  an instance that a clip box may cut takes the clip loop: a quad in the corner square, radius 1 of 4 is drawn without the clip loop
+error: recipe `unity-ffi` failed with exit code 1
+ffi-check: 2 of 100 checks failed
+=== radius needed on both axes
+  FAIL  an instance that lies inside every clip box needs no clip loop: a quad at the left edge, below the rounded corner's square takes the clip loop, and no clip box cuts it
+error: recipe `unity-ffi` failed with exit code 1
+ffi-check: 1 of 100 checks failed
+=== ignore rotation
+  FAIL  a NaN in any input of the clip test selects the clip loop: a NaN rotation is drawn without the clip loop
+  FAIL  an instance that a clip box may cut takes the clip loop: a rotated instance is drawn without the clip loop
+error: recipe `unity-ffi` failed with exit code 1
+ffi-check: 2 of 100 checks failed
+=== ignore outset sign
+  FAIL  an instance that a clip box may cut takes the clip loop: an instance with an outset below zero is drawn without the clip loop
+error: recipe `unity-ffi` failed with exit code 1
+ffi-check: 1 of 100 checks failed
+=== first box only
+  FAIL  a NaN in any input of the clip test selects the clip loop: a NaN in word 0 of the second clip box is drawn without the clip loop
+  FAIL  an instance that a clip box may cut takes the clip loop: an instance inside the first of two boxes and cut by the second is drawn without the clip loop
+error: recipe `unity-ffi` failed with exit code 1
+ffi-check: 2 of 100 checks failed
+=== drop exchanged edges check
+  FAIL  an instance that a clip box may cut takes the clip loop: a quad with a width below zero, wider than the box is drawn without the clip loop
+error: recipe `unity-ffi` failed with exit code 1
+ffi-check: 1 of 100 checks failed
+=== piece ignored
+  FAIL  a NaN in any input of the clip test selects the clip loop: a NaN in word 0 of the occlusion piece is drawn without the clip loop
+  FAIL  an instance that a clip box may cut takes the clip loop: an occlusion piece past the box, of an instance that is inside is drawn without the clip loop
+  FAIL  an instance that lies inside every clip box needs no clip loop: an occlusion piece inside the box, of an instance that is not takes the clip loop, and no clip box cuts it
+error: recipe `unity-ffi` failed with exit code 1
+ffi-check: 3 of 100 checks failed
+=== cut ignores clip state
+  FAIL  past the most runs, every run takes the clip state of the document: 64 runs by clip state were cut into 1
+  FAIL  the ordered runs are cut where the clip state changes, for nodes and for glyphs: runs by clip state: got (-1, Loop, 0, 4), (0, Loop, 4, 3), expected (-1, None, 0, 2), (-1, Loop, 2, 1), (-1, None, 3, 1), (0, None, 4, 1), (0, Loop, 5, 2)
+  FAIL  the same frame cut again with a larger edge width takes the clip loop: at a width of 1: (-1, Loop, 0, 1)
+error: recipe `unity-ffi` failed with exit code 1
+ffi-check: 3 of 100 checks failed
+=== fallback ignores the document
+  FAIL  past the most runs, every run takes the clip state of the document: past the bound: got (-1, None, 0, 65), (0, None, 65, 1), expected (-1, Loop, 0, 65), (0, Loop, 65, 1)
+error: recipe `unity-ffi` failed with exit code 1
+ffi-check: 1 of 100 checks failed
+fatal: /dev/null: '/dev/null' is outside repository at '<worktrees>/v021-fragment-cost-2'
+restored

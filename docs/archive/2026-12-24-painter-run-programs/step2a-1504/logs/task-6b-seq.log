@@ -1,0 +1,13 @@
+task6b-loop render rc=1
+task6b-loop demo rc=0
+task6b-bound0 render rc=1
+task6b-bound0 demo rc=0
+task6b-runs render rc=0
+task6b-runs demo rc=0
+task6b-mutation-index0 render rc=1
+task6b-mutation-cover1 render rc=1
+task6b-mutation-swap render rc=1
+fragread editor rc=1
+tenth editor rc=1
+ 26 files changed, 1429 insertions(+), 472 deletions(-)
+SEQ DONE

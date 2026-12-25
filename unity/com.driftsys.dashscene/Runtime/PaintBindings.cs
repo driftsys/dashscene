@@ -61,7 +61,7 @@ namespace Driftsys.Dashscene
         /// [`Atlas`] states — a sampler has no place in a constant buffer, and
         /// putting one there makes the shader SRP-Batcher-incompatible.
         ///
-        /// **On every material this painter draws with, not the class material
+        /// **On every material this painter draws with, not the class materials
         /// alone.** The text shading declares the sampler too: a material whose
         /// shader declares one and whose painter bound nothing reads an unbound
         /// sampler, and `BindHeapTo` is the one path every material goes
@@ -103,8 +103,8 @@ namespace Driftsys.Dashscene
         ///
         /// A document may name more than one sheet — one per face of the
         /// cascade — and a texture is a per-material binding, so the painter
-        /// mints one text material per atlas and sets this with
-        /// `Material.SetTexture`.
+        /// mints three text materials per atlas, one per clip state, and sets
+        /// this on each with `Material.SetTexture`.
         ///
         /// The rest of this class is a buffer or a scalar and this one is a
         /// texture, which is a difference the gate reads: `unity/package-gate`

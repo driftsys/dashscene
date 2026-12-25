@@ -1,0 +1,57 @@
+## pragma-drops-a-name | package-gate rc 100 ['kind_set_keywords the_overlay_shader_alone_declares_one_program_per_kind', 'procedural_variant the_blended_shaders_declare_the_procedural_variant_and_the_lit_shaders_do_not']
+## rows-variable-kind | package-gate rc 100 ['fragment_reads the_varyings_carry_what_the_vertex_stage_computes']
+   unity-editor rc 1
+    [unity-editor] FAILED with 2 problem(s).
+    [unity-editor] UnlitOverlay.shader pass 0 GLES3x with DASHSCENE_PROCEDURAL + DS_HAS_CLIPS + DS_ONLY_STROKE: the program reads [_DsPaints], which only another kind of paint needs.
+    [unity-editor] UnlitOverlay.shader pass 0 GLES3x with DASHSCENE_PROCEDURAL + DS_ONLY_STROKE: the program reads [_DsPaints], which only another kind of paint needs.
+## stroke-keeps-gradient-arm | package-gate rc 100 ['fragment_reads the_ordered_fragment_stage_only_evaluates']
+   unity-editor rc 1
+    [unity-editor] FAILED with 4 problem(s).
+    [unity-editor] UnlitOverlay.shader pass 0 GLES3x with DASHSCENE_PROCEDURAL + DS_HAS_CLIPS + DS_ONLY_SOLID: the fragment stage samples [_DsGradientStrip] and not [], so the program holds the code of another kind of paint, or not its own.
+    [unity-editor] UnlitOverlay.shader pass 0 GLES3x with DASHSCENE_PROCEDURAL + DS_HAS_CLIPS + DS_ONLY_STROKE: the fragment stage samples [_DsGradientStrip] and not [], so the program holds the code of another kind of paint, or not its own.
+    [unity-editor] UnlitOverlay.shader pass 0 GLES3x with DASHSCENE_PROCEDURAL + DS_ONLY_SOLID: the fragment stage samples [_DsGradientStrip] and not [], so the program holds the code of another kind of paint, or not its own.
+    [unity-editor] UnlitOverlay.shader pass 0 GLES3x with DASHSCENE_PROCEDURAL + DS_ONLY_STROKE: the fragment stage samples [_DsGradientStrip] and not [], so the program holds the code of another kind of paint, or not its own.
+## texture-parser-empty | package-gate rc 0 []
+   unity-editor rc 1
+    [unity-editor] FAILED with 3 problem(s).
+    [unity-editor] UnlitOverlay.shader pass 0 GLES3x with DASHSCENE_PROCEDURAL + DS_HAS_CLIPS + DS_ONLY_GRADIENT: the fragment stage samples [] and not [_DsGradientStrip], so the program holds the code of another kind of paint, or not its own.
+    [unity-editor] UnlitOverlay.shader pass 0 GLES3x with DASHSCENE_PROCEDURAL + DS_ONLY_GRADIENT: the fragment stage samples [] and not [_DsGradientStrip], so the program holds the code of another kind of paint, or not its own.
+    [unity-editor] the texture check does not read its fixed sample of GLES text: it finds [], not [_DsAtlas, _DsFetched, _DsGradientStrip, _DsPlain].
+## no-stroke-programs | package-gate rc 100 ['procedural_variant the_editor_gate_reads_the_compiled_gles_text']
+   unity-editor rc 1
+    [unity-editor] FAILED with 1 problem(s).
+    [unity-editor] UnlitOverlay.shader: the GLES text was read under 8 keyword set(s), not 10.
+## kind-words-in-power-set | package-gate rc 100 ['procedural_variant the_editor_gate_counts_the_rows_a_pixel_loads']
+   unity-editor rc 1
+    [unity-editor] FAILED with 18 problem(s).
+    [unity-editor] UnlitOverlay.shader pass 0 GLES3x with DOTS_INSTANCING_ON + DS_HAS_CLIPS + DS_HAS_STROKES + DS_ONLY_SOLID + DS_ONLY_GRADIENT + DS_ONLY_STROKE: one path of the fragment stage loads 2 table row(s), not 1. A pixel loads the rows of its own kind onl
+    [unity-editor] UnlitOverlay.shader pass 0 GLES3x with DOTS_INSTANCING_ON + DS_HAS_CLIPS + DS_HAS_STROKES + DS_ONLY_SOLID + DS_ONLY_GRADIENT: one path of the fragment stage loads 2 table row(s), not 1. A pixel loads the rows of its own kind only.
+    [unity-editor] UnlitOverlay.shader pass 0 GLES3x with DOTS_INSTANCING_ON + DS_HAS_CLIPS + DS_HAS_STROKES + DS_ONLY_SOLID + DS_ONLY_STROKE: one path of the fragment stage loads 2 table row(s), not 1. A pixel loads the rows of its own kind only.
+    [unity-editor] UnlitOverlay.shader pass 0 GLES3x with DOTS_INSTANCING_ON + DS_HAS_CLIPS + DS_HAS_STROKES + DS_ONLY_SOLID: one path of the fragment stage loads 2 table row(s), not 1. A pixel loads the rows of its own kind only.
+    [unity-editor] UnlitOverlay.shader pass 0 GLES3x with DOTS_INSTANCING_ON + DS_HAS_CLIPS + DS_ONLY_SOLID + DS_ONLY_GRADIENT + DS_ONLY_STROKE: one path of the fragment stage loads 2 table row(s), not 1. A pixel loads the rows of its own kind only.
+    [unity-editor] UnlitOverlay.shader pass 0 GLES3x with DOTS_INSTANCING_ON + DS_HAS_CLIPS + DS_ONLY_SOLID + DS_ONLY_GRADIENT: one path of the fragment stage loads 2 table row(s), not 1. A pixel loads the rows of its own kind only.
+    [unity-editor] UnlitOverlay.shader pass 0 GLES3x with DOTS_INSTANCING_ON + DS_HAS_CLIPS + DS_ONLY_SOLID + DS_ONLY_STROKE: one path of the fragment stage loads 2 table row(s), not 1. A pixel loads the rows of its own kind only.
+    [unity-editor] UnlitOverlay.shader pass 0 GLES3x with DOTS_INSTANCING_ON + DS_HAS_CLIPS + DS_ONLY_SOLID: one path of the fragment stage loads 2 table row(s), not 1. A pixel loads the rows of its own kind only.
+    [unity-editor] UnlitOverlay.shader pass 0 GLES3x with DOTS_INSTANCING_ON + DS_HAS_STROKES + DS_ONLY_SOLID + DS_ONLY_GRADIENT + DS_ONLY_STROKE: one path of the fragment stage loads 2 table row(s), not 1. A pixel loads the rows of its own kind only.
+    [unity-editor] UnlitOverlay.shader pass 0 GLES3x with DOTS_INSTANCING_ON + DS_HAS_STROKES + DS_ONLY_SOLID + DS_ONLY_GRADIENT: one path of the fragment stage loads 2 table row(s), not 1. A pixel loads the rows of its own kind only.
+    [unity-editor] UnlitOverlay.shader pass 0 GLES3x with DOTS_INSTANCING_ON + DS_HAS_STROKES + DS_ONLY_SOLID + DS_ONLY_STROKE: one path of the fragment stage loads 2 table row(s), not 1. A pixel loads the rows of its own kind only.
+    [unity-editor] UnlitOverlay.shader pass 0 GLES3x with DOTS_INSTANCING_ON + DS_HAS_STROKES + DS_ONLY_SOLID: one path of the fragment stage loads 2 table row(s), not 1. A pixel loads the rows of its own kind only.
+    [unity-editor] UnlitOverlay.shader pass 0 GLES3x with DOTS_INSTANCING_ON + DS_ONLY_SOLID + DS_ONLY_GRADIENT + DS_ONLY_STROKE: one path of the fragment stage loads 2 table row(s), not 1. A pixel loads the rows of its own kind only.
+    [unity-editor] UnlitOverlay.shader pass 0 GLES3x with DOTS_INSTANCING_ON + DS_ONLY_SOLID + DS_ONLY_GRADIENT: one path of the fragment stage loads 2 table row(s), not 1. A pixel loads the rows of its own kind only.
+    [unity-editor] UnlitOverlay.shader pass 0 GLES3x with DOTS_INSTANCING_ON + DS_ONLY_SOLID + DS_ONLY_STROKE: one path of the fragment stage loads 2 table row(s), not 1. A pixel loads the rows of its own kind only.
+    [unity-editor] UnlitOverlay.shader pass 0 GLES3x with DOTS_INSTANCING_ON + DS_ONLY_SOLID: one path of the fragment stage loads 2 table row(s), not 1. A pixel loads the rows of its own kind only.
+    [unity-editor] UnlitOverlay.shader: the GLES text was read under 38 keyword set(s), not 10.
+    [unity-editor] UnlitOverlay.shader: the fragment text of the BatchRendererGroup path was read under 32 keyword set(s), not 4.
+## glyph-table-not-refused | package-gate rc 0 []
+   unity-editor rc 1
+    [unity-editor] FAILED with 3 problem(s).
+    [unity-editor] the check of the tables a DS_ONLY_GRADIENT program reads finds [_DsStrokes] in its fixed sample, not [_DsGlyphs, _DsStrokes].
+    [unity-editor] the check of the tables a DS_ONLY_SOLID program reads finds [_DsStrokes] in its fixed sample, not [_DsGlyphs, _DsStrokes].
+    [unity-editor] the check of the tables a DS_ONLY_STROKE program reads finds [_DsPaints] in its fixed sample, not [_DsGlyphs, _DsPaints].
+## stroke-arm-needs-has-strokes | package-gate rc 100 ['fragment_reads a_kind_keyword_makes_the_kind_a_constant_on_the_ordered_path_alone']
+   unity-editor rc 1
+    [unity-editor] FAILED with 4 problem(s).
+    [unity-editor] UnlitOverlay.shader pass 0 GLES3x with DASHSCENE_PROCEDURAL + DS_HAS_CLIPS + DS_ONLY_STROKE: one path of the vertex stage loads 1 table row(s), not 2. A row of a kind the instance does not have can be past the end of its table.
+    [unity-editor] UnlitOverlay.shader pass 0 GLES3x with DASHSCENE_PROCEDURAL + DS_HAS_CLIPS + DS_ONLY_STROKE: the program reads [_DsPaints], which only another kind of paint needs.
+    [unity-editor] UnlitOverlay.shader pass 0 GLES3x with DASHSCENE_PROCEDURAL + DS_ONLY_STROKE: one path of the vertex stage loads 1 table row(s), not 2. A row of a kind the instance does not have can be past the end of its table.
+    [unity-editor] UnlitOverlay.shader pass 0 GLES3x with DASHSCENE_PROCEDURAL + DS_ONLY_STROKE: the program reads [_DsPaints], which only another kind of paint needs.

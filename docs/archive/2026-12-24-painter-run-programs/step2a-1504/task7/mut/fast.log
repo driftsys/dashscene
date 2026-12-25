@@ -1,0 +1,218 @@
+== branch-helper-ignores-nested-if | cargo nextest run -p package-gate --no-fail-fast | rc=100
+   FAIL [   0.010s] ( 59/227) package-gate::fragment_reads a_branch_ends_at_its_own_directive
+   thread 'a_branch_ends_at_its_own_directive' (159429620) panicked at unity/package-gate/tests/fragment_reads.rs:180:5:
+   FAIL [   0.008s] ( 63/227) package-gate::fragment_reads an_edge_width_of_zero_or_less_is_a_hard_edge_on_the_ordered_path
+   thread 'an_edge_width_of_zero_or_less_is_a_hard_edge_on_the_ordered_path' (159429625) panicked at unity/package-gate/tests/fragment_reads.rs:170:53:
+   FAIL [   0.017s] ( 82/227) package-gate::fragment_reads the_ordered_fragment_stage_only_evaluates
+   thread 'the_ordered_fragment_stage_only_evaluates' (159429680) panicked at unity/package-gate/tests/fragment_reads.rs:170:53:
+   FAIL [   0.008s] ( 83/227) package-gate::fragment_reads the_varyings_carry_what_the_vertex_stage_computes
+   thread 'the_varyings_carry_what_the_vertex_stage_computes' (159429692) panicked at unity/package-gate/tests/fragment_reads.rs:170:53:
+   FAIL [   0.028s] ( 84/227) package-gate::fragment_reads one_function_reads_the_fixed_rows
+   thread 'one_function_reads_the_fixed_rows' (159429660) panicked at unity/package-gate/tests/fragment_reads.rs:170:53:
+   Summary [   0.444s] 227 tests run: 222 passed, 5 failed, 0 skipped
+   error: test run failed
+== an-unnamed-function | cargo nextest run -p package-gate --no-fail-fast | rc=100
+   FAIL [   0.007s] ( 67/227) package-gate::fragment_reads every_function_is_named_with_the_stage_that_runs_it
+   thread 'every_function_is_named_with_the_stage_that_runs_it' (159430854) panicked at unity/package-gate/tests/fragment_reads.rs:216:5:
+   Summary [   0.473s] 227 tests run: 226 passed, 1 failed, 0 skipped
+   error: test run failed
+== vertex-reads-clip-boxes-itself | cargo nextest run -p package-gate --no-fail-fast | rc=100
+   FAIL [   0.016s] ( 90/227) package-gate::fragment_reads the_vertex_stage_reads_no_more_buffers_than_vulkan_guarantees
+   thread 'the_vertex_stage_reads_no_more_buffers_than_vulkan_guarantees' (159431915) panicked at unity/package-gate/tests/fragment_reads.rs:283:13:
+   assertion `left == right` failed: unity/com.driftsys.dashscene/Runtime/Shaders/DashsceneInstance.hlsl: `DsClipBox DsClipBoxAt(uint row)` must read `_DsClipBoxes` and no other function may. This is about `DsVaryings DsVertex(DsAttributes input)`.
+   Summary [   0.391s] 227 tests run: 226 passed, 1 failed, 0 skipped
+   error: test run failed
+== clip-box-corners-from-bounds-row | cargo nextest run -p package-gate --no-fail-fast | rc=100
+   FAIL [   0.010s] ( 73/227) package-gate::fragment_reads one_function_reads_a_clip_box_for_the_loop_and_for_the_one_box_program
+   thread 'one_function_reads_a_clip_box_for_the_loop_and_for_the_one_box_program' (159432876) panicked at unity/package-gate/tests/fragment_reads.rs:640:5:
+   Summary [   0.410s] 227 tests run: 226 passed, 1 failed, 0 skipped
+   error: test run failed
+== fragment-writes-an-interpolant | cargo nextest run -p package-gate --no-fail-fast | rc=100
+   FAIL [   0.012s] ( 77/227) package-gate::fragment_reads the_fragment_stage_changes_no_value_that_crosses
+   thread 'the_fragment_stage_changes_no_value_that_crosses' (159433939) panicked at unity/package-gate/tests/fragment_reads.rs:852:9:
+   FAIL [   0.015s] ( 83/227) package-gate::fragment_reads the_ordered_fragment_stage_only_evaluates
+   thread 'the_ordered_fragment_stage_only_evaluates' (159433949) panicked at unity/package-gate/tests/fragment_reads.rs:547:5:
+   Summary [   0.396s] 227 tests run: 225 passed, 2 failed, 0 skipped
+   error: test run failed
+== second-reader-of-the-paint-table | cargo nextest run -p package-gate --no-fail-fast | rc=100
+   FAIL [   0.019s] ( 77/227) package-gate::fragment_reads one_function_reads_the_fixed_rows
+   thread 'one_function_reads_the_fixed_rows' (159434930) panicked at unity/package-gate/tests/fragment_reads.rs:889:13:
+   assertion `left == right` failed: unity/com.driftsys.dashscene/Runtime/Shaders/DashsceneInstance.hlsl: `DsRows DsFixedRows(uint kind, uint row)` must read `_DsPaints` and no other function may. This is about `float4 DsShadeOrdered(DsVaryings input)`.
+   FAIL [   0.012s] ( 80/227) package-gate::fragment_reads the_fragment_stage_reads_only_what_crosses
+   thread 'the_fragment_stage_reads_only_what_crosses' (159434952) panicked at unity/package-gate/tests/fragment_reads.rs:1012:13:
+   FAIL [   0.017s] ( 84/227) package-gate::fragment_reads the_ordered_fragment_stage_only_evaluates
+   thread 'the_ordered_fragment_stage_only_evaluates' (159434954) panicked at unity/package-gate/tests/fragment_reads.rs:547:5:
+   FAIL [   0.023s] ( 92/227) package-gate::fragment_reads the_vertex_stage_reads_no_more_buffers_than_vulkan_guarantees
+   thread 'the_vertex_stage_reads_no_more_buffers_than_vulkan_guarantees' (159434969) panicked at unity/package-gate/tests/fragment_reads.rs:283:13:
+   Summary [   0.379s] 227 tests run: 223 passed, 4 failed, 0 skipped
+   error: test run failed
+== stroke-arm-asks-with-a-variable-kind | cargo nextest run -p package-gate --no-fail-fast | rc=100
+   FAIL [   0.008s] ( 63/227) package-gate::fragment_reads each_arm_asks_for_its_own_kinds_rows
+   thread 'each_arm_asks_for_its_own_kinds_rows' (159435867) panicked at unity/package-gate/tests/fragment_reads.rs:932:9:
+   assertion `left == right` failed: unity/com.driftsys.dashscene/Runtime/Shaders/DashsceneInstance.hlsl's DsShade does not contain `if (kind == DS_KIND_STROKE) { DsRows rows = DsFixedRows(DS_KIND_STROKE, row);` once: the rows of a kind are not read in that kind's arm.
+   FAIL [   0.008s] ( 65/227) package-gate::fragment_reads each_kind_reads_its_own_rows
+   thread 'each_kind_reads_its_own_rows' (159435868) panicked at unity/package-gate/tests/fragment_reads.rs:988:9:
+   unity/com.driftsys.dashscene/Runtime/Shaders/DashsceneInstance.hlsl's DsShade does not contain `DsFixedRows(DS_KIND_STROKE, row); colour = rows.row0; float4 params = rows.row1;`: an arm does not take its kind's rows in order.
+   FAIL [   0.027s] (182/227) package-gate::sdf_hlsl_is_generated the_heap_row_widths_agree_across_the_three_places_that_state_them
+   thread 'the_heap_row_widths_agree_across_the_three_places_that_state_them' (159436237) panicked at unity/package-gate/tests/sdf_hlsl_is_generated.rs:393:5:
+   Summary [   0.409s] 227 tests run: 224 passed, 3 failed, 0 skipped
+   error: test run failed
+== stroke-rows-exchanged | cargo nextest run -p package-gate --no-fail-fast | rc=100
+   FAIL [   0.013s] ( 66/227) package-gate::fragment_reads each_kind_reads_its_own_rows
+   thread 'each_kind_reads_its_own_rows' (159436878) panicked at unity/package-gate/tests/fragment_reads.rs:961:5:
+   FAIL [   0.021s] (178/227) package-gate::sdf_hlsl_is_generated the_heap_row_widths_agree_across_the_three_places_that_state_them
+   thread 'the_heap_row_widths_agree_across_the_three_places_that_state_them' (159437225) panicked at unity/package-gate/tests/sdf_hlsl_is_generated.rs:381:5:
+   the Unity shading does not read the stroke's first row from word 0 and its second from word 1. `paint.wgsl`'s `struct Stroke` puts `color` first, so a shading that reads word 1 first is stated over a different row than the lean painter — and every row WIDTH is identical either way.
+   Summary [   0.433s] 227 tests run: 225 passed, 2 failed, 0 skipped
+   error: test run failed
+== fragment-reads-the-instance-row | cargo nextest run -p package-gate --no-fail-fast | rc=100
+   FAIL [   0.013s] ( 79/227) package-gate::fragment_reads the_fragment_stage_reads_only_what_crosses
+   thread 'the_fragment_stage_reads_only_what_crosses' (159437895) panicked at unity/package-gate/tests/fragment_reads.rs:1012:13:
+   FAIL [   0.018s] ( 83/227) package-gate::fragment_reads the_ordered_fragment_stage_only_evaluates
+   thread 'the_ordered_fragment_stage_only_evaluates' (159437897) panicked at unity/package-gate/tests/fragment_reads.rs:547:5:
+   Summary [   0.394s] 227 tests run: 225 passed, 2 failed, 0 skipped
+   error: test run failed
+== keywords-file-names-unityengine | cargo nextest run -p package-gate --no-fail-fast | rc=100
+   FAIL [   0.009s] (105/227) package-gate::kind_set_keywords keywords_for_is_a_pure_static_outside_the_engine_half
+   thread 'keywords_for_is_a_pure_static_outside_the_engine_half' (159438974) panicked at unity/package-gate/tests/kind_set_keywords.rs:445:5:
+   Summary [   0.404s] 227 tests run: 226 passed, 1 failed, 0 skipped
+   error: test run failed
+== apply-kind-set-skips-the-first-material | cargo nextest run -p package-gate --no-fail-fast | rc=100
+   FAIL [   0.018s] (109/227) package-gate::kind_set_keywords keywords_for_is_a_pure_static_outside_the_engine_half
+   thread 'keywords_for_is_a_pure_static_outside_the_engine_half' (159439973) panicked at unity/package-gate/tests/kind_set_keywords.rs:476:5:
+   Runtime/Engine/BrgPainter.cs's `ApplyKindSet` does not contain `for (var i = 0; i < _classMaterials.Length; i++) { var own = KindSetKeywords.DocumentBits( PathFor(_materialClass), DrawRouting.ProgramAt(i)); SetKeywords( _classMaterials[i], KindSetKeywords.KeywordsFor(own), KindSetKeywords.KeywordsFor(bits & own)); }`.
+   Summary [   0.431s] 227 tests run: 226 passed, 1 failed, 0 skipped
+   error: test run failed
+== readback-ignores-the-one-box-keyword | cargo nextest run -p package-gate --no-fail-fast | rc=100
+   FAIL [   0.013s] (109/227) package-gate::kind_set_keywords the_keyword_readback_covers_every_material_and_the_kind_keywords
+   thread 'the_keyword_readback_covers_every_material_and_the_kind_keywords' (159440971) panicked at unity/package-gate/tests/kind_set_keywords.rs:543:9:
+   Runtime/Engine/BrgPainter.cs's `CarriesKeywordsOf` does not contain `if (Declares(material, KindSetKeywords.OneClipBox, out var oneBox) && material.IsKeywordEnabled(oneBox) != (Array.IndexOf(expected, KindSetKeywords.OneClipBox) >= 0)) { return false; }`, so a keyword of one of the groups is not compared.
+   Summary [   0.393s] 227 tests run: 226 passed, 1 failed, 0 skipped
+   error: test run failed
+== run-readback-ignores-the-clip-state | cargo nextest run -p package-gate --no-fail-fast | rc=100
+   FAIL [   0.017s] (119/227) package-gate::kind_set_keywords the_run_readback_compares_each_run_and_no_frame_calls_it
+   thread 'the_run_readback_compares_each_run_and_no_frame_calls_it' (159441972) panicked at unity/package-gate/tests/kind_set_keywords.rs:572:13:
+   Runtime/Engine/BrgPainter.cs's `OrderedRunAgreement` does not contain `for (var r = 0; r < _runs.Count; r++) { var run = _keyedRuns[r]; runs[(int)run.Program]++; clips[(int)run.Clip]++; if (!CarriesKeywordsOf( _runs[r].Material, bits, DrawPath.Ordered, run.Program, run.Clip)) { disagreeing++; } }`.
+   Summary [   0.421s] 227 tests run: 226 passed, 1 failed, 0 skipped
+   error: test run failed
+== a-frame-calls-the-run-readback | cargo nextest run -p package-gate --no-fail-fast | rc=100
+   FAIL [   0.026s] (123/227) package-gate::kind_set_keywords the_run_readback_compares_each_run_and_no_frame_calls_it
+   thread 'the_run_readback_compares_each_run_and_no_frame_calls_it' (159442951) panicked at unity/package-gate/tests/kind_set_keywords.rs:578:5:
+   Summary [   0.404s] 227 tests run: 226 passed, 1 failed, 0 skipped
+   error: test run failed
+== render-gate-does-not-judge-the-runs | cargo nextest run -p package-gate --no-fail-fast | rc=100
+   FAIL [   0.016s] (115/227) package-gate::kind_set_keywords the_render_gate_judges_the_kinds_the_runs_and_the_class_materials
+   thread 'the_render_gate_judges_the_kinds_the_runs_and_the_class_materials' (159443956) panicked at unity/package-gate/tests/kind_set_keywords.rs:652:13:
+   unity/render-gate/DashsceneRenderGate.cs: `void Judge(` does not contain `JudgeOverlayRuns();`.
+   Summary [   0.454s] 227 tests run: 226 passed, 1 failed, 0 skipped
+   error: test run failed
+== recipe-does-not-stage-the-clip-fixture | cargo nextest run -p package-gate --no-fail-fast | rc=100
+   FAIL [   0.009s] (119/227) package-gate::order_gate_claims the_recipe_stages_the_fixture_and_both_faces
+   thread 'the_recipe_stages_the_fixture_and_both_faces' (159444934) panicked at unity/package-gate/tests/order_gate_claims.rs:223:9:
+   Summary [   0.385s] 227 tests run: 226 passed, 1 failed, 0 skipped
+   error: test run failed
+== class-material-without-its-clip-state | cargo nextest run -p package-gate --no-fail-fast | rc=100
+   FAIL [   0.019s] (128/227) package-gate::ordered_draw_path the_ordered_materials_and_only_those_take_the_procedural_variant
+   thread 'the_ordered_materials_and_only_those_take_the_procedural_variant' (159445909) panicked at unity/package-gate/tests/ordered_draw_path.rs:692:5:
+   Summary [   0.402s] 227 tests run: 226 passed, 1 failed, 0 skipped
+   error: test run failed
+== glyph-rows-on-the-class-material | cargo nextest run -p package-gate --no-fail-fast | rc=100
+   FAIL [   0.036s] (137/227) package-gate::paint_heap_binding the_glyph_rows_are_bound_on_the_text_materials_alone
+   thread 'the_glyph_rows_are_bound_on_the_text_materials_alone' (159446982) panicked at unity/package-gate/tests/paint_heap_binding.rs:467:5:
+   Summary [   0.420s] 227 tests run: 226 passed, 1 failed, 0 skipped
+   error: test run failed
+== generated-hlsl-lacks-a-function | cargo nextest run -p package-gate --no-fail-fast | rc=100
+   FAIL [   0.022s] (181/227) package-gate::sdf_hlsl_is_generated the_committed_hlsl_is_what_the_wgsl_compiles_to
+   thread 'the_committed_hlsl_is_what_the_wgsl_compiles_to' (159448112) panicked at unity/package-gate/tests/sdf_hlsl_is_generated.rs:53:9:
+   first difference at line 75:
+   Summary [   0.397s] 227 tests run: 226 passed, 1 failed, 0 skipped
+   error: test run failed
+== stray-glyph-takes-the-general-program | just unity-ffi | rc=1
+   FAIL  the ordered runs follow instance order and are cut at every material change: overlay runs: got (-1, 0, 2), (0, 2, 2), (1, 4, 2), (-1, 6, 1), (-1, 7, 1), expected (-1, 0, 2), (0, 2, 2), (1, 4, 2), (-1, 6, 2)
+   FAIL  a glyph with no text material draws with the solid program, an unknown kind with the general one: a stray glyph between two solids: got Solid, General, Solid
+   ffi-check: 2 of 105 checks failed
+   error: recipe `unity-ffi` failed with exit code 1
+== unknown-kind-takes-the-solid-program | just unity-ffi | rc=1
+   FAIL  a glyph with no text material draws with the solid program, an unknown kind with the general one: an unknown kind between two solids: got Solid
+   FAIL  the general program takes the loop for an instance with one clip box: an unknown kind, a solid and a glyph: got (-1, None, 0, 1), (-1, OneBox, 1, 2), (0, OneBox, 3, 1)
+   ffi-check: 2 of 105 checks failed
+   error: recipe `unity-ffi` failed with exit code 1
+== atlas-bound-is-one-too-far | just unity-ffi | rc=1
+   FAIL  an atlas exactly at the material count is the class material, not an index: an atlas equal to the material count resolves to an index past the array
+   ffi-check: 1 of 105 checks failed
+   error: recipe `unity-ffi` failed with exit code 1
+== no-path-guard | just unity-ffi | rc=1
+   FAIL  a glyph with no text material draws with the solid program, an unknown kind with the general one: a lit painter's glyph runs: got Solid, General, Stroke, General
+   FAIL  the ordered runs are cut where the clip state changes, for nodes and for glyphs: a lit painter's glyph runs: (-1, None, 0, 1), (0, None, 1, 1), (0, OneBox, 2, 1)
+   FAIL  a lit painter's glyph runs are cut around its nodes, and its nodes cut none: lit runs: got (-1, 0, 1), (0, 1, 2), (-1, 3, 2), (0, 5, 1), (1, 6, 1), (-1, 7, 1), expected (0, 1, 2), (0, 5, 1), (1, 6, 1)
+   FAIL  a lit painter's node never takes a text material, whatever atlas it carries: a lit painter's node with atlas 0 resolves to a material on the ordered path
+   ffi-check: 4 of 105 checks failed
+   error: recipe `unity-ffi` failed with exit code 1
+== stray-lit-glyph-is-drawn | just unity-ffi | rc=1
+   FAIL  a lit painter's glyph runs are cut around its nodes, and its nodes cut none: a stray lit glyph: got (0, 0, 1), (-1, 1, 1), expected (0, 0, 1)
+   FAIL  an atlas exactly at the material count is the class material, not an index: a lit glyph with an atlas equal to the material count is drawn
+   ffi-check: 2 of 105 checks failed
+   error: recipe `unity-ffi` failed with exit code 1
+== general-one-box-lookup-gives-none | just unity-ffi | rc=1
+   FAIL  an overlay painter has a class material per program and clip state it draws with, and a lit one has one: the general program's material for one box is not the one with the loop
+   ffi-check: 1 of 105 checks failed
+   error: recipe `unity-ffi` failed with exit code 1
+== one-box-keyword-not-named | just unity-ffi | rc=1
+   FAIL  KeywordsFor maps each bit to its own keyword, in bit order: General with the code for one clip box takes [] from 0
+   ffi-check: 1 of 105 checks failed
+   error: recipe `unity-ffi` failed with exit code 1
+== order-fixture-source-changed | cargo nextest run -p package-gate --no-fail-fast | rc=100
+   FAIL [   0.013s] (118/227) package-gate::order_fixture the_order_fixture_is_what_its_source_compiles_to
+   thread 'the_order_fixture_is_what_its_source_compiles_to' (159454104) panicked at unity/package-gate/tests/order_fixture.rs:67:5:
+   FAIL [   0.013s] (119/227) package-gate::order_fixture the_order_fixture_keeps_its_six_nodes_and_their_colours
+   thread 'the_order_fixture_keeps_its_six_nodes_and_their_colours' (159454114) panicked at unity/package-gate/tests/order_fixture.rs:91:5:
+   assertion `left == right` failed: the backdrop must be the 960x680 extent at the origin the render gate's camera frames and its classifier matches
+   Summary [   0.390s] 227 tests run: 225 passed, 2 failed, 0 skipped
+   error: test run failed
+== clip-fixture-source-changed | cargo nextest run -p package-gate --no-fail-fast | rc=100
+   FAIL [   0.008s] (114/227) package-gate::order_fixture the_clip_fixture_is_what_its_source_compiles_to
+   thread 'the_clip_fixture_is_what_its_source_compiles_to' (159455049) panicked at unity/package-gate/tests/order_fixture.rs:67:5:
+   FAIL [   0.008s] (115/227) package-gate::order_fixture the_clip_fixture_keeps_its_boxes_and_colours
+   thread 'the_clip_fixture_keeps_its_boxes_and_colours' (159455048) panicked at unity/package-gate/tests/order_fixture.rs:244:5:
+   Summary [   0.379s] 227 tests run: 225 passed, 2 failed, 0 skipped
+   error: test run failed
+== T-one-recorded-value-of-each-new-function | cargo nextest run -p dashscene-gpu --test layer2_conformance --no-fail-fast | rc=100
+   FAIL [   0.036s] ( 8/38) dashscene-gpu::layer2_conformance the_recorded_angular_gradients_from_local_match_the_reference
+   thread 'the_recorded_angular_gradients_from_local_match_the_reference' (159456546) panicked at crates/dashscene-gpu/tests/layer2_conformance.rs:1695:5:
+   FAIL [   0.063s] (15/38) dashscene-gpu::layer2_conformance the_recorded_clamped_box_distances_match_the_reference
+   thread 'the_recorded_clamped_box_distances_match_the_reference' (159456581) panicked at crates/dashscene-gpu/tests/layer2_conformance.rs:1695:5:
+   FAIL [   0.023s] (19/38) dashscene-gpu::layer2_conformance the_recorded_coverage_ramp_matches_the_reference
+   thread 'the_recorded_coverage_ramp_matches_the_reference' (159456612) panicked at crates/dashscene-gpu/tests/layer2_conformance.rs:1695:5:
+   FAIL [   0.023s] (21/38) dashscene-gpu::layer2_conformance the_recorded_diamond_gradients_from_local_match_the_reference
+   thread 'the_recorded_diamond_gradients_from_local_match_the_reference' (159456611) panicked at crates/dashscene-gpu/tests/layer2_conformance.rs:1695:5:
+   FAIL [   0.023s] (23/38) dashscene-gpu::layer2_conformance the_recorded_linear_gradients_from_local_match_the_reference
+   thread 'the_recorded_linear_gradients_from_local_match_the_reference' (159456623) panicked at crates/dashscene-gpu/tests/layer2_conformance.rs:1695:5:
+   FAIL [   0.023s] (26/38) dashscene-gpu::layer2_conformance the_recorded_radial_gradients_from_local_match_the_reference
+   thread 'the_recorded_radial_gradients_from_local_match_the_reference' (159456629) panicked at crates/dashscene-gpu/tests/layer2_conformance.rs:1695:5:
+   FAIL [   0.026s] (29/38) dashscene-gpu::layer2_conformance the_recorded_snapped_angular_gradients_match_the_reference
+   thread 'the_recorded_snapped_angular_gradients_match_the_reference' (159456641) panicked at crates/dashscene-gpu/tests/layer2_conformance.rs:1695:5:
+   FAIL [   0.025s] (31/38) dashscene-gpu::layer2_conformance the_recorded_stroke_band_coverage_matches_the_reference
+   thread 'the_recorded_stroke_band_coverage_matches_the_reference' (159456646) panicked at crates/dashscene-gpu/tests/layer2_conformance.rs:1695:5:
+   FAIL [   0.029s] (32/38) dashscene-gpu::layer2_conformance the_recorded_stroke_bands_match_the_reference
+   thread 'the_recorded_stroke_bands_match_the_reference' (159456647) panicked at crates/dashscene-gpu/tests/layer2_conformance.rs:1695:5:
+   FAIL [   1.492s] (37/38) dashscene-gpu::layer2_conformance the_shader_matches_the_committed_probe_table
+   thread 'the_shader_matches_the_committed_probe_table' (159456657) panicked at crates/dashscene-gpu/tests/layer2_conformance.rs:1614:5:
+   9 of 2750 value(s) differ from conformance/layer2-probes.json:
+   rounded_box_sdf_clamped probe 0 component 0: shader gave -30, the table says -29.5 (difference 5.000e-1, tolerance 0.02) at p = [0.0,0.0], half_size = [50.0,30.0], radii = [10.0,4.0,16.0,8.0]
+   coverage_ramp probe 0 component 0: shader gave 1, the table says 1.5 (difference 5.000e-1, tolerance 0.000001) at scaled = -4.0
+   gradient_linear_from_local probe 0 component 0: shader gave 0, the table says 0.5 (difference 5.000e-1, tolerance 0.00001) at local = [0.0,0.0]
+   gradient_radial_from_local probe 0 component 0: shader gave 0, the table says 0.5 (difference 5.000e-1, tolerance 0.00001) at local = [0.0,0.0]
+   gradient_angular_from_local probe 0 component 0: shader gave 0, the table says 0.5 (difference 5.000e-1, tolerance 0.00001) at local = [0.0,0.0]
+   gradient_angular_snapped_from_local probe 0 component 0: shader gave 0, the table says 0.5 (difference 5.000e-1, tolerance 0.00001) at local = [0.5,0.0099], tolerance = [0.01,0.01]
+   gradient_diamond_from_local probe 0 component 0: shader gave 0, the table says 0.5 (difference 5.000e-1, tolerance 0.00001) at local = [0.0,0.0]
+   stroke_band probe 0 component 0: shader gave -0, the table says 0.5 (difference 5.000e-1, tolerance 0.000001) at width = 0.0, align = 0.0
+   stroke_band_coverage probe 0 component 0: shader gave 0, the table says 0.5 (difference 5.000e-1, tolerance 0.000001) at past_hi = -5.0, past_lo = -5.0
+   Summary [   8.200s] 38 tests run: 28 passed, 10 failed, 1 skipped
+   error: test run failed
+== editor-gate-drops-the-one-box-sets | cargo nextest run -p package-gate --no-fail-fast | rc=100
+   FAIL [   0.013s] (172/227) package-gate::procedural_variant the_editor_gate_compiles_the_procedural_variant
+   thread 'the_editor_gate_compiles_the_procedural_variant' (159462103) panicked at unity/package-gate/tests/procedural_variant.rs:244:9:
+   unity/editor-compat/DashsceneEditorCompat.cs does not contain `var onlys = DeclaredKeywords(path, OnlyKeywordPrefix); foreach (var only in onlys) { keywordSets.Add(new[] { ProceduralKeyword, only }); keywordSets.Add(new[] { DotsKeyword, ProceduralKeyword, only }); keywordSets.Add(new[] { ProceduralKeyword, OneClipKeyword, only }); keywordSets.Add(new[] { DotsKeyword, ProceduralKeyword, OneClipKeyword, only }); } if (
+   Summary [   0.416s] 227 tests run: 226 passed, 1 failed, 0 skipped
+   error: test run failed
+tree clean after the last restore

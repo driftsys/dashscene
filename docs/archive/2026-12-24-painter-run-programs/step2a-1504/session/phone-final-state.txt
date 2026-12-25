@@ -1,0 +1,17 @@
+host Fri Dec 25 15:05:24 CET 2026
+$ wm size
+Physical size: 1080x2340
+$ settings get system user_rotation
+0
+$ settings get system accelerometer_rotation
+0
+$ settings get global stay_on_while_plugged_in
+15
+$ pidof com.driftsys.dashscene.showcase || echo no process
+no process
+$ sha256sum $(pm path com.driftsys.dashscene.showcase | sed s/^package://)
+c9c187ba3fd33f1cf2eaf2fa94299c02338444872c0b1cc89ca3d8b2f41f99df  /data/app/~~zQZL2RRUTvf6gBBWhY_aoA==/com.driftsys.dashscene.showcase-C9hy_ufTlTR3jMCBVR9BIw==/base.apk
+$ uptime
+ 11:09:45 up 5 days,  4:17,  0 users,  load average: 0.43, 0.99, 1.40
+$ dumpsys battery | grep temperature
+  temperature: 297

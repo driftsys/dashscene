@@ -1,0 +1,105 @@
+== bound0 render rc=1
+unity-render: kind set — 8 class material(s) compared, 0 disagreeing
+unity-render: control: ink at 0 of 39 sampled centres
+unity-render: overlay: ink at 39 of 39 sampled centres, smallest distance from the clear colour 0.514 (epsilon 0.016)
+unity-render: overlay: 3 of 3 stroke row(s) and 1 linear gradient(s) probed
+unity-render: overlay: 1 ordered run(s) — general 1, solid 0, gradient 0, stroke 0; 1 with the clip loop; 0 with a material of another program or clip state
+unity-render: FAILURE: no ordered run of the UnlitOverlay frame has the program of one kind of paint, so the frame was cut by material alone and the programs for solids, gradients and strokes drew nothing.
+unity-render: FAILURE: 1 of 1 ordered run(s) of the UnlitOverlay frame have the clip loop. A clip box cuts one node of this document and leaves the others whole, so a painter that decides the loop for each run draws both sorts.
+unity-render: FAIL with 2 problem(s)
+unity-render: FAILED (player exit 1).
+== bound0 demo rc=0
+unity-demo: PASS — every entry within the 0.28 band
+order.png            only in docs/archive/2026-12-24-painter-run-programs/step2a-1504/task3b/render  FAIL
+8 pictures compared, 1 failed, limits 0 pixels and 0 levels
+compare render rc=1
+7 pictures compared, 0 failed, limits 0 pixels and 0 levels
+compare compare rc=0
+SCRATCH-RUNS class=UnlitOverlay doc=Loop runs=1 instances=42 none=41 loop=1 name-a-clip=18 : General/Loopx42
+SCRATCH-RUNS class=LitCutout doc=Loop runs=0 instances=42 none=0 loop=0 name-a-clip=0 :
+SCRATCH-RUNS class=UnlitOverlay doc=Loop runs=1 instances=42 none=41 loop=1 name-a-clip=18 : General/Loopx42
+SCRATCH-RUNS class=UnlitOverlay doc=Loop runs=4 instances=58 none=54 loop=4 name-a-clip=4 : General/Loopx3 atlas1/General/Loopx9 atlas0/General/Loopx20 General/Loopx26
+SCRATCH-RUNS class=UnlitOverlay doc=Loop runs=11 instances=393 none=382 loop=11 name-a-clip=57 : General/Loopx10 atlas1/General/Loopx9 atlas0/General/Loopx59 General/Loopx1 atlas2/General/Loopx30 General/Loopx5 atlas1/General/Loopx5 atlas0/General/Loopx215 General/Loopx1 atlas0/General/Loopx57 General/Loopx1
+SCRATCH-RUNS class=UnlitOverlay doc=None runs=1 instances=93 none=93 loop=0 name-a-clip=0 : General/Nonex93
+SCRATCH-RUNS class=UnlitOverlay doc=Loop runs=1 instances=42 none=41 loop=1 name-a-clip=18 : General/Loopx42
+SCRATCH-RUNS class=UnlitOverlay doc=Loop runs=1 instances=4 none=4 loop=0 name-a-clip=0 : General/Loopx4
+SCRATCH-RUNS class=UnlitOverlay doc=None runs=1 instances=3 none=3 loop=0 name-a-clip=0 : General/Nonex3
+SCRATCH-RUNS class=UnlitOverlay doc=Loop runs=2 instances=22 none=22 loop=0 name-a-clip=18 : General/Loopx9 atlas0/General/Loopx13
+restored
+== loop render rc=1
+unity-render: kind set — 8 class material(s) compared, 0 disagreeing
+unity-render: control: ink at 0 of 39 sampled centres
+unity-render: overlay: ink at 39 of 39 sampled centres, smallest distance from the clear colour 0.514 (epsilon 0.016)
+unity-render: overlay: 3 of 3 stroke row(s) and 1 linear gradient(s) probed
+unity-render: overlay: 9 ordered run(s) — general 0, solid 5, gradient 1, stroke 3; 9 with the clip loop; 0 with a material of another program or clip state
+unity-render: FAILURE: 9 of 9 ordered run(s) of the UnlitOverlay frame have the clip loop. A clip box cuts one node of this document and leaves the others whole, so a painter that decides the loop for each run draws both sorts.
+unity-render: FAIL with 1 problem(s)
+unity-render: FAILED (player exit 1).
+== loop demo rc=0
+unity-demo: PASS — every entry within the 0.28 band
+order.png            only in docs/archive/2026-12-24-painter-run-programs/step2a-1504/task3b/render  FAIL
+8 pictures compared, 1 failed, limits 0 pixels and 0 levels
+compare render rc=1
+7 pictures compared, 0 failed, limits 0 pixels and 0 levels
+compare compare rc=0
+SCRATCH-RUNS class=UnlitOverlay doc=Loop runs=9 instances=42 none=0 loop=42 name-a-clip=18 : Solid/Loopx25 Gradient/Loopx4 Solid/Loopx1 Stroke/Loopx1 Solid/Loopx1 Stroke/Loopx1 Solid/Loopx1 Stroke/Loo
+SCRATCH-RUNS class=LitCutout doc=Loop runs=0 instances=42 none=0 loop=0 name-a-clip=0 :
+SCRATCH-RUNS class=UnlitOverlay doc=Loop runs=9 instances=42 none=0 loop=42 name-a-clip=18 : Solid/Loopx25 Gradient/Loopx4 Solid/Loopx1 Stroke/Loopx1 Solid/Loopx1 Stroke/Loopx1 Solid/Loopx1 Stroke/Loo
+SCRATCH-RUNS class=UnlitOverlay doc=Loop runs=18 instances=58 none=0 loop=58 name-a-clip=4 : Gradient/Loopx2 Stroke/Loopx1 atlas1/General/Loopx9 atlas0/General/Loopx20 Solid/Loopx1 Stroke/Loopx1 Gradi
+SCRATCH-RUNS class=UnlitOverlay doc=Loop runs=11 instances=393 none=0 loop=393 name-a-clip=57 : Solid/Loopx10 atlas1/General/Loopx9 atlas0/General/Loopx59 Solid/Loopx1 atlas2/General/Loopx30 Solid/Loo
+SCRATCH-RUNS class=UnlitOverlay doc=None runs=3 instances=93 none=0 loop=93 name-a-clip=0 : Solid/Loopx89 Stroke/Loopx1 Solid/Loopx3
+SCRATCH-RUNS class=UnlitOverlay doc=Loop runs=9 instances=42 none=0 loop=42 name-a-clip=18 : Solid/Loopx25 Gradient/Loopx4 Solid/Loopx1 Stroke/Loopx1 Solid/Loopx1 Stroke/Loopx1 Solid/Loopx1 Stroke/Loo
+SCRATCH-RUNS class=UnlitOverlay doc=Loop runs=1 instances=4 none=0 loop=4 name-a-clip=0 : Solid/Loopx4
+SCRATCH-RUNS class=UnlitOverlay doc=None runs=1 instances=3 none=0 loop=3 name-a-clip=0 : Solid/Loopx3
+SCRATCH-RUNS class=UnlitOverlay doc=Loop runs=2 instances=22 none=0 loop=22 name-a-clip=18 : Solid/Loopx9 atlas0/General/Loopx13
+restored
+== none render rc=1
+unity-render: kind set — 8 class material(s) compared, 0 disagreeing
+unity-render: control: ink at 0 of 39 sampled centres
+unity-render: overlay: ink at 39 of 39 sampled centres, smallest distance from the clear colour 0.514 (epsilon 0.016)
+unity-render: overlay: 3 of 3 stroke row(s) and 1 linear gradient(s) probed
+unity-render: overlay: 9 ordered run(s) — general 0, solid 5, gradient 1, stroke 3; 0 with the clip loop; 0 with a material of another program or clip state
+unity-render: FAILURE: 0 of 9 ordered run(s) of the UnlitOverlay frame have the clip loop. A clip box cuts one node of this document and leaves the others whole, so a painter that decides the loop for each run draws both sorts.
+unity-render: FAIL with 1 problem(s)
+unity-render: FAILED (player exit 1).
+== none demo rc=0
+unity-demo: PASS — every entry within the 0.28 band
+order.png            only in docs/archive/2026-12-24-painter-run-programs/step2a-1504/task3b/render  FAIL
+overlay.png          1024x768 RGBA  38892 pixels differ, largest 204 levels  FAIL
+settle-1.png         1024x768 RGBA  38892 pixels differ, largest 204 levels  FAIL
+settle-60.png        1024x768 RGBA  38892 pixels differ, largest 204 levels  FAIL
+settle.png           1024x768 RGBA  38892 pixels differ, largest 204 levels  FAIL
+thread-cost.png      1024x768 RGBA  38892 pixels differ, largest 204 levels  FAIL
+8 pictures compared, 6 failed, limits 0 pixels and 0 levels
+compare render rc=1
+00.png               640x480 RGBA  15412 pixels differ, largest 229 levels  FAIL
+01.png               640x480 RGBA  264 pixels differ, largest 237 levels  FAIL
+7 pictures compared, 2 failed, limits 0 pixels and 0 levels
+compare compare rc=1
+restored
+== swap-made render rc=1
+unity-render: kind set — 8 class material(s) compared, 2 disagreeing
+unity-render: FAILURE: 2 of 8 materials do not carry the keywords of their own program and clip state for this document, and an overlay painter with no atlas has 8 materials. DS_HAS_STROKES belongs on the two general ones alone, and DS_HAS_CLIPS on the half with the clip loop.
+unity-render: control: ink at 0 of 39 sampled centres
+unity-render: overlay: ink at 39 of 39 sampled centres, smallest distance from the clear colour 0.514 (epsilon 0.016)
+unity-render: overlay: 3 of 3 stroke row(s) and 1 linear gradient(s) probed
+unity-render: overlay: 10 ordered run(s) — general 0, solid 6, gradient 1, stroke 3; 1 with the clip loop; 6 with a material of another program or clip state
+unity-render: FAILURE: 6 ordered run(s) of the UnlitOverlay frame name a material that does not carry the keywords of the run's program and clip state.
+unity-render: FAIL with 2 problem(s)
+unity-render: FAILED (player exit 1).
+== swap-lookup render rc=1
+unity-render: kind set — 8 class material(s) compared, 0 disagreeing
+unity-render: control: ink at 0 of 39 sampled centres
+unity-render: overlay: ink at 39 of 39 sampled centres, smallest distance from the clear colour 0.514 (epsilon 0.016)
+unity-render: overlay: 3 of 3 stroke row(s) and 1 linear gradient(s) probed
+unity-render: overlay: 10 ordered run(s) — general 0, solid 6, gradient 1, stroke 3; 1 with the clip loop; 6 with a material of another program or clip state
+unity-render: FAILURE: 6 ordered run(s) of the UnlitOverlay frame name a material that does not carry the keywords of the run's program and clip state.
+unity-render: FAIL with 1 problem(s)
+unity-render: FAILED (player exit 1).
+== text-document render rc=1
+unity-render: FAILED (player exit 1).
+== two-strokes-dropped render rc=1
+unity-render: the player build FAILED (exit 1). Full log: <worktrees>/v021-fragment-cost-2/target/unity-render-gate/editor.log
+<scratch>/umut.sh: line 32: k: command not found
+<scratch>/umut.sh: line 34: syntax error near unexpected token `;;'
+<scratch>/umut.sh: line 34: `            var point = Placed(packer, i, own);"; render two-strokes-dropped; back;;'

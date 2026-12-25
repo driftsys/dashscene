@@ -1,0 +1,18 @@
+=== index of a class material: clip exchanged
+  FAIL  an overlay painter has a class material per program and clip state, and a lit one has one: class material 1 is not the one of General and None
+ffi-check: 1 of 100 checks failed
+=== index of a text material: clip exchanged
+  FAIL  an overlay painter has a class material per program and clip state, and a lit one has one: text material 1 is not the one of atlas 0 and None
+ffi-check: 1 of 100 checks failed
+=== ClipAt exchanged
+  FAIL  an overlay painter has a class material per program and clip state, and a lit one has one: class material 0 is not the one of General and None
+ffi-check: 1 of 100 checks failed
+=== KeywordsFor: clip exchanged
+  FAIL  KeywordsFor maps each bit to its own keyword, in bit order: General without the clip loop takes [DS_HAS_CLIPS] from 0
+ffi-check: 1 of 100 checks failed
+=== NaN form: top side
+ffi-check: 100 checks passed
+ffi-check: 106 checks passed
+=== NaN form: bottom side
+  FAIL  a NaN in any input of the clip test selects the clip loop: a NaN in word 3 of the clip box is drawn without the clip loop
+ffi-check: 1 of 100 checks failed
