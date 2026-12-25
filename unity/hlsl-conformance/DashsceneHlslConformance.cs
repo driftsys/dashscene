@@ -122,7 +122,7 @@ public static class DashsceneHlslConformance
         /// The symbol the generated HLSL defines it under.
         /// </summary>
         /// <remarks>
-        /// Equal to <see cref="Name"/> for twelve of the thirteen. `median3`
+        /// Equal to <see cref="Name"/> for every function but `median3`, which
         /// is `median3_`, because naga appends an underscore to a name ending
         /// in a digit — see `docs/design/unity-csharp-host.md`, "The SDF math
         /// is generated, not ported". <see cref="CheckSymbols"/> asserts each
@@ -137,7 +137,7 @@ public static class DashsceneHlslConformance
         /// <summary>How many probes the file must carry for it.</summary>
         public readonly int Probes;
 
-        /// <summary>How many floats one probe of it produces: 1 or 4.</summary>
+        /// <summary>How many floats one probe of it produces: 1, 2 or 4.</summary>
         public readonly int Components;
 
         /// <summary>
@@ -200,8 +200,7 @@ public static class DashsceneHlslConformance
     /// that function means with nothing to say so.
     /// </para>
     /// <para>
-    /// Counted at `f133707d` with
-    /// `jq '[.functions[].probes | length] | add'`. Update these deliberately
+    /// Counted with `jq '[.functions[].probes | length] | add'`. Update these deliberately
     /// when the table is re-recorded; that is the point of them.
     /// </para>
     /// </remarks>
@@ -211,8 +210,14 @@ public static class DashsceneHlslConformance
             "half_size", "radii"),
         new Pin("rounded_box_sdf", "rounded_box_sdf", "ProbeRoundedBoxSdf", 56, 1, 0.02,
             "p", "half_size", "radii"),
-        new Pin("coverage", "coverage", "ProbeCoverage", 36, 1, 0.000001,
+        new Pin("rounded_box_sdf_clamped", "rounded_box_sdf_clamped", "ProbeRoundedBoxSdfClamped",
+            27, 1, 0.02,
+            "p", "half_size", "radii"),
+        new Pin("coverage", "coverage", "ProbeCoverage", 39, 1, 0.000001,
             "d", "width"),
+        new Pin("coverage_ramp", "coverage_ramp", "ProbeCoverageRamp",
+            11, 1, 0.000001,
+            "scaled"),
         new Pin("median3", "median3_", "ProbeMedian3", 8, 1, 1e-7,
             "v"),
         new Pin("msdf_coverage", "msdf_coverage", "ProbeMsdfCoverage", 24, 1, 0.000001,
@@ -227,9 +232,31 @@ public static class DashsceneHlslConformance
         new Pin("gradient_diamond_t", "gradient_diamond_t", "ProbeGradientDiamond",
             22, 1, 0.00001,
             "p", "origin", "primary", "secondary"),
+        new Pin("gradient_linear_from_local", "gradient_linear_from_local", "ProbeGradientLinearFromLocal",
+            11, 1, 0.00001,
+            "local"),
+        new Pin("gradient_radial_from_local", "gradient_radial_from_local", "ProbeGradientRadialFromLocal",
+            11, 1, 0.00001,
+            "local"),
+        new Pin("gradient_angular_from_local", "gradient_angular_from_local", "ProbeGradientAngularFromLocal",
+            11, 1, 0.00001,
+            "local"),
+        new Pin("gradient_angular_snapped_from_local", "gradient_angular_snapped_from_local",
+            "ProbeGradientAngularSnappedFromLocal",
+            18, 1, 0.00001,
+            "local", "tolerance"),
+        new Pin("gradient_diamond_from_local", "gradient_diamond_from_local", "ProbeGradientDiamondFromLocal",
+            11, 1, 0.00001,
+            "local"),
         new Pin("gradient_ramp", "gradient_ramp", "ProbeGradientRamp", 49, 4, 1e-6,
             "t", "offsets", "colours", "count"),
-        new Pin("stroke_coverage", "stroke_coverage", "ProbeStrokeCoverage", 213, 1, 0.00001,
+        new Pin("stroke_band", "stroke_band", "ProbeStrokeBand",
+            9, 2, 0.000001,
+            "width", "align"),
+        new Pin("stroke_band_coverage", "stroke_band_coverage", "ProbeStrokeBandCoverage",
+            44, 1, 0.000001,
+            "past_hi", "past_lo"),
+        new Pin("stroke_coverage", "stroke_coverage", "ProbeStrokeCoverage", 243, 1, 0.00001,
             "d", "width", "align", "aa"),
         new Pin("erf_approx", "erf_approx", "ProbeErf", 801, 1, 0.001,
             "x"),
@@ -244,14 +271,14 @@ public static class DashsceneHlslConformance
     /// <see cref="Pinned"/>, so a typo in one row of that table is caught by
     /// the other statement rather than quietly moving the expectation.
     /// </remarks>
-    private const int PinnedProbes = 2393;
+    private const int PinnedProbes = 2579;
 
     /// <summary>How many float values those probes produce.</summary>
     /// <remarks>
-    /// 2339 single-component probes, plus `clamp_radii`'s 5 and
-    /// `gradient_ramp`'s 49 four-component ones.
+    /// 2516 single-component probes, plus `stroke_band`'s 9 two-component ones,
+    /// and `clamp_radii`'s 5 and `gradient_ramp`'s 49 four-component ones.
     /// </remarks>
-    private const int PinnedValues = 2555;
+    private const int PinnedValues = 2750;
 
     /// <summary>One evaluation's arguments, matching the compute shader's `Probe`.</summary>
     /// <remarks>
@@ -761,7 +788,7 @@ public static class DashsceneHlslConformance
     private static int ComponentsOf(JsonValue probeCase)
     {
         var result = probeCase.Member("result").AsText();
-        return result == "f32" ? 1 : result == "vec4f" ? 4 : -1;
+        return result == "f32" ? 1 : result == "vec2f" ? 2 : result == "vec4f" ? 4 : -1;
     }
 
     /// <summary>One function's four pinned columns against what the file says.</summary>
@@ -881,8 +908,8 @@ public static class DashsceneHlslConformance
     /// under the symbol the compute shader calls.
     /// </summary>
     /// <remarks>
-    /// A precondition on the mapping, not the gate. Twelve of the thirteen
-    /// symbols are the WGSL name; `median3` is `median3_` because naga appends
+    /// A precondition on the mapping, not the gate. Every symbol is the WGSL
+    /// name except one: `median3` is `median3_`, because naga appends
     /// an underscore to a name ending in a digit. A naga version that renamed
     /// differently would otherwise show up as a shader compile error naming an
     /// undeclared identifier, with nothing saying that the translator's namer
@@ -1096,9 +1123,10 @@ public static class DashsceneHlslConformance
     /// </summary>
     /// <remarks>
     /// One <see cref="Probe"/> per expected component: `clamp_radii` and
-    /// `gradient_ramp` return four floats and their kernels write one, selected
-    /// by an index the probe carries, so a four-component row becomes four
-    /// dispatched probes. Arguments bind **by position**, which is what
+    /// `gradient_ramp` return four floats, `stroke_band` returns two, and their
+    /// kernels write one, selected by an index the probe carries. So a
+    /// four-component row becomes four dispatched probes and a two-component
+    /// row becomes two. Arguments bind **by position**, which is what
     /// survives every rename naga's namer makes.
     /// </remarks>
     private static (Probe[] Probes, Vector4[] Colours) Pack(Pin pin, JsonValue probeCase)
@@ -1126,6 +1154,7 @@ public static class DashsceneHlslConformance
                     break;
 
                 case "rounded_box_sdf":
+                case "rounded_box_sdf_clamped":
                     probes.Add(new Probe
                     {
                         V0 = Vec4(args, 2),
@@ -1135,6 +1164,7 @@ public static class DashsceneHlslConformance
                     break;
 
                 case "coverage":
+                case "stroke_band_coverage":
                     probes.Add(new Probe
                     {
                         V1 = new Vector4(Scalar(args, 0), Scalar(args, 1), 0f, 0f),
@@ -1185,6 +1215,24 @@ public static class DashsceneHlslConformance
                     break;
                 }
 
+                case "gradient_linear_from_local":
+                case "gradient_radial_from_local":
+                case "gradient_angular_from_local":
+                case "gradient_diamond_from_local":
+                    probes.Add(new Probe
+                    {
+                        P = Vec2(args, 0),
+                    });
+                    break;
+
+                case "gradient_angular_snapped_from_local":
+                    probes.Add(new Probe
+                    {
+                        P = Vec2(args, 0),
+                        Q = Vec2(args, 1),
+                    });
+                    break;
+
                 case "gradient_ramp":
                 {
                     var offsets = args[1].AsArray(GradientStops);
@@ -1225,6 +1273,17 @@ public static class DashsceneHlslConformance
                     break;
                 }
 
+                case "stroke_band":
+                    for (var which = 0; which < 2; which++)
+                    {
+                        probes.Add(new Probe
+                        {
+                            V1 = new Vector4(Scalar(args, 0), Scalar(args, 1), which, 0f),
+                        });
+                    }
+
+                    break;
+
                 case "stroke_coverage":
                     probes.Add(new Probe
                     {
@@ -1236,6 +1295,7 @@ public static class DashsceneHlslConformance
                     });
                     break;
 
+                case "coverage_ramp":
                 case "erf_approx":
                     probes.Add(new Probe
                     {
@@ -1483,7 +1543,7 @@ public static class DashsceneHlslConformance
         var finite = measured.Length - unordered;
         Debug.Log(string.Format(
             CultureInfo.InvariantCulture,
-            "[unity-conformance] {0,-22} {1,5} probe(s), worst {2:E3} of {3:E3}, mean {4:E3}{5}",
+            "[unity-conformance] {0,-35} {1,5} probe(s), worst {2:E3} of {3:E3}, mean {4:E3}{5}",
             pin.Name,
             pin.Probes,
             worst,

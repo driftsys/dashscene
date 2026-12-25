@@ -1,0 +1,503 @@
+diff --git a/crates/dashc/examples/k400.rs b/crates/dashc/examples/k400.rs
+new file mode 100644
+index 00000000..53fa94ed
+--- /dev/null
++++ b/crates/dashc/examples/k400.rs
+@@ -0,0 +1,77 @@
++//! Story #1504 step 2a scratch generator (never committed): `diag-K400.dsb`.
++//!
++//!     cargo run -p dashc --example k400 -- <output dir>
++//!
++//! 400 small nodes in one tree, 20 by 20, whose kinds repeat solid, gradient,
++//! stroke, so that no two neighbours share a program. No node clips.
++//! From `diag.rs` of `probe-1488/patches/p1488-diag-on-c66c3a2.patch`, with its
++//! grid and mapping: 1 document unit is 1.35 px at 2340x1080.
++use dashc_wasm::{Box2D, Document, Node, Paint, PaintEntry, compile};
++use dashpaint::{Color, FillSpec, Gradient, GradientKind, GradientStop, StopRange, Stroke, StrokeAlign, Vec2};
++
++fn entry(i: usize) -> PaintEntry {
++    match i % 3 {
++        0 => PaintEntry {
++            fill: Some(FillSpec::Solid { color: Color { r: 0.8, g: 0.3, b: 0.4, a: 1.0 } }),
++            ..PaintEntry::default()
++        },
++        1 => PaintEntry {
++            fill: Some(FillSpec::Gradient {
++                gradient: Gradient {
++                    kind: GradientKind::Linear,
++                    handle_origin: Vec2 { x: 0.0, y: 0.0 },
++                    handle_primary: Vec2 { x: 1.0, y: 0.0 },
++                    handle_secondary: Vec2 { x: 0.0, y: 1.0 },
++                    stops: StopRange::NONE,
++                },
++                stops: (0..4)
++                    .map(|i| {
++                        let t = i as f32 / 3.0;
++                        GradientStop { offset: t, color: Color { r: t, g: 1.0 - t, b: 0.5, a: 1.0 } }
++                    })
++                    .collect(),
++            }),
++            ..PaintEntry::default()
++        },
++        _ => PaintEntry {
++            stroke: Some(Stroke {
++                width: 2.0,
++                align: StrokeAlign::Inside,
++                color: Color { r: 0.3, g: 0.6, b: 0.9, a: 1.0 },
++            }),
++            ..PaintEntry::default()
++        },
++    }
++}
++
++fn main() {
++    let dir = std::env::args().nth(1).expect("usage: k400 <output dir>");
++    let mut doc = Document::new();
++    let root = doc.push(Node {
++        name: Some("diag-K400".to_owned()),
++        box2d: Box2D { x: 0.0, y: 0.0, width: 1280.0, height: 800.0 },
++        ..Node::default()
++    });
++    for i in 0..400 {
++        doc.push(Node {
++            parent: Some(root),
++            box2d: Box2D {
++                x: 20.0 + 62.0 * (i % 20) as f32,
++                y: 10.0 + 39.0 * (i / 20) as f32,
++                width: 12.0,
++                height: 12.0,
++            },
++            paint: Some(Paint { entry: entry(i), ..Paint::default() }),
++            ..Node::default()
++        });
++    }
++    let bytes = compile(&doc).unwrap_or_else(|r| panic!("{r:?}"));
++    std::fs::write(format!("{dir}/diag-K400.dsb"), &bytes).unwrap();
++    let (document, payloads) = dashbuf::open_verified(&bytes).expect("a valid .dsb file");
++    let mut arena = dashscene_core::Arena::new();
++    dashscene_core::load_document(&document, &payloads, &mut arena);
++    let scene = arena.committed();
++    println!("K400: {} rects, {} pieces, {} clips", scene.rects().len(), scene.pieces().len(),
++        scene.clips().all_boxes().len());
++    for r in scene.rects().iter().take(4) { println!("   {r:?}"); }
++}
+diff --git a/goldens/dsb/diag-K400.dsb b/goldens/dsb/diag-K400.dsb
+new file mode 100644
+index 0000000000000000000000000000000000000000..14b063a2a0059cbd8462255dc049302f69904034
+GIT binary patch
+literal 13296
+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
+
+literal 0
+HcmV?d00001
+
+diff --git a/justfile b/justfile
+index 6955a991..458deda4 100644
+--- a/justfile
++++ b/justfile
+@@ -4280,6 +4280,7 @@ unity-demo-android unity_version="6000.3.23f1" action="cycle" profile="demo-rele
+       "diag-RR1.dsb|diag RR1|0|false"
+       "diag-G1.dsb|diag G1|0|false"
+       "diag-A6.dsb|diag A6|0|false"
++      "diag-K400.dsb|diag K400|0|false"
+     )
+     manifest="${project}/Assets/StreamingAssets/showcase.json"
+     printf '{ "documents": [' > "${manifest}"
+diff --git a/unity/com.driftsys.dashscene/Runtime/DrawRouting.cs b/unity/com.driftsys.dashscene/Runtime/DrawRouting.cs
+index 7bb7fd9e..d1b368b7 100644
+--- a/unity/com.driftsys.dashscene/Runtime/DrawRouting.cs
++++ b/unity/com.driftsys.dashscene/Runtime/DrawRouting.cs
+@@ -15,6 +15,58 @@ using System.Collections.Generic;
+ 
+ namespace Driftsys.Dashscene
+ {
++    /// Scratch, #1504 step 2a phone session, never committed: the launch
++    /// arguments that change the cut, and what the last cuts measured.
++    ///
++    /// No field has an initialiser, so no static constructor is checked on each
++    /// read.
++    public static class SessionProbe
++    {
++        private static int s_mostMinusProduct;
++        public static bool NoneAsLoop;
++        public static bool OneBoxAsLoop;
++        public static bool Crossed;
++        public static int Cuts;
++        public static long RoutingTicks;
++        public static long RoutingMaxTicks;
++        public static long CutTicks;
++
++        public static int ProductMostRuns => DrawRouting.MostOrderedRuns;
++
++        public static int MostRuns
++        {
++            get => DrawRouting.MostOrderedRuns + s_mostMinusProduct;
++            set => s_mostMinusProduct = value - DrawRouting.MostOrderedRuns;
++        }
++
++        public static string ClipArgument =>
++            NoneAsLoop ? "none-as-loop" : OneBoxAsLoop ? "onebox-as-loop" : "product";
++
++        internal static OrderedClip Force(OrderedClip clip)
++        {
++            return (NoneAsLoop && clip == OrderedClip.None)
++                || (OneBoxAsLoop && clip == OrderedClip.OneBox)
++                    ? OrderedClip.Loop
++                    : clip;
++        }
++
++        internal static void Record(long routing, long cut)
++        {
++            Cuts++;
++            RoutingTicks += routing;
++            RoutingMaxTicks = Math.Max(RoutingMaxTicks, routing);
++            CutTicks += cut;
++        }
++
++        public static void ResetTimes()
++        {
++            Cuts = 0;
++            RoutingTicks = 0;
++            RoutingMaxTicks = 0;
++            CutTicks = 0;
++        }
++    }
++
+     /// Which of the two draw paths an instance takes (story #1448).
+     ///
+     /// [`BrgPainter.PathFor`] answers it for a material class and
+@@ -656,8 +708,10 @@ namespace Driftsys.Dashscene
+             MaterialClass c,
+             List<KeyedRun> into)
+         {
+-            if (!TryCut(paint, atlas, inputs, null, count, atlases, c, MostOrderedRuns, into))
++            SessionProbe.Crossed = false;
++            if (!TryCut(paint, atlas, inputs, null, count, atlases, c, SessionProbe.MostRuns, into))
+             {
++                SessionProbe.Crossed = true;
+                 TryCut(paint, atlas, inputs, documentClip, count, atlases, c, int.MaxValue, into);
+             }
+         }
+@@ -730,7 +784,7 @@ namespace Driftsys.Dashscene
+             }
+             return general.HasValue
+                 ? (key, OrderedProgram.General, general.Value)
+-                : (key, program, RunClipOf(key, program, ClipStateOf(paint, inputs, at)));
++                : (key, program, RunClipOf(key, program, SessionProbe.Force(ClipStateOf(paint, inputs, at))));
+         }
+ 
+         /// The clip state a run draws with, for an instance whose own is `clip`.
+diff --git a/unity/com.driftsys.dashscene/Runtime/Engine/BrgPainter.cs b/unity/com.driftsys.dashscene/Runtime/Engine/BrgPainter.cs
+index 455be43e..191317ac 100644
+--- a/unity/com.driftsys.dashscene/Runtime/Engine/BrgPainter.cs
++++ b/unity/com.driftsys.dashscene/Runtime/Engine/BrgPainter.cs
+@@ -757,6 +757,33 @@ namespace Driftsys.Dashscene
+             return true;
+         }
+ 
++        /// Scratch, #1504: the runs of the last [`Draw`], as they draw.
++        public string SessionRuns()
++        {
++            var instances = new int[3];
++            var runs = new int[3];
++            var programs = new int[4];
++            var text = 0;
++            var materials = new HashSet<Material>();
++            for (var r = 0; r < _runs.Count; r++)
++            {
++                var run = _keyedRuns[r];
++                materials.Add(_runs[r].Material);
++                instances[(int)run.Clip] += run.Count;
++                runs[(int)run.Clip]++;
++                if (run.Key == DrawRouting.ClassMaterial) { programs[(int)run.Program]++; }
++                else { text++; }
++            }
++            return $"runs {_runs.Count}, materials {materials.Count}, bound crossed "
++                + (SessionProbe.Crossed ? "yes" : "no")
++                + $"; instances none {instances[0]} onebox {instances[1]} loop {instances[2]}"
++                + $"; runs none {runs[0]} onebox {runs[1]} loop {runs[2]}"
++                + $"; programs general {programs[0]} solid {programs[1]} gradient {programs[2]}"
++                + $" stroke {programs[3]} text {text}"
++                + $"; disagreeing {OrderedRunAgreement(_kindSet).Disagreeing}"
++                + $"; edge {EdgeWidth.ToString("R", System.Globalization.CultureInfo.InvariantCulture)}";
++        }
++
+         /// What the last [`Draw`] was handed and did not draw.
+         public PackDiagnostics Diagnostics => _lastDiagnostics;
+ 
+@@ -1832,6 +1859,7 @@ namespace Driftsys.Dashscene
+         /// the cut by key alone, and with the [`EdgeWidth`] of this draw.
+         private void CutRuns()
+         {
++            var sessionStart = System.Diagnostics.Stopwatch.GetTimestamp();
+             DrawRouting.CutRuns(
+                 _packer.Paint,
+                 _packer.InstanceAtlas,
+@@ -1847,6 +1875,7 @@ namespace Driftsys.Dashscene
+                 _atlasTextures.Length,
+                 _materialClass,
+                 _keyedRuns);
++            var sessionRouted = System.Diagnostics.Stopwatch.GetTimestamp();
+ 
+             _runs.Clear();
+             for (var r = 0; r < _keyedRuns.Count; r++)
+@@ -1857,6 +1886,9 @@ namespace Driftsys.Dashscene
+                     : _textMaterials[DrawRouting.TextMaterialAt(run.Key, run.Clip)];
+                 _runs.Add(new OrderedRun(material, run.Offset, run.Count));
+             }
++            SessionProbe.Record(
++                sessionRouted - sessionStart,
++                System.Diagnostics.Stopwatch.GetTimestamp() - sessionStart);
+         }
+ 
+         /// Upload the interleaved rows the ordered path reads: the whole of
+diff --git a/unity/com.driftsys.dashscene/Samples~/Showcase/DashsceneCanvasBaseline.cs b/unity/com.driftsys.dashscene/Samples~/Showcase/DashsceneCanvasBaseline.cs
+index 624614b1..ac08f144 100644
+--- a/unity/com.driftsys.dashscene/Samples~/Showcase/DashsceneCanvasBaseline.cs
++++ b/unity/com.driftsys.dashscene/Samples~/Showcase/DashsceneCanvasBaseline.cs
+@@ -209,6 +209,106 @@ namespace Driftsys.Dashscene.Samples
+         private long _allocatedDelta;
+         private bool _noFrameCost;
+ 
++        // Scratch, #1504 step 2a phone session, never committed.
++        private const int FirstWindow = 240;
++        private readonly double[] _intervals = new double[FirstWindow];
++        private int _intervalCount;
++        private long _lastUpdate;
++        private bool _everyFrame;
++        private bool _loggedAtRest;
++
++        private string SessionArguments()
++        {
++            return $"most runs {SessionProbe.MostRuns} (product {SessionProbe.ProductMostRuns}), "
++                + $"clip state {SessionProbe.ClipArgument}, draw every frame "
++                + (_everyFrame ? "yes" : "no");
++        }
++
++        /// False, and the player stops, for a value that is not understood.
++        private bool ReadSessionArguments(string[] args)
++        {
++            if (Array.IndexOf(args, "-most-runs") >= 0)
++            {
++                if (!int.TryParse(ArgumentAfter(args, "-most-runs"), NumberStyles.None,
++                        CultureInfo.InvariantCulture, out var most))
++                {
++                    Fail("-most-runs takes a whole number, zero or more, and got '"
++                         + ArgumentAfter(args, "-most-runs") + "'.");
++                    Application.Quit(1);
++                    return false;
++                }
++                SessionProbe.MostRuns = most;
++            }
++            if (Array.IndexOf(args, "-clip-state") >= 0)
++            {
++                var clip = ArgumentAfter(args, "-clip-state");
++                SessionProbe.NoneAsLoop = clip == "none-as-loop";
++                SessionProbe.OneBoxAsLoop = clip == "onebox-as-loop";
++                if (!SessionProbe.NoneAsLoop && !SessionProbe.OneBoxAsLoop)
++                {
++                    Fail($"-clip-state takes none-as-loop or onebox-as-loop, and got '{clip}'.");
++                    Application.Quit(1);
++                    return false;
++                }
++            }
++            _everyFrame = Array.IndexOf(args, "-draw-every-frame") >= 0;
++            return true;
++        }
++
++        private void LogSessionRuns(string when)
++        {
++            if (_painter != null)
++            {
++                Debug.Log($"[session] runs {when} — {Label(_index)}: {_painter.SessionRuns()}; "
++                          + SessionArguments());
++            }
++        }
++
++        private void LogSessionCut()
++        {
++            if (_painter == null || SessionProbe.Cuts == 0) { return; }
++            var us = 1e6 / Stopwatch.Frequency;
++            Debug.Log(string.Format(CultureInfo.InvariantCulture,
++                "[session] cut cost — {0}: {1} draws, routing mean {2:F3} max {3:F3} us, "
++                + "routing and materials mean {4:F3} us; {5}",
++                Label(_index), SessionProbe.Cuts,
++                SessionProbe.RoutingTicks * us / SessionProbe.Cuts,
++                SessionProbe.RoutingMaxTicks * us,
++                SessionProbe.CutTicks * us / SessionProbe.Cuts, SessionArguments()));
++            SessionProbe.ResetTimes();
++        }
++
++        /// The intervals between the first updates of an entry. The first one
++        /// holds the load of the entry itself.
++        private void NoteInterval()
++        {
++            var now = Stopwatch.GetTimestamp();
++            if (_lastUpdate != 0 && _intervalCount < FirstWindow)
++            {
++                _intervals[_intervalCount++] = (now - _lastUpdate) * 1000.0 / Stopwatch.Frequency;
++                if (_intervalCount == FirstWindow)
++                {
++                    var longest = 1;
++                    var late = string.Empty;
++                    for (var i = 0; i < FirstWindow; i++)
++                    {
++                        if (i > 0 && _intervals[i] > _intervals[longest]) { longest = i; }
++                        if (_intervals[i] > 20.0)
++                        {
++                            late += string.Format(
++                                CultureInfo.InvariantCulture, " {0}:{1:F1}", i, _intervals[i]);
++                        }
++                    }
++                    Debug.Log(string.Format(CultureInfo.InvariantCulture,
++                        "[session] first window — {0}: load frame {1:F2} ms, longest after it "
++                        + "{2:F2} ms at {3}, above 20 ms:{4}; renderer {5}",
++                        Label(_index), _intervals[0], _intervals[longest], longest,
++                        late.Length == 0 ? " none" : late, Name(_renderer)));
++                }
++            }
++            _lastUpdate = now;
++        }
++
+         private int SceneCount => _sceneNames.Length;
+ 
+         private int TotalCount => SceneCount + _entries.Count;
+@@ -229,6 +329,7 @@ namespace Driftsys.Dashscene.Samples
+             // this read would leave a judged run up, drawing nothing, forever.
+             // The run's own directory is made below, once the arguments pass.
+             _judgeDirectory = ArgumentAfter(args, "-judge");
++            if (!ReadSessionArguments(args)) { return; }
+ 
+             _camera = Camera.main;
+             if (_camera == null)
+@@ -355,6 +456,7 @@ namespace Driftsys.Dashscene.Samples
+                 return;
+             }
+ 
++            NoteInterval();
+             ReadInput();
+             AdvanceOnItsOwn();
+             PulseIfShowingAScene();
+@@ -395,6 +497,7 @@ namespace Driftsys.Dashscene.Samples
+             // and for the same reason. Why it is polled at all is
+             // `SettleLoop.NoteExtent`'s own remark.
+             _settle.NoteExtent(Screen.width, Screen.height);
++            if (_everyFrame) { _settle.ForceRedraw(); }
+ 
+             try
+             {
+@@ -412,6 +515,12 @@ namespace Driftsys.Dashscene.Samples
+                 if (!_settle.ShouldDraw(advanced))
+                 {
+                     _skippedFrames++;
++                    if (!_loggedAtRest)
++                    {
++                        _loggedAtRest = true;
++                        LogSessionRuns("at rest");
++                        LogSessionCut();
++                    }
+ 
+                     // **Rule 8, read at rest.** A settled Canvas rebuilds
+                     // nothing: every element the pulses move is on its own child
+@@ -477,6 +586,7 @@ namespace Driftsys.Dashscene.Samples
+                     _reported = true;
+                     _drawnEntries.Add(_index);
+                     ReportDrew();
++                    LogSessionRuns("first");
+                     AnnounceIfEveryEntryHasDrawn();
+                 }
+ 
+@@ -490,6 +600,8 @@ namespace Driftsys.Dashscene.Samples
+                 if (cost != null)
+                 {
+                     Debug.Log($"[showcase] frame cost — {cost.Line()}");
++                    LogSessionRuns("window");
++                    LogSessionCut();
+                 }
+ 
+                 // **Directly after the frame-cost push, on drawn frames only.**
+@@ -705,6 +817,10 @@ namespace Driftsys.Dashscene.Samples
+             _phase = 0;
+             _reported = false;
+             _framesOnEntry = 0;
++            _intervalCount = 0;
++            _loggedAtRest = false;
++            SessionProbe.ResetTimes();
++            Debug.Log($"[session] entry {Label(index)}: renderer {Name(_renderer)}, " + SessionArguments());
+ 
+             // Per entry, because the verdict is per entry: without this the
+             // first entry that rebuilt at rest would fail every entry after it,

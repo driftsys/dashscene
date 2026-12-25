@@ -37,6 +37,16 @@ fn probe_rounded_box_sdf(@builtin(global_invocation_id) id: vec3u) {
     results[i] = rounded_box_sdf(probe.p, probe.q, probe.v0);
 }
 
+// `rounded_box_sdf_clamped(p, half_size, radii)` — read as
+// `rounded_box_sdf`'s, with radii that are already clamped.
+@compute @workgroup_size(64)
+fn probe_rounded_box_sdf_clamped(@builtin(global_invocation_id) id: vec3u) {
+    let i = id.x;
+    if i >= arrayLength(&probes) { return; }
+    let probe = probes[i];
+    results[i] = rounded_box_sdf_clamped(probe.p, probe.q, probe.v0);
+}
+
 // `coverage(d, width)` — d is `v1.x`, width is `v1.y`.
 @compute @workgroup_size(64)
 fn probe_coverage(@builtin(global_invocation_id) id: vec3u) {
@@ -44,6 +54,15 @@ fn probe_coverage(@builtin(global_invocation_id) id: vec3u) {
     if i >= arrayLength(&probes) { return; }
     let probe = probes[i];
     results[i] = coverage(probe.v1.x, probe.v1.y);
+}
+
+// `coverage_ramp(scaled)` — scaled is `v1.x`.
+@compute @workgroup_size(64)
+fn probe_coverage_ramp(@builtin(global_invocation_id) id: vec3u) {
+    let i = id.x;
+    if i >= arrayLength(&probes) { return; }
+    let probe = probes[i];
+    results[i] = coverage_ramp(probe.v1.x);
 }
 
 // `median3(v)` — the three channels are `v0.xyz`.
@@ -97,6 +116,50 @@ fn probe_gradient_diamond(@builtin(global_invocation_id) id: vec3u) {
     results[i] = gradient_diamond_t(probe.p, probe.q, probe.v0.xy, probe.v0.zw);
 }
 
+// The per-pixel parts of the four parameterizations — the local coordinate is
+// `p`.
+@compute @workgroup_size(64)
+fn probe_gradient_linear_from_local(@builtin(global_invocation_id) id: vec3u) {
+    let i = id.x;
+    if i >= arrayLength(&probes) { return; }
+    let probe = probes[i];
+    results[i] = gradient_linear_from_local(probe.p);
+}
+
+@compute @workgroup_size(64)
+fn probe_gradient_radial_from_local(@builtin(global_invocation_id) id: vec3u) {
+    let i = id.x;
+    if i >= arrayLength(&probes) { return; }
+    let probe = probes[i];
+    results[i] = gradient_radial_from_local(probe.p);
+}
+
+@compute @workgroup_size(64)
+fn probe_gradient_angular_from_local(@builtin(global_invocation_id) id: vec3u) {
+    let i = id.x;
+    if i >= arrayLength(&probes) { return; }
+    let probe = probes[i];
+    results[i] = gradient_angular_from_local(probe.p);
+}
+
+// `gradient_angular_snapped_from_local(local, tolerance)` — the local coordinate
+// is `p`, the tolerance `q`.
+@compute @workgroup_size(64)
+fn probe_gradient_angular_snapped_from_local(@builtin(global_invocation_id) id: vec3u) {
+    let i = id.x;
+    if i >= arrayLength(&probes) { return; }
+    let probe = probes[i];
+    results[i] = gradient_angular_snapped_from_local(probe.p, probe.q);
+}
+
+@compute @workgroup_size(64)
+fn probe_gradient_diamond_from_local(@builtin(global_invocation_id) id: vec3u) {
+    let i = id.x;
+    if i >= arrayLength(&probes) { return; }
+    let probe = probes[i];
+    results[i] = gradient_diamond_from_local(probe.p);
+}
+
 // `gradient_ramp(t, offsets, colours, count)` — the eight stop offsets are `v0`
 // then `v1`, `t` is `p.x`, the stop count is `p.y`, `q.x` selects which channel
 // of the resulting colour is written out (0..3, the way `probe_clamp_radii`
@@ -128,6 +191,27 @@ fn probe_gradient_ramp(@builtin(global_invocation_id) id: vec3u) {
     else if which == 1u { results[i] = colour.g; }
     else if which == 2u { results[i] = colour.b; }
     else { results[i] = colour.a; }
+}
+
+// `stroke_band(width, align)` — width is `v1.x`, align `v1.y`; the limit
+// selected by `v1.z` (0 for `lo`, 1 for `hi`) is written out.
+@compute @workgroup_size(64)
+fn probe_stroke_band(@builtin(global_invocation_id) id: vec3u) {
+    let i = id.x;
+    if i >= arrayLength(&probes) { return; }
+    let probe = probes[i];
+    let band = stroke_band(probe.v1.x, probe.v1.y);
+    if u32(probe.v1.z) == 0u { results[i] = band.x; }
+    else { results[i] = band.y; }
+}
+
+// `stroke_band_coverage(past_hi, past_lo)` — past_hi is `v1.x`, past_lo `v1.y`.
+@compute @workgroup_size(64)
+fn probe_stroke_band_coverage(@builtin(global_invocation_id) id: vec3u) {
+    let i = id.x;
+    if i >= arrayLength(&probes) { return; }
+    let probe = probes[i];
+    results[i] = stroke_band_coverage(probe.v1.x, probe.v1.y);
 }
 
 // `stroke_coverage(d, width, align, aa)` — d is `v1.x`, width `v1.y`, align

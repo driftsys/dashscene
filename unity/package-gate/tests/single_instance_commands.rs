@@ -313,7 +313,8 @@ fn each_class_takes_the_path_the_spec_names() {
 }
 
 /// The ordered pass draws one procedural draw per run, in the order the runs
-/// were cut, and the runs are cut in instance order.
+/// were cut, the runs are cut in instance order, and each draws with the
+/// material of its key and its program.
 ///
 /// **`SetInteger`, never `SetInt`.** `_DsFirstInstance` is an `int` in the
 /// shading, and `SetInteger` is the typed, non-deprecated setter for it.
@@ -375,12 +376,20 @@ fn the_ordered_pass_issues_one_draw_per_material_run_in_run_order() {
     }
 
     // **The cut is executed, not scanned.** `DrawRouting.CutRuns` walks the
-    // instances once, in order, and cuts where the resolved material key
-    // changes (R8); `unity/ffi-check` runs it over an overlay and a lit
+    // instances in order, and cuts where the resolved material key, the
+    // program of the kind or the clip state changes (R8, story #1504), or by
+    // the key alone past `MostOrderedRuns`; `unity/ffi-check` runs it over an
+    // overlay and a lit
     // painter, and reversing the runs or misplacing a run's start turns it
     // red. What is left here is the engine half: the painter cuts this
     // frame's instances, and names each run's material in the order the runs
-    // were cut.
+    // were cut. A solid or a gradient given the general material by mistake
+    // looks the same, and so does a run given the clip loop that it does not
+    // need, up to rounding. `just unity-render` reads each run's material back, but no CI job
+    // runs it, so in CI this text is what holds the index.
+    //
+    // **The edge width is read here, on every cut.** A clip state taken from an
+    // older width can leave the clip loop out of a run that a clip box cuts.
     let painter = painter_source();
     let (s, e) = member_body(&painter, "private void CutRuns()");
     let cut = squeeze(&painter[s..=e]);
@@ -391,11 +400,14 @@ fn the_ordered_pass_issues_one_draw_per_material_run_in_run_order() {
              the order `DrawRouting.CutRuns` cut them."
         );
     }
-    let delegated = "DrawRouting.CutRuns( _packer.Paint, _packer.InstanceAtlas, InstanceCount, \
-                     _textMaterials.Length, _materialClass, _keyedRuns);";
+    let delegated = "DrawRouting.CutRuns( _packer.Paint, _packer.InstanceAtlas, \
+                     new ClipInputs( _packer.Quad, _packer.Shade, _packer.Pivot, \
+                     _packer.Extents, _packer.ClipBoxes, EdgeWidth), documentClip, \
+                     InstanceCount, _atlasTextures.Length, _materialClass, _keyedRuns, most);";
     let named = "_runs.Clear(); for (var r = 0; r < _keyedRuns.Count; r++) { var run = \
-                 _keyedRuns[r]; var material = run.Key == DrawRouting.ClassMaterial ? _material : \
-                 _textMaterials[run.Key]; _runs.Add(new OrderedRun(material, run.Offset, run.Count)); }";
+                 _keyedRuns[r]; var material = run.Key == DrawRouting.ClassMaterial ? \
+                 _classMaterials[DrawRouting.ClassMaterialAt(run.Program, run.Clip)] : \
+                 _textMaterials[DrawRouting.TextMaterialAt(run.Key, run.Clip)]; _runs.Add(new OrderedRun(material, run.Offset, run.Count)); }";
     let at_cut = cut.find(delegated).unwrap_or_else(|| {
         panic!(
             "{PAINTER}'s CutRuns no longer cuts this frame's instances with \
@@ -405,7 +417,8 @@ fn the_ordered_pass_issues_one_draw_per_material_run_in_run_order() {
     let at_named = cut.find(named).unwrap_or_else(|| {
         panic!(
             "{PAINTER}'s CutRuns no longer turns each cut run, in order, into \
-             one `OrderedRun` naming its key's material: `{named}`."
+             one `OrderedRun` with the material of its key, program and clip state: \
+             `{named}`."
         )
     });
     assert!(
@@ -413,13 +426,187 @@ fn the_ordered_pass_issues_one_draw_per_material_run_in_run_order() {
         "{PAINTER}'s CutRuns names the runs' materials before it cuts them."
     );
 
-    let (s, e) = member_body(&painter, "public void Draw(FrameLease lease)");
+    // **The bound is the recorded one, in every build but the render gate's.**
+    // `unity/ffi-check` pins the value too, and this pins that the painter hands
+    // over that constant and the document's own clip state.
+    let routing = package_gate::package_cs_files()
+        .into_iter()
+        .find(|(path, _)| path.ends_with(ROUTING))
+        .unwrap_or_else(|| panic!("the package no longer ships {ROUTING}"))
+        .1;
     assert_eq!(
-        painter[s..=e].matches("CutRuns();").count(),
+        package_gate::cs_const_int(&routing, "MostOrderedRuns"),
+        Some(64),
+        "{ROUTING}'s `MostOrderedRuns` is not the 64 that \
+         `docs/design/unity-csharp-host.md` records."
+    );
+    let handed = "{ var most = DrawRouting.MostOrderedRuns; \
+                  var documentClip = KindSetKeywords.ClipStateOf(_kindSet); \
+                  #if DASHSCENE_RENDER_GATE ";
+    assert!(
+        cut.starts_with(handed),
+        "{PAINTER}'s CutRuns does not begin with `{handed}`."
+    );
+    let shipped = without_render_gate_code(&painter[s..=e]);
+    for (name, count) in [("most", 2), ("documentClip", 2)] {
+        assert_eq!(
+            words(&shipped, name),
+            count,
+            "{PAINTER}'s CutRuns names `{name}` other than where it declares it and \
+             where it hands it over, outside `#if DASHSCENE_RENDER_GATE`."
+        );
+    }
+
+    let (s, e) = member_body(&painter, "public void Draw(FrameLease lease)");
+    let draw = &painter[s..=e];
+    assert_eq!(
+        draw.matches("CutRuns();").count(),
         1,
         "{PAINTER}'s Draw does not cut the runs exactly once per frame."
     );
+    // The cut past the bound takes the clip state from `_kindSet`.
+    let applied = draw.find("ApplyKindSet(lease.Runtime.KindSet());");
+    assert!(
+        applied.is_some() && applied < draw.find("CutRuns();"),
+        "{PAINTER}'s Draw does not read the document's kind set before it cuts \
+         the runs, so a cut past the bound can take the clip state of the \
+         previous frame's document."
+    );
+}
+
+/// `scanned` without the lines between `#if DASHSCENE_RENDER_GATE` and the next
+/// `#endif`, which are the code of `just unity-render`'s player alone.
+fn without_render_gate_code(scanned: &str) -> String {
+    let mut inside = false;
+    let mut kept = String::new();
+    for line in scanned.lines() {
+        match line.trim() {
+            "#if DASHSCENE_RENDER_GATE" => inside = true,
+            "#endif" if inside => inside = false,
+            other => {
+                assert!(
+                    !(inside && other.starts_with('#')),
+                    "a directive inside `#if DASHSCENE_RENDER_GATE`: {other}"
+                );
+                if !inside {
+                    kept.push_str(line);
+                    kept.push('\n');
+                }
+            }
+        }
+    }
+    assert!(!inside, "an `#if DASHSCENE_RENDER_GATE` never closes");
+    kept
+}
+
+/// How often `name` is a whole word of `text`.
+fn words(text: &str, name: &str) -> usize {
+    text.split(|c: char| !(c.is_ascii_alphanumeric() || c == '_'))
+        .filter(|word| *word == name)
+        .count()
+}
+
+/// The way `just unity-render` forces another cut is in no build but its own.
+///
+/// It draws a frame with materials that the document does not select, so it must
+/// not be a part of the package that a host can reach.
+///
+/// **This reads the build inputs under `unity/` only**: the C#, assembly
+/// definition, project, response, JSON and asset files. Among the ways to define
+/// the symbol that it does not find: the `justfile` and any script, whose
+/// commands can write project settings, and a symbol whose name is built from
+/// parts of a string.
+#[test]
+fn a_forced_cut_is_compiled_for_the_render_gate_alone() {
+    let painter = painter_source();
+    assert!(
+        words(&painter, "CutForGate") > 1,
+        "{PAINTER} has no `CutForGate`, so the render gate cannot draw the general \
+         program or every clip loop."
+    );
+    for (path, source) in package_gate::package_cs_files() {
+        let scanned = package_gate::cs_scan::blank_comments_and_strings(&source);
+        let shipped = without_render_gate_code(&scanned);
+        for name in ["CutForGate", "GateCut"] {
+            assert_eq!(
+                words(&shipped, name),
+                0,
+                "{path} names `{name}` outside `#if DASHSCENE_RENDER_GATE`."
+            );
+        }
+    }
+    let build =
+        std::fs::read_to_string(package_gate::root().join("unity/render-gate/RenderGateBuild.cs"))
+            .expect("the render gate's build");
+    assert!(
+        package_gate::cs_scan::blank_comments_only(&build)
+            .contains("extraScriptingDefines = new[] { \"DASHSCENE_RENDER_GATE\" },"),
+        "the render gate's player is built without `DASHSCENE_RENDER_GATE`."
+    );
+
+    // Any other line that names the symbol can define it: a `#define`, another
+    // build's scripting defines, a compiler response file, an assembly definition.
+    let mut files = Vec::new();
+    collect_build_inputs(&package_gate::root().join("unity"), &mut files);
+    let mut naming = Vec::new();
+    for path in files {
+        let source = std::fs::read_to_string(&path)
+            .unwrap_or_else(|e| panic!("cannot read {}: {e}", path.display()));
+        let shown = path
+            .strip_prefix(package_gate::root())
+            .expect("a path under the root")
+            .display()
+            .to_string();
+        // A line that starts with `//` is a comment and defines nothing.
+        let lines = source.lines().map(str::trim);
+        for line in lines.filter(|line| !line.starts_with("//")) {
+            if line.contains("DASHSCENE_RENDER_GATE") && line != "#if DASHSCENE_RENDER_GATE" {
+                naming.push((shown.clone(), line.to_string()));
+            }
+        }
+    }
+    // The gate's own message to a player without the symbol names it too.
+    naming.retain(|(path, line)| {
+        !(path == "unity/render-gate/DashsceneRenderGate.cs"
+            && line.starts_with("Fail(\"this player was built without DASHSCENE_RENDER_GATE"))
+    });
+    assert_eq!(
+        naming,
+        [(
+            "unity/render-gate/RenderGateBuild.cs".to_string(),
+            "extraScriptingDefines = new[] { \"DASHSCENE_RENDER_GATE\" },".to_string()
+        )],
+        "`DASHSCENE_RENDER_GATE` is named outside an `#if` by more than the build of \
+         the render gate's player, so another build can have `CutForGate`."
+    );
+}
+
+/// Every file under `dir` that can define a scripting symbol: C# source,
+/// assembly definitions, project files, response files and settings.
+fn collect_build_inputs(dir: &std::path::Path, out: &mut Vec<std::path::PathBuf>) {
+    let entries =
+        std::fs::read_dir(dir).unwrap_or_else(|e| panic!("cannot read {}: {e}", dir.display()));
+    for entry in entries {
+        let path = entry.expect("a readable directory entry").path();
+        if path.is_dir() {
+            // The output of `dotnet build`.
+            if !path.ends_with("bin") && !path.ends_with("obj") {
+                collect_build_inputs(&path, out);
+            }
+        } else if path.extension().is_some_and(|e| {
+            [
+                "cs", "asmdef", "csproj", "props", "targets", "rsp", "json", "asset",
+            ]
+            .iter()
+            .any(|known| e == *known)
+        }) {
+            out.push(path);
+        }
+    }
 }
 
 /// The ordered pass, relative to the package root.
 const PASS: &str = "Runtime/Engine/OrderedDrawPass.cs";
+
+/// The engine-free half of the cut, relative to the package root.
+const ROUTING: &str = "Runtime/DrawRouting.cs";

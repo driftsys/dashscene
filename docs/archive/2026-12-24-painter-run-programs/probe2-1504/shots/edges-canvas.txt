@@ -1,0 +1,11 @@
+wide top     pixel   411 exact 0.304  picture 0.000..0.000  largest difference 0.304 over 1906 samples  ABOVE
+wide bottom  pixel   613 exact 0.296  picture 0.000..0.000  largest difference 0.296 over 1906 samples  ABOVE
+wide right   pixel  2268 exact 0.000  picture 0.000..0.000  largest difference 0.000 over 181 samples
+one  top     pixel   631 exact 0.704  picture 1.000..1.000  largest difference 0.296 over 616 samples  ABOVE
+one  bottom  pixel   832 exact 0.896  picture 1.000..1.000  largest difference 0.104 over 616 samples  ABOVE
+two  top     pixel   631 exact 0.704  picture 1.000..1.000  largest difference 0.296 over 196 samples  ABOVE
+two  bottom  pixel   703 exact 0.296  picture 0.000..0.000  largest difference 0.296 over 196 samples  ABOVE
+tall top     pixel   411 exact 0.304  picture 0.000..0.000  largest difference 0.304 over 232 samples  ABOVE
+tall bottom  pixel   832 exact 0.896  picture 1.000..1.000  largest difference 0.104 over 232 samples  ABOVE
+tall left    pixel    71 exact 0.000  picture 0.000..0.000  largest difference 0.000 over 401 samples
+8 of 10 edges above 0.015

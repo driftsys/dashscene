@@ -1,0 +1,411 @@
+{
+  "document": {
+    "id": "0:0",
+    "name": "Document",
+    "type": "DOCUMENT",
+    "scrollBehavior": "SCROLLS",
+    "children": [
+      {
+        "id": "0:1",
+        "name": "Page 1",
+        "type": "CANVAS",
+        "scrollBehavior": "SCROLLS",
+        "children": [
+          {
+            "id": "1:2",
+            "name": "clip",
+            "type": "FRAME",
+            "scrollBehavior": "SCROLLS",
+            "blendMode": "PASS_THROUGH",
+            "clipsContent": false,
+            "fills": [
+              {
+                "blendMode": "NORMAL",
+                "type": "SOLID",
+                "color": {
+                  "r": 0.0,
+                  "g": 0.0,
+                  "b": 1.0,
+                  "a": 1.0
+                }
+              }
+            ],
+            "strokes": [],
+            "strokeWeight": 1,
+            "absoluteBoundingBox": {
+              "x": 0,
+              "y": 0,
+              "width": 960,
+              "height": 680
+            },
+            "constraints": {
+              "vertical": "TOP",
+              "horizontal": "LEFT"
+            },
+            "children": [
+              {
+                "id": "1:3",
+                "name": "solid-clip",
+                "type": "FRAME",
+                "scrollBehavior": "SCROLLS",
+                "blendMode": "PASS_THROUGH",
+                "clipsContent": true,
+                "fills": [],
+                "strokes": [],
+                "strokeWeight": 1,
+                "absoluteBoundingBox": {
+                  "x": 60,
+                  "y": 60,
+                  "width": 200,
+                  "height": 160
+                },
+                "constraints": {
+                  "vertical": "TOP",
+                  "horizontal": "LEFT"
+                },
+                "children": [
+                  {
+                    "id": "1:4",
+                    "name": "solid",
+                    "type": "FRAME",
+                    "scrollBehavior": "SCROLLS",
+                    "blendMode": "PASS_THROUGH",
+                    "clipsContent": false,
+                    "fills": [
+                      {
+                        "blendMode": "NORMAL",
+                        "type": "SOLID",
+                        "color": {
+                          "r": 1.0,
+                          "g": 0.0,
+                          "b": 0.0,
+                          "a": 1.0
+                        }
+                      }
+                    ],
+                    "strokes": [],
+                    "strokeWeight": 1,
+                    "absoluteBoundingBox": {
+                      "x": 100,
+                      "y": 100,
+                      "width": 240,
+                      "height": 160
+                    },
+                    "constraints": {
+                      "vertical": "TOP",
+                      "horizontal": "LEFT"
+                    },
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "id": "1:5",
+                "name": "gradient-clip",
+                "type": "FRAME",
+                "scrollBehavior": "SCROLLS",
+                "blendMode": "PASS_THROUGH",
+                "clipsContent": true,
+                "fills": [],
+                "strokes": [],
+                "strokeWeight": 1,
+                "absoluteBoundingBox": {
+                  "x": 60,
+                  "y": 300,
+                  "width": 200,
+                  "height": 160
+                },
+                "constraints": {
+                  "vertical": "TOP",
+                  "horizontal": "LEFT"
+                },
+                "children": [
+                  {
+                    "id": "1:6",
+                    "name": "gradient",
+                    "type": "FRAME",
+                    "scrollBehavior": "SCROLLS",
+                    "blendMode": "PASS_THROUGH",
+                    "clipsContent": false,
+                    "fills": [
+                      {
+                        "blendMode": "NORMAL",
+                        "type": "GRADIENT_LINEAR",
+                        "gradientHandlePositions": [
+                          {
+                            "x": 0.0,
+                            "y": 0.5
+                          },
+                          {
+                            "x": 1.0,
+                            "y": 0.5
+                          },
+                          {
+                            "x": 0.0,
+                            "y": 1.0
+                          }
+                        ],
+                        "gradientStops": [
+                          {
+                            "color": {
+                              "r": 0.0,
+                              "g": 1.0,
+                              "b": 0.0,
+                              "a": 1.0
+                            },
+                            "position": 0.0
+                          },
+                          {
+                            "color": {
+                              "r": 0.0,
+                              "g": 1.0,
+                              "b": 0.0,
+                              "a": 1.0
+                            },
+                            "position": 1.0
+                          }
+                        ]
+                      }
+                    ],
+                    "strokes": [],
+                    "strokeWeight": 1,
+                    "absoluteBoundingBox": {
+                      "x": 100,
+                      "y": 340,
+                      "width": 240,
+                      "height": 160
+                    },
+                    "constraints": {
+                      "vertical": "TOP",
+                      "horizontal": "LEFT"
+                    },
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "id": "1:7",
+                "name": "stroke-clip",
+                "type": "FRAME",
+                "scrollBehavior": "SCROLLS",
+                "blendMode": "PASS_THROUGH",
+                "clipsContent": true,
+                "fills": [],
+                "strokes": [],
+                "strokeWeight": 1,
+                "absoluteBoundingBox": {
+                  "x": 360,
+                  "y": 60,
+                  "width": 200,
+                  "height": 160
+                },
+                "constraints": {
+                  "vertical": "TOP",
+                  "horizontal": "LEFT"
+                },
+                "children": [
+                  {
+                    "id": "1:8",
+                    "name": "stroke",
+                    "type": "FRAME",
+                    "scrollBehavior": "SCROLLS",
+                    "blendMode": "PASS_THROUGH",
+                    "clipsContent": false,
+                    "fills": [],
+                    "strokes": [
+                      {
+                        "blendMode": "NORMAL",
+                        "type": "SOLID",
+                        "color": {
+                          "r": 1.0,
+                          "g": 1.0,
+                          "b": 1.0,
+                          "a": 1.0
+                        }
+                      }
+                    ],
+                    "strokeWeight": 20,
+                    "absoluteBoundingBox": {
+                      "x": 400,
+                      "y": 100,
+                      "width": 240,
+                      "height": 160
+                    },
+                    "constraints": {
+                      "vertical": "TOP",
+                      "horizontal": "LEFT"
+                    },
+                    "children": [],
+                    "strokeAlign": "INSIDE"
+                  }
+                ]
+              },
+              {
+                "id": "1:9",
+                "name": "glyph-clip",
+                "type": "FRAME",
+                "scrollBehavior": "SCROLLS",
+                "blendMode": "PASS_THROUGH",
+                "clipsContent": true,
+                "fills": [],
+                "strokes": [],
+                "strokeWeight": 1,
+                "absoluteBoundingBox": {
+                  "x": 360,
+                  "y": 300,
+                  "width": 260,
+                  "height": 135
+                },
+                "constraints": {
+                  "vertical": "TOP",
+                  "horizontal": "LEFT"
+                },
+                "children": [
+                  {
+                    "id": "1:10",
+                    "name": "glyphs",
+                    "type": "TEXT",
+                    "scrollBehavior": "SCROLLS",
+                    "blendMode": "PASS_THROUGH",
+                    "fills": [
+                      {
+                        "blendMode": "NORMAL",
+                        "type": "SOLID",
+                        "color": {
+                          "r": 0.0,
+                          "g": 0.0,
+                          "b": 0.0,
+                          "a": 1.0
+                        }
+                      }
+                    ],
+                    "strokes": [],
+                    "strokeWeight": 1,
+                    "strokeAlign": "OUTSIDE",
+                    "absoluteBoundingBox": {
+                      "x": 380,
+                      "y": 360,
+                      "width": 160,
+                      "height": 146
+                    },
+                    "constraints": {
+                      "vertical": "TOP",
+                      "horizontal": "LEFT"
+                    },
+                    "layoutAlign": "INHERIT",
+                    "layoutGrow": 0,
+                    "layoutSizingHorizontal": "HUG",
+                    "layoutSizingVertical": "HUG",
+                    "characters": "IIII",
+                    "characterStyleOverrides": [],
+                    "styleOverrideTable": {},
+                    "lineTypes": [
+                      "NONE"
+                    ],
+                    "lineIndentations": [
+                      0
+                    ],
+                    "style": {
+                      "fontFamily": "Inter",
+                      "fontPostScriptName": null,
+                      "fontStyle": "Regular",
+                      "fontWeight": 400,
+                      "textAutoResize": "WIDTH_AND_HEIGHT",
+                      "fontSize": 120,
+                      "textAlignHorizontal": "LEFT",
+                      "textAlignVertical": "TOP",
+                      "letterSpacing": 0,
+                      "lineHeightPercent": 100,
+                      "lineHeightUnit": "INTRINSIC_%"
+                    },
+                    "effects": [],
+                    "interactions": []
+                  }
+                ]
+              },
+              {
+                "id": "1:11",
+                "name": "outer-clip",
+                "type": "FRAME",
+                "scrollBehavior": "SCROLLS",
+                "blendMode": "PASS_THROUGH",
+                "clipsContent": true,
+                "fills": [],
+                "strokes": [],
+                "strokeWeight": 1,
+                "absoluteBoundingBox": {
+                  "x": 660,
+                  "y": 60,
+                  "width": 240,
+                  "height": 240
+                },
+                "constraints": {
+                  "vertical": "TOP",
+                  "horizontal": "LEFT"
+                },
+                "children": [
+                  {
+                    "id": "1:12",
+                    "name": "inner-clip",
+                    "type": "FRAME",
+                    "scrollBehavior": "SCROLLS",
+                    "blendMode": "PASS_THROUGH",
+                    "clipsContent": true,
+                    "fills": [],
+                    "strokes": [],
+                    "strokeWeight": 1,
+                    "absoluteBoundingBox": {
+                      "x": 700,
+                      "y": 100,
+                      "width": 160,
+                      "height": 260
+                    },
+                    "constraints": {
+                      "vertical": "TOP",
+                      "horizontal": "LEFT"
+                    },
+                    "children": [
+                      {
+                        "id": "1:13",
+                        "name": "nested",
+                        "type": "FRAME",
+                        "scrollBehavior": "SCROLLS",
+                        "blendMode": "PASS_THROUGH",
+                        "clipsContent": false,
+                        "fills": [
+                          {
+                            "blendMode": "NORMAL",
+                            "type": "SOLID",
+                            "color": {
+                              "r": 0.0,
+                              "g": 1.0,
+                              "b": 1.0,
+                              "a": 1.0
+                            }
+                          }
+                        ],
+                        "strokes": [],
+                        "strokeWeight": 1,
+                        "absoluteBoundingBox": {
+                          "x": 720,
+                          "y": 120,
+                          "width": 170,
+                          "height": 280
+                        },
+                        "constraints": {
+                          "vertical": "TOP",
+                          "horizontal": "LEFT"
+                        },
+                        "children": []
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

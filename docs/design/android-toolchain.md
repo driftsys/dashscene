@@ -1786,8 +1786,8 @@ mean. Dumps: `session/r{1,2}-<arm>/`. The three scene rows are interim:
 | `layout`     | 6.860 / 6.860, 6.860    | 3.700 / 3.682, 3.691 | 2.180 / 2.184, 2.182 |
 
 - **The step lowers every entry, and none reaches the Canvas.** At rest the
-  scenes take 1.7 to 3.2 times the Canvas's time (interim), so the GPU clause of
-  D1 is still not met.
+  scenes take 1.7 to 3.2 times the Canvas's time (interim). The verdict of
+  2026-12-23 on the GPU clause of D1 stands.
 - **The two declarations alone cost time on the scenes**: `float` is above
   `before` by 0.058, 0.253 and 0.292 ms on `surfaces`, `typography` and `layout`
   (interim), each more than its band. It is below on `RR1`, `G1` and `A6`, and
@@ -1796,7 +1796,9 @@ mean. Dumps: `session/r{1,2}-<arm>/`. The three scene rows are interim:
   rows without the declarations: by 0.75 ms on `surfaces`, 0.15 on `typography`
   and 0.10 on `layout` (interim), and by 0.21 on `G1`, which is above the band.
   That was another player. Drift does not explain those four; part of the excess
-  on `A6`, 0.22 ms, may be drift. Precision as the reason is inference.
+  on `A6`, 0.22 ms, may be drift. Precision was the supposed reason. The second
+  probe does not support it, and the excess has no explanation: the technote
+  named above, "What is inference".
 
 **The pictures.** `float` and `after-float` are equal in every pixel on all
 seven entries, so the move of the reads changes no pixel. Between `before` and
@@ -1835,10 +1837,136 @@ were compared, `float` is closer to the analytic colour; with the declarations
 the edges do not depend on how the compiler allocates temporaries; and the
 editor gate's precision check depends on them. If the ruling is wrong its cost
 is up to about 0.75 ms on `surfaces` (interim), which is inference. An arm that
-differs in the declarations alone is the first reading of the next step's probe.
+differs in the declarations alone was read later the same day, and the shader
+without them was slower on every entry
+([`../technotes/unity-painter-gpu-cost.md`](../technotes/unity-painter-gpu-cost.md),
+"What the second probe of 2026-12-24 settled"), so that cost is refuted.
 
 Not read: the lit classes, GLES, the GPU clock, the Vulkan binary, and whether
 `robustBufferAccess` is on.
+
+### The run programs, an interim reading (2026-12-25)
+
+    status  **interim**: two rounds of step 2a of story #1504, and not a take
+            of D1's six rows, so it does not rule on the criterion of epic
+            #1441. Taken 2026-12-25 on the same Pixel 5 (Android 14, Adreno
+            620, Vulkan) from one APK, its hash equal to the installed file
+            before and after every launch. Unity 6000.3.23f1, at `e4281870`,
+            plus `applied.patch` and `session.patch`, which add documents, launch
+            arguments and log lines, set
+            `PlayerSettings.strictShaderVariantMatching` and change no shader.
+            Every reading at 2340x1080 with the display rotated. The archive is
+            `docs/archive/2026-12-24-painter-run-programs/step2a-1504/session/`,
+            and each path below is relative to it; `RESULTS.md` there holds the
+            whole analysis, with what it could not explain.
+
+Step 2a computes the per-corner arithmetic in the vertex stage and draws each
+run with a program for its kind of paint and its clip state
+([`unity-csharp-host.md`](unity-csharp-host.md), "Two draw paths"). `e4281870`
+is a commit of the story's branch from before its commits are squashed.
+
+**Procedure.** `measure/android/unity-frame-cost.sh`, one launch per arm and
+round, a dwell of 25 s per entry, two interleaved rounds, the second in reverse
+order. A GPU reading is the mean of five 240-frame windows after the first. The
+spread is the difference between the rounds.
+
+**GPU frame time**, `gpuFrameTime` in milliseconds, mean of the rounds, with the
+spread. Dumps: `r{1,2}-<renderer>-<state>/`; table: `six.txt`. Step 1 is the
+second session of the section above:
+
+| scene        | state | painter       | Canvas        | painter minus Canvas | ratio | step 1 |
+| ------------ | ----- | ------------- | ------------- | -------------------: | ----: | -----: |
+| `surfaces`   | rest  | 2.698 (0.020) | 2.178 (0.004) |               +0.520 |  1.24 |  6.923 |
+| `surfaces`   | pulse | 2.654 (0.000) | 2.164 (0.004) |               +0.490 |  1.23 |        |
+| `typography` | rest  | 1.728 (0.024) | 1.622 (0.000) |               +0.106 |  1.07 |  2.988 |
+| `typography` | pulse | 1.752 (0.036) | 1.647 (0.034) |               +0.105 |  1.06 |        |
+| `layout`     | rest  | 1.648 (0.004) | 2.170 (0.000) |               -0.522 |  0.76 |  3.734 |
+| `layout`     | pulse | 1.628 (0.024) | 2.186 (0.004) |               -0.558 |  0.74 |        |
+
+- **`layout` is below the Canvas; `surfaces` and `typography` are above it.**
+  This reading does not rule on the GPU clause of D1: the verdict of 2026-12-23
+  stands until the six rows are taken again after step 2b.
+- **More than half of the gain since step 1 does not come from the runs.** With
+  a bound of 0 every run of nodes draws with the general program, and the scenes
+  already read 3.942, 2.292 and 2.337 ms. The cut by kind and clip state adds
+  1.244, 0.564 and 0.689 ms, which is 29 %, 45 % and 33 % of the gain. Step 1 is
+  from another session, and the readings with a bound of 0 are from later
+  rounds, on a warmer phone.
+- **`typography` and `layout` read 0.16 and 0.14 ms above the probe's arm** with
+  the same parts, and `surfaces` 0.425 ms below it. The cause was not looked
+  for.
+
+**One kind of paint alone**, GPU time at rest in milliseconds, mean of the
+rounds with the spread, on the documents of the section above, which cover 49 %
+of the drawable. The first three columns are of this session (`six.txt`). Step 1
+is `after-float` in the first session of that section, and the probe is its arm
+XC (`docs/archive/2026-12-24-painter-run-programs/probe2-1504/RESULTS.md`):
+
+| document                     | painter       | Canvas        | floor         | step 1 | probe |
+| ---------------------------- | ------------- | ------------- | ------------- | -----: | ----: |
+| `S1`, one solid              | 1.047 (0.006) | 1.027 (0.018) | 0.699 (0.002) |  1.445 | 1.011 |
+| `G1`, one linear gradient    | 1.240 (0.000) | 1.104 (0.004) | 0.703 (0.002) |  2.648 | 1.508 |
+| `A6`, six translucent solids | 2.996 (0.012) | 2.575 (0.002) | 0.700 (0.000) |  5.598 | 2.582 |
+
+- **A solid pixel costs more than in the probe.** `A6` reads 2.996 ms, against
+  2.582 for the probe and 2.575 for the Canvas. The cause was not looked for.
+- **A gradient pixel costs less than in the probe**, and more than in the
+  Canvas. The cause was not looked for.
+- **The step 1 and probe values come from other players**, each installed in its
+  own session. The probe also switched its arms inside one launch. Between the
+  probe's session and this one the Canvas and the floor moved by at most 0.018
+  ms, and that is the only control on the comparison.
+
+**Process CPU per presented frame.** In a transition the painter is below the
+Canvas by 0.76 ms on `surfaces`, 0.50 on `typography` and 0.65 on `layout`. At
+rest there is no firm result on any scene: the difference is inside the band on
+`surfaces` and `layout`, and on `typography` the 0.12 ms by which the painter is
+lower is as large as the range of the painter's own launches.
+
+**Draws and clip states.** `surfaces` takes 18 draws, `typography` 12 and
+`layout` 3, against 4, 11 and 1 before. On `surfaces` 84 instances are in the
+"none" state and 4 in the one-box state, on `typography` 392 and 1, and on
+`layout` 91 and 0. No instance of the three takes the loop, and no scene comes
+near the bound of 64.
+
+**The clip states' GPU cost**, at rest, two later interleaved rounds. The
+instances of one state were drawn with the loop, and the time compared with the
+shipped choice (`clip.txt`):
+
+| scene        | one box drawn with the loop | "none" drawn with the loop |
+| ------------ | --------------------------: | -------------------------: |
+| `surfaces`   |                      +0.159 |                     +0.496 |
+| `typography` |           -0.015, no result |                     +0.320 |
+| `layout`     |            no such instance |                     +0.235 |
+
+`layout` has no clip in its document, so its value is the cost of an empty loop.
+
+**The cost of a draw** was read on K400, a synthetic document of 400 instances
+whose kinds alternate, with 1 draw and with 400: 10.83 µs of CPU and 8.2 µs of
+GPU time per draw. On `surfaces` 14 more draws cost 22.1 µs of CPU each; that
+this time belongs to the draws is an inference. `draws.txt` has the readings,
+and `unity-csharp-host.md` says what was decided from them. The new cut itself
+adds at most 0.023 ms of CPU per drawn frame on the scenes.
+
+**The pictures are inside their limits**, 200 pixels per picture and 2 levels.
+Against step 1, `surfaces` differs on 23 pixels by 1 level, `typography` on 60
+by at most 2 and `layout` on 3 by 1, and 0 of 10 edges of `layout` are above
+0.015. Drawing the "none" instances with the loop gives identical pictures.
+Drawing the one-box instances with the loop, or every run of nodes with the
+general program, changes 4 pixels of `surfaces` by 1 level and nothing else
+(`pictures.txt`).
+
+**The log holds no shader compile or link error, no missing variant and no
+pipeline error** (`shader-log-search.txt`). No validation layer was on, so the
+absence of a validation message proves nothing.
+
+**The first frame after an entry loads was long in part of the session.** With
+the shipped arguments it was 35 to 44 ms on `surfaces` and `typography` in each
+launch up to 13:31 and absent in every later one, and 38 to 50 ms on K400 in
+every launch. The session does not explain it. Issue #1513 holds the question.
+
+Not covered: the one-box programs of a solid and of a stroke, which no entry
+draws, the lit classes, OpenGL ES, the GPU clock, and any other phone.
 
 ### The thread-time line, and the URP floor (2026-09-05)
 

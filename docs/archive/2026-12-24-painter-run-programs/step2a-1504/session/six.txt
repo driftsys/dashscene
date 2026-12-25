@@ -1,0 +1,173 @@
+CPU REFUSED r2-painter-rest diag K400: cpu 7.02: the layer has 1443 presented frames of 1510 composed
+CPU REFUSED r1-canvas-rest diag RR1: cpu 7.15: the layer has 1443 presented frames of 1510 composed
+CPU REFUSED r2-canvas-rest diag K400: cpu 8.40: the layer has 1435 presented frames of 1502 composed
+CPU REFUSED r2-none-rest diag S1: cpu 6.58: the layer has 1443 presented frames of 1510 composed
+CPU REFUSED r1-painter-pulse diag G1: cpu 7.05: the layer has 1443 presented frames of 1510 composed
+CPU REFUSED r1-painter-pulse diag A6: cpu 7.13: the layer has 1443 presented frames of 1510 composed
+CPU REFUSED r2-painter-pulse diag G1: cpu 7.03: the layer has 1442 presented frames of 1509 composed
+CPU REFUSED r1-canvas-pulse diag K400: cpu 8.34: the layer has 1434 presented frames of 1502 composed
+CPU REFUSED r2-canvas-pulse diag S1: cpu 7.18: the layer has 1443 presented frames of 1510 composed
+
+## gpu, ms
+scene surfaces   painter-rest   2.698 (2.708 / 2.688; spread 0.020; 2 r)
+scene surfaces   canvas-rest    2.178 (2.180 / 2.176; spread 0.004; 2 r)
+scene surfaces   none-rest      0.708 (0.710 / 0.706; spread 0.004; 2 r)
+scene surfaces   painter-pulse  2.654 (2.654 / 2.654; spread 0.000; 2 r)
+scene surfaces   canvas-pulse   2.164 (2.166 / 2.162; spread 0.004; 2 r)
+scene typography painter-rest   1.728 (1.716 / 1.740; spread 0.024; 2 r)
+scene typography canvas-rest    1.622 (1.622 / 1.622; spread 0.000; 2 r)
+scene typography none-rest      0.702 (0.702 / 0.702; spread 0.000; 2 r)
+scene typography painter-pulse  1.752 (1.734 / 1.770; spread 0.036; 2 r)
+scene typography canvas-pulse   1.647 (1.630 / 1.664; spread 0.034; 2 r)
+scene layout     painter-rest   1.648 (1.646 / 1.650; spread 0.004; 2 r)
+scene layout     canvas-rest    2.170 (2.170 / 2.170; spread 0.000; 2 r)
+scene layout     none-rest      0.703 (0.704 / 0.702; spread 0.002; 2 r)
+scene layout     painter-pulse  1.628 (1.640 / 1.616; spread 0.024; 2 r)
+scene layout     canvas-pulse   2.186 (2.188 / 2.184; spread 0.004; 2 r)
+diag S1          painter-rest   1.047 (1.050 / 1.044; spread 0.006; 2 r)
+diag S1          canvas-rest    1.027 (1.018 / 1.036; spread 0.018; 2 r)
+diag S1          none-rest      0.699 (0.700 / 0.698; spread 0.002; 2 r)
+diag S1          painter-pulse  1.049 (1.048 / 1.050; spread 0.002; 2 r)
+diag S1          canvas-pulse   1.034 (1.038 / 1.030; spread 0.008; 2 r)
+diag RR1         painter-rest   1.050 (1.046 / 1.054; spread 0.008; 2 r)
+diag RR1         canvas-rest    1.040 (1.040 / 1.040; spread 0.000; 2 r)
+diag RR1         none-rest      0.701 (0.700 / 0.702; spread 0.002; 2 r)
+diag RR1         painter-pulse  1.050 (1.050 / 1.050; spread 0.000; 2 r)
+diag RR1         canvas-pulse   1.035 (1.036 / 1.034; spread 0.002; 2 r)
+diag G1          painter-rest   1.240 (1.240 / 1.240; spread 0.000; 2 r)
+diag G1          canvas-rest    1.104 (1.106 / 1.102; spread 0.004; 2 r)
+diag G1          none-rest      0.703 (0.702 / 0.704; spread 0.002; 2 r)
+diag G1          painter-pulse  1.230 (1.220 / 1.240; spread 0.020; 2 r)
+diag G1          canvas-pulse   1.112 (1.108 / 1.116; spread 0.008; 2 r)
+diag A6          painter-rest   2.996 (3.002 / 2.990; spread 0.012; 2 r)
+diag A6          canvas-rest    2.575 (2.576 / 2.574; spread 0.002; 2 r)
+diag A6          none-rest      0.700 (0.700 / 0.700; spread 0.000; 2 r)
+diag A6          painter-pulse  3.000 (3.000 / 3.000; spread 0.000; 2 r)
+diag A6          canvas-pulse   2.577 (2.572 / 2.582; spread 0.010; 2 r)
+diag K400        painter-rest   0.789 (0.782 / 0.796; spread 0.014; 2 r)
+diag K400        canvas-rest    1.440 (1.440 / 1.440; spread 0.000; 2 r)
+diag K400        none-rest      0.702 (0.702 / 0.702; spread 0.000; 2 r)
+diag K400        painter-pulse  0.784 (0.788 / 0.780; spread 0.008; 2 r)
+diag K400        canvas-pulse   1.407 (1.410 / 1.404; spread 0.006; 2 r)
+rest  scene surfaces    painter minus canvas +0.520, ratio 1.24, band 0.020
+rest  scene typography  painter minus canvas +0.106, ratio 1.07, band 0.024
+rest  scene layout      painter minus canvas -0.522, ratio 0.76, band 0.004
+pulse scene surfaces    painter minus canvas +0.490, ratio 1.23, band 0.004
+pulse scene typography  painter minus canvas +0.105, ratio 1.06, band 0.036
+pulse scene layout      painter minus canvas -0.558, ratio 0.74, band 0.024
+
+## cpu, ms
+scene surfaces   painter-rest   7.20 (7.23 / 7.16; spread 0.07; 2 r)
+scene surfaces   canvas-rest    7.24 (7.25 / 7.23; spread 0.02; 2 r)
+scene surfaces   none-rest      6.47 (6.48 / 6.46; spread 0.02; 2 r)
+scene surfaces   painter-pulse  7.88 (7.88 / 7.89; spread 0.01; 2 r)
+scene surfaces   canvas-pulse   8.65 (8.69 / 8.61; spread 0.08; 2 r)
+scene typography painter-rest   6.92 (6.90 / 6.94; spread 0.04; 2 r)
+scene typography canvas-rest    7.04 (7.05 / 7.02; spread 0.03; 2 r)
+scene typography none-rest      6.36 (6.35 / 6.37; spread 0.02; 2 r)
+scene typography painter-pulse  7.72 (7.71 / 7.74; spread 0.03; 2 r)
+scene typography canvas-pulse   8.23 (8.23 / 8.22; spread 0.01; 2 r)
+scene layout     painter-rest   6.80 (6.78 / 6.82; spread 0.04; 2 r)
+scene layout     canvas-rest    6.79 (6.82 / 6.77; spread 0.05; 2 r)
+scene layout     none-rest      6.37 (6.38 / 6.36; spread 0.02; 2 r)
+scene layout     painter-pulse  7.26 (7.23 / 7.29; spread 0.06; 2 r)
+scene layout     canvas-pulse   7.91 (7.90 / 7.91; spread 0.01; 2 r)
+diag S1          painter-rest   6.68 (6.74 / 6.61; spread 0.13; 2 r)
+diag S1          canvas-rest    6.78 (6.81 / 6.75; spread 0.06; 2 r)
+diag S1          none-rest      6.36 (6.36; spread 0.00; 1 r)
+diag S1          painter-pulse  6.87 (6.91 / 6.82; spread 0.09; 2 r)
+diag S1          canvas-pulse   6.81 (6.81; spread 0.00; 1 r)
+diag RR1         painter-rest   6.76 (6.78 / 6.73; spread 0.05; 2 r)
+diag RR1         canvas-rest    6.77 (6.77; spread 0.00; 1 r)
+diag RR1         none-rest      6.33 (6.32 / 6.35; spread 0.03; 2 r)
+diag RR1         painter-pulse  6.87 (6.91 / 6.82; spread 0.09; 2 r)
+diag RR1         canvas-pulse   6.83 (6.83 / 6.83; spread 0.00; 2 r)
+diag G1          painter-rest   6.76 (6.78 / 6.73; spread 0.05; 2 r)
+diag G1          canvas-rest    6.78 (6.82 / 6.73; spread 0.09; 2 r)
+diag G1          none-rest      6.31 (6.28 / 6.35; spread 0.07; 2 r)
+diag G1          painter-pulse  -
+diag G1          canvas-pulse   6.85 (6.87 / 6.83; spread 0.04; 2 r)
+diag A6          painter-rest   6.73 (6.74 / 6.72; spread 0.02; 2 r)
+diag A6          canvas-rest    6.84 (6.86 / 6.82; spread 0.04; 2 r)
+diag A6          none-rest      6.34 (6.33 / 6.35; spread 0.02; 2 r)
+diag A6          painter-pulse  6.81 (6.81; spread 0.00; 1 r)
+diag A6          canvas-pulse   6.89 (6.88 / 6.91; spread 0.03; 2 r)
+diag K400        painter-rest   6.76 (6.76; spread 0.00; 1 r)
+diag K400        canvas-rest    8.09 (8.09; spread 0.00; 1 r)
+diag K400        none-rest      6.36 (6.35 / 6.37; spread 0.02; 2 r)
+diag K400        painter-pulse  6.81 (6.91 / 6.72; spread 0.19; 2 r)
+diag K400        canvas-pulse   8.02 (8.02; spread 0.00; 1 r)
+rest  scene surfaces    painter minus canvas -0.04, ratio 0.99, band 0.07 INSIDE THE BAND, no result
+rest  scene typography  painter minus canvas -0.12, ratio 0.98, band 0.04
+rest  scene layout      painter minus canvas +0.01, ratio 1.00, band 0.05 INSIDE THE BAND, no result
+pulse scene surfaces    painter minus canvas -0.76, ratio 0.91, band 0.08
+pulse scene typography  painter minus canvas -0.50, ratio 0.94, band 0.03
+pulse scene layout      painter minus canvas -0.65, ratio 0.92, band 0.06
+
+## first window, dropped frames of the whole entry (compositor)
+painter-pulse scene surfaces    r1 dropped 0; load frame 259.15 ms, longest after it 40.75 ms at 1, above 20 ms: 0:259.1 1:40.7 2:23.5; renderer painter
+painter-pulse scene surfaces    r2 dropped 0; load frame 262.49 ms, longest after it 40.52 ms at 1, above 20 ms: 0:262.5 1:40.5 2:35.3 169:20.3; renderer painter
+painter-pulse scene typography  r1 dropped 0; load frame 32.07 ms, longest after it 38.05 ms at 1, above 20 ms: 0:32.1 1:38.0 60:21.4; renderer painter
+painter-pulse scene typography  r2 dropped 0; load frame 35.45 ms, longest after it 35.92 ms at 1, above 20 ms: 0:35.4 1:35.9 11:20.2; renderer painter
+painter-pulse scene layout      r1 dropped 0; load frame 29.10 ms, longest after it 18.67 ms at 56, above 20 ms: 0:29.1; renderer painter
+painter-pulse scene layout      r2 dropped 0; load frame 17.98 ms, longest after it 18.09 ms at 2, above 20 ms: none; renderer painter
+painter-pulse diag S1           r1 dropped 0; load frame 16.05 ms, longest after it 18.10 ms at 101, above 20 ms: none; renderer painter
+painter-pulse diag S1           r2 dropped 0; load frame 15.87 ms, longest after it 18.49 ms at 3, above 20 ms: none; renderer painter
+painter-pulse diag RR1          r1 dropped 0; load frame 15.63 ms, longest after it 18.44 ms at 85, above 20 ms: none; renderer painter
+painter-pulse diag RR1          r2 dropped 0; load frame 16.72 ms, longest after it 18.38 ms at 81, above 20 ms: none; renderer painter
+painter-pulse diag G1           r1 dropped 0; load frame 16.38 ms, longest after it 17.63 ms at 201, above 20 ms: none; renderer painter
+painter-pulse diag G1           r2 dropped 0; load frame 17.08 ms, longest after it 19.49 ms at 93, above 20 ms: none; renderer painter
+painter-pulse diag A6           r1 dropped 0; load frame 16.68 ms, longest after it 18.94 ms at 15, above 20 ms: none; renderer painter
+painter-pulse diag A6           r2 dropped 0; load frame 17.09 ms, longest after it 17.79 ms at 199, above 20 ms: none; renderer painter
+painter-pulse diag K400         r1 dropped 0; load frame 16.46 ms, longest after it 44.69 ms at 1, above 20 ms: 1:44.7; renderer painter
+painter-pulse diag K400         r2 dropped 0; load frame 16.19 ms, longest after it 42.89 ms at 1, above 20 ms: 1:42.9; renderer painter
+canvas-pulse  scene surfaces    r1 dropped 0; load frame 166.89 ms, longest after it 29.38 ms at 2, above 20 ms: 0:166.9 1:27.3 2:29.4 63:20.1; renderer canvas
+canvas-pulse  scene surfaces    r2 dropped 0; load frame 165.99 ms, longest after it 21.56 ms at 1, above 20 ms: 0:166.0 1:21.6 58:20.5; renderer canvas
+canvas-pulse  scene typography  r1 dropped 0; load frame 73.18 ms, longest after it 18.97 ms at 7, above 20 ms: 0:73.2; renderer canvas
+canvas-pulse  scene typography  r2 dropped 0; load frame 73.87 ms, longest after it 18.02 ms at 11, above 20 ms: 0:73.9; renderer canvas
+canvas-pulse  scene layout      r1 dropped 0; load frame 22.73 ms, longest after it 18.15 ms at 85, above 20 ms: 0:22.7; renderer canvas
+canvas-pulse  scene layout      r2 dropped 0; load frame 21.51 ms, longest after it 17.99 ms at 183, above 20 ms: 0:21.5; renderer canvas
+canvas-pulse  diag S1           r1 dropped 0; load frame 16.19 ms, longest after it 17.92 ms at 1, above 20 ms: none; renderer canvas
+canvas-pulse  diag S1           r2 dropped 0; load frame 16.44 ms, longest after it 18.63 ms at 65, above 20 ms: none; renderer canvas
+canvas-pulse  diag RR1          r1 dropped 0; load frame 15.50 ms, longest after it 18.70 ms at 1, above 20 ms: none; renderer canvas
+canvas-pulse  diag RR1          r2 dropped 0; load frame 17.88 ms, longest after it 18.56 ms at 78, above 20 ms: none; renderer canvas
+canvas-pulse  diag G1           r1 dropped 0; load frame 24.23 ms, longest after it 18.04 ms at 26, above 20 ms: 0:24.2; renderer canvas
+canvas-pulse  diag G1           r2 dropped 0; load frame 22.91 ms, longest after it 17.63 ms at 121, above 20 ms: 0:22.9; renderer canvas
+canvas-pulse  diag A6           r1 dropped 0; load frame 17.82 ms, longest after it 19.24 ms at 4, above 20 ms: none; renderer canvas
+canvas-pulse  diag A6           r2 dropped 0; load frame 17.36 ms, longest after it 17.91 ms at 2, above 20 ms: none; renderer canvas
+canvas-pulse  diag K400         r1 dropped 0; load frame 154.54 ms, longest after it 18.48 ms at 3, above 20 ms: 0:154.5; renderer canvas
+canvas-pulse  diag K400         r2 dropped 0; load frame 157.71 ms, longest after it 18.64 ms at 111, above 20 ms: 0:157.7; renderer canvas
+
+## runs
+scene surfaces ['18'] runs 18, materials 6, bound crossed no; instances none 84 onebox 4 loop 0; runs none 16 onebox 2 loop 0; programs general 0 solid 5 gradient 6 stroke 5 text 2; disagreeing 0; edge 1
+scene surfaces ['18'] runs 18, materials 6, bound crossed no; instances none 84 onebox 4 loop 0; runs none 16 onebox 2 loop 0; programs general 0 solid 5 gradient 6 stroke 5 text 2; disagreeing 0; edge 1
+scene surfaces ['18'] runs 18, materials 6, bound crossed no; instances none 84 onebox 4 loop 0; runs none 16 onebox 2 loop 0; programs general 0 solid 5 gradient 6 stroke 5 text 2; edge 1
+scene surfaces ['18'] runs 18, materials 6, bound crossed no; instances none 84 onebox 4 loop 0; runs none 16 onebox 2 loop 0; programs general 0 solid 5 gradient 6 stroke 5 text 2; edge 1
+scene typography ['12'] runs 12, materials 5, bound crossed no; instances none 392 onebox 1 loop 0; runs none 11 onebox 1 loop 0; programs general 0 solid 5 gradient 0 stroke 0 text 7; disagreeing 0; edge 1
+scene typography ['12'] runs 12, materials 5, bound crossed no; instances none 392 onebox 1 loop 0; runs none 11 onebox 1 loop 0; programs general 0 solid 5 gradient 0 stroke 0 text 7; disagreeing 0; edge 1
+scene typography ['12'] runs 12, materials 5, bound crossed no; instances none 392 onebox 1 loop 0; runs none 11 onebox 1 loop 0; programs general 0 solid 5 gradient 0 stroke 0 text 7; edge 1
+scene typography ['12'] runs 12, materials 5, bound crossed no; instances none 394 onebox 1 loop 0; runs none 11 onebox 1 loop 0; programs general 0 solid 5 gradient 0 stroke 0 text 7; edge 1
+scene layout ['3'] runs 3, materials 2, bound crossed no; instances none 91 onebox 0 loop 0; runs none 3 onebox 0 loop 0; programs general 0 solid 2 gradient 0 stroke 1 text 0; disagreeing 0; edge 1
+scene layout ['3'] runs 3, materials 2, bound crossed no; instances none 91 onebox 0 loop 0; runs none 3 onebox 0 loop 0; programs general 0 solid 2 gradient 0 stroke 1 text 0; disagreeing 0; edge 1
+scene layout ['1', '3'] runs 1, materials 1, bound crossed no; instances none 88 onebox 0 loop 0; runs none 1 onebox 0 loop 0; programs general 0 solid 1 gradient 0 stroke 0 text 0; edge 1
+scene layout ['1', '3'] runs 1, materials 1, bound crossed no; instances none 88 onebox 0 loop 0; runs none 1 onebox 0 loop 0; programs general 0 solid 1 gradient 0 stroke 0 text 0; edge 1
+diag S1 ['1'] runs 1, materials 1, bound crossed no; instances none 1 onebox 0 loop 0; runs none 1 onebox 0 loop 0; programs general 0 solid 1 gradient 0 stroke 0 text 0; disagreeing 0; edge 1
+diag S1 ['1'] runs 1, materials 1, bound crossed no; instances none 1 onebox 0 loop 0; runs none 1 onebox 0 loop 0; programs general 0 solid 1 gradient 0 stroke 0 text 0; disagreeing 0; edge 1
+diag S1 ['1'] runs 1, materials 1, bound crossed no; instances none 1 onebox 0 loop 0; runs none 1 onebox 0 loop 0; programs general 0 solid 1 gradient 0 stroke 0 text 0; disagreeing 0; edge 1
+diag S1 ['1'] runs 1, materials 1, bound crossed no; instances none 1 onebox 0 loop 0; runs none 1 onebox 0 loop 0; programs general 0 solid 1 gradient 0 stroke 0 text 0; disagreeing 0; edge 1
+diag RR1 ['1'] runs 1, materials 1, bound crossed no; instances none 1 onebox 0 loop 0; runs none 1 onebox 0 loop 0; programs general 0 solid 1 gradient 0 stroke 0 text 0; disagreeing 0; edge 1
+diag RR1 ['1'] runs 1, materials 1, bound crossed no; instances none 1 onebox 0 loop 0; runs none 1 onebox 0 loop 0; programs general 0 solid 1 gradient 0 stroke 0 text 0; disagreeing 0; edge 1
+diag RR1 ['1'] runs 1, materials 1, bound crossed no; instances none 1 onebox 0 loop 0; runs none 1 onebox 0 loop 0; programs general 0 solid 1 gradient 0 stroke 0 text 0; disagreeing 0; edge 1
+diag RR1 ['1'] runs 1, materials 1, bound crossed no; instances none 1 onebox 0 loop 0; runs none 1 onebox 0 loop 0; programs general 0 solid 1 gradient 0 stroke 0 text 0; disagreeing 0; edge 1
+diag G1 ['1'] runs 1, materials 1, bound crossed no; instances none 1 onebox 0 loop 0; runs none 1 onebox 0 loop 0; programs general 0 solid 0 gradient 1 stroke 0 text 0; disagreeing 0; edge 1
+diag G1 ['1'] runs 1, materials 1, bound crossed no; instances none 1 onebox 0 loop 0; runs none 1 onebox 0 loop 0; programs general 0 solid 0 gradient 1 stroke 0 text 0; disagreeing 0; edge 1
+diag G1 ['1'] runs 1, materials 1, bound crossed no; instances none 1 onebox 0 loop 0; runs none 1 onebox 0 loop 0; programs general 0 solid 0 gradient 1 stroke 0 text 0; disagreeing 0; edge 1
+diag G1 ['1'] runs 1, materials 1, bound crossed no; instances none 1 onebox 0 loop 0; runs none 1 onebox 0 loop 0; programs general 0 solid 0 gradient 1 stroke 0 text 0; disagreeing 0; edge 1
+diag A6 ['1'] runs 1, materials 1, bound crossed no; instances none 6 onebox 0 loop 0; runs none 1 onebox 0 loop 0; programs general 0 solid 1 gradient 0 stroke 0 text 0; disagreeing 0; edge 1
+diag A6 ['1'] runs 1, materials 1, bound crossed no; instances none 6 onebox 0 loop 0; runs none 1 onebox 0 loop 0; programs general 0 solid 1 gradient 0 stroke 0 text 0; disagreeing 0; edge 1
+diag A6 ['1'] runs 1, materials 1, bound crossed no; instances none 6 onebox 0 loop 0; runs none 1 onebox 0 loop 0; programs general 0 solid 1 gradient 0 stroke 0 text 0; disagreeing 0; edge 1
+diag A6 ['1'] runs 1, materials 1, bound crossed no; instances none 6 onebox 0 loop 0; runs none 1 onebox 0 loop 0; programs general 0 solid 1 gradient 0 stroke 0 text 0; disagreeing 0; edge 1
+diag K400 ['1'] runs 1, materials 1, bound crossed yes; instances none 400 onebox 0 loop 0; runs none 1 onebox 0 loop 0; programs general 1 solid 0 gradient 0 stroke 0 text 0; disagreeing 0; edge 1
+diag K400 ['1'] runs 1, materials 1, bound crossed yes; instances none 400 onebox 0 loop 0; runs none 1 onebox 0 loop 0; programs general 1 solid 0 gradient 0 stroke 0 text 0; disagreeing 0; edge 1
+diag K400 ['1'] runs 1, materials 1, bound crossed yes; instances none 400 onebox 0 loop 0; runs none 1 onebox 0 loop 0; programs general 1 solid 0 gradient 0 stroke 0 text 0; disagreeing 0; edge 1
+diag K400 ['1'] runs 1, materials 1, bound crossed yes; instances none 400 onebox 0 loop 0; runs none 1 onebox 0 loop 0; programs general 1 solid 0 gradient 0 stroke 0 text 0; disagreeing 0; edge 1

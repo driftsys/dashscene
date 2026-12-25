@@ -1,0 +1,20 @@
+12:53:37 cost r1-painter-rest start: -renderer painter -pulse 0; hash ok; battery 27.5 C, Thermal Status: 0, cores 0-7, governor schedutil
+12:57:10 cost r1-painter-rest end: exit 0; hash ok; battery 27.9 C, Thermal Status: 0, cores 0-7, governor schedutil
+12:57:14 cost r1-painter-pulse start: -renderer painter -pulse 0.5; hash ok; battery 27.9 C, Thermal Status: 0, cores 0-7, governor schedutil
+13:00:47 cost r1-painter-pulse end: exit 0; hash ok; battery 28.1 C, Thermal Status: 0, cores 0-7, governor schedutil
+13:00:51 cost r1-canvas-rest start: -renderer canvas -pulse 0; hash ok; battery 28.1 C, Thermal Status: 0, cores 0-7, governor schedutil
+13:04:24 cost r1-canvas-rest end: exit 0; hash ok; battery 27.8 C, Thermal Status: 0, cores 0-7, governor schedutil
+13:04:28 cost r1-canvas-pulse start: -renderer canvas -pulse 0.5; hash ok; battery 27.8 C, Thermal Status: 0, cores 0-7, governor schedutil
+13:08:01 cost r1-canvas-pulse end: exit 0; hash ok; battery 27.9 C, Thermal Status: 0, cores 0-7, governor schedutil
+13:08:05 cost r1-none-rest start: -renderer none -pulse 0; hash ok; battery 27.9 C, Thermal Status: 0, cores 0-7, governor schedutil
+13:11:38 cost r1-none-rest end: exit 0; hash ok; battery 27.9 C, Thermal Status: 0, cores 0-7, governor schedutil
+13:11:42 cost r2-none-rest start: -renderer none -pulse 0; hash ok; battery 27.9 C, Thermal Status: 0, cores 0-7, governor schedutil
+13:15:14 cost r2-none-rest end: exit 0; hash ok; battery 27.9 C, Thermal Status: 0, cores 0-7, governor schedutil
+13:15:18 cost r2-canvas-pulse start: -renderer canvas -pulse 0.5; hash ok; battery 27.9 C, Thermal Status: 0, cores 0-7, governor schedutil
+13:18:51 cost r2-canvas-pulse end: exit 0; hash ok; battery 28.0 C, Thermal Status: 0, cores 0-7, governor schedutil
+13:18:55 cost r2-canvas-rest start: -renderer canvas -pulse 0; hash ok; battery 28.0 C, Thermal Status: 0, cores 0-7, governor schedutil
+13:22:28 cost r2-canvas-rest end: exit 0; hash ok; battery 28.2 C, Thermal Status: 0, cores 0-7, governor schedutil
+13:22:32 cost r2-painter-pulse start: -renderer painter -pulse 0.5; hash ok; battery 28.2 C, Thermal Status: 0, cores 0-7, governor schedutil
+13:26:05 cost r2-painter-pulse end: exit 0; hash ok; battery 28.3 C, Thermal Status: 0, cores 0-7, governor schedutil
+13:26:09 cost r2-painter-rest start: -renderer painter -pulse 0; hash ok; battery 28.3 C, Thermal Status: 0, cores 0-7, governor schedutil
+13:29:42 cost r2-painter-rest end: exit 0; hash ok; battery 28.2 C, Thermal Status: 0, cores 0-7, governor schedutil

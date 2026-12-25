@@ -1,0 +1,4 @@
+SCRATCH-RUNS class=UnlitOverlay doc=Loop runs=9 instances=42 none=0 loop=42 name-a-clip=18 : Solid/Loopx25 Gradient/Loopx4 Solid/Loopx1 Stroke/Loopx1 Solid/Loopx1 Stroke/Loopx1 Solid/Loopx1 Stroke/Loopx1 Solid/Loopx7
+SCRATCH-RUNS class=LitCutout doc=Loop runs=0 instances=42 none=0 loop=0 name-a-clip=0 :
+SCRATCH-RUNS class=UnlitOverlay doc=Loop runs=9 instances=42 none=0 loop=42 name-a-clip=18 : Solid/Loopx25 Gradient/Loopx4 Solid/Loopx1 Stroke/Loopx1 Solid/Loopx1 Stroke/Loopx1 Solid/Loopx1 Stroke/Loopx1 Solid/Loopx7
+SCRATCH-RUNS class=UnlitOverlay doc=Loop runs=5 instances=27 none=0 loop=27 name-a-clip=20 : Solid/Loopx8 atlas0/General/Loopx12 Solid/Loopx4 atlas1/General/Loopx2 Solid/Loopx1

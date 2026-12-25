@@ -1,0 +1,35 @@
+## drop one nointerpolation exit 100 ['package-gate::fragment_reads the_varyings_carry_what_the_vertex_stage_computes']
+    unity/package-gate/tests/fragment_reads.rs:353:5 | assertion `left == right` failed: unity/com.driftsys.dashscene/Runtime/Shaders/DashsceneInstance.hlsl's ordered `DsVaryings` does not declare exactly the two interpolated and the four flat values the fragment stage needs.
+## write one member from another exit 100 ['package-gate::fragment_reads the_varyings_carry_what_the_vertex_stage_computes']
+    unity/package-gate/tests/fragment_reads.rs:366:5 | assertion `left == right` failed: unity/com.driftsys.dashscene/Runtime/Shaders/DashsceneInstance.hlsl's DsVertex does not compute each value that crosses from its own source.
+## call clamp_radii in DsShadeOrdered exit 100 ['package-gate::fragment_reads the_ordered_fragment_stage_only_evaluates']
+    unity/package-gate/tests/fragment_reads.rs:454:13 | assertion `left == right` failed: unity/com.driftsys.dashscene/Runtime/Shaders/DashsceneInstance.hlsl's `float4 DsShadeOrdered(DsVaryings input)` calls `clamp_radii` other than 0 time(s): a value that is constant or linear over the quad is computed for every p
+## call rounded_box_sdf in DsShadeOrdered exit 100 ['package-gate::fragment_reads the_ordered_fragment_stage_only_evaluates']
+    unity/package-gate/tests/fragment_reads.rs:454:13 | assertion `left == right` failed: unity/com.driftsys.dashscene/Runtime/Shaders/DashsceneInstance.hlsl's `float4 DsShadeOrdered(DsVaryings input)` calls `rounded_box_sdf` other than 0 time(s): a value that is constant or linear over the quad is computed for eve
+## ninth TEXCOORD exit 100 ['package-gate::fragment_reads the_varyings_carry_what_the_vertex_stage_computes']
+    unity/package-gate/tests/fragment_reads.rs:348:5 | unity/com.driftsys.dashscene/Runtime/Shaders/DashsceneInstance.hlsl's ordered `DsVaryings` has 9 locations, more than 8.
+## swap stroke limits in DsVertex exit 100 ['package-gate::fragment_reads the_varyings_carry_what_the_vertex_stage_computes', 'package-gate::sdf_hlsl_is_generated the_heap_row_widths_agree_across_the_three_places_that_state_them']
+    unity/package-gate/tests/fragment_reads.rs:366:5 | assertion `left == right` failed: unity/com.driftsys.dashscene/Runtime/Shaders/DashsceneInstance.hlsl's DsVertex does not compute each value that crosses from its own source.
+    unity/package-gate/tests/sdf_hlsl_is_generated.rs:410:9 | the ordered path does not contain `if (paint.x == DS_KIND_STROKE) { box.zw = stroke_band(rows.row1.x, rows.row1.y) / width; }`: it does not take the stroke's colour from the first row and its width and alignment from the second.
+## remove divisor guard exit 100 ['package-gate::fragment_reads an_edge_width_of_zero_or_less_is_a_hard_edge_on_the_ordered_path', 'package-gate::fragment_reads the_varyings_carry_what_the_vertex_stage_computes']
+    unity/package-gate/tests/fragment_reads.rs:572:5 | assertion failed: ordered.starts_with("float width = _DsGlobals.x > 0.0 ? _DsGlobals.x : 1.0; ")
+    unity/package-gate/tests/fragment_reads.rs:366:5 | assertion `left == right` failed: unity/com.driftsys.dashscene/Runtime/Shaders/DashsceneInstance.hlsl's DsVertex does not compute each value that crosses from its own source.
+## remove ramp guard exit 100 ['package-gate::fragment_reads an_edge_width_of_zero_or_less_is_a_hard_edge_on_the_ordered_path']
+    unity/package-gate/tests/fragment_reads.rs:561:5 | assertion `left == right` failed: unity/com.driftsys.dashscene/Runtime/Shaders/DashsceneInstance.hlsl's DsScaledDistance does not give the ramps the distance whose coverage is that of a zero edge width.
+## fill bypasses the ramp guard exit 100 ['package-gate::fragment_reads an_edge_width_of_zero_or_less_is_a_hard_edge_on_the_ordered_path', 'package-gate::fragment_reads the_ordered_fragment_stage_only_evaluates']
+    unity/package-gate/tests/fragment_reads.rs:583:5 | assertion `left == right` failed
+    unity/package-gate/tests/fragment_reads.rs:507:5 | assertion `left == right` failed: unity/com.driftsys.dashscene/Runtime/Shaders/DashsceneInstance.hlsl's DsShadeOrdered does not shade each kind from its own values.
+## unresolved glyph keeps its alpha exit 100 ['package-gate::fragment_reads the_varyings_carry_what_the_vertex_stage_computes']
+    unity/package-gate/tests/fragment_reads.rs:366:5 | assertion `left == right` failed: unity/com.driftsys.dashscene/Runtime/Shaders/DashsceneInstance.hlsl's DsVertex does not compute each value that crosses from its own source.
+## remove the angular snap exit 100 ['package-gate::fragment_reads the_ordered_fragment_stage_only_evaluates']
+    unity/package-gate/tests/fragment_reads.rs:532:5 | assertion `left == right` failed: unity/com.driftsys.dashscene/Runtime/Shaders/DashsceneInstance.hlsl's DsGradientT does not evaluate each parameterization's own part.
+## snap is zero exit 100 ['package-gate::fragment_reads the_ordered_fragment_stage_only_evaluates']
+    unity/package-gate/tests/fragment_reads.rs:544:5 | unity/com.driftsys.dashscene/Runtime/Shaders/DashsceneInstance.hlsl does not hold a point on the angular ramp's line within 0.00001.
+## DS_ORDERED always 0 exit 100 ['package-gate::fragment_reads the_ordered_macro_follows_the_procedural_keyword']
+    unity/package-gate/tests/fragment_reads.rs:186:5 | unity/com.driftsys.dashscene/Runtime/Shaders/DashsceneInstance.hlsl does not define `DS_ORDERED` from `DASHSCENE_PROCEDURAL` alone.
+## stroke word 1 swapped in DsVertex exit 100 ['package-gate::fragment_reads the_varyings_carry_what_the_vertex_stage_computes', 'package-gate::sdf_hlsl_is_generated the_heap_row_widths_agree_across_the_three_places_that_state_them']
+    unity/package-gate/tests/fragment_reads.rs:366:5 | assertion `left == right` failed: unity/com.driftsys.dashscene/Runtime/Shaders/DashsceneInstance.hlsl's DsVertex does not compute each value that crosses from its own source.
+    unity/package-gate/tests/sdf_hlsl_is_generated.rs:410:9 | the ordered path does not contain `if (paint.x == DS_KIND_STROKE) { box.zw = stroke_band(rows.row1.x, rows.row1.y) / width; }`: it does not take the stroke's colour from the first row and its width and alignment from the second.
+## map drops the half texel exit 0 []
+## map drops the half texel exit 100 ['package-gate::fragment_reads both_paths_map_a_glyph_with_the_same_two_functions']
+    unity/package-gate/tests/fragment_reads.rs:608:5 | assertion `left == right` failed

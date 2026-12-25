@@ -1,0 +1,11 @@
+SCRATCH-RUNS class=UnlitOverlay doc=Loop runs=9 instances=42 none=0 loop=42 name-a-clip=18 : Solid/Loopx25 Gradient/Loopx4 Solid/Loopx1 Stroke/Loopx1 Solid/Loopx1 Stroke/Loopx1 Solid/Loopx1 Stroke/Loopx1 Solid/Loopx7
+SCRATCH-RUNS class=LitCutout doc=Loop runs=0 instances=42 none=0 loop=0 name-a-clip=0 :
+SCRATCH-RUNS class=UnlitOverlay doc=Loop runs=9 instances=42 none=0 loop=42 name-a-clip=18 : Solid/Loopx25 Gradient/Loopx4 Solid/Loopx1 Stroke/Loopx1 Solid/Loopx1 Stroke/Loopx1 Solid/Loopx1 Stroke/Loopx1 Solid/Loopx7
+SCRATCH-RUNS class=UnlitOverlay doc=Loop runs=5 instances=27 none=0 loop=27 name-a-clip=20 : Solid/Loopx8 atlas0/General/Loopx12 Solid/Loopx4 atlas1/General/Loopx2 Solid/Loopx1
+SCRATCH-RUNS class=UnlitOverlay doc=Loop runs=18 instances=58 none=0 loop=58 name-a-clip=4 : Gradient/Loopx2 Stroke/Loopx1 atlas1/General/Loopx9 atlas0/General/Loopx20 Solid/Loopx1 Stroke/Loopx1 Gradient/Loopx1 Stroke/Loopx1 Gradient/Loopx1 Stroke/Loopx1 Gradient/Loopx2 Solid/Loopx5 Gradient/Loopx3 Solid/Loopx1 Gradient/Loopx1 Solid/Loopx5 Stroke/Loopx1 Solid/Loopx2
+SCRATCH-RUNS class=UnlitOverlay doc=Loop runs=11 instances=393 none=0 loop=393 name-a-clip=57 : Solid/Loopx10 atlas1/General/Loopx9 atlas0/General/Loopx59 Solid/Loopx1 atlas2/General/Loopx30 Solid/Loopx5 atlas1/General/Loopx5 atlas0/General/Loopx215 Solid/Loopx1 atlas0/General/Loopx57 Solid/Loopx1
+SCRATCH-RUNS class=UnlitOverlay doc=None runs=3 instances=93 none=0 loop=93 name-a-clip=0 : Solid/Loopx89 Stroke/Loopx1 Solid/Loopx3
+SCRATCH-RUNS class=UnlitOverlay doc=Loop runs=9 instances=42 none=0 loop=42 name-a-clip=18 : Solid/Loopx25 Gradient/Loopx4 Solid/Loopx1 Stroke/Loopx1 Solid/Loopx1 Stroke/Loopx1 Solid/Loopx1 Stroke/Loopx1 Solid/Loopx7
+SCRATCH-RUNS class=UnlitOverlay doc=Loop runs=1 instances=4 none=0 loop=4 name-a-clip=0 : Solid/Loopx4
+SCRATCH-RUNS class=UnlitOverlay doc=None runs=1 instances=3 none=0 loop=3 name-a-clip=0 : Solid/Loopx3
+SCRATCH-RUNS class=UnlitOverlay doc=Loop runs=2 instances=22 none=0 loop=22 name-a-clip=18 : Solid/Loopx9 atlas0/General/Loopx13

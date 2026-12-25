@@ -1,0 +1,259 @@
+== first-canvas/logcat.log: player pid 26156, 395 lines; control: 8 entry lines
+   whole log, Vulkan validation names (VUID, VK_LAYER): 0
+      8 E qdgralloc: GetGpuResourceSizeAndDimensions Graphics metadata init failed
+      8 E qdgralloc: GetGpuPixelFormat: No map for format: 0x_
+      8 E AHardwareBuffer: GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -1), handle=0x_
+      8 E AdrenoUtils: <validate_memory_layout_input_parmas:N>: Unknown Format 0
+      8 E AdrenoUtils: <adreno_init_memory_layout:N>: Memory Layout input parameter validation failed!
+      4 E GraphicBufferAllocator: Failed to allocate (4 x 4) layerCount 1 format 59 usage b00: 1
+      4 E GraphicBufferAllocator: Failed to allocate (4 x 4) layerCount 1 format 56 usage b00: 1
+      4 E Gralloc4: isSupported(1, 1, 59, 1, ...) failed with 1
+      4 E Gralloc4: isSupported(1, 1, 56, 1, ...) failed with 1
+      2 I AdrenoVK-0: Shader Compiler Version : EV031.31.04.01
+      1 V GraphicsEnvironment: Updatable production driver is not supported on the device.
+      1 E hscene.showcase: Not starting debugger since process cannot load the jdwp agent.
+== first-painter/logcat.log: player pid 25862, 983 lines; control: 8 entry lines
+   whole log, Vulkan validation names (VUID, VK_LAYER): 0
+     36 E Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+     36 E Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+     36 E Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:NoteInterval()
+     36 E Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:LogSessionRuns(String, Boolean)
+     36 E Unity   : Driftsys.Dashscene.BrgPainter:SessionRuns(Boolean)
+     36 E Unity   : Driftsys.Dashscene.BrgPainter:OrderedRunAgreement(UInt32)
+     36 E Unity   : Driftsys.Dashscene.BrgPainter:Declares(Material, String, LocalKeyword&)
+     36 E Unity   : Driftsys.Dashscene.BrgPainter:CarriesKeywordsOf(Material, UInt32, DrawPath, OrderedProgram, OrderedClip)
+     36 E Unity   : 
+      9 E Unity   : Local keyword DS_ONLY_STROKE doesn't exist in the shader.
+      9 E Unity   : Local keyword DS_ONLY_SOLID doesn't exist in the shader.
+      9 E Unity   : Local keyword DS_ONLY_GRADIENT doesn't exist in the shader.
+      9 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+      8 E qdgralloc: GetGpuResourceSizeAndDimensions Graphics metadata init failed
+      8 E qdgralloc: GetGpuPixelFormat: No map for format: 0x_
+      8 E AHardwareBuffer: GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -1), handle=0x_
+      8 E AdrenoUtils: <validate_memory_layout_input_parmas:N>: Unknown Format 0
+      8 E AdrenoUtils: <adreno_init_memory_layout:N>: Memory Layout input parameter validation failed!
+      4 E GraphicBufferAllocator: Failed to allocate (4 x 4) layerCount 1 format 59 usage b00: 1
+      4 E GraphicBufferAllocator: Failed to allocate (4 x 4) layerCount 1 format 56 usage b00: 1
+      4 E Gralloc4: isSupported(1, 1, 59, 1, ...) failed with 1
+      4 E Gralloc4: isSupported(1, 1, 56, 1, ...) failed with 1
+      2 I AdrenoVK-0: Shader Compiler Version : EV031.31.04.01
+      1 V GraphicsEnvironment: Updatable production driver is not supported on the device.
+      1 I Unity   : [session] runs keywords — scene typography: runs 12, materials 5, bound crossed no; instances none 392 onebox 1 loop 0; runs none 11 onebox 1 loop 0; programs general 0 solid 5 gradient 0 stroke 0 text 7; disagreeing 0
+      1 I Unity   : [session] runs keywords — scene surfaces: runs 18, materials 6, bound crossed no; instances none 84 onebox 4 loop 0; runs none 16 onebox 2 loop 0; programs general 0 solid 5 gradient 6 stroke 5 text 2; disagreeing 0; e
+      1 I Unity   : [session] runs keywords — scene layout: runs 3, materials 2, bound crossed no; instances none 91 onebox 0 loop 0; runs none 3 onebox 0 loop 0; programs general 0 solid 2 gradient 0 stroke 1 text 0; disagreeing 0; edge 
+      1 I Unity   : [session] runs keywords — diag S1: runs 1, materials 1, bound crossed no; instances none 1 onebox 0 loop 0; runs none 1 onebox 0 loop 0; programs general 0 solid 1 gradient 0 stroke 0 text 0; disagreeing 0; edge 1; mos
+      1 I Unity   : [session] runs keywords — diag RR1: runs 1, materials 1, bound crossed no; instances none 1 onebox 0 loop 0; runs none 1 onebox 0 loop 0; programs general 0 solid 1 gradient 0 stroke 0 text 0; disagreeing 0; edge 1; mo
+      1 I Unity   : [session] runs keywords — diag K400: runs 1, materials 1, bound crossed yes; instances none 400 onebox 0 loop 0; runs none 1 onebox 0 loop 0; programs general 1 solid 0 gradient 0 stroke 0 text 0; disagreeing 0; edge 1
+      1 I Unity   : [session] runs keywords — diag G1: runs 1, materials 1, bound crossed no; instances none 1 onebox 0 loop 0; runs none 1 onebox 0 loop 0; programs general 0 solid 0 gradient 1 stroke 0 text 0; disagreeing 0; edge 1; mos
+      1 I Unity   : [session] runs keywords — diag A6: runs 1, materials 1, bound crossed no; instances none 6 onebox 0 loop 0; runs none 1 onebox 0 loop 0; programs general 0 solid 1 gradient 0 stroke 0 text 0; disagreeing 0; edge 1; mos
+      1 E hscene.showcase: Not starting debugger since process cannot load the jdwp agent.
+== shots/bound0/logcat.log: player pid 27849, 841 lines; control: 8 entry lines
+   whole log, Vulkan validation names (VUID, VK_LAYER): 0
+     32 E Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+     32 E Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+     32 E Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:NoteInterval()
+     32 E Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:LogSessionRuns(String, Boolean)
+     32 E Unity   : Driftsys.Dashscene.BrgPainter:SessionRuns(Boolean)
+     32 E Unity   : Driftsys.Dashscene.BrgPainter:OrderedRunAgreement(UInt32)
+     32 E Unity   : Driftsys.Dashscene.BrgPainter:Declares(Material, String, LocalKeyword&)
+     32 E Unity   : Driftsys.Dashscene.BrgPainter:CarriesKeywordsOf(Material, UInt32, DrawPath, OrderedProgram, OrderedClip)
+     32 E Unity   : 
+      8 E Unity   : Local keyword DS_ONLY_STROKE doesn't exist in the shader.
+      8 E Unity   : Local keyword DS_ONLY_SOLID doesn't exist in the shader.
+      8 E Unity   : Local keyword DS_ONLY_GRADIENT doesn't exist in the shader.
+      8 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+      8 E qdgralloc: GetGpuResourceSizeAndDimensions Graphics metadata init failed
+      8 E qdgralloc: GetGpuPixelFormat: No map for format: 0x_
+      8 E AHardwareBuffer: GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -1), handle=0x_
+      8 E AdrenoUtils: <validate_memory_layout_input_parmas:N>: Unknown Format 0
+      8 E AdrenoUtils: <adreno_init_memory_layout:N>: Memory Layout input parameter validation failed!
+      4 E GraphicBufferAllocator: Failed to allocate (4 x 4) layerCount 1 format 59 usage b00: 1
+      4 E GraphicBufferAllocator: Failed to allocate (4 x 4) layerCount 1 format 56 usage b00: 1
+      4 E Gralloc4: isSupported(1, 1, 59, 1, ...) failed with 1
+      4 E Gralloc4: isSupported(1, 1, 56, 1, ...) failed with 1
+      2 I AdrenoVK-0: Shader Compiler Version : EV031.31.04.01
+      1 V GraphicsEnvironment: Updatable production driver is not supported on the device.
+      1 I Unity   : [session] runs keywords — scene typography: runs 11, materials 4, bound crossed yes; instances none 0 onebox 0 loop 393; runs none 0 onebox 0 loop 11; programs general 5 solid 0 gradient 0 stroke 0 text 6; disagreeing 
+      1 I Unity   : [session] runs keywords — scene surfaces: runs 4, materials 3, bound crossed yes; instances none 0 onebox 0 loop 88; runs none 0 onebox 0 loop 4; programs general 2 solid 0 gradient 0 stroke 0 text 2; disagreeing 0; ed
+      1 I Unity   : [session] runs keywords — scene layout: runs 1, materials 1, bound crossed yes; instances none 91 onebox 0 loop 0; runs none 1 onebox 0 loop 0; programs general 1 solid 0 gradient 0 stroke 0 text 0; disagreeing 0; edge
+      1 I Unity   : [session] runs keywords — diag S1: runs 1, materials 1, bound crossed yes; instances none 1 onebox 0 loop 0; runs none 1 onebox 0 loop 0; programs general 1 solid 0 gradient 0 stroke 0 text 0; disagreeing 0; edge 1; mo
+      1 I Unity   : [session] runs keywords — diag RR1: runs 1, materials 1, bound crossed yes; instances none 1 onebox 0 loop 0; runs none 1 onebox 0 loop 0; programs general 1 solid 0 gradient 0 stroke 0 text 0; disagreeing 0; edge 1; m
+      1 I Unity   : [session] runs keywords — diag K400: runs 1, materials 1, bound crossed yes; instances none 400 onebox 0 loop 0; runs none 1 onebox 0 loop 0; programs general 1 solid 0 gradient 0 stroke 0 text 0; disagreeing 0; edge 1
+      1 I Unity   : [session] runs keywords — diag G1: runs 1, materials 1, bound crossed yes; instances none 1 onebox 0 loop 0; runs none 1 onebox 0 loop 0; programs general 1 solid 0 gradient 0 stroke 0 text 0; disagreeing 0; edge 1; mo
+      1 I Unity   : [session] runs keywords — diag A6: runs 1, materials 1, bound crossed yes; instances none 6 onebox 0 loop 0; runs none 1 onebox 0 loop 0; programs general 1 solid 0 gradient 0 stroke 0 text 0; disagreeing 0; edge 1; mo
+      1 E hscene.showcase: Not starting debugger since process cannot load the jdwp agent.
+== shots/none-as-loop/logcat.log: player pid 27151, 881 lines; control: 8 entry lines
+   whole log, Vulkan validation names (VUID, VK_LAYER): 0
+     36 E Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+     36 E Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+     36 E Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:NoteInterval()
+     36 E Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:LogSessionRuns(String, Boolean)
+     36 E Unity   : Driftsys.Dashscene.BrgPainter:SessionRuns(Boolean)
+     36 E Unity   : Driftsys.Dashscene.BrgPainter:OrderedRunAgreement(UInt32)
+     36 E Unity   : Driftsys.Dashscene.BrgPainter:Declares(Material, String, LocalKeyword&)
+     36 E Unity   : Driftsys.Dashscene.BrgPainter:CarriesKeywordsOf(Material, UInt32, DrawPath, OrderedProgram, OrderedClip)
+     36 E Unity   : 
+      9 E Unity   : Local keyword DS_ONLY_STROKE doesn't exist in the shader.
+      9 E Unity   : Local keyword DS_ONLY_SOLID doesn't exist in the shader.
+      9 E Unity   : Local keyword DS_ONLY_GRADIENT doesn't exist in the shader.
+      9 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+      8 E qdgralloc: GetGpuResourceSizeAndDimensions Graphics metadata init failed
+      8 E qdgralloc: GetGpuPixelFormat: No map for format: 0x_
+      8 E AHardwareBuffer: GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -1), handle=0x_
+      8 E AdrenoUtils: <validate_memory_layout_input_parmas:N>: Unknown Format 0
+      8 E AdrenoUtils: <adreno_init_memory_layout:N>: Memory Layout input parameter validation failed!
+      4 E GraphicBufferAllocator: Failed to allocate (4 x 4) layerCount 1 format 59 usage b00: 1
+      4 E GraphicBufferAllocator: Failed to allocate (4 x 4) layerCount 1 format 56 usage b00: 1
+      4 E Gralloc4: isSupported(1, 1, 59, 1, ...) failed with 1
+      4 E Gralloc4: isSupported(1, 1, 56, 1, ...) failed with 1
+      2 I AdrenoVK-0: Shader Compiler Version : EV031.31.04.01
+      1 V GraphicsEnvironment: Updatable production driver is not supported on the device.
+      1 I Unity   : [session] runs keywords — scene typography: runs 12, materials 5, bound crossed no; instances none 0 onebox 1 loop 392; runs none 0 onebox 1 loop 11; programs general 0 solid 5 gradient 0 stroke 0 text 7; disagreeing 0
+      1 I Unity   : [session] runs keywords — scene surfaces: runs 18, materials 6, bound crossed no; instances none 0 onebox 4 loop 84; runs none 0 onebox 2 loop 16; programs general 0 solid 5 gradient 6 stroke 5 text 2; disagreeing 0; e
+      1 I Unity   : [session] runs keywords — scene layout: runs 3, materials 2, bound crossed no; instances none 0 onebox 0 loop 91; runs none 0 onebox 0 loop 3; programs general 0 solid 2 gradient 0 stroke 1 text 0; disagreeing 0; edge 
+      1 I Unity   : [session] runs keywords — diag S1: runs 1, materials 1, bound crossed no; instances none 0 onebox 0 loop 1; runs none 0 onebox 0 loop 1; programs general 0 solid 1 gradient 0 stroke 0 text 0; disagreeing 0; edge 1; mos
+      1 I Unity   : [session] runs keywords — diag RR1: runs 1, materials 1, bound crossed no; instances none 0 onebox 0 loop 1; runs none 0 onebox 0 loop 1; programs general 0 solid 1 gradient 0 stroke 0 text 0; disagreeing 0; edge 1; mo
+      1 I Unity   : [session] runs keywords — diag K400: runs 1, materials 1, bound crossed yes; instances none 400 onebox 0 loop 0; runs none 1 onebox 0 loop 0; programs general 1 solid 0 gradient 0 stroke 0 text 0; disagreeing 0; edge 1
+      1 I Unity   : [session] runs keywords — diag G1: runs 1, materials 1, bound crossed no; instances none 0 onebox 0 loop 1; runs none 0 onebox 0 loop 1; programs general 0 solid 0 gradient 1 stroke 0 text 0; disagreeing 0; edge 1; mos
+      1 I Unity   : [session] runs keywords — diag A6: runs 1, materials 1, bound crossed no; instances none 0 onebox 0 loop 6; runs none 0 onebox 0 loop 1; programs general 0 solid 1 gradient 0 stroke 0 text 0; disagreeing 0; edge 1; mos
+      1 E hscene.showcase: Not starting debugger since process cannot load the jdwp agent.
+== shots/onebox-as-loop/logcat.log: player pid 27511, 881 lines; control: 8 entry lines
+   whole log, Vulkan validation names (VUID, VK_LAYER): 0
+     36 E Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+     36 E Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+     36 E Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:NoteInterval()
+     36 E Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:LogSessionRuns(String, Boolean)
+     36 E Unity   : Driftsys.Dashscene.BrgPainter:SessionRuns(Boolean)
+     36 E Unity   : Driftsys.Dashscene.BrgPainter:OrderedRunAgreement(UInt32)
+     36 E Unity   : Driftsys.Dashscene.BrgPainter:Declares(Material, String, LocalKeyword&)
+     36 E Unity   : Driftsys.Dashscene.BrgPainter:CarriesKeywordsOf(Material, UInt32, DrawPath, OrderedProgram, OrderedClip)
+     36 E Unity   : 
+      9 E Unity   : Local keyword DS_ONLY_STROKE doesn't exist in the shader.
+      9 E Unity   : Local keyword DS_ONLY_SOLID doesn't exist in the shader.
+      9 E Unity   : Local keyword DS_ONLY_GRADIENT doesn't exist in the shader.
+      9 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+      8 E qdgralloc: GetGpuResourceSizeAndDimensions Graphics metadata init failed
+      8 E qdgralloc: GetGpuPixelFormat: No map for format: 0x_
+      8 E AHardwareBuffer: GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -1), handle=0x_
+      8 E AdrenoUtils: <validate_memory_layout_input_parmas:N>: Unknown Format 0
+      8 E AdrenoUtils: <adreno_init_memory_layout:N>: Memory Layout input parameter validation failed!
+      4 E GraphicBufferAllocator: Failed to allocate (4 x 4) layerCount 1 format 59 usage b00: 1
+      4 E GraphicBufferAllocator: Failed to allocate (4 x 4) layerCount 1 format 56 usage b00: 1
+      4 E Gralloc4: isSupported(1, 1, 59, 1, ...) failed with 1
+      4 E Gralloc4: isSupported(1, 1, 56, 1, ...) failed with 1
+      2 I AdrenoVK-0: Shader Compiler Version : EV031.31.04.01
+      1 V GraphicsEnvironment: Updatable production driver is not supported on the device.
+      1 I Unity   : [session] runs keywords — scene typography: runs 12, materials 5, bound crossed no; instances none 392 onebox 0 loop 1; runs none 11 onebox 0 loop 1; programs general 0 solid 5 gradient 0 stroke 0 text 7; disagreeing 0
+      1 I Unity   : [session] runs keywords — scene surfaces: runs 18, materials 6, bound crossed no; instances none 84 onebox 0 loop 4; runs none 16 onebox 0 loop 2; programs general 0 solid 5 gradient 6 stroke 5 text 2; disagreeing 0; e
+      1 I Unity   : [session] runs keywords — scene layout: runs 3, materials 2, bound crossed no; instances none 91 onebox 0 loop 0; runs none 3 onebox 0 loop 0; programs general 0 solid 2 gradient 0 stroke 1 text 0; disagreeing 0; edge 
+      1 I Unity   : [session] runs keywords — diag S1: runs 1, materials 1, bound crossed no; instances none 1 onebox 0 loop 0; runs none 1 onebox 0 loop 0; programs general 0 solid 1 gradient 0 stroke 0 text 0; disagreeing 0; edge 1; mos
+      1 I Unity   : [session] runs keywords — diag RR1: runs 1, materials 1, bound crossed no; instances none 1 onebox 0 loop 0; runs none 1 onebox 0 loop 0; programs general 0 solid 1 gradient 0 stroke 0 text 0; disagreeing 0; edge 1; mo
+      1 I Unity   : [session] runs keywords — diag K400: runs 1, materials 1, bound crossed yes; instances none 400 onebox 0 loop 0; runs none 1 onebox 0 loop 0; programs general 1 solid 0 gradient 0 stroke 0 text 0; disagreeing 0; edge 1
+      1 I Unity   : [session] runs keywords — diag G1: runs 1, materials 1, bound crossed no; instances none 1 onebox 0 loop 0; runs none 1 onebox 0 loop 0; programs general 0 solid 0 gradient 1 stroke 0 text 0; disagreeing 0; edge 1; mos
+      1 I Unity   : [session] runs keywords — diag A6: runs 1, materials 1, bound crossed no; instances none 6 onebox 0 loop 0; runs none 1 onebox 0 loop 0; programs general 0 solid 1 gradient 0 stroke 0 text 0; disagreeing 0; edge 1; mos
+      1 E hscene.showcase: Not starting debugger since process cannot load the jdwp agent.
+== shots/product-2/logcat.log: player pid 28521, 881 lines; control: 8 entry lines
+   whole log, Vulkan validation names (VUID, VK_LAYER): 0
+     36 E Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+     36 E Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+     36 E Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:NoteInterval()
+     36 E Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:LogSessionRuns(String, Boolean)
+     36 E Unity   : Driftsys.Dashscene.BrgPainter:SessionRuns(Boolean)
+     36 E Unity   : Driftsys.Dashscene.BrgPainter:OrderedRunAgreement(UInt32)
+     36 E Unity   : Driftsys.Dashscene.BrgPainter:Declares(Material, String, LocalKeyword&)
+     36 E Unity   : Driftsys.Dashscene.BrgPainter:CarriesKeywordsOf(Material, UInt32, DrawPath, OrderedProgram, OrderedClip)
+     36 E Unity   : 
+      9 E Unity   : Local keyword DS_ONLY_STROKE doesn't exist in the shader.
+      9 E Unity   : Local keyword DS_ONLY_SOLID doesn't exist in the shader.
+      9 E Unity   : Local keyword DS_ONLY_GRADIENT doesn't exist in the shader.
+      9 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+      8 E qdgralloc: GetGpuResourceSizeAndDimensions Graphics metadata init failed
+      8 E qdgralloc: GetGpuPixelFormat: No map for format: 0x_
+      8 E AHardwareBuffer: GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -1), handle=0x_
+      8 E AdrenoUtils: <validate_memory_layout_input_parmas:N>: Unknown Format 0
+      8 E AdrenoUtils: <adreno_init_memory_layout:N>: Memory Layout input parameter validation failed!
+      4 E GraphicBufferAllocator: Failed to allocate (4 x 4) layerCount 1 format 59 usage b00: 1
+      4 E GraphicBufferAllocator: Failed to allocate (4 x 4) layerCount 1 format 56 usage b00: 1
+      4 E Gralloc4: isSupported(1, 1, 59, 1, ...) failed with 1
+      4 E Gralloc4: isSupported(1, 1, 56, 1, ...) failed with 1
+      2 I AdrenoVK-0: Shader Compiler Version : EV031.31.04.01
+      1 V GraphicsEnvironment: Updatable production driver is not supported on the device.
+      1 I Unity   : [session] runs keywords — scene typography: runs 12, materials 5, bound crossed no; instances none 392 onebox 1 loop 0; runs none 11 onebox 1 loop 0; programs general 0 solid 5 gradient 0 stroke 0 text 7; disagreeing 0
+      1 I Unity   : [session] runs keywords — scene surfaces: runs 18, materials 6, bound crossed no; instances none 84 onebox 4 loop 0; runs none 16 onebox 2 loop 0; programs general 0 solid 5 gradient 6 stroke 5 text 2; disagreeing 0; e
+      1 I Unity   : [session] runs keywords — scene layout: runs 3, materials 2, bound crossed no; instances none 91 onebox 0 loop 0; runs none 3 onebox 0 loop 0; programs general 0 solid 2 gradient 0 stroke 1 text 0; disagreeing 0; edge 
+      1 I Unity   : [session] runs keywords — diag S1: runs 1, materials 1, bound crossed no; instances none 1 onebox 0 loop 0; runs none 1 onebox 0 loop 0; programs general 0 solid 1 gradient 0 stroke 0 text 0; disagreeing 0; edge 1; mos
+      1 I Unity   : [session] runs keywords — diag RR1: runs 1, materials 1, bound crossed no; instances none 1 onebox 0 loop 0; runs none 1 onebox 0 loop 0; programs general 0 solid 1 gradient 0 stroke 0 text 0; disagreeing 0; edge 1; mo
+      1 I Unity   : [session] runs keywords — diag K400: runs 1, materials 1, bound crossed yes; instances none 400 onebox 0 loop 0; runs none 1 onebox 0 loop 0; programs general 1 solid 0 gradient 0 stroke 0 text 0; disagreeing 0; edge 1
+      1 I Unity   : [session] runs keywords — diag G1: runs 1, materials 1, bound crossed no; instances none 1 onebox 0 loop 0; runs none 1 onebox 0 loop 0; programs general 0 solid 0 gradient 1 stroke 0 text 0; disagreeing 0; edge 1; mos
+      1 I Unity   : [session] runs keywords — diag A6: runs 1, materials 1, bound crossed no; instances none 6 onebox 0 loop 0; runs none 1 onebox 0 loop 0; programs general 0 solid 1 gradient 0 stroke 0 text 0; disagreeing 0; edge 1; mos
+      1 E hscene.showcase: Not starting debugger since process cannot load the jdwp agent.
+== shots/product/logcat.log: player pid 26811, 881 lines; control: 8 entry lines
+   whole log, Vulkan validation names (VUID, VK_LAYER): 0
+     36 E Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+     36 E Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+     36 E Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:NoteInterval()
+     36 E Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:LogSessionRuns(String, Boolean)
+     36 E Unity   : Driftsys.Dashscene.BrgPainter:SessionRuns(Boolean)
+     36 E Unity   : Driftsys.Dashscene.BrgPainter:OrderedRunAgreement(UInt32)
+     36 E Unity   : Driftsys.Dashscene.BrgPainter:Declares(Material, String, LocalKeyword&)
+     36 E Unity   : Driftsys.Dashscene.BrgPainter:CarriesKeywordsOf(Material, UInt32, DrawPath, OrderedProgram, OrderedClip)
+     36 E Unity   : 
+      9 E Unity   : Local keyword DS_ONLY_STROKE doesn't exist in the shader.
+      9 E Unity   : Local keyword DS_ONLY_SOLID doesn't exist in the shader.
+      9 E Unity   : Local keyword DS_ONLY_GRADIENT doesn't exist in the shader.
+      9 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+      8 E qdgralloc: GetGpuResourceSizeAndDimensions Graphics metadata init failed
+      8 E qdgralloc: GetGpuPixelFormat: No map for format: 0x_
+      8 E AHardwareBuffer: GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -1), handle=0x_
+      8 E AdrenoUtils: <validate_memory_layout_input_parmas:N>: Unknown Format 0
+      8 E AdrenoUtils: <adreno_init_memory_layout:N>: Memory Layout input parameter validation failed!
+      4 E GraphicBufferAllocator: Failed to allocate (4 x 4) layerCount 1 format 59 usage b00: 1
+      4 E GraphicBufferAllocator: Failed to allocate (4 x 4) layerCount 1 format 56 usage b00: 1
+      4 E Gralloc4: isSupported(1, 1, 59, 1, ...) failed with 1
+      4 E Gralloc4: isSupported(1, 1, 56, 1, ...) failed with 1
+      2 I AdrenoVK-0: Shader Compiler Version : EV031.31.04.01
+      1 V GraphicsEnvironment: Updatable production driver is not supported on the device.
+      1 I Unity   : [session] runs keywords — scene typography: runs 12, materials 5, bound crossed no; instances none 392 onebox 1 loop 0; runs none 11 onebox 1 loop 0; programs general 0 solid 5 gradient 0 stroke 0 text 7; disagreeing 0
+      1 I Unity   : [session] runs keywords — scene surfaces: runs 18, materials 6, bound crossed no; instances none 84 onebox 4 loop 0; runs none 16 onebox 2 loop 0; programs general 0 solid 5 gradient 6 stroke 5 text 2; disagreeing 0; e
+      1 I Unity   : [session] runs keywords — scene layout: runs 3, materials 2, bound crossed no; instances none 91 onebox 0 loop 0; runs none 3 onebox 0 loop 0; programs general 0 solid 2 gradient 0 stroke 1 text 0; disagreeing 0; edge 
+      1 I Unity   : [session] runs keywords — diag S1: runs 1, materials 1, bound crossed no; instances none 1 onebox 0 loop 0; runs none 1 onebox 0 loop 0; programs general 0 solid 1 gradient 0 stroke 0 text 0; disagreeing 0; edge 1; mos
+      1 I Unity   : [session] runs keywords — diag RR1: runs 1, materials 1, bound crossed no; instances none 1 onebox 0 loop 0; runs none 1 onebox 0 loop 0; programs general 0 solid 1 gradient 0 stroke 0 text 0; disagreeing 0; edge 1; mo
+      1 I Unity   : [session] runs keywords — diag K400: runs 1, materials 1, bound crossed yes; instances none 400 onebox 0 loop 0; runs none 1 onebox 0 loop 0; programs general 1 solid 0 gradient 0 stroke 0 text 0; disagreeing 0; edge 1
+      1 I Unity   : [session] runs keywords — diag G1: runs 1, materials 1, bound crossed no; instances none 1 onebox 0 loop 0; runs none 1 onebox 0 loop 0; programs general 0 solid 0 gradient 1 stroke 0 text 0; disagreeing 0; edge 1; mos
+      1 I Unity   : [session] runs keywords — diag A6: runs 1, materials 1, bound crossed no; instances none 6 onebox 0 loop 0; runs none 1 onebox 0 loop 0; programs general 0 solid 1 gradient 0 stroke 0 text 0; disagreeing 0; edge 1; mos
+      1 E hscene.showcase: Not starting debugger since process cannot load the jdwp agent.
+== shots/unbounded/logcat.log: player pid 28187, 881 lines; control: 8 entry lines
+   whole log, Vulkan validation names (VUID, VK_LAYER): 0
+     36 E Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+     36 E Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+     36 E Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:NoteInterval()
+     36 E Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:LogSessionRuns(String, Boolean)
+     36 E Unity   : Driftsys.Dashscene.BrgPainter:SessionRuns(Boolean)
+     36 E Unity   : Driftsys.Dashscene.BrgPainter:OrderedRunAgreement(UInt32)
+     36 E Unity   : Driftsys.Dashscene.BrgPainter:Declares(Material, String, LocalKeyword&)
+     36 E Unity   : Driftsys.Dashscene.BrgPainter:CarriesKeywordsOf(Material, UInt32, DrawPath, OrderedProgram, OrderedClip)
+     36 E Unity   : 
+      9 E Unity   : Local keyword DS_ONLY_STROKE doesn't exist in the shader.
+      9 E Unity   : Local keyword DS_ONLY_SOLID doesn't exist in the shader.
+      9 E Unity   : Local keyword DS_ONLY_GRADIENT doesn't exist in the shader.
+      9 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+      8 E qdgralloc: GetGpuResourceSizeAndDimensions Graphics metadata init failed
+      8 E qdgralloc: GetGpuPixelFormat: No map for format: 0x_
+      8 E AHardwareBuffer: GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -1), handle=0x_
+      8 E AdrenoUtils: <validate_memory_layout_input_parmas:N>: Unknown Format 0
+      8 E AdrenoUtils: <adreno_init_memory_layout:N>: Memory Layout input parameter validation failed!
+      4 E GraphicBufferAllocator: Failed to allocate (4 x 4) layerCount 1 format 59 usage b00: 1
+      4 E GraphicBufferAllocator: Failed to allocate (4 x 4) layerCount 1 format 56 usage b00: 1
+      4 E Gralloc4: isSupported(1, 1, 59, 1, ...) failed with 1
+      4 E Gralloc4: isSupported(1, 1, 56, 1, ...) failed with 1
+      2 I AdrenoVK-0: Shader Compiler Version : EV031.31.04.01
+      1 V GraphicsEnvironment: Updatable production driver is not supported on the device.
+      1 I Unity   : [session] runs keywords — scene typography: runs 12, materials 5, bound crossed no; instances none 392 onebox 1 loop 0; runs none 11 onebox 1 loop 0; programs general 0 solid 5 gradient 0 stroke 0 text 7; disagreeing 0
+      1 I Unity   : [session] runs keywords — scene surfaces: runs 18, materials 6, bound crossed no; instances none 84 onebox 4 loop 0; runs none 16 onebox 2 loop 0; programs general 0 solid 5 gradient 6 stroke 5 text 2; disagreeing 0; e
+      1 I Unity   : [session] runs keywords — scene layout: runs 3, materials 2, bound crossed no; instances none 91 onebox 0 loop 0; runs none 3 onebox 0 loop 0; programs general 0 solid 2 gradient 0 stroke 1 text 0; disagreeing 0; edge 
+      1 I Unity   : [session] runs keywords — diag S1: runs 1, materials 1, bound crossed no; instances none 1 onebox 0 loop 0; runs none 1 onebox 0 loop 0; programs general 0 solid 1 gradient 0 stroke 0 text 0; disagreeing 0; edge 1; mos
+      1 I Unity   : [session] runs keywords — diag RR1: runs 1, materials 1, bound crossed no; instances none 1 onebox 0 loop 0; runs none 1 onebox 0 loop 0; programs general 0 solid 1 gradient 0 stroke 0 text 0; disagreeing 0; edge 1; mo
+      1 I Unity   : [session] runs keywords — diag K400: runs 400, materials 3, bound crossed no; instances none 400 onebox 0 loop 0; runs none 400 onebox 0 loop 0; programs general 0 solid 134 gradient 133 stroke 133 text 0; disagreeing 
+      1 I Unity   : [session] runs keywords — diag G1: runs 1, materials 1, bound crossed no; instances none 1 onebox 0 loop 0; runs none 1 onebox 0 loop 0; programs general 0 solid 0 gradient 1 stroke 0 text 0; disagreeing 0; edge 1; mos
+      1 I Unity   : [session] runs keywords — diag A6: runs 1, materials 1, bound crossed no; instances none 6 onebox 0 loop 0; runs none 1 onebox 0 loop 0; programs general 0 solid 1 gradient 0 stroke 0 text 0; disagreeing 0; edge 1; mos
+      1 E hscene.showcase: Not starting debugger since process cannot load the jdwp agent.

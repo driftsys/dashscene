@@ -8,7 +8,10 @@
 // recover document order were measured rather than guaranteed
 // (`docs/decisions/brg-draw-command-order-is-not-guaranteed.md`). Here the
 // order of the draws IS document order: one `DrawProcedural` per contiguous
-// run of instances that share a material, in instance order, with no key.
+// run of instances that share a material, in instance order, with no key. The
+// overlay class has a material for each kind of paint, so a change of kind ends
+// a run too (story #1504); `DrawRouting.CutRuns` cuts them and bounds how many
+// that adds.
 //
 // **Injected by the package, not by a renderer feature.** A
 // `ScriptableRendererFeature` takes effect only once it is added to the host's

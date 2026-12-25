@@ -10,6 +10,11 @@
 // a distance or a coverage ramp *here* is the thing R-T5 forbids; add it to the
 // WGSL and regenerate.
 //
+// **There are two compositions, one per draw path** (story #1504). On the
+// ordered path, `DASHSCENE_PROCEDURAL`, `DsVertex` calls the per-corner parts
+// of `Sdf.hlsl` and `DsShadeOrdered` the per-pixel parts. On the
+// BatchRendererGroup path `DsShade` calls the whole functions for every pixel.
+//
 // **The heap layout mirrors the lean painter's, word for word.** A gradient row
 // is twelve `float4`s in the order `paint.wgsl`'s `gradient_colour` reads them,
 // a clip box is two, a stroke is two. That is not a coincidence to be tidied
@@ -44,6 +49,17 @@
 // `DOTS_INSTANCING_ON` explicitly for exactly that reason.
 #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
 #include "Sdf.hlsl"
+
+// 1 on the ordered path and 0 on the BatchRendererGroup path.
+//
+// Test this, and not the keyword, around code that holds a conditional of its
+// own: `unity/package-gate` reads an `#ifdef DASHSCENE_PROCEDURAL` block up to
+// its first `#else` or `#endif`.
+#ifdef DASHSCENE_PROCEDURAL
+#define DS_ORDERED 1
+#else
+#define DS_ORDERED 0
+#endif
 
 // Exactly one class, and the shader that includes this says which. A file
 // reached with none defined would compile — silently, as an overlay — which is
@@ -83,6 +99,37 @@
 // `Dashscene/Text` whichever class the painter draws its NODES with.
 #define DS_KIND_TEXT          3u
 
+// 1 where the stroke arms are compiled: for a document that strokes, and in the
+// ordered path's program for strokes, whose instances are all strokes whatever
+// `DS_HAS_STROKES` says. `DsShade`'s own arm tests `DS_HAS_STROKES`, because
+// that program is not on its path.
+#if DS_HAS_STROKES || (DS_ORDERED && DS_ONLY_STROKE)
+#define DS_DRAWS_STROKES 1
+#else
+#define DS_DRAWS_STROKES 0
+#endif
+
+// The clip code of the program: the code for one clip box, or the loop, or
+// neither.
+//
+// **A program that draws every kind of paint takes the loop for one clip box
+// too.** With `DS_HAS_STROKES` its vertex stage reads four storage buffers, and
+// four is the most that Vulkan guarantees, so it cannot read the clip boxes as
+// well. `BrgPainter` never draws with that program and `DS_ONE_CLIP_BOX`, but a
+// player ships it, because R-E6 keeps every variant.
+//
+// `DS_ONE_CLIP_BOX` has no effect on the BatchRendererGroup path.
+#if DS_ORDERED && DS_ONE_CLIP_BOX && (defined(DASHSCENE_CLASS_TEXT) || DS_ONLY_SOLID || DS_ONLY_GRADIENT || DS_ONLY_STROKE)
+#define DS_CLIP_BOX 1
+#else
+#define DS_CLIP_BOX 0
+#endif
+#if DS_HAS_CLIPS || (DS_ORDERED && DS_ONE_CLIP_BOX && !DS_CLIP_BOX)
+#define DS_CLIP_LOOP 1
+#else
+#define DS_CLIP_LOOP 0
+#endif
+
 #define DS_GRADIENT_LINEAR  0u
 #define DS_GRADIENT_RADIAL  1u
 #define DS_GRADIENT_ANGULAR 2u
@@ -119,10 +166,10 @@ StructuredBuffer<float4> _DsStrokes;
 
 // The occlusion pieces' quads, `(left, top, right, bottom)` in document space
 // (story #1450). **Vertex only**: the vertex stage places a cut quad from its
-// row, and the fragment stage shades against `_DsQuad` either way, so it never
-// reads this. Declared for every class, outside the instancing `#if`s, because
-// every draw path places its quad in `DsVertex`. `paint.wgsl`'s `extents` is
-// the same table in the lean painter.
+// row, and the shading is against `_DsQuad` either way, so the fragment stage
+// never reads this. Declared for every class, outside the instancing `#if`s,
+// because every draw path places its quad in `DsVertex`. `paint.wgsl`'s
+// `extents` is the same table in the lean painter.
 StructuredBuffer<float4> _DsExtents;
 
 // The baked gradient strip, and the sampler it is read through (story #1449).
@@ -174,8 +221,9 @@ StructuredBuffer<float4> _DsGlyphs;
 // **A texture cannot be bound any other way**, which is one of the reasons
 // `PaintMaterialProperties` holds only per-material names. A
 // document may name more than one sheet — one per face of the cascade — and a
-// texture is a per-material binding, so the painter mints one text material per
-// atlas and the draw commands for a run name the material its sheet is on.
+// texture is a per-material binding, so the painter mints three text materials
+// per atlas, one per clip state, and the draw of a run names the one for its
+// sheet and its clip state.
 //
 // The texture is LINEAR and not sRGB: the three channels are distances, not
 // colour. Bilinear, no mips. That is the painter's to set up, and
@@ -206,6 +254,51 @@ struct DsAttributes
 struct DsVaryings
 {
     float4 positionCS : SV_POSITION;
+#if DS_ORDERED
+    // What `DsVertex` computed for `DsShadeOrdered` (story #1504). The fragment
+    // stage loads no instance row and no paint, stroke or glyph row. Except in
+    // the clip loop, it computes nothing that is the same for the whole quad:
+    // `DsClipCoverage` reads each clip box and clamps its radii for every pixel.
+    //
+    // **Lengths are in units of the edge width**, or in document units where
+    // that width is zero or less; `DsScaledDistance` answers that case.
+    //
+    // Interpolated, because it is linear in the position. A node: the point
+    // from the box's centre, then the point in the gradient's handle frame. A
+    // glyph: the atlas coordinate, before its clamp.
+    float4 position : TEXCOORD0;
+
+    // Not interpolated: every vertex of a quad carries the same values, and the
+    // fragment stage gets them unchanged.
+    //
+    // A node: half the box's size, then for a stroke the two limits of its band
+    // as `stroke_band` returns them, and for a gradient the strip's v
+    // coordinate in `z`. A glyph: the pixel range in `z`.
+    nointerpolation float4 box    : TEXCOORD1;
+    // A node: the corner radii after `clamp_radii`. A glyph: the lowest and the
+    // highest atlas coordinate its samples may take.
+    nointerpolation float4 radii  : TEXCOORD2;
+    // The paint's colour, its alpha multiplied by the node's opacity. A
+    // gradient's colour is a sample, so there `a` is the opacity alone, and `xy`
+    // is `DsAngularTolerance`'s result.
+    nointerpolation float4 colour : TEXCOORD3;
+    // (kind, gradient parameterization, clip offset, clip count).
+    nointerpolation uint4  paint  : TEXCOORD4;
+#if DS_CLIP_LOOP
+    // The point in document space, ROTATED, for the clip. The other branch
+    // states why the clip takes this point and no other.
+    float2 placed : TEXCOORD5;
+#elif DS_CLIP_BOX
+    // The instance's one clip box, so the fragment stage reads no table.
+    //
+    // Interpolated: the ROTATED point, from the centre of the clip box.
+    float2 clipPosition : TEXCOORD5;
+    // Not interpolated: half the clip box's size, and its corner radii after
+    // `clamp_radii`.
+    nointerpolation float2 clipHalfSize : TEXCOORD6;
+    nointerpolation float4 clipRadii    : TEXCOORD7;
+#endif
+#else
     // The point in DOCUMENT space, unrotated. Every SDF below evaluates in the
     // node's own axis-aligned frame, so a rounded rect stays a true rounded
     // rect at an angle rather than an axis-aligned approximation of one. The
@@ -221,23 +314,6 @@ struct DsVaryings
     // file passed `local` — so every rotated clipped node was cut along the
     // wrong rectangle, and the two painters could not agree on such a document.
     float2 placed     : TEXCOORD1;
-#ifdef DASHSCENE_PROCEDURAL
-    // What the fragment stage needs from the instance row, `_DsQuad`,
-    // `_DsCorners`, `_DsShade.x` and `_DsPaint`, and the two table rows
-    // `DsFixedRows` reads for the instance's kind. The vertex stage loads them,
-    // so the fragment stage loads neither the 80-byte instance row nor a paint,
-    // stroke or glyph row for every pixel (story #1504). `_DsPivot` and the rest
-    // of `_DsShade` place the quad, and only the vertex stage reads them.
-    //
-    // Not interpolated: every vertex of a quad carries the same values, and the
-    // fragment stage gets them unchanged.
-    nointerpolation float4 quad    : TEXCOORD2;
-    nointerpolation float4 corners : TEXCOORD3;
-    nointerpolation float  opacity : TEXCOORD4;
-    nointerpolation uint4  paint   : TEXCOORD5;
-    nointerpolation float4 row0    : TEXCOORD6;
-    nointerpolation float4 row1    : TEXCOORD7;
-#else
     UNITY_VERTEX_INPUT_INSTANCE_ID
 #endif
 };
@@ -396,8 +472,8 @@ StructuredBuffer<DsInstance> _DsInstances;
 int _DsFirstInstance;
 
 // The row the five names below read from. Static, so it is private to one
-// invocation of one stage: `DsLoad` fills it in the vertex stage, and `DsShade`
-// restores into it the values that cross to the fragment stage.
+// invocation of one stage. `DsLoad` fills it in the vertex stage, and nothing
+// fills it in the fragment stage, which reads its interpolants instead.
 static DsInstance ds_Instance;
 
 // Load the row for `instanceId`, relative to the draw's first instance, into
@@ -426,6 +502,27 @@ float2 DsProceduralCorner(uint vertexId)
 }
 #endif
 
+// One clip box. Its corner radii are as the document states them, before
+// `clamp_radii`.
+struct DsClipBox
+{
+    float2 centre;
+    float2 halfSize;
+    float4 corners;
+};
+
+// Load clip box `row`. This function alone reads `_DsClipBoxes`: the loop calls
+// it in the fragment stage, and the program for one clip box in the vertex stage.
+DsClipBox DsClipBoxAt(uint row)
+{
+    DsClipBox clipBox;
+    float4 bounds = _DsClipBoxes[row * DS_CLIP_WORDS];
+    clipBox.corners = _DsClipBoxes[row * DS_CLIP_WORDS + 1u];
+    clipBox.halfSize = bounds.zw * 0.5;
+    clipBox.centre = bounds.xy + clipBox.halfSize;
+    return clipBox;
+}
+
 // Coverage of the clip region `[offset, offset + count)` at document point `p`.
 //
 // **`min` across boxes, multiplied into the shape's coverage by the caller.**
@@ -445,30 +542,63 @@ float2 DsProceduralCorner(uint vertexId)
 // and #1281 exists so that choice does not harden into the rule by being the
 // thing that shipped.
 //
-// **The body is compiled out for a document that clips nothing**, which is
-// `DS_HAS_CLIPS`. The keyword is toggled per material from
-// `ds_runtime_kind_set` on every drawn frame, and the set is a census of the
-// tables the commit this frame draws produced — so no instance can name a clip
-// range in a variant built without the loop. The unclipped answer either way;
-// what changes is whether the loop, the box loads and the distances exist.
+// **The body is compiled out without `DS_CLIP_LOOP`**, which `DS_HAS_CLIPS` turns
+// on, as does `DS_ONE_CLIP_BOX` in the general program of the ordered path. Who
+// sets `DS_HAS_CLIPS` differs per draw path. On the BatchRendererGroup path it
+// follows the document: `ds_runtime_kind_set` says whether the tables of the
+// commit this frame draws hold a clip box, so there no instance can name a clip range in a variant built
+// without the loop. On the ordered path it follows the run (story #1504): an
+// instance that names a clip range draws without the loop when
+// `DrawRouting.ClipStateOf` finds that no box cuts it, and the coverage this
+// function would return is then exactly 1 over its whole quad. A run whose
+// instances have one clip box each that may cut them has `DS_CLIP_BOX` in
+// place of the loop, and `DsVertex` and `DsShadeOrdered` hold that code. A run of
+// the general program has the loop for one box too.
 // `paint.wgsl` removes the same code through an `override` constant, which is
 // what a pipeline-specialising painter has where a Unity one has a keyword.
 float DsClipCoverage(uint offset, uint count, float2 p)
 {
-#if DS_HAS_CLIPS
+#if DS_CLIP_LOOP
     float cover = 1.0;
     for (uint i = 0u; i < count; i = i + 1u)
     {
-        float4 box = _DsClipBoxes[(offset + i) * DS_CLIP_WORDS];
-        float4 corners = _DsClipBoxes[(offset + i) * DS_CLIP_WORDS + 1u];
-        float2 halfSize = box.zw * 0.5;
-        float2 centre = box.xy + halfSize;
-        float d = rounded_box_sdf(p - centre, halfSize, corners);
+        DsClipBox clipBox = DsClipBoxAt(offset + i);
+        float d = rounded_box_sdf(p - clipBox.centre, clipBox.halfSize, clipBox.corners);
         cover = min(cover, coverage(d, _DsGlobals.x));
     }
     return cover;
 #else
     return 1.0;
+#endif
+}
+
+// The kind an instance is drawn as on the ordered path. `tag` is `_DsPaint.x`.
+//
+// **A `DS_ONLY_*` keyword makes it a constant** (story #1504). `DsVertex` and
+// `DsShadeOrdered` both take the kind from here, so the compiler removes the
+// arms of the other kinds from both stages, and the program holds one kind's
+// code. `UnlitOverlay.shader` declares the three keywords as one group. With none
+// of them this is the instance's own kind, and the program draws every kind.
+//
+// **The tag is not read under such a keyword**, so an instance of another kind
+// draws with the wrong table. Whoever enables one draws only that kind with it.
+//
+// **With `DS_ONE_CLIP_BOX` the text class has one kind too.** Its vertex stage
+// reads four storage buffers when it can draw every kind, which is all that
+// Vulkan guarantees, and the clip boxes would be a fifth. Only the ordered path
+// sets that keyword, and it draws glyph runs alone with a text material.
+uint DsKind(uint tag)
+{
+#if DS_ORDERED && DS_ONLY_SOLID
+    return DS_KIND_FILL_SOLID;
+#elif DS_ORDERED && DS_ONLY_GRADIENT
+    return DS_KIND_FILL_GRADIENT;
+#elif DS_ORDERED && DS_ONLY_STROKE
+    return DS_KIND_STROKE;
+#elif DS_ORDERED && DS_ONE_CLIP_BOX && defined(DASHSCENE_CLASS_TEXT)
+    return DS_KIND_TEXT;
+#else
+    return tag;
 #endif
 }
 
@@ -480,11 +610,18 @@ struct DsRows
     float4 row1;
 };
 
-// Load them. `kind` and `row` are `_DsPaint.x` and `_DsPaint.y`.
+// Load them. `row` is `_DsPaint.y`. `kind` is `DsKind(_DsPaint.x)` on the
+// ordered path, and on the BatchRendererGroup path the constant of the arm that
+// calls this.
 //
-// The vertex stage calls this on the `DASHSCENE_PROCEDURAL` path and passes the
-// rows on as flat interpolants. `DsShadeRows` calls it on the BatchRendererGroup
-// path, where the reads stay in the fragment stage.
+// The vertex stage calls this on the `DASHSCENE_PROCEDURAL` path. `DsShade`
+// calls it on the BatchRendererGroup path, where the reads stay in the fragment
+// stage.
+//
+// **`DsShade` calls it inside the arm that draws `kind`, with `kind` a
+// constant.** The compiler then keeps that kind's reads alone, once per pixel.
+// Where the kind is not known at the call, the compiled code can load a
+// gradient's two rows and a solid's one, and select.
 //
 // A solid has one row. Its `row1` is that row again, and nothing reads it.
 //
@@ -506,7 +643,7 @@ DsRows DsFixedRows(uint kind, uint row)
     }
     else
 #endif
-#if DS_HAS_STROKES
+#if DS_DRAWS_STROKES
     if (kind == DS_KIND_STROKE)
     {
         // Colour first, then `(width, align, 0, 0)` — the order
@@ -535,67 +672,164 @@ DsRows DsFixedRows(uint kind, uint row)
     return rows;
 }
 
-// One gradient row's colour at document point `p`.
+// A gradient's three handles in document space.
+struct DsHandles
+{
+    float2 origin;
+    float2 primary;
+    float2 secondary;
+};
+
+// The handles are stored normalised to the node's box, `bounds`, which is what
+// makes a gradient row shareable between nodes of different sizes.
+DsHandles DsGradientHandles(float4 handles, float4 frame, float4 bounds)
+{
+    DsHandles axes;
+    axes.origin = bounds.xy + handles.xy * bounds.zw;
+    axes.primary = bounds.xy + handles.zw * bounds.zw;
+    axes.secondary = bounds.xy + frame.xy * bounds.zw;
+    return axes;
+}
+
+// The v coordinate of gradient `row`'s own row centre in the strip.
+// `_DsGlobals.w` is the strip texture's height and is never zero — a frame
+// with no gradient uploads a one-row placeholder that no instance names, for the
+// same reason `paint.wgsl` binds one.
+float DsStripRow(uint row)
+{
+    return ((float)row + 0.5) / _DsGlobals.w;
+}
+
+// One sample, in place of the walk over eight offsets and up to eight colours
+// this used to do per fragment (story #1449). `dashpaint`'s `bake_row`
+// evaluated `gradient_ramp`'s own rules at 256 positions on the CPU, so this is
+// the same ramp read back rather than a second one.
+//
+// `t` addresses the row's 256 texels directly: the strip is baked at texel
+// centres and the sampler is filtering, so a `t` between two centres reads the
+// linear interpolation between them, which is what the ramp is there.
+float4 DsStripColour(float t, float v)
+{
+    return SAMPLE_TEXTURE2D_LOD(
+        _DsGradientStrip, sampler_DsGradientStrip, float2(t, v), 0);
+}
+
+// One gradient row's colour at document point `p`, on the BatchRendererGroup
+// path. The ordered path computes the same in two stages: `gradient_local` in
+// `DsVertex`, and `DsGradientT` for every pixel.
 //
 // `handles` and `frame` are the row's first two words, which `DsFixedRows`
-// reads, and `row` addresses the ramp itself in the baked strip. The handles are
-// stored normalised to the node's box, which is what makes a gradient row
-// shareable between nodes of different sizes.
+// reads, and `row` addresses the ramp itself in the baked strip.
 //
 // **The ten stop words are still in the heap and are no longer read**
 // (story #1449). The row's layout is boundary B's and is what the lean painter
 // packs, so this reads fewer of its words rather than the packer writing fewer.
 float4 DsGradientColour(uint row, float4 handles, float4 frame, float4 bounds, float2 p)
 {
-    float2 origin = bounds.xy + handles.xy * bounds.zw;
-    float2 primary = bounds.xy + handles.zw * bounds.zw;
-    float2 secondary = bounds.xy + frame.xy * bounds.zw;
+    DsHandles axes = DsGradientHandles(handles, frame, bounds);
 
     uint kind = (uint)frame.z;
 
     float t;
     if (kind == DS_GRADIENT_RADIAL)
     {
-        t = gradient_radial_t(p, origin, primary, secondary);
+        t = gradient_radial_t(p, axes.origin, axes.primary, axes.secondary);
     }
     else if (kind == DS_GRADIENT_ANGULAR)
     {
-        t = gradient_angular_t(p, origin, primary, secondary);
+        t = gradient_angular_t(p, axes.origin, axes.primary, axes.secondary);
     }
     else if (kind == DS_GRADIENT_DIAMOND)
     {
-        t = gradient_diamond_t(p, origin, primary, secondary);
+        t = gradient_diamond_t(p, axes.origin, axes.primary, axes.secondary);
     }
     else
     {
         // Linear, and the fall-through rather than a fourth branch, so an
         // unknown kind draws a wrong picture rather than an undefined one —
         // the posture `paint.wgsl` takes at the same point.
-        t = gradient_linear_t(p, origin, primary, secondary);
+        t = gradient_linear_t(p, axes.origin, axes.primary, axes.secondary);
     }
 
-    // One sample, in place of the walk over eight offsets and up to eight
-    // colours this used to do per fragment (story #1449). `dashpaint`'s
-    // `bake_row` evaluated `gradient_ramp`'s own rules at 256 positions on the
-    // CPU, so this is the same ramp read back rather than a second one.
-    //
-    // `t` addresses the row's 256 texels directly: the strip is baked at texel
-    // centres and the sampler is filtering, so a `t` between two centres reads
-    // the linear interpolation between them, which is what the ramp is there.
-    //
-    // The v coordinate is this gradient's own row centre. `_DsGlobals.w` is the
-    // strip texture's height and is never zero — a frame with no gradient
-    // uploads a one-row placeholder that no instance names, for the same reason
-    // `paint.wgsl` binds one.
-    return SAMPLE_TEXTURE2D_LOD(
-        _DsGradientStrip,
-        sampler_DsGradientStrip,
-        float2(t, ((float)row + 0.5) / _DsGlobals.w),
-        0);
+    return DsStripColour(t, DsStripRow(row));
+}
+
+// How near zero a component of the interpolated handle-frame coordinate is taken
+// as zero, for the angular parameterization: 1/64 of a pixel, in the units of
+// each axis of that frame.
+//
+// `gradient_angular_snapped_from_local` states why. The showcase's `surfaces`
+// scene has a row of pixel centres on the line it describes.
+//
+// **1/64 is above the error and below what is visible.** A GPU places a vertex
+// on a grid of 1/256 of a pixel, and the interpolated coordinate is wrong by
+// about that much, so the tolerance is four steps of the grid. The angle it
+// removes is what a move of the point by 1/64 of a pixel makes.
+//
+// `_DsGlobals.x`, the edge width, stands for one pixel: it is the width in
+// document units that a host sets to about one. `gradient_local` is linear in the
+// point, so its result for a point one edge width from the origin is that step
+// along each axis of the frame, and the length over the two document axes is the
+// largest step in any direction. A division by a handle's length instead is
+// right only for perpendicular handles.
+//
+// An edge width of zero or less gives a tolerance of zero, and nothing is
+// snapped. So does a frame with no area, whose coordinate is zero everywhere.
+float2 DsAngularTolerance(DsHandles handles)
+{
+    float edge = max(_DsGlobals.x, 0.0);
+    float2 across = gradient_local(
+        handles.origin + float2(edge, 0.0),
+        handles.origin, handles.primary, handles.secondary);
+    float2 down = gradient_local(
+        handles.origin + float2(0.0, edge),
+        handles.origin, handles.primary, handles.secondary);
+    return sqrt(across * across + down * down) / 64.0;
+}
+
+// Where a pixel is on a gradient's ramp, on the ordered path: `at` is
+// `gradient_local`'s result, interpolated, and `tolerance` is
+// `DsAngularTolerance`'s, which only the angular part takes. Linear is the
+// fall-through, as in `DsGradientColour`.
+//
+// `[branch]` keeps the arctangent out of the other three. Without it the
+// compiled code evaluates several arms for every pixel, and selects.
+float DsGradientT(uint shape, float2 at, float2 tolerance)
+{
+    float t;
+    [branch]
+    if (shape == DS_GRADIENT_ANGULAR)
+    {
+        t = gradient_angular_snapped_from_local(at, tolerance);
+    }
+    else if (shape == DS_GRADIENT_RADIAL)
+    {
+        t = gradient_radial_from_local(at);
+    }
+    else if (shape == DS_GRADIENT_DIAMOND)
+    {
+        t = gradient_diamond_from_local(at);
+    }
+    else
+    {
+        t = gradient_linear_from_local(at);
+    }
+    return t;
 }
 
 #ifdef DASHSCENE_CLASS_TEXT
-// One MSDF sample for the fragment at document point `p`.
+// Where document point `p` is in a glyph's atlas rectangle, and the range its
+// samples may take: the lowest coordinate, then the highest.
+//
+// `uv` is linear in `p` and `limits` is constant over the glyph, so the ordered
+// path computes both in the vertex stage.
+struct DsAtlasMap
+{
+    float2 uv;
+    float4 limits;
+};
+
+// The atlas mapping of one glyph.
 //
 // **This is composition and not arithmetic, which is why it is here.** R-T5
 // single-sources the RESOLVE — `median3` and `msdf_coverage` — into `Sdf.hlsl`,
@@ -627,14 +861,31 @@ float4 DsGradientColour(uint row, float4 handles, float4 frame, float4 bounds, f
 // `min`/`max` around the bounds rather than the bounds themselves, as
 // `paint.wgsl` does: a rectangle under two texels wide has `lo` past `hi`, and
 // `clamp` with a reversed range is not defined to do anything sensible.
-float3 DsMsdfSample(float4 rect, float4 quad, float2 half_texel, float2 p)
+// `DsMsdfTexel` does the clamp, after the interpolation.
+DsAtlasMap DsMsdfMap(float4 rect, float4 quad, float2 half_texel, float2 p)
 {
+    DsAtlasMap map;
     float2 t = (p - quad.xy) / quad.zw;
-    float2 uv = float2(rect.x + t.x * rect.z, rect.y + rect.w - t.y * rect.w);
+    map.uv = float2(rect.x + t.x * rect.z, rect.y + rect.w - t.y * rect.w);
     float2 lo = rect.xy + half_texel;
     float2 hi = rect.xy + rect.zw - half_texel;
-    uv = clamp(uv, min(lo, hi), max(lo, hi));
+    map.limits = float4(min(lo, hi), max(lo, hi));
+    return map;
+}
+
+// One MSDF sample at a coordinate of `DsMsdfMap`, inside its limits.
+float3 DsMsdfTexel(float2 uv, float4 limits)
+{
+    uv = clamp(uv, limits.xy, limits.zw);
     return SAMPLE_TEXTURE2D_LOD(_DsAtlas, sampler_DsAtlas, uv, 0).rgb;
+}
+
+// One MSDF sample for the fragment at document point `p`, on the
+// BatchRendererGroup path. The ordered path calls the two parts in two stages.
+float3 DsMsdfSample(float4 rect, float4 quad, float2 half_texel, float2 p)
+{
+    DsAtlasMap map = DsMsdfMap(rect, quad, half_texel, p);
+    return DsMsdfTexel(map.uv, map.limits);
 }
 #endif
 
@@ -643,13 +894,6 @@ DsVaryings DsVertex(DsAttributes input)
 #ifdef DASHSCENE_PROCEDURAL
     DsLoad(input.instanceID);
     DsVaryings output = (DsVaryings)0;
-    output.quad = _DsQuad;
-    output.corners = _DsCorners;
-    output.opacity = _DsShade.x;
-    output.paint = _DsPaint;
-    DsRows rows = DsFixedRows(_DsPaint.x, _DsPaint.y);
-    output.row0 = rows.row0;
-    output.row1 = rows.row1;
 #else
     UNITY_SETUP_INSTANCE_ID(input);
     DsVaryings output = (DsVaryings)0;
@@ -663,7 +907,7 @@ DsVaryings DsVertex(DsAttributes input)
     // The mesh is the unit quad [0, 1] x [0, 1], so a corner is the box's
     // origin plus its extent, grown on every side by the outset. The outset is
     // resolved by the packer rather than here, as it is in the lean painter, so
-    // this stage computes nothing from a stroke's width or alignment.
+    // this stage does not compute it from a stroke's width and alignment.
     //
     // **The margin is the outset PLUS the antialiasing width**, and leaving the
     // second term out is a defect in every edge the painter draws.
@@ -684,8 +928,8 @@ DsVaryings DsVertex(DsAttributes input)
     // The packer set the bits by comparing each piece edge with the box's on
     // the CPU; nothing here recomputes `x + w`, which a backend may reassociate.
     //
-    // **`quad` itself is unchanged**, and so is `output.local`'s frame: every
-    // SDF, gradient and image coordinate is still the box's, so a piece shades
+    // **`quad` itself is unchanged**, and so is `local`'s frame: every SDF,
+    // gradient and image coordinate is still the box's, so a piece shades
     // exactly the pixels of its quad with the colour the whole rect gives them.
     // `paint.wgsl`'s `vs_main` is the same block in the lean painter.
     //
@@ -730,8 +974,90 @@ DsVaryings DsVertex(DsAttributes input)
     float2 d = local - pivot;
     float2 placed = pivot + float2(d.x * c - d.y * s, d.x * s + d.y * c);
 
+#if DS_ORDERED
+    // Everything the shading needs that is constant over the quad or linear in
+    // the position, by the per-corner parts of `Sdf.hlsl` (story #1504).
+    // `DsVaryings` states what each member holds.
+    //
+    // **The divisor is never zero or negative.** `BrgPainter.EdgeWidth` is a
+    // public float, and a division by zero gives an infinity or a NaN that the
+    // interpolation spreads over the quad. Lengths stay in document units then,
+    // and `DsScaledDistance` gives the hard edge.
+    float width = _DsGlobals.x > 0.0 ? _DsGlobals.x : 1.0;
+    uint4 paint = _DsPaint;
+    uint kind = DsKind(paint.x);
+    float4 corners = _DsCorners;
+    DsRows rows = DsFixedRows(kind, paint.y);
+
+    float4 position = float4(0.0, 0.0, 0.0, 0.0);
+    float4 box = float4(0.0, 0.0, 0.0, 0.0);
+    float4 radii;
+    float4 colour = float4(rows.row0.rgb, rows.row0.a * shade.x);
+    uint shape = 0u;
+#ifdef DASHSCENE_CLASS_TEXT
+    if (kind == DS_KIND_TEXT)
+    {
+        // `_DsCorners` carries the glyph's rectangle in atlas texels, scaled
+        // here into normalised coordinates.
+        float4 msdf = rows.row1;
+        float2 scale = msdf.xy;
+        float4 rect = float4(corners.xy * scale, corners.zw * scale);
+        DsAtlasMap map = DsMsdfMap(rect, quad, 0.5 * scale, local);
+        position.xy = map.uv;
+        radii = map.limits;
+        box.z = msdf.z;
+        // **A row nothing resolved draws nothing.** Its pixel range is zero,
+        // and `msdf_coverage` is then 0.5 whatever the sample was, so the alpha
+        // is what removes the glyph.
+        if (msdf.w == 0.0)
+        {
+            colour.a = 0.0;
+        }
+    }
+    else
+#endif
+    {
+        float2 halfSize = quad.zw * 0.5;
+        position.xy = (local - (quad.xy + halfSize)) / width;
+        box.xy = halfSize / width;
+        radii = clamp_radii(halfSize, corners) / width;
+#if DS_DRAWS_STROKES
+        if (kind == DS_KIND_STROKE)
+        {
+            // The stroke's second row is `(width, align, 0, 0)`.
+            box.zw = stroke_band(rows.row1.x, rows.row1.y) / width;
+        }
+#endif
+        if (kind == DS_KIND_FILL_GRADIENT)
+        {
+            DsHandles handles = DsGradientHandles(rows.row0, rows.row1, quad);
+            position.zw = gradient_local(
+                local, handles.origin, handles.primary, handles.secondary);
+            shape = (uint)rows.row1.z;
+            box.z = DsStripRow(paint.y);
+            colour = float4(DsAngularTolerance(handles), 0.0, shade.x);
+        }
+    }
+
+    output.position = position;
+    output.box = box;
+    output.radii = radii;
+    output.colour = colour;
+    output.paint = uint4(paint.x, shape, paint.zw);
+#if DS_CLIP_LOOP
+    output.placed = placed;
+#elif DS_CLIP_BOX
+    // An instance drawn with this program has exactly one clip box, so its
+    // first is the only one. The lengths are in the units of the shape's own.
+    DsClipBox clipBox = DsClipBoxAt(paint.z);
+    output.clipPosition = (placed - clipBox.centre) / width;
+    output.clipHalfSize = clipBox.halfSize / width;
+    output.clipRadii = clamp_radii(clipBox.halfSize, clipBox.corners) / width;
+#endif
+#else
     output.local = local;
     output.placed = placed;
+#endif
     // URP's own transform rather than `mul(UNITY_MATRIX_VP, mul(UNITY_MATRIX_M,
     // …))`: it resolves the DOTS instanced object-to-world where one is bound
     // and the per-draw matrix where one is not, so the shader draws the same
@@ -740,43 +1066,83 @@ DsVaryings DsVertex(DsAttributes input)
     return output;
 }
 
-// The two table rows of an instance of `kind`, as `DsShade` gets them: from the
-// interpolants on the `DASHSCENE_PROCEDURAL` path, and from the tables on the
-// BatchRendererGroup path.
+#if DS_ORDERED
+// A distance in `DsVaryings`' units, as `coverage_ramp` and
+// `stroke_band_coverage` take it.
 //
-// **Call it inside the arm that draws `kind`, with `kind` a constant.** The
-// compiler then keeps that kind's reads alone, once per pixel. Where the kind is
-// not known at the call, the compiled code can load a gradient's two rows and a
-// solid's one, and select.
-DsRows DsShadeRows(DsVaryings input, uint kind, uint row)
+// Those two have no case for an edge width of zero or less. There `d` is in
+// document units, and `coverage` with a zero width says whether the point is
+// inside. `0.5 - c` is the distance at which the ramp is exactly `c`, for a `c`
+// of 0 or 1, so the two functions then give the hard edge that `coverage` and
+// `stroke_coverage` give.
+float DsScaledDistance(float d)
 {
-#ifdef DASHSCENE_PROCEDURAL
-    DsRows rows;
-    rows.row0 = input.row0;
-    rows.row1 = input.row1;
-    return rows;
-#else
-    return DsFixedRows(kind, row);
-#endif
+    return _DsGlobals.x > 0.0 ? d : 0.5 - coverage(d, 0.0);
 }
+
+// The shaded colour on the ordered path. It evaluates what changes from pixel
+// to pixel, from the values `DsVertex` computed. It reads no table but the clip
+// boxes, and those with the loop alone.
+//
+// `DsShade` states what each kind draws; the arms here are the same ones. This
+// has no early return for a plain fill, because the radius clamp that one saves
+// is not in this stage.
+float4 DsShadeOrdered(DsVaryings input)
+{
+    uint kind = DsKind(input.paint.x);
+    float4 colour = input.colour;
+    float shape;
+#ifdef DASHSCENE_CLASS_TEXT
+    if (kind == DS_KIND_TEXT)
+    {
+        shape = msdf_coverage(DsMsdfTexel(input.position.xy, input.radii), input.box.z);
+    }
+    else
+#endif
+    {
+        float d = rounded_box_sdf_clamped(input.position.xy, input.box.xy, input.radii);
+#if DS_DRAWS_STROKES
+        if (kind == DS_KIND_STROKE)
+        {
+            shape = stroke_band_coverage(
+                DsScaledDistance(d - input.box.w), DsScaledDistance(d - input.box.z));
+        }
+        else
+#endif
+        {
+            shape = coverage_ramp(DsScaledDistance(d));
+        }
+        if (kind == DS_KIND_FILL_GRADIENT)
+        {
+            float t = DsGradientT(input.paint.y, input.position.zw, colour.xy);
+            float4 stop = DsStripColour(t, input.box.z);
+            colour = float4(stop.rgb, stop.a * colour.a);
+        }
+    }
+#if DS_CLIP_LOOP
+    shape *= DsClipCoverage(input.paint.z, input.paint.w, input.placed);
+#elif DS_CLIP_BOX
+    float past = rounded_box_sdf_clamped(
+        input.clipPosition, input.clipHalfSize, input.clipRadii);
+    shape *= coverage_ramp(DsScaledDistance(past));
+#endif
+    return float4(colour.rgb, colour.a * shape);
+}
+#endif
 
 // The shaded colour, premultiplication left to the class that includes this.
 //
-// Coverage multiplies in one order and it is the reference painter's: the
-// shape's own coverage, then the clip's, then the node's opacity, then the
-// paint's own alpha.
+// Coverage multiplies in one order on the BatchRendererGroup path and it is the
+// reference painter's: the shape's own coverage, then the clip's, then the
+// node's opacity, then the paint's own alpha. The ordered path multiplies the
+// opacity and the paint's alpha first, in the vertex stage, which differs in
+// rounding only.
 float4 DsShade(DsVaryings input)
 {
-#ifdef DASHSCENE_PROCEDURAL
-    // The names every expression below reads, restored from the interpolants.
-    // `_DsPivot` and the rest of `_DsShade` hold nothing in this stage.
-    _DsQuad = input.quad;
-    _DsCorners = input.corners;
-    _DsShade.x = input.opacity;
-    _DsPaint = input.paint;
+#if DS_ORDERED
+    return DsShadeOrdered(input);
 #else
     UNITY_SETUP_INSTANCE_ID(input);
-#endif
 
     float4 quad = _DsQuad;
     uint4 paint = _DsPaint;
@@ -792,7 +1158,7 @@ float4 DsShade(DsVaryings input)
     {
         // The run's fill, which the coverage below modulates, then the atlas
         // terms `DsFixedRows` names.
-        DsRows rows = DsShadeRows(input, DS_KIND_TEXT, row);
+        DsRows rows = DsFixedRows(DS_KIND_TEXT, row);
         colour = rows.row0;
         float4 msdf = rows.row1;
 
@@ -861,7 +1227,7 @@ float4 DsShade(DsVaryings input)
         float plainD = rounded_box_sdf(
             input.local - (quad.xy + plainHalf), plainHalf, float4(0.0, 0.0, 0.0, 0.0));
         float plainCover = coverage(plainD, aa) * _DsShade.x;
-        float4 plainColour = DsShadeRows(input, DS_KIND_FILL_SOLID, row).row0;
+        float4 plainColour = DsFixedRows(DS_KIND_FILL_SOLID, row).row0;
         return float4(plainColour.rgb, plainColour.a * plainCover);
     }
 
@@ -897,12 +1263,13 @@ float4 DsShade(DsVaryings input)
     //
     // **Both halves go together, and here they already are one branch**: this
     // arm carries the stroke's colour AND its coverage. `DsFixedRows` gates the
-    // read of the stroke table with the same keyword.
+    // read of the stroke table with `DS_DRAWS_STROKES`, which on this path is 1
+    // exactly where `DS_HAS_STROKES` is set.
 #if DS_HAS_STROKES
     if (kind == DS_KIND_STROKE)
     {
         // The colour, then `(width, align, 0, 0)`.
-        DsRows rows = DsShadeRows(input, DS_KIND_STROKE, row);
+        DsRows rows = DsFixedRows(DS_KIND_STROKE, row);
         colour = rows.row0;
         float4 params = rows.row1;
         shape = stroke_coverage(d, params.x, params.y, aa);
@@ -913,18 +1280,19 @@ float4 DsShade(DsVaryings input)
         shape = coverage(d, aa);
         if (kind == DS_KIND_FILL_GRADIENT)
         {
-            DsRows rows = DsShadeRows(input, DS_KIND_FILL_GRADIENT, row);
+            DsRows rows = DsFixedRows(DS_KIND_FILL_GRADIENT, row);
             colour = DsGradientColour(row, rows.row0, rows.row1, quad, input.local);
         }
         else
         {
-            colour = DsShadeRows(input, DS_KIND_FILL_SOLID, row).row0;
+            colour = DsFixedRows(DS_KIND_FILL_SOLID, row).row0;
         }
     }
     }
 
     float cover = shape * DsClipCoverage(paint.z, paint.w, input.placed) * _DsShade.x;
     return float4(colour.rgb, colour.a * cover);
+#endif
 }
 
 #endif // DASHSCENE_INSTANCE_INCLUDED

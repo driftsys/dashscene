@@ -270,12 +270,12 @@ fn every_name_the_painter_binds_reaches_a_setter_through_a_static_property_id() 
     }
 }
 
-/// `Draw` binds the heap, on the class material and on every text material.
+/// `Draw` binds the heap, on every class material and on every text material.
 ///
 /// **Three bounded assertions rather than one loose one**, because each of the
 /// three was defeated on its own: the call site can be removed while the
 /// bindings stay, the loop can be emptied while its body stays, and the class
-/// material's binding can go while the loop's stays.
+/// materials' loop can go while the text materials' stays.
 #[test]
 fn draw_binds_the_heap_on_every_material_the_painter_registered() {
     let source = painter();
@@ -304,8 +304,13 @@ fn draw_binds_the_heap_on_every_material_the_painter_registered() {
 
     let bind = body(&source, BIND_HEAP);
     assert!(
-        bind.contains("BindHeapTo(_material, scalars);"),
-        "{PAINTER}'s `BindHeap` does not bind the class material."
+        package_gate::cs_scan::squeeze(&bind).contains(
+            "for (var i = 0; i < _classMaterials.Length; i++) { \
+             BindHeapTo(_classMaterials[i], scalars); }"
+        ),
+        "{PAINTER}'s `BindHeap` does not bind every class material. An overlay \
+         painter has one per program and clip state (story #1504), and a run whose material is \
+         left out draws its kind from unbound tables."
     );
     assert!(
         bind.contains("for (var i = 0; i < _textMaterials.Length; i++)"),
@@ -410,8 +415,8 @@ fn each_name_is_bound_to_the_buffer_it_means() {
 ///
 /// **R-T5 single-sources the SDF math and cannot reach this one.** A texture
 /// sample's binding is not portable, so `paint.wgsl`'s `gradient_colour` has no
-/// generated twin and `DsGradientColour` rewrites the mapping by hand — the
-/// same exemption `DsMsdfSample` already states. What is rewritten is a
+/// generated twin and `DsStripRow` rewrites the mapping by hand — the same
+/// exemption `DsMsdfMap` already states. What is rewritten is a
 /// row-addressing formula, and a half-texel correction or a transposed strip
 /// applied to one painter and not the other makes the two sample different
 /// rows of the same correct bytes, with `unity/ffi-check` — which compares the
@@ -475,7 +480,7 @@ fn the_glyph_rows_are_bound_on_the_text_materials_alone() {
     assert!(
         !bind_to.contains("GlyphsId"),
         "{PAINTER}'s `BindHeapTo` names `GlyphsId`, and every material goes \
-         through it — including the class material, whose shaders declare no \
+         through it — including the class materials, whose shaders declare no \
          `_DsGlyphs`."
     );
     for (at, _) in bind.match_indices("GlyphsId") {
@@ -498,8 +503,25 @@ fn the_glyph_rows_are_bound_on_the_text_materials_alone() {
 /// removes the need — the only materials naming these buffers are this
 /// painter's own — but only while they are destroyed first, and
 /// `DestroyImmediate` is what makes "destroyed" synchronous.
+///
+/// **Every class material, not the first one** (story #1504). They carry
+/// `HideAndDontSave`, so one that is left out lives as long as the process and
+/// names freed buffers. The constructor's failure path calls the same member
+/// with some of them not made yet, so each is tested for null.
 #[test]
 fn the_heap_buffers_are_freed_after_the_materials_that_name_them() {
+    let release =
+        package_gate::cs_scan::squeeze(&body(&painter(), "private void ReleaseUnityObjects()"));
+    assert!(
+        release.contains(
+            "foreach (var material in _classMaterials) { if (material != null) { \
+             UnityEngine.Object.DestroyImmediate(material); } } \
+             _classMaterials = Array.Empty<Material>();"
+        ),
+        "{PAINTER}'s `ReleaseUnityObjects` does not destroy every class material \
+         that was made, and then forget them."
+    );
+
     let dispose = body(&painter(), DISPOSE);
 
     let released = dispose

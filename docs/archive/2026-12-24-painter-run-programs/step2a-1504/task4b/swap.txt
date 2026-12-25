@@ -1,0 +1,17 @@
+## swap, before the new pins
+     Summary [   0.374s] 219 tests run: 219 passed, 0 skipped
+ffi-check: 89 checks passed
+ffi-check: 95 checks passed
+## swap, after the new pins
+        FAIL [   0.009s] (107/219) package-gate::kind_set_keywords the_overlay_shader_alone_declares_one_program_per_kind
+        FAIL [   0.012s] (165/219) package-gate::procedural_variant the_editor_gate_compiles_the_procedural_variant
+     Summary [   0.374s] 219 tests run: 217 passed, 2 failed, 0 skipped
+    Runtime/KindSetKeywords.cs does not contain `public const string OnlySolid = "DS_ONLY_SOLID";`.
+  FAIL  KeywordsFor maps each bit to its own keyword, in bit order: OnlySolid is not DS_ONLY_SOLID
+ffi-check: 1 of 89 checks failed
+  KeywordsFor maps each bit to its own keyword, in bit order: OnlySolid is not DS_ONLY_SOLID
+## restored
+        FAIL [   0.011s] (165/219) package-gate::procedural_variant the_editor_gate_compiles_the_procedural_variant
+     Summary [   0.357s] 219 tests run: 218 passed, 1 failed, 0 skipped
+ffi-check: 89 checks passed
+ffi-check: 95 checks passed

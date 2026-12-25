@@ -17,14 +17,23 @@
 
 #pragma kernel ProbeClampRadii
 #pragma kernel ProbeRoundedBoxSdf
+#pragma kernel ProbeRoundedBoxSdfClamped
 #pragma kernel ProbeCoverage
+#pragma kernel ProbeCoverageRamp
 #pragma kernel ProbeMedian3
 #pragma kernel ProbeMsdfCoverage
 #pragma kernel ProbeGradientLinear
 #pragma kernel ProbeGradientRadial
 #pragma kernel ProbeGradientAngular
 #pragma kernel ProbeGradientDiamond
+#pragma kernel ProbeGradientLinearFromLocal
+#pragma kernel ProbeGradientRadialFromLocal
+#pragma kernel ProbeGradientAngularFromLocal
+#pragma kernel ProbeGradientAngularSnappedFromLocal
+#pragma kernel ProbeGradientDiamondFromLocal
 #pragma kernel ProbeGradientRamp
+#pragma kernel ProbeStrokeBand
+#pragma kernel ProbeStrokeBandCoverage
 #pragma kernel ProbeStrokeCoverage
 #pragma kernel ProbeErf
 #pragma kernel ProbeBlurredRoundedBox
@@ -84,6 +93,17 @@ void ProbeRoundedBoxSdf(uint3 id : SV_DispatchThreadID)
     _Results[i] = rounded_box_sdf(probe.p, probe.q, probe.v0);
 }
 
+// `rounded_box_sdf_clamped(p, half_size, radii)` — read as
+// `rounded_box_sdf`'s, with radii that are already clamped.
+[numthreads(64, 1, 1)]
+void ProbeRoundedBoxSdfClamped(uint3 id : SV_DispatchThreadID)
+{
+    uint i = id.x;
+    if (i >= _ProbeCount) { return; }
+    Probe probe = _Probes[i];
+    _Results[i] = rounded_box_sdf_clamped(probe.p, probe.q, probe.v0);
+}
+
 // `coverage(d, width)` — d is `v1.x`, width is `v1.y`.
 [numthreads(64, 1, 1)]
 void ProbeCoverage(uint3 id : SV_DispatchThreadID)
@@ -92,6 +112,16 @@ void ProbeCoverage(uint3 id : SV_DispatchThreadID)
     if (i >= _ProbeCount) { return; }
     Probe probe = _Probes[i];
     _Results[i] = coverage(probe.v1.x, probe.v1.y);
+}
+
+// `coverage_ramp(scaled)` — scaled is `v1.x`.
+[numthreads(64, 1, 1)]
+void ProbeCoverageRamp(uint3 id : SV_DispatchThreadID)
+{
+    uint i = id.x;
+    if (i >= _ProbeCount) { return; }
+    Probe probe = _Probes[i];
+    _Results[i] = coverage_ramp(probe.v1.x);
 }
 
 // `median3(v)` — the three channels are `v0.xyz`. **The HLSL symbol is
@@ -154,6 +184,55 @@ void ProbeGradientDiamond(uint3 id : SV_DispatchThreadID)
     _Results[i] = gradient_diamond_t(probe.p, probe.q, probe.v0.xy, probe.v0.zw);
 }
 
+// The per-pixel parts of the four parameterizations — the local coordinate is
+// `p`.
+[numthreads(64, 1, 1)]
+void ProbeGradientLinearFromLocal(uint3 id : SV_DispatchThreadID)
+{
+    uint i = id.x;
+    if (i >= _ProbeCount) { return; }
+    Probe probe = _Probes[i];
+    _Results[i] = gradient_linear_from_local(probe.p);
+}
+
+[numthreads(64, 1, 1)]
+void ProbeGradientRadialFromLocal(uint3 id : SV_DispatchThreadID)
+{
+    uint i = id.x;
+    if (i >= _ProbeCount) { return; }
+    Probe probe = _Probes[i];
+    _Results[i] = gradient_radial_from_local(probe.p);
+}
+
+[numthreads(64, 1, 1)]
+void ProbeGradientAngularFromLocal(uint3 id : SV_DispatchThreadID)
+{
+    uint i = id.x;
+    if (i >= _ProbeCount) { return; }
+    Probe probe = _Probes[i];
+    _Results[i] = gradient_angular_from_local(probe.p);
+}
+
+// `gradient_angular_snapped_from_local(local, tolerance)` — the local coordinate
+// is `p`, the tolerance `q`.
+[numthreads(64, 1, 1)]
+void ProbeGradientAngularSnappedFromLocal(uint3 id : SV_DispatchThreadID)
+{
+    uint i = id.x;
+    if (i >= _ProbeCount) { return; }
+    Probe probe = _Probes[i];
+    _Results[i] = gradient_angular_snapped_from_local(probe.p, probe.q);
+}
+
+[numthreads(64, 1, 1)]
+void ProbeGradientDiamondFromLocal(uint3 id : SV_DispatchThreadID)
+{
+    uint i = id.x;
+    if (i >= _ProbeCount) { return; }
+    Probe probe = _Probes[i];
+    _Results[i] = gradient_diamond_from_local(probe.p);
+}
+
 // `gradient_ramp(t, offsets, colours, count)` — the eight stop offsets are `v0`
 // then `v1`, `t` is `p.x`, the stop count is `p.y`, `q.x` selects which channel
 // of the resulting colour is written out (0..3, the way `ProbeClampRadii`
@@ -186,6 +265,29 @@ void ProbeGradientRamp(uint3 id : SV_DispatchThreadID)
     else if (which == 1u) { _Results[i] = colour.g; }
     else if (which == 2u) { _Results[i] = colour.b; }
     else { _Results[i] = colour.a; }
+}
+
+// `stroke_band(width, align)` — width is `v1.x`, align `v1.y`; the limit
+// selected by `v1.z` (0 for `lo`, 1 for `hi`) is written out.
+[numthreads(64, 1, 1)]
+void ProbeStrokeBand(uint3 id : SV_DispatchThreadID)
+{
+    uint i = id.x;
+    if (i >= _ProbeCount) { return; }
+    Probe probe = _Probes[i];
+    float2 band = stroke_band(probe.v1.x, probe.v1.y);
+    if ((uint)probe.v1.z == 0u) { _Results[i] = band.x; }
+    else { _Results[i] = band.y; }
+}
+
+// `stroke_band_coverage(past_hi, past_lo)` — past_hi is `v1.x`, past_lo `v1.y`.
+[numthreads(64, 1, 1)]
+void ProbeStrokeBandCoverage(uint3 id : SV_DispatchThreadID)
+{
+    uint i = id.x;
+    if (i >= _ProbeCount) { return; }
+    Probe probe = _Probes[i];
+    _Results[i] = stroke_band_coverage(probe.v1.x, probe.v1.y);
 }
 
 // `stroke_coverage(d, width, align, aa)` — d is `v1.x`, width `v1.y`, align

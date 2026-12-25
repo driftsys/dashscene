@@ -1,0 +1,99 @@
+floor 0.691 ms, 14 readings, 0.688..0.700
+S1         a       1.442 / 1.450  mean 1.446 spread 0.008 draws 1   rate 0.613
+S1         a0      1.492 / 1.510  mean 1.501 spread 0.018 draws 1   rate 0.658
+S1         d       1.150 / 1.150  mean 1.150 spread 0.000 draws 1   rate 0.373
+S1         e       1.325 / 1.325  mean 1.325 spread 0.000 draws 1   rate 0.515
+S1         de      1.010 / 0.990  mean 1.000 spread 0.020 draws 1   rate 0.251
+S1         xc      1.010 / 1.012  mean 1.011 spread 0.002 draws 1   rate 0.260
+S1         xf      1.008 / 0.990  mean 0.999 spread 0.018 draws 1   rate 0.250
+S1         xg      1.008 / 0.968  mean 0.988 spread 0.040 draws 1   rate 0.241
+S1         k       0.985 / 0.988  mean 0.986 spread 0.003 draws 1   rate 0.240
+S1         kx      0.990 / 0.990  mean 0.990 spread 0.000 draws 1   rate 0.243
+S1         kg      0.990 / 0.990  mean 0.990 spread 0.000 draws 1   rate 0.243
+S1         canvas  1.045 / 1.042  mean 1.043 spread 0.003 draws -   rate 0.287
+S1         none    0.690 / 0.700  mean 0.695 spread 0.010 draws -   rate 0.003
+RR1        a       1.975 / 1.968  mean 1.972 spread 0.007 draws 1   rate 1.040
+RR1        a0      2.047 / 2.022  mean 2.034 spread 0.025 draws 1   rate 1.091
+RR1        d       1.135 / 1.150  mean 1.143 spread 0.015 draws 1   rate 0.367
+RR1        e       1.715 / 1.712  mean 1.714 spread 0.003 draws 1   rate 0.831
+RR1        de      1.010 / 0.990  mean 1.000 spread 0.020 draws 1   rate 0.251
+RR1        xc      1.010 / 1.010  mean 1.010 spread 0.000 draws 1   rate 0.259
+RR1        xf      1.010 / 1.010  mean 1.010 spread 0.000 draws 1   rate 0.259
+RR1        xg      1.012 / 1.012  mean 1.012 spread 0.000 draws 1   rate 0.261
+RR1        k       0.990 / 1.008  mean 0.999 spread 0.018 draws 1   rate 0.250
+RR1        kx      0.990 / 0.990  mean 0.990 spread 0.000 draws 1   rate 0.243
+RR1        kg      0.968 / 0.990  mean 0.979 spread 0.022 draws 1   rate 0.234
+RR1        canvas  1.025 / 1.020  mean 1.022 spread 0.005 draws -   rate 0.269
+RR1        none    0.690 / 0.690  mean 0.690 spread 0.000 draws -   rate -0.001
+G1         a       2.638 / 2.640  mean 2.639 spread 0.002 draws 1   rate 1.582
+G1         a0      2.670 / 2.678  mean 2.674 spread 0.008 draws 1   rate 1.611
+G1         d       1.530 / 1.530  mean 1.530 spread 0.000 draws 1   rate 0.682
+G1         e       1.830 / 1.820  mean 1.825 spread 0.010 draws 1   rate 0.921
+G1         de      1.478 / 1.502  mean 1.490 spread 0.024 draws 1   rate 0.649
+G1         xc      1.498 / 1.518  mean 1.508 spread 0.020 draws 1   rate 0.664
+G1         xf      1.095 / 1.095  mean 1.095 spread 0.000 draws 1   rate 0.328
+G1         xg      1.095 / 1.098  mean 1.097 spread 0.003 draws 1   rate 0.330
+G1         k       0.990 / 1.010  mean 1.000 spread 0.020 draws 1   rate 0.251
+G1         kx      0.988 / 1.010  mean 0.999 spread 0.022 draws 1   rate 0.250
+G1         kg      0.990 / 0.992  mean 0.991 spread 0.002 draws 1   rate 0.244
+G1         canvas  1.085 / 1.110  mean 1.098 spread 0.025 draws -   rate 0.330
+G1         none    0.690 / 0.690  mean 0.690 spread 0.000 draws -   rate -0.001
+A6         a       5.600 / 5.600  mean 5.600 spread 0.000 draws 1   rate 0.665
+A6         a0      5.930 / 5.928  mean 5.929 spread 0.002 draws 1   rate 0.709
+A6         d       3.698 / 3.692  mean 3.695 spread 0.006 draws 1   rate 0.407
+A6         e       4.810 / 4.810  mean 4.810 spread 0.000 draws 1   rate 0.558
+A6         de      2.580 / 2.580  mean 2.580 spread 0.000 draws 1   rate 0.256
+A6         xc      2.580 / 2.583  mean 2.582 spread 0.003 draws 1   rate 0.256
+A6         xf      2.540 / 2.540  mean 2.540 spread 0.000 draws 1   rate 0.250
+A6         xg      2.540 / 2.540  mean 2.540 spread 0.000 draws 1   rate 0.250
+A6         k       2.540 / 2.540  mean 2.540 spread 0.000 draws 1   rate 0.250
+A6         kx      2.540 / 2.540  mean 2.540 spread 0.000 draws 1   rate 0.250
+A6         kg      2.540 / 2.540  mean 2.540 spread 0.000 draws 1   rate 0.250
+A6         canvas  2.580 / 2.572  mean 2.576 spread 0.008 draws -   rate 0.255
+A6         none    0.690 / 0.690  mean 0.690 spread 0.000 draws -   rate -0.000
+surfaces   a       6.897 / 6.933  mean 6.915 spread 0.036 draws 4   to Canvas +4.723 ms, x3.15
+surfaces   a0      6.967 / 6.973  mean 6.970 spread 0.006 draws 4   to Canvas +4.777 ms, x3.18
+surfaces   d       4.178 / 4.180  mean 4.179 spread 0.002 draws 4   to Canvas +1.987 ms, x1.91
+surfaces   e       4.957 / 4.970  mean 4.963 spread 0.013 draws 18  to Canvas +2.771 ms, x2.26
+surfaces   de      4.310 / 4.312  mean 4.311 spread 0.002 draws 18  to Canvas +2.119 ms, x1.97
+surfaces   dc      3.690 / 3.700  mean 3.695 spread 0.010 draws 8   to Canvas +1.503 ms, x1.69
+surfaces   ec      4.870 / 4.885  mean 4.877 spread 0.015 draws 18  to Canvas +2.685 ms, x2.22
+surfaces   xc      3.130 / 3.117  mean 3.123 spread 0.013 draws 18  to Canvas +0.931 ms, x1.42
+surfaces   xf      2.373 / 2.400  mean 2.386 spread 0.027 draws 18  to Canvas +0.194 ms, x1.09
+surfaces   xg      2.112 / 2.110  mean 2.111 spread 0.002 draws 19  to Canvas -0.082 ms, x0.96
+surfaces   k       1.750 / 1.750  mean 1.750 spread 0.000 draws 4   to Canvas -0.442 ms, x0.80
+surfaces   kx      1.792 / 1.795  mean 1.793 spread 0.003 draws 18  to Canvas -0.399 ms, x0.82
+surfaces   kg      1.675 / 1.667  mean 1.671 spread 0.008 draws 19  to Canvas -0.521 ms, x0.76
+surfaces   canvas  2.195 / 2.190  mean 2.192 spread 0.005 draws -   to Canvas +0.000 ms, x1.00
+surfaces   none    0.688 / 0.692  mean 0.690 spread 0.004 draws -   to Canvas -1.502 ms, x0.31
+typography a       2.992 / 3.020  mean 3.006 spread 0.028 draws 11  to Canvas +1.395 ms, x1.87
+typography a0      3.045 / 3.040  mean 3.042 spread 0.005 draws 11  to Canvas +1.431 ms, x1.89
+typography d       2.362 / 2.360  mean 2.361 spread 0.002 draws 11  to Canvas +0.749 ms, x1.47
+typography e       2.425 / 2.438  mean 2.431 spread 0.013 draws 11  to Canvas +0.820 ms, x1.51
+typography de      2.328 / 2.320  mean 2.324 spread 0.008 draws 11  to Canvas +0.712 ms, x1.44
+typography dc      2.025 / 2.022  mean 2.023 spread 0.003 draws 12  to Canvas +0.412 ms, x1.26
+typography ec      2.610 / 2.610  mean 2.610 spread 0.000 draws 12  to Canvas +0.998 ms, x1.62
+typography xc      1.575 / 1.560  mean 1.567 spread 0.015 draws 12  to Canvas -0.044 ms, x0.97
+typography xf      1.560 / 1.608  mean 1.584 spread 0.048 draws 12  to Canvas -0.027 ms, x0.98
+typography xg      1.610 / 1.570  mean 1.590 spread 0.040 draws 12  to Canvas -0.021 ms, x0.99
+typography k       1.470 / 1.470  mean 1.470 spread 0.000 draws 11  to Canvas -0.141 ms, x0.91
+typography kx      1.480 / 1.495  mean 1.488 spread 0.015 draws 12  to Canvas -0.124 ms, x0.92
+typography kg      1.498 / 1.472  mean 1.485 spread 0.026 draws 12  to Canvas -0.127 ms, x0.92
+typography canvas  1.613 / 1.610  mean 1.611 spread 0.003 draws -   to Canvas +0.000 ms, x1.00
+typography none    0.690 / 0.690  mean 0.690 spread 0.000 draws -   to Canvas -0.921 ms, x0.43
+layout     a       3.725 / 3.740  mean 3.732 spread 0.015 draws 1   to Canvas +1.566 ms, x1.72
+layout     a0      3.910 / 3.910  mean 3.910 spread 0.000 draws 1   to Canvas +1.744 ms, x1.81
+layout     d       2.120 / 2.135  mean 2.127 spread 0.015 draws 1   to Canvas -0.039 ms, x0.98
+layout     e       3.120 / 3.120  mean 3.120 spread 0.000 draws 3   to Canvas +0.954 ms, x1.44
+layout     de      1.520 / 1.510  mean 1.515 spread 0.010 draws 3   to Canvas -0.651 ms, x0.70
+layout     dc      2.140 / 2.120  mean 2.130 spread 0.020 draws 1   to Canvas -0.036 ms, x0.98
+layout     ec      3.120 / 3.110  mean 3.115 spread 0.010 draws 3   to Canvas +0.949 ms, x1.44
+layout     xc      1.518 / 1.490  mean 1.504 spread 0.028 draws 3   to Canvas -0.662 ms, x0.69
+layout     xf      1.485 / 1.508  mean 1.497 spread 0.023 draws 4   to Canvas -0.670 ms, x0.69
+layout     xg      1.510 / 1.505  mean 1.507 spread 0.005 draws 4   to Canvas -0.659 ms, x0.70
+layout     k       1.490 / 1.470  mean 1.480 spread 0.020 draws 1   to Canvas -0.686 ms, x0.68
+layout     kx      1.490 / 1.490  mean 1.490 spread 0.000 draws 4   to Canvas -0.676 ms, x0.69
+layout     kg      1.472 / 1.470  mean 1.471 spread 0.002 draws 4   to Canvas -0.695 ms, x0.68
+layout     canvas  2.160 / 2.172  mean 2.166 spread 0.012 draws -   to Canvas +0.000 ms, x1.00
+layout     none    0.690 / 0.690  mean 0.690 spread 0.000 draws -   to Canvas -1.476 ms, x0.32
+largest spread (0.04800000000000004, 'typography', 'xf')

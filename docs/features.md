@@ -654,8 +654,8 @@ Checked against `crates/dashpaint/src/lib.rs`, `crates/dashscene-skia/src/`,
       `unity-painter-uses-brg.md` D1 names. It covers fills — solid and
       gradient — corner radii, strokes, clips, per-node opacity and rotation,
       and, since story #1123, text: MSDF quads sampled from the sheet a glyph
-      run names, through a fourth shader that is not a material class and one
-      material per sheet. It covers **none** of shadows, blurs, image fills,
+      run names, through a fourth shader that is not a material class, with its
+      own materials for each sheet. It covers **none** of shadows, blurs, image fills,
       baked vector nodes or render-target groups; each of those is a named
       `PackDiagnostic` it reports rather than a silent drop, and so is a
       document carrying glyph runs when no atlas set has been installed. The SDF math is
@@ -682,8 +682,9 @@ Checked against `crates/dashpaint/src/lib.rs`, `crates/dashscene-skia/src/`,
       the API's `Success` flag alone. For GLES3x the vertex compile returns the
       text of both stages, and since story #1504 the gate reads it: the table
       rows of the fragment stage, its precision in the two blended shaders,
-      and on the ordered path the storage buffers of both stages and the
-      table rows of the vertex stage.
+      and on the ordered path the storage buffers of both stages, the table
+      rows of the vertex stage, and the textures that each overlay program for
+      one kind of paint samples.
 
       **And it has been run.** `just unity-render` builds a **player**, draws
       `goldens/dsb/v03-paint.dsb` and reads the pixels back. The package's
@@ -716,10 +717,12 @@ Checked against `crates/dashpaint/src/lib.rs`, `crates/dashscene-skia/src/`,
       (`docs/design/android-toolchain.md`). Both held 60 frames per second on
       every scene. This renderer took 3.1 to 5.1 times the graphics processor
       time on that date, where the requirement is no more than the same; story
-      #1504 is the work on that, and the same record holds an interim reading of
-      its first step, which is still above the requirement. In the measurement
-      of 2026-12-23 this renderer took less processor time per frame on five of
-      the six readings, and slightly more on one, the `layout` scene when nothing
+      #1504 is the work on that. The same record holds an interim reading of its
+      first two steps: after the second, this renderer takes less graphics
+      processor time than the other on one scene of the three, `layout`, and
+      still more on `surfaces` and `typography`. In the measurement of
+      2026-12-23 this renderer took less processor time per frame on five of the
+      six readings, and slightly more on one, the `layout` scene when nothing
       moves.
       A second processor requirement, on the main thread alone, could not be
       measured, and the owner withdrew it on 2026-12-24. The readings are taken

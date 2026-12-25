@@ -2521,6 +2521,77 @@ Check("KeywordsFor maps each bit to its own keyword, in bit order", () =>
     // spellings against the arms there.
     Expect(KindSetKeywords.Clips == "DS_HAS_CLIPS", "DS_HAS_CLIPS was renamed");
     Expect(KindSetKeywords.Strokes == "DS_HAS_STROKES", "DS_HAS_STROKES was renamed");
+    Expect(KindSetKeywords.OneClipBox == "DS_ONE_CLIP_BOX", "OneClipBox is not DS_ONE_CLIP_BOX");
+    Expect(KindSetKeywords.OnlySolid == "DS_ONLY_SOLID", "OnlySolid is not DS_ONLY_SOLID");
+    Expect(
+        KindSetKeywords.OnlyGradient == "DS_ONLY_GRADIENT",
+        "OnlyGradient is not DS_ONLY_GRADIENT");
+    Expect(KindSetKeywords.OnlyStroke == "DS_ONLY_STROKE", "OnlyStroke is not DS_ONLY_STROKE");
+
+    // The keyword that selects each program. An exchanged pair draws one kind
+    // of paint with the program of another.
+    Expect(KindSetKeywords.ProgramKeyword(OrderedProgram.General) == null, "the general program has a keyword");
+    Expect(KindSetKeywords.ProgramKeyword(OrderedProgram.Solid) == KindSetKeywords.OnlySolid,
+        "the solid program is not selected by OnlySolid");
+    Expect(KindSetKeywords.ProgramKeyword(OrderedProgram.Gradient) == KindSetKeywords.OnlyGradient,
+        "the gradient program is not selected by OnlyGradient");
+    Expect(KindSetKeywords.ProgramKeyword(OrderedProgram.Stroke) == KindSetKeywords.OnlyStroke,
+        "the stroke program is not selected by OnlyStroke");
+
+    // The keyword of each clip state.
+    Expect(KindSetKeywords.ClipKeyword(OrderedClip.None) == null, "the state with no clip code has a keyword");
+    Expect(KindSetKeywords.ClipKeyword(OrderedClip.OneBox) == KindSetKeywords.OneClipBox,
+        "the one-box state is not selected by OneClipBox");
+    Expect(KindSetKeywords.ClipKeyword(OrderedClip.Loop) == KindSetKeywords.Clips,
+        "the loop is not selected by Clips");
+
+    // On the ordered path the clip keyword follows the material's clip state and
+    // never the document. A program for one kind never takes the stroke one:
+    // `just unity-editor` does not compile that combination.
+    foreach (var program in Enum.GetValues<OrderedProgram>())
+    {
+        foreach (var bits in new[] { 0u, 1u, 2u, 3u })
+        {
+            var strokes = program == OrderedProgram.General && (bits & 2u) != 0u
+                ? new[] { KindSetKeywords.Strokes }
+                : Array.Empty<string>();
+            var none = KindSetKeywords.KeywordsFor(bits, DrawPath.Ordered, program, OrderedClip.None);
+            var loop = KindSetKeywords.KeywordsFor(bits, DrawPath.Ordered, program, OrderedClip.Loop);
+            var one = KindSetKeywords.KeywordsFor(bits, DrawPath.Ordered, program, OrderedClip.OneBox);
+            Expect(one.SequenceEqual(strokes.Append(KindSetKeywords.OneClipBox)),
+                $"{program} with the code for one clip box takes [{string.Join(", ", one)}] from {bits}");
+            Expect(none.SequenceEqual(strokes),
+                $"{program} without the clip loop takes [{string.Join(", ", none)}] from {bits}");
+            Expect(loop.SequenceEqual(strokes.Prepend(KindSetKeywords.Clips)),
+                $"{program} with the clip loop takes [{string.Join(", ", loop)}] from {bits}");
+        }
+    }
+
+    // A lit painter's material takes both keywords from the document, whatever
+    // clip state its index gives.
+    foreach (var bits in new[] { 0u, 1u, 2u, 3u })
+    {
+        foreach (var clip in Enum.GetValues<OrderedClip>())
+        {
+            Expect(
+                KindSetKeywords.KeywordsFor(bits, DrawPath.Brg, OrderedProgram.General, clip)
+                    .SequenceEqual(KindSetKeywords.KeywordsFor(bits)),
+                $"a lit material does not take the document's keywords for {bits}");
+        }
+    }
+
+    // What the painter writes from the document on each material.
+    Expect(KindSetKeywords.DocumentBits(DrawPath.Brg, OrderedProgram.General) == 3u,
+        "the document does not set both keywords of a lit material");
+    Expect(KindSetKeywords.DocumentBits(DrawPath.Ordered, OrderedProgram.General) == 2u,
+        "the document sets more or less than the stroke keyword of a general overlay material");
+    Expect(KindSetKeywords.DocumentBits(DrawPath.Ordered, OrderedProgram.Stroke) == 0u,
+        "the document sets a keyword of a material for one kind");
+
+    // The clip state the document's own bit names.
+    Expect(KindSetKeywords.ClipStateOf(3u) == OrderedClip.Loop, "a document that clips does not name the loop");
+    Expect(KindSetKeywords.ClipStateOf(0xFFFF_FFFEu) == OrderedClip.None,
+        "a document that does not clip names the loop");
 
     // A reserved bit names nothing, which is the masking `dashscene.h` asks
     // for: a painter that let one through would enable a keyword no shader
@@ -4670,9 +4741,9 @@ Check("the glyph geometry is the reference painter's, rule by rule (#851)", () =
                 Near(packer.Corners[f + 3], ah, "atlas height");
 
                 // **Rule 6: the run's opacity reaches the shader.** It rides on
-                // `_DsShade.x`, which `DsShade` multiplies into the coverage —
-                // the same term, in the same product, in the same place the
-                // lean painter puts it. `outset` is zero: a glyph's ink is the
+                // `_DsShade.x`, which `DsVertex` multiplies into the colour's
+                // alpha — the same term, in the same product, as in the lean
+                // painter. `outset` is zero: a glyph's ink is the
                 // field inside its own quad.
                 Near(packer.Shade[f + 0], run.Opacity, "run opacity");
                 Near(packer.Shade[f + 1], 0.0f, "glyph outset");
@@ -4981,8 +5052,9 @@ Check("coalescing follows dashscene-gpu's dirty_ranges, all four cases", () =>
 
 /// A packer `Paint` stream: four words per instance, the kind tag first.
 ///
-/// **The other three words carry the opposite tag**, so a reading that took
-/// the kind from any word but the first would route every instance wrongly.
+/// **The row and the clip offset carry the opposite tag**, so a reading that
+/// took the kind from either of them would route every instance wrongly. The clip
+/// count is 0, so no instance reads a clip box.
 uint[] PaintOf(params PaintKindTag[] kinds)
 {
     var paint = new uint[kinds.Length * 4];
@@ -4992,24 +5064,50 @@ uint[] PaintOf(params PaintKindTag[] kinds)
         paint[i * 4] = (uint)kinds[i];
         paint[i * 4 + 1] = (uint)other;
         paint[i * 4 + 2] = (uint)other;
-        paint[i * 4 + 3] = (uint)other;
+        paint[i * 4 + 3] = 0u;
     }
     return paint;
 }
 
-/// The runs `DrawRouting.CutRuns` cuts, as comparable tuples.
+/// The clip inputs of `count` instances at the origin with no clip box, for the
+/// checks whose instances name none.
+ClipInputs Unclipped(int count)
+{
+    return new ClipInputs(
+        new float[count * 4],
+        new float[count * 4],
+        new float[count * 4],
+        Array.Empty<float>(),
+        Array.Empty<float>(),
+        1.0f);
+}
+
+/// The runs `DrawRouting.CutRuns` cuts, as comparable tuples of the material
+/// key, the first instance and the count. `ProgramsOf` gives the program of each.
 List<(int Key, int Offset, int Count)> RunsOf(
     PaintKindTag[] kinds, int[] atlas, int count, int textMaterials, MaterialClass c)
 {
     // Seeded with a run no input produces, so a cut that stopped clearing
     // what it was handed shows here.
-    var into = new List<KeyedRun> { new KeyedRun(99, 99, 99) };
-    DrawRouting.CutRuns(PaintOf(kinds), atlas, count, textMaterials, c, into);
+    var into = new List<KeyedRun> { new KeyedRun(99, OrderedProgram.Stroke, OrderedClip.Loop, 99, 99) };
+    DrawRouting.CutRuns(
+        PaintOf(kinds), atlas, Unclipped(kinds.Length), OrderedClip.None, count, textMaterials, c, into);
     return into.Select(r => (r.Key, r.Offset, r.Count)).ToList();
+}
+
+/// The program of each run `DrawRouting.CutRuns` cuts, in run order.
+OrderedProgram[] ProgramsOf(PaintKindTag[] kinds, int[] atlas, int textMaterials, MaterialClass c)
+{
+    var into = new List<KeyedRun>();
+    DrawRouting.CutRuns(
+        PaintOf(kinds), atlas, Unclipped(kinds.Length), OrderedClip.None, kinds.Length, textMaterials, c, into);
+    return into.Select(r => r.Program).ToArray();
 }
 
 const PaintKindTag N = PaintKindTag.FillSolid;
 const PaintKindTag G = PaintKindTag.Text;
+const PaintKindTag Gr = PaintKindTag.FillGradient;
+const PaintKindTag St = PaintKindTag.Stroke;
 const int Cls = DrawRouting.ClassMaterial;
 
 Check("each class takes the path its record names, and a glyph takes the ordered one", () =>
@@ -5068,8 +5166,9 @@ Check("the ordered runs follow instance order and are cut at every material chan
 {
     // An overlay painter with three text materials: two nodes, a glyph run on
     // atlas 0, one on atlas 1, a node, and a glyph whose atlas 7 is past the
-    // material array — which resolves to the class material, so it joins the
-    // node before it: the resolved material decides the cut, not the atlas.
+    // material array — which resolves to the class material and to the solid
+    // program, so it joins the solid node before it: the resolved material and
+    // the program decide the cut, not the atlas.
     var kinds = new[] { N, N, G, G, G, G, N, G };
     var atlas = new[] { -1, -1, 0, 0, 1, 1, -1, 7 };
     var runs = RunsOf(kinds, atlas, 8, 3, MaterialClass.UnlitOverlay);
@@ -5092,6 +5191,610 @@ Check("the ordered runs follow instance order and are cut at every material chan
     Expect(none.Count == 0, $"an empty frame cut runs: {Shown(none)}");
 });
 
+Check("the ordered runs are cut at every change of kind, and each names its program", () =>
+{
+    // Every kind next to every other one, two neighbours of one kind twice, and
+    // a glyph run between two solids.
+    var kinds = new[] { N, N, Gr, St, N, St, Gr, Gr, N, G, N };
+    var atlas = new[] { -1, -1, -1, -1, -1, -1, -1, -1, -1, 0, -1 };
+    var runs = RunsOf(kinds, atlas, kinds.Length, 1, MaterialClass.UnlitOverlay);
+    var expected = new[]
+    {
+        (Cls, 0, 2), (Cls, 2, 1), (Cls, 3, 1), (Cls, 4, 1), (Cls, 5, 1), (Cls, 6, 2), (Cls, 8, 1),
+        (0, 9, 1), (Cls, 10, 1),
+    };
+    Expect(Same(runs, expected), $"runs by kind: got {Shown(runs)}, expected {Shown(expected)}");
+
+    // **Every instance is in exactly one run**, in instance order.
+    var next = 0;
+    foreach (var run in runs)
+    {
+        Expect(run.Offset == next, $"the run at {run.Offset} does not start where the last one ended, {next}");
+        next += run.Count;
+    }
+    Expect(next == kinds.Length, $"the runs end at {next}, not at {kinds.Length}");
+
+    // A glyph run names the general program: `Text.shader` has one program.
+    var programs = ProgramsOf(kinds, atlas, 1, MaterialClass.UnlitOverlay);
+    var named = new[]
+    {
+        OrderedProgram.Solid, OrderedProgram.Gradient, OrderedProgram.Stroke, OrderedProgram.Solid,
+        OrderedProgram.Stroke, OrderedProgram.Gradient, OrderedProgram.Solid, OrderedProgram.General,
+        OrderedProgram.Solid,
+    };
+    Expect(programs.SequenceEqual(named),
+        $"programs: got {string.Join(", ", programs)}, expected {string.Join(", ", named)}");
+});
+
+Check("a glyph with no text material draws with the solid program, an unknown kind with the general one", () =>
+{
+    // The general program shades a glyph's tag with the arm of a solid, because
+    // no other arm of it takes that tag. So the solid program draws the same.
+    var stray = ProgramsOf(new[] { N, G, N }, new[] { -1, 7, -1 }, 1, MaterialClass.UnlitOverlay);
+    Expect(stray.SequenceEqual(new[] { OrderedProgram.Solid }),
+        $"a stray glyph between two solids: got {string.Join(", ", stray)}");
+
+    // A tag this build does not know cannot be given to a program that ignores
+    // the tag.
+    var unknown = ProgramsOf(new[] { N, (PaintKindTag)9, N }, new[] { -1, -1, -1 }, 1, MaterialClass.UnlitOverlay);
+    Expect(
+        unknown.SequenceEqual(new[] { OrderedProgram.Solid, OrderedProgram.General, OrderedProgram.Solid }),
+        $"an unknown kind between two solids: got {string.Join(", ", unknown)}");
+
+    // A lit painter has no program per kind, so its runs name the general one.
+    var lit = ProgramsOf(new[] { N, G, St, G }, new[] { -1, 0, -1, 0 }, 1, MaterialClass.LitOpaque);
+    Expect(lit.SequenceEqual(new[] { OrderedProgram.General, OrderedProgram.General }),
+        $"a lit painter's glyph runs: got {string.Join(", ", lit)}");
+});
+
+Check("past the most runs, the frame is cut by material alone and its nodes drawn with the general program", () =>
+{
+    // Solids and gradients that alternate: one run each while the cut by kind is
+    // kept.
+    const int Most = DrawRouting.MostOrderedRuns;
+    PaintKindTag[] Alternating(int length)
+    {
+        return Enumerable.Range(0, length).Select(i => i % 2 == 0 ? N : Gr).ToArray();
+    }
+
+    int[] Nodes(int length)
+    {
+        return Enumerable.Repeat(-1, length).ToArray();
+    }
+
+    var kept = RunsOf(Alternating(Most), Nodes(Most), Most, 1, MaterialClass.UnlitOverlay);
+    Expect(kept.Count == Most, $"{Most} runs by kind were cut into {kept.Count}");
+    var keptPrograms = ProgramsOf(Alternating(Most), Nodes(Most), 1, MaterialClass.UnlitOverlay);
+    Expect(!keptPrograms.Contains(OrderedProgram.General),
+        "a frame of exactly the most runs is drawn with the general program");
+
+    // One more is the cut by material alone. `RunsOf` hands over a list that
+    // held a run, and the refused cut leaves its own runs in it, so one run
+    // also says that both were removed.
+    var past = RunsOf(Alternating(Most + 1), Nodes(Most + 1), Most + 1, 1, MaterialClass.UnlitOverlay);
+    var one = new[] { (Cls, 0, Most + 1) };
+    Expect(Same(past, one), $"past the bound: got {Shown(past)}, expected {Shown(one)}");
+    var pastPrograms = ProgramsOf(Alternating(Most + 1), Nodes(Most + 1), 1, MaterialClass.UnlitOverlay);
+    Expect(pastPrograms.SequenceEqual(new[] { OrderedProgram.General }),
+        $"past the bound the programs are {string.Join(", ", pastPrograms)}");
+
+    // The atlas still cuts there, and a glyph run between nodes stays its own.
+    var mixed = Alternating(Most + 1).Concat(new[] { G, G, N }).ToArray();
+    var atlas = Nodes(Most + 1).Concat(new[] { 0, 1, -1 }).ToArray();
+    var cut = RunsOf(mixed, atlas, mixed.Length, 2, MaterialClass.UnlitOverlay);
+    var byMaterial = new[] { (Cls, 0, Most + 1), (0, Most + 1, 1), (1, Most + 2, 1), (Cls, Most + 3, 1) };
+    Expect(Same(cut, byMaterial),
+        $"past the bound with glyphs: got {Shown(cut)}, expected {Shown(byMaterial)}");
+
+    // The bound is on the total number of runs of the cut by kind, whatever
+    // caused them. These nodes are all solids, so the kinds add no run, and
+    // both cuts give the same runs. The second cut has no bound and keeps each
+    // one, and every node then takes the general program.
+    var letters = Enumerable.Range(0, Most + 2).Select(i => i % 2 == 0 ? N : G).ToArray();
+    var sheets = Enumerable.Range(0, Most + 2).Select(i => i % 2 == 0 ? -1 : 0).ToArray();
+    var each = RunsOf(letters, sheets, letters.Length, 1, MaterialClass.UnlitOverlay);
+    Expect(each.Count == Most + 2, $"{Most + 2} runs by material were cut into {each.Count}");
+    var eachProgram = ProgramsOf(letters, sheets, 1, MaterialClass.UnlitOverlay);
+    Expect(eachProgram.All(p => p == OrderedProgram.General),
+        "past the bound, a solid between glyphs is not drawn with the general program");
+});
+
+Check("the bound that a caller gives replaces the recorded one", () =>
+{
+    // The render gate forces the general program with a bound of 0. A solid alone
+    // is one run, which is more than 0 and far fewer than the recorded bound.
+    var into = new List<KeyedRun>();
+    DrawRouting.CutRuns(
+        PaintOf(N), new[] { -1 }, Unclipped(1), OrderedClip.None, 1, 1, MaterialClass.UnlitOverlay, into, most: 0);
+    Expect(into.Count == 1 && into[0].Program == OrderedProgram.General,
+        $"with a bound of 0 a solid draws with {string.Join(", ", into.Select(r => r.Program))}, not General");
+});
+
+Check("the most runs of a frame cut by kind is the recorded 64", () =>
+{
+    // The value that `docs/design/unity-csharp-host.md` records with the reading
+    // behind it. The other checks derive their frames from the constant, so they
+    // hold for any value.
+    Expect(DrawRouting.MostOrderedRuns == 64,
+        $"MostOrderedRuns is {DrawRouting.MostOrderedRuns}, not the recorded 64");
+});
+
+Check("eighteen runs of alternating kinds keep the program of each kind", () =>
+{
+    // The number of runs of the showcase's `surfaces` scene, which has the most
+    // of the three scenes. A bound below it would draw that scene with the
+    // general program. The number is written here and not derived from the
+    // bound, so a lower bound fails.
+    const int Surfaces = 18;
+    var kinds = Enumerable.Range(0, Surfaces).Select(i => i % 2 == 0 ? N : Gr).ToArray();
+    var programs = ProgramsOf(kinds, Enumerable.Repeat(-1, Surfaces).ToArray(), 1, MaterialClass.UnlitOverlay);
+    var expected = Enumerable.Range(0, Surfaces)
+        .Select(i => i % 2 == 0 ? OrderedProgram.Solid : OrderedProgram.Gradient);
+    Expect(programs.SequenceEqual(expected),
+        $"{Surfaces} alternating instances: got {string.Join(", ", programs)}");
+});
+
+const OrderedClip None = OrderedClip.None;
+const OrderedClip OneBox = OrderedClip.OneBox;
+const OrderedClip Loop = OrderedClip.Loop;
+
+/// One instance of the clip test, over its own arrays.
+///
+/// The defaults are a 4 by 4 solid well inside one box that spans (10, 20) to
+/// (110, 80), with an edge width of 1. `Quad` is `(x, y, w, h)`, `Piece` is
+/// `(left, top, right, bottom)` or null for the whole box, `Pivot` is the point
+/// it turns about or null for the quad's top left corner, and each entry of
+/// `Boxes` is `(x, y, w, h)` then the four radii.
+OrderedClip ClipOf(
+    float[] quad = null,
+    float outset = 0.0f,
+    float rotation = 0.0f,
+    float[] piece = null,
+    float? word = null,
+    float[][] boxes = null,
+    float edge = 1.0f,
+    float[] pivot = null)
+{
+    boxes ??= new[] { ClipBoxOf() };
+    quad ??= new float[] { 50, 40, 4, 4 };
+    pivot ??= new[] { quad[0], quad[1] };
+    // One box before the instance's own that would cut it, and the instance at
+    // index 1, so a test that ignored the clip offset or the instance index
+    // reads the wrong values.
+    var heap = new float[] { 0, 0, 1, 1, 0, 0, 0, 0 }.Concat(boxes.SelectMany(b => b)).ToArray();
+    // The piece is row 1, after a row far outside every box.
+    var extents = new float[] { 900, 900, 901, 901 }.Concat(piece ?? new float[4]).ToArray();
+    var named = word ?? (piece == null ? 0.0f : (2 * PaintHeap.ExtentIndexScale) + PaintHeap.GrowLeft);
+    var inputs = new ClipInputs(
+        new float[] { 900, 900, 1, 1 }.Concat(quad).ToArray(),
+        new float[] { 1, 0, 0, 0, 1, outset, rotation, named },
+        // The instance before this one turns about a point far from every box.
+        new float[] { 1e6f, 1e6f, 0, 0, pivot[0], pivot[1], 0, 0 },
+        extents,
+        heap,
+        edge);
+    return DrawRouting.ClipStateOf(
+        new uint[] { 0, 0, 0, 1, (uint)N, 0, 1, (uint)boxes.Length }, inputs, 1);
+}
+
+/// The clip box that spans (10, 20) to (110, 80), with the given corner radii.
+float[] ClipBoxOf(float topLeft = 0, float topRight = 0, float bottomRight = 0, float bottomLeft = 0)
+{
+    return new float[] { 10, 20, 100, 60, topLeft, topRight, bottomRight, bottomLeft };
+}
+
+/// `(x, y, w, h)` of the quad with these four edges.
+float[] Edges(float left, float top, float right, float bottom)
+{
+    return new[] { left, top, right - left, bottom - top };
+}
+
+void IsNone(OrderedClip state, string what)
+{
+    Expect(state == OrderedClip.None, $"{what} has the clip state {state}, and no clip box cuts it");
+}
+
+/// For an instance with one clip box.
+void IsOneBox(OrderedClip state, string what)
+{
+    Expect(state == OrderedClip.OneBox, $"{what} has the clip state {state}, not OneBox");
+}
+
+/// For an instance with more than one clip box.
+void IsLoop(OrderedClip state, string what)
+{
+    Expect(state == OrderedClip.Loop, $"{what} has the clip state {state}, not Loop");
+}
+
+Check("an instance that lies inside every clip box needs no clip code", () =>
+{
+    // No box at all, and the arrays that hold them are empty.
+    IsNone(
+        DrawRouting.ClipStateOf(PaintOf(N), Unclipped(1), 0),
+        "an instance with a clip count of 0");
+    IsNone(ClipOf(), "an instance well inside one box");
+    IsNone(ClipOf(boxes: new[] { ClipBoxOf(), new float[] { 40, 30, 20, 20, 0, 0, 0, 0 } }),
+        "an instance inside both of two boxes");
+
+    // The quad grows by the edge width, 1, and each box is inset by it. So the
+    // quad's own limits are 2 inside the box: 12, 22, 108 and 78.
+    IsNone(ClipOf(Edges(12, 22, 108, 78)), "a quad exactly on the limit");
+    IsNone(ClipOf(Edges(14, 24, 106, 76), outset: 2), "a quad whose outset takes it to the limit");
+
+    // The pixels of a piece are the piece's, whatever the whole box does.
+    IsNone(ClipOf(new float[] { 0, 0, 500, 500 }, piece: new float[] { 12, 22, 108, 78 }),
+        "an occlusion piece inside the box, of an instance that is not");
+});
+
+Check("the clip test keeps an instance clear of the squares of all four rounded corners", () =>
+{
+    // With a radius of 16 the squares end at 26 and 94 across, and at 36 and 64
+    // down. The quad grows by the edge width, 1, so its own limits are 27, 93,
+    // 37 and 63. Every quad here is inside the box inset by the edge width.
+    var rounded = new[] { ClipBoxOf(16, 16, 16, 16) };
+    IsOneBox(ClipOf(new float[] { 12, 22, 4, 4 }, boxes: rounded), "a quad in the top left corner square");
+    // The clip coverage is 0 at (107.5, 22.5), a pixel of this quad.
+    IsOneBox(ClipOf(new float[] { 104, 22, 4, 4 }, boxes: rounded), "a quad in the top right corner square");
+    IsOneBox(ClipOf(new float[] { 104, 74, 4, 4 }, boxes: rounded), "a quad in the bottom right corner square");
+    IsOneBox(ClipOf(new float[] { 12, 74, 4, 4 }, boxes: rounded), "a quad in the bottom left corner square");
+
+    // The same quads, moved clear of the squares on one axis.
+    IsNone(ClipOf(new float[] { 50, 22, 4, 4 }, boxes: rounded), "a quad at the top edge, between the squares");
+    IsNone(ClipOf(new float[] { 50, 74, 4, 4 }, boxes: rounded), "a quad at the bottom edge, between the squares");
+    IsNone(ClipOf(new float[] { 12, 48, 4, 4 }, boxes: rounded), "a quad at the left edge, between the squares");
+    IsNone(ClipOf(new float[] { 104, 48, 4, 4 }, boxes: rounded), "a quad at the right edge, between the squares");
+
+    // Exactly on the limit of one axis, then one step of the grown edge past it
+    // on each side. The other axis is not clear, so it cannot give the answer.
+    IsNone(ClipOf(Edges(27, 22, 93, 78), boxes: rounded), "a quad on the left and right limits of the squares");
+    IsOneBox(ClipOf(Edges(MathF.BitDecrement(26) + 1, 22, 93, 78), boxes: rounded),
+        "a quad one step past the left limit of the squares");
+    IsOneBox(ClipOf(Edges(27, 22, MathF.BitIncrement(94) - 1, 78), boxes: rounded),
+        "a quad one step past the right limit of the squares");
+    IsNone(ClipOf(Edges(12, 37, 108, 63), boxes: rounded), "a quad on the top and bottom limits of the squares");
+    IsOneBox(ClipOf(Edges(12, MathF.BitDecrement(36) + 1, 108, 63), boxes: rounded),
+        "a quad one step past the top limit of the squares");
+    IsOneBox(ClipOf(Edges(12, 37, 108, MathF.BitIncrement(64) - 1), boxes: rounded),
+        "a quad one step past the bottom limit of the squares");
+});
+
+Check("a clipped instance takes the clip code when the edge width is not above zero", () =>
+{
+    IsOneBox(ClipOf(edge: 0), "an instance well inside its box, with an edge width of 0");
+    IsOneBox(ClipOf(edge: -1), "an instance well inside its box, with an edge width below 0");
+    // The shader's own rounding gives a coverage of 0 at a point on the edge of
+    // this clip box, although the quad does not cross it.
+    IsOneBox(
+        ClipOf(
+            new float[] { 45.30246f, 59.068787f, 45.240402f, 3.536644f },
+            outset: 2.1821325f,
+            boxes: new[] { new float[] { 43.120327f, 39.490353f, 49.604664f, 73.604866f, 0, 0, 0, 0 } },
+            edge: 0),
+        "a quad on the edge of its box, with an edge width of 0");
+
+    var none = new ClipInputs(
+        new float[4], new float[4], new float[4], Array.Empty<float>(), Array.Empty<float>(), 0.0f);
+    IsNone(DrawRouting.ClipStateOf(PaintOf(N), none, 0), "an instance with no clip box, with an edge width of 0");
+});
+
+Check("a clipped instance takes the clip code when the edge width is small against its coordinates", () =>
+{
+    var wrong = new List<string>();
+    void Is(OrderedClip expected, OrderedClip state, string what)
+    {
+        if (state != expected)
+        {
+            wrong.Add($"{what}: {state}, expected {expected}");
+        }
+    }
+
+    Is(OneBox, ClipOf(edge: float.Epsilon), "the smallest edge width above 0");
+
+    // Each quad is well inside its box, so the edge width alone decides.
+    var middle = new float[] { 1300, 1300, 4, 4 };
+    var around = new[] { new float[] { 1200, 1200, 200, 200, 0, 0, 0, 0 } };
+    Is(OneBox, ClipOf(middle, boxes: around, edge: 1e-5f), "coordinates near 1300, edge width 1e-5");
+    Is(None, ClipOf(middle, boxes: around, edge: 1), "coordinates near 1300, edge width 1");
+    Is(None,
+        ClipOf(
+            new float[] { 0.4f, 0.4f, 0.2f, 0.2f },
+            boxes: new[] { new float[] { 0.1f, 0.1f, 0.8f, 0.8f, 0, 0, 0, 0 } },
+            edge: 0.001f),
+        "coordinates of 0 to 1, edge width 0.001");
+    var far = new float[] { 99990, 99990, 4, 4 };
+    var there = new[] { new float[] { 99900, 99900, 200, 200, 0, 0, 0, 0 } };
+    Is(OneBox, ClipOf(far, boxes: there, edge: 1), "coordinates near 100000, edge width 1");
+    Is(None, ClipOf(far, boxes: there, edge: 2), "coordinates near 100000, edge width 2");
+
+    // The largest coordinate is 65536, so the limit is an edge width of exactly 1.
+    var limit = new[] { new float[] { 10, 20, 65526, 60, 0, 0, 0, 0 } };
+    Is(OneBox, ClipOf(boxes: limit, edge: 1), "an edge width exactly on the limit");
+    Is(None, ClipOf(boxes: limit, edge: MathF.BitIncrement(1)), "an edge width one step above the limit");
+
+    // One coordinate is large and the quad is near the origin.
+    Is(OneBox, ClipOf(boxes: new[] { new float[] { -100000, 20, 100110, 60, 0, 0, 0, 0 } }), "a distant left edge of the box");
+    Is(OneBox, ClipOf(boxes: new[] { new float[] { 10, -100000, 100, 100080, 0, 0, 0, 0 } }), "a distant top edge of the box");
+    Is(OneBox, ClipOf(boxes: new[] { new float[] { 10, 20, 100000, 60, 0, 0, 0, 0 } }), "a distant right edge of the box");
+    Is(OneBox, ClipOf(boxes: new[] { new float[] { 10, 20, 100, 100000, 0, 0, 0, 0 } }), "a distant bottom edge of the box");
+    Is(Loop, ClipOf(boxes: new[] { ClipBoxOf(), new float[] { 10, 20, 100000, 60, 0, 0, 0, 0 } }),
+        "a distant edge of the second box");
+
+    // The vertex stage places a corner at `pivot + (corner - pivot)`, also with
+    // a rotation of 0, so a distant pivot moves the point it places.
+    Is(OneBox, ClipOf(pivot: new float[] { 70000, 40 }), "a pivot distant on the x axis");
+    Is(OneBox, ClipOf(pivot: new float[] { 50, -70000 }), "a pivot distant on the y axis");
+    Is(OneBox, ClipOf(pivot: new[] { float.NaN, 40 }), "a pivot with a NaN on the x axis");
+    Is(OneBox, ClipOf(pivot: new[] { 50, float.NaN }), "a pivot with a NaN on the y axis");
+    Is(OneBox, ClipOf(piece: new float[] { 50, 40, 54, 44 }, pivot: new float[] { -70000, 40 }),
+        "an occlusion piece whose rect turns about a distant pivot");
+
+    // An input that a port of the shader found: it gives this quad a clip
+    // coverage of 0 at one of its points, and the pivot alone is the cause.
+    var found = new[] { 0.565149844f, -0.345230401f, 0.186775088f, 0.202046126f };
+    var box = new[]
+    {
+        0.471606523f, -0.345331907f, 0.3738617f, 0.569702685f,
+        0.0934654251f, 0.0934654251f, 0.0934654251f, 0.0934654251f,
+    };
+    const float Edge = 2.35699063e-05f;
+    Is(OneBox,
+        ClipOf(found, 5.43022688e-05f, boxes: new[] { box }, edge: Edge, pivot: new[] { -878.024048f, 21391.5352f }),
+        "the input that the port found");
+    Is(None,
+        ClipOf(found, 5.43022688e-05f, boxes: new[] { box }, edge: Edge, pivot: new[] { 0.6f, -0.3f }),
+        "the input that the port found, with the pivot inside its quad");
+
+    Expect(wrong.Count == 0, string.Join("; ", wrong));
+});
+
+Check("a glyph whose text node turns about a distant pivot takes the clip code", () =>
+{
+    // The packer gives a glyph the pivot of its text node.
+    var runs = ClipRunsOf(
+        new[] { N, G, G },
+        new float[] { 50, 50, 50 },
+        pivots: new float[] { 50, 70000, 50 });
+    var expected = new[] { (Cls, None, 0, 1), (0, OneBox, 1, 1), (0, None, 2, 1) };
+    Expect(runs.SequenceEqual(expected),
+        $"got {string.Join(", ", runs)}, expected {string.Join(", ", expected)}");
+});
+
+Check("an instance that a clip box may cut takes the one-box state with one box, and the loop with two", () =>
+{
+    IsLoop(ClipOf(boxes: new[] { ClipBoxOf(), new float[] { 52, 30, 20, 20, 0, 0, 0, 0 } }),
+        "an instance inside the first of two boxes and cut by the second");
+    IsLoop(ClipOf(boxes: new[] { new float[] { 52, 30, 20, 20, 0, 0, 0, 0 }, ClipBoxOf() }),
+        "an instance cut by the first of two boxes and inside the second");
+
+    // The next float past the limit, on each side. The limits are those of the
+    // check above.
+    IsOneBox(ClipOf(Edges(MathF.BitDecrement(12), 22, 108, 78)), "a quad one step past the left limit");
+    IsOneBox(ClipOf(Edges(12, MathF.BitDecrement(22), 108, 78)), "a quad one step past the top limit");
+    IsOneBox(ClipOf(Edges(12, 22, MathF.BitIncrement(108), 78)), "a quad one step past the right limit");
+    IsOneBox(ClipOf(Edges(12, 22, 108, MathF.BitIncrement(78))), "a quad one step past the bottom limit");
+
+    IsOneBox(ClipOf(new float[] { 10, 40, 4, 4 }), "a quad that touches the clip's left edge");
+    IsOneBox(ClipOf(new float[] { 50, 76, 4, 4 }), "a quad that touches the clip's bottom edge");
+    IsOneBox(ClipOf(new float[] { 300, 300, 4, 4 }), "a quad outside the box");
+
+    // The square of a corner, inside the box itself. The test takes the largest
+    // of the four radii, so the radius of any corner is enough.
+    var square = new float[] { 12, 22, 4, 4 };
+    IsOneBox(ClipOf(square, boxes: new[] { ClipBoxOf(topLeft: 16) }), "a quad in the corner square, radius 1 of 4");
+    IsOneBox(ClipOf(square, boxes: new[] { ClipBoxOf(topRight: 16) }), "a quad in the corner square, radius 2 of 4");
+    IsOneBox(ClipOf(square, boxes: new[] { ClipBoxOf(bottomRight: 16) }), "a quad in the corner square, radius 3 of 4");
+    IsOneBox(ClipOf(square, boxes: new[] { ClipBoxOf(bottomLeft: 16) }), "a quad in the corner square, radius 4 of 4");
+    IsOneBox(ClipOf(Edges(12, 22, 108, 78), boxes: new[] { ClipBoxOf(topLeft: 16) }),
+        "a quad on the limit of a box with one rounded corner");
+
+    IsOneBox(ClipOf(rotation: 0.01f), "a rotated instance");
+    IsOneBox(ClipOf(Edges(12, 22, 108, 78), outset: 1), "a quad whose outset takes it past the limit");
+    // A piece's cut edges do not grow, so a negative outset would move them
+    // inward in the test and not in the picture.
+    IsOneBox(ClipOf(outset: -1), "an instance with an outset below zero");
+    IsOneBox(ClipOf(piece: new float[] { 0, 22, 108, 78 }),
+        "an occlusion piece past the box, of an instance that is inside");
+    // A piece grows by the edge width as a whole box does, so its limits are the
+    // same. **It grows by the outset too, and no case here shows that.** The
+    // commit cuts no rect whose ink reaches past its box, so the outset of a
+    // piece is 0 in every frame that core can produce, and a test without that
+    // term gives the same answer there.
+    IsOneBox(ClipOf(piece: new float[] { MathF.BitDecrement(12), 22, 108, 78 }),
+        "an occlusion piece one step past the left limit");
+    IsOneBox(ClipOf(piece: new float[] { 12, MathF.BitDecrement(22), 108, 78 }),
+        "an occlusion piece one step past the top limit");
+    IsOneBox(ClipOf(piece: new float[] { 12, 22, MathF.BitIncrement(108), 78 }),
+        "an occlusion piece one step past the right limit");
+    IsOneBox(ClipOf(piece: new float[] { 12, 22, 108, MathF.BitIncrement(78) }),
+        "an occlusion piece one step past the bottom limit");
+    // The rasteriser draws a quad whose edges are exchanged.
+    IsOneBox(ClipOf(new float[] { 300, 40, -500, 4 }), "a quad with a width below zero, wider than the box");
+    IsOneBox(ClipOf(new float[] { 50, 300, 4, -500 }), "a quad with a height below zero, higher than the box");
+});
+
+Check("a NaN in any input of the clip test selects the clip code", () =>
+{
+    const float Nan = float.NaN;
+    for (var i = 0; i < 4; i++)
+    {
+        var quad = new float[] { 50, 40, 4, 4 };
+        quad[i] = Nan;
+        IsOneBox(ClipOf(quad), $"a NaN in word {i} of the quad");
+
+        var piece = new float[] { 50, 40, 54, 44 };
+        IsNone(ClipOf(piece: piece), "the piece before a word of it is a NaN");
+        piece[i] = Nan;
+        IsOneBox(ClipOf(piece: piece), $"a NaN in word {i} of the occlusion piece");
+    }
+    for (var i = 0; i < 8; i++)
+    {
+        var box = ClipBoxOf();
+        box[i] = Nan;
+        IsOneBox(ClipOf(boxes: new[] { box }), $"a NaN in word {i} of the clip box");
+        IsLoop(ClipOf(boxes: new[] { ClipBoxOf(), box }), $"a NaN in word {i} of the second clip box");
+    }
+    IsOneBox(ClipOf(outset: Nan), "a NaN outset");
+    IsOneBox(ClipOf(rotation: Nan), "a NaN rotation");
+    IsOneBox(ClipOf(word: Nan), "a NaN in the word that names the piece");
+    IsOneBox(ClipOf(edge: Nan), "a NaN edge width");
+});
+
+/// Each run of a frame of 4 by 4 instances at the given left edges, clipped by
+/// the box of `ClipBoxOf`: its key, clip state, first instance and count. Each
+/// one turns about its top left corner, or about the given x coordinate. Each
+/// has one clip box, or the given number of copies of it.
+List<(int Key, OrderedClip Clip, int Offset, int Count)> ClipRunsOf(
+    PaintKindTag[] kinds,
+    float[] lefts,
+    float edge = 1.0f,
+    OrderedClip documentClip = OrderedClip.Loop,
+    MaterialClass c = MaterialClass.UnlitOverlay,
+    float[] pivots = null,
+    int[] counts = null)
+{
+    var paint = PaintOf(kinds);
+    for (var i = 0; i < kinds.Length; i++)
+    {
+        paint[i * 4 + 2] = 0u;
+        paint[i * 4 + 3] = (uint)(counts?[i] ?? 1);
+    }
+    var atlas = kinds.Select(k => k == G ? 0 : -1).ToArray();
+    var inputs = new ClipInputs(
+        lefts.SelectMany(x => new float[] { x, 40, 4, 4 }).ToArray(),
+        new float[kinds.Length * 4],
+        (pivots ?? lefts).SelectMany(x => new float[] { x, 40, 0, 0 }).ToArray(),
+        Array.Empty<float>(),
+        ClipBoxOf().Concat(ClipBoxOf()).ToArray(),
+        edge);
+    var into = new List<KeyedRun>();
+    DrawRouting.CutRuns(paint, atlas, inputs, documentClip, kinds.Length, 1, c, into);
+    return into.Select(r => (r.Key, r.Clip, r.Offset, r.Count)).ToList();
+}
+
+Check("the ordered runs are cut where the clip state changes, for nodes and for glyphs", () =>
+{
+    // At 50 the instance is inside the box, at 10 it touches the edge. Each of
+    // the three states is next to each of the other two, for nodes and for
+    // glyphs.
+    var runs = ClipRunsOf(
+        new[] { N, N, N, N, N, N, G, G, G, G, G },
+        new float[] { 50, 60, 10, 10, 50, 10, 50, 10, 10, 10, 50 },
+        counts: new[] { 1, 2, 1, 2, 2, 1, 1, 1, 1, 2, 2 });
+    var expected = new[]
+    {
+        (Cls, None, 0, 2), (Cls, OneBox, 2, 1), (Cls, Loop, 3, 1), (Cls, None, 4, 1), (Cls, OneBox, 5, 1),
+        (0, None, 6, 1), (0, OneBox, 7, 2), (0, Loop, 9, 1), (0, None, 10, 1),
+    };
+    Expect(runs.SequenceEqual(expected),
+        $"runs by clip state: got {string.Join(", ", runs)}, expected {string.Join(", ", expected)}");
+
+    // The document's own bit has no part in this cut.
+    var unclipped = ClipRunsOf(new[] { N, N }, new float[] { 50, 10 }, documentClip: None);
+    Expect(unclipped.SequenceEqual(new[] { (Cls, None, 0, 1), (Cls, OneBox, 1, 1) }),
+        $"the document's bit changed the runs: {string.Join(", ", unclipped)}");
+
+    // A lit painter's glyph runs take the clip state as well.
+    var lit = ClipRunsOf(new[] { N, G, G }, new float[] { 50, 50, 10 }, c: MaterialClass.LitOpaque);
+    Expect(lit.SequenceEqual(new[] { (0, None, 1, 1), (0, OneBox, 2, 1) }),
+        $"a lit painter's glyph runs: {string.Join(", ", lit)}");
+});
+
+Check("the general program takes the loop for an instance with one clip box", () =>
+{
+    // A kind that this build does not know draws with the general program, whose
+    // vertex stage has no storage buffer left for the clip boxes.
+    var unknown = (PaintKindTag)9;
+    var runs = ClipRunsOf(new[] { unknown, unknown, N, G }, new float[] { 50, 10, 10, 10 });
+    Expect(
+        runs.SequenceEqual(new[] { (Cls, None, 0, 1), (Cls, Loop, 1, 1), (Cls, OneBox, 2, 1), (0, OneBox, 3, 1) }),
+        $"an unknown kind, a solid and a glyph: got {string.Join(", ", runs)}");
+});
+
+Check("the same frame cut again with a larger edge width takes the clip code", () =>
+{
+    var kinds = new[] { N };
+    // 2 inside the box: on the limit with a width of 1, and past it with 1.5.
+    var at = new float[] { 12 };
+    var narrow = ClipRunsOf(kinds, at, edge: 1.0f);
+    var wide = ClipRunsOf(kinds, at, edge: 1.5f);
+    Expect(narrow.SequenceEqual(new[] { (Cls, None, 0, 1) }), $"at a width of 1: {string.Join(", ", narrow)}");
+    Expect(wide.SequenceEqual(new[] { (Cls, OneBox, 0, 1) }), $"at a width of 1.5: {string.Join(", ", wide)}");
+});
+
+Check("past the most runs, every run takes the clip state of the document", () =>
+{
+    // Clip states that alternate count towards the bound as kinds do.
+    const int Most = DrawRouting.MostOrderedRuns;
+    var kept = ClipRunsOf(
+        Enumerable.Repeat(N, Most).ToArray(),
+        Enumerable.Range(0, Most).Select(i => i % 2 == 0 ? 50f : 10f).ToArray());
+    Expect(kept.Count == Most, $"{Most} runs by clip state were cut into {kept.Count}");
+
+    var kinds = Enumerable.Repeat(N, Most + 1).Append(G).ToArray();
+    var lefts = Enumerable.Range(0, Most + 2).Select(i => i % 2 == 0 ? 50f : 10f).ToArray();
+    foreach (var document in new[] { None, Loop })
+    {
+        var past = ClipRunsOf(kinds, lefts, documentClip: document);
+        var expected = new[] { (Cls, document, 0, Most + 1), (0, document, Most + 1, 1) };
+        Expect(past.SequenceEqual(expected),
+            $"past the bound: got {string.Join(", ", past)}, expected {string.Join(", ", expected)}");
+    }
+});
+
+Check("an overlay painter has a class material per program and clip state it draws with, and a lit one has one", () =>
+{
+    // Every material has its own index, and the index says which it is.
+    var programs = Enum.GetValues<OrderedProgram>();
+    var clips = Enum.GetValues<OrderedClip>();
+    var indices = new List<int>();
+    foreach (var program in programs)
+    {
+        foreach (var clip in clips)
+        {
+            // The general program has no material for one box.
+            if (program == OrderedProgram.General && clip == OrderedClip.OneBox)
+            {
+                continue;
+            }
+            var at = DrawRouting.ClassMaterialAt(program, clip);
+            indices.Add(at);
+            Expect(DrawRouting.ProgramAt(at) == program && DrawRouting.ClassClipAt(at) == clip,
+                $"class material {at} is not the one of {program} and {clip}");
+        }
+    }
+    Expect(indices.OrderBy(i => i).SequenceEqual(Enumerable.Range(0, 11)),
+        $"the class materials have the indices {string.Join(", ", indices)}");
+
+    // Asked for it, the lookup answers with the loop, which is right for every
+    // instance.
+    Expect(
+        DrawRouting.ClassMaterialAt(OrderedProgram.General, OrderedClip.OneBox)
+            == DrawRouting.ClassMaterialAt(OrderedProgram.General, OrderedClip.Loop),
+        "the general program's material for one box is not the one with the loop");
+
+    var texts = new List<int>();
+    foreach (var atlas in new[] { 0, 1, 2 })
+    {
+        foreach (var clip in clips)
+        {
+            var at = DrawRouting.TextMaterialAt(atlas, clip);
+            texts.Add(at);
+            Expect(DrawRouting.AtlasAt(at) == atlas && DrawRouting.TextClipAt(at) == clip,
+                $"text material {at} is not the one of atlas {atlas} and {clip}");
+        }
+    }
+    Expect(texts.OrderBy(i => i).SequenceEqual(Enumerable.Range(0, DrawRouting.TextMaterials(3))),
+        $"the text materials of three atlases have the indices {string.Join(", ", texts)}");
+
+    Expect(DrawRouting.TextMaterials(1) == 3, "an atlas does not have three text materials");
+    Expect(DrawRouting.ClassMaterials(MaterialClass.UnlitOverlay) == 11,
+        "an overlay painter does not have two general class materials and three for each kind");
+    Expect(DrawRouting.ClassMaterials(MaterialClass.LitOpaque) == 1, "an opaque lit painter has a kind material");
+    Expect(DrawRouting.ClassMaterials(MaterialClass.LitCutout) == 1, "a cutout lit painter has a kind material");
+    // A lit painter's one material is the first, whatever the document clips.
+    Expect(DrawRouting.ProgramAt(0) == OrderedProgram.General, "the first class material is not a general one");
+});
+
 Check("a lit painter's glyph runs are cut around its nodes, and its nodes cut none", () =>
 {
     // Nodes take BatchRendererGroup, so each one ends a glyph run. The second
@@ -5111,7 +5814,7 @@ Check("a lit painter's glyph runs are cut around its nodes, and its nodes cut no
     var one = new[] { (0, 0, 1) };
     Expect(Same(stray, one), $"a stray lit glyph: got {Shown(stray)}, expected {Shown(one)}");
     Expect(
-        DrawRouting.OrderedKeyOf(PaintOf(G), new[] { -1 }, 0, 1, MaterialClass.LitOpaque)
+        DrawRouting.OrderedKeyOf(PaintOf(G), new[] { -1 }, 0, 1, MaterialClass.LitOpaque).Key
             == DrawRouting.NotOrdered,
         "a lit glyph with no atlas resolves to a material on the ordered path");
 });
@@ -5122,17 +5825,17 @@ Check("a lit painter's node never takes a text material, whatever atlas it carri
     // packer writes has atlas -1, so only a fixture that gives a node a valid
     // atlas can tell a guard that is there from one that is not.
     Expect(
-        DrawRouting.OrderedKeyOf(PaintOf(N), new[] { 0 }, 0, 2, MaterialClass.LitOpaque)
+        DrawRouting.OrderedKeyOf(PaintOf(N), new[] { 0 }, 0, 2, MaterialClass.LitOpaque).Key
             == DrawRouting.NotOrdered,
         "a lit painter's node with atlas 0 resolves to a material on the ordered path");
     Expect(
-        DrawRouting.OrderedKeyOf(PaintOf(N), new[] { 1 }, 0, 2, MaterialClass.LitCutout)
+        DrawRouting.OrderedKeyOf(PaintOf(N), new[] { 1 }, 0, 2, MaterialClass.LitCutout).Key
             == DrawRouting.NotOrdered,
         "a lit cutout painter's node with atlas 1 resolves to a material on the ordered path");
     // **An overlay painter's node takes the class material whatever its atlas
     // says**: only a glyph reads the atlas.
     Expect(
-        DrawRouting.OrderedKeyOf(PaintOf(N), new[] { 0 }, 0, 2, MaterialClass.UnlitOverlay) == Cls,
+        DrawRouting.OrderedKeyOf(PaintOf(N), new[] { 0 }, 0, 2, MaterialClass.UnlitOverlay).Key == Cls,
         "an overlay painter's node with atlas 0 resolves to a text material");
     var runs = RunsOf(new[] { N, G, N }, new[] { 0, 0, 1 }, 3, 2, MaterialClass.LitOpaque);
     var expected = new[] { (0, 1, 1) };
@@ -5144,11 +5847,11 @@ Check("an atlas exactly at the material count is the class material, not an inde
 {
     // Two text materials: indices 0 and 1 are materials, 2 is one past the end.
     var paint = PaintOf(G);
-    Expect(DrawRouting.OrderedKeyOf(paint, new[] { 1 }, 0, 2, MaterialClass.UnlitOverlay) == 1,
+    Expect(DrawRouting.OrderedKeyOf(paint, new[] { 1 }, 0, 2, MaterialClass.UnlitOverlay).Key == 1,
         "the last text material's atlas does not resolve to itself");
-    Expect(DrawRouting.OrderedKeyOf(paint, new[] { 2 }, 0, 2, MaterialClass.UnlitOverlay) == Cls,
+    Expect(DrawRouting.OrderedKeyOf(paint, new[] { 2 }, 0, 2, MaterialClass.UnlitOverlay).Key == Cls,
         "an atlas equal to the material count resolves to an index past the array");
-    Expect(DrawRouting.OrderedKeyOf(paint, new[] { 2 }, 0, 2, MaterialClass.LitOpaque)
+    Expect(DrawRouting.OrderedKeyOf(paint, new[] { 2 }, 0, 2, MaterialClass.LitOpaque).Key
             == DrawRouting.NotOrdered,
         "a lit glyph with an atlas equal to the material count is drawn");
     var runs = RunsOf(new[] { G, G }, new[] { 1, 2 }, 2, 2, MaterialClass.UnlitOverlay);

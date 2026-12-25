@@ -1,0 +1,20 @@
+14:25:52 cost r1-rest-bound0 start: -renderer painter -pulse 0 -most-runs 0; hash ok; battery 33.2 C, Thermal Status: 0, cores 0-7, governor schedutil
+14:29:25 cost r1-rest-bound0 end: exit 0; hash ok; battery 33.6 C, Thermal Status: 0, cores 0-7, governor schedutil
+14:29:33 cost r1-rest-unbounded start: -renderer painter -pulse 0 -most-runs 1000000; hash ok; battery 33.6 C, Thermal Status: 0, cores 0-7, governor schedutil
+14:33:06 cost r1-rest-unbounded end: exit 0; hash ok; battery 33.9 C, Thermal Status: 0, cores 0-7, governor schedutil
+14:33:14 cost r1-every-bound0 start: -renderer painter -pulse 0 -most-runs 0 -draw-every-frame; hash ok; battery 33.9 C, Thermal Status: 0, cores 0-7, governor schedutil
+14:36:47 cost r1-every-bound0 end: exit 0; hash ok; battery 33.7 C, Thermal Status: 0, cores 0-7, governor schedutil
+14:36:55 cost r1-every-unbounded start: -renderer painter -pulse 0 -most-runs 1000000 -draw-every-frame; hash ok; battery 33.7 C, Thermal Status: 0, cores 0-7, governor schedutil
+14:40:28 cost r1-every-unbounded end: exit 0; hash ok; battery 33.2 C, Thermal Status: 0, cores 0-7, governor schedutil
+14:40:36 cost r1-every-product start: -renderer painter -pulse 0 -draw-every-frame; hash ok; battery 33.2 C, Thermal Status: 0, cores 0-7, governor schedutil
+14:44:09 cost r1-every-product end: exit 0; hash ok; battery 32.4 C, Thermal Status: 0, cores 0-7, governor schedutil
+14:44:17 cost r2-every-product start: -renderer painter -pulse 0 -draw-every-frame; hash ok; battery 32.4 C, Thermal Status: 0, cores 0-7, governor schedutil
+14:47:49 cost r2-every-product end: exit 0; hash ok; battery 31.9 C, Thermal Status: 0, cores 0-7, governor schedutil
+14:47:57 cost r2-every-unbounded start: -renderer painter -pulse 0 -most-runs 1000000 -draw-every-frame; hash ok; battery 31.7 C, Thermal Status: 0, cores 0-7, governor schedutil
+14:51:30 cost r2-every-unbounded end: exit 0; hash ok; battery 31.3 C, Thermal Status: 0, cores 0-7, governor schedutil
+14:51:38 cost r2-every-bound0 start: -renderer painter -pulse 0 -most-runs 0 -draw-every-frame; hash ok; battery 31.3 C, Thermal Status: 0, cores 0-7, governor schedutil
+14:55:11 cost r2-every-bound0 end: exit 0; hash ok; battery 30.9 C, Thermal Status: 0, cores 0-7, governor schedutil
+14:55:19 cost r2-rest-unbounded start: -renderer painter -pulse 0 -most-runs 1000000; hash ok; battery 30.9 C, Thermal Status: 0, cores 0-7, governor schedutil
+14:58:52 cost r2-rest-unbounded end: exit 0; hash ok; battery 30.5 C, Thermal Status: 0, cores 0-7, governor schedutil
+14:59:00 cost r2-rest-bound0 start: -renderer painter -pulse 0 -most-runs 0; hash ok; battery 30.5 C, Thermal Status: 0, cores 0-7, governor schedutil
+15:02:33 cost r2-rest-bound0 end: exit 0; hash ok; battery 30.2 C, Thermal Status: 0, cores 0-7, governor schedutil

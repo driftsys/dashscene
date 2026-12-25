@@ -1,0 +1,11 @@
+clip.png             only in docs/archive/2026-12-24-painter-run-programs/step2a-1504/task7/render  FAIL
+control.png          1024x768 RGBA  0 pixels differ, largest 0 levels
+cutout-high.png      1024x768 RGBA  0 pixels differ, largest 0 levels
+cutout-low.png       1024x768 RGBA  0 pixels differ, largest 0 levels
+order.png            1024x768 RGBA  0 pixels differ, largest 0 levels
+overlay.png          1024x768 RGBA  280 pixels differ, largest 1 levels  FAIL
+settle-1.png         1024x768 RGBA  280 pixels differ, largest 1 levels  FAIL
+settle-60.png        1024x768 RGBA  280 pixels differ, largest 1 levels  FAIL
+settle.png           1024x768 RGBA  7 pixels differ, largest 1 levels
+thread-cost.png      1024x768 RGBA  280 pixels differ, largest 1 levels  FAIL
+9 pictures compared, 5 failed, limits 200 pixels and 2 levels

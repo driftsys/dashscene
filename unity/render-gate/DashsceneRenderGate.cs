@@ -37,10 +37,30 @@
 // - It is not an oracle. It asserts that ink landed where the committed tables
 //   put a node, not that the ink is the right colour — that is issue #828's
 //   portable conformance suite — except at three of the order check's seven
-//   points, one per material, whose predicates read the colour to R-E22's
-//   tolerance; the four over the veil bound it loosely.
-// - It draws two documents: `goldens/dsb/v03-paint.dsb` for the ink checks,
-//   and `unity/render-gate/order.dsb` for the order check below.
+//   points, one per material, at one point of each stroke and of the linear
+//   gradient of `v03-paint.dsb` (story #1504), and at the clip check's points,
+//   whose predicates read the colour to R-E22's tolerance; the order check's
+//   four over the veil bound it loosely.
+// - It draws three documents: `goldens/dsb/v03-paint.dsb` for the ink checks,
+//   and `unity/render-gate/order.dsb` and `unity/render-gate/clip.dsb` for the
+//   order check and the clip check below.
+//
+// **The clip check (story #1504)** draws a third document in which a single clip
+// box cuts a solid, a gradient, a stroke and a glyph run, and two boxes clip one
+// more solid. Each has one probe that its boxes keep. The first four have one that
+// their box cuts, and the last has one that only its inner box cuts and one that
+// only its outer box cuts. Only this document has runs in the one-box state: the
+// node that a box cuts in `v03-paint.dsb` names two boxes and takes the clip
+// loop, and the clip box of `order.dsb` cuts no instance, so every instance of
+// `order.dsb` takes the "none" state.
+//
+// **That document is drawn four times**, at the same points: with the painter's
+// own cut, with the general program for every node but the glyphs, which the glyph
+// program draws, with that and no clip code, and with the clip loop in place of
+// the one-box code. No document here selects the
+// general program on the ordered path, or the loop of the gradient, stroke or
+// glyph program. The painter has the three forced cuts under
+// `DASHSCENE_RENDER_GATE` alone, which this gate's player build defines.
 //
 // **The order check (issue #1402)** draws a second document through the
 // cascade — a full-bleed backdrop, black glyphs over an opaque fill, a
@@ -74,6 +94,8 @@ using Unity.Profiling;
 using UnityEngine;
 using UnityEngine.Rendering;
 using UnityEngine.Rendering.Universal;
+using GradientKind = Driftsys.Dashscene.BoundaryB.GradientKind;
+using StrokeAlign = Driftsys.Dashscene.BoundaryB.StrokeAlign;
 
 /// <summary>Draws a document in a player and checks that ink landed.</summary>
 public sealed class DashsceneRenderGate : MonoBehaviour
@@ -84,6 +106,10 @@ public sealed class DashsceneRenderGate : MonoBehaviour
     /// The order fixture, relative to StreamingAssets. Written there by the
     /// recipe beside the two faces its text needs.
     private const string OrderDocumentFile = "order.dsb";
+
+    /// The clip fixture, relative to StreamingAssets. Written there by the
+    /// recipe.
+    private const string ClipDocumentFile = "clip.dsb";
 
     /// The lower bound of a channel that is `1` in the fixture, and the upper
     /// bound of one that is `0`, after whatever the pipeline does to colours.
@@ -329,6 +355,24 @@ public sealed class DashsceneRenderGate : MonoBehaviour
         public Color? Solid;
     }
 
+    /// One point of a stroke or of a linear gradient, and the colour the
+    /// document's tables give it.
+    private struct KindProbe
+    {
+        public int Instance;
+
+        /// The instance's kind: `Stroke` or `FillGradient`.
+        public uint Kind;
+
+        /// The row of that kind's table the instance draws from.
+        public int Row;
+
+        /// The point, in viewport coordinates.
+        public Vector2 Point;
+
+        public Color Expected;
+    }
+
     private DashsceneRuntime _runtime;
     private BrgPainter _painter;
 
@@ -433,6 +477,12 @@ public sealed class DashsceneRenderGate : MonoBehaviour
 
     private List<Sample> _samples;
 
+    /// The points [`JudgeKindProbes`] reads, from [`BuildKindProbes`].
+    private readonly List<KindProbe> _kindProbes = new List<KindProbe>();
+
+    /// How many rows the packed stroke table of the overlay document has.
+    private int _strokeRows;
+
     /// The packing the samples were built from, kept so the background probe
     /// can be tested against the same quads the corner probes are.
     private FramePacker _probe;
@@ -462,6 +512,72 @@ public sealed class DashsceneRenderGate : MonoBehaviour
     /// Whether the run has moved on from the plan above to the order fixture.
     private bool _orderPhase;
 
+    /// Whether the run has moved on from the order fixture to the clip fixture.
+    private bool _clipPhase;
+
+    /// Whether the run is past the end of `Plan`, on one of the two fixtures.
+    private bool PastPlan => _orderPhase || _clipPhase;
+
+    /// The clip fixture's packing, from which its probes are placed.
+    private FramePacker _clipProbe;
+
+    /// `BrgPainter.OrderedRunAgreement` after the last drawn frame of the clip
+    /// fixture. Seeded with one disagreement for each take, as [`_overlayRuns`]
+    /// is.
+    private (int Disagreeing, int General, int Solid, int Gradient, int Stroke, int OneBox, int Loop)
+        _clipRuns = (1, 0, 0, 0, 0, 0, 0);
+
+    /// One frame of the clip fixture: how the painter is made to cut its runs,
+    /// and what that cut must be.
+    private readonly struct ClipTake
+    {
+        public ClipTake(string label, string cut, bool clips, params int[] runs)
+        {
+            Label = label;
+            Cut = cut;
+            Clips = clips;
+            Runs = runs;
+        }
+
+        /// The name of its picture.
+        public string Label { get; }
+
+        /// The name of a `BrgPainter.GateCut`.
+        ///
+        /// **A string**, because the editor compiles this file without
+        /// `DASHSCENE_RENDER_GATE`, and the package has no such type there.
+        public string Cut { get; }
+
+        /// Whether the clip boxes cut. Where they do not, a point outside a box
+        /// has the node's own colour.
+        public bool Clips { get; }
+
+        /// The runs with the general program, then of solids, gradients and
+        /// strokes, then those with the code for one clip box and with the loop.
+        /// A glyph run counts as general.
+        public int[] Runs { get; }
+    }
+
+    /// The four frames of the clip fixture.
+    ///
+    /// The document has the backdrop, one node of each kind that one box cuts, a
+    /// glyph run that one box cuts, and a solid that two boxes cut. The first
+    /// frame is the painter's own cut. In the next two the general program draws
+    /// every node but the glyphs, in one run before them and one after, and the
+    /// glyph program draws the glyphs, with the clip loop and without it. In the
+    /// last the four one-box runs take the loop, so the gradient, the stroke and
+    /// the glyph programs draw with it.
+    private static readonly ClipTake[] ClipTakes =
+    {
+        new ClipTake("clip", "None", true, 1, 3, 1, 1, 4, 1),
+        new ClipTake("clip-general", "General", true, 3, 0, 0, 0, 0, 3),
+        new ClipTake("clip-general-unclipped", "GeneralWithoutClips", false, 3, 0, 0, 0, 0, 0),
+        new ClipTake("clip-loop", "LoopForOneBox", true, 1, 3, 1, 1, 0, 5),
+    };
+
+    /// The index in `ClipTakes` of the frame that is drawn now.
+    private int _clipTake;
+
     /// The order fixture's packing, from which the glyph probes are placed.
     private FramePacker _orderProbe;
 
@@ -472,10 +588,24 @@ public sealed class DashsceneRenderGate : MonoBehaviour
     /// is the only part of this run with text materials on the painter.
     ///
     /// **`Judge` runs before `BeginOrder`**, so a reading taken there compares
-    /// the class material and nothing else — measured: it reported one
-    /// material. Seeded to -1 so a phase that never took it fails rather than
-    /// reporting a comparison that did not happen.
+    /// the class materials and nothing else. Seeded to -1 so a phase that never
+    /// took it fails rather than reporting a comparison that did not happen.
     private int _orderKindSetCompared = -1;
+
+    /// The materials of an overlay painter with the order fixture's two sheets:
+    /// the class materials, and for each sheet one text material per clip state.
+    private const int OrderMaterials = OverlayClassMaterials + 6;
+
+    /// The class materials of an overlay painter: the general program with the
+    /// clip loop and without it, and the program for each of the three kinds of
+    /// paint in the three clip states.
+    private const int OverlayClassMaterials = 11;
+
+    /// `BrgPainter.OrderedRunAgreement` after the first drawn overlay frame.
+    ///
+    /// **Seeded with one disagreement**, so a run that never read it fails.
+    private (int Disagreeing, int General, int Solid, int Gradient, int Stroke, int OneBox, int Loop)
+        _overlayRuns = (1, 0, 0, 0, 0, 0, 0);
 
     /// What the first drawn frame sent to the instance buffer, once one has.
     ///
@@ -650,23 +780,39 @@ public sealed class DashsceneRenderGate : MonoBehaviour
         // carries what frame N-1 asked for — which is why a step's capture is
         // taken one frame after its last settled frame, and why no end-of-frame
         // hook is needed anywhere in this file.
-        // **The step says how long it runs.** The order phase runs past the
-        // end of `Plan`, so it takes the settle count directly rather than
-        // indexing a step that does not exist.
-        var runFor = _orderPhase ? SettleFrames : Plan[_step].Frames;
+        // **The step says how long it runs.** The order phase and the clip
+        // phase run past the end of `Plan`, so they take the settle count
+        // directly rather than indexing a step that does not exist.
+        var runFor = PastPlan ? SettleFrames : Plan[_step].Frames;
         if (_framesInStep > runFor)
         {
-            if (_orderPhase)
+            if (_clipPhase)
+            {
+                Capture(ClipTakes[_clipTake].Label);
+                JudgeClip(ClipTakes[_clipTake]);
+                if (_clipTake + 1 == ClipTakes.Length || !BeginClipTake(_clipTake + 1))
+                {
+                    Finish();
+                    return;
+                }
+            }
+            else if (_orderPhase)
             {
                 Capture("order");
                 JudgeOrder();
-                Finish();
-                return;
+                if (!BeginClip())
+                {
+                    Finish();
+                    return;
+                }
             }
-            Capture(Plan[_step].Label);
-            if (!Advance())
+            else
             {
-                return;
+                Capture(Plan[_step].Label);
+                if (!Advance())
+                {
+                    return;
+                }
             }
         }
 
@@ -674,7 +820,7 @@ public sealed class DashsceneRenderGate : MonoBehaviour
 
         try
         {
-            if (!_orderPhase && Plan[_step].Label == SettleLabel)
+            if (!PastPlan && Plan[_step].Label == SettleLabel)
             {
                 DriveSettleFrame();
 
@@ -691,12 +837,22 @@ public sealed class DashsceneRenderGate : MonoBehaviour
             _runtime.Tick(Time.deltaTime);
             using (var lease = _runtime.AcquireFrame())
             {
-                if (_painter != null && (_orderPhase || Plan[_step].Draw))
+                if (_painter != null && (PastPlan || Plan[_step].Draw))
                 {
                     _painter.Draw(lease);
                     lease.MarkDrawn();
 
-                    if (_orderPhase)
+                    if (_clipPhase)
+                    {
+                        if (_clipProbe == null)
+                        {
+                            _clipProbe = new FramePacker();
+                            _clipProbe.Pack(
+                                lease.Frame, MaterialClass.UnlitOverlay, _orderAtlases);
+                        }
+                        _clipRuns = _painter.OrderedRunAgreement(_runtime.KindSet());
+                    }
+                    else if (_orderPhase)
                     {
                         if (_orderProbe == null)
                         {
@@ -705,15 +861,13 @@ public sealed class DashsceneRenderGate : MonoBehaviour
                                 lease.Frame, MaterialClass.UnlitOverlay, _orderAtlases);
                         }
 
-                        // **After a draw, not after `SetAtlases`.** The
-                        // materials exist from the install, and the keywords
-                        // reach them from `ApplyKindSet` inside `Draw` — so a
-                        // reading taken before this frame would report the
-                        // shader defaults every text material starts at, which
-                        // is exactly the state this is here to catch.
+                        // **After a draw, not after `SetAtlases`.** The clip
+                        // keyword is set when a material is made, but the
+                        // stroke keyword of the general class materials comes
+                        // from `ApplyKindSet` inside `Draw`.
                         if (_orderKindSetCompared < 0)
                         {
-                            var agreement = _painter.KindSetKeywordAgreement();
+                            var agreement = _painter.KindSetKeywordAgreement(_runtime.KindSet());
                             _orderKindSetCompared = agreement.Compared;
                             _orderKindSetDisagreeing = agreement.Disagreeing;
                         }
@@ -728,6 +882,7 @@ public sealed class DashsceneRenderGate : MonoBehaviour
                         // are stated over.
                         _firstUpload = _painter.LastUpload;
                         _haveUpload = true;
+                        _overlayRuns = _painter.OrderedRunAgreement(_runtime.KindSet());
                     }
                 }
             }
@@ -737,7 +892,7 @@ public sealed class DashsceneRenderGate : MonoBehaviour
             // ended between two `Update` calls — so each push is one reading.
             // The accumulator is keyed on the entry, so the four picture steps
             // reset it and only the thread-cost step's window closes.
-            if (!_orderPhase && Plan[_step].Draw)
+            if (!PastPlan && Plan[_step].Draw)
             {
                 var sample = _threadCost.Push(Plan[_step].Label, Width, Height);
                 if (sample != null)
@@ -1131,6 +1286,7 @@ public sealed class DashsceneRenderGate : MonoBehaviour
 
             _samples.Add(sample);
         }
+        BuildKindProbes(probe);
 
         var strokes = 0;
         var clipped = 0;
@@ -1162,6 +1318,101 @@ public sealed class DashsceneRenderGate : MonoBehaviour
         Line($"excluded: {strokes} stroke(s), {clipped} clipped centre(s), "
              + $"{transparent} transparent");
         Line($"diagnostics: {probe.Diagnostics}");
+    }
+
+    /// Choose one point in each stroke and in each linear gradient whose colour
+    /// the document's tables give without the shading arithmetic.
+    ///
+    /// - **A stroke**: the middle of its band, halfway down the box's left
+    ///   edge. The colour is the stroke row's.
+    /// - **A linear gradient**: the point between the origin handle and the
+    ///   primary one that is at the offset of the first stop strictly between 0
+    ///   and 1. The ramp has that stop's own colour there. The other gradient
+    ///   shapes get no probe. A pixel is read up to one half from the point, and
+    ///   on this fixture that moved the diamond's colour by 0.018, more than
+    ///   [`ColourEpsilon`] (2026-12-25). The same material draws every shape.
+    ///
+    /// Like [`SolidColour`], only where the colour is opaque, no clip excludes
+    /// the point and no later instance's quad reaches it.
+    private void BuildKindProbes(FramePacker packer)
+    {
+        _strokeRows = packer.StrokeFloats / (PaintHeap.StrokeWords * 4);
+        for (var i = 0; i < packer.InstanceCount; i++)
+        {
+            var kind = packer.Paint[(i * 4) + 0];
+            var row = (int)packer.Paint[(i * 4) + 1];
+            var origin = new Vector2(packer.Quad[(i * 4) + 0], packer.Quad[(i * 4) + 1]);
+            var size = new Vector2(packer.Quad[(i * 4) + 2], packer.Quad[(i * 4) + 3]);
+
+            Vector2 own;
+            Color colour;
+            if (kind == (uint)PaintKindTag.Stroke)
+            {
+                var at = row * PaintHeap.StrokeWords * 4;
+                var width = packer.Strokes[at + 4];
+                // How far the middle of the band is outside the box's edge.
+                var align = (StrokeAlign)(int)packer.Strokes[at + 5];
+                var outside = align == StrokeAlign.Inside ? -width * 0.5f
+                    : align == StrokeAlign.Outside ? width * 0.5f
+                    : 0.0f;
+                own = origin + new Vector2(-outside, size.y * 0.5f);
+                colour = ColourAt(packer.Strokes, at);
+            }
+            else if (kind == (uint)PaintKindTag.FillGradient)
+            {
+                var at = (packer.GradientBase + (row * PaintHeap.GradientWords)) * 4;
+                var stop = InteriorStop(packer.Paints, at);
+                if (stop < 0
+                    || (GradientKind)(int)packer.Paints[at + 6] != GradientKind.Linear)
+                {
+                    continue;
+                }
+                var start = new Vector2(packer.Paints[at + 0], packer.Paints[at + 1]);
+                var end = new Vector2(packer.Paints[at + 2], packer.Paints[at + 3]);
+                own = origin + (size * Vector2.LerpUnclamped(start, end, packer.Paints[at + 8 + stop]));
+                colour = ColourAt(packer.Paints, at + 16 + (stop * 4));
+            }
+            else
+            {
+                continue;
+            }
+
+            var point = Placed(packer, i, own);
+            if (colour.a * packer.Shade[(i * 4) + 0] < 0.99f
+                || !ClipContains(packer, i, point)
+                || LaterInstanceCovers(packer, i, point))
+            {
+                continue;
+            }
+            _kindProbes.Add(new KindProbe
+            {
+                Instance = i,
+                Kind = kind,
+                Row = row,
+                Point = ToViewport(point),
+                Expected = colour,
+            });
+        }
+    }
+
+    /// The first stop of the gradient row at `at` whose offset is strictly
+    /// between 0 and 1, or -1.
+    private static int InteriorStop(float[] paints, int at)
+    {
+        var count = (int)paints[at + 7];
+        for (var s = 0; s < count; s++)
+        {
+            if (paints[at + 8 + s] > 0.0f && paints[at + 8 + s] < 1.0f)
+            {
+                return s;
+            }
+        }
+        return -1;
+    }
+
+    private static Color ColourAt(float[] words, int at)
+    {
+        return new Color(words[at + 0], words[at + 1], words[at + 2], words[at + 3]);
     }
 
     /// Whether every clip box the instance names contains a document point.
@@ -1224,7 +1475,7 @@ public sealed class DashsceneRenderGate : MonoBehaviour
     /// **This assumes draw order is submission order, and the same run
     /// measures that assumption** rather than trusting it. The overlay class
     /// draws on the ordered pass since story #1448: one draw per contiguous
-    /// same-material run, in instance order, with no sorting key, so a higher
+    /// run of one material, in instance order, with no sorting key, so a higher
     /// index is drawn later and on top (`docs/design/unity-csharp-host.md`,
     /// "Two draw paths"). [`JudgeOrder`] checks exactly that on `order.dsb`,
     /// drawn with the same class through the same pass, in the run this
@@ -1509,6 +1760,9 @@ public sealed class DashsceneRenderGate : MonoBehaviour
                 + "the packer emitted, so the painter drew nothing there.");
         }
 
+        JudgeKindProbes(overlay, control);
+        JudgeOverlayRuns();
+
         // 3. The overlay's silhouette: a point inside each node's box and
         //    outside its rounded corner carries no ink.
         var overlayCorners = InkedCorners(overlay);
@@ -1727,8 +1981,124 @@ public sealed class DashsceneRenderGate : MonoBehaviour
         }
     }
 
-    /// The painter's material carries the keywords this document's kind set
-    /// names, and no others (story #1449).
+    /// Every probed stroke and linear gradient has the colour of the document's
+    /// tables, to R-E22's tolerance.
+    ///
+    /// **The ink check above does not say this.** It excludes strokes, and it
+    /// asks a gradient's centre only to differ from the clear colour. On
+    /// 2026-12-25 the run passed with the stroke material left out of
+    /// `BrgPainter.BindHeap`, with 17105 pixels different
+    /// (`step2a-1504/evidence/stroke-not-bound.txt` in
+    /// `docs/archive/2026-12-24-painter-run-programs/`).
+    ///
+    /// **The table's colour is compared without conversion.** This project
+    /// draws in gamma space, which the run prints, so a value reaches the
+    /// read-back unchanged. A project in linear space would fail here.
+    ///
+    /// Each point is read on the undrawn frame too, where the expected colour
+    /// must be absent.
+    ///
+    /// **Every row of the document's stroke table must have a point**, so a
+    /// fixture whose stroke [`BuildKindProbes`] cannot judge fails here.
+    private void JudgeKindProbes(Texture2D overlay, Texture2D control)
+    {
+        Line($"overlay: colour space {QualitySettings.activeColorSpace}");
+        var strokes = new HashSet<int>();
+        var gradients = 0;
+        foreach (var probe in _kindProbes)
+        {
+            var name = probe.Kind == (uint)PaintKindTag.Stroke ? "stroke" : "gradient";
+            if (probe.Kind == (uint)PaintKindTag.Stroke)
+            {
+                strokes.Add(probe.Row);
+            }
+            else
+            {
+                gradients++;
+            }
+
+            var pixel = Read(overlay, probe.Point);
+            var distance = Distance(pixel, probe.Expected);
+            var undrawn = Distance(Read(control, probe.Point), probe.Expected);
+            Line($"overlay: {name} probe, instance {probe.Instance} reads {Rgb(pixel)}, expected "
+                 + $"{Rgb(probe.Expected)}, distance {F3(distance)} (tolerance "
+                 + $"{F3(ColourEpsilon)}); undrawn {F3(undrawn)}");
+            if (undrawn <= ColourEpsilon)
+            {
+                Fail(
+                    $"the undrawn frame already has the colour of the {name} at instance "
+                    + $"{probe.Instance}, so this probe says nothing about the drawn frame.");
+            }
+            if (distance > ColourEpsilon)
+            {
+                Fail(
+                    $"the {name} at instance {probe.Instance} reads {Rgb(pixel)} on the "
+                    + $"UnlitOverlay frame, and the document's tables give {Rgb(probe.Expected)}. "
+                    + "The material that draws this kind drew nothing here, or drew it from the "
+                    + "wrong table or with the wrong program.");
+            }
+        }
+
+        Line($"overlay: {strokes.Count} of {_strokeRows} stroke row(s) and {gradients} linear "
+             + "gradient(s) probed");
+        if (gradients == 0)
+        {
+            Fail(
+                "the document has no point of a linear gradient that this gate can judge, so "
+                + "nothing holds the gradient material to the tolerance.");
+        }
+        if (_strokeRows == 0 || strokes.Count != _strokeRows)
+        {
+            Fail(
+                $"{strokes.Count} of the {_strokeRows} row(s) of the document's stroke table have "
+                + "a probe. R-E22 says that each stroke of this document is held to the "
+                + "tolerance.");
+        }
+    }
+
+    /// Each ordered run of the overlay frame draws with the program and the clip
+    /// state it names.
+    ///
+    /// A solid or a gradient drawn with the general program looks the same, and
+    /// so does a run drawn with a clip loop it does not need, up to rounding, so
+    /// no probe shows either. That is also why a frame whose every run has the loop
+    /// is refused. [`JudgeClip`] judges the one-box state.
+    private void JudgeOverlayRuns()
+    {
+        var r = _overlayRuns;
+        var ofOneKind = r.Solid + r.Gradient + r.Stroke;
+        var total = r.General + ofOneKind;
+        Line($"overlay: {total} ordered run(s) — general {r.General}, "
+             + $"solid {r.Solid}, gradient {r.Gradient}, stroke {r.Stroke}; {r.OneBox} with "
+             + $"the code for one clip box, {r.Loop} with the clip loop; {r.Disagreeing} with a "
+             + "material of another program or clip state");
+        if (r.Disagreeing != 0)
+        {
+            Fail(
+                $"{r.Disagreeing} ordered run(s) of the UnlitOverlay frame name a material that "
+                + "does not carry the keywords of the run's program and clip state.");
+        }
+        if (ofOneKind == 0)
+        {
+            Fail(
+                "no ordered run of the UnlitOverlay frame has the program of one kind of paint, "
+                + "so the frame was cut by material alone and the programs for solids, gradients "
+                + "and strokes drew nothing.");
+        }
+        if (r.Loop == 0 || r.OneBox != 0 || r.Loop == total)
+        {
+            Fail(
+                $"{r.Loop} of {total} ordered run(s) of the UnlitOverlay frame have the clip loop, "
+                + $"and {r.OneBox} the code for one clip box. A clip box cuts one node of this "
+                + "document and leaves the others whole, and that node names two boxes, so a "
+                + "painter that decides the clip code for each run draws some runs with the loop "
+                + "and the others with none.");
+        }
+    }
+
+    /// The painter's general class material for this document's clip bit carries
+    /// the `DS_HAS_*` keywords the document's kind set names, and no others (story
+    /// #1449).
     ///
     /// **Nothing else in CI can see this.** `BrgPainter.ApplyKindSet` is
     /// `Runtime/Engine/`, which `unity/ffi-check` excludes and no CI job
@@ -1738,7 +2108,9 @@ public sealed class DashsceneRenderGate : MonoBehaviour
     /// runs there are three steps this is the only reader of: that
     /// `ApplyKindSet` ran at all, that the shader declares the keyword it was
     /// handed, and that the material took it. A keyword no shader declares
-    /// selects nothing and reports nothing.
+    /// selects nothing and reports nothing. Since story #1504 `ApplyKindSet`
+    /// writes only `DS_HAS_STROKES` on this painter, and the clip keyword comes
+    /// from the constructor.
     ///
     /// **The expectation is derived from the document, not written here.**
     /// `v03-paint.dsb` reports both bits today, and a re-recorded fixture that
@@ -1746,6 +2118,11 @@ public sealed class DashsceneRenderGate : MonoBehaviour
     /// that enabled nothing. The gate fails a fixture whose set is empty for
     /// the same reason: with nothing to enable, `ApplyKindSet` never toggling
     /// would draw exactly the same picture.
+    ///
+    /// **The other class materials are compared here too**, each with its own
+    /// program and clip state, because this document has strokes and `order.dsb`
+    /// has none. Only here is `DS_HAS_STROKES` on the material of one kind a
+    /// difference.
     private void JudgeKindSetKeywords()
     {
         if (_painter == null || _runtime == null)
@@ -1775,11 +2152,24 @@ public sealed class DashsceneRenderGate : MonoBehaviour
         {
             Fail(
                 $"the document reports a kind set of {bits}, whose keywords are "
-                + $"[{string.Join(", ", expected)}], and the painter's class material carries "
+                + $"[{string.Join(", ", expected)}], and the painter's general material carries "
                 + $"[{string.Join(", ", actual)}]. Unity selects a variant from the material's "
                 + "own keyword state, so a missing one removes that arm from every fragment — "
                 + "a clipped document drawing ink outside its clip, or a stroke drawing as its "
                 + "node's fill — and an extra one compiles in an arm the document cannot reach.");
+        }
+
+        var agreement = _painter.KindSetKeywordAgreement(bits);
+        Line($"kind set — {agreement.Compared} class material(s) compared, "
+             + $"{agreement.Disagreeing} disagreeing");
+        if (agreement.Compared != OverlayClassMaterials || agreement.Disagreeing != 0)
+        {
+            Fail(
+                $"{agreement.Disagreeing} of {agreement.Compared} materials do not carry the "
+                + "keywords of their own program and clip state for this document, and an overlay "
+                + $"painter with no atlas has {OverlayClassMaterials} materials. DS_HAS_STROKES "
+                + "belongs on the two general ones alone, DS_HAS_CLIPS on the four with the clip "
+                + "loop, and DS_ONE_CLIP_BOX on the three for one clip box.");
         }
     }
 
@@ -2217,46 +2607,290 @@ public sealed class DashsceneRenderGate : MonoBehaviour
     /// legible frame is not evidence of a correct order, so no count of
     /// bright pixels appears here. The undrawn control frame is put through
     /// every probe first and must fail each of them.
-    /// Every material the painter draws with carries the same `DS_HAS_*` set,
-    /// not the class material alone (story #1449).
+    /// Every material the painter has carries its own keywords: the one that
+    /// selects its program, the one for its clip state (both story #1504),
+    /// and `DS_HAS_STROKES` where the document strokes and the program is the
+    /// general one (story #1449).
     ///
     /// **Judged here because this is the only phase with text materials on the
     /// painter.** `Judge` runs before `BeginOrder`, and the plan's own steps
-    /// install no atlas set — measured: a reading taken in `Judge` compared one
-    /// material. The order fixture installs two sheets, so the painter carries
-    /// a class material and two text materials here.
+    /// install no atlas set. The order fixture installs two sheets, so the
+    /// painter has its eleven class materials and six text materials here.
     ///
-    /// **What it catches that `JudgeKindSetKeywords` cannot.** A text material
-    /// is minted by `SetAtlases` long after the constructor and starts at its
-    /// shader's defaults — every keyword undefined. Only `ApplyKindSet` walking
-    /// `_textMaterials`, and the `_kindSetApplied = false` that `SetAtlases`
-    /// sets so the next `Draw` re-applies, put a set on it. Drop either and a
-    /// clipped document's GLYPHS shade through the variant with the clip loop
-    /// removed — inking outside the region that clips them — while the class
-    /// material still reports the right set.
+    /// **What it catches that `JudgeKindSetKeywords` cannot: a text material
+    /// with the clip keyword of another state.** The three materials of one
+    /// atlas differ in that keyword alone. A glyph run that needs clip code can
+    /// then draw without it, outside the region that clips it, or a run that
+    /// needs none pays for the loop, which draws the same picture up to rounding.
+    ///
+    /// `JudgeKindSetKeywords` already compares the class materials, on a
+    /// document with strokes. They are compared again here because the readback
+    /// covers every material the painter has.
     private void JudgeKindSetAcrossMaterials()
     {
         Line($"kind set — {_orderKindSetCompared} material(s) compared, "
              + $"{_orderKindSetDisagreeing} disagreeing");
 
-        if (_orderKindSetCompared < 2)
+        if (_orderKindSetCompared < OrderMaterials)
         {
             Fail(
-                $"the order phase compared {_orderKindSetCompared} material(s), so this run "
-                + "cannot tell a painter that applies the kind set to every material from one "
-                + "that applies it to the class material alone. The order fixture's two "
-                + "atlases are what mint the text materials this needs.");
+                $"the order phase compared {_orderKindSetCompared} material(s), not "
+                + $"{OrderMaterials}, so this run cannot tell a painter that sets the keywords "
+                + "of every material from one that leaves some out. An overlay painter has one "
+                + "class material per program and clip state, and the order fixture's two "
+                + "atlases are what mint the text materials, three for each.");
             return;
         }
 
         if (_orderKindSetDisagreeing > 0)
         {
             Fail(
-                $"{_orderKindSetDisagreeing} of {_orderKindSetCompared} materials carry a "
-                + "different `DS_HAS_*` set from the class material. Unity selects a variant "
-                + "per material, so a text material left at its shader's defaults draws its "
-                + "glyphs through the variant with the clip loop removed.");
+                $"{_orderKindSetDisagreeing} of {_orderKindSetCompared} materials do not carry "
+                + "the keywords of their own program, of their clip state and of the document's "
+                + "kind set. Unity selects a variant per material, so a text material without "
+                + "the clip keyword of its state draws clipped glyphs outside their clip, and a "
+                + "class material without the keyword of its kind draws with the general "
+                + "program, which no picture shows for a solid or a gradient.");
         }
+    }
+
+    /// Load the clip fixture through the same cascade and put a new overlay
+    /// painter over it. False with the failure recorded, or when an earlier phase
+    /// failed, for [`BeginOrder`]'s reason.
+    private bool BeginClip()
+    {
+        if (_failures.Count > 0)
+        {
+            Line("clip: NOT judged — an earlier step failed, so the clip frame would say nothing "
+                 + "about the clip.");
+            return false;
+        }
+
+        _painter?.Dispose();
+        _painter = null;
+        try
+        {
+            _runtime.LoadDocumentWithText(
+                File.ReadAllBytes(Path.Combine(Application.streamingAssetsPath, ClipDocumentFile)),
+                Cascade());
+            _orderAtlases = _runtime.ReadAtlases();
+            if (!MakePainter(MaterialClass.UnlitOverlay, CutoffLow))
+            {
+                return false;
+            }
+            _painter.SetAtlases(_orderAtlases);
+        }
+        catch (Exception e)
+        {
+            Fail($"{ClipDocumentFile} could not be loaded and given a painter, so the one-box "
+                 + $"programs are judged by nothing: {e.GetType().Name}: {e.Message}");
+            return false;
+        }
+
+        _orderPhase = false;
+        _clipPhase = true;
+        return BeginClipTake(0);
+    }
+
+    /// Make the painter cut its next frames as take `at` of `ClipTakes` says.
+    /// False with the failure recorded in a player that cannot.
+    private bool BeginClipTake(int at)
+    {
+        _clipTake = at;
+        _framesInStep = 0;
+        _clipRuns = (1, 0, 0, 0, 0, 0, 0);
+        var take = ClipTakes[at];
+        Line($"step {take.Label}: {MaterialClass.UnlitOverlay}, {ClipDocumentFile}, cut {take.Cut}");
+#if DASHSCENE_RENDER_GATE
+        _painter.CutForGate =
+            (BrgPainter.GateCut)Enum.Parse(typeof(BrgPainter.GateCut), take.Cut);
+        return true;
+#else
+        Fail("this player was built without DASHSCENE_RENDER_GATE, so the general program and "
+             + "the clip loops of the gradient, stroke and glyph programs are judged by nothing.");
+        return false;
+#endif
+    }
+
+    /// One point of the clip fixture: the instance it lies on, how many clip
+    /// boxes that instance names, and the colour there.
+    private struct ClipProbe
+    {
+        public string Name;
+
+        /// The instance, from the packing.
+        public int Instance;
+
+        /// How many clip boxes it names.
+        public uint Boxes;
+
+        /// The point, in document units.
+        public Vector2 Document;
+
+        /// Whether the clip boxes keep the point. The colour there is then the
+        /// node's own, and otherwise `ClipBackdrop`.
+        public bool Kept;
+
+        /// The node's own colour.
+        public Color Own;
+    }
+
+    /// The blue of the clip fixture's backdrop.
+    private static readonly Color ClipBackdrop = new Color(0.0f, 0.0f, 1.0f);
+
+    /// The first instance of `kind` whose box is `(x, y)` in its top left corner,
+    /// or -1. A glyph is found by its kind alone, with a NaN for `x`.
+    private static int ClipInstance(FramePacker packer, PaintKindTag kind, float x, float y)
+    {
+        for (var i = 0; i < packer.InstanceCount; i++)
+        {
+            if (packer.Paint[i * 4] == (uint)kind
+                && (float.IsNaN(x)
+                    || (Near(packer.Quad[i * 4], x) && Near(packer.Quad[(i * 4) + 1], y))))
+            {
+                return i;
+            }
+        }
+        return -1;
+    }
+
+    /// Every program for one clip box cuts its node at that node's own box, and
+    /// the loop still cuts at each of two (story #1504).
+    ///
+    /// **One point that each node's boxes keep, and one that each box cuts.** The
+    /// first lies inside the boxes and must have the node's colour, so a program
+    /// that clips everything fails, and so does one that reads another node's box.
+    /// A cut point lies on the node and outside a box and must have the backdrop's
+    /// colour, so a program that clips nothing fails. The node with two boxes has
+    /// two cut points, each outside one box and inside the other, so a loop that
+    /// leaves out either box fails.
+    /// `unity/package-gate`'s `order_fixture` pins the boxes and the colours these
+    /// are written against, which are 0 or 1 per channel for [`High`]'s reason.
+    ///
+    /// **Judged once for each of `ClipTakes`**, at the same points. The general
+    /// program and the loops of the gradient, the stroke and the glyph draw no run
+    /// of a document of this gate, so without those takes no picture shows them.
+    /// In the take with no clip code a cut point must have the node's own colour,
+    /// which shows that the program without the loop drew it.
+    ///
+    /// The runs are counted too: two programs that draw one node draw the same
+    /// picture to this tolerance.
+    private void JudgeClip(ClipTake take)
+    {
+        var r = _clipRuns;
+        Line($"{take.Label}: {r.General + r.Solid + r.Gradient + r.Stroke} ordered run(s) — "
+             + $"general {r.General}, solid {r.Solid}, gradient {r.Gradient}, stroke {r.Stroke}; "
+             + $"{r.OneBox} with the code for one clip box, {r.Loop} with the clip loop; "
+             + $"{r.Disagreeing} with a material of another program or clip state");
+        if (r.Disagreeing != 0)
+        {
+            Fail($"{r.Disagreeing} ordered run(s) of the {take.Label} frame name a material that "
+                 + "does not carry the keywords of the run's program and clip state.");
+        }
+        var counts = new[] { r.General, r.Solid, r.Gradient, r.Stroke, r.OneBox, r.Loop };
+        if (!counts.SequenceEqual(take.Runs))
+        {
+            Fail($"the {take.Label} frame has [{string.Join(", ", counts)}] ordered runs, and the "
+                 + $"fixture cut as {take.Cut} has [{string.Join(", ", take.Runs)}]: general, "
+                 + "solid, gradient, stroke, then with the code for one clip box and with the loop.");
+        }
+
+        var clip = Shot(take.Label);
+        var control = Shot("control");
+        var packer = _clipProbe;
+        if (clip == null || control == null || packer == null)
+        {
+            Fail("the clip fixture was never drawn, so the one-box programs are judged by nothing.");
+            return;
+        }
+        if (!packer.Diagnostics.IsClean)
+        {
+            Fail($"the clip fixture packs with diagnostics {packer.Diagnostics}, so part of it is "
+                 + "not drawn.");
+            return;
+        }
+
+        var red = new Color(1.0f, 0.0f, 0.0f);
+        var green = new Color(0.0f, 1.0f, 0.0f);
+        var cyan = new Color(0.0f, 1.0f, 1.0f);
+        var solid = ClipInstance(packer, PaintKindTag.FillSolid, 100, 100);
+        var gradient = ClipInstance(packer, PaintKindTag.FillGradient, 100, 340);
+        var stroke = ClipInstance(packer, PaintKindTag.Stroke, 400, 100);
+        var glyph = ClipInstance(packer, PaintKindTag.Text, float.NaN, float.NaN);
+        var nested = ClipInstance(packer, PaintKindTag.FillSolid, 720, 120);
+        if (solid < 0 || gradient < 0 || stroke < 0 || glyph < 0 || nested < 0)
+        {
+            Fail($"the clip fixture packs solid {solid}, gradient {gradient}, stroke {stroke}, "
+                 + $"glyph {glyph} and nested {nested}, and -1 is a node its packing does not have.");
+            return;
+        }
+
+        // The middle of an `I`, which is one vertical stem.
+        var stem = packer.Quad[glyph * 4] + (packer.Quad[(glyph * 4) + 2] * 0.5f);
+        var points = new[]
+        {
+            ClipAt("solid", solid, 1, 180, 160, true, red),
+            ClipAt("solid", solid, 1, 300, 160, false, red),
+            ClipAt("gradient", gradient, 1, 180, 400, true, green),
+            ClipAt("gradient", gradient, 1, 300, 400, false, green),
+            ClipAt("stroke", stroke, 1, 410, 160, true, Color.white),
+            ClipAt("stroke", stroke, 1, 630, 160, false, Color.white),
+            ClipAt("glyph", glyph, 1, stem, 415, true, Color.black),
+            ClipAt("glyph", glyph, 1, stem, 455, false, Color.black),
+            ClipAt("nested", nested, 2, 780, 160, true, cyan),
+            // Outside the inner box alone, then outside the outer box alone.
+            ClipAt("nested inner box", nested, 2, 875, 160, false, cyan),
+            ClipAt("nested outer box", nested, 2, 780, 330, false, cyan),
+        };
+        foreach (var probe in points)
+        {
+            var name = $"{probe.Name} probe, {(probe.Kept ? "kept" : "cut")}";
+            var expected = probe.Kept || !take.Clips ? probe.Own : ClipBackdrop;
+            var boxes = packer.Paint[(probe.Instance * 4) + 3];
+            if (boxes != probe.Boxes || !Reaches(packer, probe.Instance, probe.Document))
+            {
+                Fail($"{take.Label}: {name}: instance {probe.Instance} names {boxes} clip box(es), not "
+                     + $"{probe.Boxes}, or does not reach the point. The fixture and the probes no "
+                     + "longer agree.");
+                continue;
+            }
+
+            var point = ToViewport(probe.Document);
+            var pixel = Read(clip, point);
+            var distance = Distance(pixel, expected);
+            var undrawn = Distance(Read(control, point), expected);
+            Line($"{take.Label}: {name}, instance {probe.Instance} at ({F(probe.Document.x)}, "
+                 + $"{F(probe.Document.y)}) reads {Rgb(pixel)}, expected {Rgb(expected)}, "
+                 + $"distance {F3(distance)} (tolerance {F3(ColourEpsilon)}); undrawn {F3(undrawn)}");
+            if (undrawn <= ColourEpsilon)
+            {
+                Fail($"{take.Label}: {name}: the undrawn frame already has the expected colour, so this "
+                     + "probe says nothing about the drawn frame.");
+            }
+            if (distance > ColourEpsilon)
+            {
+                Fail($"{take.Label}: {name}: the point reads {Rgb(pixel)}, not {Rgb(expected)}. The "
+                     + (probe.Kept || !take.Clips
+                         ? "clip removed a part of the node that it should keep, or the node drew "
+                             + "nothing or another colour."
+                         : "node drew outside a box that clips it."));
+            }
+        }
+    }
+
+    /// A probe of the clip fixture. `own` is the node's colour.
+    private static ClipProbe ClipAt(
+        string name, int instance, uint boxes, float x, float y, bool kept, Color own)
+    {
+        return new ClipProbe
+        {
+            Name = name,
+            Instance = instance,
+            Boxes = boxes,
+            Document = new Vector2(x, y),
+            Kept = kept,
+            Own = own,
+        };
     }
 
     private void JudgeOrder()
@@ -2945,7 +3579,7 @@ public sealed class DashsceneRenderGate : MonoBehaviour
     /// magenta error shader, standing in for every child — and the run prints
     /// how many centres reached it, because a change that quietly emptied that
     /// set would leave a character-identical report. Strokes reach neither
-    /// form: [`Countable`] excludes them.
+    /// form: [`Countable`] excludes them, and [`JudgeKindProbes`] judges them.
     private bool Inked(
         Texture2D frame, bool albedoReachesThePixel, out int inked, out float weakest)
     {

@@ -1,0 +1,8 @@
+== launch none hash ad1f3876aa7e 20:00:11 temp temperature: 199 rot 1 Physical size: 1080x2340
+A0-2|diag G1|a0|2.667|2.660|2.670|4|unread 0/960|1:MEDIUM:|diag G1: 1 instance(s), rung RawBuffer
+A0-2|diag G1|a|2.630|2.630|2.630|4|unread 0/960|1::|diag G1: 1 instance(s), rung RawBuffer
+A0-2|diag S1|a0|1.485|1.450|1.510|4|unread 3/960|1:MEDIUM:|diag S1: 1 instance(s), rung RawBuffer
+A0-2|diag S1|a|1.460|1.460|1.460|4|unread 5/960|1::|diag S1: 1 instance(s), rung RawBuffer
+A0-2|scene surfaces|a0|6.960|6.960|6.960|4|unread 0/960|4:MEDIUM:|scene surfaces: 88 instance(s), rung RawBuffer, refused shad
+A0-2|scene surfaces|a|6.920|6.920|6.920|4|unread 25/960|4::|scene surfaces: 88 instance(s), rung RawBuffer, refused shad
+== done 20:02:53 temperature: 201

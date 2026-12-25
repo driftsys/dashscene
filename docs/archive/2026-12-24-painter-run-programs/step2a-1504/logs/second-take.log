@@ -1,0 +1,22 @@
+control.png          1024x768 RGBA  0 pixels differ, largest 0 levels
+cutout-high.png      1024x768 RGBA  0 pixels differ, largest 0 levels
+cutout-low.png       1024x768 RGBA  0 pixels differ, largest 0 levels
+order.png            1024x768 RGBA  0 pixels differ, largest 0 levels
+overlay.png          1024x768 RGBA  0 pixels differ, largest 0 levels
+settle-1.png         1024x768 RGBA  0 pixels differ, largest 0 levels
+settle-60.png        1024x768 RGBA  0 pixels differ, largest 0 levels
+settle.png           1024x768 RGBA  0 pixels differ, largest 0 levels
+thread-cost.png      1024x768 RGBA  0 pixels differ, largest 0 levels
+9 pictures compared, 0 failed, limits 0 pixels and 0 levels
+compare.py render rc=0
+00.png               640x480 RGBA  0 pixels differ, largest 0 levels
+01.png               640x480 RGBA  0 pixels differ, largest 0 levels
+02.png               640x480 RGBA  0 pixels differ, largest 0 levels
+03.png               640x480 RGBA  0 pixels differ, largest 0 levels
+04.png               640x480 RGBA  0 pixels differ, largest 0 levels
+05.png               640x480 RGBA  0 pixels differ, largest 0 levels
+06.png               640x480 RGBA  0 pixels differ, largest 0 levels
+7 pictures compared, 0 failed, limits 0 pixels and 0 levels
+compare.py compare rc=0
+gles: 20 of       20 equal; base-2 holds       20
+diff -r gles rc=0

@@ -122,12 +122,12 @@ asserts it compiled, which is a developer's gate and not CI's.
 
 ## The painter, and where each rule it obeys comes from
 
-`BrgPainter` is one `BatchRendererGroup`, one mesh, one material for the class
-it was built with plus one per glyph atlas, six `GraphicsBuffer`s, and a seventh
-that only the ordered path reads. Per frame it packs the lease's tables and
-uploads them; the lit classes' nodes are drawn by the culling callback, and the
-overlay class's nodes and every glyph run by `OrderedDrawPass` — "Two draw
-paths" below.
+`BrgPainter` is one `BatchRendererGroup`, one mesh, the materials of the class
+it was built with — one for a lit class, eleven for the overlay class — plus
+three per glyph atlas, six `GraphicsBuffer`s, and a seventh that only the
+ordered path reads. Per frame it packs the lease's tables and uploads them; the
+lit classes' nodes are drawn by the culling callback, and the overlay class's
+nodes and every glyph run by `OrderedDrawPass` — "Two draw paths" below.
 
 **The instance layout is the lean painter's in size and in what it carries, and
 that is the point.** Five `float4`-sized per-instance properties — the node's
@@ -199,8 +199,9 @@ packer wrote those two words the other way round; it was internally consistent
 with its own shader and was not the row the other painter reads, which is what
 this claim has to mean. One word is deliberately not byte-identical: `align`
 crosses as an `f32` here and as a `u32` there, forced by this heap being a
-`StructuredBuffer<float4>` — both painters hand it to `stroke_coverage` as a
-float, so the conversion happens on write here and on read there.
+`StructuredBuffer<float4>`. Both painters pass it to the shared library as a
+float — to `stroke_coverage`, and on the ordered path to `stroke_band` in
+`DsVertex` — so the conversion happens on write here and on read there.
 
 Two painters written in different languages have a chance of drawing the same
 picture only if they are stated over the same rows, and issue #828's portable
@@ -219,8 +220,8 @@ which are process-wide: the last painter to draw supplied the gradients, strokes
 and clip boxes every painter's fragments shaded from, and the painter reported
 that with a constructor warning rather than drawing a wrong picture quietly.
 `BindHeap` now sets them on the materials this painter owns — the four heap
-tables, the baked gradient strip and the scalars on the class material and on
-every glyph atlas's material, and `_DsGlyphs` on the atlas materials alone,
+tables, the baked gradient strip and the scalars on every class material and on
+every glyph atlas's materials, and `_DsGlyphs` on the atlas materials alone,
 because the shading declares it under `DASHSCENE_CLASS_TEXT` and no other class
 can reach a glyph run. So **a second painter in one process is a supported
 configuration**, and the live-painter counter that warned about one is gone. It
@@ -290,15 +291,15 @@ documents and judges each frame against its own packed colours — the same shap
 issue #828's suite has, and the same shape the corner-silhouette gap below
 needs.
 
-**The text materials take the same binding in the same loop, and
-`just unity-render` draws two of them.** Since issue #1402 its order phase loads
+**The text materials take the same binding in the same loop, and the order phase
+of `just unity-render` draws two of them.** Since issue #1402 that phase loads
 `unity/render-gate/order.dsb` through a two-face cascade and probes one glyph
-pixel per atlas material, which is R-E22's check; until then the gate drew a
-document with no glyph runs, and the one frame with text was issue #1389's hand
-measurement of 2026-08-31. The binding a text material needs is a gap the
-global-heap change opened as well as one it inherited: while the heap was global
-a text material needed no binding of its own, and now it needs the loop in
-`BindHeap` to reach it.
+pixel per atlas, on the atlas's material without clip code, which is R-E22's
+check; until then the gate drew a document with no glyph runs, and the one frame
+with text was issue #1389's hand measurement of 2026-08-31. The binding a text
+material needs is a gap the global-heap change opened as well as one it
+inherited: while the heap was global a text material needed no binding of its
+own, and now it needs the loop in `BindHeap` to reach it.
 
 **The transforms are shared, not per instance.** A BatchRendererGroup requires
 `unity_ObjectToWorld` and `unity_WorldToObject` as instanced properties, but a
@@ -432,16 +433,107 @@ registered with the group.
 
 **The ordered path draws runs, in instance order.** On every `Draw`,
 `DrawRouting.CutRuns` cuts the instances that take the ordered path into runs: a
-run is contiguous in instance index and ends where the resolved material key
-changes — the class material for an overlay node, the atlas's material for a
-glyph — and the painter names each run's material by its key. An instance on the
-BatchRendererGroup path resolves to no material on this path, so it ends a run,
-and a lit painter's glyph runs are cut around the nodes between them. Runs are
-never sorted. `OrderedDrawPass` draws each run with one
-`RasterCommandBuffer.DrawProcedural` of six vertices and the run's instance
-count, through the matrix `DocumentToWorld` held at `Draw`. Painters are drawn
-in the order they registered, and each painter's runs in the order they were
-cut.
+run is contiguous in instance index and ends where the resolved material
+changes. That is a material of the atlas for a glyph, and for an overlay node a
+class material whose program draws the node's kind of paint, solid, gradient or
+stroke (story #1504). Each of them exists in more than one clip state, and the
+paragraph on clip states below says which an instance takes. `KeyedRun` carries
+the three parts, a key, an `OrderedProgram` and an `OrderedClip`, and the
+painter names each run's material by them. An instance on the BatchRendererGroup
+path resolves to no material on this path, so it ends a run, and a lit painter's
+glyph runs are cut around the nodes between them. Runs are never sorted.
+`OrderedDrawPass` draws each run with one `RasterCommandBuffer.DrawProcedural`
+of six vertices and the run's instance count, through the matrix
+`DocumentToWorld` held at `Draw`. Painters are drawn in the order they
+registered, and each painter's runs in the order they were cut.
+
+**An instance that no clip box cuts draws without clip code (story #1504).**
+`DrawRouting.ClipStateOf` decides it for each instance of the ordered path, on
+every `Draw`, and a document that clips one node no longer gives the loop to
+every other. The instance's quad, or the occlusion piece it is cut to, is grown
+by the outset and the edge width. When that lies inside each of its clip boxes,
+inset by the edge width, and is clear of the squares of the box's rounded
+corners on one axis, the clip coverage is 1 over the whole quad and the state is
+`None`. The side of each square is the box's largest corner radius. Every other
+instance takes `OneBox` if it names exactly one clip box, and otherwise `Loop`,
+which is right for any instance. A wrong `None` changes the picture. Clip code
+where none is needed changes the cost, and the picture by rounding at most. A
+rotated instance, and one with an outset below zero, always takes clip code. So
+does a clipped instance whose edge width is not greater than zero, or not
+greater than 2^-16 of the largest coordinate among the grown quad's edges, the
+clip box's edges and the instance's pivot. The test's margin against rounding in
+the shader's distance is half an edge width, and that rounding grows with the
+coordinates. The pivot counts because the vertex stage places each corner
+relative to it at any rotation. The factor is a margin chosen from a measurement
+and not a derived bound. That an instance in the state `None` has full clip
+coverage was checked with a float32 port of the vertex placement and the clip
+coverage on random inputs, not on a GPU. The port samples points inside the
+quad. With multisample anti-aliasing a pixel's centre can lie up to half a pixel
+outside the quad, and at an edge width of one pixel that uses the whole margin,
+so the check does not hold for a host that turns it on with a smaller edge
+width; the demo and the render gate set one sample. A negative corner radius is
+not covered either, and `dashscene-validator` reports one as invalid. Each
+comparison is one that must hold for `None`, so a NaN in any value selects clip
+code, and with one box that is `OneBox`, whose program treats that box as the
+loop does, up to the rounding that the next paragraph describes. The test reads
+the packer's arrays and the current `BrgPainter.EdgeWidth`, and its answer is
+not kept with the packed row: a host can change the edge width without a commit
+that dirties an instance. `unity/ffi-check` executes it.
+
+**The program for one clip box reads the box in the vertex stage.** With
+`DS_ONE_CLIP_BOX`, `DsVertex` loads the instance's one box and writes the
+rotated point from the centre of the box, half the box's size and its clamped
+radii, all divided by the edge width. `DsShadeOrdered` calls the same two
+per-pixel parts on them as for the shape, so the clip needs no table in the
+fragment stage. The loop divides for each pixel and this interpolates after the
+division, so **the two agree up to rounding, not exactly**: on the Pixel 5,
+drawing the one-box instances with the loop changed 4 pixels of `surfaces` by 1
+level of 255 ([android-toolchain.md](android-toolchain.md), "The run programs,
+an interim reading"). Every other statement here and in the code that clip code
+changes no picture means this. A float32 port of both forms, and not a GPU, gave
+the size of it, in levels of 255: at most 0.069 at an edge width of 0.5 to 1
+with coordinates up to 1300, 0.50 at an edge width of 1 with coordinates up to
+20000, and 5.6 at an edge width of 0.01 with coordinates up to 1300, where
+rounding limits both forms. The difference is accepted, and no routing rule is
+added for it. **The general program has no such state**, and `DrawRouting` gives
+it the loop for one box: with `DS_HAS_STROKES` its vertex stage reads four
+storage buffers already. No material of the painter has that program with
+`DS_ONE_CLIP_BOX`, but a player ships the two variants, and the shading compiles
+the loop in them. For the same reason `DsKind` returns the glyph kind as a
+constant in the one-box program of `Text.shader`. That program then reads no
+`_DsPaints`, and the clip boxes are its fourth buffer.
+
+**The number of runs of the cut by kind and clip state is bounded.** Each run is
+one draw, and a document whose kinds alternate would otherwise cost one draw per
+instance. When that cut gives more than `DrawRouting.MostOrderedRuns` runs,
+which is 64, `CutRuns` stops and cuts the frame again by the material key alone.
+Every run of nodes then names the general program, and every run takes the clip
+state of the document, the loop if `ds_runtime_kind_set` reports a clip box.
+That program draws every kind, so crossing the bound changes the cost, and no
+pixel but the rounding of a one-box clip edge above, and the choice needs no
+hysteresis. The second cut has no bound: its runs change with the document's
+order of nodes and glyphs. The bound counts every run of the first cut, whatever
+caused it. **The value 64 was kept from a measurement on the Pixel 5 on
+2026-12-25.** An extra draw cost about 10.8 µs of CPU on a synthetic document of
+400 draws, and about 22 µs on `surfaces`. That the time on `surfaces` belongs to
+the draws is an inference, because the number of materials changes there too and
+the sampled thread ran on another core. A draw also cost about 8.2 µs of GPU
+time on the synthetic document. At those rates 64 draws cost 0.69 to 1.42 ms of
+CPU and about 0.53 ms of GPU. No showcase scene has more than 18 draws. The
+reading is in [android-toolchain.md](android-toolchain.md), "The run programs,
+an interim reading".
+
+**The policy at the bound has a known fault, left for step 2b of story #1504.**
+When the cut by kind and clip state has no more runs than the cut by material
+alone, the frame still falls back above the bound: 33 rows of a solid background
+and a label are 66 runs in both cuts. It then loses the gain of the kind
+programs and saves no draw.
+
+Two instances resolve to a program that is not the one of their kind. A glyph
+whose atlas has no material draws with the solid program, whose arm the general
+program also gives it, and an unknown kind tag draws with the general program,
+because a program for one kind does not read the tag. `CutRuns` runs on every
+`Draw` and reuses its list, so a steady document allocates nothing there.
 
 **The package injects the pass; a host adds nothing.** `OrderedDrawPass` is a
 `ScriptableRenderPass` at `RenderPassEvent.AfterRenderingTransparents`. **That
@@ -476,28 +568,65 @@ no batch head, so a dirty range is one `SetData` call, where the stream-major
 batch buffer takes at least five. On an overlay painter `LastUpload` reports
 this upload.
 
-**The vertex stage reads the tables, and passes the values on flat (story
-#1504).** Every value of an instance's row, and of the two table rows its kind
-reads, is constant over the instance. `DsVertex` loads them once per vertex, the
-table rows through `DsFixedRows`, and writes them as `nointerpolation`
-interpolants; `DsShade` restores the names its expressions read from those. So
-the fragment stage declares no storage buffer except `_DsClipBoxes`, and that
-one only with `DS_HAS_CLIPS`. It loaded the 80-byte instance row and its kind's
-table rows for every pixel before. A clip range has no constant length, so the
-clip boxes stay there. The vertex stage reads up to four storage buffers:
-`_DsInstances`, `_DsExtents`, `_DsPaints`, and `_DsStrokes` with
-`DS_HAS_STROKES` in `UnlitOverlay.shader` or `_DsGlyphs` in `Text.shader`. On
-the BatchRendererGroup path the reads stay in the fragment stage: `DsShadeRows`
-calls `DsFixedRows` there from inside the arm that draws the kind, so a pixel
-loads the rows of its own kind only.
+**The vertex stage reads the tables and computes what is constant or linear over
+a quad (story #1504).** Every value of an instance's row, and of the two table
+rows its kind reads, is constant over the instance. `DsVertex` loads them once
+per vertex, the table rows through `DsFixedRows`, and calls the per-corner parts
+of `Sdf.hlsl`. For a node it writes the point from the box's centre, half the
+box's size, the clamped radii and a stroke's two limits, all divided by the edge
+width, and the point in a gradient's handle frame. For a glyph it writes the
+atlas coordinate, the two limits of its clamp and the pixel range. For both it
+writes the colour, with the node's opacity multiplied into its alpha. The
+fragment stage, `DsShadeOrdered`, calls the per-pixel parts on those values. So
+it declares no storage buffer except `_DsClipBoxes`, and that one only with the
+clip loop. A clip range has no constant length, so `DsClipCoverage` still loads
+the boxes and calls the whole functions for every pixel. The vertex stage reads
+up to four storage buffers: `_DsInstances`, `_DsExtents`, `_DsPaints`, and
+`_DsStrokes` with `DS_HAS_STROKES` in `UnlitOverlay.shader` or `_DsGlyphs` in
+`Text.shader`. In a program for one clip box it reads `_DsClipBoxes` and one
+kind's table, which is four as well. A `DS_ONLY_STROKE` program reads
+`_DsStrokes` without `DS_HAS_STROKES`, and not `_DsPaints`, so it reads three
+without `DS_ONE_CLIP_BOX`. A `DS_ONLY_SOLID` or `DS_ONLY_GRADIENT` program reads
+no `_DsStrokes`, and three as well. On the BatchRendererGroup path nothing
+moved: `DsShade` calls the whole functions in the fragment stage, and calls
+`DsFixedRows` from inside the arm that draws the kind, so a pixel loads the rows
+of its own kind only.
 
-**The interpolants are 8, in 25 components, plus the position.** `local` and
-`placed` are interpolated; `quad`, `corners`, `opacity`, `paint`, `row0` and
-`row1` are flat. They were checked against the guaranteed minimums, not against
-a device: 15 interpolants for Unity's `#pragma target 4.5` and for
-`MAX_VARYING_VECTORS` in OpenGL ES 3.1, and 60 fragment input components in
-OpenGL ES 3.1 and 64 in Vulkan. Four is also the guaranteed minimum of Vulkan's
-`maxPerStageDescriptorStorageBuffers`, so the vertex stage has none to spare.
+**An edge width of zero or less is a hard edge on both paths.**
+`BrgPainter.EdgeWidth` is a public float. The per-pixel parts take a distance
+already divided by it and have no case for zero. On the ordered path `DsVertex`
+then divides by one, and `DsScaledDistance` gives the ramps the distance whose
+coverage is `coverage`'s own answer for a zero width. A width below zero also
+moves the edge inward: `DsVertex` grows each quad by the outset plus the edge
+width, so the quad is then smaller than the shape it draws. This is the same on
+both paths. `fragment_reads.rs` pins the text of the ordered path, and no gate
+draws a picture with such a width.
+
+**An interpolated point can fall on the wrong side of an angular gradient's
+start.** That ramp's last stop is on one side of a line and its first stop on
+the other, and a row of pixel centres can lie on the line, as one does in the
+showcase's `surfaces` at 640x480. The interpolation gives such a point a
+rounding error in place of zero, so `gradient_angular_snapped_from_local` in
+`Sdf.hlsl` takes a coordinate nearer zero than a tolerance as zero. Without it,
+35 pixels of that scene took the last stop's colour, on the Mac on 2026-12-25
+(`docs/archive/2026-12-24-painter-run-programs/step2a-1504/evidence/angular-seam.txt`).
+`DsAngularTolerance` computes the tolerance in the vertex stage: 1/64 of the
+edge width, which stands for one pixel, in the units of each axis of the handle
+frame. That is four steps of the 1/256 pixel grid on which a GPU places a
+vertex, and it is too small to see. With an edge width of zero or less the
+tolerance is zero and nothing is snapped. The other three parameterizations have
+no such line.
+
+**The interpolants are 5, 6 with the clip loop and 8 in a program for one clip
+box, in 20, 22 and 28 components, plus the position.** `position` is
+interpolated, and so are `placed`, which only the loop reads, and
+`clipPosition`; `box`, `radii`, `colour` and `paint` are flat, and so are
+`clipHalfSize` and `clipRadii`. They were checked against the guaranteed
+minimums, not against a device: 15 interpolants for Unity's `#pragma target 4.5`
+and for `MAX_VARYING_VECTORS` in OpenGL ES 3.1, and 60 fragment input components
+in OpenGL ES 3.1 and 64 in Vulkan. Four is also the guaranteed minimum of
+Vulkan's `maxPerStageDescriptorStorageBuffers`, so the vertex stage has none to
+spare.
 
 **The vertex stage loads only table rows of the instance's own kind.**
 `DsFixedRows` chooses the row of `_DsPaints` before it reads: a gradient's first
@@ -538,7 +667,7 @@ painter makes no capability check for it; issue #1492 carries that.
 
 **The shading takes a procedural variant.** `UnlitOverlay.shader` and
 `Text.shader` declare `#pragma multi_compile_local _ DASHSCENE_PROCEDURAL`, and
-the painter enables that keyword through a `LocalKeyword` on the overlay class
+the painter enables that keyword through a `LocalKeyword` on every overlay class
 material and on every text material. Under it `DashsceneInstance.hlsl` binds no
 mesh: the quad corner comes from `SV_VertexID`, and the row is
 `_DsInstances[_DsFirstInstance + SV_InstanceID]`. Where `DOTS_INSTANCING_ON` is
@@ -553,9 +682,9 @@ alone and with `DOTS_INSTANCING_ON`, for every shader that declares it.
 `just unity-render`'s order phase draws its overlay fixture through the ordered
 pass, and iterating the runs in reverse turned five of its seven probes wrong in
 story #1448's mutation run on Metal. `unity/ffi-check` executes the routing, the
-run cut, the ordered buffer's capacity and row interleave, and the registry's
-subscription answers, and fails when the runs are reversed or a run's start is
-misplaced. `unity/package-gate`'s `single_instance_commands.rs` and
+run cut and its bound, the ordered buffer's capacity and row interleave, and the
+registry's subscription answers, and fails when the runs are reversed or a run's
+start is misplaced. `unity/package-gate`'s `single_instance_commands.rs` and
 `ordered_draw_path.rs` pin by reading the source that the painter and the pass
 delegate to those, and pin the injection and the upload.
 
@@ -650,14 +779,17 @@ Three of the fragment stage's costs are now paid only by a document that incurs
 them, and the mechanism is a shader keyword where the lean painter's is an
 `override` constant. `ds_runtime_kind_set` reports a two-bit census of the
 tables the last commit produced — bit 0 the document clips, bit 1 it strokes —
-and `BrgPainter.ApplyKindSet` toggles `DS_HAS_CLIPS` and `DS_HAS_STROKES` on
-every material it draws with, **only on a frame whose bits moved**. With
-`DS_HAS_CLIPS` undefined `DsClipCoverage` returns the unclipped answer as a
-literal and its loop, its box loads and its distances are compiled out; with
-`DS_HAS_STROKES` undefined the stroke arm goes, and so does the read of the
-stroke table in `DsFixedRows`, which is in the vertex stage on the ordered path.
-The set is read on **every drawn frame and not once per load**, because a commit
-that interns the document's first stroke moves it.
+and `BrgPainter.ApplyKindSet` toggles `DS_HAS_STROKES` on the general class
+materials, and `DS_HAS_CLIPS` on a lit painter's class material, **only on a
+frame whose bits moved**. On the ordered path `DS_HAS_CLIPS` does not follow the
+document since story #1504: each material is made for one clip state, and each
+run takes the one its instances need. Without the clip loop `DsClipCoverage`
+returns the unclipped answer as a literal and its loop, its box loads and its
+distances are compiled out; with `DS_HAS_STROKES` undefined the stroke arm goes,
+and so does the read of the stroke table in `DsFixedRows`, which is in the
+vertex stage on the ordered path. The `DS_ONLY_STROKE` program below is the
+exception: it keeps both. The set is read on **every drawn frame and not once
+per load**, because a commit that interns the document's first stroke moves it.
 
 `Text.shader` declares no `DS_HAS_STROKES`: its arm shades a glyph run and
 returns before that branch, so the keyword would remove no code there and R-E6's
@@ -666,29 +798,116 @@ returns before that branch, so the keyword would remove no code there and R-E6's
 of `DashsceneInstance.hlsl` and holds each shader to the pragma its class needs
 and to the absence of the one it does not.
 
-**The third cost is the gradient ramp, and it is not a keyword.**
-`DsGradientColour` used to read eight offsets and up to eight colours out of the
-paint heap and walk them per fragment; it now takes one filtered texel of
-`_DsGradientStrip`, a 256-texel row per gradient row of the heap, baked by
-`dashpaint::gradient_strip` at the commit whose gradient rows changed and copied
-into a `Texture2D(256, rows, RGBA32, linear)` by `BrgPainter.UploadStrip`. The
-strip is **not baked twice**: no C# evaluates a ramp, which is what makes the
-two painters' gradients one function rather than two. Bilinear filtering is the
-whole mechanism — between two texel centres a filtered read is the linear
-interpolation the ramp is already made of — and `unity/ffi-check` re-derives
-`bake_row` from the stops the ABI hands back and compares EVERY row byte for
-byte — four of them on `v03-paint.dsb`, because a baker that wrote gradient 0's
-ramp into every row leaves row 0 correct. `ds_runtime_gradient_strip`'s
-generation is what decides whether to copy, so a scene animating a box position
-copies nothing; a row count that moved mints a new texture, which is the fifth
-reason `HeapBindingPending` is raised.
+**The overlay class also has a program for each kind of paint, and each run
+draws with the one of its kind (story #1504).** `UnlitOverlay.shader` declares
+`#pragma multi_compile_local _ DS_ONLY_SOLID DS_ONLY_GRADIENT DS_ONLY_STROKE`,
+one group whose names exclude each other. With one of them, on the ordered path,
+`DsKind` returns that kind as a constant to `DsVertex` and to `DsShadeOrdered`,
+so the compiler removes the arms of the other kinds from both stages. A solid or
+stroke program then samples no texture. In the compiled GLES text a solid
+program loads its table row once. So does the general program without
+`DS_HAS_STROKES`, whose second load is inside the test for a gradient. With
+`DS_HAS_STROKES` the general program has both loads of `_DsPaints` in one block,
+so a solid loads its row twice. `DS_ONLY_STROKE` compiles the stroke arms
+whether or not `DS_HAS_STROKES` is set, and the two clip keywords keep their
+meaning in all three. With no such keyword the program is the general one, which
+draws every kind. An overlay painter has eleven class materials, two for the
+general program and three for each kind, one per clip state, all made in its
+constructor, which also sets the keywords of each and throws if the shader does
+not declare one. `SetAtlases` makes three text materials per atlas, one per clip
+state, in the same way. `ApplyKindSet` never sets `DS_HAS_STROKES` on a material
+of one kind, a combination the editor gate does not compile. A lit painter has
+one class material, because the group has no effect on the BatchRendererGroup
+path, and its text materials are the same as an overlay painter's.
+`UnlitOverlay.shader` has 96 keyword combinations and `Text.shader` 12, and R-E6
+keeps them all, so a player build compiles each. `Text.shader` draws glyphs
+alone and declares none of the three. `Runtime/KindSetKeywords.cs` spells the
+names and maps each program to its own, and `kind_set_keywords.rs` holds them to
+the pragma and to the shading.
 
-A fourth saving is unconditional: `DsShade` returns early for a solid fill on a
-sharp box that nothing clips, which is the commonest instance in every scene
-measured for epic #1441. It computes the general path's own arithmetic in the
-same grouping — with no clip range `DsClipCoverage` is exactly 1.0 — and what it
-saves is what a literal zero radius lets the compiler fold. On the ordered path
-such a pixel reads no storage buffer since story #1504.
+**A solid or a gradient drawn with the general program looks the same**, and so
+does a run with a clip loop it does not need, up to the rounding that "Two draw
+paths" describes. So no frame shows a material that lost its program's keyword
+or has a clip loop by mistake. (A stroke material that lost it draws strokes as
+fills, because it has no `DS_HAS_STROKES`.) `BrgPainter.KindSetKeywordAgreement`
+reads the keywords back from every material and compares them with those of the
+material's own program and clip state and of the document's kind set.
+`just unity-render` fails on any difference, twice: on `v03-paint.dsb`, whose
+strokes make a wrong `DS_HAS_STROKES` on the material of one kind a difference,
+over the eleven class materials, and in its order phase over seventeen, the
+eleven and the two atlases' six. `BrgPainter.OrderedRunAgreement` reads which
+material each run draws with and counts the runs of each program, those with the
+clip loop and those with the code for one clip box. The gate reads it after the
+first drawn overlay frame of `v03-paint.dsb` and again on each drawn frame of
+its clip phase. In both it fails when a run's material does not carry the
+keywords of the run's program and clip state. On the overlay frame it also fails
+when every run is general, when no run or every run has the loop, or when any
+run has the code for one clip box. The clip phase requires exact counts, given
+below. It is for that gate alone: no frame calls it. A material left out of
+`BindHeap` is caught by `paint_heap_binding.rs`, and on the frame by the ink
+check for a solid or a gradient and by the stroke probes for a stroke. Before
+those probes the gate passed without the stroke material there, although 17105
+pixels differed (2026-12-25,
+`docs/archive/2026-12-24-painter-run-programs/step2a-1504/evidence/stroke-not-bound.txt`).
+
+**A third document holds the one-box programs.** The node that a clip box cuts
+in `v03-paint.dsb` names two boxes and takes the clip loop, and the clip box of
+`order.dsb` cuts no instance, so every instance of `order.dsb` takes the "none"
+state. Neither has a run in the one-box state. The gate's clip phase draws
+`unity/render-gate/clip.dsb`, in which one box cuts a solid, a gradient, a
+stroke and a glyph run, and two boxes clip one more solid. It requires four runs
+in the one-box state and one with the loop, and reads points of each node
+against the colour there: one that its boxes keep, and one that each box cuts,
+where the backdrop shows. Each of the last solid's two boxes cuts a point that
+the other keeps, so a loop that leaves out either box fails a point. A one-box
+program that clips nothing, that clips everything, or that reads another node's
+box fails a point.
+
+**The clip phase draws that document four times**, and judges the same points
+each time, because no document of the gate selects the general program on the
+ordered path, or the loop in the gradient, stroke or glyph program. The first
+frame has the painter's own cut. The second is cut with a bound of zero, so the
+general program draws every node but the glyphs and the glyph program draws the
+glyphs, both with the loop. The third is that cut without clip code, and a point
+outside a box must then have the node's own colour. In the fourth the four
+one-box runs take the loop. The gate requires each frame's exact runs:
+
+| frame                    | general | solid | gradient | stroke | one box | loop |
+| ------------------------ | ------: | ----: | -------: | -----: | ------: | ---: |
+| `clip`                   |       1 |     3 |        1 |      1 |       4 |    1 |
+| `clip-general`           |       3 |     0 |        0 |      0 |       0 |    3 |
+| `clip-general-unclipped` |       3 |     0 |        0 |      0 |       0 |    0 |
+| `clip-loop`              |       1 |     3 |        1 |      1 |       0 |    5 |
+
+A glyph run counts as general, although the glyph program draws it. The painter
+takes the forced cut from `BrgPainter.CutForGate`, which is compiled only under
+`DASHSCENE_RENDER_GATE`. The build of the gate's player defines that symbol and
+no other build does, so the package has no such member for a host.
+
+**The third cost is the gradient ramp, and it is not a keyword.** The gradient
+shading used to read eight offsets and up to eight colours out of the paint heap
+and walk them per fragment; `DsStripColour`, which both draw paths call, now
+takes one filtered texel of `_DsGradientStrip`, a 256-texel row per gradient row
+of the heap, baked by `dashpaint::gradient_strip` at the commit whose gradient
+rows changed and copied into a `Texture2D(256, rows, RGBA32, linear)` by
+`BrgPainter.UploadStrip`. The strip is **not baked twice**: no C# evaluates a
+ramp, which is what makes the two painters' gradients one function rather than
+two. Bilinear filtering is the whole mechanism — between two texel centres a
+filtered read is the linear interpolation the ramp is already made of — and
+`unity/ffi-check` re-derives `bake_row` from the stops the ABI hands back and
+compares EVERY row byte for byte — four of them on `v03-paint.dsb`, because a
+baker that wrote gradient 0's ramp into every row leaves row 0 correct.
+`ds_runtime_gradient_strip`'s generation is what decides whether to copy, so a
+scene animating a box position copies nothing; a row count that moved mints a
+new texture, which is the fifth reason `HeapBindingPending` is raised.
+
+A fourth saving is on the BatchRendererGroup path alone since story #1504:
+`DsShade` returns early for a solid fill on a sharp box that nothing clips,
+which is the commonest instance in every scene measured for epic #1441. It
+computes the general path's own arithmetic in the same grouping — with no clip
+range `DsClipCoverage` is exactly 1.0 — and what it saves is what a literal zero
+radius lets the compiler fold. `DsShadeOrdered` has no such return, because its
+vertex stage has already clamped the radii.
 
 ## The SDF math is generated, not ported (R-T5)
 
@@ -757,7 +976,7 @@ revision of this paragraph, and of the generated file's own banner, attributed
 both renames to a reserved word — false for one of them, and caught by issue
 #828's lane rather than here.
 
-A test asserts every one of the library's seventeen functions is present under
+A test asserts every function the library declares — 26 today — is present under
 the name the HLSL uses — without it, two empty files would satisfy the byte
 comparison.
 
@@ -793,8 +1012,8 @@ failing.
 
     DashsceneRuntime.LoadDocumentWithText(bytes, faces)   the cascade
     DashsceneRuntime.ReadAtlases()  -> TextAtlasSet       the sheets
-    BrgPainter.SetAtlases(set)                            one texture and one
-                                                          material per sheet
+    BrgPainter.SetAtlases(set)                            one texture and
+                                                          three materials per sheet
 
 **Read the atlases and install them on the frame that reports
 `DocumentReplaced`, before `Draw`** — which is what the two calls' own doc
@@ -838,8 +1057,8 @@ blended, opaque, or thresholded — and MSDF coverage is partial coverage by
 construction, so a glyph cannot be drawn by the non-blending opaque class at
 all. `Dashscene/Text` is therefore blended whichever class the painter draws its
 nodes with, and `PaintShaders.For` does not answer it because no class selects
-it. It carries **one material per atlas**, because a sheet is a texture and a
-texture is a per-material binding.
+it. It carries **its own materials for each atlas**, one per clip state, because
+a sheet is a texture and a texture is a per-material binding.
 
 **Two consequences are worth stating rather than discovering, and both are on
 the two lit classes rather than on the overlay class a UI takes.**
@@ -951,7 +1170,7 @@ list says which each one is rather than implying they are alike:
    leave every gate green, and rule 5 exists because that form has a documented
    failure where `fwidth` returns zero and the division paints a hole.
 6. **`GlyphRun::opacity` reaches the fill alpha.** The same check, on
-   `_DsShade.x`, which `DsShade` multiplies into the coverage.
+   `_DsShade.x`, which `DsVertex` multiplies into the colour's alpha.
 
 Two of those were **mutated** rather than reasoned about, on 2026-08-23 against
 `just unity-ffi` on the branch that landed them: reverting the y-up flip fails
@@ -961,10 +1180,10 @@ fails with `atlas bottom: expected 153.5, got 74.5`. Each fails on its own.
 **What the sampling composition is, and why it is not generated.** R-T5
 single-sources the _resolve_; `paint.wgsl`'s `msdf_sample` — the map from a
 point in the glyph's quad to a texel in the sheet — has no generated twin,
-because a texture sample's binding does not survive translation. `DsMsdfSample`
-in `DashsceneInstance.hlsl` is that mapping rewritten, and the section above
-draws the line it stays on: the mapping is composition, the resolve is
-arithmetic, and only the second is generated.
+because a texture sample's binding does not survive translation. `DsMsdfMap` in
+`DashsceneInstance.hlsl` is that mapping rewritten, and the section above draws
+the line it stays on: the mapping is composition, the resolve is arithmetic, and
+only the second is generated.
 
 ## Decisions in the binding, each of which is a defect if reversed
 
@@ -1203,17 +1422,33 @@ include `DOTS_INSTANCING_ON`, the one variant a BatchRendererGroup actually
 draws with, or `DASHSCENE_PROCEDURAL`, the one the ordered pass draws with. The
 gate calls `ShaderData.Pass.CompileVariant` with `DOTS_INSTANCING_ON`, and for
 every shader whose `#pragma` lines declare `DASHSCENE_PROCEDURAL` also with that
-keyword alone and with both, for Vulkan and GLES3x on Android and Metal on
-macOS, and refuses a `Success` that produced no bytes, because the API reports
-success for a variant it declined to build as well as for one it built. It also
-fails unless the declaring shaders are exactly `Text.shader` and
-`UnlitOverlay.shader`, and unless each of the two procedural keyword sets yields
-bytes for each of them, so a declaration scan that matched nothing, or a keyword
-set dropped from the compile list, cannot pass having compiled nothing.
+keyword alone and with both. In the same two ways it compiles each `DS_ONLY_*`
+keyword the shader declares, without `DS_ONE_CLIP_BOX` and with it, and
+`DS_ONE_CLIP_BOX` with no such keyword, alone and, in `UnlitOverlay.shader`,
+beside `DS_HAS_STROKES`. It compiles all of them for Vulkan and GLES3x on
+Android and Metal on macOS, and refuses a `Success` that produced no bytes,
+because the API reports success for a variant it declined to build as well as
+for one it built. It also fails unless the declaring shaders are exactly
+`Text.shader` and `UnlitOverlay.shader`, and unless each of the two procedural
+keyword sets yields bytes for each of them, and each of the twelve sets with a
+`DS_ONLY_*` keyword, six of them with `DS_ONE_CLIP_BOX`, and of the four of the
+general program with `DS_ONE_CLIP_BOX`, for `UnlitOverlay.shader`, and each of
+the two with `DS_ONE_CLIP_BOX` for `Text.shader`, so a declaration scan that
+matched nothing, or a keyword set dropped from the compile list, cannot pass
+having compiled nothing. **An error in the Vulkan fragment stage alone is not
+reported**: with an error seeded for Vulkan and Metal in both stages of one
+program, `CompileVariant` reported it for both stages on Metal and for the
+vertex stage alone on Vulkan (2026-12-25).
 
 **Since story #1504 it also reads the compiled GLES text**, which Unity returns
-for both stages from the vertex compile, under every combination of the
-`DS_HAS_*` keywords a shader declares. Three checks read it:
+for both stages from the vertex compile. On the BatchRendererGroup path it reads
+every combination of the `DS_HAS_*` keywords a shader declares. On the ordered
+path it reads every program that path can draw with: those combinations of the
+general program, and each `DS_ONLY_*` program and the glyph program in the three
+clip states. It also reads the general program with `DS_ONE_CLIP_BOX`, with and
+without `DS_HAS_STROKES`, which no material uses and a player ships. That is 15
+for `UnlitOverlay.shader` and 3 for `Text.shader`, and another count fails. Five
+checks read the text:
 
 - **Precision.** `PrecisionFaults` refuses any `mediump` or `lowp` value, a
   sampler not declared `highp`, and an absent `highp` default in the fragment
@@ -1223,41 +1458,59 @@ for both stages from the vertex compile, under every combination of the
   shader reports nothing, as a parser that finds nothing would, so the check
   also runs on one faulty and one clean sample whose reports are stated.
 - **Buffers.** `CheckGlesText` refuses any storage buffer, whatever its name, in
-  the ordered path's fragment stage except `_DsClipBoxes` with `DS_HAS_CLIPS`,
-  and more than four in its vertex stage. The parser runs on a sample with every
-  buffer the shading declares, which `unity/package-gate` compares with the
-  declarations, and with two buffers whose names do not start with `_Ds`.
+  the ordered path's fragment stage except `_DsClipBoxes` in a program with the
+  clip loop, and more than four in its vertex stage. It also refuses a vertex
+  stage that reads `_DsClipBoxes` outside a program for one clip box, or does
+  not in one. The parser runs on a sample with every buffer the shading
+  declares, which `unity/package-gate` compares with the declarations, and with
+  two buffers whose names do not start with `_Ds`. In either stage of a
+  `DS_ONLY_*` program it also refuses another kind's table: `_DsStrokes` and
+  `_DsGlyphs` for a solid or a gradient, `_DsPaints` and `_DsGlyphs` for a
+  stroke. `UnlitOverlay.shader` never declares `_DsGlyphs`, so that refusal is
+  shown on the sample.
+- **Textures.** `SampledTextures` lists the textures the ordered path's fragment
+  stage samples. A solid or a stroke program must sample none, and a gradient
+  program exactly `_DsGradientStrip`. The parser runs on a sample with a known
+  list. The list is logged for the general and the glyph programs, and not
+  checked.
 - **Row count.** `MostRowLoads` counts the paint, stroke and glyph rows that a
-  block loads together with the blocks around it, and the gate requires that the
-  largest such count is two: in the fragment stage under `DOTS_INSTANCING_ON`,
-  in all four shaders (`CheckDotsGlesText`), and in the vertex stage of the
-  ordered path (`CheckGlesText`). **It is not the count of a whole path.**
-  Blocks that follow each other are not added, because the correct text has an
-  `if (x)` and then an `if (!x)`, so a path that loads two rows in one block and
-  a third in the next passes. It checks only the maximum, so a kind that needs
-  one row and loads two is not reported, and it does not read an index. The
-  counter runs on a sample in which it counts four; a path through the last
-  block of that sample loads five.
+  block loads together with the blocks around it, and the gate requires the
+  largest such count that `RowsPerPath` states for the program: one for a solid
+  program and two for every other. It counts in the fragment stage under
+  `DOTS_INSTANCING_ON`, in all four shaders (`CheckDotsGlesText`), and in the
+  vertex stage of the ordered path (`CheckGlesText`). **It is not the count of a
+  whole path.** Blocks that follow each other are not added, because the correct
+  text has an `if (x)` and then an `if (!x)`, so a path that loads two rows in
+  one block and a third in the next passes. It checks only the maximum, so in a
+  general program a kind that needs one row and loads two is not reported, and
+  it does not read an index. The counter runs on a sample in which it counts
+  four; a path through the last block of that sample loads five.
+- **Interpolants.** `InterpolantLocations` counts the locations the vertex stage
+  of the ordered path writes, and the gate refuses more than nine in a program
+  for one clip box and more than six in any other. The compiled one-box programs
+  have eight. The counter runs on a sample in which it counts four.
 
-**None of the three sees the Vulkan binary**, because `CompileVariant` returns
-no data for a Vulkan fragment stage, and none draws a picture. The buffer check
+**None of the five sees the Vulkan binary**, because `CompileVariant` returns no
+data for a Vulkan fragment stage, and none draws a picture. The buffer check
 does not read the BatchRendererGroup variants. No picture taken on a Mac can
 replace them: Metal does not show issue #1509.
 
 `unity/package-gate`'s `fragment_reads.rs` holds the source half on every pull
-request: which functions the fragment stage runs, that none of them loads the
-instance row or reads a value that does not cross, that each value crosses flat,
-is restored to its own name and is not assigned again, that the two shaders'
-entry points are the stage functions that add nothing to `DsVertex` and
+request: which functions each stage of the ordered path runs, that no fragment
+function names a part of the instance row, that the fragment stage calls the
+per-pixel parts of `Sdf.hlsl` and no whole function, except in the clip loop and
+for an edge width of zero or less, which interpolants are flat, that `DsVertex`
+computes each from its own source and that none is assigned again, that the two
+shaders' entry points are the stage functions that add nothing to `DsVertex` and
 `DsShade`, and that `DsFixedRows` alone reads the paint, stroke and glyph
 tables. The storage buffers the shading declares are a stated list, whatever
 their names, and the ordered path's vertex stage reads at most four of them. No
-other shading file may name the instance row, a table or a value that does not
-cross. The seven macros that are the per-instance names may, and no macro may
-under another name; no macro may define a name that is not the package's own.
-The gradient strip has one declaration, for all four shaders, and the glyph
-atlas has one, in `Text.shader` alone, each at full precision. It reads text, so
-it cannot see what the compiler keeps.
+other shading file may name the instance row, a table or a loader of them. The
+seven macros that are the per-instance names may, and no macro may under another
+name; no macro may define a name that is not the package's own. The gradient
+strip has one declaration, for all four shaders, and the glyph atlas has one, in
+`Text.shader` alone, each at full precision. It reads text, so it cannot see
+what the compiler keeps.
 
 `unity/ffi-check` is the one story #1121 added. Before it, nothing compiled a C#
 P/Invoke against `crates/dashscene-ffi/include/dashscene.h` — issue #1266
@@ -1352,6 +1605,23 @@ no blend and no picture in it, which is what makes layer 2 meaningful on
 whatever adapter a machine offers. `unity/render-gate` builds a player, runs it,
 renders through `RenderPipeline.SubmitRenderRequest` into a `RenderTexture` and
 reads that back.
+
+**No document of the gates selects the general program on the ordered path, or
+the clip loop for a gradient, a stroke or a glyph** (story #1504). The render
+gate probes them by forcing the cut of the runs of `clip.dsb`: `clip-general`
+and `clip-general-unclipped` draw every node but the glyphs with the general
+program, with the loop and without clip code, and the glyphs with the glyph
+program; `clip-loop` draws the gradient, the stroke and the glyphs with the
+loop. Each frame is read at the same points as `clip`, the frame with the
+painter's own cut, and held to R-E22's tolerance there. The overlay frame of
+`v03-paint.dsb` also has one run with the loop, and only the ink check below
+reads its node, at the centre, which holds no colour to a tolerance. **The
+one-box and loop materials of a second atlas have no probe**, as
+[R-E22](../specification/07-embedding-and-distribution.md) states. No gate draws
+on a phone with a forced cut. Pictures with a bound of 0, and with the clip
+states forced to the loop, were taken on the Mac and on the Pixel 5 for story
+#1504 (`docs/archive/2026-12-24-painter-run-programs/`). On the phone no entry
+draws a solid or a stroke with the program for one clip box.
 
 **What it asserts is weaker than "the picture is right", and differs by frame
 and by instance.** Every sampled centre is asked whether it differs from the
@@ -1721,11 +1991,12 @@ byte-identical files, and 1119 of the 4805 `*.cs.meta` files in the editor's own
 
   **What that is not** is an oracle. It says ink landed where the committed
   tables place a node, on one graphics API, over one document; whether the ink
-  is the right colour is issue #828's portable conformance suite. And a
-  screenshot is still not the substitute story #1122's text warns about — what
-  makes this a check rather than a screenshot is that its predicate is evaluated
-  on a frame the painter deliberately did not draw first, and the run fails if
-  that frame passes.
+  is the right colour is issue #828's portable conformance suite, except at the
+  points of three strokes and one linear gradient, which are held to the colour
+  of the document's tables since story #1504. And a screenshot is still not the
+  substitute story #1122's text warns about — what makes this a check rather
+  than a screenshot is that its predicate is evaluated on a frame the painter
+  deliberately did not draw first, and the run fails if that frame passes.
 - **Six paint constructs are not drawn, each by name.** Shadows, layer blurs,
   backdrop blurs, image fills, baked vector nodes and render-target groups.
   `PackDiagnostic` names each, the painter reports the set when it changes, and
@@ -1752,10 +2023,10 @@ byte-identical files, and 1119 of the 4805 `*.cs.meta` files in the editor's own
   #1123 landed the seam: the atlas crosses, the packer turns runs into
   instances, and `unity/ffi-check` executes the geometry, the run heap and the
   atlas lookup on any pull request whose diff is not documentation-only. The
-  material, the texture and the draw commands are `Runtime/Engine/`, which only
-  a Unity editor compiles and only a device runs — so the sampling itself, the
-  linear texture and the per-instance choice of atlas material rest on reading
-  rather than on running.
+  material, the texture and the draws are `Runtime/Engine/`, which only a Unity
+  editor compiles and only a player runs. So no CI job runs the sampling, the
+  linear texture or each run's choice of atlas material, and `just unity-render`
+  is the one check of them.
 - **The `px_range` formula has two copies and nothing compares them.**
   `dashscene-gpu`'s `gpu_glyph_run` computes
   `distance_range_px * size / px_per_em` in Rust and `TextAtlas.PixelRange`

@@ -200,10 +200,11 @@ namespace Driftsys.Dashscene
         ///
         /// **A painter cannot draw a text instance with the material it draws
         /// fills with**: a sheet is a per-material texture, so a document
-        /// naming two sheets needs two text materials. This is what a painter
-        /// reads to pick a glyph's material — `DrawRouting.OrderedKeyOf` maps it
-        /// to a material key and `DrawRouting.CutRuns` cuts a run of the
-        /// ordered draws where that key changes — and it
+        /// naming two sheets needs text materials for each. This is what a
+        /// painter reads to pick the sheet's materials —
+        /// `DrawRouting.OrderedKeyOf` maps it to a material key and
+        /// `DrawRouting.CutRuns` cuts a run of the ordered draws where that key,
+        /// the program for the instance's kind or its clip state changes — and it
         /// is why an instance carries the atlas rather than a material index:
         /// nothing here knows what a material is. It does not say whether an
         /// instance is a glyph, because -1 is also what a glyph whose run
@@ -1345,7 +1346,7 @@ namespace Driftsys.Dashscene
             _paint[f + 2] = clipOffset;
             _paint[f + 3] = clipCount;
 
-            // Not a glyph, so it draws with the class material. Written rather
+            // Not a glyph, so it draws with a class material. Written rather
             // than left: the array grows by doubling and never shrinks, so a
             // slot a previous pack wrote a real atlas into would otherwise send
             // this instance to a text material.
@@ -1549,8 +1550,7 @@ namespace Driftsys.Dashscene
                 // Word 0: the run's fill. The MSDF coverage modulates it, and
                 // the run's own free-path alpha reaches the shader on the
                 // instance's `_DsShade.x` rather than being folded in here —
-                // the same term, in the same product, in the same place the
-                // lean painter puts it.
+                // the same term, in the same product, as in the lean painter.
                 _glyphs[at++] = run.Color.R;
                 _glyphs[at++] = run.Color.G;
                 _glyphs[at++] = run.Color.B;
@@ -1697,8 +1697,8 @@ namespace Driftsys.Dashscene
                 // **A quad with no area draws nothing rather than something.**
                 // `paint.wgsl` refuses the same quantity with the same
                 // spelling, and `dashscene-skia` refuses the atlas rectangle's:
-                // the fragment stage divides by the document quad's extent to
-                // find its place in the sheet, and a zero there takes an edge
+                // `DsVertex` divides by the document quad's extent to find the
+                // glyph's place in the sheet, and a zero there takes an edge
                 // of the sub-rect and paints whatever it resolves to over a
                 // region that is meant to be empty — measured on the lean
                 // painter as four pixels of the run's colour around a glyph's

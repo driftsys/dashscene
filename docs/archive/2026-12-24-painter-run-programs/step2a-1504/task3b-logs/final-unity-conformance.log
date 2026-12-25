@@ -1,0 +1,39 @@
+unity-conformance: evaluating <worktrees>/v021-fragment-cost-2/conformance/layer2-probes.json in 6000.3.23f1 (log: <worktrees>/v021-fragment-cost-2/target/unity-hlsl-conformance/editor.log)
+[unity-conformance] table: <worktrees>/v021-fragment-cost-2/conformance/layer2-probes.json
+[unity-conformance] hlsl: <worktrees>/v021-fragment-cost-2/unity/com.driftsys.dashscene/Runtime/Shaders/Sdf.hlsl
+[unity-conformance] device: Metal (Apple M3), Unity 6000.3.23f1
+[unity-conformance] clamp_radii                             5 probe(s), worst 0.000E+000 of 1.000E-005, mean 0.000E+000
+[unity-conformance] rounded_box_sdf                        56 probe(s), worst 7.629E-006 of 2.000E-002, mean 1.172E-006
+[unity-conformance]   worst at p = [49, 29], half_size = [50, 30], radii = [30, 0, 0, 12]
+[unity-conformance] rounded_box_sdf_clamped                27 probe(s), worst 3.815E-006 of 2.000E-002, mean 7.241E-007
+[unity-conformance]   worst at p = [-60, -36], half_size = [50, 30], radii = [30.000001907348633, 30.000001907348633, 30.000001907348633, 30.000001907348633]
+[unity-conformance] coverage                               39 probe(s), worst 0.000E+000 of 1.000E-006, mean 0.000E+000
+[unity-conformance] coverage_ramp                          11 probe(s), worst 0.000E+000 of 1.000E-006, mean 0.000E+000
+[unity-conformance] median3                                 8 probe(s), worst 0.000E+000 of 1.000E-007, mean 0.000E+000
+[unity-conformance] msdf_coverage                          24 probe(s), worst 0.000E+000 of 1.000E-006, mean 0.000E+000
+[unity-conformance] gradient_linear_t                      22 probe(s), worst 1.192E-007 of 1.000E-005, mean 8.128E-009
+[unity-conformance]   worst at p = [0.9, 0.1], origin = [0.25, 0.25], primary = [0.75, 0.5], secondary = [0.15, 0.45]
+[unity-conformance] gradient_radial_t                      22 probe(s), worst 5.960E-008 of 1.000E-005, mean 5.419E-009
+[unity-conformance]   worst at p = [0.75, 0.5], origin = [0.6, 0.1], primary = [0.2, 0.9], secondary = [0.95, 0.6]
+[unity-conformance] gradient_angular_t                     22 probe(s), worst 1.848E-006 of 1.000E-005, mean 1.149E-006
+[unity-conformance]   worst at p = [0.9, 0.1], origin = [0.6, 0.1], primary = [0.2, 0.9], secondary = [0.95, 0.6]
+[unity-conformance] gradient_diamond_t                     22 probe(s), worst 5.960E-008 of 1.000E-005, mean 2.709E-009
+[unity-conformance]   worst at p = [0.75, 0.5], origin = [0.6, 0.1], primary = [0.2, 0.9], secondary = [0.95, 0.6]
+[unity-conformance] gradient_linear_from_local             11 probe(s), worst 0.000E+000 of 1.000E-005, mean 0.000E+000
+[unity-conformance] gradient_radial_from_local             11 probe(s), worst 0.000E+000 of 1.000E-005, mean 0.000E+000
+[unity-conformance] gradient_angular_from_local            11 probe(s), worst 5.364E-007 of 1.000E-005, mean 1.897E-007
+[unity-conformance]   worst at local = [0.25, 0.5]
+[unity-conformance] gradient_angular_snapped_from_local    18 probe(s), worst 4.172E-007 of 1.000E-005, mean 9.371E-008
+[unity-conformance]   worst at local = [0.5, -0.0101], tolerance = [0.01, 0.01]
+[unity-conformance] gradient_diamond_from_local            11 probe(s), worst 0.000E+000 of 1.000E-005, mean 0.000E+000
+[unity-conformance] gradient_ramp                          49 probe(s), worst 2.980E-008 of 1.000E-006, mean 1.216E-009
+[unity-conformance]   worst at t = 0.40000000596046448, offsets = [0.40000000596046448, 0.40000000596046448, -100, -100, -100, -100, -100, -100], colours = [[0.05000000074505806, 0.5500000119…
+[unity-conformance] stroke_band                             9 probe(s), worst 0.000E+000 of 1.000E-006, mean 0.000E+000
+[unity-conformance] stroke_band_coverage                   44 probe(s), worst 0.000E+000 of 1.000E-006, mean 0.000E+000
+[unity-conformance] stroke_coverage                       243 probe(s), worst 0.000E+000 of 1.000E-005, mean 0.000E+000
+[unity-conformance] erf_approx                            801 probe(s), worst 2.347E-004 of 1.000E-003, mean 1.086E-004
+[unity-conformance]   worst at x = -0.98
+[unity-conformance] blurred_rounded_box                  1113 probe(s), worst 3.501E-003 of 3.922E-003, mean 4.957E-004
+[unity-conformance]   worst at p = [-20, -30], half_size = [60, 40], radii = [9999, 9999, 9999, 9999], sigma = 8
+[unity-conformance] OK: 2579 probe(s) of 22 function(s), 2750 value(s), evaluated through the generated Sdf.hlsl on Metal (Apple M3). A pass here is a pass on this backend: it is not a statement about the GLES or Vulkan translation the target fleet runs, and not about a player build.
+unity-conformance: OK

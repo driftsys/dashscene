@@ -1,0 +1,505 @@
+         1704215483.535 19187 19205 W Unity   : [showcase] thread cost counters this player cannot record: Render Thread, Canvas.SendWillRenderCanvases, Canvas.BuildBatch, GC Allocated In Frame
+         1704215483.620 19187 19205 I Unity   : [showcase] entries: 7 (3 scene(s), 4 document(s))
+         1704215483.621 19187 19205 I Unity   : [showcase] drawable: 2340x1080 px, document framing 400
+         1704215483.622 19187 19205 I Unity   : [showcase] graphics: Vulkan, Adreno (TM) 620, Vulkan 1.1.0 [512.490.0 (0x801ea000)]
+         1704215483.656 19187 19205 W Unity   : [showcase] thread cost counters this player cannot record: Render Thread, Canvas.SendWillRenderCanvases, Canvas.BuildBatch, GC Allocated In Frame
+         1704215483.656 19187 19205 I Unity   : [showcase] pulse: off
+         1704215483.657 19187 19205 I Unity   : [showcase] entries: 7 (3 scene(s), 4 document(s))
+         1704215483.657 19187 19205 I Unity   : [showcase] renderer: painter
+         1704215483.658 19187 19205 I Unity   : [showcase] graphics: Vulkan, Adreno (TM) 620
+         1704215483.658 19187 19205 I Unity   : [showcase] renderer: painter
+         1704215483.698 19187 19205 W Unity   : [dashscene] shadows: not drawn — this painter emits no shadow instance.
+         1704215483.698 19187 19205 W Unity   : [dashscene] backdrop blurs: not drawn, and not fixable by adding a pass — a backdrop reads what the painter itself composited, and this painter's target also holds the engine's scene.
+         1704215483.698 19187 19205 W Unity   : [dashscene] image fills: not drawn — no texture is uploaded from the payload.
+         1704215483.698 19187 19205 W Unity   : [dashscene] baked vector nodes: not drawn — their outline is a coverage field rather than the parametric rounded box shaded here.
+         1704215483.699 19187 19205 W Unity   : [dashscene] render-target groups: not composited — a translucent group's overlapping children are drawn twice.
+         1704215483.699 19187 19205 W Unity   : [dashscene] 9 rect(s) affected, first at index 2. The document asked for these and this painter did not draw them.
+         1704215483.701 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215483.701 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215483.701 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215483.703 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215483.703 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215483.703 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215483.703 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215483.705 19187 19205 I Unity   : [showcase] drew scene surfaces: 88 instance(s), rung RawBuffer, refused shadows: not drawn — this painter emits no shadow instance. backdrop blurs: not drawn, and not fixable by adding a pass — a backdrop reads what the painter itself composited, and this painter's target also holds the engine's scene. image fills: not drawn — no texture is uploaded from the payload. baked vector nodes: not drawn — their outline is a coverage field rather than the parametric rounded box shaded here. render-target groups: not composited — a translucent group's overlapping children are drawn twice. 9 rect(s) affected, first at index 2. The document asked for these and this painter did not draw them.
+         1704215487.906 19187 19205 I Unity   : [showcase] gpu time — scene surfaces at 2340x1080 over 235 frames — gpu mean 7.05 p50 6.93 p95 8.35 max 15.04 ms, unread 5 | arm a, renderer painter, materials 4::LOOP
+         1704215489.919 19187 19205 I Unity   : [showcase] renderer: painter
+         1704215489.953 19187 19205 W Unity   : [dashscene] shadows: not drawn — this painter emits no shadow instance.
+         1704215489.953 19187 19205 W Unity   : [dashscene] backdrop blurs: not drawn, and not fixable by adding a pass — a backdrop reads what the painter itself composited, and this painter's target also holds the engine's scene.
+         1704215489.953 19187 19205 W Unity   : [dashscene] image fills: not drawn — no texture is uploaded from the payload.
+         1704215489.954 19187 19205 W Unity   : [dashscene] baked vector nodes: not drawn — their outline is a coverage field rather than the parametric rounded box shaded here.
+         1704215489.954 19187 19205 W Unity   : [dashscene] render-target groups: not composited — a translucent group's overlapping children are drawn twice.
+         1704215489.954 19187 19205 W Unity   : [dashscene] 9 rect(s) affected, first at index 2. The document asked for these and this painter did not draw them.
+         1704215489.954 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215489.955 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215489.955 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215489.956 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215489.956 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215489.956 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215489.957 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215489.957 19187 19205 I Unity   : [showcase] drew scene surfaces: 88 instance(s), rung RawBuffer, refused shadows: not drawn — this painter emits no shadow instance. backdrop blurs: not drawn, and not fixable by adding a pass — a backdrop reads what the painter itself composited, and this painter's target also holds the engine's scene. image fills: not drawn — no texture is uploaded from the payload. baked vector nodes: not drawn — their outline is a coverage field rather than the parametric rounded box shaded here. render-target groups: not composited — a translucent group's overlapping children are drawn twice. 9 rect(s) affected, first at index 2. The document asked for these and this painter did not draw them.
+         1704215491.184 19187 19205 I Unity   : [showcase] renderer: painter
+         1704215491.217 19187 19205 W Unity   : [dashscene] shadows: not drawn — this painter emits no shadow instance.
+         1704215491.218 19187 19205 W Unity   : [dashscene] backdrop blurs: not drawn, and not fixable by adding a pass — a backdrop reads what the painter itself composited, and this painter's target also holds the engine's scene.
+         1704215491.218 19187 19205 W Unity   : [dashscene] image fills: not drawn — no texture is uploaded from the payload.
+         1704215491.218 19187 19205 W Unity   : [dashscene] baked vector nodes: not drawn — their outline is a coverage field rather than the parametric rounded box shaded here.
+         1704215491.218 19187 19205 W Unity   : [dashscene] render-target groups: not composited — a translucent group's overlapping children are drawn twice.
+         1704215491.218 19187 19205 W Unity   : [dashscene] 9 rect(s) affected, first at index 2. The document asked for these and this painter did not draw them.
+         1704215491.219 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215491.219 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215491.219 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215491.220 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215491.220 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215491.221 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215491.221 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215491.222 19187 19205 I Unity   : [showcase] drew scene surfaces: 88 instance(s), rung RawBuffer, refused shadows: not drawn — this painter emits no shadow instance. backdrop blurs: not drawn, and not fixable by adding a pass — a backdrop reads what the painter itself composited, and this painter's target also holds the engine's scene. image fills: not drawn — no texture is uploaded from the payload. baked vector nodes: not drawn — their outline is a coverage field rather than the parametric rounded box shaded here. render-target groups: not composited — a translucent group's overlapping children are drawn twice. 9 rect(s) affected, first at index 2. The document asked for these and this painter did not draw them.
+         1704215492.466 19187 19205 I Unity   : [showcase] renderer: painter
+         1704215492.502 19187 19205 W Unity   : [dashscene] shadows: not drawn — this painter emits no shadow instance.
+         1704215492.502 19187 19205 W Unity   : [dashscene] backdrop blurs: not drawn, and not fixable by adding a pass — a backdrop reads what the painter itself composited, and this painter's target also holds the engine's scene.
+         1704215492.502 19187 19205 W Unity   : [dashscene] image fills: not drawn — no texture is uploaded from the payload.
+         1704215492.503 19187 19205 W Unity   : [dashscene] baked vector nodes: not drawn — their outline is a coverage field rather than the parametric rounded box shaded here.
+         1704215492.503 19187 19205 W Unity   : [dashscene] render-target groups: not composited — a translucent group's overlapping children are drawn twice.
+         1704215492.503 19187 19205 W Unity   : [dashscene] 9 rect(s) affected, first at index 2. The document asked for these and this painter did not draw them.
+         1704215492.504 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215492.504 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215492.504 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215492.505 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215492.505 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215492.505 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215492.506 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215492.506 19187 19205 I Unity   : [showcase] drew scene surfaces: 88 instance(s), rung RawBuffer, refused shadows: not drawn — this painter emits no shadow instance. backdrop blurs: not drawn, and not fixable by adding a pass — a backdrop reads what the painter itself composited, and this painter's target also holds the engine's scene. image fills: not drawn — no texture is uploaded from the payload. baked vector nodes: not drawn — their outline is a coverage field rather than the parametric rounded box shaded here. render-target groups: not composited — a translucent group's overlapping children are drawn twice. 9 rect(s) affected, first at index 2. The document asked for these and this painter did not draw them.
+         1704215493.749 19187 19205 I Unity   : [showcase] renderer: painter
+         1704215493.783 19187 19205 W Unity   : [dashscene] shadows: not drawn — this painter emits no shadow instance.
+         1704215493.783 19187 19205 W Unity   : [dashscene] backdrop blurs: not drawn, and not fixable by adding a pass — a backdrop reads what the painter itself composited, and this painter's target also holds the engine's scene.
+         1704215493.783 19187 19205 W Unity   : [dashscene] image fills: not drawn — no texture is uploaded from the payload.
+         1704215493.783 19187 19205 W Unity   : [dashscene] baked vector nodes: not drawn — their outline is a coverage field rather than the parametric rounded box shaded here.
+         1704215493.783 19187 19205 W Unity   : [dashscene] render-target groups: not composited — a translucent group's overlapping children are drawn twice.
+         1704215493.784 19187 19205 W Unity   : [dashscene] 9 rect(s) affected, first at index 2. The document asked for these and this painter did not draw them.
+         1704215493.784 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215493.784 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215493.785 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215493.785 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215493.785 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215493.786 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215493.786 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215493.787 19187 19205 I Unity   : [showcase] drew scene surfaces: 88 instance(s), rung RawBuffer, refused shadows: not drawn — this painter emits no shadow instance. backdrop blurs: not drawn, and not fixable by adding a pass — a backdrop reads what the painter itself composited, and this painter's target also holds the engine's scene. image fills: not drawn — no texture is uploaded from the payload. baked vector nodes: not drawn — their outline is a coverage field rather than the parametric rounded box shaded here. render-target groups: not composited — a translucent group's overlapping children are drawn twice. 9 rect(s) affected, first at index 2. The document asked for these and this painter did not draw them.
+         1704215494.997 19187 19205 I Unity   : [showcase] renderer: painter
+         1704215495.031 19187 19205 W Unity   : [dashscene] shadows: not drawn — this painter emits no shadow instance.
+         1704215495.031 19187 19205 W Unity   : [dashscene] backdrop blurs: not drawn, and not fixable by adding a pass — a backdrop reads what the painter itself composited, and this painter's target also holds the engine's scene.
+         1704215495.031 19187 19205 W Unity   : [dashscene] image fills: not drawn — no texture is uploaded from the payload.
+         1704215495.032 19187 19205 W Unity   : [dashscene] baked vector nodes: not drawn — their outline is a coverage field rather than the parametric rounded box shaded here.
+         1704215495.032 19187 19205 W Unity   : [dashscene] render-target groups: not composited — a translucent group's overlapping children are drawn twice.
+         1704215495.032 19187 19205 W Unity   : [dashscene] 9 rect(s) affected, first at index 2. The document asked for these and this painter did not draw them.
+         1704215495.033 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215495.033 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215495.033 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215495.034 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215495.034 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215495.035 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215495.037 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215495.038 19187 19205 I Unity   : [showcase] drew scene surfaces: 88 instance(s), rung RawBuffer, refused shadows: not drawn — this painter emits no shadow instance. backdrop blurs: not drawn, and not fixable by adding a pass — a backdrop reads what the painter itself composited, and this painter's target also holds the engine's scene. image fills: not drawn — no texture is uploaded from the payload. baked vector nodes: not drawn — their outline is a coverage field rather than the parametric rounded box shaded here. render-target groups: not composited — a translucent group's overlapping children are drawn twice. 9 rect(s) affected, first at index 2. The document asked for these and this painter did not draw them.
+         1704215496.280 19187 19205 I Unity   : [showcase] renderer: painter
+         1704215496.313 19187 19205 W Unity   : [dashscene] shadows: not drawn — this painter emits no shadow instance.
+         1704215496.314 19187 19205 W Unity   : [dashscene] backdrop blurs: not drawn, and not fixable by adding a pass — a backdrop reads what the painter itself composited, and this painter's target also holds the engine's scene.
+         1704215496.314 19187 19205 W Unity   : [dashscene] image fills: not drawn — no texture is uploaded from the payload.
+         1704215496.314 19187 19205 W Unity   : [dashscene] baked vector nodes: not drawn — their outline is a coverage field rather than the parametric rounded box shaded here.
+         1704215496.314 19187 19205 W Unity   : [dashscene] render-target groups: not composited — a translucent group's overlapping children are drawn twice.
+         1704215496.315 19187 19205 W Unity   : [dashscene] 9 rect(s) affected, first at index 2. The document asked for these and this painter did not draw them.
+         1704215496.315 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215496.315 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215496.318 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215496.318 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215496.319 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215496.319 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215496.319 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215496.320 19187 19205 I Unity   : [showcase] drew scene surfaces: 88 instance(s), rung RawBuffer, refused shadows: not drawn — this painter emits no shadow instance. backdrop blurs: not drawn, and not fixable by adding a pass — a backdrop reads what the painter itself composited, and this painter's target also holds the engine's scene. image fills: not drawn — no texture is uploaded from the payload. baked vector nodes: not drawn — their outline is a coverage field rather than the parametric rounded box shaded here. render-target groups: not composited — a translucent group's overlapping children are drawn twice. 9 rect(s) affected, first at index 2. The document asked for these and this painter did not draw them.
+         1704215497.557 19187 19205 I Unity   : [showcase] renderer: painter
+         1704215497.573 19187 19205 W Unity   : [dashscene] shadows: not drawn — this painter emits no shadow instance.
+         1704215497.574 19187 19205 W Unity   : [dashscene] backdrop blurs: not drawn, and not fixable by adding a pass — a backdrop reads what the painter itself composited, and this painter's target also holds the engine's scene.
+         1704215497.574 19187 19205 W Unity   : [dashscene] image fills: not drawn — no texture is uploaded from the payload.
+         1704215497.574 19187 19205 W Unity   : [dashscene] baked vector nodes: not drawn — their outline is a coverage field rather than the parametric rounded box shaded here.
+         1704215497.574 19187 19205 W Unity   : [dashscene] render-target groups: not composited — a translucent group's overlapping children are drawn twice.
+         1704215497.574 19187 19205 W Unity   : [dashscene] 9 rect(s) affected, first at index 2. The document asked for these and this painter did not draw them.
+         1704215497.575 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215497.575 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215497.575 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215497.576 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215497.576 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215497.577 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215497.577 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215497.578 19187 19205 I Unity   : [showcase] drew scene surfaces: 88 instance(s), rung RawBuffer, refused shadows: not drawn — this painter emits no shadow instance. backdrop blurs: not drawn, and not fixable by adding a pass — a backdrop reads what the painter itself composited, and this painter's target also holds the engine's scene. image fills: not drawn — no texture is uploaded from the payload. baked vector nodes: not drawn — their outline is a coverage field rather than the parametric rounded box shaded here. render-target groups: not composited — a translucent group's overlapping children are drawn twice. 9 rect(s) affected, first at index 2. The document asked for these and this painter did not draw them.
+         1704215501.695 19187 19205 I Unity   : [showcase] gpu time — scene surfaces at 2340x1080 over 238 frames — gpu mean 3.17 p50 3.14 p95 3.16 max 5.32 ms, unread 2 | arm xc, renderer painter, materials 18:KIND+LEAN:CLIP1+GRADIENT+NOCLIP+SOLID+STROKE+TEXT
+         1704215503.208 19187 19205 I Unity   : [showcase] renderer: painter
+         1704215503.244 19187 19205 W Unity   : [dashscene] shadows: not drawn — this painter emits no shadow instance.
+         1704215503.245 19187 19205 W Unity   : [dashscene] backdrop blurs: not drawn, and not fixable by adding a pass — a backdrop reads what the painter itself composited, and this painter's target also holds the engine's scene.
+         1704215503.245 19187 19205 W Unity   : [dashscene] image fills: not drawn — no texture is uploaded from the payload.
+         1704215503.245 19187 19205 W Unity   : [dashscene] baked vector nodes: not drawn — their outline is a coverage field rather than the parametric rounded box shaded here.
+         1704215503.245 19187 19205 W Unity   : [dashscene] render-target groups: not composited — a translucent group's overlapping children are drawn twice.
+         1704215503.246 19187 19205 W Unity   : [dashscene] 9 rect(s) affected, first at index 2. The document asked for these and this painter did not draw them.
+         1704215503.246 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215503.246 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215503.247 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215503.247 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215503.247 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215503.248 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215503.248 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215503.249 19187 19205 I Unity   : [showcase] drew scene surfaces: 88 instance(s), rung RawBuffer, refused shadows: not drawn — this painter emits no shadow instance. backdrop blurs: not drawn, and not fixable by adding a pass — a backdrop reads what the painter itself composited, and this painter's target also holds the engine's scene. image fills: not drawn — no texture is uploaded from the payload. baked vector nodes: not drawn — their outline is a coverage field rather than the parametric rounded box shaded here. render-target groups: not composited — a translucent group's overlapping children are drawn twice. 9 rect(s) affected, first at index 2. The document asked for these and this painter did not draw them.
+         1704215507.219 19187 19205 I Unity   : [showcase] gpu time — scene surfaces at 2340x1080 over 229 frames — gpu mean 3.32 p50 3.34 p95 3.38 max 3.41 ms, unread 11 | arm xc2, renderer painter, materials 18:KIND+LEAN:GRADIENT+LOOP+NOCLIP+SOLID+STROKE+TEXT
+         1704215508.639 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215508.640 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215508.640 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215508.640 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215508.641 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215508.641 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215508.641 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215508.642 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215508.642 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215508.642 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215508.643 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215508.643 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215508.643 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215508.644 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215508.644 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215508.644 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215508.644 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215508.645 19187 19205 I Unity   : [showcase] drew scene typography: 393 instance(s), rung RawBuffer
+         1704215509.881 19187 19205 I Unity   : [showcase] renderer: painter
+         1704215509.905 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215509.905 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215509.906 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215509.906 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215509.907 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215509.907 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215509.907 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215509.908 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215509.908 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215509.908 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215509.909 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215509.909 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215509.909 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215509.909 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215509.910 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215509.910 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215509.910 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215509.911 19187 19205 I Unity   : [showcase] drew scene typography: 393 instance(s), rung RawBuffer
+         1704215511.153 19187 19205 I Unity   : [showcase] renderer: painter
+         1704215511.188 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215511.188 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215511.188 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215511.189 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215511.190 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215511.191 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215511.191 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215511.192 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215511.192 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215511.192 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215511.192 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215511.193 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215511.193 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215511.193 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215511.193 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215511.194 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215511.194 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215511.194 19187 19205 I Unity   : [showcase] drew scene typography: 393 instance(s), rung RawBuffer
+         1704215512.413 19187 19205 I Unity   : [showcase] renderer: painter
+         1704215512.432 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215512.432 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215512.433 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215512.433 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215512.433 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215512.434 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215512.434 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215512.434 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215512.435 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215512.435 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215512.435 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215512.436 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215512.436 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215512.436 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215512.437 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215512.437 19187 19205 I Unity   : [showcase] drew scene typography: 393 instance(s), rung RawBuffer
+         1704215513.650 19187 19205 I Unity   : [showcase] renderer: painter
+         1704215513.686 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215513.687 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215513.687 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215513.687 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215513.688 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215513.688 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215513.688 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215513.689 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215513.689 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215513.689 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215513.690 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215513.690 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215513.690 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215513.691 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215513.691 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215513.691 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215513.692 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215513.692 19187 19205 I Unity   : [showcase] drew scene typography: 393 instance(s), rung RawBuffer
+         1704215514.693 19187 19205 I Unity   : [showcase] renderer: painter
+         1704215514.709 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215514.709 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215514.710 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215514.711 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215514.711 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215514.711 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215514.712 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215514.712 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215514.712 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215514.712 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215514.712 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215514.713 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215514.713 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215514.713 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215514.713 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215514.714 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215514.714 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215514.714 19187 19205 I Unity   : [showcase] drew scene typography: 393 instance(s), rung RawBuffer
+         1704215515.742 19187 19205 I Unity   : [showcase] renderer: canvas
+         1704215515.877 19187 19205 I Unity   : [showcase] drew scene typography: 16 element(s) through the canvas, 3 sprite(s), 0 isolated, 0 run(s) without text
+         1704215516.997 19187 19205 I Unity   : [showcase] renderer: none
+         1704215517.000 19187 19205 I Unity   : [showcase] drew scene typography: the empty floor
+         1704215518.047 19187 19205 I Unity   : [showcase] renderer: painter
+         1704215518.058 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215518.059 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215518.060 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215518.061 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215518.061 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215518.061 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215518.061 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215518.062 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215518.062 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215518.063 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215518.063 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215518.063 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215518.064 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215518.064 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215518.064 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215518.065 19187 19205 I Unity   : [showcase] drew scene typography: 393 instance(s), rung RawBuffer
+         1704215519.329 19187 19205 I Unity   : [showcase] renderer: painter
+         1704215519.363 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215519.363 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215519.364 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215519.364 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215519.364 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215519.365 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215519.365 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215519.366 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215519.366 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215519.366 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215519.366 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215519.367 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215519.367 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215519.367 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215519.368 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215519.368 19187 19205 I Unity   : [showcase] drew scene typography: 393 instance(s), rung RawBuffer
+         1704215520.606 19187 19205 I Unity   : [showcase] renderer: painter
+         1704215520.632 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215520.633 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215520.633 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215520.634 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215520.634 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215520.634 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215520.634 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215520.635 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215520.635 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215520.635 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215520.636 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215520.636 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215520.636 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215520.637 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215520.637 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215520.637 19187 19205 I Unity   : [showcase] drew scene typography: 393 instance(s), rung RawBuffer
+         1704215521.877 19187 19205 I Unity   : [showcase] renderer: painter
+         1704215521.913 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215521.913 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215521.914 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215521.914 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215521.914 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215521.915 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215521.915 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215521.915 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215521.915 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215521.916 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215521.916 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215521.916 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215521.916 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215521.917 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215521.917 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215521.917 19187 19205 I Unity   : [showcase] drew scene typography: 393 instance(s), rung RawBuffer
+         1704215523.154 19187 19205 I Unity   : [showcase] renderer: painter
+         1704215523.179 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215523.180 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215523.180 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215523.181 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215523.181 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215523.181 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215523.182 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215523.182 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215523.182 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215523.183 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215523.183 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215523.183 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215523.183 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215523.184 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215523.184 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215523.185 19187 19205 I Unity   : [showcase] drew scene typography: 393 instance(s), rung RawBuffer
+         1704215524.437 19187 19205 I Unity   : [showcase] renderer: painter
+         1704215524.459 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215524.459 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215524.459 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215524.460 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215524.460 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215524.461 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215524.461 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215524.461 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215524.462 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215524.462 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215524.462 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215524.462 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215524.463 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215524.463 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215524.463 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215524.464 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215524.464 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215524.464 19187 19205 I Unity   : [showcase] drew scene typography: 393 instance(s), rung RawBuffer
+         1704215525.724 19187 19205 I Unity   : [showcase] renderer: painter
+         1704215525.759 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215525.759 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215525.759 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215525.760 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215525.760 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215525.761 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215525.761 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215525.761 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215525.762 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215525.762 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215525.762 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215525.763 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215525.763 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215525.763 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215525.764 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215525.764 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215525.764 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215525.765 19187 19205 I Unity   : [showcase] drew scene typography: 393 instance(s), rung RawBuffer
+         1704215527.001 19187 19205 I Unity   : [showcase] renderer: painter
+         1704215527.018 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215527.018 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215527.019 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215527.019 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215527.019 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215527.020 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215527.020 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215527.020 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215527.021 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215527.021 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215527.021 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215527.022 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215527.022 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215527.022 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215527.023 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215527.023 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215527.023 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215527.024 19187 19205 I Unity   : [showcase] drew scene typography: 393 instance(s), rung RawBuffer
+         1704215530.986 19187 19205 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 236 frames — gpu mean 1.59 p50 1.58 p95 1.69 max 2.64 ms, unread 4 | arm xc, renderer painter, materials 12:KIND+LEAN:CLIP1+NOCLIP+SOLID+TEXT
+         1704215532.630 19187 19205 I Unity   : [showcase] renderer: painter
+         1704215532.646 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215532.646 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215532.647 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215532.647 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215532.648 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215532.648 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215532.648 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215532.649 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215532.649 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215532.649 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215532.651 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215532.651 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215532.652 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215532.652 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215532.652 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215532.653 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215532.653 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215532.653 19187 19205 I Unity   : [showcase] drew scene typography: 393 instance(s), rung RawBuffer
+         1704215536.612 19187 19205 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 233 frames — gpu mean 1.58 p50 1.57 p95 1.67 max 1.74 ms, unread 7 | arm xc2, renderer painter, materials 12:KIND+LEAN:LOOP+NOCLIP+SOLID+TEXT
+         1704215538.256 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215538.257 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215538.257 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215538.257 19187 19205 I Unity   : [showcase] drew scene layout: 91 instance(s), rung RawBuffer
+         1704215539.524 19187 19205 I Unity   : [showcase] renderer: painter
+         1704215539.540 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215539.540 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215539.541 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215539.541 19187 19205 I Unity   : [showcase] drew scene layout: 91 instance(s), rung RawBuffer
+         1704215540.608 19187 19205 I Unity   : [showcase] renderer: painter
+         1704215540.629 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215540.629 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215540.629 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215540.630 19187 19205 I Unity   : [showcase] drew scene layout: 91 instance(s), rung RawBuffer
+         1704215541.878 19187 19205 I Unity   : [showcase] renderer: painter
+         1704215541.911 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215541.911 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215541.912 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215541.912 19187 19205 I Unity   : [showcase] drew scene layout: 91 instance(s), rung RawBuffer
+         1704215542.973 19187 19205 I Unity   : [showcase] renderer: painter
+         1704215542.988 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215542.988 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215542.989 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215542.989 19187 19205 I Unity   : [showcase] drew scene layout: 91 instance(s), rung RawBuffer
+         1704215544.242 19187 19205 I Unity   : [showcase] renderer: painter
+         1704215544.277 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215544.277 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215544.277 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215544.278 19187 19205 I Unity   : [showcase] drew scene layout: 91 instance(s), rung RawBuffer
+         1704215545.321 19187 19205 I Unity   : [showcase] renderer: canvas
+         1704215545.350 19187 19205 I Unity   : [showcase] drew scene layout: 30 element(s) through the canvas, 5 sprite(s), 0 isolated, 0 run(s) without text
+         1704215546.604 19187 19205 I Unity   : [showcase] renderer: none
+         1704215546.605 19187 19205 I Unity   : [showcase] drew scene layout: the empty floor
+         1704215547.886 19187 19205 I Unity   : [showcase] renderer: painter
+         1704215547.902 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215547.902 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215547.903 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215547.904 19187 19205 I Unity   : [showcase] drew scene layout: 91 instance(s), rung RawBuffer
+         1704215549.161 19187 19205 I Unity   : [showcase] renderer: painter
+         1704215549.189 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215549.189 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215549.190 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215549.190 19187 19205 I Unity   : [showcase] drew scene layout: 91 instance(s), rung RawBuffer
+         1704215550.440 19187 19205 I Unity   : [showcase] renderer: painter
+         1704215550.471 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215550.471 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215550.471 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215550.472 19187 19205 I Unity   : [showcase] drew scene layout: 91 instance(s), rung RawBuffer
+         1704215551.716 19187 19205 I Unity   : [showcase] renderer: painter
+         1704215551.732 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215551.732 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215551.732 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215551.732 19187 19205 I Unity   : [showcase] drew scene layout: 91 instance(s), rung RawBuffer
+         1704215552.998 19187 19205 I Unity   : [showcase] renderer: painter
+         1704215553.015 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215553.016 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215553.016 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215553.017 19187 19205 I Unity   : [showcase] drew scene layout: 91 instance(s), rung RawBuffer
+         1704215554.280 19187 19205 I Unity   : [showcase] renderer: painter
+         1704215554.298 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215554.298 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215554.299 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215554.299 19187 19205 I Unity   : [showcase] drew scene layout: 91 instance(s), rung RawBuffer
+         1704215555.364 19187 19205 I Unity   : [showcase] renderer: painter
+         1704215555.384 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215555.385 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215555.385 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215555.385 19187 19205 I Unity   : [showcase] drew scene layout: 91 instance(s), rung RawBuffer
+         1704215556.628 19187 19205 I Unity   : [showcase] renderer: painter
+         1704215556.643 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215556.643 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215556.643 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215556.644 19187 19205 I Unity   : [showcase] drew scene layout: 91 instance(s), rung RawBuffer
+         1704215560.611 19187 19205 I Unity   : [showcase] gpu time — scene layout at 2340x1080 over 239 frames — gpu mean 1.51 p50 1.50 p95 1.54 max 3.08 ms, unread 1 | arm xc, renderer painter, materials 3:KIND+LEAN:NOCLIP+SOLID+STROKE
+         1704215562.041 19187 19205 I Unity   : [showcase] renderer: painter
+         1704215562.066 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215562.066 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215562.066 19187 19205 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215562.067 19187 19205 I Unity   : [showcase] drew scene layout: 91 instance(s), rung RawBuffer
+         1704215566.023 19187 19205 I Unity   : [showcase] gpu time — scene layout at 2340x1080 over 238 frames — gpu mean 1.49 p50 1.50 p95 1.55 max 1.59 ms, unread 2 | arm xc2, renderer painter, materials 3:KIND+LEAN:NOCLIP+SOLID+STROKE

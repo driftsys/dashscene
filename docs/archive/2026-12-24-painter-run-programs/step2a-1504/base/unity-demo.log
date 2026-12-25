@@ -1,0 +1,330 @@
+   Compiling proc-macro2 v1.0.107
+   Compiling quote v1.0.47
+   Compiling unicode-ident v1.0.24
+   Compiling bitflags v2.13.1
+   Compiling cfg-if v1.0.4
+   Compiling libc v0.2.189
+   Compiling libm v0.2.16
+   Compiling cfg_aliases v0.2.2
+   Compiling thiserror v2.0.19
+   Compiling semver v1.0.28
+   Compiling arrayvec v0.7.8
+   Compiling equivalent v1.0.2
+   Compiling objc2 v0.6.4
+   Compiling foldhash v0.2.0
+   Compiling allocator-api2 v0.2.21
+   Compiling autocfg v1.5.1
+   Compiling objc2-encode v4.1.0
+   Compiling rustc_version v0.4.1
+   Compiling log v0.4.33
+   Compiling once_cell v1.21.4
+   Compiling num-traits v0.2.19
+   Compiling zerocopy v0.8.55
+   Compiling hashbrown v0.17.1
+   Compiling smallvec v1.15.2
+   Compiling shlex v2.0.1
+   Compiling rustc-hash v1.1.0
+   Compiling find-msvc-tools v0.1.9
+   Compiling naga v30.0.0
+   Compiling serde_core v1.0.229
+   Compiling indexmap v2.14.0
+   Compiling cc v1.4.0
+   Compiling syn v3.0.3
+   Compiling syn v2.0.119
+   Compiling parking_lot_core v0.9.12
+   Compiling unicode-width v0.2.2
+   Compiling bit-vec v0.9.1
+   Compiling bit-set v0.10.0
+   Compiling thiserror-impl v2.0.19
+   Compiling codespan-reporting v0.13.1
+   Compiling bytemuck_derive v1.11.0
+   Compiling objc2-core-foundation v0.3.2
+   Compiling zerocopy-derive v0.8.55
+   Compiling block2 v0.6.2
+   Compiling objc2-foundation v0.3.2
+   Compiling objc2-core-graphics v0.3.2
+   Compiling blake3 v1.8.5
+   Compiling flatbuffers v25.12.19
+   Compiling raw-window-handle v0.6.2
+   Compiling bytemuck v1.25.2
+   Compiling scopeguard v1.2.0
+   Compiling static_assertions v1.1.0
+   Compiling lock_api v0.4.14
+   Compiling objc2-metal v0.3.2
+   Compiling wgpu-hal v30.0.0
+   Compiling naga-types v30.0.0
+   Compiling serde v1.0.229
+   Compiling constant_time_eq v0.4.2
+   Compiling dashbuf v0.0.0 (<worktrees>/v021-fragment-cost-2/crates/dashbuf)
+   Compiling arrayref v0.3.9
+   Compiling wgpu-types v30.0.0
+   Compiling objc2-quartz-core v0.3.2
+   Compiling parking_lot v0.12.5
+   Compiling serde_derive v1.0.229
+   Compiling raw-window-metal v1.1.0
+   Compiling heapless v0.7.17
+   Compiling memmap2 v0.9.11
+   Compiling zmij v1.0.23
+   Compiling dashpaint v0.0.0 (<worktrees>/v021-fragment-cost-2/crates/dashpaint)
+   Compiling simd-adler32 v0.3.10
+   Compiling profiling v1.0.18
+   Compiling rustix v1.1.4
+   Compiling byteorder v1.5.0
+   Compiling version_check v0.9.5
+   Compiling getrandom v0.4.3
+   Compiling crc32fast v1.5.0
+   Compiling slotmap v1.1.1
+   Compiling hash32 v0.2.1
+   Compiling errno v0.3.14
+   Compiling core_maths v0.1.1
+   Compiling wgpu-core v30.0.0
+   Compiling litrs v1.0.0
+   Compiling adler2 v2.0.1
+   Compiling stable_deref_trait v1.2.1
+   Compiling serde_json v1.0.157
+   Compiling miniz_oxide v0.8.9
+   Compiling document-features v0.2.12
+   Compiling ttf-parser v0.25.1
+   Compiling cobs v0.3.0
+   Compiling lru v0.18.2
+   Compiling wgpu v30.0.0
+   Compiling unicode-script v0.5.8
+   Compiling itoa v1.0.18
+   Compiling unicode-ccc v0.4.0
+   Compiling fastrand v2.5.0
+   Compiling unicode-bidi-mirroring v0.4.0
+   Compiling rustc-hash v2.1.3
+   Compiling memchr v2.8.3
+   Compiling unicode-properties v0.1.4
+   Compiling tempfile v3.27.0
+   Compiling rustybuzz v0.20.1
+   Compiling flate2 v1.1.9
+   Compiling fdeflate v0.3.7
+   Compiling euclid v0.22.14
+   Compiling grid v1.0.1
+   Compiling unicode-bidi v0.3.18
+   Compiling dashcue v0.0.0 (<worktrees>/v021-fragment-cost-2/crates/dashcue)
+   Compiling etagere v0.3.0
+   Compiling png v0.18.1
+   Compiling pollster v1.0.1
+   Compiling half v2.7.1
+   Compiling postcard v1.1.3
+   Compiling taffy v0.12.2
+   Compiling dashscene-typeset v0.0.0 (<worktrees>/v021-fragment-cost-2/crates/dashscene-typeset)
+   Compiling dashscene-core v0.0.0 (<worktrees>/v021-fragment-cost-2/crates/dashscene-core)
+   Compiling dashscene-validator v0.0.0 (<worktrees>/v021-fragment-cost-2/crates/dashscene-validator)
+   Compiling dashlang v0.0.0 (<worktrees>/v021-fragment-cost-2/crates/dashlang)
+   Compiling dashscene-engine v0.0.0 (<worktrees>/v021-fragment-cost-2/crates/dashscene-engine)
+   Compiling wgpu-naga-bridge v30.0.0
+   Compiling wgpu-core-deps-apple v30.0.0
+   Compiling dashscene-gpu v0.0.0 (<worktrees>/v021-fragment-cost-2/crates/dashscene-gpu)
+   Compiling dashscene-ffi v0.0.0 (<worktrees>/v021-fragment-cost-2/crates/dashscene-ffi)
+    Finished `demo-release` profile [optimized] target(s) in 48.16s
+   Compiling num-traits v0.2.19
+   Compiling serde_json v1.0.157
+   Compiling paste v1.0.15
+   Compiling safe_arch v0.7.4
+   Compiling matrixmultiply v0.3.11
+   Compiling rawpointer v0.2.1
+   Compiling pxfm v0.1.30
+   Compiling nalgebra-macros v0.3.0
+   Compiling wide v0.7.33
+   Compiling byteorder-lite v0.1.0
+   Compiling typenum v1.20.1
+   Compiling half v2.7.1
+   Compiling num-complex v0.4.6
+   Compiling num-integer v0.1.46
+   Compiling approx v0.5.1
+   Compiling moxcms v0.8.1
+   Compiling euclid v0.22.14
+   Compiling num-rational v0.4.2
+   Compiling naga v30.0.0
+   Compiling etagere v0.3.0
+   Compiling image v0.25.10
+   Compiling simba v0.9.1
+   Compiling dashscene-typeset v0.0.0 (<worktrees>/v021-fragment-cost-2/crates/dashscene-typeset)
+   Compiling nalgebra v0.34.2
+   Compiling dashscene-engine v0.0.0 (<worktrees>/v021-fragment-cost-2/crates/dashscene-engine)
+   Compiling fdsm v0.8.0
+   Compiling dashc v0.0.0 (<worktrees>/v021-fragment-cost-2/crates/dashc)
+   Compiling wgpu-naga-bridge v30.0.0
+   Compiling wgpu-hal v30.0.0
+   Compiling showcase v0.0.0 (<worktrees>/v021-fragment-cost-2/corpus/showcase)
+   Compiling wgpu-core-deps-apple v30.0.0
+   Compiling wgpu-core v30.0.0
+   Compiling wgpu v30.0.0
+   Compiling dashscene-gpu v0.0.0 (<worktrees>/v021-fragment-cost-2/crates/dashscene-gpu)
+   Compiling dashscene-ffi v0.0.0 (<worktrees>/v021-fragment-cost-2/crates/dashscene-ffi)
+   Compiling demo-producer v0.0.0 (<worktrees>/v021-fragment-cost-2/unity/demo-producer)
+    Finished `demo-release` profile [optimized] target(s) in 49.42s
+   Compiling dashscene-ffi v0.0.0 (<worktrees>/v021-fragment-cost-2/crates/dashscene-ffi)
+    Finished `demo-release` profile [optimized] target(s) in 1.21s
+demo-exports: OK (demo-release) — 20 shipped entry points present unchanged, 9 ds_demo_ added:
+  ds_demo_action
+  ds_demo_build
+  ds_demo_face_key
+  ds_demo_pulse
+  ds_demo_run_text
+  ds_demo_scene_count
+  ds_demo_scene_name
+  ds_demo_scene_summary
+  ds_demo_signal
+   Compiling dashscene-ffi v0.0.0 (<worktrees>/v021-fragment-cost-2/crates/dashscene-ffi)
+   Compiling demo-producer v0.0.0 (<worktrees>/v021-fragment-cost-2/unity/demo-producer)
+    Finished `demo-release` profile [optimized] target(s) in 10.09s
+    Finished `demo-release` profile [optimized] target(s) in 0.08s
+unity-demo: staged libdemo_producer.dylib as libdashscene_ffi.dylib
+_tmp-essentials: 37 asset(s) into <worktrees>/v021-fragment-cost-2/target/unity-demo/Assets/TextMesh Pro
+unity-demo: building the TMP font assets (log: <worktrees>/v021-fragment-cost-2/target/unity-demo/fonts.log)
+[demo-fonts] Assets/Resources/DashsceneFont-Inter-400.asset from Assets/Fonts/Inter-400.otf
+[demo-fonts] Assets/Resources/DashsceneFont-Inter-600.asset from Assets/Fonts/Inter-600.otf
+[demo-fonts] Assets/Resources/DashsceneFont-NotoSansArabic-400.asset from Assets/Fonts/NotoSansArabic-400.ttf
+[demo-fonts] OK
+unity-demo: building the player in 6000.3.23f1 (log: <worktrees>/v021-fragment-cost-2/target/unity-demo/editor.log)
+[demo-build] URP defaults before the floor: supportsHDR True, msaa 1, depthTexture False, opaqueTexture False, postProcessData null
+[demo-build] player options None
+[demo-build] build Succeeded, 0 error(s)
+[demo-build] player <worktrees>/v021-fragment-cost-2/target/unity-demo/Build/DashsceneShowcase.app/Contents/MacOS/DashsceneShowcase
+[demo-build] OK
+unity-demo: player <worktrees>/v021-fragment-cost-2/target/unity-demo/Build/DashsceneShowcase.app/Contents/MacOS/DashsceneShowcase
+unity-demo: judging through the painter
+[UnityMemory] Configuration Parameters - Can be set up in boot.config
+    "memorysetup-allocator-temp-initial-block-size-main=262144"
+    "memorysetup-allocator-temp-initial-block-size-worker=262144"
+    "memorysetup-temp-allocator-size-background-worker=32768"
+    "memorysetup-temp-allocator-size-job-worker=262144"
+    "memorysetup-temp-allocator-size-preload-manager=262144"
+    "memorysetup-remapper-allocator-initial-capacity=32768"
+    "memorysetup-temp-allocator-size-nav-mesh-worker=65536"
+    "memorysetup-temp-allocator-size-audio-worker=65536"
+    "memorysetup-temp-allocator-size-cloud-worker=32768"
+    "memorysetup-bucket-allocator-granularity=16"
+    "memorysetup-bucket-allocator-bucket-count=8"
+    "memorysetup-bucket-allocator-block-size=4194304"
+    "memorysetup-bucket-allocator-block-count=1"
+    "memorysetup-main-allocator-block-size=16777216"
+    "memorysetup-thread-allocator-block-size=16777216"
+    "memorysetup-gfx-main-allocator-block-size=16777216"
+    "memorysetup-gfx-thread-allocator-block-size=16777216"
+    "memorysetup-cache-allocator-block-size=4194304"
+    "memorysetup-typetree-allocator-block-size=2097152"
+    "memorysetup-profiler-bucket-allocator-granularity=16"
+    "memorysetup-profiler-bucket-allocator-bucket-count=8"
+    "memorysetup-profiler-bucket-allocator-block-size=4194304"
+    "memorysetup-profiler-bucket-allocator-block-count=1"
+    "memorysetup-profiler-allocator-block-size=16777216"
+    "memorysetup-profiler-editor-allocator-block-size=1048576"
+    "memorysetup-temp-allocator-size-main=4194304"
+    "memorysetup-job-temp-allocator-block-size=2097152"
+    "memorysetup-job-temp-allocator-block-size-background=1048576"
+    "memorysetup-job-temp-allocator-reduction-small-platforms=262144"
+    "memorysetup-temp-allocator-size-gfx=262144"
+[showcase] thread cost counters this player cannot record: Render Thread, Canvas.SendWillRenderCanvases, GC Allocated In Frame
+[showcase] entries: 7 (3 scene(s), 4 document(s))
+[showcase] drawable: 640x480 px, document framing 400
+[showcase] graphics: Metal, Apple M3, Metal
+[showcase] thread cost counters this player cannot record: Render Thread, Canvas.SendWillRenderCanvases, GC Allocated In Frame
+[showcase] gpu time disarmed: frame timing stats are off in this player (PlayerSettings.enableFrameTimingStats)
+[showcase] pulse: every 2.5 s
+[showcase] entries: 7 (3 scene(s), 4 document(s))
+[showcase] renderer: painter
+[showcase] graphics: Metal, Apple M3
+[dashscene] shadows: not drawn — this painter emits no shadow instance.
+[dashscene] backdrop blurs: not drawn, and not fixable by adding a pass — a backdrop reads what the painter itself composited, and this painter's target also holds the engine's scene.
+[dashscene] image fills: not drawn — no texture is uploaded from the payload.
+[dashscene] baked vector nodes: not drawn — their outline is a coverage field rather than the parametric rounded box shaded here.
+[dashscene] render-target groups: not composited — a translucent group's overlapping children are drawn twice.
+[dashscene] 9 rect(s) affected, first at index 2. The document asked for these and this painter did not draw them.
+[showcase] drew scene surfaces: 58 instance(s), rung RawBuffer, refused shadows: not drawn — this painter emits no shadow instance. backdrop blurs: not drawn, and not fixable by adding a pass — a backdrop reads what the painter itself composited, and this painter's target also holds the engine's scene. image fills: not drawn — no texture is uploaded from the payload. baked vector nodes: not drawn — their outline is a coverage field rather than the parametric rounded box shaded here. render-target groups: not composited — a translucent group's overlapping children are drawn twice. 9 rect(s) affected, first at index 2. The document asked for these and this painter did not draw them.
+[showcase] judged scene surfaces -> <worktrees>/v021-fragment-cost-2/target/unity-demo/compare/painter/00.png
+[showcase] drew scene typography: 393 instance(s), rung RawBuffer
+[showcase] judged scene typography -> <worktrees>/v021-fragment-cost-2/target/unity-demo/compare/painter/01.png
+[showcase] drew scene layout: 93 instance(s), rung RawBuffer
+[showcase] judged scene layout -> <worktrees>/v021-fragment-cost-2/target/unity-demo/compare/painter/02.png
+[dashscene] image fills: not drawn — no texture is uploaded from the payload.
+[dashscene] 1 rect(s) affected, first at index 6. The document asked for these and this painter did not draw them.
+[showcase] drew paint: fills, strokes, corners, and one image fill the painter refuses: 42 instance(s), rung RawBuffer, refused image fills: not drawn — no texture is uploaded from the payload. 1 rect(s) affected, first at index 6. The document asked for these and this painter did not draw them.
+[showcase] judged paint: fills, strokes, corners, and one image fill the painter refuses -> <worktrees>/v021-fragment-cost-2/target/unity-demo/compare/painter/03.png
+[showcase] drew layout: a variant set, at rest — nothing here can switch it: 4 instance(s), rung RawBuffer
+[showcase] judged layout: a variant set, at rest — nothing here can switch it -> <worktrees>/v021-fragment-cost-2/target/unity-demo/compare/painter/04.png
+[showcase] drew layout: the variant shelf: 3 instance(s), rung RawBuffer
+[showcase] judged layout: the variant shelf -> <worktrees>/v021-fragment-cost-2/target/unity-demo/compare/painter/05.png
+[showcase] drew text: MSDF glyphs through the cascade: 22 instance(s), rung RawBuffer
+[showcase] all 7 entries drew (3 scene(s), 4 document(s))
+[showcase] judged text: MSDF glyphs through the cascade -> <worktrees>/v021-fragment-cost-2/target/unity-demo/compare/painter/06.png
+[showcase] judged 7 entries into <worktrees>/v021-fragment-cost-2/target/unity-demo/compare/painter
+unity-demo: painter judged 7 entries
+unity-demo: judging through the canvas
+[UnityMemory] Configuration Parameters - Can be set up in boot.config
+    "memorysetup-allocator-temp-initial-block-size-main=262144"
+    "memorysetup-allocator-temp-initial-block-size-worker=262144"
+    "memorysetup-temp-allocator-size-background-worker=32768"
+    "memorysetup-temp-allocator-size-job-worker=262144"
+    "memorysetup-temp-allocator-size-preload-manager=262144"
+    "memorysetup-remapper-allocator-initial-capacity=32768"
+    "memorysetup-temp-allocator-size-nav-mesh-worker=65536"
+    "memorysetup-temp-allocator-size-audio-worker=65536"
+    "memorysetup-temp-allocator-size-cloud-worker=32768"
+    "memorysetup-bucket-allocator-granularity=16"
+    "memorysetup-bucket-allocator-bucket-count=8"
+    "memorysetup-bucket-allocator-block-size=4194304"
+    "memorysetup-bucket-allocator-block-count=1"
+    "memorysetup-main-allocator-block-size=16777216"
+    "memorysetup-thread-allocator-block-size=16777216"
+    "memorysetup-gfx-main-allocator-block-size=16777216"
+    "memorysetup-gfx-thread-allocator-block-size=16777216"
+    "memorysetup-cache-allocator-block-size=4194304"
+    "memorysetup-typetree-allocator-block-size=2097152"
+    "memorysetup-profiler-bucket-allocator-granularity=16"
+    "memorysetup-profiler-bucket-allocator-bucket-count=8"
+    "memorysetup-profiler-bucket-allocator-block-size=4194304"
+    "memorysetup-profiler-bucket-allocator-block-count=1"
+    "memorysetup-profiler-allocator-block-size=16777216"
+    "memorysetup-profiler-editor-allocator-block-size=1048576"
+    "memorysetup-temp-allocator-size-main=4194304"
+    "memorysetup-job-temp-allocator-block-size=2097152"
+    "memorysetup-job-temp-allocator-block-size-background=1048576"
+    "memorysetup-job-temp-allocator-reduction-small-platforms=262144"
+    "memorysetup-temp-allocator-size-gfx=262144"
+[showcase] thread cost counters this player cannot record: Render Thread, Canvas.SendWillRenderCanvases, GC Allocated In Frame
+[showcase] entries: 7 (3 scene(s), 4 document(s))
+[showcase] drawable: 640x480 px, document framing 400
+[showcase] graphics: Metal, Apple M3, Metal
+[showcase] thread cost counters this player cannot record: Render Thread, Canvas.SendWillRenderCanvases, GC Allocated In Frame
+[showcase] gpu time disarmed: frame timing stats are off in this player (PlayerSettings.enableFrameTimingStats)
+[showcase] pulse: every 2.5 s
+[showcase] entries: 7 (3 scene(s), 4 document(s))
+[showcase] renderer: canvas
+[showcase] graphics: Metal, Apple M3
+[showcase] drew scene surfaces: 33 element(s) through the canvas, 12 sprite(s), 0 isolated, 0 run(s) without text, refused shadows: not drawn — this painter emits no shadow instance. backdrop blurs: not drawn, and not fixable by adding a pass — a backdrop reads what the painter itself composited, and this painter's target also holds the engine's scene. image fills: not drawn — no texture is uploaded from the payload. baked vector nodes: not drawn — their outline is a coverage field rather than the parametric rounded box shaded here. render-target groups: not composited — a translucent group's overlapping children are drawn twice. 9 rect(s) affected, first at index 2. The document asked for these and this painter did not draw them.
+[showcase] judged scene surfaces -> <worktrees>/v021-fragment-cost-2/target/unity-demo/compare/canvas/00.png
+[showcase] pins scene surfaces: 89 settled frame(s), 0 rebuild(s) at rest, 0 byte(s) allocated while settled
+[showcase] drew scene typography: 16 element(s) through the canvas, 3 sprite(s), 0 isolated, 0 run(s) without text
+[showcase] judged scene typography -> <worktrees>/v021-fragment-cost-2/target/unity-demo/compare/canvas/01.png
+[showcase] pins scene typography: 89 settled frame(s), 0 rebuild(s) at rest, 0 byte(s) allocated while settled
+[showcase] drew scene layout: 30 element(s) through the canvas, 5 sprite(s), 0 isolated, 0 run(s) without text
+[showcase] judged scene layout -> <worktrees>/v021-fragment-cost-2/target/unity-demo/compare/canvas/02.png
+[showcase] pins scene layout: 89 settled frame(s), 0 rebuild(s) at rest, 0 byte(s) allocated while settled
+[showcase] drew paint: fills, strokes, corners, and one image fill the painter refuses: 14 element(s) through the canvas, 9 sprite(s), 0 isolated, 0 run(s) without text, refused image fills: not drawn — no texture is uploaded from the payload. 1 rect(s) affected, first at index 6. The document asked for these and this painter did not draw them.
+[showcase] judged paint: fills, strokes, corners, and one image fill the painter refuses -> <worktrees>/v021-fragment-cost-2/target/unity-demo/compare/canvas/03.png
+[showcase] pins paint: fills, strokes, corners, and one image fill the painter refuses: 89 settled frame(s), 0 rebuild(s) at rest, 0 byte(s) allocated while settled
+[showcase] drew layout: a variant set, at rest — nothing here can switch it: 3 element(s) through the canvas, 2 sprite(s), 0 isolated, 0 run(s) without text
+[showcase] judged layout: a variant set, at rest — nothing here can switch it -> <worktrees>/v021-fragment-cost-2/target/unity-demo/compare/canvas/04.png
+[showcase] pins layout: a variant set, at rest — nothing here can switch it: 89 settled frame(s), 0 rebuild(s) at rest, 0 byte(s) allocated while settled
+[showcase] drew layout: the variant shelf: 4 element(s) through the canvas, 1 sprite(s), 0 isolated, 0 run(s) without text
+[showcase] judged layout: the variant shelf -> <worktrees>/v021-fragment-cost-2/target/unity-demo/compare/canvas/05.png
+[showcase] pins layout: the variant shelf: 89 settled frame(s), 0 rebuild(s) at rest, 0 byte(s) allocated while settled
+[showcase] drew text: MSDF glyphs through the cascade: 4 element(s) through the canvas, 2 sprite(s), 0 isolated, 1 run(s) without text
+[showcase] all 7 entries drew (3 scene(s), 4 document(s))
+[showcase] judged text: MSDF glyphs through the cascade -> <worktrees>/v021-fragment-cost-2/target/unity-demo/compare/canvas/06.png
+[showcase] pins text: MSDF glyphs through the cascade: 89 settled frame(s), 0 rebuild(s) at rest, 0 byte(s) allocated while settled
+[showcase] judged 7 entries into <worktrees>/v021-fragment-cost-2/target/unity-demo/compare/canvas
+unity-demo: canvas judged 7 entries
+PASS 00.png fraction 0.201094 max_channel_delta 230
+PASS 01.png fraction 0.073066 max_channel_delta 222
+PASS 02.png fraction 0.181986 max_channel_delta 114
+PASS 03.png fraction 0.241595 max_channel_delta 173
+PASS 04.png fraction 0.016367 max_channel_delta 1
+PASS 05.png fraction 0.000000 max_channel_delta 0
+PASS 06.png fraction 0.005166 max_channel_delta 216
+unity-demo: PASS — every entry within the 0.28 band

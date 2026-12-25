@@ -1,0 +1,18 @@
+editor rc=0
+dump rc=0
+identical 20 of       20, dumped       20
+conformance rc=0
+[unity-conformance] OK: 2561 probe(s) of 21 function(s), 2732 value(s), evaluated through the generated Sdf.hlsl on Metal (Apple M3). A pass here is a pass on t
+negative rc=0
+[unity-conformance] 2 of 2732 value(s) differ from <worktrees>
+sdf-hlsl rc=0
+test rc=0
+     Summary [  72.406s] 2579 tests run: 2579 passed, 12 skipped
+lint rc=0
+build rc=0
+     Summary [ 236.817s] 2618 tests run: 2618 passed (3 slow), 19 skipped
+ M crates/dashscene-gpu/src/shaders/sdf.wgsl
+ M crates/dashscene-gpu/tests/layer2_conformance.rs
+ M docs/design/dashscene-gpu.md
+ M unity/com.driftsys.dashscene/Runtime/Shaders/Sdf.hlsl
+ALLDONE

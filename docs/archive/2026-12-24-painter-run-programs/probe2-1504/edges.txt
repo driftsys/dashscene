@@ -1,0 +1,11 @@
+a exit 0 0 of 10 edges above 0.015 worst 0.012
+a0 exit 0 0 of 10 edges above 0.015 worst 0.012
+d exit 0 0 of 10 edges above 0.015 worst 0.012
+e exit 0 0 of 10 edges above 0.015 worst 0.012
+de exit 0 0 of 10 edges above 0.015 worst 0.012
+dc exit 0 0 of 10 edges above 0.015 worst 0.012
+ec exit 0 0 of 10 edges above 0.015 worst 0.012
+xc exit 0 0 of 10 edges above 0.015 worst 0.012
+xf exit 0 0 of 10 edges above 0.015 worst 0.012
+xg exit 0 0 of 10 edges above 0.015 worst 0.012
+canvas exit 1 8 of 10 edges above 0.015 worst 0.304

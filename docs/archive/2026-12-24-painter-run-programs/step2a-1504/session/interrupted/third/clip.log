@@ -1,0 +1,4 @@
+13:57:34 cost r1-clip-product start: -renderer painter -pulse 0; hash ok; battery 31.9 C, Thermal Status: 0, cores 0-7, governor schedutil
+14:01:07 cost r1-clip-product end: exit 1; hash ok; battery 31.9 C, Thermal Status: 0, cores 0-7, governor schedutil; REFUSED arguments readback {('scene surfaces', 'painter', 'most runs 64 (product 64), clip state product, draw every frame no'), ('scene typography', 'painter', 'most runs 64 (product 64), clip state product, draw every frame no')}
+failed r1-clip-product
+14:01:15 cost r1-clip-noneloop start: -renderer painter -pulse 0 -clip-state none-as-loop; hash ok; battery 31.9 C, Thermal Status: 0, cores 0-7, governor schedutil

@@ -264,7 +264,11 @@ documentation-only diff most jobs skip. Read the individual jobs.
                       than assuming it, and compiles every pass with
                       `DOTS_INSTANCING_ON` — and, for every shader whose
                       `#pragma` lines declare `DASHSCENE_PROCEDURAL`, with that
-                      keyword alone and with both (story #1448), failing
+                      keyword alone and with both (story #1448), and in the
+                      same two ways with each `DS_ONLY_*` keyword and with
+                      `DS_ONE_CLIP_BOX`, alone and, in UnlitOverlay, beside
+                      `DS_HAS_STROKES` and each `DS_ONLY_*` keyword (story
+                      #1504), failing
                       unless those shaders are exactly Text and UnlitOverlay
                       and each set yields bytes — for Vulkan
                       and GLES3x on Android and Metal on macOS. **The evidence differs by stage**: a
@@ -272,23 +276,38 @@ documentation-only diff most jobs skip. Read the individual jobs.
                       stage on Metal only — `CompileVariant` returns none for a
                       fragment on the other two even for URP's own unlit
                       shader, which the gate compiles as a control and then
-                      scopes its emptiness check to the pairs that discriminate. **The variant compile is not optional**:
+                      scopes its emptiness check to the pairs that discriminate.
+                      **A compile error in a Vulkan fragment stage alone is
+                      not reported**: with one error seeded in both stages,
+                      `CompileVariant` reported it for both stages on Metal
+                      and for the vertex stage alone on Vulkan (2026-12-25),
+                      so only a player build or a device run shows it.
+                      **The variant compile is not optional**:
                       an import builds variants lazily, so a first version that
                       stopped at `ShaderUtil.GetShaderMessages` reported three
                       shaders clean while every one of them failed on a
                       non-existent include path. **Since story #1504 it also
                       reads the compiled GLES text**, which the vertex compile
-                      returns for both stages, under every combination of the
-                      `DS_HAS_*` keywords. In the fragment stage of Text and
+                      returns for both stages: under every combination of the
+                      `DS_HAS_*` keywords, and on the ordered path for each
+                      `DS_ONLY_*` program and the glyph program too, in the
+                      three clip states, and for UnlitOverlay's general program
+                      with the one-box keyword, which has the clip loop. In
+                      the fragment stage of Text and
                       UnlitOverlay it refuses a value held below full precision
                       (issue #1509), on both draw paths and not in the lit
                       shaders, where URP's lighting is `mediump`. On the ordered
                       path it refuses any storage buffer, whatever its name, in
-                      the fragment stage but the clip boxes, and more than four
-                      in the vertex stage. It requires a count of two table rows in nested
-                      blocks, in the ordered path's vertex stage and in the
+                      the fragment stage but the clip boxes with the clip loop,
+                      more than four in the vertex stage, and more interpolant
+                      locations than nine in a program for one clip box or six
+                      in another. A `DS_ONLY_*` program may read no table
+                      of another kind, and only the gradient one may sample a
+                      texture, the strip. It requires a count of two table rows
+                      in nested blocks, and of one for the solid program, in the
+                      ordered path's vertex stage and in the
                       fragment stage under `DOTS_INSTANCING_ON`. Fixed samples
-                      show that the three parsers work. It cannot see
+                      show that the five checks work. It cannot see
                       the Vulkan binary, or a picture; the row count does not
                       add up blocks that follow each other, reads only the
                       maximum, and does not read an index. A picture taken on
@@ -350,13 +369,22 @@ documentation-only diff most jobs skip. Read the individual jobs.
                       (issue #1029 is this repository's own black-frame gate).
                       It also settles issue #1307 by drawing the cutout class
                       at two cutoffs and comparing. It measures ONE graphics API
-                      — Metal on macOS — over two documents: `v03-paint.dsb`,
+                      — Metal on macOS — over three documents: `v03-paint.dsb`,
                       where it asserts that ink landed where a node is, not that
-                      the ink is right, and since issue #1402
+                      the ink is right except at one point of each stroke and of
+                      the linear gradient (story #1504), and since issue #1402
                       `unity/render-gate/order.dsb`, where an order phase reads
                       seven composite pixels — three of them, one per material,
                       to R-E22's tolerance — each first refused on the undrawn
-                      frame. Since story #1448 that fixture draws through the
+                      frame, and since story #1504 `unity/render-gate/clip.dsb`,
+                      where a clip phase reads one pixel of each of five nodes
+                      that the node's clip boxes keep and one that each box
+                      alone cuts. It draws that document four times: with the
+                      painter's own cut, with the general program for every
+                      node but the glyphs, which the glyph program draws, with
+                      that and no clip code, and with the clip loop for each
+                      one-box run.
+                      Since story #1448 that fixture draws through the
                       ordered render-graph pass, not BatchRendererGroup; issue #828's suite is what judges the colour
                       elsewhere.
                       Needs a Unity editor, so it is outside `check` and

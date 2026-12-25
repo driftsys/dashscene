@@ -1,0 +1,176 @@
+   Compiling dashscene-ffi v0.0.0 (<worktrees>/v021-fragment-cost-2/crates/dashscene-ffi)
+    Finished `demo-release` profile [optimized] target(s) in 2.43s
+   Compiling dashscene-ffi v0.0.0 (<worktrees>/v021-fragment-cost-2/crates/dashscene-ffi)
+   Compiling demo-producer v0.0.0 (<worktrees>/v021-fragment-cost-2/unity/demo-producer)
+    Finished `demo-release` profile [optimized] target(s) in 10.30s
+   Compiling dashscene-ffi v0.0.0 (<worktrees>/v021-fragment-cost-2/crates/dashscene-ffi)
+    Finished `demo-release` profile [optimized] target(s) in 1.26s
+demo-exports: OK (demo-release) — 20 shipped entry points present unchanged, 9 ds_demo_ added:
+  ds_demo_action
+  ds_demo_build
+  ds_demo_face_key
+  ds_demo_pulse
+  ds_demo_run_text
+  ds_demo_scene_count
+  ds_demo_scene_name
+  ds_demo_scene_summary
+  ds_demo_signal
+   Compiling dashscene-ffi v0.0.0 (<worktrees>/v021-fragment-cost-2/crates/dashscene-ffi)
+   Compiling demo-producer v0.0.0 (<worktrees>/v021-fragment-cost-2/unity/demo-producer)
+    Finished `demo-release` profile [optimized] target(s) in 13.62s
+    Finished `demo-release` profile [optimized] target(s) in 0.08s
+unity-demo: staged libdemo_producer.dylib as libdashscene_ffi.dylib
+_tmp-essentials: 37 asset(s) into <worktrees>/v021-fragment-cost-2/target/unity-demo/Assets/TextMesh Pro
+unity-demo: building the TMP font assets (log: <worktrees>/v021-fragment-cost-2/target/unity-demo/fonts.log)
+[demo-fonts] Assets/Resources/DashsceneFont-Inter-400.asset from Assets/Fonts/Inter-400.otf
+[demo-fonts] Assets/Resources/DashsceneFont-Inter-600.asset from Assets/Fonts/Inter-600.otf
+[demo-fonts] Assets/Resources/DashsceneFont-NotoSansArabic-400.asset from Assets/Fonts/NotoSansArabic-400.ttf
+[demo-fonts] OK
+unity-demo: building the player in 6000.3.23f1 (log: <worktrees>/v021-fragment-cost-2/target/unity-demo/editor.log)
+[demo-build] URP defaults before the floor: supportsHDR True, msaa 1, depthTexture False, opaqueTexture False, postProcessData null
+[demo-build] player options None
+[demo-build] build Succeeded, 0 error(s)
+[demo-build] player <worktrees>/v021-fragment-cost-2/target/unity-demo/Build/DashsceneShowcase.app/Contents/MacOS/DashsceneShowcase
+[demo-build] OK
+unity-demo: player <worktrees>/v021-fragment-cost-2/target/unity-demo/Build/DashsceneShowcase.app/Contents/MacOS/DashsceneShowcase
+unity-demo: judging through the painter
+[UnityMemory] Configuration Parameters - Can be set up in boot.config
+    "memorysetup-allocator-temp-initial-block-size-main=262144"
+    "memorysetup-allocator-temp-initial-block-size-worker=262144"
+    "memorysetup-temp-allocator-size-background-worker=32768"
+    "memorysetup-temp-allocator-size-job-worker=262144"
+    "memorysetup-temp-allocator-size-preload-manager=262144"
+    "memorysetup-remapper-allocator-initial-capacity=32768"
+    "memorysetup-temp-allocator-size-nav-mesh-worker=65536"
+    "memorysetup-temp-allocator-size-audio-worker=65536"
+    "memorysetup-temp-allocator-size-cloud-worker=32768"
+    "memorysetup-bucket-allocator-granularity=16"
+    "memorysetup-bucket-allocator-bucket-count=8"
+    "memorysetup-bucket-allocator-block-size=4194304"
+    "memorysetup-bucket-allocator-block-count=1"
+    "memorysetup-main-allocator-block-size=16777216"
+    "memorysetup-thread-allocator-block-size=16777216"
+    "memorysetup-gfx-main-allocator-block-size=16777216"
+    "memorysetup-gfx-thread-allocator-block-size=16777216"
+    "memorysetup-cache-allocator-block-size=4194304"
+    "memorysetup-typetree-allocator-block-size=2097152"
+    "memorysetup-profiler-bucket-allocator-granularity=16"
+    "memorysetup-profiler-bucket-allocator-bucket-count=8"
+    "memorysetup-profiler-bucket-allocator-block-size=4194304"
+    "memorysetup-profiler-bucket-allocator-block-count=1"
+    "memorysetup-profiler-allocator-block-size=16777216"
+    "memorysetup-profiler-editor-allocator-block-size=1048576"
+    "memorysetup-temp-allocator-size-main=4194304"
+    "memorysetup-job-temp-allocator-block-size=2097152"
+    "memorysetup-job-temp-allocator-block-size-background=1048576"
+    "memorysetup-job-temp-allocator-reduction-small-platforms=262144"
+    "memorysetup-temp-allocator-size-gfx=262144"
+[showcase] thread cost counters this player cannot record: Render Thread, Canvas.SendWillRenderCanvases, GC Allocated In Frame
+[showcase] entries: 7 (3 scene(s), 4 document(s))
+[showcase] drawable: 640x480 px, document framing 400
+[showcase] graphics: Metal, Apple M3, Metal
+[showcase] thread cost counters this player cannot record: Render Thread, Canvas.SendWillRenderCanvases, GC Allocated In Frame
+[showcase] gpu time disarmed: frame timing stats are off in this player (PlayerSettings.enableFrameTimingStats)
+[showcase] pulse: every 2.5 s
+[showcase] entries: 7 (3 scene(s), 4 document(s))
+[showcase] renderer: painter
+[showcase] graphics: Metal, Apple M3
+[dashscene] shadows: not drawn — this painter emits no shadow instance.
+[dashscene] backdrop blurs: not drawn, and not fixable by adding a pass — a backdrop reads what the painter itself composited, and this painter's target also holds the engine's scene.
+[dashscene] image fills: not drawn — no texture is uploaded from the payload.
+[dashscene] baked vector nodes: not drawn — their outline is a coverage field rather than the parametric rounded box shaded here.
+[dashscene] render-target groups: not composited — a translucent group's overlapping children are drawn twice.
+[dashscene] 9 rect(s) affected, first at index 2. The document asked for these and this painter did not draw them.
+[showcase] drew scene surfaces: 58 instance(s), rung RawBuffer, refused shadows: not drawn — this painter emits no shadow instance. backdrop blurs: not drawn, and not fixable by adding a pass — a backdrop reads what the painter itself composited, and this painter's target also holds the engine's scene. image fills: not drawn — no texture is uploaded from the payload. baked vector nodes: not drawn — their outline is a coverage field rather than the parametric rounded box shaded here. render-target groups: not composited — a translucent group's overlapping children are drawn twice. 9 rect(s) affected, first at index 2. The document asked for these and this painter did not draw them.
+[showcase] judged scene surfaces -> <worktrees>/v021-fragment-cost-2/target/unity-demo/compare/painter/00.png
+[showcase] drew scene typography: 393 instance(s), rung RawBuffer
+[showcase] judged scene typography -> <worktrees>/v021-fragment-cost-2/target/unity-demo/compare/painter/01.png
+[showcase] drew scene layout: 93 instance(s), rung RawBuffer
+[showcase] judged scene layout -> <worktrees>/v021-fragment-cost-2/target/unity-demo/compare/painter/02.png
+[dashscene] image fills: not drawn — no texture is uploaded from the payload.
+[dashscene] 1 rect(s) affected, first at index 6. The document asked for these and this painter did not draw them.
+[showcase] drew paint: fills, strokes, corners, and one image fill the painter refuses: 42 instance(s), rung RawBuffer, refused image fills: not drawn — no texture is uploaded from the payload. 1 rect(s) affected, first at index 6. The document asked for these and this painter did not draw them.
+[showcase] judged paint: fills, strokes, corners, and one image fill the painter refuses -> <worktrees>/v021-fragment-cost-2/target/unity-demo/compare/painter/03.png
+[showcase] drew layout: a variant set, at rest — nothing here can switch it: 4 instance(s), rung RawBuffer
+[showcase] judged layout: a variant set, at rest — nothing here can switch it -> <worktrees>/v021-fragment-cost-2/target/unity-demo/compare/painter/04.png
+[showcase] drew layout: the variant shelf: 3 instance(s), rung RawBuffer
+[showcase] judged layout: the variant shelf -> <worktrees>/v021-fragment-cost-2/target/unity-demo/compare/painter/05.png
+[showcase] drew text: MSDF glyphs through the cascade: 22 instance(s), rung RawBuffer
+[showcase] all 7 entries drew (3 scene(s), 4 document(s))
+[showcase] judged text: MSDF glyphs through the cascade -> <worktrees>/v021-fragment-cost-2/target/unity-demo/compare/painter/06.png
+[showcase] judged 7 entries into <worktrees>/v021-fragment-cost-2/target/unity-demo/compare/painter
+unity-demo: painter judged 7 entries
+unity-demo: judging through the canvas
+[UnityMemory] Configuration Parameters - Can be set up in boot.config
+    "memorysetup-allocator-temp-initial-block-size-main=262144"
+    "memorysetup-allocator-temp-initial-block-size-worker=262144"
+    "memorysetup-temp-allocator-size-background-worker=32768"
+    "memorysetup-temp-allocator-size-job-worker=262144"
+    "memorysetup-temp-allocator-size-preload-manager=262144"
+    "memorysetup-remapper-allocator-initial-capacity=32768"
+    "memorysetup-temp-allocator-size-nav-mesh-worker=65536"
+    "memorysetup-temp-allocator-size-audio-worker=65536"
+    "memorysetup-temp-allocator-size-cloud-worker=32768"
+    "memorysetup-bucket-allocator-granularity=16"
+    "memorysetup-bucket-allocator-bucket-count=8"
+    "memorysetup-bucket-allocator-block-size=4194304"
+    "memorysetup-bucket-allocator-block-count=1"
+    "memorysetup-main-allocator-block-size=16777216"
+    "memorysetup-thread-allocator-block-size=16777216"
+    "memorysetup-gfx-main-allocator-block-size=16777216"
+    "memorysetup-gfx-thread-allocator-block-size=16777216"
+    "memorysetup-cache-allocator-block-size=4194304"
+    "memorysetup-typetree-allocator-block-size=2097152"
+    "memorysetup-profiler-bucket-allocator-granularity=16"
+    "memorysetup-profiler-bucket-allocator-bucket-count=8"
+    "memorysetup-profiler-bucket-allocator-block-size=4194304"
+    "memorysetup-profiler-bucket-allocator-block-count=1"
+    "memorysetup-profiler-allocator-block-size=16777216"
+    "memorysetup-profiler-editor-allocator-block-size=1048576"
+    "memorysetup-temp-allocator-size-main=4194304"
+    "memorysetup-job-temp-allocator-block-size=2097152"
+    "memorysetup-job-temp-allocator-block-size-background=1048576"
+    "memorysetup-job-temp-allocator-reduction-small-platforms=262144"
+    "memorysetup-temp-allocator-size-gfx=262144"
+[showcase] thread cost counters this player cannot record: Render Thread, Canvas.SendWillRenderCanvases, GC Allocated In Frame
+[showcase] entries: 7 (3 scene(s), 4 document(s))
+[showcase] drawable: 640x480 px, document framing 400
+[showcase] graphics: Metal, Apple M3, Metal
+[showcase] thread cost counters this player cannot record: Render Thread, Canvas.SendWillRenderCanvases, GC Allocated In Frame
+[showcase] gpu time disarmed: frame timing stats are off in this player (PlayerSettings.enableFrameTimingStats)
+[showcase] pulse: every 2.5 s
+[showcase] entries: 7 (3 scene(s), 4 document(s))
+[showcase] renderer: canvas
+[showcase] graphics: Metal, Apple M3
+[showcase] drew scene surfaces: 33 element(s) through the canvas, 12 sprite(s), 0 isolated, 0 run(s) without text, refused shadows: not drawn — this painter emits no shadow instance. backdrop blurs: not drawn, and not fixable by adding a pass — a backdrop reads what the painter itself composited, and this painter's target also holds the engine's scene. image fills: not drawn — no texture is uploaded from the payload. baked vector nodes: not drawn — their outline is a coverage field rather than the parametric rounded box shaded here. render-target groups: not composited — a translucent group's overlapping children are drawn twice. 9 rect(s) affected, first at index 2. The document asked for these and this painter did not draw them.
+[showcase] judged scene surfaces -> <worktrees>/v021-fragment-cost-2/target/unity-demo/compare/canvas/00.png
+[showcase] pins scene surfaces: 89 settled frame(s), 0 rebuild(s) at rest, 0 byte(s) allocated while settled
+[showcase] drew scene typography: 16 element(s) through the canvas, 3 sprite(s), 0 isolated, 0 run(s) without text
+[showcase] judged scene typography -> <worktrees>/v021-fragment-cost-2/target/unity-demo/compare/canvas/01.png
+[showcase] pins scene typography: 89 settled frame(s), 0 rebuild(s) at rest, 0 byte(s) allocated while settled
+[showcase] drew scene layout: 30 element(s) through the canvas, 5 sprite(s), 0 isolated, 0 run(s) without text
+[showcase] judged scene layout -> <worktrees>/v021-fragment-cost-2/target/unity-demo/compare/canvas/02.png
+[showcase] pins scene layout: 89 settled frame(s), 0 rebuild(s) at rest, 0 byte(s) allocated while settled
+[showcase] drew paint: fills, strokes, corners, and one image fill the painter refuses: 14 element(s) through the canvas, 9 sprite(s), 0 isolated, 0 run(s) without text, refused image fills: not drawn — no texture is uploaded from the payload. 1 rect(s) affected, first at index 6. The document asked for these and this painter did not draw them.
+[showcase] judged paint: fills, strokes, corners, and one image fill the painter refuses -> <worktrees>/v021-fragment-cost-2/target/unity-demo/compare/canvas/03.png
+[showcase] pins paint: fills, strokes, corners, and one image fill the painter refuses: 89 settled frame(s), 0 rebuild(s) at rest, 0 byte(s) allocated while settled
+[showcase] drew layout: a variant set, at rest — nothing here can switch it: 3 element(s) through the canvas, 2 sprite(s), 0 isolated, 0 run(s) without text
+[showcase] judged layout: a variant set, at rest — nothing here can switch it -> <worktrees>/v021-fragment-cost-2/target/unity-demo/compare/canvas/04.png
+[showcase] pins layout: a variant set, at rest — nothing here can switch it: 89 settled frame(s), 0 rebuild(s) at rest, 0 byte(s) allocated while settled
+[showcase] drew layout: the variant shelf: 4 element(s) through the canvas, 1 sprite(s), 0 isolated, 0 run(s) without text
+[showcase] judged layout: the variant shelf -> <worktrees>/v021-fragment-cost-2/target/unity-demo/compare/canvas/05.png
+[showcase] pins layout: the variant shelf: 89 settled frame(s), 0 rebuild(s) at rest, 0 byte(s) allocated while settled
+[showcase] drew text: MSDF glyphs through the cascade: 4 element(s) through the canvas, 2 sprite(s), 0 isolated, 1 run(s) without text
+[showcase] all 7 entries drew (3 scene(s), 4 document(s))
+[showcase] judged text: MSDF glyphs through the cascade -> <worktrees>/v021-fragment-cost-2/target/unity-demo/compare/canvas/06.png
+[showcase] pins text: MSDF glyphs through the cascade: 89 settled frame(s), 0 rebuild(s) at rest, 0 byte(s) allocated while settled
+[showcase] judged 7 entries into <worktrees>/v021-fragment-cost-2/target/unity-demo/compare/canvas
+unity-demo: canvas judged 7 entries
+PASS 00.png fraction 0.170573 max_channel_delta 148
+PASS 01.png fraction 0.073626 max_channel_delta 237
+PASS 02.png fraction 0.181986 max_channel_delta 114
+PASS 03.png fraction 0.241595 max_channel_delta 173
+PASS 04.png fraction 0.016367 max_channel_delta 1
+PASS 05.png fraction 0.000000 max_channel_delta 0
+PASS 06.png fraction 0.005166 max_channel_delta 216
+unity-demo: PASS — every entry within the 0.28 band

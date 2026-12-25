@@ -1,0 +1,35 @@
+r1-canvas-pulse/sweep-A.log: 40 windows used, 0 with a mean or a maximum outside 0.1 to 100 ms
+r1-canvas-rest/sweep-A.log: 40 windows used, 0 with a mean or a maximum outside 0.1 to 100 ms
+r1-clip-noneloop/sweep-A.log: 40 windows used, 0 with a mean or a maximum outside 0.1 to 100 ms
+r1-clip-oneloop/sweep-A.log: 40 windows used, 0 with a mean or a maximum outside 0.1 to 100 ms
+r1-clip-product/sweep-A.log: 40 windows used, 0 with a mean or a maximum outside 0.1 to 100 ms
+r1-every-bound0/sweep-A.log: 40 windows used, 0 with a mean or a maximum outside 0.1 to 100 ms
+r1-every-product/sweep-A.log: 40 windows used, 0 with a mean or a maximum outside 0.1 to 100 ms
+r1-every-unbounded/sweep-A.log: 40 windows used, 0 with a mean or a maximum outside 0.1 to 100 ms
+r1-none-rest/sweep-A.log: 40 windows used, 0 with a mean or a maximum outside 0.1 to 100 ms
+r1-painter-pulse/sweep-A.log: 40 windows used, 0 with a mean or a maximum outside 0.1 to 100 ms
+r1-painter-rest/sweep-A.log: 40 windows used, 0 with a mean or a maximum outside 0.1 to 100 ms
+r1-rest-bound0/sweep-A.log: 40 windows used, 0 with a mean or a maximum outside 0.1 to 100 ms
+r1-rest-unbounded/sweep-A.log: 40 windows used, 0 with a mean or a maximum outside 0.1 to 100 ms
+r2-canvas-pulse/sweep-A.log: 40 windows used, 0 with a mean or a maximum outside 0.1 to 100 ms
+r2-canvas-rest/sweep-A.log: 40 windows used, 0 with a mean or a maximum outside 0.1 to 100 ms
+r2-clip-noneloop/sweep-A.log: 40 windows used, 0 with a mean or a maximum outside 0.1 to 100 ms
+r2-clip-oneloop/sweep-A.log: 40 windows used, 0 with a mean or a maximum outside 0.1 to 100 ms
+r2-clip-product/sweep-A.log: 40 windows used, 0 with a mean or a maximum outside 0.1 to 100 ms
+r2-every-bound0/sweep-A.log: 40 windows used, 0 with a mean or a maximum outside 0.1 to 100 ms
+r2-every-product/sweep-A.log: 40 windows used, 0 with a mean or a maximum outside 0.1 to 100 ms
+r2-every-unbounded/sweep-A.log: 40 windows used, 0 with a mean or a maximum outside 0.1 to 100 ms
+r2-none-rest/sweep-A.log: 40 windows used, 0 with a mean or a maximum outside 0.1 to 100 ms
+r2-painter-pulse/sweep-A.log: 40 windows used, 0 with a mean or a maximum outside 0.1 to 100 ms
+r2-painter-rest/sweep-A.log: 40 windows used, 0 with a mean or a maximum outside 0.1 to 100 ms
+r2-rest-bound0/sweep-A.log: 40 windows used, 0 with a mean or a maximum outside 0.1 to 100 ms
+r2-rest-unbounded/sweep-A.log: 40 windows used, 0 with a mean or a maximum outside 0.1 to 100 ms
+interrupted/r1-clip-oneloop/sweep-A.log: 40 windows used, 0 with a mean or a maximum outside 0.1 to 100 ms
+interrupted/r1-clip-product/sweep-A.log: 30 windows used, 0 with a mean or a maximum outside 0.1 to 100 ms
+interrupted/r1-every-bound0/sweep-A.log: 40 windows used, 0 with a mean or a maximum outside 0.1 to 100 ms
+interrupted/r1-rest-bound0/sweep-A.log: 40 windows used, 0 with a mean or a maximum outside 0.1 to 100 ms
+interrupted/r2-clip-noneloop/sweep-A.log: 40 windows used, 0 with a mean or a maximum outside 0.1 to 100 ms
+interrupted/second/r1-clip-product/sweep-A.log: 40 windows used, 1 with a mean or a maximum outside 0.1 to 100 ms
+    scene surfaces 97088126616.21 | [showcase] gpu time — scene surfaces at 2340x1080 over 190 frames — gpu mean 97088126616.21 p50 2.73 p95 2.80 max 18446744056563.70 ms, unread 50
+interrupted/third/r1-clip-product/sweep-A.log: 4 windows used, 0 with a mean or a maximum outside 0.1 to 100 ms
+final rounds: 1040 windows, 0 outside; smallest 0.69, largest 4.1 ms; largest single frame 4.28 ms; most unread frames in a window 54

@@ -1,0 +1,61 @@
+## box part selects the left radius on the right rc 101
+  failed: ['the_shader_matches_the_committed_probe_table']
+   4 of 2732 value(s) differ from conformance/layer2-probes.json:
+   rounded_box_sdf probe 22 component 0: shader gave -2.928931951522827, the table says -5.000001430511475 (difference 2.071e0, tolerance 0.02) at p = [45.0,-25.0], half_size = [50.0,30.0], radii = [10.0,4.0,16.0,8.0]
+   rounded_box_sdf probe 35 component 0: shader gave 5.355340003967285, the table says -5.000002384185791 (difference 1.036e1, tolerance 0.02) at p = [45.0,-25.0], half_size = [50.0,30.0], radii = [30.0,0.0,0.0,12.0]
+## box part, bottom row likewise rc 101
+  failed: ['the_shader_matches_the_committed_probe_table']
+   10 of 2732 value(s) differ from conformance/layer2-probes.json:
+   rounded_box_sdf probe 15 component 0: shader gave 1.899495005607605, the table says 5.213203430175781 (difference 3.314e0, tolerance 0.02) at p = [49.0,29.0], half_size = [50.0,30.0], radii = [10.0,4.0,16.0,8.0]
+   rounded_box_sdf probe 17 component 0: shader gave 3.3137083053588867, the table says 6.627417087554932 (difference 3.314e0, tolerance 0.02) at p = [50.0,30.0], half_size = [50.0,30.0], radii = [10.0,4.0,16.0,8.0]
+## coverage without its zero-width branch rc 101
+  failed: ['a_stroke_band_sits_where_its_alignment_puts_it', 'the_shader_matches_the_committed_probe_table']
+   14 of 2732 value(s) differ from conformance/layer2-probes.json:
+   coverage probe 4 component 0: shader gave 0, the table says 1 (difference 1.000e0, tolerance 0.000001) at d = 0.0, width = 0.0
+   coverage probe 36 component 0: shader gave 0, the table says 1 (difference 1.000e0, tolerance 0.000001) at d = -1.0, width = -1.0
+## coverage guard == instead of <= rc 101
+  failed: ['the_shader_matches_the_committed_probe_table']
+   11 of 2732 value(s) differ from conformance/layer2-probes.json:
+   coverage probe 36 component 0: shader gave 0, the table says 1 (difference 1.000e0, tolerance 0.000001) at d = -1.0, width = -1.0
+   coverage probe 37 component 0: shader gave 0.5, the table says 1 (difference 5.000e-1, tolerance 0.000001) at d = 0.0, width = -1.0
+## stroke_coverage without its aa branch rc 101
+  failed: ['a_stroke_band_sits_where_its_alignment_puts_it', 'the_shader_matches_the_committed_probe_table']
+   10 of 2732 value(s) differ from conformance/layer2-probes.json:
+   stroke_coverage probe 215 component 0: shader gave 0, the table says 1 (difference 1.000e0, tolerance 0.00001) at d = 0.0, width = 4.0, align = 0.0, aa = 0.0
+   stroke_coverage probe 225 component 0: shader gave 1, the table says 0 (difference 1.000e0, tolerance 0.00001) at d = 0.0, width = 4.0, align = 2.0, aa = 0.0
+## swap the stroke limits rc 101
+  failed: ['a_stroke_band_sits_where_its_alignment_puts_it', 'the_shader_matches_the_committed_probe_table']
+   68 of 2732 value(s) differ from conformance/layer2-probes.json:
+   stroke_band probe 3 component 0: shader gave 0, the table says -0.5 (difference 5.000e-1, tolerance 0.000001) at width = 0.5, align = 0.0
+   stroke_band probe 3 component 1: shader gave -0.5, the table says 0 (difference 5.000e-1, tolerance 0.000001) at width = 0.5, align = 0.0
+## swap the per-pixel stroke arguments rc 101
+  failed: ['the_shader_matches_the_committed_probe_table']
+   57 of 2732 value(s) differ from conformance/layer2-probes.json:
+   stroke_band_coverage probe 16 component 0: shader gave 0, the table says 0.25 (difference 2.500e-1, tolerance 0.000001) at past_hi = -0.5, past_lo = -0.25
+   stroke_band_coverage probe 17 component 0: shader gave 0, the table says 0.25 (difference 2.500e-1, tolerance 0.000001) at past_hi = -0.25, past_lo = 0.0
+## linear part without its clamp rc 101
+  failed: ['the_shader_matches_the_committed_probe_table']
+   8 of 2732 value(s) differ from conformance/layer2-probes.json:
+   gradient_linear_t probe 0 component 0: shader gave -0.6000000238418579, the table says 0 (difference 6.000e-1, tolerance 0.00001) at p = [0.0,0.0], origin = [0.25,0.25], primary = [0.75,0.5], secondary = [0.15,0.45]
+   gradient_linear_t probe 4 component 0: shader gave 1.8000001907348633, the table says 1 (difference 8.000e-1, tolerance 0.00001) at p = [1.0,1.0], origin = [0.25,0.25], primary = [0.75,0.5], secondary = [0.15,0.45]
+## radial part without its clamp rc 101
+  failed: ['the_shader_matches_the_committed_probe_table']
+   9 of 2732 value(s) differ from conformance/layer2-probes.json:
+   gradient_radial_t probe 4 component 0: shader gave 2.3430752754211426, the table says 1 (difference 1.343e0, tolerance 0.00001) at p = [1.0,1.0], origin = [0.25,0.25], primary = [0.75,0.5], secondary = [0.15,0.45]
+   gradient_radial_t probe 5 component 0: shader gave 2.9134860038757324, the table says 1 (difference 1.913e0, tolerance 0.00001) at p = [0.1,0.9], origin = [0.25,0.25], primary = [0.75,0.5], secondary = [0.15,0.45]
+## diamond part without its clamp rc 101
+  failed: ['the_shader_matches_the_committed_probe_table']
+   11 of 2732 value(s) differ from conformance/layer2-probes.json:
+   gradient_diamond_t probe 0 component 0: shader gave 1.1000001430511475, the table says 1 (difference 1.000e-1, tolerance 0.00001) at p = [0.0,0.0], origin = [0.25,0.25], primary = [0.75,0.5], secondary = [0.15,0.45]
+   gradient_diamond_t probe 2 component 0: shader gave 1.1000001430511475, the table says 1 (difference 1.000e-1, tolerance 0.00001) at p = [0.5,0.5], origin = [0.25,0.25], primary = [0.75,0.5], secondary = [0.15,0.45]
+## angular part without its lift rc 0
+  failed: []
+## rounded_box_sdf without the clamp rc 101
+  failed: ['every_point_inside_a_pill_is_inside_the_shape', 'the_shader_matches_the_committed_probe_table']
+   4 of 2732 value(s) differ from conformance/layer2-probes.json:
+   rounded_box_sdf probe 52 component 0: shader gave 4085.16015625, the table says -30 (difference 4.115e3, tolerance 0.02) at p = [0.0,0.0], half_size = [50.0,30.0], radii = [9999.0,9999.0,9999.0,9999.0]
+   rounded_box_sdf probe 53 component 0: shader gave 4113.4443359375, the table says -10 (difference 4.123e3, tolerance 0.02) at p = [40.0,0.0], half_size = [50.0,30.0], radii = [9999.0,9999.0,9999.0,9999.0]
+## hand edit of a new function in Sdf.hlsl rc 101
+  failed: ['the_committed_hlsl_is_what_the_wgsl_compiles_to']
+   first difference at line 77:
+     committed:     return saturate((0.5 - scaled));

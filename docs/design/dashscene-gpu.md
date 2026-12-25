@@ -862,6 +862,23 @@ entry point for is in the file on that basis, the two the shader only
 approximates included — a tolerance is what turns "approximates" into a number
 to meet.
 
+**The per-corner and per-pixel parts are probed as well as the whole
+functions.** `rounded_box_sdf`, `coverage`, `stroke_coverage` and the four
+`gradient_*_t` functions each have parts, so that a painter can evaluate the
+per-corner part in its vertex stage. The parts are `clamp_radii` and
+`rounded_box_sdf_clamped`; `coverage_ramp`; `stroke_band` and
+`stroke_band_coverage`; and one `gradient_*_from_local` for each
+parameterization, after `gradient_local`. `gradient_angular_snapped_from_local`
+is a second per-pixel part of the angular one, for a coordinate that was
+interpolated: it takes a component nearer zero than a tolerance as zero. No
+whole function calls it, and the Unity ordered path does. Each of these but
+`gradient_local` has rows of its own. Each whole function calls its other parts,
+with one exception: `stroke_coverage` calls `stroke_band` and `coverage`, and
+not `stroke_band_coverage`, because calling it needs a branch on the edge width
+that made the compiled Unity shaders larger.
+`the_per_pixel_stroke_part_agrees_with_stroke_coverage` checks that the two give
+the same coverage. This painter calls the whole functions only.
+
 **Four of `sdf.wgsl`'s functions have no probe of their own**, and the
 _membership_ is asserted even though the count here is not.
 `every_function_in_the_shader_library_is_probed_or_named_as_a_helper` reads the
@@ -905,13 +922,15 @@ under the name of the claim it makes:
 - **The assertion depends on something other than a value at a point.**
   `a_stroke_band_sits_where_its_alignment_puts_it` derives its expectation from
   what the alignment _means_ — Inside within the shape, Outside without, Center
-  straddling — over a hard-edged sweep whose two band endpoints are **ties**:
-  the shader answers 1 at the upper edge and 0 at the lower, because its two
-  ramps are half-open in the same direction, while "inside the band" says 1 at
-  both. A table row cannot say "either answer is right", so the sweep skips the
-  ties and the file carries the soft-edged case instead. The same test also
-  asserts a relation _between_ probes — an Inside and an Outside stroke of one
-  width cover disjoint sides — which is not a row either.
+  straddling — over a hard-edged sweep of 161 distances for each alignment. The
+  shader's hard edge is half-open: it answers 1 at the band's upper limit and 0
+  at the lower, because its two ramps are half-open in the same direction. The
+  sweep checks both limits. The file carries the soft-edged case, and a few
+  hard-edged points of one width at an edge width of zero and at one below zero.
+  The same test also asserts a relation _between_ probes — an Inside and an
+  Outside stroke of one width cover disjoint sides — which is not a row either.
+  `the_per_pixel_stroke_part_agrees_with_stroke_coverage` is a relation of the
+  same kind, between two functions.
 - **It is a fixture-validity guard**, asserting that the probes could fail.
   `the_gradient_frames_in_the_file_can_fail_a_wrong_painter` and
   `the_stop_ramps_in_the_file_can_fail_a_wrong_painter` read the committed file

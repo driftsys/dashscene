@@ -1,0 +1,40 @@
+r1-clip-oneloop         scene surfaces    gpu 2.862  final 2.860 / 2.858   cpu 7.26  final 7.19 / 7.25  
+r1-clip-oneloop         scene typography  gpu 1.750  final 1.738 / 1.760   cpu 7.01  final 7.03 / 7.22  
+r1-clip-oneloop         scene layout      gpu 1.654  final 1.648 / 1.646   cpu -  final 6.84 / 6.97  cpu 7.15: the layer has 1443 presented frames of 1510 composed
+r1-clip-oneloop         diag S1           gpu 1.060  final 1.050 / 1.050   cpu 6.77  final 6.80 / 6.89  
+r1-clip-oneloop         diag RR1          gpu 1.062  final 1.050 / 1.048   cpu 6.80  final 6.74 / -  
+r1-clip-oneloop         diag G1           gpu 1.228  final 1.240 / 1.222   cpu 6.76  final 6.71 / 6.84  
+r1-clip-oneloop         diag A6           gpu 3.012  final 3.006 / 3.008   cpu 6.77  final 6.76 / -  
+r1-clip-oneloop         diag K400         gpu 0.788  final 0.762 / 0.780   cpu 6.81  final 6.67 / 6.86  
+r2-clip-noneloop        scene surfaces    gpu 3.200  final 3.198 / 3.194   cpu -  final 7.21 / 7.20  cpu 7.50: the layer has 1440 presented frames of 1507 composed
+r2-clip-noneloop        scene typography  gpu 2.088  final 2.084 / 2.084   cpu 7.06  final 7.00 / 7.05  
+r2-clip-noneloop        scene layout      gpu 1.906  final 1.896 / 1.882   cpu 6.82  final 6.79 / 6.78  
+r2-clip-noneloop        diag S1           gpu 1.152  final 1.138 / 1.150   cpu 6.66  final 6.80 / -  
+r2-clip-noneloop        diag RR1          gpu 1.148  final 1.162 / 1.156   cpu 6.76  final 6.76 / 6.74  
+r2-clip-noneloop        diag G1           gpu 1.430  final 1.440 / 1.430   cpu 6.71  final 6.71 / 6.67  
+r2-clip-noneloop        diag A6           gpu 3.598  final 3.608 / 3.602   cpu 6.82  final - / 6.77  
+r2-clip-noneloop        diag K400         gpu 0.782  final 0.796 / 0.782   cpu 6.76  final 6.90 / 6.80  
+r1-rest-bound0          scene surfaces    gpu 3.922  final 3.940 / 3.944   cpu 6.85  final 6.95 / 6.87  
+r1-rest-bound0          scene typography  gpu 2.302  final 2.308 / 2.276   cpu -  final 7.06 / 6.93  cpu 7.29: the layer has 1441 presented frames of 1508 composed
+r1-rest-bound0          scene layout      gpu 2.346  final 2.340 / 2.334   cpu 6.74  final 6.74 / 6.76  
+r1-rest-bound0          diag S1           gpu 1.134  final 1.150 / 1.128   cpu 6.61  final 6.74 / 6.67  
+r1-rest-bound0          diag RR1          gpu 1.134  final 1.132 / 1.128   cpu 6.62  final 6.71 / 6.69  
+r1-rest-bound0          diag G1           gpu 1.386  final 1.396 / 1.380   cpu 6.69  final 6.76 / 6.71  
+r1-rest-bound0          diag A6           gpu 3.598  final 3.602 / 3.596   cpu 6.66  final - / 6.73  
+r1-rest-bound0          diag K400         gpu 0.792  final 0.810 / 0.780   cpu 6.70  final 6.84 / 6.66  
+r1-every-bound0         scene surfaces    gpu 3.928  final 3.924 / 3.902   cpu 7.32  final 7.34 / 7.21  
+r1-every-bound0         scene typography  gpu 2.308  final 2.302 / 2.280   cpu 7.54  final 7.53 / 7.47  
+r1-every-bound0         scene layout      gpu 2.330  final 2.340 / 2.340   cpu 7.05  final 7.18 / 7.10  
+r1-every-bound0         diag S1           gpu 1.120  final 1.110 / 1.110   cpu 6.91  final 7.02 / 6.98  
+r1-every-bound0         diag RR1          gpu 1.106  final 1.110 / 1.112   cpu 6.92  final - / 6.89  
+r1-every-bound0         diag G1           gpu 1.378  final 1.352 / 1.364   cpu 6.95  final 7.02 / -  
+r1-every-bound0         diag A6           gpu 3.580  final 3.576 / 3.562   cpu 6.92  final 6.98 / 6.92  
+r1-every-bound0         diag K400         gpu 0.772  final 0.762 / 0.758   cpu 7.15  final 7.19 / 7.22  
+second/r1-clip-product  scene surfaces    gpu 19417625325.420  final 2.710 / 2.690   cpu 7.28  final - / 7.12  
+second/r1-clip-product  scene typography  gpu 1.774  final 1.768 / 1.760   cpu 7.07  final 6.94 / 6.99  
+second/r1-clip-product  scene layout      gpu 1.664  final 1.660 / 1.648   cpu 6.81  final 6.80 / 6.79  
+second/r1-clip-product  diag S1           gpu 1.066  final 1.050 / 1.050   cpu 6.78  final - / 6.79  
+second/r1-clip-product  diag RR1          gpu 1.064  final 1.050 / 1.050   cpu 6.79  final 6.75 / 6.77  
+second/r1-clip-product  diag G1           gpu 1.236  final 1.248 / 1.240   cpu 6.69  final 6.73 / -  
+second/r1-clip-product  diag A6           gpu 3.018  final 3.004 / 2.988   cpu 6.81  final 6.65 / 6.73  
+second/r1-clip-product  diag K400         gpu 0.794  final 0.786 / 0.782   cpu 6.73  final 6.68 / 6.76  

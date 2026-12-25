@@ -1,0 +1,6 @@
+13:42:07 cost r1-rest-bound0 start: -renderer painter -pulse 0 -most-runs 0; hash ok; battery 28.0 C, Thermal Status: 0, cores 0-7, governor schedutil
+13:45:40 cost r1-rest-bound0 end: exit 0; hash ok; battery 28.5 C, Thermal Status: 0, cores 0-7, governor schedutil
+13:45:44 STOP rotation settings read ['0', '0']
+failed r1-rest-unbounded
+13:45:48 cost r1-every-bound0 start: -renderer painter -pulse 0 -most-runs 0 -draw-every-frame; hash ok; battery 28.5 C, Thermal Status: 0, cores 0-7, governor schedutil
+13:49:21 cost r1-every-bound0 end: exit 0; hash ok; battery 29.4 C, Thermal Status: 0, cores 0-7, governor schedutil

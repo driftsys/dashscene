@@ -95,10 +95,11 @@ namespace Driftsys.Dashscene
         /// The property ids the per-frame binding uses, resolved once.
         ///
         /// **`Material.SetBuffer(string, …)` hashes the name on every call**,
-        /// and [`BindHeap`] makes six of those calls per material per frame
-        /// plus one more for each glyph atlas — so a cascade of four faces
-        /// would pay twenty-eight name lookups a frame where the process-wide
-        /// binding paid five. R-T4 bounds what a frame may spend, and this is
+        /// and [`BindHeap`] makes six of those calls per material on a frame it
+        /// runs on, plus one more for each text material — so an overlay painter
+        /// with a cascade of four faces, which has eleven class materials
+        /// and twelve text materials, would pay 150 name lookups, where the
+        /// process-wide binding paid five. R-T4 bounds what a frame may spend, and this is
         /// the same `Shader.PropertyToID` the metadata builders below already
         /// use.
         ///
@@ -197,7 +198,17 @@ namespace Driftsys.Dashscene
         private readonly MaterialClass _materialClass;
 
         private BatchRendererGroup _brg;
-        private Material _material;
+
+        /// The class materials, indexed by `DrawRouting.ClassMaterialAt`: for an
+        /// overlay painter two general ones, without clip code and with the
+        /// clip loop, and one per [`OrderedClip`] for each kind.
+        ///
+        /// **All made in the constructor**, so [`BindHeap`]'s next run covers
+        /// every one of them: a material made when a document first draws its
+        /// kind would draw from unbound tables. A lit painter has a general one
+        /// alone, and `DrawRouting.ClassMaterials` says so. Empty on rung 3 and
+        /// after [`Dispose`].
+        private Material[] _classMaterials = Array.Empty<Material>();
         private Mesh _mesh;
         private BatchMeshID _meshId;
         private BatchMaterialID _materialId;
@@ -219,10 +230,12 @@ namespace Driftsys.Dashscene
         /// only when the frame actually carries runs.
         private TextAtlasSet _atlases = TextAtlasSet.Empty;
 
-        /// One texture and one material per atlas, in atlas order.
+        /// One texture per atlas, in atlas order, and three materials per atlas,
+        /// one for each [`OrderedClip`], indexed by
+        /// `DrawRouting.TextMaterialAt`.
         ///
-        /// **A material per sheet rather than per class.** A texture is a
-        /// per-material binding, so a document naming two faces needs two
+        /// **Materials per sheet rather than per class.** A texture is a
+        /// per-material binding, so a document naming two faces needs separate
         /// materials over one shader, and [`CutRuns`] cuts a run where an
         /// instance's atlas picks a different one.
         ///
@@ -329,9 +342,9 @@ namespace Driftsys.Dashscene
         /// so a steady document allocates nothing here.
         private readonly List<OrderedRun> _runs = new List<OrderedRun>();
 
-        /// The runs `DrawRouting.CutRuns` cut, each naming its material by
-        /// key, which [`CutRuns`] turns into [`_runs`]. Reused, for the same
-        /// reason.
+        /// The runs `DrawRouting.CutRuns` cut, each naming its material by key,
+        /// program and clip state, which [`CutRuns`] turns into [`_runs`]. Reused, for the
+        /// same reason.
         private readonly List<KeyedRun> _keyedRuns = new List<KeyedRun>();
 
         /// The block every ordered draw of this painter carries: the
@@ -427,14 +440,17 @@ namespace Driftsys.Dashscene
         /// them would agree only while nothing had replaced it.
         private int _stripRows = 1;
 
-        /// The kind-set bits the materials' keywords were last set from, and
-        /// whether they were ever set.
+        /// The kind-set bits the class materials' keywords were last set from,
+        /// and whether they were ever set.
         ///
         /// **The bool is not redundant with a sentinel.** Zero is a real set —
         /// a document that neither clips nor strokes — so a painter that had
         /// never applied one and one whose document reports zero would be
-        /// indistinguishable, and the first draw after a material was minted
-        /// would leave that material's keywords at their defaults.
+        /// indistinguishable. A text material takes no keyword from these bits,
+        /// so a new atlas set clears neither field.
+        ///
+        /// [`CutRuns`] reads the clip bit too, for the runs of a frame that is
+        /// cut by material key alone.
         private uint _kindSet;
 
         private bool _kindSetApplied;
@@ -545,8 +561,16 @@ namespace Driftsys.Dashscene
         /// frames that needed it" from "bound on all sixty".
         public int HeapBindCount { get; private set; }
 
-        /// Which `DS_HAS_*` keywords are enabled on the class material this
-        /// painter draws with, in [`KindSetKeywords.KeywordsFor`]'s bit order.
+        /// Which `DS_HAS_*` keywords are enabled on one of this painter's
+        /// general class materials, in [`KindSetKeywords.KeywordsFor`]'s bit
+        /// order.
+        ///
+        /// **The one whose set is the document's kind set.** A lit painter has
+        /// one class material and this is it. An overlay painter has two general
+        /// ones, with and without the clip loop, and this is the one that the
+        /// document's clip bit names. A run past `DrawRouting.MostOrderedRuns`
+        /// draws with it. The other class materials do not carry the document's
+        /// set, and [`KindSetKeywordAgreement`] reads all of them.
         ///
         /// **Read back from the material, not reported from the field the
         /// painter set.** What decides which variant a fragment runs is the
@@ -567,18 +591,22 @@ namespace Driftsys.Dashscene
         /// failure.
         public string[] EnabledKindSetKeywords()
         {
-            if (_material == null)
+            if (_classMaterials.Length == 0)
             {
                 return Array.Empty<string>();
             }
 
+            var general = PathFor(_materialClass) == DrawPath.Ordered
+                ? _classMaterials[DrawRouting.ClassMaterialAt(
+                    OrderedProgram.General, KindSetKeywords.ClipStateOf(_kindSet))]
+                : _classMaterials[0];
             var all = KindSetKeywords.KeywordsFor(KindSetKeywords.Known);
             var enabled = new string[all.Length];
             var count = 0;
             for (var i = 0; i < all.Length; i++)
             {
-                if (Declares(_material, all[i], out var keyword)
-                    && _material.IsKeywordEnabled(keyword))
+                if (Declares(general, all[i], out var keyword)
+                    && general.IsKeywordEnabled(keyword))
                 {
                     enabled[count++] = all[i];
                 }
@@ -588,57 +616,177 @@ namespace Driftsys.Dashscene
             return enabled;
         }
 
-        /// How many materials this painter draws with were compared against the
-        /// class material's `DS_HAS_*` set, and how many carry a different one.
+        /// How many materials this painter has, and how many of them do not
+        /// carry the keywords of their own program and clip state for the kind
+        /// set `bits`.
         ///
-        /// **[`EnabledKindSetKeywords`] reads the class material alone, and
-        /// that leaves the text materials unread by anything.** They are minted
-        /// by [`SetAtlases`] long after the constructor, they start at their
-        /// shader's defaults — every keyword undefined — and only
-        /// [`ApplyKindSet`] walking `_textMaterials`, plus the
-        /// `_kindSetApplied = false` that member sets, puts a set on them. Drop
-        /// either and a clipped document's GLYPHS draw through the variant with
-        /// the clip loop removed, inking outside the region that clips them,
-        /// while the class material still reports the right set.
+        /// **[`EnabledKindSetKeywords`] reads one general class material, and
+        /// that leaves the others unread by anything.** On the ordered path
+        /// [`SetClipState`] sets the clip keywords when a material is made. A
+        /// material with a clip loop it should not have draws the same picture,
+        /// up to the rounding that `docs/design/unity-csharp-host.md` states
+        /// under "Two draw paths". One without the clip code it should have draws outside the region that
+        /// clips it, but only in a document with an instance that a box cuts.
         ///
-        /// `Compared` counts every material including the class one, so a
-        /// reader can see whether any text material was in scope at all: a run
-        /// that compared one material has not exercised this.
-        public (int Compared, int Disagreeing) KindSetKeywordAgreement()
+        /// **The keyword that selects a program is compared too** (story
+        /// #1504). A material of one kind without it draws with the general
+        /// program. A solid or a gradient then costs more and looks the same, so
+        /// no picture shows it. A stroke then draws as its node's
+        /// fill, because that material never has `DS_HAS_STROKES`.
+        ///
+        /// `bits` is the caller's reading of `DashsceneRuntime.KindSet`, not
+        /// this painter's own field, so a painter that applied no set fails.
+        ///
+        /// `Compared` counts every material, so a reader can see whether any
+        /// text material was in scope at all.
+        public (int Compared, int Disagreeing) KindSetKeywordAgreement(uint bits)
         {
-            var expected = EnabledKindSetKeywords();
-            var compared = _material == null ? 0 : 1;
+            var compared = 0;
             var disagreeing = 0;
-
-            var all = KindSetKeywords.KeywordsFor(KindSetKeywords.Known);
+            for (var i = 0; i < _classMaterials.Length; i++)
+            {
+                compared++;
+                if (!CarriesKeywordsOf(
+                    _classMaterials[i],
+                    bits,
+                    PathFor(_materialClass),
+                    DrawRouting.ProgramAt(i),
+                    DrawRouting.ClassClipAt(i)))
+                {
+                    disagreeing++;
+                }
+            }
             for (var i = 0; i < _textMaterials.Length; i++)
             {
-                var material = _textMaterials[i];
-                if (material == null)
-                {
-                    continue;
-                }
-
                 compared++;
-                for (var k = 0; k < all.Length; k++)
+                if (!CarriesKeywordsOf(
+                    _textMaterials[i],
+                    bits,
+                    TextPath,
+                    OrderedProgram.General,
+                    DrawRouting.TextClipAt(i)))
                 {
-                    if (!Declares(material, all[k], out var keyword))
-                    {
-                        // A keyword this shader does not declare cannot
-                        // disagree: `Text.shader` declares no `DS_HAS_STROKES`.
-                        continue;
-                    }
+                    disagreeing++;
+                }
+            }
+            return (compared, disagreeing);
+        }
 
-                    var on = material.IsKeywordEnabled(keyword);
-                    if (on != (Array.IndexOf(expected, all[k]) >= 0))
-                    {
-                        disagreeing++;
-                        break;
-                    }
+        /// How many of the last [`Draw`]'s ordered runs name each program, how
+        /// many name each state with clip code, and how many draw with a
+        /// material that does not carry the keywords of the run's own program
+        /// and clip state for the kind set `bits`.
+        ///
+        /// [`KindSetKeywordAgreement`] reads the materials, and this reads
+        /// which of them each run draws with. A solid or a gradient run given
+        /// the general material looks the same, and so does a run given a clip
+        /// loop it does not need, up to that rounding.
+        ///
+        /// **For a test.** Nothing in this package calls it, and it allocates.
+        public (
+            int Disagreeing,
+            int General,
+            int Solid,
+            int Gradient,
+            int Stroke,
+            int OneBox,
+            int Loop) OrderedRunAgreement(uint bits)
+        {
+            var disagreeing = 0;
+            var clips = new int[(int)OrderedClip.Loop + 1];
+            var runs = new int[(int)OrderedProgram.Stroke + 1];
+            for (var r = 0; r < _runs.Count; r++)
+            {
+                var run = _keyedRuns[r];
+                runs[(int)run.Program]++;
+                clips[(int)run.Clip]++;
+                if (!CarriesKeywordsOf(
+                    _runs[r].Material, bits, DrawPath.Ordered, run.Program, run.Clip))
+                {
+                    disagreeing++;
+                }
+            }
+            return (
+                disagreeing,
+                runs[(int)OrderedProgram.General],
+                runs[(int)OrderedProgram.Solid],
+                runs[(int)OrderedProgram.Gradient],
+                runs[(int)OrderedProgram.Stroke],
+                clips[(int)OrderedClip.OneBox],
+                clips[(int)OrderedClip.Loop]);
+        }
+
+#if DASHSCENE_RENDER_GATE
+        /// A cut that a document of the render gate does not ask for.
+        ///
+        /// **In no build but that gate's player**, which defines
+        /// `DASHSCENE_RENDER_GATE`. The general program draws a node of a known
+        /// kind only in a frame of more than `DrawRouting.MostOrderedRuns` runs,
+        /// and none of the gate's documents has as many. None has a gradient, a
+        /// stroke or a glyph that needs the clip loop either.
+        public enum GateCut
+        {
+            /// The painter's own cut.
+            None,
+
+            /// Every run names the general program, as past the bound, and has
+            /// the clip state of the document. The glyph program still draws
+            /// the glyphs.
+            General,
+
+            /// The same, with the clip state of a document that names no clip
+            /// box, so nothing is clipped.
+            GeneralWithoutClips,
+
+            /// The painter's own cut, with the clip loop for each run that has
+            /// the code for one clip box.
+            LoopForOneBox,
+        }
+
+        /// The cut that the next [`Draw`] makes.
+        public GateCut CutForGate { get; set; }
+#endif
+
+        /// Whether `material` has on exactly the keywords that `program`, `clip`
+        /// and the kind set `bits` name on `path`, of the ones its shader
+        /// declares.
+        ///
+        /// A keyword the shader does not declare cannot disagree: `Text.shader`
+        /// declares no `DS_HAS_STROKES`, only `UnlitOverlay.shader` the three
+        /// that select a program, and a lit shader no `DS_ONE_CLIP_BOX`.
+        /// [`EnableProgram`] throws in the constructor when that shader lacks
+        /// one, and [`SetClipState`] throws for the two clip keywords.
+        private static bool CarriesKeywordsOf(
+            Material material, uint bits, DrawPath path, OrderedProgram program, OrderedClip clip)
+        {
+            var expected = KindSetKeywords.KeywordsFor(bits, path, program, clip);
+            foreach (var name in KindSetKeywords.KeywordsFor(KindSetKeywords.Known))
+            {
+                if (Declares(material, name, out var keyword)
+                    && material.IsKeywordEnabled(keyword) != (Array.IndexOf(expected, name) >= 0))
+                {
+                    return false;
                 }
             }
 
-            return (compared, disagreeing);
+            if (Declares(material, KindSetKeywords.OneClipBox, out var oneBox)
+                && material.IsKeywordEnabled(oneBox)
+                    != (Array.IndexOf(expected, KindSetKeywords.OneClipBox) >= 0))
+            {
+                return false;
+            }
+
+            foreach (OrderedProgram other in Enum.GetValues(typeof(OrderedProgram)))
+            {
+                var name = KindSetKeywords.ProgramKeyword(other);
+                if (name != null
+                    && Declares(material, name, out var keyword)
+                    && material.IsKeywordEnabled(keyword) != (other == program))
+                {
+                    return false;
+                }
+            }
+            return true;
         }
 
         /// What the last [`Draw`] was handed and did not draw.
@@ -695,7 +843,12 @@ namespace Driftsys.Dashscene
                 // Applied here as well as at construction, so a host that sets
                 // this after the painter exists does not have to know that the
                 // material was already made.
-                _material?.SetFloat(CutoffId, value);
+                //
+                // The general one: a cutout painter has no other.
+                if (_classMaterials.Length > 0)
+                {
+                    _classMaterials[0].SetFloat(CutoffId, value);
+                }
             }
         }
 
@@ -864,25 +1017,35 @@ namespace Driftsys.Dashscene
             }
 
             // **Everything from here is disposable, and a throw would strand
-            // it.** `_material` and `_mesh` carry `HideAndDontSave`, so they
+            // it.** The class materials and `_mesh` carry `HideAndDontSave`, so they
             // survive scene loads and domain reloads for the life of the
             // process, and a constructed `BatchRendererGroup` stays registered
             // with a callback into an object no caller ever received. Nothing
             // can call `Dispose` on an object whose constructor threw.
             try
             {
-                _material = new Material(shader) { hideFlags = HideFlags.HideAndDontSave };
-                if (materialClass == MaterialClass.LitCutout)
-                {
-                    _material.SetFloat(CutoffId, _cutoff);
-                }
-                // **The class material is on one path, never both.** An
+                // **The class materials are on one path, never both.** An
                 // overlay material carries the procedural keyword and is drawn
                 // by `OrderedDrawPass`; a lit one is registered with the group
                 // and drawn by the culling callback.
-                if (PathFor(materialClass) == DrawPath.Ordered)
+                //
+                // An overlay painter has one per program and clip state it draws
+                // with, each with the keywords that select them. Those keywords do not
+                // change afterwards.
+                _classMaterials = new Material[DrawRouting.ClassMaterials(materialClass)];
+                for (var i = 0; i < _classMaterials.Length; i++)
                 {
-                    EnableProcedural(_material);
+                    _classMaterials[i] = new Material(shader) { hideFlags = HideFlags.HideAndDontSave };
+                    if (PathFor(materialClass) == DrawPath.Ordered)
+                    {
+                        EnableProcedural(_classMaterials[i]);
+                        EnableProgram(_classMaterials[i], DrawRouting.ProgramAt(i));
+                        SetClipState(_classMaterials[i], DrawRouting.ClassClipAt(i));
+                    }
+                }
+                if (materialClass == MaterialClass.LitCutout)
+                {
+                    _classMaterials[0].SetFloat(CutoffId, _cutoff);
                 }
                 _mesh = UnitQuad();
                 _brg = new BatchRendererGroup(OnPerformCulling, IntPtr.Zero);
@@ -890,7 +1053,7 @@ namespace Driftsys.Dashscene
                 _meshId = _brg.RegisterMesh(_mesh);
                 if (PathFor(materialClass) == DrawPath.Brg)
                 {
-                    _materialId = _brg.RegisterMaterial(_material);
+                    _materialId = _brg.RegisterMaterial(_classMaterials[0]);
                 }
             }
             catch
@@ -916,8 +1079,9 @@ namespace Driftsys.Dashscene
         /// is why the sheets cross the C ABI on their own call rather than in
         /// the frame.
         ///
-        /// Each sheet becomes one linear, unmipped texture and one material
-        /// over `Dashscene/Text`, drawn by the ordered pass. Passing `null` or
+        /// Each sheet becomes one linear, unmipped texture and three
+        /// materials over `Dashscene/Text`, one per clip state, drawn by the
+        /// ordered pass. Passing `null` or
         /// an empty set releases what was installed and returns the painter to
         /// drawing no text.
         ///
@@ -950,15 +1114,6 @@ namespace Driftsys.Dashscene
             // per-material binding opened and which an unconditional
             // `BindHeap` used to cover.
             _heapBindingPending = true;
-
-            // **And the keywords with it.** A material this painter has never
-            // applied a kind set to carries its shader's defaults, which is
-            // every `DS_HAS_*` undefined — so a text material minted here would
-            // shade a clipped document through the variant with the clip loop
-            // removed, drawing glyphs outside the region that clips them.
-            // `ApplyKindSet` toggles only on a change of the bits, and the bits
-            // did not change; the set of materials did.
-            _kindSetApplied = false;
 
             // **Nothing this painter packed earlier is drawn again**, and that
             // closes a real window rather than tidying: `OnPerformCulling` runs
@@ -1011,32 +1166,40 @@ namespace Driftsys.Dashscene
             // through would otherwise leave the painter holding a set whose
             // later atlases have no material.
             //
-            // **Every text material takes the procedural variant**, and none
+            // **Every text material takes the procedural variant and the clip
+            // keyword of its own state**, which does not change afterwards. None
             // is registered with the group: text is on the ordered path in
             // every painter ([`TextPath`]).
             var textures = new Texture2D[atlases.Count];
-            var materials = new Material[atlases.Count];
+            var materials = new Material[DrawRouting.TextMaterials(atlases.Count)];
             try
             {
-                for (var i = 0; i < atlases.Count; i++)
+                for (var i = 0; i < textures.Length; i++)
                 {
                     textures[i] = AtlasTexture.Decode(atlases[i], i);
+                }
+                for (var i = 0; i < materials.Length; i++)
+                {
                     materials[i] = new Material(shader) { hideFlags = HideFlags.HideAndDontSave };
-                    materials[i].SetTexture(AtlasId, textures[i]);
+                    materials[i].SetTexture(AtlasId, textures[DrawRouting.AtlasAt(i)]);
                     EnableProcedural(materials[i]);
+                    SetClipState(materials[i], DrawRouting.TextClipAt(i));
                 }
             }
             catch
             {
-                for (var i = 0; i < atlases.Count; i++)
+                foreach (var material in materials)
                 {
-                    if (materials[i] != null)
+                    if (material != null)
                     {
-                        UnityEngine.Object.DestroyImmediate(materials[i]);
+                        UnityEngine.Object.DestroyImmediate(material);
                     }
-                    if (textures[i] != null)
+                }
+                foreach (var texture in textures)
+                {
+                    if (texture != null)
                     {
-                        UnityEngine.Object.DestroyImmediate(textures[i]);
+                        UnityEngine.Object.DestroyImmediate(texture);
                     }
                 }
                 throw;
@@ -1091,10 +1254,6 @@ namespace Driftsys.Dashscene
             // rule "every change of the material set raises the flag" true of
             // all three.
             _heapBindingPending = true;
-
-            // The keyword state goes with it, for `SetAtlases`'s reason: the
-            // next set of text materials starts at its shaders' defaults.
-            _kindSetApplied = false;
         }
 
         /// Report R-E5 once per pipeline instance, and only from a read that
@@ -1386,7 +1545,7 @@ namespace Driftsys.Dashscene
             // callback**, which declare `ZWrite On` and `ZTest LEqual`; the two
             // shaders that declare `ZWrite Off` and `ZTest Always` —
             // `UnlitOverlay` and `Text` — are drawn by `OrderedDrawPass`, one
-            // draw per material run in document order with no key, because on
+            // draw per run of one material in document order with no key, because on
             // that path sequence is the only thing that decides what covers
             // what. The keys below were measured on `UnlitOverlay`, before it
             // moved, and are still set on every command this callback emits.
@@ -1697,26 +1856,62 @@ namespace Driftsys.Dashscene
         ///
         /// **The cut is `DrawRouting.CutRuns`'s**, executed by
         /// `unity/ffi-check`: runs in instance order, contiguous, ended where
-        /// the material key changes, never sorted. What is left here is the
-        /// engine half — the material each key names — in the order the runs
-        /// were cut.
+        /// the material key, the program or the clip state changes, never
+        /// sorted, and cut by the key alone past `DrawRouting.MostOrderedRuns`.
+        /// What is left here is the engine half — the material each key, program
+        /// and clip state names — in the order the runs were cut.
+        ///
+        /// **After [`ApplyKindSet`]**, whose `_kindSet` gives the clip state of
+        /// the cut by key alone, and with the [`EdgeWidth`] of this draw.
         private void CutRuns()
         {
+            var most = DrawRouting.MostOrderedRuns;
+            var documentClip = KindSetKeywords.ClipStateOf(_kindSet);
+#if DASHSCENE_RENDER_GATE
+            if (CutForGate == GateCut.General || CutForGate == GateCut.GeneralWithoutClips)
+            {
+                most = 0;
+            }
+            if (CutForGate == GateCut.GeneralWithoutClips)
+            {
+                documentClip = OrderedClip.None;
+            }
+#endif
             DrawRouting.CutRuns(
                 _packer.Paint,
                 _packer.InstanceAtlas,
+                new ClipInputs(
+                    _packer.Quad,
+                    _packer.Shade,
+                    _packer.Pivot,
+                    _packer.Extents,
+                    _packer.ClipBoxes,
+                    EdgeWidth),
+                documentClip,
                 InstanceCount,
-                _textMaterials.Length,
+                _atlasTextures.Length,
                 _materialClass,
-                _keyedRuns);
+                _keyedRuns,
+                most);
+#if DASHSCENE_RENDER_GATE
+            for (var r = 0; CutForGate == GateCut.LoopForOneBox && r < _keyedRuns.Count; r++)
+            {
+                var run = _keyedRuns[r];
+                if (run.Clip == OrderedClip.OneBox)
+                {
+                    _keyedRuns[r] = new KeyedRun(
+                        run.Key, run.Program, OrderedClip.Loop, run.Offset, run.Count);
+                }
+            }
+#endif
 
             _runs.Clear();
             for (var r = 0; r < _keyedRuns.Count; r++)
             {
                 var run = _keyedRuns[r];
                 var material = run.Key == DrawRouting.ClassMaterial
-                    ? _material
-                    : _textMaterials[run.Key];
+                    ? _classMaterials[DrawRouting.ClassMaterialAt(run.Program, run.Clip)]
+                    : _textMaterials[DrawRouting.TextMaterialAt(run.Key, run.Clip)];
                 _runs.Add(new OrderedRun(material, run.Offset, run.Count));
             }
         }
@@ -1871,6 +2066,57 @@ namespace Driftsys.Dashscene
                     + "package declare it with multi_compile_local.");
             }
             material.SetKeyword(keyword, true);
+        }
+
+        /// Select `program` on an overlay class material, through the local
+        /// keyword `KindSetKeywords.ProgramKeyword` names. The general program
+        /// has none.
+        ///
+        /// **Refused when the shader does not declare it.** The material would
+        /// then draw with the general program, with nothing reporting why: a
+        /// solid or a gradient at a higher cost, and a stroke as its node's
+        /// fill, because [`ApplyKindSet`] gives it no `DS_HAS_STROKES`.
+        private static void EnableProgram(Material material, OrderedProgram program)
+        {
+            var name = KindSetKeywords.ProgramKeyword(program);
+            if (name == null)
+            {
+                return;
+            }
+
+            if (!Declares(material, name, out var keyword))
+            {
+                throw new DashscenePainterException(
+                    $"the shader '{material.shader.name}' does not declare {name}, which "
+                    + $"selects its program for one kind of paint ({program}).");
+            }
+            material.SetKeyword(keyword, true);
+        }
+
+        /// Give a material of the ordered path the clip code of `clip`, through
+        /// the local keywords of `KindSetKeywords.ClipKeyword`, and turn the
+        /// keywords of the other states off.
+        ///
+        /// **Refused when the shader does not declare one of them.** A run that
+        /// a clip box cuts would then draw outside it, with nothing reporting
+        /// why.
+        private static void SetClipState(Material material, OrderedClip clip)
+        {
+            foreach (OrderedClip state in Enum.GetValues(typeof(OrderedClip)))
+            {
+                var name = KindSetKeywords.ClipKeyword(state);
+                if (name == null)
+                {
+                    continue;
+                }
+                if (!Declares(material, name, out var keyword))
+                {
+                    throw new DashscenePainterException(
+                        $"the shader '{material.shader.name}' does not declare {name}, which "
+                        + $"selects its clip code for {state}.");
+                }
+                material.SetKeyword(keyword, state == clip);
+            }
         }
 
         /// How many instances batch `b` holds, of the ones being drawn.
@@ -2536,7 +2782,15 @@ namespace Driftsys.Dashscene
             _stripTexture.Apply(updateMipmaps: false, makeNoLongerReadable: false);
         }
 
-        /// Toggle the shading's `DS_HAS_*` keywords to the document's kind set.
+        /// Toggle the `DS_HAS_*` keywords that the document's kind set decides.
+        ///
+        /// **`KindSetKeywords.DocumentBits` says which.** Both on a lit
+        /// painter's class material, and `DS_HAS_STROKES` alone on an overlay
+        /// painter's general ones. The clip keywords on the ordered path, and
+        /// the keyword that selects a program, are not set here:
+        /// [`SetClipState`] and [`EnableProgram`] set them once, when the
+        /// material is made. So the text materials, which declare no
+        /// `DS_HAS_STROKES`, are not walked.
         ///
         /// **Only when the bits changed.** The bits are what moves; the keyword
         /// state belongs to the material and stays where it was put. Unity
@@ -2563,15 +2817,14 @@ namespace Driftsys.Dashscene
                 return;
             }
 
-            // `KeywordsFor(Known)` is the whole set by construction, so there
-            // is no second list of every keyword to forget one from.
-            var all = KindSetKeywords.KeywordsFor(KindSetKeywords.Known);
-            var enabled = KindSetKeywords.KeywordsFor(bits);
-
-            SetKeywords(_material, all, enabled);
-            for (var i = 0; i < _textMaterials.Length; i++)
+            for (var i = 0; i < _classMaterials.Length; i++)
             {
-                SetKeywords(_textMaterials[i], all, enabled);
+                var own = KindSetKeywords.DocumentBits(
+                    PathFor(_materialClass), DrawRouting.ProgramAt(i));
+                SetKeywords(
+                    _classMaterials[i],
+                    KindSetKeywords.KeywordsFor(own),
+                    KindSetKeywords.KeywordsFor(bits & own));
             }
 
             _kindSet = bits;
@@ -2582,11 +2835,9 @@ namespace Driftsys.Dashscene
         /// it and off where it does not.
         ///
         /// **Through `LocalKeyword`, and a keyword the material's shader does
-        /// not declare is skipped.** `Text.shader` declares no `DS_HAS_STROKES`
-        /// — the text arm returns before the stroke branch, so the keyword
-        /// would remove no code there — and `Material.EnableKeyword(string)`
-        /// against a name a shader does not declare falls back to the global
-        /// keyword space, which is process-wide and which issue #1297 is about.
+        /// not declare is skipped.** `Material.EnableKeyword(string)` against
+        /// such a name falls back to the global keyword space, which is
+        /// process-wide and which issue #1297 is about.
         private static void SetKeywords(Material material, string[] all, string[] enabled)
         {
             for (var i = 0; i < all.Length; i++)
@@ -2606,8 +2857,9 @@ namespace Driftsys.Dashscene
         /// [`EnabledKindSetKeywords`] reads it back for the render gate, and a
         /// reader that resolved a keyword differently from the writer would
         /// report a set the material does not carry — which is the one thing
-        /// that read-back exists not to do. [`EnableProcedural`] is the third
-        /// caller.
+        /// that read-back exists not to do. [`CarriesKeywordsOf`],
+        /// [`EnableProcedural`], [`EnableProgram`] and [`SetClipState`] are the
+        /// other callers.
         ///
         /// A keyword no shader declares is skipped rather than enabled:
         /// `Material.EnableKeyword(string)` against such a name falls back to
@@ -2743,7 +2995,10 @@ namespace Driftsys.Dashscene
             _boundScalars = scalars;
             _heapBindingPending = false;
             HeapBindCount++;
-            BindHeapTo(_material, scalars);
+            for (var i = 0; i < _classMaterials.Length; i++)
+            {
+                BindHeapTo(_classMaterials[i], scalars);
+            }
             for (var i = 0; i < _textMaterials.Length; i++)
             {
                 BindHeapTo(_textMaterials[i], scalars);
@@ -2828,7 +3083,7 @@ namespace Driftsys.Dashscene
             }
         }
 
-        /// Releases the group, its buffers and the material and mesh it minted.
+        /// Releases the group, its buffers and the materials and mesh it minted.
         ///
         /// **Order matters**: the batches name the instance buffer, so they go
         /// first. A `BatchRendererGroup` disposed with batches outstanding
@@ -2856,7 +3111,7 @@ namespace Driftsys.Dashscene
             // order is not about the group: `ReleaseAtlases` drops the runs
             // that name the text materials and destroys them, and
             // `ReleaseUnityObjects` then disposes the group and destroys the
-            // class material — both before the buffers below are freed.
+            // class materials — both before the buffers below are freed.
             ReleaseAtlases();
             ReleaseUnityObjects();
 
@@ -2884,7 +3139,7 @@ namespace Driftsys.Dashscene
             _glyphBuffer = null;
         }
 
-        /// Release the group, the material and the mesh, in that order.
+        /// Release the group, the class materials and the mesh, in that order.
         ///
         /// Shared by `Dispose` and by the constructor's failure path, which is
         /// the whole reason it is a method: the two must free the same set, and
@@ -2895,11 +3150,16 @@ namespace Driftsys.Dashscene
             _brg?.Dispose();
             _brg = null;
 
-            if (_material != null)
+            // The constructor can throw before it has made them all, so an
+            // entry can still be null.
+            foreach (var material in _classMaterials)
             {
-                UnityEngine.Object.DestroyImmediate(_material);
-                _material = null;
+                if (material != null)
+                {
+                    UnityEngine.Object.DestroyImmediate(material);
+                }
             }
+            _classMaterials = Array.Empty<Material>();
             if (_mesh != null)
             {
                 UnityEngine.Object.DestroyImmediate(_mesh);

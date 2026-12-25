@@ -58,7 +58,7 @@ namespace Driftsys.Dashscene
         /// atlas payload's own rectangle inside a shared residency texture —
         /// `uv = (u, v, sx, sy)` — because `dashscene-gpu` packs every sheet
         /// into one atlas. This painter gives each sheet its own `Texture2D`
-        /// and its own material, so that origin is structurally `(0, 0)` and
+        /// and its own materials, so that origin is structurally `(0, 0)` and
         /// only the scale survives. Carrying a constant zero to look alike
         /// would tell a reader a residency atlas exists here, which it does
         /// not. The half-texel inset `msdf_sample` clamps with is `0.5 *`
@@ -162,7 +162,7 @@ namespace Driftsys.Dashscene
         /// [`For`](PaintShaders.For) does not answer it because no class
         /// selects it.
         ///
-        /// It carries its own material per atlas rather than per class: a
+        /// It carries its own materials per atlas rather than per class: a
         /// sheet is a texture, and a texture is a per-material binding.
         public const string Text = "Dashscene/Text";
 

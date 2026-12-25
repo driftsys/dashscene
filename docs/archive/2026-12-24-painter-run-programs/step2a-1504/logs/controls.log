@@ -1,0 +1,38 @@
+7 pictures compared, 0 failed, limits 0 pixels and 0 levels
+rc=0 wanted 0: uv run -q compare.py compare same 0 0
+00.png               640x480 RGBA  1 pixels differ, largest 3 levels  FAIL
+7 pictures compared, 1 failed, limits 0 pixels and 0 levels
+rc=1 wanted 1: uv run -q compare.py compare pixel 0 0
+00.png               640x480 RGBA  1 pixels differ, largest 3 levels  FAIL
+7 pictures compared, 1 failed, limits 200 pixels and 2 levels
+rc=1 wanted 1: uv run -q compare.py compare pixel 200 2
+7 pictures compared, 0 failed, limits 200 pixels and 3 levels
+rc=0 wanted 0: uv run -q compare.py compare pixel 200 3
+00.png               640x480 RGBA  1 pixels differ, largest 3 levels  FAIL
+7 pictures compared, 1 failed, limits 0 pixels and 3 levels
+rc=1 wanted 1: uv run -q compare.py compare pixel 0 3
+00.png               only in base/compare  FAIL
+6 pictures compared, 1 failed, limits 200 pixels and 255 levels
+rc=1 wanted 1: uv run -q compare.py compare missing 200 255
+00.png               (640, 480) RGBA against (639, 480) RGBA  FAIL
+7 pictures compared, 1 failed, limits 200 pixels and 255 levels
+rc=1 wanted 1: uv run -q compare.py compare shape 200 255
+17 edge pixels, 0 over 0.015 from the exact value, 0 failed
+rc=0 wanted 0: uv run -q mac-edges-check.py 02.png --record base.json
+wide top     pixel  179 exact 0.320 picture 0.351..0.351 over 41 samples, contrast 188, rule exact, off by 0.0311  FAIL
+tall top     pixel  179 exact 0.320 picture 0.361..0.361 over 41 samples, contrast 158, rule exact, off by 0.0408  FAIL
+17 edge pixels, 2 over 0.015 from the exact value, 2 failed
+rc=1 wanted 1: uv run -q mac-edges-check.py moved6.png --record moved6.json
+wide top     pixel  179 exact 0.320 picture 0.351..0.351 over 41 samples, contrast 188, rule exact, off by 0.0311  FAIL
+tall top     pixel  179 exact 0.320 picture 0.361..0.361 over 41 samples, contrast 158, rule exact, off by 0.0408  FAIL
+17 edge pixels, 2 over 0.015 from the exact value, 2 failed
+rc=1 wanted 1: uv run -q mac-edges-check.py moved6.png --base base.json
+17 edge pixels, 2 over 0.015 from the exact value, 0 failed
+rc=0 wanted 0: uv run -q mac-edges-check.py moved6.png --base moved6.json
+17 edge pixels, 2 over 0.015 from the exact value, 0 failed
+rc=0 wanted 0: uv run -q mac-edges-check.py moved7.png --base moved6.json
+wide top     pixel  179 exact 0.320 picture 0.319..0.319 over 41 samples, contrast 188, rule base 0.351..0.351, off by 0.0319  FAIL
+tall top     pixel  179 exact 0.320 picture 0.323..0.323 over 41 samples, contrast 158, rule base 0.361..0.361, off by 0.0380  FAIL
+17 edge pixels, 0 over 0.015 from the exact value, 2 failed
+rc=1 wanted 1: uv run -q mac-edges-check.py 02.png --base moved6.json
+every control gave the exit code wanted

@@ -1,0 +1,13 @@
+13:31:06 cost r1-clip-product start: -renderer painter -pulse 0; hash ok; battery 28.1 C, Thermal Status: 0, cores 0-7, governor schedutil
+13:34:39 cost r1-clip-product end: exit 0; hash ok; battery 28.1 C, Thermal Status: 0, cores 0-7, governor schedutil; REFUSED arguments readback {('diag RR1', 'painter', 'most runs 64 (product 64), clip state product, draw every frame no'), ('scene typography', 'painter', 'most runs 64 (product 64), clip state product, draw every frame no'), ('scene layout', 'painter', 'most runs 64 (product 64), clip state product, draw every frame no'), ('diag G1', 'painter', 'most runs 64 (product 64), clip state product, draw every frame no'), ('diag A6', 'painter', 'most runs 64 (product 64), clip state product, draw every frame no'), ('scene surfaces', 'painter', 'most runs 64 (product 64), clip state product, draw every frame no'), ('diag S1', 'painter', 'most runs 64 (product 64), clip state product, draw every frame no')}
+failed r1-clip-product
+13:34:42 STOP rotation settings read ['0', '0']
+failed r1-clip-noneloop
+13:34:46 cost r1-clip-oneloop start: -renderer painter -pulse 0 -clip-state onebox-as-loop; hash ok; battery 28.1 C, Thermal Status: 0, cores 0-7, governor schedutil
+13:38:19 cost r1-clip-oneloop end: exit 0; hash ok; battery 27.6 C, Thermal Status: 0, cores 0-7, governor schedutil
+13:38:23 STOP rotation settings read ['0', '0']
+failed r2-clip-oneloop
+13:38:27 cost r2-clip-noneloop start: -renderer painter -pulse 0 -clip-state none-as-loop; hash ok; battery 27.6 C, Thermal Status: 0, cores 0-7, governor schedutil
+13:42:00 cost r2-clip-noneloop end: exit 0; hash ok; battery 28.0 C, Thermal Status: 0, cores 0-7, governor schedutil
+13:42:03 STOP rotation settings read ['0', '0']
+failed r2-clip-product

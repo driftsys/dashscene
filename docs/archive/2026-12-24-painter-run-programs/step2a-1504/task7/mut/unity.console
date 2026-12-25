@@ -1,0 +1,23 @@
+C-band-and-snap-kernels 1
+done, clean
+E-one-box-vertex-reads-no-clip-box 1
+done, clean
+E-location-parser-finds-nothing 1
+done, clean
+E-one-box-sets-not-compiled 1
+done, clean
+R-readback-skips-a-class-material 1
+done, clean
+R-readback-skips-a-text-material 1
+done, clean
+R-one-box-runs-draw-with-the-loop-material 1
+done, clean
+R-clip-fixture-not-staged 1
+done, clean
+R-kind-probe-refusals 1
+done, clean
+R-clip-probe-refusals 1
+done, clean
+R-clip-node-not-found 1
+done, clean
+ALLDONE

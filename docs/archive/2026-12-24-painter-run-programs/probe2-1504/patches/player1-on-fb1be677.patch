@@ -1,0 +1,767 @@
+diff --git a/goldens/dsb/diag-A6.dsb b/goldens/dsb/diag-A6.dsb
+new file mode 100644
+index 0000000000000000000000000000000000000000..6fcca09a3e33f6e3ac54e6d17fa090f3ef3eed32
+GIT binary patch
+literal 492
+zcmeBl33lS;lHy`yZ~#IE21XzTfm0e!{tH}Vu$zB$T}%6A*OfPW)@5sUZ)cpg;`htx
+zhmReBr~;{n=xBfn<UkE*GC4cdsd>A&{$Y*RT(N0y#BCO+aqjyk;u|p8v~|{@V3>XZ
+zFoTPMhk*si;$Ywck{~e<4`h@IkYESWAAlHS=@cL?0b&;*Rsmv=x>f)G{|8b)P;i)m
+zLE#_+!yTZsFGvZ)F+6g!@W?SR@G-~$^|Juo#K0f{<iP-@9ghf@BS)k;3_#yYAccbn
+z%t|o50O%hN7f@KFWG1HTI+_7p#s>@=4zLS>!i+p%b!-eGKr`5Y?6YTl>}SoKX?OO_
+K8N0N!G<yKnRa!#;
+
+literal 0
+HcmV?d00001
+
+diff --git a/goldens/dsb/diag-G1.dsb b/goldens/dsb/diag-G1.dsb
+new file mode 100644
+index 0000000000000000000000000000000000000000..ea411f95ac6d58ffa3cea6c23a09e8e885eb97a2
+GIT binary patch
+literal 420
+zcmeBl33lS;lHy`yZ~#IE21XzTfy;b)vO9h@O}&#AxuV?NI_&hx&n(w}UEzKcz}D=s
+z_;M3O6-YfqM*~zq1!_P(FUzl_qBF))%bmC0`}RF|_Rl>pRqEp#EM6v`aSndG38r5F
+z%-~|+VPFBWI2gEqBuEUz0~u8U#7sc!0K_6d%)r3MAO|E_fNB{SB!D~^C^*c(pm30Z
+z;f@OfgD((+02fdN!d!@chztY60-zcX7j_^wB{MNy*WD0kA|C@gkOY|w1WYjd6o4ES
+zpbJG9WRUCwDQU0=kr2>e53&h_5dbW2pO%(pzk1awI}l#AN(-b1Dy9V#*Ro#)6o-jH
+K%!Hc@RtEqkrbTT4
+
+literal 0
+HcmV?d00001
+
+diff --git a/goldens/dsb/diag-RR1.dsb b/goldens/dsb/diag-RR1.dsb
+new file mode 100644
+index 0000000000000000000000000000000000000000..c06318cb283a877850fa4adcedf47b0a17f985f0
+GIT binary patch
+literal 340
+zcmeBl33lS;lHy`yZ~#IE21XzT0k+576~$G2#qBF!Z9IR@Eu_TgUuRc(;pNxIn{BQ!
+zOnL=T1yT>u(Et^=0;O%XtZ@5sZn5BTwx%<e9v@l3)YraeqfQ#L{i|pf_b)ofVfqEY
+z3@!#91{NTTgMkZ3g2X^PkjXVb%ml;^Kr8~p3=Dh>azK&=sFs020?31bg2N093I`b&
+z?zk{8_yREqZ~;{y%!TNO$S^Q00IKnD0hyALnV7B{6l4gJ;Q^Y?4mO(y$OZ#O88Fr0
+iz`%fv*?{h0VPFHwojv1YKWpYpyR&D`*rlbV*#iKsDLRV)
+
+literal 0
+HcmV?d00001
+
+diff --git a/goldens/dsb/diag-S1.dsb b/goldens/dsb/diag-S1.dsb
+new file mode 100644
+index 0000000000000000000000000000000000000000..ecadc5c46904b0d2a71b39160e35424426a18ddd
+GIT binary patch
+literal 316
+zcmeBl33lS;lHy`yZ~#IE21XzTf$PV5wdOo}6V|4CUjItLzmkI?u2)1N5|?C#d96G4
+zPWlBz6-YfqM*~z~50ox-=w9(+?PZ<1tKS^r{4+jGHd_5t@t0f~Q{UImF3}zZF#Q5x
+z1{VVl0}GJF!N3J1L1G{t$m9|rW&&adAQk~)1_nL`IUvabRLj610p!6z!C?jlg@X(X
+zcU%}4e1RAQxPU4U=0fyCWEdD00M&T7umia%nThGT!G=H+`54%NB*<hSVB`T)Y(RTi
+Z7}$X9vuAwlXU&{xclOK~I|haZdjOQhHw*v(
+
+literal 0
+HcmV?d00001
+
+diff --git a/justfile b/justfile
+index 473ce2aa..452f07d3 100644
+--- a/justfile
++++ b/justfile
+@@ -4271,9 +4271,10 @@ unity-demo-android unity_version="6000.3.23f1" action="cycle" profile="demo-rele
+     # APK is an offset into the APK rather than a file. The three documents that
+     # map are staged; the scenes are what this recipe is for.
+     documents=(
+-      "v03-paint.dsb|paint: fills, strokes, corners, and one image fill the painter refuses|0|false"
+-      "v07-variant-topology.dsb|layout: a variant set, at rest — nothing here can switch it|0|false"
+-      "v018-variant-shelf.dsb|layout: the variant shelf|0|false"
++      "diag-S1.dsb|diag S1|0|false"
++      "diag-RR1.dsb|diag RR1|0|false"
++      "diag-G1.dsb|diag G1|0|false"
++      "diag-A6.dsb|diag A6|0|false"
+     )
+     manifest="${project}/Assets/StreamingAssets/showcase.json"
+     printf '{ "documents": [' > "${manifest}"
+diff --git a/unity/com.driftsys.dashscene/Runtime/Engine/BrgPainter.cs b/unity/com.driftsys.dashscene/Runtime/Engine/BrgPainter.cs
+index 6c1521b4..b13335cf 100644
+--- a/unity/com.driftsys.dashscene/Runtime/Engine/BrgPainter.cs
++++ b/unity/com.driftsys.dashscene/Runtime/Engine/BrgPainter.cs
+@@ -1719,6 +1719,7 @@ namespace Driftsys.Dashscene
+                     : _textMaterials[run.Key];
+                 _runs.Add(new OrderedRun(material, run.Offset, run.Count));
+             }
++            ProbeCut();
+         }
+ 
+         /// Upload the interleaved rows the ordered path reads: the whole of
+@@ -1861,6 +1862,189 @@ namespace Driftsys.Dashscene
+         ///
+         /// **Through [`Declares`]**, the one place a `LocalKeyword` is
+         /// constructed.
++        // p1504 step 2 probe -------------------------------------------------
++        public static string ProbeArm = "a";
++        private readonly string _probeArm = ProbeArm;
++        private readonly Dictionary<int, Material> _probeMaterials = new Dictionary<int, Material>();
++        // 0: runs as shipped. 1: one kind a run. 2: also none, one or many clips.
++        // 3: also square or rounded, and linear or other gradient.
++        private int ProbeKeying => _probeArm == "e" || _probeArm == "de" ? 1
++            : _probeArm == "xc" ? 2 : _probeArm == "xf" || _probeArm == "kx" ? 3 : 0;
++        private bool ProbeLean => _probeArm == "d" || _probeArm == "de" || _probeArm == "xc"
++            || _probeArm == "xf" || _probeArm == "kx";
++
++        private static readonly string[] ProbeKinds =
++            { "", "DS_K_SOLID", "DS_K_SQUARE", "DS_K_GRADIENT", "DS_K_LINEAR", "DS_K_STROKE", "DS_K_TEXT" };
++
++        // kind + 8 * clip (0: as the document, 1: none, 2: one, 3: many).
++        private int ProbeKey(int i)
++        {
++            var keying = ProbeKeying;
++            if (keying == 0) { return 0; }
++            var paint = _packer.Paint;
++            int kind;
++            switch ((PaintKindTag)paint[i * 4])
++            {
++                case PaintKindTag.Text: kind = 6; break;
++                case PaintKindTag.Stroke: kind = 5; break;
++                case PaintKindTag.FillGradient:
++                    kind = 3;
++                    if (keying == 3 && _packer.Paints[(_packer.GradientBase + (int)paint[i * 4 + 1] * PaintHeap.GradientWords + 1) * 4 + 2] == 0.0f) { kind = 4; }
++                    break;
++                default:
++                    kind = 1;
++                    var c = _packer.Corners;
++                    if (keying == 3 && c[i * 4] == 0 && c[i * 4 + 1] == 0 && c[i * 4 + 2] == 0 && c[i * 4 + 3] == 0) { kind = 2; }
++                    break;
++            }
++            if (keying < 2) { return kind; }
++            var count = (int)paint[i * 4 + 3];
++            var clip = count == 0 || ProbeClipsNothing(i, count) ? 1 : count == 1 ? 2 : 3;
++            return kind + 8 * clip;
++        }
++
++        // The rect an instance can ink, in document space: its piece or its box.
++        private void ProbeInk(int i, float grow, out float l, out float t, out float r, out float b)
++        {
++            var q = _packer.Quad;
++            var piece = (int)_packer.Shade[i * 4 + 3];
++            l = q[i * 4]; t = q[i * 4 + 1]; r = l + q[i * 4 + 2]; b = t + q[i * 4 + 3];
++            if (piece != 0)
++            {
++                var e = (piece / PaintHeap.ExtentIndexScale - 1) * 4;
++                l = _packer.Extents[e]; t = _packer.Extents[e + 1]; r = _packer.Extents[e + 2]; b = _packer.Extents[e + 3];
++            }
++            l -= grow; t -= grow; r += grow; b += grow;
++        }
++
++        // Every clip box covers all of the instance's ink at full coverage.
++        private bool ProbeClipsNothing(int i, int count)
++        {
++            if (_packer.Shade[i * 4 + 2] != 0.0f) { return false; }
++            var aa = EdgeWidth;
++            ProbeInk(i, _packer.Shade[i * 4 + 1] + aa, out var l, out var t, out var r, out var b);
++            for (var k = 0; k < count; k++)
++            {
++                var at = ((int)_packer.Paint[i * 4 + 2] + k) * PaintHeap.ClipWords * 4;
++                var c = _packer.ClipBoxes;
++                var rad = Math.Max(Math.Max(c[at + 4], c[at + 5]), Math.Max(c[at + 6], c[at + 7]));
++                float x0 = c[at], y0 = c[at + 1], x1 = x0 + c[at + 2], y1 = y0 + c[at + 3];
++                if (l < x0 + aa || t < y0 + aa || r > x1 - aa || b > y1 - aa) { return false; }
++                var wide = l >= x0 + rad && r <= x1 - rad;
++                var tall = t >= y0 + rad && b <= y1 - rad;
++                if (!wide && !tall) { return false; }
++            }
++            return true;
++        }
++
++        private static void ProbeSet(Material m, string name, bool on, bool must)
++        {
++            if (Declares(m, name, out var k)) { m.SetKeyword(k, on); }
++            else if (must && on) { throw new DashscenePainterException($"{m.shader.name} does not declare {name}"); }
++        }
++
++        private Material ProbeMaterial(Material from, int baseKey, int key)
++        {
++            var id = (baseKey + 1) * 64 + key;
++            if (!_probeMaterials.TryGetValue(id, out var m))
++            {
++                m = new Material(from) { hideFlags = HideFlags.HideAndDontSave };
++                EnableProcedural(m);
++                ProbeSet(m, "DS_P_MEDIUM", _probeArm == "a0", true);
++                ProbeSet(m, "DS_P_CONST", _probeArm == "k" || _probeArm == "kx", true);
++                ProbeSet(m, "DS_P_LEAN", ProbeLean, true);
++                if (key % 8 != 0) { ProbeSet(m, ProbeKinds[key % 8], true, true); }
++                ProbeSet(m, "DS_CLIP_ONE", key / 8 == 2, true);
++                _probeMaterials.Add(id, m);
++                ProbeBind(m);
++            }
++            foreach (var name in KindSetKeywords.KeywordsFor(KindSetKeywords.Known))
++            {
++                var on = Declares(from, name, out var k) && from.IsKeywordEnabled(k);
++                if (name == "DS_HAS_CLIPS" && key / 8 != 0) { on = key / 8 > 1; }
++                if (name == "DS_HAS_STROKES" && key % 8 != 0) { on = key % 8 == 5; }
++                ProbeSet(m, name, on, false);
++            }
++            return m;
++        }
++
++        private void ProbeBind(Material m)
++        {
++            BindHeapTo(m, Scalars());
++            if (_glyphBuffer != null) { m.SetBuffer(GlyphsId, _glyphBuffer); }
++        }
++
++        /// Cut each shipped run again where the key changes, in the same order.
++        private void ProbeCut()
++        {
++            _runs.Clear();
++            foreach (var run in _keyedRuns)
++            {
++                var from = run.Key == DrawRouting.ClassMaterial ? _material : _textMaterials[run.Key];
++                var start = run.Offset;
++                for (var i = run.Offset + 1; i <= run.Offset + run.Count; i++)
++                {
++                    if (i < run.Offset + run.Count && ProbeKey(i) == ProbeKey(i - 1)) { continue; }
++                    _runs.Add(new OrderedRun(ProbeMaterial(from, run.Key, ProbeKey(i - 1)), start, i - start));
++                    start = i;
++                }
++            }
++        }
++
++        /// What the drawn materials carry: `<draws>:<sorted probe keywords>`.
++        public string ProbeReadback()
++        {
++            var every = new SortedSet<string>();
++            var some = new SortedSet<string>();
++            var first = true;
++            foreach (var run in _runs)
++            {
++                var here = new SortedSet<string>();
++                foreach (var k in run.Material.enabledKeywords)
++                {
++                    if (k.name.StartsWith("DS_P_")) { here.Add(k.name.Substring(5)); }
++                    if (k.name.StartsWith("DS_K_")) { here.Add("KIND"); some.Add(k.name.Substring(5)); }
++                    if (k.name == "DS_CLIP_ONE") { some.Add("CLIP1"); }
++                }
++                if (first) { every = here; first = false; }
++                else if (!every.SetEquals(here)) { every.Add("MIXED"); }
++            }
++            return $"{_runs.Count}:{string.Join("+", every)}:{string.Join("+", some)}";
++        }
++
++        /// Count and quad area of each finest key, whatever the arm, plus the runs drawn.
++        public IEnumerable<string> ProbeCensus(float width, float height)
++        {
++            var names = new[] { "?", "rounded", "square", "gradient-other", "gradient-linear", "stroke", "glyph" };
++            var rows = new SortedDictionary<string, (int N, double A)>();
++            for (var i = 0; i < InstanceCount; i++)
++            {
++                var p = _packer.Paint; var c = _packer.Corners;
++                var kind = 6;
++                var uniform = true;
++                switch ((PaintKindTag)p[i * 4])
++                {
++                    case PaintKindTag.Text: break;
++                    case PaintKindTag.Stroke: kind = 5; break;
++                    case PaintKindTag.FillGradient:
++                        kind = _packer.Paints[(_packer.GradientBase + (int)p[i * 4 + 1] * PaintHeap.GradientWords + 1) * 4 + 2] == 0.0f ? 4 : 3; break;
++                    default: kind = c[i * 4] == 0 && c[i * 4 + 1] == 0 && c[i * 4 + 2] == 0 && c[i * 4 + 3] == 0 ? 2 : 1; break;
++                }
++                if (kind != 6) { uniform = c[i * 4] == c[i * 4 + 1] && c[i * 4] == c[i * 4 + 2] && c[i * 4] == c[i * 4 + 3]; }
++                var n = (int)p[i * 4 + 3];
++                var name = $"{names[kind]}{(uniform ? "" : "/mixed-radii")} clips={n}{(n > 0 && ProbeClipsNothing(i, n) ? "/none-cuts" : "")}{(_packer.Shade[i * 4 + 2] != 0 ? " rotated" : "")}";
++                ProbeInk(i, _packer.Shade[i * 4 + 1], out var l, out var t, out var r, out var b);
++                var area = Math.Max(0.0, Math.Min(r, width) - Math.Max(l, 0)) * Math.Max(0.0, Math.Min(b, height) - Math.Max(t, 0));
++                rows.TryGetValue(name, out var had);
++                rows[name] = (had.N + 1, had.A + area);
++            }
++            foreach (var row in rows)
++            {
++                yield return $"{row.Key}: {row.Value.N} instance(s), {row.Value.A / 1e6:F4} M unit2";
++            }
++        }
++        // ---------------------------------------------------------------------
++
+         private static void EnableProcedural(Material material)
+         {
+             if (!Declares(material, ProceduralKeyword, out var keyword))
+@@ -2754,6 +2938,7 @@ namespace Driftsys.Dashscene
+                 // material, because a document may name more than one.
+                 _textMaterials[i].SetBuffer(GlyphsId, _glyphBuffer);
+             }
++            foreach (var m in _probeMaterials.Values) { ProbeBind(m); }
+         }
+ 
+         /// Bind the four tables every class reads, the gradient strip, and the
+@@ -2839,6 +3024,8 @@ namespace Driftsys.Dashscene
+             {
+                 return;
+             }
++            foreach (var m in _probeMaterials.Values) { UnityEngine.Object.DestroyImmediate(m); }
++            _probeMaterials.Clear();
+             _disposed = true;
+ 
+             // **First, so no camera records a run of this painter's once its
+diff --git a/unity/com.driftsys.dashscene/Runtime/Resources/Dashscene/Text.shader b/unity/com.driftsys.dashscene/Runtime/Resources/Dashscene/Text.shader
+index 9b50bd05..a45d53f4 100644
+--- a/unity/com.driftsys.dashscene/Runtime/Resources/Dashscene/Text.shader
++++ b/unity/com.driftsys.dashscene/Runtime/Resources/Dashscene/Text.shader
+@@ -135,6 +135,11 @@ Shader "Dashscene/Text"
+             // `DashsceneInstance.hlsl` lets it win over DOTS_INSTANCING_ON
+             // when both are set, a combination compiled and never drawn.
+             #pragma multi_compile_local _ DASHSCENE_PROCEDURAL
++            // p1504 step 2 probe. MEDIUM is A0, CONST is K, LEAN is D, the rest are E's kinds.
++            #pragma multi_compile_local _ DS_P_MEDIUM DS_P_CONST
++            #pragma multi_compile_local _ DS_P_LEAN
++            #pragma multi_compile_local _ DS_K_TEXT
++            #pragma multi_compile_local _ DS_CLIP_ONE
+             #pragma vertex DsVertexStage
+             #pragma fragment DsFragmentStage
+ 
+@@ -148,6 +153,9 @@ Shader "Dashscene/Text"
+ 
+             float4 DsFragmentStage(DsVaryings input) : SV_Target
+             {
++#ifdef DS_P_CONST
++                return float4(1.0, 0.0, 1.0, 1.0);
++#endif
+                 // Straight alpha, not premultiplied, matching the blend state
+                 // above and the overlay class beside it.
+                 return DsShade(input);
+diff --git a/unity/com.driftsys.dashscene/Runtime/Resources/Dashscene/UnlitOverlay.shader b/unity/com.driftsys.dashscene/Runtime/Resources/Dashscene/UnlitOverlay.shader
+index d5a94509..11693e9b 100644
+--- a/unity/com.driftsys.dashscene/Runtime/Resources/Dashscene/UnlitOverlay.shader
++++ b/unity/com.driftsys.dashscene/Runtime/Resources/Dashscene/UnlitOverlay.shader
+@@ -97,6 +97,11 @@ Shader "Dashscene/UnlitOverlay"
+             // `DashsceneInstance.hlsl` lets it win over DOTS_INSTANCING_ON
+             // when both are set, a combination compiled and never drawn.
+             #pragma multi_compile_local _ DASHSCENE_PROCEDURAL
++            // p1504 step 2 probe. MEDIUM is A0, CONST is K, LEAN is D, the rest are E's kinds.
++            #pragma multi_compile_local _ DS_P_MEDIUM DS_P_CONST
++            #pragma multi_compile_local _ DS_P_LEAN
++            #pragma multi_compile_local _ DS_K_SOLID DS_K_SQUARE DS_K_GRADIENT DS_K_LINEAR DS_K_STROKE
++            #pragma multi_compile_local _ DS_CLIP_ONE
+             #pragma vertex DsVertexStage
+             #pragma fragment DsFragmentStage
+ 
+@@ -110,6 +115,9 @@ Shader "Dashscene/UnlitOverlay"
+ 
+             float4 DsFragmentStage(DsVaryings input) : SV_Target
+             {
++#ifdef DS_P_CONST
++                return float4(1.0, 0.0, 1.0, 1.0);
++#endif
+                 float4 shaded = DsShade(input);
+                 // Straight alpha, not premultiplied: the blend state above is
+                 // `SrcAlpha OneMinusSrcAlpha`, and
+diff --git a/unity/com.driftsys.dashscene/Runtime/Shaders/DashsceneInstance.hlsl b/unity/com.driftsys.dashscene/Runtime/Shaders/DashsceneInstance.hlsl
+index 95a1f4eb..5f58084e 100644
+--- a/unity/com.driftsys.dashscene/Runtime/Shaders/DashsceneInstance.hlsl
++++ b/unity/com.driftsys.dashscene/Runtime/Shaders/DashsceneInstance.hlsl
+@@ -83,6 +83,24 @@
+ // `Dashscene/Text` whichever class the painter draws its NODES with.
+ #define DS_KIND_TEXT          3u
+ 
++// p1504 probe: the kind a keyed program draws. Without one, the instance says.
++#if defined(DASHSCENE_PROCEDURAL) && (defined(DS_K_SOLID) || defined(DS_K_SQUARE))
++#define DS_PROBE_KIND(p) DS_KIND_FILL_SOLID
++#elif defined(DASHSCENE_PROCEDURAL) && (defined(DS_K_GRADIENT) || defined(DS_K_LINEAR))
++#define DS_PROBE_KIND(p) DS_KIND_FILL_GRADIENT
++#elif defined(DASHSCENE_PROCEDURAL) && defined(DS_K_STROKE)
++#define DS_PROBE_KIND(p) DS_KIND_STROKE
++#elif defined(DASHSCENE_PROCEDURAL) && defined(DS_K_TEXT)
++#define DS_PROBE_KIND(p) DS_KIND_TEXT
++#else
++#define DS_PROBE_KIND(p) (p)
++#endif
++#if defined(DASHSCENE_PROCEDURAL) && defined(DS_P_LEAN)
++#define DS_LEAN 1
++#else
++#define DS_LEAN 0
++#endif
++
+ #define DS_GRADIENT_LINEAR  0u
+ #define DS_GRADIENT_RADIAL  1u
+ #define DS_GRADIENT_ANGULAR 2u
+@@ -156,7 +174,11 @@ StructuredBuffer<float4> _DsExtents;
+ // (Refs #1509). `just unity-editor` refuses any `mediump` value in the GLES
+ // fragment text of the two blended shaders. It cannot refuse one in the lit
+ // shaders, where URP's own lighting code has them.
++#ifdef DS_P_MEDIUM
++TEXTURE2D(_DsGradientStrip);
++#else
+ TEXTURE2D_FLOAT(_DsGradientStrip);
++#endif
+ SAMPLER(sampler_DsGradientStrip);
+ 
+ #ifdef DASHSCENE_CLASS_TEXT
+@@ -181,7 +203,11 @@ StructuredBuffer<float4> _DsGlyphs;
+ // colour. Bilinear, no mips. That is the painter's to set up, and
+ // `Runtime/Engine/AtlasTexture.cs` reads the format back rather than assuming
+ // it. At full precision for the reason `_DsGradientStrip` states.
++#ifdef DS_P_MEDIUM
++TEXTURE2D(_DsAtlas);
++#else
+ TEXTURE2D_FLOAT(_DsAtlas);
++#endif
+ SAMPLER(sampler_DsAtlas);
+ #endif
+ 
+@@ -203,6 +229,27 @@ struct DsAttributes
+ #endif
+ };
+ 
++#if DS_LEAN
++// p1504 probe, D. Lengths are in units of the anti-aliasing width.
++struct DsVaryings
++{
++    float4 positionCS : SV_POSITION;
++    // Node: (p - centre) / aa, then gradient_local(p). Glyph: atlas uv.
++    float4 lPos : TEXCOORD0;
++    nointerpolation float4 lBox : TEXCOORD1;   // half / aa, gradient kind, strip v
++    nointerpolation float4 lRad : TEXCOORD2;   // clamped radii / aa. Glyph: uv lo, hi
++    nointerpolation float4 lCol : TEXCOORD3;   // colour, alpha times opacity
++    nointerpolation float2 lExt : TEXCOORD4;   // stroke hi, lo. Glyph: px range
++    nointerpolation uint4  lPaint : TEXCOORD5;
++#if DS_HAS_CLIPS
++    float2 lPlaced : TEXCOORD6;                // CLIP_ONE: from the clip centre, / aa
++#ifdef DS_CLIP_ONE
++    nointerpolation float2 lClipHalf : TEXCOORD7;
++    nointerpolation float4 lClipRad  : TEXCOORD8;
++#endif
++#endif
++};
++#else
+ struct DsVaryings
+ {
+     float4 positionCS : SV_POSITION;
+@@ -241,6 +288,7 @@ struct DsVaryings
+     UNITY_VERTEX_INPUT_INSTANCE_ID
+ #endif
+ };
++#endif
+ 
+ // The material's own constant buffer.
+ //
+@@ -506,7 +554,7 @@ DsRows DsFixedRows(uint kind, uint row)
+     }
+     else
+ #endif
+-#if DS_HAS_STROKES
++#if DS_HAS_STROKES || defined(DS_K_STROKE)
+     if (kind == DS_KIND_STROKE)
+     {
+         // Colour first, then `(width, align, 0, 0)` — the order
+@@ -638,11 +686,136 @@ float3 DsMsdfSample(float4 rect, float4 quad, float2 half_texel, float2 p)
+ }
+ #endif
+ 
++#if DS_LEAN
++void DsLeanVertex(inout DsVaryings o, float2 local, float2 placed)
++{
++    float4 quad = _DsQuad;
++    float aa = _DsGlobals.x;
++    uint kind = DS_PROBE_KIND(_DsPaint.x);
++    uint row = _DsPaint.y;
++    DsRows rows = DsFixedRows(kind, row);
++    o.lPaint = _DsPaint;
++    o.lCol = float4(rows.row0.rgb, rows.row0.a * _DsShade.x);
++#ifdef DASHSCENE_CLASS_TEXT
++    if (kind == DS_KIND_TEXT)
++    {
++        float2 scale = rows.row1.xy;
++        float4 rect = float4(_DsCorners.xy * scale, _DsCorners.zw * scale);
++        float2 t = (local - quad.xy) / quad.zw;
++        o.lPos.xy = float2(rect.x + t.x * rect.z, rect.y + rect.w - t.y * rect.w);
++        float2 a = rect.xy + 0.5 * scale;
++        float2 b = rect.xy + rect.zw - 0.5 * scale;
++        o.lRad = float4(min(a, b), max(a, b));
++        o.lExt.x = rows.row1.z;
++        // A row nothing resolved draws nothing.
++        if (rows.row1.w == 0.0) { o.lCol.a = 0.0; }
++    }
++    else
++#endif
++    {
++        float2 halfSize = quad.zw * 0.5;
++        o.lPos.xy = (local - (quad.xy + halfSize)) / aa;
++        o.lBox.xy = halfSize / aa;
++        o.lRad = clamp_radii(halfSize, _DsCorners) / aa;
++        if (kind == DS_KIND_STROKE)
++        {
++            float width = rows.row1.x;
++            float centre = rows.row1.y < 0.5 ? -width * 0.5 : (rows.row1.y < 1.5 ? 0.0 : width * 0.5);
++            o.lExt = float2(centre + width * 0.5, centre - width * 0.5) / aa;
++        }
++        if (kind == DS_KIND_FILL_GRADIENT)
++        {
++            o.lPos.zw = gradient_local(local, quad.xy + rows.row0.xy * quad.zw,
++                quad.xy + rows.row0.zw * quad.zw, quad.xy + rows.row1.xy * quad.zw);
++            o.lBox.zw = float2(rows.row1.z, ((float)row + 0.5) / _DsGlobals.w);
++            o.lCol = float4(0.0, 0.0, 0.0, _DsShade.x);
++        }
++    }
++#if DS_HAS_CLIPS
++#ifdef DS_CLIP_ONE
++    float4 box = _DsClipBoxes[_DsPaint.z * DS_CLIP_WORDS];
++    float2 clipHalf = box.zw * 0.5;
++    o.lPlaced = (placed - (box.xy + clipHalf)) / aa;
++    o.lClipHalf = clipHalf / aa;
++    o.lClipRad = clamp_radii(clipHalf, _DsClipBoxes[_DsPaint.z * DS_CLIP_WORDS + 1u]) / aa;
++#else
++    o.lPlaced = placed;
++#endif
++#endif
++}
++
++// `rounded_box_sdf` after its radius clamp.
++float DsLeanBox(float2 p, float2 halfSize, float4 radii)
++{
++    float2 side = p.x < 0.0 ? radii.xw : radii.yz;
++    float r = p.y < 0.0 ? side.x : side.y;
++    float2 q = abs(p) - halfSize + r;
++    return min(max(q.x, q.y), 0.0) + length(max(q, 0.0)) - r;
++}
++
++float4 DsShadeLean(DsVaryings i)
++{
++    uint kind = DS_PROBE_KIND(i.lPaint.x);
++    float4 colour = i.lCol;
++    float shape;
++#ifdef DASHSCENE_CLASS_TEXT
++    if (kind == DS_KIND_TEXT)
++    {
++        float2 uv = clamp(i.lPos.xy, i.lRad.xy, i.lRad.zw);
++        shape = msdf_coverage(SAMPLE_TEXTURE2D_LOD(_DsAtlas, sampler_DsAtlas, uv, 0).rgb, i.lExt.x);
++    }
++    else
++#endif
++    {
++#ifdef DS_K_SQUARE
++        float d = DsLeanBox(i.lPos.xy, i.lBox.xy, float4(0.0, 0.0, 0.0, 0.0));
++#else
++        float d = DsLeanBox(i.lPos.xy, i.lBox.xy, i.lRad);
++#endif
++#if DS_HAS_STROKES || defined(DS_K_STROKE)
++        if (kind == DS_KIND_STROKE)
++        {
++            shape = saturate(saturate(0.5 - (d - i.lExt.x)) - saturate(0.5 - (d - i.lExt.y)));
++        }
++        else
++#endif
++        {
++            shape = saturate(0.5 - d);
++        }
++        if (kind == DS_KIND_FILL_GRADIENT)
++        {
++            float2 g = i.lPos.zw;
++            float t = saturate(g.x);
++#ifndef DS_K_LINEAR
++            uint shapeOf = (uint)i.lBox.z;
++            if (shapeOf == DS_GRADIENT_RADIAL) { t = saturate(length(g)); }
++            else if (shapeOf == DS_GRADIENT_DIAMOND) { t = saturate(abs(g.x) + abs(g.y)); }
++            else if (shapeOf == DS_GRADIENT_ANGULAR)
++            {
++                t = dot(g, g) <= 0.0 ? 0.0 : frac(atan2(g.y, g.x) / 6.2831855 + 1.0);
++            }
++#endif
++            colour = SAMPLE_TEXTURE2D_LOD(_DsGradientStrip, sampler_DsGradientStrip, float2(t, i.lBox.w), 0);
++            colour.a *= i.lCol.a;
++        }
++    }
++#if DS_HAS_CLIPS
++#ifdef DS_CLIP_ONE
++    shape *= saturate(0.5 - DsLeanBox(i.lPlaced, i.lClipHalf, i.lClipRad));
++#else
++    shape *= DsClipCoverage(i.lPaint.z, i.lPaint.w, i.lPlaced);
++#endif
++#endif
++    return float4(colour.rgb, colour.a * shape);
++}
++#endif
++
+ DsVaryings DsVertex(DsAttributes input)
+ {
+ #ifdef DASHSCENE_PROCEDURAL
+     DsLoad(input.instanceID);
+     DsVaryings output = (DsVaryings)0;
++#if !DS_LEAN
+     output.quad = _DsQuad;
+     output.corners = _DsCorners;
+     output.opacity = _DsShade.x;
+@@ -650,6 +823,7 @@ DsVaryings DsVertex(DsAttributes input)
+     DsRows rows = DsFixedRows(_DsPaint.x, _DsPaint.y);
+     output.row0 = rows.row0;
+     output.row1 = rows.row1;
++#endif
+ #else
+     UNITY_SETUP_INSTANCE_ID(input);
+     DsVaryings output = (DsVaryings)0;
+@@ -730,8 +904,12 @@ DsVaryings DsVertex(DsAttributes input)
+     float2 d = local - pivot;
+     float2 placed = pivot + float2(d.x * c - d.y * s, d.x * s + d.y * c);
+ 
++#if DS_LEAN
++    DsLeanVertex(output, local, placed);
++#else
+     output.local = local;
+     output.placed = placed;
++#endif
+     // URP's own transform rather than `mul(UNITY_MATRIX_VP, mul(UNITY_MATRIX_M,
+     // …))`: it resolves the DOTS instanced object-to-world where one is bound
+     // and the per-draw matrix where one is not, so the shader draws the same
+@@ -748,6 +926,7 @@ DsVaryings DsVertex(DsAttributes input)
+ // compiler then keeps that kind's reads alone, once per pixel. Where the kind is
+ // not known at the call, the compiled code can load a gradient's two rows and a
+ // solid's one, and select.
++#if !DS_LEAN
+ DsRows DsShadeRows(DsVaryings input, uint kind, uint row)
+ {
+ #ifdef DASHSCENE_PROCEDURAL
+@@ -759,6 +938,7 @@ DsRows DsShadeRows(DsVaryings input, uint kind, uint row)
+     return DsFixedRows(kind, row);
+ #endif
+ }
++#endif
+ 
+ // The shaded colour, premultiplication left to the class that includes this.
+ //
+@@ -767,6 +947,9 @@ DsRows DsShadeRows(DsVaryings input, uint kind, uint row)
+ // paint's own alpha.
+ float4 DsShade(DsVaryings input)
+ {
++#if DS_LEAN
++    return DsShadeLean(input);
++#else
+ #ifdef DASHSCENE_PROCEDURAL
+     // The names every expression below reads, restored from the interpolants.
+     // `_DsPivot` and the rest of `_DsShade` hold nothing in this stage.
+@@ -782,7 +965,7 @@ float4 DsShade(DsVaryings input)
+     uint4 paint = _DsPaint;
+     float aa = _DsGlobals.x;
+ 
+-    uint kind = paint.x;
++    uint kind = DS_PROBE_KIND(paint.x);
+     uint row = paint.y;
+ 
+     float4 colour;
+@@ -898,7 +1081,7 @@ float4 DsShade(DsVaryings input)
+     // **Both halves go together, and here they already are one branch**: this
+     // arm carries the stroke's colour AND its coverage. `DsFixedRows` gates the
+     // read of the stroke table with the same keyword.
+-#if DS_HAS_STROKES
++#if DS_HAS_STROKES || defined(DS_K_STROKE)
+     if (kind == DS_KIND_STROKE)
+     {
+         // The colour, then `(width, align, 0, 0)`.
+@@ -925,6 +1108,7 @@ float4 DsShade(DsVaryings input)
+ 
+     float cover = shape * DsClipCoverage(paint.z, paint.w, input.placed) * _DsShade.x;
+     return float4(colour.rgb, colour.a * cover);
++#endif
+ }
+ 
+ #endif // DASHSCENE_INSTANCE_INCLUDED
+diff --git a/unity/com.driftsys.dashscene/Samples~/Showcase/DashsceneCanvasBaseline.cs b/unity/com.driftsys.dashscene/Samples~/Showcase/DashsceneCanvasBaseline.cs
+index 624614b1..fc18e039 100644
+--- a/unity/com.driftsys.dashscene/Samples~/Showcase/DashsceneCanvasBaseline.cs
++++ b/unity/com.driftsys.dashscene/Samples~/Showcase/DashsceneCanvasBaseline.cs
+@@ -345,7 +345,26 @@ namespace Driftsys.Dashscene.Samples
+             Debug.Log($"[showcase] graphics: {SystemInfo.graphicsDeviceType}, "
+                       + $"{SystemInfo.graphicsDeviceName}");
+ 
+-            Show(0);
++            var probeArg = ArgumentAfter(args, "-probe") ?? "a";
++            _arm = Array.IndexOf(Arms, probeArg);
++            if (_arm < 0) { Fail($"-probe {probeArg} is not one of {string.Join(" ", Arms)}"); return; }
++            Debug.Log($"[probe] launch argument {probeArg}, document camera size {_documentSize} at {_documentCameraPosition}");
++            SetArm(_arm);
++        }
++
++        // p1504 probe: one key steps through every arm; N forward, B back.
++        private static readonly string[] Arms = { "a", "a0", "d", "e", "de", "xc", "xf", "k", "kx", "canvas", "none" };
++        private int _arm;
++        private void SetArm(int arm)
++        {
++            _arm = arm;
++            var name = Arms[arm];
++            _renderer = name == "canvas" ? Renderer.Canvas : name == "none" ? Renderer.None : Renderer.Painter;
++            BrgPainter.ProbeArm = _renderer == Renderer.Painter ? name : "a";
++            _gpuTime.Reset();
++            Debug.Log($"[showcase] renderer: {Name(_renderer)}");
++            Debug.Log($"[probe] arm: {name}");
++            Show(_index);
+         }
+ 
+         private void Update()
+@@ -355,6 +374,8 @@ namespace Driftsys.Dashscene.Samples
+                 return;
+             }
+ 
++            if (Input.GetKeyDown(KeyCode.N)) { SetArm((_arm + 1) % Arms.Length); }
++            else if (Input.GetKeyDown(KeyCode.B)) { SetArm((_arm + Arms.Length - 1) % Arms.Length); }
+             ReadInput();
+             AdvanceOnItsOwn();
+             PulseIfShowingAScene();
+@@ -364,7 +385,7 @@ namespace Driftsys.Dashscene.Samples
+             var gpu = _gpuTime.Push(_index, _entryLabel, Screen.width, Screen.height);
+             if (gpu != null)
+             {
+-                Debug.Log($"[showcase] gpu time — {gpu.Line()}");
++                Debug.Log($"[showcase] gpu time — {gpu.Line()} | arm {Arms[_arm]}, renderer {Name(_renderer)}, materials {(_painter == null ? "-" : _painter.ProbeReadback())}");
+             }
+ 
+             // **The floor reports a drawn entry, having drawn nothing.** The
+@@ -477,6 +498,14 @@ namespace Driftsys.Dashscene.Samples
+                     _reported = true;
+                     _drawnEntries.Add(_index);
+                     ReportDrew();
++                    if (_painter != null)
++                    {
++                        Debug.Log($"[probe] drawn {_entryLabel} arm {Arms[_arm]}: {_painter.ProbeReadback()}");
++                        if (Arms[_arm] == "a")
++                        {
++                            foreach (var line in _painter.ProbeCensus(Screen.width, Screen.height)) { Debug.Log($"[probe] census {_entryLabel}: {line}"); }
++                        }
++                    }
+                     AnnounceIfEveryEntryHasDrawn();
+                 }
+ 
+diff --git a/unity/demo/DemoBuild.cs b/unity/demo/DemoBuild.cs
+index 10577c18..cabc94ba 100644
+--- a/unity/demo/DemoBuild.cs
++++ b/unity/demo/DemoBuild.cs
+@@ -139,6 +139,31 @@ public static class DemoBuild
+     /// larger than that is off screen rather than mis-drawn.
+     private const float OrthographicSize = 400.0f;
+ 
++    // p1504: GLES text of the programs, from the front end Vulkan shares.
++    private static void ProbeDump()
++    {
++        System.IO.Directory.CreateDirectory("ProbeDump");
++        var programs = new (string File, string Name, string Words)[]
++        {
++            ("UnlitOverlay", "A", ""), ("UnlitOverlay", "A0", "DS_P_MEDIUM"), ("UnlitOverlay", "D", "DS_P_LEAN"),
++            ("UnlitOverlay", "E-solid", "DS_K_SOLID"), ("UnlitOverlay", "E-gradient", "DS_K_GRADIENT"), ("UnlitOverlay", "E-stroke", "DS_K_STROKE"),
++            ("UnlitOverlay", "DE-solid", "DS_P_LEAN DS_K_SOLID"), ("UnlitOverlay", "DE-gradient", "DS_P_LEAN DS_K_GRADIENT"), ("UnlitOverlay", "DE-stroke", "DS_P_LEAN DS_K_STROKE"),
++            ("UnlitOverlay", "XC-solid-clip1", "DS_P_LEAN DS_K_SOLID DS_CLIP_ONE"), ("UnlitOverlay", "XF-square", "DS_P_LEAN DS_K_SQUARE"), ("UnlitOverlay", "XF-linear", "DS_P_LEAN DS_K_LINEAR"),
++            ("Text", "A", ""), ("Text", "D", "DS_P_LEAN"), ("Text", "E", "DS_K_TEXT"), ("Text", "DE", "DS_P_LEAN DS_K_TEXT"), ("Text", "XC-clip1", "DS_P_LEAN DS_K_TEXT DS_CLIP_ONE"),
++        };
++        foreach (var p in programs)
++        {
++            foreach (var clips in new[] { "", "DS_HAS_CLIPS" })
++            {
++                var pass = ShaderUtil.GetShaderData(Resources.Load<Shader>("Dashscene/" + p.File)).GetSubshader(0).GetPass(0);
++                var words = ("DASHSCENE_PROCEDURAL " + p.Words + " " + clips).Split(new[] { ' ' }, System.StringSplitOptions.RemoveEmptyEntries);
++                var info = pass.CompileVariant(UnityEditor.Rendering.ShaderType.Vertex, words, UnityEditor.Rendering.ShaderCompilerPlatform.GLES3x, BuildTarget.Android);
++                System.IO.File.WriteAllBytes($"ProbeDump/{p.File}-{p.Name}{(clips == "" ? "" : "-clips")}.glsl", info.ShaderData ?? new byte[0]);
++                Debug.Log($"[demo-build] probe dump {p.File} {p.Name} {clips}: success {info.Success}, {info.ShaderData?.Length} bytes");
++            }
++        }
++    }
++
+     public static void Build()
+     {
+         var failures = new List<string>();
+@@ -460,6 +485,10 @@ public static class DemoBuild
+         // disarmed (`Runtime/Engine/DashsceneGpuTime.cs`). Read back as the
+         // setting above is, with the same limit.
+         PlayerSettings.enableFrameTimingStats = true;
++        // Scratch, #1504: a missing variant draws the error shader, not a near match.
++        PlayerSettings.strictShaderVariantMatching = true;
++        ProbeDump();
++        Debug.Log($"[demo-build] strict variant matching {PlayerSettings.strictShaderVariantMatching}");
+         if (!PlayerSettings.enableFrameTimingStats)
+         {
+             failures.Add(

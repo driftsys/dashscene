@@ -42,14 +42,14 @@ fn clamp_radii(half_size: vec2f, radii: vec4f) -> vec4f {
     return radii * min(f, 1.0);
 }
 
-// The signed distance from `p` to a rounded box centred on the origin, negative
-// inside. `half_size` is half the box's extent; `radii` is (top_left,
-// top_right, bottom_right, bottom_left), matching `dashpaint::CornerRadii`.
+// The per-pixel part of `rounded_box_sdf`: the distance for radii that
+// `clamp_radii` has already scaled.
 //
-// y is down, as it is everywhere in this project's document space, so "top" is
-// the negative-y side.
-fn rounded_box_sdf(p: vec2f, half_size: vec2f, radii_in: vec4f) -> f32 {
-    let radii = clamp_radii(half_size, radii_in);
+// `radii` must be `clamp_radii`'s result for the same `half_size`. Nothing here
+// checks that, and a radius larger than the box gives a wrong distance. The
+// radius of the corner is selected here and not by the caller, because the
+// quadrant `p` is in changes inside one quad.
+fn rounded_box_sdf_clamped(p: vec2f, half_size: vec2f, radii: vec4f) -> f32 {
     // The radius of the corner `p` is nearest to. Written as two selects on the
     // sign of each axis rather than as a swizzle chain, because the swizzle
     // form encodes the corner order implicitly and this file is the place that
@@ -66,6 +66,25 @@ fn rounded_box_sdf(p: vec2f, half_size: vec2f, radii_in: vec4f) -> f32 {
     return min(max(q.x, q.y), 0.0) + length(max(q, vec2f(0.0))) - r;
 }
 
+// The signed distance from `p` to a rounded box centred on the origin, negative
+// inside. `half_size` is half the box's extent; `radii_in` is (top_left,
+// top_right, bottom_right, bottom_left), matching `dashpaint::CornerRadii`.
+//
+// y is down, as it is everywhere in this project's document space, so "top" is
+// the negative-y side.
+fn rounded_box_sdf(p: vec2f, half_size: vec2f, radii_in: vec4f) -> f32 {
+    return rounded_box_sdf_clamped(p, half_size, clamp_radii(half_size, radii_in));
+}
+
+// The per-pixel part of `coverage`: the edge ramp for a distance already
+// divided by the ramp's width.
+//
+// It has no division and no branch, so a caller with a width of zero or less
+// must not call it with the quotient. `coverage` answers that case itself.
+fn coverage_ramp(scaled: f32) -> f32 {
+    return clamp(0.5 - scaled, 0.0, 1.0);
+}
+
 // Antialiased coverage for a signed distance, in [0, 1].
 //
 // `width` is the distance, in the same units as `d`, over which the edge
@@ -80,7 +99,7 @@ fn coverage(d: f32, width: f32) -> f32 {
     if width <= 0.0 {
         return select(0.0, 1.0, d <= 0.0);
     }
-    return clamp(0.5 - d / width, 0.0, 1.0);
+    return coverage_ramp(d / width);
 }
 
 // The median of three channels — the MSDF resolve.
@@ -133,40 +152,88 @@ fn gradient_local(p: vec2f, origin: vec2f, primary: vec2f, secondary: vec2f) -> 
     return vec2f(d.x * v.y - d.y * v.x, u.x * d.y - u.y * d.x) / det;
 }
 
+// Each parameterization below is two functions. `gradient_*_from_local` takes
+// `gradient_local`'s result and is the per-pixel part; `gradient_*_t` takes the
+// point and the three handles and is the composition of the two. The local
+// coordinate is affine in `p`, so a painter may compute it per corner and
+// interpolate it.
+
 // Linear: how far along the primary axis, in the handle frame.
+fn gradient_linear_from_local(local: vec2f) -> f32 {
+    return clamp(local.x, 0.0, 1.0);
+}
+
 fn gradient_linear_t(p: vec2f, origin: vec2f, primary: vec2f, secondary: vec2f) -> f32 {
-    return clamp(gradient_local(p, origin, primary, secondary).x, 0.0, 1.0);
+    return gradient_linear_from_local(gradient_local(p, origin, primary, secondary));
 }
 
 // Radial: the distance from the origin in the handle frame, so an
 // unequal-length or non-perpendicular frame gives an ellipse rather than a
 // circle.
+fn gradient_radial_from_local(local: vec2f) -> f32 {
+    return clamp(length(local), 0.0, 1.0);
+}
+
 fn gradient_radial_t(p: vec2f, origin: vec2f, primary: vec2f, secondary: vec2f) -> f32 {
-    return clamp(length(gradient_local(p, origin, primary, secondary)), 0.0, 1.0);
+    return gradient_radial_from_local(gradient_local(p, origin, primary, secondary));
 }
 
 // Angular (a conic sweep): the angle around the origin in the handle frame,
 // measured from the primary handle, normalized to [0, 1) clockwise in a y-down
 // space.
-fn gradient_angular_t(p: vec2f, origin: vec2f, primary: vec2f, secondary: vec2f) -> f32 {
-    let local = gradient_local(p, origin, primary, secondary);
+fn gradient_angular_from_local(local: vec2f) -> f32 {
     if dot(local, local) <= 0.0 {
         return 0.0;
     }
     let tau = 6.2831853071795865;
-    // `atan2` is (-pi, pi]; the `+ 1.0` lifts it positive before `fract`, which
-    // is floor-based in WGSL and truncation-based in Rust. The reference in
-    // `layer2_conformance.rs` relies on the two agreeing, which they do only
-    // while the argument is positive — so the lift is load-bearing on both
-    // sides, not decoration.
+    // `atan2` is (-pi, pi]; the `+ 1.0` makes the turn positive before `fract`.
+    // The Rust reference in `layer2_conformance.rs` needs that, because `fract`
+    // truncates there and gives a negative result for a negative turn. In WGSL
+    // `fract` subtracts the floor, so the addition changes the result for turns
+    // between about -3e-8 and 0, where the sum rounds to one and `fract` gives
+    // zero, and otherwise only in rounding. It is kept so that both sides
+    // evaluate one expression.
     return fract(atan2(local.y, local.x) / tau + 1.0);
+}
+
+// `gradient_angular_from_local` for a local coordinate that was interpolated.
+//
+// The angular ramp's last stop and its first are on two sides of one line, where
+// `y` changes sign at a positive `x`. A point on that line has a `y` of exactly
+// zero when the coordinate is computed for the point itself. An interpolated
+// `y` has a rounding error there and can take the wrong end of the ramp. So a
+// component nearer zero than its `tolerance` is taken as zero here.
+//
+// The two components are tested separately, so the effect is not limited to
+// that line. A `y` inside its tolerance at a negative `x` gives exactly 0.5. An
+// `x` inside its tolerance gives exactly 0.25 or 0.75, whatever `y` is. At the
+// origin both components are taken as zero, which gives the first stop. In
+// every case the result is the ramp's value at a point that is nearer than the
+// tolerance, along each axis, to the point that was asked for.
+//
+// `tolerance` is in the units of `local`, one value per component, because the
+// two axes of a handle frame have different lengths. Zero changes nothing. The
+// caller chooses it: this function does not know the size of a pixel.
+//
+// `gradient_angular_t` does not call this, because it computes its coordinate
+// for the point itself.
+fn gradient_angular_snapped_from_local(local: vec2f, tolerance: vec2f) -> f32 {
+    return gradient_angular_from_local(local * step(tolerance, abs(local)));
+}
+
+fn gradient_angular_t(p: vec2f, origin: vec2f, primary: vec2f, secondary: vec2f) -> f32 {
+    return gradient_angular_from_local(gradient_local(p, origin, primary, secondary));
 }
 
 // Diamond: the L1 distance in the handle frame, which is what makes the
 // iso-lines diamonds rather than ellipses.
+fn gradient_diamond_from_local(local: vec2f) -> f32 {
+    let folded = abs(local);
+    return clamp(folded.x + folded.y, 0.0, 1.0);
+}
+
 fn gradient_diamond_t(p: vec2f, origin: vec2f, primary: vec2f, secondary: vec2f) -> f32 {
-    let local = abs(gradient_local(p, origin, primary, secondary));
-    return clamp(local.x + local.y, 0.0, 1.0);
+    return gradient_diamond_from_local(gradient_local(p, origin, primary, secondary));
 }
 
 // The most stops one gradient carries — `dashpaint::MAX_GRADIENT_STOPS`.
@@ -254,20 +321,15 @@ fn gradient_ramp(
     return colour;
 }
 
-// Coverage of a stroke of width `width` centred on the outline `d` describes.
+// The per-corner part of `stroke_coverage`: the band a stroke of width `width`
+// covers, as the signed distances of its two limits, (`lo`, `hi`).
 //
 // `align` shifts the band: 0 = Inside, 1 = Center, 2 = Outside, matching
 // `dashpaint::StrokeAlign`. An Inside stroke sits entirely within the shape, an
 // Outside stroke entirely without, and a Center stroke straddles it — the same
 // geometry `dashscene-skia`'s `stroke_outset` derives its shadow silhouette
 // from.
-fn stroke_coverage(d: f32, width: f32, align: f32, aa: f32) -> f32 {
-    // No zero-width guard. There was one, and the band form below made it dead:
-    // a zero width puts both edges at the same place, so the two ramps are
-    // identical and their difference is zero for every `d`. Mutation testing is
-    // what showed it — deleting the guard changed no result — and an
-    // unreachable branch that reads as load-bearing is worse than none.
-    //
+fn stroke_band(width: f32, align: f32) -> vec2f {
     // The band's centre line, as a signed distance from the outline.
     var centre = 0.0;
     if align < 0.5 {
@@ -277,18 +339,45 @@ fn stroke_coverage(d: f32, width: f32, align: f32, aa: f32) -> f32 {
     } else {
         centre = width * 0.5;         // Outside
     }
-    // The band's two edges, and the coverage between them as the difference of
-    // their ramps.
-    //
-    // Not `coverage(abs(d - centre) - width/2, aa)`: that is one ramp of a
-    // folded distance, and it saturates as soon as the fold passes the ramp's
-    // centre, so a stroke narrower than the antialiasing width paints far too
-    // opaque. Measured: a 0.25-unit stroke at `aa = 1` reported 0.625 coverage
-    // where 0.25 is correct. The difference of the two edge ramps is exact for
-    // a linear ramp and identical to the old form for `width >= aa`.
-    let lo = centre - width * 0.5;
-    let hi = centre + width * 0.5;
-    return clamp(coverage(d - hi, aa) - coverage(d - lo, aa), 0.0, 1.0);
+    return vec2f(centre - width * 0.5, centre + width * 0.5);
+}
+
+// The coverage between a stroke band's two limits, as the difference of their
+// ramps: the per-pixel part, for a painter that computes `stroke_band` per
+// corner.
+//
+// `stroke_coverage` does not call this. The two give the same coverage for an
+// edge width above zero, which
+// `the_per_pixel_stroke_part_agrees_with_stroke_coverage` in
+// `layer2_conformance.rs` checks.
+//
+// `past_hi` and `past_lo` are the sample's distances past `stroke_band`'s `hi`
+// and `lo`, each already divided by the edge width, so there is no division
+// here and an edge width of zero or less is the caller's case.
+//
+// Not one ramp of `abs(d - centre) - width/2`: that is a folded distance, and
+// it saturates as soon as the fold passes the ramp's centre, so a stroke
+// narrower than the antialiasing width paints far too opaque. Measured: a
+// 0.25-unit stroke at `aa = 1` reported 0.625 coverage where 0.25 is correct.
+// The difference of the two edge ramps is exact for a linear ramp and identical
+// to the old form for `width >= aa`.
+fn stroke_band_coverage(past_hi: f32, past_lo: f32) -> f32 {
+    return clamp(coverage_ramp(past_hi) - coverage_ramp(past_lo), 0.0, 1.0);
+}
+
+// Coverage of a stroke of width `width` on the outline `d` describes, with
+// `align` as `stroke_band` reads it and `aa` the width of its two edge ramps.
+fn stroke_coverage(d: f32, width: f32, align: f32, aa: f32) -> f32 {
+    // No guard for a stroke width of zero. There was one, and the band form
+    // made it dead: a zero width puts both limits at the same place, so the two
+    // ramps are identical and their difference is zero for every `d`. Mutation
+    // testing is what showed it — deleting the guard changed no result — and an
+    // unreachable branch that reads as load-bearing is worse than none.
+    let band = stroke_band(width, align);
+    // Not a call to `stroke_band_coverage`. `coverage` answers an edge width of
+    // zero or less, and a second branch for it here made the compiled Unity
+    // shaders evaluate the difference twice.
+    return clamp(coverage(d - band.y, aa) - coverage(d - band.x, aa), 0.0, 1.0);
 }
 
 // ---------------------------------------------------------------------------

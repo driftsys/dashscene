@@ -1,0 +1,264 @@
+         1704216331.458 20666 20683 W Unity   : [showcase] thread cost counters this player cannot record: Render Thread, Canvas.SendWillRenderCanvases, Canvas.BuildBatch, GC Allocated In Frame
+         1704216331.544 20666 20683 I Unity   : [showcase] entries: 7 (3 scene(s), 4 document(s))
+         1704216331.545 20666 20683 I Unity   : [showcase] drawable: 2340x1080 px, document framing 400
+         1704216331.546 20666 20683 I Unity   : [showcase] graphics: Vulkan, Adreno (TM) 620, Vulkan 1.1.0 [512.490.0 (0x801ea000)]
+         1704216331.577 20666 20683 W Unity   : [showcase] thread cost counters this player cannot record: Render Thread, Canvas.SendWillRenderCanvases, Canvas.BuildBatch, GC Allocated In Frame
+         1704216331.578 20666 20683 I Unity   : [showcase] pulse: off
+         1704216331.579 20666 20683 I Unity   : [showcase] entries: 7 (3 scene(s), 4 document(s))
+         1704216331.579 20666 20683 I Unity   : [showcase] renderer: painter
+         1704216331.579 20666 20683 I Unity   : [showcase] graphics: Vulkan, Adreno (TM) 620
+         1704216331.580 20666 20683 I Unity   : [showcase] renderer: none
+         1704216331.595 20666 20683 I Unity   : [showcase] drew scene surfaces: the empty floor
+         1704216335.659 20666 20683 I Unity   : [showcase] gpu time — scene surfaces at 2340x1080 over 236 frames — gpu mean 0.87 p50 0.68 p95 2.57 max 3.60 ms, unread 4 | arm none, renderer none, materials -
+         1704216339.655 20666 20683 I Unity   : [showcase] gpu time — scene surfaces at 2340x1080 over 238 frames — gpu mean 0.69 p50 0.69 p95 0.72 max 0.75 ms, unread 2 | arm none, renderer none, materials -
+         1704216343.653 20666 20683 I Unity   : [showcase] gpu time — scene surfaces at 2340x1080 over 239 frames — gpu mean 0.69 p50 0.69 p95 0.71 max 0.79 ms, unread 1 | arm none, renderer none, materials -
+         1704216347.653 20666 20683 I Unity   : [showcase] gpu time — scene surfaces at 2340x1080 over 239 frames — gpu mean 0.69 p50 0.69 p95 0.72 max 0.78 ms, unread 1 | arm none, renderer none, materials -
+         1704216351.649 20666 20683 I Unity   : [showcase] gpu time — scene surfaces at 2340x1080 over 240 frames — gpu mean 0.69 p50 0.69 p95 0.71 max 0.78 ms, unread 0 | arm none, renderer none, materials -
+         1704216355.646 20666 20683 I Unity   : [showcase] gpu time — scene surfaces at 2340x1080 over 240 frames — gpu mean 0.69 p50 0.70 p95 0.72 max 0.80 ms, unread 0 | arm none, renderer none, materials -
+         1704216355.978 20666 20683 I Unity   : [showcase] renderer: canvas
+         1704216356.207 20666 20683 I Unity   : [showcase] drew scene surfaces: 33 element(s) through the canvas, 12 sprite(s), 0 isolated, 0 run(s) without text, refused shadows: not drawn — this painter emits no shadow instance. backdrop blurs: not drawn, and not fixable by adding a pass — a backdrop reads what the painter itself composited, and this painter's target also holds the engine's scene. image fills: not drawn — no texture is uploaded from the payload. baked vector nodes: not drawn — their outline is a coverage field rather than the parametric rounded box shaded here. render-target groups: not composited — a translucent group's overlapping children are drawn twice. 9 rect(s) affected, first at index 2. The document asked for these and this painter did not draw them.
+         1704216360.283 20666 20683 I Unity   : [showcase] gpu time — scene surfaces at 2340x1080 over 239 frames — gpu mean 77183029497.42 p50 2.19 p95 2.22 max 18446744049366.20 ms, unread 1 | arm canvas, renderer canvas, materials -
+         1704216364.280 20666 20683 I Unity   : [showcase] gpu time — scene surfaces at 2340x1080 over 240 frames — gpu mean 2.19 p50 2.19 p95 2.22 max 2.29 ms, unread 0 | arm canvas, renderer canvas, materials -
+         1704216368.278 20666 20683 I Unity   : [showcase] gpu time — scene surfaces at 2340x1080 over 240 frames — gpu mean 2.19 p50 2.19 p95 2.22 max 2.29 ms, unread 0 | arm canvas, renderer canvas, materials -
+         1704216372.275 20666 20683 I Unity   : [showcase] gpu time — scene surfaces at 2340x1080 over 240 frames — gpu mean 2.20 p50 2.20 p95 2.23 max 2.33 ms, unread 0 | arm canvas, renderer canvas, materials -
+         1704216376.273 20666 20683 I Unity   : [showcase] gpu time — scene surfaces at 2340x1080 over 240 frames — gpu mean 2.19 p50 2.19 p95 2.23 max 2.32 ms, unread 0 | arm canvas, renderer canvas, materials -
+         1704216376.354 20666 20683 I Unity   : [showcase] renderer: painter
+         1704216376.373 20666 20683 W Unity   : [dashscene] shadows: not drawn — this painter emits no shadow instance.
+         1704216376.373 20666 20683 W Unity   : [dashscene] backdrop blurs: not drawn, and not fixable by adding a pass — a backdrop reads what the painter itself composited, and this painter's target also holds the engine's scene.
+         1704216376.373 20666 20683 W Unity   : [dashscene] image fills: not drawn — no texture is uploaded from the payload.
+         1704216376.373 20666 20683 W Unity   : [dashscene] baked vector nodes: not drawn — their outline is a coverage field rather than the parametric rounded box shaded here.
+         1704216376.373 20666 20683 W Unity   : [dashscene] render-target groups: not composited — a translucent group's overlapping children are drawn twice.
+         1704216376.374 20666 20683 W Unity   : [dashscene] 9 rect(s) affected, first at index 2. The document asked for these and this painter did not draw them.
+         1704216376.376 20666 20683 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216376.376 20666 20683 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216376.376 20666 20683 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216376.377 20666 20683 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216376.377 20666 20683 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216376.378 20666 20683 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216376.378 20666 20683 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216376.379 20666 20683 I Unity   : [showcase] drew scene surfaces: 88 instance(s), rung RawBuffer, refused shadows: not drawn — this painter emits no shadow instance. backdrop blurs: not drawn, and not fixable by adding a pass — a backdrop reads what the painter itself composited, and this painter's target also holds the engine's scene. image fills: not drawn — no texture is uploaded from the payload. baked vector nodes: not drawn — their outline is a coverage field rather than the parametric rounded box shaded here. render-target groups: not composited — a translucent group's overlapping children are drawn twice. 9 rect(s) affected, first at index 2. The document asked for these and this painter did not draw them.
+         1704216377.638 20666 20683 I Unity   : [showcase] renderer: painter
+         1704216377.672 20666 20683 W Unity   : [dashscene] shadows: not drawn — this painter emits no shadow instance.
+         1704216377.672 20666 20683 W Unity   : [dashscene] backdrop blurs: not drawn, and not fixable by adding a pass — a backdrop reads what the painter itself composited, and this painter's target also holds the engine's scene.
+         1704216377.672 20666 20683 W Unity   : [dashscene] image fills: not drawn — no texture is uploaded from the payload.
+         1704216377.672 20666 20683 W Unity   : [dashscene] baked vector nodes: not drawn — their outline is a coverage field rather than the parametric rounded box shaded here.
+         1704216377.673 20666 20683 W Unity   : [dashscene] render-target groups: not composited — a translucent group's overlapping children are drawn twice.
+         1704216377.673 20666 20683 W Unity   : [dashscene] 9 rect(s) affected, first at index 2. The document asked for these and this painter did not draw them.
+         1704216377.673 20666 20683 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216377.674 20666 20683 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216377.674 20666 20683 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216377.675 20666 20683 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216377.675 20666 20683 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216377.675 20666 20683 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216377.676 20666 20683 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216377.676 20666 20683 I Unity   : [showcase] drew scene surfaces: 88 instance(s), rung RawBuffer, refused shadows: not drawn — this painter emits no shadow instance. backdrop blurs: not drawn, and not fixable by adding a pass — a backdrop reads what the painter itself composited, and this painter's target also holds the engine's scene. image fills: not drawn — no texture is uploaded from the payload. baked vector nodes: not drawn — their outline is a coverage field rather than the parametric rounded box shaded here. render-target groups: not composited — a translucent group's overlapping children are drawn twice. 9 rect(s) affected, first at index 2. The document asked for these and this painter did not draw them.
+         1704216378.897 20666 20683 I Unity   : [showcase] renderer: painter
+         1704216378.916 20666 20683 W Unity   : [dashscene] shadows: not drawn — this painter emits no shadow instance.
+         1704216378.917 20666 20683 W Unity   : [dashscene] backdrop blurs: not drawn, and not fixable by adding a pass — a backdrop reads what the painter itself composited, and this painter's target also holds the engine's scene.
+         1704216378.917 20666 20683 W Unity   : [dashscene] image fills: not drawn — no texture is uploaded from the payload.
+         1704216378.917 20666 20683 W Unity   : [dashscene] baked vector nodes: not drawn — their outline is a coverage field rather than the parametric rounded box shaded here.
+         1704216378.917 20666 20683 W Unity   : [dashscene] render-target groups: not composited — a translucent group's overlapping children are drawn twice.
+         1704216378.917 20666 20683 W Unity   : [dashscene] 9 rect(s) affected, first at index 2. The document asked for these and this painter did not draw them.
+         1704216378.917 20666 20683 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216378.918 20666 20683 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216378.918 20666 20683 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216378.919 20666 20683 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216378.919 20666 20683 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216378.919 20666 20683 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216378.919 20666 20683 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216378.920 20666 20683 I Unity   : [showcase] drew scene surfaces: 88 instance(s), rung RawBuffer, refused shadows: not drawn — this painter emits no shadow instance. backdrop blurs: not drawn, and not fixable by adding a pass — a backdrop reads what the painter itself composited, and this painter's target also holds the engine's scene. image fills: not drawn — no texture is uploaded from the payload. baked vector nodes: not drawn — their outline is a coverage field rather than the parametric rounded box shaded here. render-target groups: not composited — a translucent group's overlapping children are drawn twice. 9 rect(s) affected, first at index 2. The document asked for these and this painter did not draw them.
+         1704216380.169 20666 20683 I Unity   : [showcase] renderer: painter
+         1704216380.204 20666 20683 W Unity   : [dashscene] shadows: not drawn — this painter emits no shadow instance.
+         1704216380.204 20666 20683 W Unity   : [dashscene] backdrop blurs: not drawn, and not fixable by adding a pass — a backdrop reads what the painter itself composited, and this painter's target also holds the engine's scene.
+         1704216380.204 20666 20683 W Unity   : [dashscene] image fills: not drawn — no texture is uploaded from the payload.
+         1704216380.204 20666 20683 W Unity   : [dashscene] baked vector nodes: not drawn — their outline is a coverage field rather than the parametric rounded box shaded here.
+         1704216380.205 20666 20683 W Unity   : [dashscene] render-target groups: not composited — a translucent group's overlapping children are drawn twice.
+         1704216380.205 20666 20683 W Unity   : [dashscene] 9 rect(s) affected, first at index 2. The document asked for these and this painter did not draw them.
+         1704216380.205 20666 20683 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216380.205 20666 20683 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216380.206 20666 20683 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216380.206 20666 20683 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216380.206 20666 20683 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216380.207 20666 20683 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216380.207 20666 20683 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216380.208 20666 20683 I Unity   : [showcase] drew scene surfaces: 88 instance(s), rung RawBuffer, refused shadows: not drawn — this painter emits no shadow instance. backdrop blurs: not drawn, and not fixable by adding a pass — a backdrop reads what the painter itself composited, and this painter's target also holds the engine's scene. image fills: not drawn — no texture is uploaded from the payload. baked vector nodes: not drawn — their outline is a coverage field rather than the parametric rounded box shaded here. render-target groups: not composited — a translucent group's overlapping children are drawn twice. 9 rect(s) affected, first at index 2. The document asked for these and this painter did not draw them.
+         1704216381.252 20666 20683 I Unity   : [showcase] renderer: painter
+         1704216381.285 20666 20683 W Unity   : [dashscene] shadows: not drawn — this painter emits no shadow instance.
+         1704216381.286 20666 20683 W Unity   : [dashscene] backdrop blurs: not drawn, and not fixable by adding a pass — a backdrop reads what the painter itself composited, and this painter's target also holds the engine's scene.
+         1704216381.286 20666 20683 W Unity   : [dashscene] image fills: not drawn — no texture is uploaded from the payload.
+         1704216381.286 20666 20683 W Unity   : [dashscene] baked vector nodes: not drawn — their outline is a coverage field rather than the parametric rounded box shaded here.
+         1704216381.286 20666 20683 W Unity   : [dashscene] render-target groups: not composited — a translucent group's overlapping children are drawn twice.
+         1704216381.286 20666 20683 W Unity   : [dashscene] 9 rect(s) affected, first at index 2. The document asked for these and this painter did not draw them.
+         1704216381.287 20666 20683 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216381.287 20666 20683 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216381.287 20666 20683 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216381.288 20666 20683 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216381.288 20666 20683 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216381.289 20666 20683 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216381.289 20666 20683 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216381.290 20666 20683 I Unity   : [showcase] drew scene surfaces: 88 instance(s), rung RawBuffer, refused shadows: not drawn — this painter emits no shadow instance. backdrop blurs: not drawn, and not fixable by adding a pass — a backdrop reads what the painter itself composited, and this painter's target also holds the engine's scene. image fills: not drawn — no texture is uploaded from the payload. baked vector nodes: not drawn — their outline is a coverage field rather than the parametric rounded box shaded here. render-target groups: not composited — a translucent group's overlapping children are drawn twice. 9 rect(s) affected, first at index 2. The document asked for these and this painter did not draw them.
+         1704216382.518 20666 20683 I Unity   : [showcase] renderer: painter
+         1704216382.553 20666 20683 W Unity   : [dashscene] shadows: not drawn — this painter emits no shadow instance.
+         1704216382.553 20666 20683 W Unity   : [dashscene] backdrop blurs: not drawn, and not fixable by adding a pass — a backdrop reads what the painter itself composited, and this painter's target also holds the engine's scene.
+         1704216382.554 20666 20683 W Unity   : [dashscene] image fills: not drawn — no texture is uploaded from the payload.
+         1704216382.554 20666 20683 W Unity   : [dashscene] baked vector nodes: not drawn — their outline is a coverage field rather than the parametric rounded box shaded here.
+         1704216382.554 20666 20683 W Unity   : [dashscene] render-target groups: not composited — a translucent group's overlapping children are drawn twice.
+         1704216382.554 20666 20683 W Unity   : [dashscene] 9 rect(s) affected, first at index 2. The document asked for these and this painter did not draw them.
+         1704216382.555 20666 20683 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216382.555 20666 20683 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216382.555 20666 20683 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216382.556 20666 20683 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216382.556 20666 20683 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216382.557 20666 20683 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216382.557 20666 20683 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216382.558 20666 20683 I Unity   : [showcase] drew scene surfaces: 88 instance(s), rung RawBuffer, refused shadows: not drawn — this painter emits no shadow instance. backdrop blurs: not drawn, and not fixable by adding a pass — a backdrop reads what the painter itself composited, and this painter's target also holds the engine's scene. image fills: not drawn — no texture is uploaded from the payload. baked vector nodes: not drawn — their outline is a coverage field rather than the parametric rounded box shaded here. render-target groups: not composited — a translucent group's overlapping children are drawn twice. 9 rect(s) affected, first at index 2. The document asked for these and this painter did not draw them.
+         1704216386.568 20666 20683 I Unity   : [showcase] gpu time — scene surfaces at 2340x1080 over 240 frames — gpu mean 3.32 p50 3.34 p95 3.37 max 3.40 ms, unread 0 | arm xc2, renderer painter, materials 18:KIND+LEAN:GRADIENT+LOOP+NOCLIP+SOLID+STROKE+TEXT
+         1704216390.567 20666 20683 I Unity   : [showcase] gpu time — scene surfaces at 2340x1080 over 240 frames — gpu mean 3.35 p50 3.35 p95 3.38 max 3.51 ms, unread 0 | arm xc2, renderer painter, materials 18:KIND+LEAN:GRADIENT+LOOP+NOCLIP+SOLID+STROKE+TEXT
+         1704216394.563 20666 20683 I Unity   : [showcase] gpu time — scene surfaces at 2340x1080 over 240 frames — gpu mean 3.35 p50 3.35 p95 3.39 max 3.50 ms, unread 0 | arm xc2, renderer painter, materials 18:KIND+LEAN:GRADIENT+LOOP+NOCLIP+SOLID+STROKE+TEXT
+         1704216398.562 20666 20683 I Unity   : [showcase] gpu time — scene surfaces at 2340x1080 over 240 frames — gpu mean 3.35 p50 3.35 p95 3.38 max 3.52 ms, unread 0 | arm xc2, renderer painter, materials 18:KIND+LEAN:GRADIENT+LOOP+NOCLIP+SOLID+STROKE+TEXT
+         1704216402.559 20666 20683 I Unity   : [showcase] gpu time — scene surfaces at 2340x1080 over 240 frames — gpu mean 3.35 p50 3.35 p95 3.37 max 3.49 ms, unread 0 | arm xc2, renderer painter, materials 18:KIND+LEAN:GRADIENT+LOOP+NOCLIP+SOLID+STROKE+TEXT
+         1704216402.823 20666 20683 I Unity   : [showcase] renderer: painter
+         1704216402.854 20666 20683 W Unity   : [dashscene] shadows: not drawn — this painter emits no shadow instance.
+         1704216402.854 20666 20683 W Unity   : [dashscene] backdrop blurs: not drawn, and not fixable by adding a pass — a backdrop reads what the painter itself composited, and this painter's target also holds the engine's scene.
+         1704216402.854 20666 20683 W Unity   : [dashscene] image fills: not drawn — no texture is uploaded from the payload.
+         1704216402.854 20666 20683 W Unity   : [dashscene] baked vector nodes: not drawn — their outline is a coverage field rather than the parametric rounded box shaded here.
+         1704216402.854 20666 20683 W Unity   : [dashscene] render-target groups: not composited — a translucent group's overlapping children are drawn twice.
+         1704216402.855 20666 20683 W Unity   : [dashscene] 9 rect(s) affected, first at index 2. The document asked for these and this painter did not draw them.
+         1704216402.855 20666 20683 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216402.855 20666 20683 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216402.856 20666 20683 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216402.856 20666 20683 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216402.857 20666 20683 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216402.857 20666 20683 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216402.857 20666 20683 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216402.858 20666 20683 I Unity   : [showcase] drew scene surfaces: 88 instance(s), rung RawBuffer, refused shadows: not drawn — this painter emits no shadow instance. backdrop blurs: not drawn, and not fixable by adding a pass — a backdrop reads what the painter itself composited, and this painter's target also holds the engine's scene. image fills: not drawn — no texture is uploaded from the payload. baked vector nodes: not drawn — their outline is a coverage field rather than the parametric rounded box shaded here. render-target groups: not composited — a translucent group's overlapping children are drawn twice. 9 rect(s) affected, first at index 2. The document asked for these and this painter did not draw them.
+         1704216406.817 20666 20683 I Unity   : [showcase] gpu time — scene surfaces at 2340x1080 over 231 frames — gpu mean 3.14 p50 3.13 p95 3.17 max 3.39 ms, unread 9 | arm xc, renderer painter, materials 18:KIND+LEAN:CLIP1+GRADIENT+NOCLIP+SOLID+STROKE+TEXT
+         1704216410.816 20666 20683 I Unity   : [showcase] gpu time — scene surfaces at 2340x1080 over 215 frames — gpu mean 3.14 p50 3.14 p95 3.17 max 3.23 ms, unread 25 | arm xc, renderer painter, materials 18:KIND+LEAN:CLIP1+GRADIENT+NOCLIP+SOLID+STROKE+TEXT
+         1704216414.813 20666 20683 I Unity   : [showcase] gpu time — scene surfaces at 2340x1080 over 224 frames — gpu mean 3.14 p50 3.15 p95 3.18 max 3.22 ms, unread 16 | arm xc, renderer painter, materials 18:KIND+LEAN:CLIP1+GRADIENT+NOCLIP+SOLID+STROKE+TEXT
+         1704216418.812 20666 20683 I Unity   : [showcase] gpu time — scene surfaces at 2340x1080 over 208 frames — gpu mean 3.14 p50 3.15 p95 3.17 max 3.27 ms, unread 32 | arm xc, renderer painter, materials 18:KIND+LEAN:CLIP1+GRADIENT+NOCLIP+SOLID+STROKE+TEXT
+         1704216422.810 20666 20683 I Unity   : [showcase] gpu time — scene surfaces at 2340x1080 over 220 frames — gpu mean 3.14 p50 3.14 p95 3.17 max 3.29 ms, unread 20 | arm xc, renderer painter, materials 18:KIND+LEAN:CLIP1+GRADIENT+NOCLIP+SOLID+STROKE+TEXT
+         1704216422.925 20666 20683 I Unity   : [showcase] renderer: painter
+         1704216422.942 20666 20683 W Unity   : [dashscene] shadows: not drawn — this painter emits no shadow instance.
+         1704216422.942 20666 20683 W Unity   : [dashscene] backdrop blurs: not drawn, and not fixable by adding a pass — a backdrop reads what the painter itself composited, and this painter's target also holds the engine's scene.
+         1704216422.942 20666 20683 W Unity   : [dashscene] image fills: not drawn — no texture is uploaded from the payload.
+         1704216422.942 20666 20683 W Unity   : [dashscene] baked vector nodes: not drawn — their outline is a coverage field rather than the parametric rounded box shaded here.
+         1704216422.943 20666 20683 W Unity   : [dashscene] render-target groups: not composited — a translucent group's overlapping children are drawn twice.
+         1704216422.943 20666 20683 W Unity   : [dashscene] 9 rect(s) affected, first at index 2. The document asked for these and this painter did not draw them.
+         1704216422.943 20666 20683 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216422.943 20666 20683 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216422.943 20666 20683 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216422.944 20666 20683 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216422.944 20666 20683 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216422.944 20666 20683 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216422.945 20666 20683 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216422.946 20666 20683 I Unity   : [showcase] drew scene surfaces: 88 instance(s), rung RawBuffer, refused shadows: not drawn — this painter emits no shadow instance. backdrop blurs: not drawn, and not fixable by adding a pass — a backdrop reads what the painter itself composited, and this painter's target also holds the engine's scene. image fills: not drawn — no texture is uploaded from the payload. baked vector nodes: not drawn — their outline is a coverage field rather than the parametric rounded box shaded here. render-target groups: not composited — a translucent group's overlapping children are drawn twice. 9 rect(s) affected, first at index 2. The document asked for these and this painter did not draw them.
+         1704216427.098 20666 20683 I Unity   : [showcase] gpu time — scene surfaces at 2340x1080 over 239 frames — gpu mean 4.87 p50 4.86 p95 4.90 max 8.44 ms, unread 1 | arm ec, renderer painter, materials 18:KIND:CLIP1+GRADIENT+NOCLIP+SOLID+STROKE+TEXT
+         1704216431.096 20666 20683 I Unity   : [showcase] gpu time — scene surfaces at 2340x1080 over 240 frames — gpu mean 4.73 p50 4.70 p95 4.88 max 4.95 ms, unread 0 | arm ec, renderer painter, materials 18:KIND:CLIP1+GRADIENT+NOCLIP+SOLID+STROKE+TEXT
+         1704216435.094 20666 20683 I Unity   : [showcase] gpu time — scene surfaces at 2340x1080 over 240 frames — gpu mean 4.86 p50 4.87 p95 4.89 max 5.03 ms, unread 0 | arm ec, renderer painter, materials 18:KIND:CLIP1+GRADIENT+NOCLIP+SOLID+STROKE+TEXT
+         1704216439.091 20666 20683 I Unity   : [showcase] gpu time — scene surfaces at 2340x1080 over 240 frames — gpu mean 4.86 p50 4.87 p95 4.90 max 4.97 ms, unread 0 | arm ec, renderer painter, materials 18:KIND:CLIP1+GRADIENT+NOCLIP+SOLID+STROKE+TEXT
+         1704216443.090 20666 20683 I Unity   : [showcase] gpu time — scene surfaces at 2340x1080 over 240 frames — gpu mean 4.86 p50 4.87 p95 4.89 max 4.92 ms, unread 0 | arm ec, renderer painter, materials 18:KIND:CLIP1+GRADIENT+NOCLIP+SOLID+STROKE+TEXT
+         1704216443.237 20666 20683 I Unity   : [showcase] renderer: painter
+         1704216443.273 20666 20683 W Unity   : [dashscene] shadows: not drawn — this painter emits no shadow instance.
+         1704216443.274 20666 20683 W Unity   : [dashscene] backdrop blurs: not drawn, and not fixable by adding a pass — a backdrop reads what the painter itself composited, and this painter's target also holds the engine's scene.
+         1704216443.274 20666 20683 W Unity   : [dashscene] image fills: not drawn — no texture is uploaded from the payload.
+         1704216443.274 20666 20683 W Unity   : [dashscene] baked vector nodes: not drawn — their outline is a coverage field rather than the parametric rounded box shaded here.
+         1704216443.274 20666 20683 W Unity   : [dashscene] render-target groups: not composited — a translucent group's overlapping children are drawn twice.
+         1704216443.274 20666 20683 W Unity   : [dashscene] 9 rect(s) affected, first at index 2. The document asked for these and this painter did not draw them.
+         1704216443.275 20666 20683 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216443.275 20666 20683 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216443.275 20666 20683 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216443.276 20666 20683 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216443.276 20666 20683 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216443.276 20666 20683 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216443.277 20666 20683 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216443.277 20666 20683 I Unity   : [showcase] drew scene surfaces: 88 instance(s), rung RawBuffer, refused shadows: not drawn — this painter emits no shadow instance. backdrop blurs: not drawn, and not fixable by adding a pass — a backdrop reads what the painter itself composited, and this painter's target also holds the engine's scene. image fills: not drawn — no texture is uploaded from the payload. baked vector nodes: not drawn — their outline is a coverage field rather than the parametric rounded box shaded here. render-target groups: not composited — a translucent group's overlapping children are drawn twice. 9 rect(s) affected, first at index 2. The document asked for these and this painter did not draw them.
+         1704216444.502 20666 20683 I Unity   : [showcase] renderer: painter
+         1704216444.537 20666 20683 W Unity   : [dashscene] shadows: not drawn — this painter emits no shadow instance.
+         1704216444.537 20666 20683 W Unity   : [dashscene] backdrop blurs: not drawn, and not fixable by adding a pass — a backdrop reads what the painter itself composited, and this painter's target also holds the engine's scene.
+         1704216444.537 20666 20683 W Unity   : [dashscene] image fills: not drawn — no texture is uploaded from the payload.
+         1704216444.538 20666 20683 W Unity   : [dashscene] baked vector nodes: not drawn — their outline is a coverage field rather than the parametric rounded box shaded here.
+         1704216444.538 20666 20683 W Unity   : [dashscene] render-target groups: not composited — a translucent group's overlapping children are drawn twice.
+         1704216444.538 20666 20683 W Unity   : [dashscene] 9 rect(s) affected, first at index 2. The document asked for these and this painter did not draw them.
+         1704216444.539 20666 20683 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216444.539 20666 20683 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216444.539 20666 20683 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216444.540 20666 20683 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216444.540 20666 20683 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216444.540 20666 20683 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216444.541 20666 20683 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216444.541 20666 20683 I Unity   : [showcase] drew scene surfaces: 88 instance(s), rung RawBuffer, refused shadows: not drawn — this painter emits no shadow instance. backdrop blurs: not drawn, and not fixable by adding a pass — a backdrop reads what the painter itself composited, and this painter's target also holds the engine's scene. image fills: not drawn — no texture is uploaded from the payload. baked vector nodes: not drawn — their outline is a coverage field rather than the parametric rounded box shaded here. render-target groups: not composited — a translucent group's overlapping children are drawn twice. 9 rect(s) affected, first at index 2. The document asked for these and this painter did not draw them.
+         1704216448.621 20666 20683 I Unity   : [showcase] gpu time — scene surfaces at 2340x1080 over 239 frames — gpu mean 4.33 p50 4.31 p95 4.34 max 7.43 ms, unread 1 | arm de, renderer painter, materials 18:KIND+LEAN:GRADIENT+LOOP+SOLID+STROKE+TEXT
+         1704216452.619 20666 20683 I Unity   : [showcase] gpu time — scene surfaces at 2340x1080 over 240 frames — gpu mean 4.31 p50 4.31 p95 4.34 max 4.44 ms, unread 0 | arm de, renderer painter, materials 18:KIND+LEAN:GRADIENT+LOOP+SOLID+STROKE+TEXT
+         1704216456.616 20666 20683 I Unity   : [showcase] gpu time — scene surfaces at 2340x1080 over 240 frames — gpu mean 4.31 p50 4.31 p95 4.34 max 4.46 ms, unread 0 | arm de, renderer painter, materials 18:KIND+LEAN:GRADIENT+LOOP+SOLID+STROKE+TEXT
+         1704216460.614 20666 20683 I Unity   : [showcase] gpu time — scene surfaces at 2340x1080 over 240 frames — gpu mean 4.31 p50 4.31 p95 4.34 max 4.41 ms, unread 0 | arm de, renderer painter, materials 18:KIND+LEAN:GRADIENT+LOOP+SOLID+STROKE+TEXT
+         1704216464.613 20666 20683 I Unity   : [showcase] gpu time — scene surfaces at 2340x1080 over 240 frames — gpu mean 4.31 p50 4.31 p95 4.33 max 4.44 ms, unread 0 | arm de, renderer painter, materials 18:KIND+LEAN:GRADIENT+LOOP+SOLID+STROKE+TEXT
+         1704216464.859 20666 20683 I Unity   : [showcase] renderer: painter
+         1704216464.894 20666 20683 W Unity   : [dashscene] shadows: not drawn — this painter emits no shadow instance.
+         1704216464.894 20666 20683 W Unity   : [dashscene] backdrop blurs: not drawn, and not fixable by adding a pass — a backdrop reads what the painter itself composited, and this painter's target also holds the engine's scene.
+         1704216464.894 20666 20683 W Unity   : [dashscene] image fills: not drawn — no texture is uploaded from the payload.
+         1704216464.895 20666 20683 W Unity   : [dashscene] baked vector nodes: not drawn — their outline is a coverage field rather than the parametric rounded box shaded here.
+         1704216464.895 20666 20683 W Unity   : [dashscene] render-target groups: not composited — a translucent group's overlapping children are drawn twice.
+         1704216464.895 20666 20683 W Unity   : [dashscene] 9 rect(s) affected, first at index 2. The document asked for these and this painter did not draw them.
+         1704216464.896 20666 20683 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216464.896 20666 20683 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216464.896 20666 20683 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216464.897 20666 20683 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216464.897 20666 20683 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216464.897 20666 20683 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216464.898 20666 20683 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216464.898 20666 20683 I Unity   : [showcase] drew scene surfaces: 88 instance(s), rung RawBuffer, refused shadows: not drawn — this painter emits no shadow instance. backdrop blurs: not drawn, and not fixable by adding a pass — a backdrop reads what the painter itself composited, and this painter's target also holds the engine's scene. image fills: not drawn — no texture is uploaded from the payload. baked vector nodes: not drawn — their outline is a coverage field rather than the parametric rounded box shaded here. render-target groups: not composited — a translucent group's overlapping children are drawn twice. 9 rect(s) affected, first at index 2. The document asked for these and this painter did not draw them.
+         1704216468.987 20666 20683 I Unity   : [showcase] gpu time — scene surfaces at 2340x1080 over 239 frames — gpu mean 4.83 p50 4.80 p95 4.95 max 8.60 ms, unread 1 | arm e, renderer painter, materials 18:KIND:GRADIENT+LOOP+SOLID+STROKE+TEXT
+         1704216472.985 20666 20683 I Unity   : [showcase] gpu time — scene surfaces at 2340x1080 over 231 frames — gpu mean 4.96 p50 4.97 p95 4.99 max 5.09 ms, unread 9 | arm e, renderer painter, materials 18:KIND:GRADIENT+LOOP+SOLID+STROKE+TEXT
+         1704216476.983 20666 20683 I Unity   : [showcase] gpu time — scene surfaces at 2340x1080 over 235 frames — gpu mean 4.96 p50 4.96 p95 5.00 max 5.07 ms, unread 5 | arm e, renderer painter, materials 18:KIND:GRADIENT+LOOP+SOLID+STROKE+TEXT
+         1704216480.982 20666 20683 I Unity   : [showcase] gpu time — scene surfaces at 2340x1080 over 228 frames — gpu mean 4.97 p50 4.97 p95 5.00 max 5.09 ms, unread 12 | arm e, renderer painter, materials 18:KIND:GRADIENT+LOOP+SOLID+STROKE+TEXT
+         1704216484.979 20666 20683 I Unity   : [showcase] gpu time — scene surfaces at 2340x1080 over 234 frames — gpu mean 4.97 p50 4.97 p95 4.99 max 5.08 ms, unread 6 | arm e, renderer painter, materials 18:KIND:GRADIENT+LOOP+SOLID+STROKE+TEXT
+         1704216485.160 20666 20683 I Unity   : [showcase] renderer: painter
+         1704216485.178 20666 20683 W Unity   : [dashscene] shadows: not drawn — this painter emits no shadow instance.
+         1704216485.178 20666 20683 W Unity   : [dashscene] backdrop blurs: not drawn, and not fixable by adding a pass — a backdrop reads what the painter itself composited, and this painter's target also holds the engine's scene.
+         1704216485.178 20666 20683 W Unity   : [dashscene] image fills: not drawn — no texture is uploaded from the payload.
+         1704216485.178 20666 20683 W Unity   : [dashscene] baked vector nodes: not drawn — their outline is a coverage field rather than the parametric rounded box shaded here.
+         1704216485.178 20666 20683 W Unity   : [dashscene] render-target groups: not composited — a translucent group's overlapping children are drawn twice.
+         1704216485.178 20666 20683 W Unity   : [dashscene] 9 rect(s) affected, first at index 2. The document asked for these and this painter did not draw them.
+         1704216485.179 20666 20683 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216485.179 20666 20683 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216485.179 20666 20683 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216485.179 20666 20683 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216485.180 20666 20683 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216485.180 20666 20683 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216485.180 20666 20683 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216485.180 20666 20683 I Unity   : [showcase] drew scene surfaces: 88 instance(s), rung RawBuffer, refused shadows: not drawn — this painter emits no shadow instance. backdrop blurs: not drawn, and not fixable by adding a pass — a backdrop reads what the painter itself composited, and this painter's target also holds the engine's scene. image fills: not drawn — no texture is uploaded from the payload. baked vector nodes: not drawn — their outline is a coverage field rather than the parametric rounded box shaded here. render-target groups: not composited — a translucent group's overlapping children are drawn twice. 9 rect(s) affected, first at index 2. The document asked for these and this painter did not draw them.
+         1704216486.431 20666 20683 I Unity   : [showcase] renderer: painter
+         1704216486.465 20666 20683 W Unity   : [dashscene] shadows: not drawn — this painter emits no shadow instance.
+         1704216486.465 20666 20683 W Unity   : [dashscene] backdrop blurs: not drawn, and not fixable by adding a pass — a backdrop reads what the painter itself composited, and this painter's target also holds the engine's scene.
+         1704216486.465 20666 20683 W Unity   : [dashscene] image fills: not drawn — no texture is uploaded from the payload.
+         1704216486.466 20666 20683 W Unity   : [dashscene] baked vector nodes: not drawn — their outline is a coverage field rather than the parametric rounded box shaded here.
+         1704216486.466 20666 20683 W Unity   : [dashscene] render-target groups: not composited — a translucent group's overlapping children are drawn twice.
+         1704216486.466 20666 20683 W Unity   : [dashscene] 9 rect(s) affected, first at index 2. The document asked for these and this painter did not draw them.
+         1704216486.467 20666 20683 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216486.467 20666 20683 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216486.467 20666 20683 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216486.468 20666 20683 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216486.468 20666 20683 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216486.468 20666 20683 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216486.469 20666 20683 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216486.469 20666 20683 I Unity   : [showcase] drew scene surfaces: 88 instance(s), rung RawBuffer, refused shadows: not drawn — this painter emits no shadow instance. backdrop blurs: not drawn, and not fixable by adding a pass — a backdrop reads what the painter itself composited, and this painter's target also holds the engine's scene. image fills: not drawn — no texture is uploaded from the payload. baked vector nodes: not drawn — their outline is a coverage field rather than the parametric rounded box shaded here. render-target groups: not composited — a translucent group's overlapping children are drawn twice. 9 rect(s) affected, first at index 2. The document asked for these and this painter did not draw them.
+         1704216487.515 20666 20683 I Unity   : [showcase] renderer: painter
+         1704216487.549 20666 20683 W Unity   : [dashscene] shadows: not drawn — this painter emits no shadow instance.
+         1704216487.549 20666 20683 W Unity   : [dashscene] backdrop blurs: not drawn, and not fixable by adding a pass — a backdrop reads what the painter itself composited, and this painter's target also holds the engine's scene.
+         1704216487.550 20666 20683 W Unity   : [dashscene] image fills: not drawn — no texture is uploaded from the payload.
+         1704216487.550 20666 20683 W Unity   : [dashscene] baked vector nodes: not drawn — their outline is a coverage field rather than the parametric rounded box shaded here.
+         1704216487.550 20666 20683 W Unity   : [dashscene] render-target groups: not composited — a translucent group's overlapping children are drawn twice.
+         1704216487.550 20666 20683 W Unity   : [dashscene] 9 rect(s) affected, first at index 2. The document asked for these and this painter did not draw them.
+         1704216487.551 20666 20683 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216487.551 20666 20683 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216487.551 20666 20683 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216487.552 20666 20683 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216487.552 20666 20683 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216487.553 20666 20683 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216487.553 20666 20683 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216487.554 20666 20683 I Unity   : [showcase] drew scene surfaces: 88 instance(s), rung RawBuffer, refused shadows: not drawn — this painter emits no shadow instance. backdrop blurs: not drawn, and not fixable by adding a pass — a backdrop reads what the painter itself composited, and this painter's target also holds the engine's scene. image fills: not drawn — no texture is uploaded from the payload. baked vector nodes: not drawn — their outline is a coverage field rather than the parametric rounded box shaded here. render-target groups: not composited — a translucent group's overlapping children are drawn twice. 9 rect(s) affected, first at index 2. The document asked for these and this painter did not draw them.
+         1704216491.615 20666 20683 I Unity   : [showcase] gpu time — scene surfaces at 2340x1080 over 240 frames — gpu mean 6.96 p50 6.92 p95 6.95 max 12.19 ms, unread 0 | arm a, renderer painter, materials 4::LOOP
+         1704216495.613 20666 20683 I Unity   : [showcase] gpu time — scene surfaces at 2340x1080 over 240 frames — gpu mean 6.92 p50 6.93 p95 6.96 max 7.07 ms, unread 0 | arm a, renderer painter, materials 4::LOOP
+         1704216499.611 20666 20683 I Unity   : [showcase] gpu time — scene surfaces at 2340x1080 over 240 frames — gpu mean 6.93 p50 6.93 p95 6.96 max 7.06 ms, unread 0 | arm a, renderer painter, materials 4::LOOP
+         1704216503.609 20666 20683 I Unity   : [showcase] gpu time — scene surfaces at 2340x1080 over 240 frames — gpu mean 6.93 p50 6.93 p95 6.96 max 7.10 ms, unread 0 | arm a, renderer painter, materials 4::LOOP
+         1704216507.607 20666 20683 I Unity   : [showcase] gpu time — scene surfaces at 2340x1080 over 240 frames — gpu mean 6.92 p50 6.92 p95 6.96 max 7.07 ms, unread 0 | arm a, renderer painter, materials 4::LOOP

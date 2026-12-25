@@ -36,8 +36,10 @@ Notes:
 - [unity-painter-gpu-cost.md](unity-painter-gpu-cost.md) — where the Unity
   painter's GPU time goes on the Pixel 5 (2026-12-23): the arms, the cost model,
   what is refuted (a fixed cost, a cost per instance, blending and target
-  state), and what stands, the fragment shader's own work; then the probe of
-  2026-12-24, which separates the per-pixel buffer reads from the arithmetic.
+  state), and what stands, the fragment shader's own work; then two probes of
+  2026-12-24: the first separates the per-pixel buffer reads from the
+  arithmetic, and the second reads per-corner arithmetic, a program per kind of
+  paint and clip code chosen per run.
 - [rendering-and-painters.md](rendering-and-painters.md) — the SDF-quad-atlas
   model and why it is fast, the tiered backends (Unity / trimmed-Skia / lean),
   the Skia trim profile, and the Unity painter internals (BRG, Burst, lit/unlit,

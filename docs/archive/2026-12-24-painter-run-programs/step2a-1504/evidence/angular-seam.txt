@@ -1,0 +1,35 @@
+35 pixels of `surfaces` took the last stop's colour of an angular gradient.
+
+Showcase picture `00.png` (`surfaces`, 640x480), painter, Mac, Metal, Unity
+6000.3.23f1, 2026-12-25. Three takes, compared with this script. `base` is before
+the change and is in `../base/`. `take1` is the change with
+`gradient_angular_from_local` on the interpolated point, without the snap; its
+pictures are not in the archive. `task3b` has the snap and is in `../task3b/`.
+
+    # /// script
+    # dependencies = ["numpy", "pillow"]
+    # ///
+    import sys
+    import numpy as np
+    from PIL import Image
+    L=sys.argv[1]
+    r=lambda t:np.asarray(Image.open(f'{L}/{t}/compare/00.png').convert('RGB')).astype(int)
+    b,t1,t3=r('base'),r('task3-take1'),r('task3b')
+    for n,t in (('take1',t1),('task3b',t3)):
+        d=np.abs(b-t).max(2); ys,xs=np.nonzero(d>2)
+        print(n,'differ',(d>0).sum(),'over 2 levels',len(ys),'rows',sorted(set(ys)),'cols',xs.min() if len(xs) else None,xs.max() if len(xs) else None,'largest',d.max())
+    print(b[327,164:204:6].tolist()); print(t1[327,164:204:6].tolist()); print(b[326,164:204:6].tolist()); print(b[328,164:204:6].tolist())
+
+Output. The four last lines are the colours at x = 164, 170, ... 200:
+row 327 of base, row 327 of take1, then rows 326 and 328 of base.
+
+    take1 differ 56 over 2 levels 35 rows [327] cols 166 200 largest 213
+    task3b differ 19 over 2 levels 0 rows [] cols None None largest 1
+    [[165, 200, 135], [250, 210, 92], [250, 210, 92], [250, 210, 92], [250, 210, 92], [249, 199, 51], [114, 96, 40]]
+    [[165, 200, 135], [80, 189, 177], [80, 189, 177], [80, 189, 177], [80, 189, 177], [36, 173, 158], [27, 85, 85]]
+    [[148, 198, 144], [85, 190, 175], [82, 190, 177], [81, 190, 177], [81, 190, 177], [37, 174, 157], [27, 83, 82]]
+    [[183, 202, 125], [245, 209, 95], [249, 210, 93], [249, 210, 93], [250, 210, 93], [249, 199, 52], [111, 93, 40]]
+
+The gradient's first stop is on one side of row 327 and its last stop on the
+other. In `base` row 327 has the colour of row 328, and in `take1` it has the
+colour of row 326.

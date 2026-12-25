@@ -1,0 +1,38 @@
+sdf-hlsl rc=0
+ .../Runtime/Shaders/Sdf.hlsl                       | 175 +++++++++++++--------
+ 1 file changed, 113 insertions(+), 62 deletions(-)
+test rc=0
+     Summary [  25.851s] 2578 tests run: 2578 passed, 12 skipped
+lint rc=0
+just prim
+prim fmt --check .
+prim lint .
+build rc=0
+     Summary [  54.650s] 2617 tests run: 2617 passed, 19 skipped
+  ok   nothing at all                           FAIL:split-destroyed-nothing
+  ok   a cycle that never returned              FAIL:entered-never-returned
+  ok   a cycle with no drawable extent          FAIL:split-ran-no-handshake
+  ok   a cycle with no runtime handle           FAIL:split-had-no-handle
+  ok   a no-handle AND a completion             FAIL:split-had-no-handle
+  presence: completion after a no-handle         FAIL:no-handle
+  ok   split: painter DREW, dark neighbour — the display survey false-FAILS 1
+
+unity-lifecycle-test: all 29 cases held
+record-check: both device tables re-derive from the archive (9 Unity sample(s), 9 lean row(s))
+ M conformance/README.md
+ M conformance/layer2-probes.json
+ M crates/dashscene-gpu/src/render.rs
+ M crates/dashscene-gpu/src/shaders/paint.wgsl
+ M crates/dashscene-gpu/src/shaders/sdf.wgsl
+ M crates/dashscene-gpu/tests/layer2_conformance.rs
+ M crates/dashscene-gpu/tests/shaders/conformance.wgsl
+ M docs/decisions/shader-library-and-layer-2.md
+ M docs/design/dashscene-gpu.md
+ M docs/design/unity-csharp-host.md
+ M justfile
+ M unity/com.driftsys.dashscene/Runtime/Shaders/Sdf.hlsl
+ M unity/hlsl-conformance/DashsceneHlslConformance.cs
+ M unity/hlsl-conformance/README.md
+ M unity/hlsl-conformance/SdfConformance.compute
+ M unity/package-gate/tests/sdf_hlsl_is_generated.rs
+       0

@@ -7,11 +7,23 @@
 // lit classes below it cannot express partial coverage that way and say so.
 //
 // **Drawn on the ordered pass since story #1448**, through the
-// `DASHSCENE_PROCEDURAL` variant: one `DrawProcedural` per contiguous
-// same-material run, in document order, with no sorting key —
+// `DASHSCENE_PROCEDURAL` variant: one `DrawProcedural` per contiguous run of
+// one kind of paint and one clip state, in document order, with no sorting key —
 // `docs/design/unity-csharp-host.md`, "Two draw paths". The
 // `DOTS_INSTANCING_ON` variant is still built and is the BatchRendererGroup
 // path's.
+//
+// **On the ordered pass there is a program for each kind of paint, beside the
+// general one that draws them all** (story #1504). `DS_ONLY_SOLID`,
+// `DS_ONLY_GRADIENT` or `DS_ONLY_STROKE` selects the program that holds the code
+// of that kind and of no other. The clip keywords below give each of the four its
+// clip states. `BrgPainter` has eleven materials over this shader: three for each
+// kind, without clip code, with the code for one clip box and with the loop, and
+// two for the general program, without clip code and with the loop. A run draws
+// with the one for its kind and clip state. The general program draws a kind it
+// does not know, and every node but the glyphs of a frame that would need more
+// than `DrawRouting.MostOrderedRuns` runs. In such a frame neither the kind nor
+// the clip state ends a run.
 Shader "Dashscene/UnlitOverlay"
 {
     Properties
@@ -81,10 +93,17 @@ Shader "Dashscene/UnlitOverlay"
             #pragma multi_compile _ DOTS_INSTANCING_ON
             // Story #1449. LOCAL, so it takes no slot in Unity's
             // process-wide keyword budget: nothing here varies per
-            // anything but a material. Undefined, `DsClipCoverage`'s
-            // loop is compiled out; `BrgPainter.ApplyKindSet` enables it
-            // on a frame whose document reports a clip box.
-            #pragma multi_compile_local _ DS_HAS_CLIPS
+            // anything but a material. Story #1504: the clip code of a
+            // run, on ONE line because the names exclude each other. The
+            // empty choice has none, DS_ONE_CLIP_BOX has the code for
+            // exactly one clip box, which the vertex stage reads, and
+            // DS_HAS_CLIPS has the loop in `DsClipCoverage`.
+            // `DrawRouting.ClipStateOf` says which an instance needs. The
+            // general program has no material with DS_ONE_CLIP_BOX, and
+            // `DrawRouting.RunClipOf` says why; the shading compiles the
+            // loop in that program. That keyword has an effect with
+            // DASHSCENE_PROCEDURAL alone.
+            #pragma multi_compile_local _ DS_ONE_CLIP_BOX DS_HAS_CLIPS
             // Story #1449, and NOT on Text.shader: the text arm returns
             // before the stroke branch, so the keyword would remove no
             // code there and R-E6's `KeepAll` would compile both halves
@@ -97,6 +116,13 @@ Shader "Dashscene/UnlitOverlay"
             // `DashsceneInstance.hlsl` lets it win over DOTS_INSTANCING_ON
             // when both are set, a combination compiled and never drawn.
             #pragma multi_compile_local _ DASHSCENE_PROCEDURAL
+            // Story #1504. One program per kind of paint, on ONE line because
+            // the names exclude each other. The empty choice is the general
+            // program. They have an effect with DASHSCENE_PROCEDURAL alone;
+            // without it each compiles to the same code as the empty choice.
+            // DS_HAS_STROKES changes nothing in these three programs, and
+            // `BrgPainter` never sets the two together.
+            #pragma multi_compile_local _ DS_ONLY_SOLID DS_ONLY_GRADIENT DS_ONLY_STROKE
             #pragma vertex DsVertexStage
             #pragma fragment DsFragmentStage
 

@@ -145,17 +145,21 @@ table's, and it is worth not attributing to the mathematics.
 `args` is positional and `arguments` names the positions. A scalar is a number,
 a `vec2f`/`vec3f`/`vec4f` is an array of that many numbers, and an argument that
 is itself an array is an array of those — `gradient_ramp` takes eight offsets
-and eight colours. `result` is `f32` or `vec4f` and says how many components
-`expected` carries; every component is compared against the same `tolerance`.
+and eight colours. `result` is `f32`, `vec2f` or `vec4f` and says how many
+components `expected` carries; every component is compared against the same
+`tolerance`.
 
 `reference` says whether the expectation was derived **independently** of the
 shader — a sort for the median, brute-force outline sampling for the distance,
 Simpson integration for the error function, a 512-row quadrature for the blurred
-box — or **transliterated** from the same expression, which `coverage` and the
-four gradient parameterizations are because those functions _are_ their
-definitions and there is no second derivation to write. A transliterated row
-still catches an error on the shader side; it checks the transliteration and not
-the mathematics, and a reader should not think otherwise.
+box — or **transliterated** from the same expression, which `coverage`, the four
+gradient parameterizations and the per-pixel parts of those five
+(`coverage_ramp` and `gradient_*_from_local`,
+`gradient_angular_snapped_from_local` included) are because those functions
+_are_ their definitions and there is no second derivation to write. A
+transliterated row still catches an error on the shader side; it checks the
+transliteration and not the mathematics, and a reader should not think
+otherwise.
 
 `stroke_coverage` is a third case and its `reference` field says so: the band's
 overlap with the pixel footprint is a different derivation from the shader's
@@ -174,7 +178,8 @@ worst ratio. It is easy to miss in the blurred case, where the signature says
 omitted it, and so did a Python implementation written afterwards from this
 file. Neither was caught until a blurred pill was recorded, because every other
 recorded row leaves the radii untouched and the clamp is the identity on them.
-The table now carries that row.
+The table now carries that row. `rounded_box_sdf_clamped` is the exception: it
+takes radii that are already clamped and does not clamp them itself.
 
 Two details of the recorded fixtures are load-bearing rather than arbitrary, and
 a consumer that "tidies" them silently weakens the file:
@@ -223,13 +228,13 @@ rules rename things in this table**:
   argument name used by more than one function is renamed from its second
   occurrence on:
 
-      float rounded_box_sdf(float2 p, float2 half_size_1, float4 radii_in)
-      float gradient_linear_t(float2 p_2, float2 origin_1, float2 primary_1,
+      float rounded_box_sdf(float2 p_1, float2 half_size_2, float4 radii_in)
+      float gradient_linear_t(float2 p_3, float2 origin_1, float2 primary_1,
                               float2 secondary_1)
 
-  Counted over a generated translation of this library: **46** such identifiers,
-  including `half_size_1..4`, `p_1..6`, `origin_1..4`, `primary_1..4`,
-  `secondary_1..4`, `d_1`, `d_2`, `t_1`, `width_1`, `width_2`, `radii_1`.
+  Counted over a generated translation of this library: **53** such identifiers,
+  including `half_size_1..5`, `p_1..7`, `origin_1..4`, `primary_1..4`,
+  `secondary_1..4`, `d_1`, `d_2`, `t_1`, `width_1..3`, `radii_1`, `radii_2`.
 
 **This paragraph said the opposite until a review caught it.** It claimed one
 rule accounted for every rename and that no two names here collide — true of the

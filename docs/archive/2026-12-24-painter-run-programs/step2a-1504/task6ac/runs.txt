@@ -1,0 +1,42 @@
+Ordered runs per scene, Task 6a, two clip states. Source: a scratch log line in BrgPainter (not committed).
+Program/clip state x instances; atlasN = text material of that atlas. none/loop count instances.
+
+== Render gate (v03-paint)
+  class=UnlitOverlay doc=Loop runs=10 instances=42 none=41 loop=1 name-a-clip=18 : Solid/Nonex25 Gradient/Nonex4 Solid/Nonex1 Stroke/Nonex1 Solid/Nonex1 Stroke/Nonex1 Solid/Nonex1 Stroke/Nonex1 Solid/Nonex6 Solid/Loopx1
+    loop: i=41 kind=0 quad=-28,494,520,180 piece=- outset=0 rot=0 edge=1.04166663 boxes=0,0,960,680,0,0,0,0,;32,524,440,120,0,0,0,0,; => radius 0: quad crosses side=True, a quad corner lies past the rounded corner=False; radius 0: quad crosses side=True, a quad corner lies past the rounded corner=False
+  class=LitCutout doc=Loop runs=0 instances=42 none=0 loop=0 name-a-clip=0 :
+  class=UnlitOverlay doc=Loop runs=10 instances=42 none=41 loop=1 name-a-clip=18 : Solid/Nonex25 Gradient/Nonex4 Solid/Nonex1 Stroke/Nonex1 Solid/Nonex1 Stroke/Nonex1 Solid/Nonex1 Stroke/Nonex1 Solid/Nonex6 Solid/Loopx1
+    loop: i=41 kind=0 quad=-28,494,520,180 piece=- outset=0 rot=0 edge=1.04166663 boxes=0,0,960,680,0,0,0,0,;32,524,440,120,0,0,0,0,; => radius 0: quad crosses side=True, a quad corner lies past the rounded corner=False; radius 0: quad crosses side=True, a quad corner lies past the rounded corner=False
+  class=UnlitOverlay doc=Loop runs=5 instances=27 none=27 loop=0 name-a-clip=20 : Solid/Nonex8 atlas0/General/Nonex12 Solid/Nonex4 atlas1/General/Nonex2 Solid/Nonex1
+
+== Showcase
+00.png surfaces
+  class=UnlitOverlay doc=Loop runs=18 instances=58 none=54 loop=4 name-a-clip=4 : Gradient/Nonex2 Stroke/Nonex1 atlas1/General/Nonex9 atlas0/General/Nonex20 Solid/Nonex1 Stroke/Nonex1 Gradient/Nonex1 Stroke/Nonex1 Gradient/Nonex1 Stroke/Nonex1 Gradient/Nonex2 Solid/Nonex5 Gradient/Loopx3 Solid/Nonex1 Gradient/Loopx1 Solid/Nonex5 Stroke/Nonex1 Solid/Nonex2
+    loop: i=45 kind=1 quad=-4.083332,259.25,136.5,136.5 piece=-4.083332,259.25,132.416672,289.666656 outset=0 rot=0 edge=1 boxes=18.6666679,282,91,91,45.5,45.5,45.5,45.5,; => radius 45.5: quad crosses side=True, a quad corner lies past the rounded corner=True
+    loop: i=46 kind=1 quad=-4.083332,259.25,136.5,136.5 piece=-4.083332,365.333344,132.416672,395.75 outset=0 rot=0 edge=1 boxes=18.6666679,282,91,91,45.5,45.5,45.5,45.5,; => radius 45.5: quad crosses side=True, a quad corner lies past the rounded corner=True
+    loop: i=47 kind=1 quad=-4.083332,259.25,136.5,136.5 piece=-4.083332,289.666656,127.999992,365.333344 outset=0 rot=0 edge=1 boxes=18.6666679,282,91,91,45.5,45.5,45.5,45.5,; => radius 45.5: quad crosses side=True, a quad corner lies past the rounded corner=True
+    loop: i=49 kind=1 quad=120.333328,282,91,91 piece=- outset=0 rot=0 edge=1 boxes=131.253326,292.92,69.159996,69.159996,34.579998,34.579998,34.579998,34.579998,; => radius 34.58: quad crosses side=True, a quad corner lies past the rounded corner=True
+01.png typography
+  class=UnlitOverlay doc=Loop runs=13 instances=393 none=382 loop=11 name-a-clip=57 : Solid/Nonex10 atlas1/General/Nonex9 atlas0/General/Nonex59 Solid/Nonex1 atlas2/General/Nonex30 Solid/Nonex5 atlas1/General/Nonex5 atlas0/General/Nonex215 Solid/Nonex1 atlas0/General/Loopx2 atlas0/General/Nonex46 atlas0/General/Loopx9 Solid/Nonex1
+    loop: i=335 kind=3 quad=22.1174259,281.306824,5.83333349,11.250001 piece=- outset=0 rot=0 edge=1 boxes=22.6666679,273.333344,368.693359,26.6666679,6.666667,6.666667,6.666667,6.666667,; => radius 6.66667: quad crosses side=True, a quad corner lies past the rounded corner=False
+    loop: i=336 kind=3 quad=27.8560619,280.890167,7.50000048,11.666667 piece=- outset=0 rot=0 edge=1 boxes=22.6666679,273.333344,368.693359,26.6666679,6.666667,6.666667,6.666667,6.666667,; => radius 6.66667: quad crosses side=False, a quad corner lies past the rounded corner=False
+    loop: i=383 kind=3 quad=381.085236,282.9735,7.5,9.583334 piece=- outset=0 rot=0 edge=1 boxes=22.6666679,273.333344,368.693359,26.6666679,6.666667,6.666667,6.666667,6.666667,; => radius 6.66667: quad crosses side=False, a quad corner lies past the rounded corner=False
+    loop: i=384 kind=3 quad=388.2159,281.306824,5.83333349,11.250001 piece=- outset=0 rot=0 edge=1 boxes=22.6666679,273.333344,368.693359,26.6666679,6.666667,6.666667,6.666667,6.666667,; => radius 6.66667: quad crosses side=True, a quad corner lies past the rounded corner=False
+    loop: i=385 kind=3 quad=397.117432,282.9735,7.5,9.583334 piece=- outset=0 rot=0 edge=1 boxes=22.6666679,273.333344,368.693359,26.6666679,6.666667,6.666667,6.666667,6.666667,; => radius 6.66667: quad crosses side=True, a quad corner lies past the rounded corner=False
+    loop: i=386 kind=3 quad=403.7841,281.306824,5.83333349,11.250001 piece=- outset=0 rot=0 edge=1 boxes=22.6666679,273.333344,368.693359,26.6666679,6.666667,6.666667,6.666667,6.666667,; => radius 6.66667: quad crosses side=True, a quad corner lies past the rounded corner=False
+    loop: i=387 kind=3 quad=408.9167,282.9735,8.333334,9.583334 piece=- outset=0 rot=0 edge=1 boxes=22.6666679,273.333344,368.693359,26.6666679,6.666667,6.666667,6.666667,6.666667,; => radius 6.66667: quad crosses side=True, a quad corner lies past the rounded corner=False
+    loop: i=388 kind=3 quad=417.126923,282.9735,8.333333,12.500001 piece=- outset=0 rot=0 edge=1 boxes=22.6666679,273.333344,368.693359,26.6666679,6.666667,6.666667,6.666667,6.666667,; => radius 6.66667: quad crosses side=True, a quad corner lies past the rounded corner=True
+    loop: i=389 kind=3 quad=424.939423,282.9735,7.5,9.583334 piece=- outset=0 rot=0 edge=1 boxes=22.6666679,273.333344,368.693359,26.6666679,6.666667,6.666667,6.666667,6.666667,; => radius 6.66667: quad crosses side=True, a quad corner lies past the rounded corner=False
+    loop: i=390 kind=3 quad=435.8296,280.4735,3.33333349,12.083334 piece=- outset=0 rot=0 edge=1 boxes=22.6666679,273.333344,368.693359,26.6666679,6.666667,6.666667,6.666667,6.666667,; => radius 6.66667: quad crosses side=True, a quad corner lies past the rounded corner=False
+    loop: i=391 kind=3 quad=438.518951,281.306824,5.83333349,11.250001 piece=- outset=0 rot=0 edge=1 boxes=22.6666679,273.333344,368.693359,26.6666679,6.666667,6.666667,6.666667,6.666667,; => radius 6.66667: quad crosses side=True, a quad corner lies past the rounded corner=False
+02.png layout
+  class=UnlitOverlay doc=None runs=3 instances=93 none=93 loop=0 name-a-clip=0 : Solid/Nonex89 Stroke/Nonex1 Solid/Nonex3
+03.png paint
+  class=UnlitOverlay doc=Loop runs=10 instances=42 none=41 loop=1 name-a-clip=18 : Solid/Nonex25 Gradient/Nonex4 Solid/Nonex1 Stroke/Nonex1 Solid/Nonex1 Stroke/Nonex1 Solid/Nonex1 Stroke/Nonex1 Solid/Nonex6 Solid/Loopx1
+    loop: i=41 kind=0 quad=-28,494,520,180 piece=- outset=0 rot=0 edge=1 boxes=0,0,960,680,0,0,0,0,;32,524,440,120,0,0,0,0,; => radius 0: quad crosses side=True, a quad corner lies past the rounded corner=False; radius 0: quad crosses side=True, a quad corner lies past the rounded corner=False
+04.png variant set at rest
+  class=UnlitOverlay doc=Loop runs=1 instances=4 none=4 loop=0 name-a-clip=0 : Solid/Nonex4
+05.png variant shelf
+  class=UnlitOverlay doc=None runs=1 instances=3 none=3 loop=0 name-a-clip=0 : Solid/Nonex3
+06.png text
+  class=UnlitOverlay doc=Loop runs=2 instances=22 none=22 loop=0 name-a-clip=18 : Solid/Nonex9 atlas0/General/Nonex13

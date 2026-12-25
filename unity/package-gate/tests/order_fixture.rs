@@ -1,4 +1,5 @@
-//! The render gate's order fixture, re-derived from its source.
+//! The render gate's order fixture and clip fixture, re-derived from their
+//! sources.
 //!
 //! `unity/render-gate/order.json` is the document `just unity-render` draws to
 //! ask whether the Unity painter composites in the painter's order — issue
@@ -10,6 +11,10 @@
 //! can re-derive is a golden with no explanation. This test is the derivation:
 //! the same `compile_figma` that pins `goldens/dsb/`, over the same profile.
 //!
+//! `clip.json` and `clip.dsb` are the same pair for the gate's clip phase (story
+//! #1504): one node of each kind that a single clip box cuts, and one node that
+//! two boxes clip.
+//!
 //! Regenerate with `UPDATE_GOLDENS=1`, review the diff, commit — the contract
 //! `crates/dashc/tests/text_lowering.rs` states for the text goldens.
 
@@ -17,6 +22,8 @@ use std::collections::BTreeMap;
 
 const SOURCE: &str = "unity/render-gate/order.json";
 const COMPILED: &str = "unity/render-gate/order.dsb";
+const CLIP_SOURCE: &str = "unity/render-gate/clip.json";
+const CLIP_COMPILED: &str = "unity/render-gate/clip.dsb";
 
 /// `hint` is what a missing file means: the compiled `.dsb` can be created,
 /// the hand-written source cannot.
@@ -25,32 +32,41 @@ fn read(relative: &str, hint: &str) -> Vec<u8> {
     std::fs::read(&path).unwrap_or_else(|e| panic!("cannot read {}: {e}\n{hint}", path.display()))
 }
 
-const SOURCE_HINT: &str = "order.json is hand-written; nothing regenerates it";
+const SOURCE_HINT: &str = "it is hand-written; nothing regenerates it";
 const COMPILED_HINT: &str =
     "run `UPDATE_GOLDENS=1 cargo test -p package-gate --test order_fixture` to create it";
 
 /// The committed `.dsb` is what the source compiles to, with no diagnostic.
 #[test]
 fn the_order_fixture_is_what_its_source_compiles_to() {
-    let json = String::from_utf8(read(SOURCE, SOURCE_HINT)).expect("order.json is UTF-8");
+    compiles_to(SOURCE, COMPILED);
+}
+
+#[test]
+fn the_clip_fixture_is_what_its_source_compiles_to() {
+    compiles_to(CLIP_SOURCE, CLIP_COMPILED);
+}
+
+fn compiles_to(source: &str, compiled: &str) {
+    let json = String::from_utf8(read(source, SOURCE_HINT)).expect("the source is UTF-8");
     let (bytes, report) =
         dashc_wasm::compile_figma(&json, dashscene_validator::Profile::Core, &BTreeMap::new())
-            .unwrap_or_else(|e| panic!("{SOURCE} does not compile: {e:?}"));
+            .unwrap_or_else(|e| panic!("{source} does not compile: {e:?}"));
     assert!(
         report.diagnostics().is_empty(),
-        "{SOURCE} compiles with diagnostics, and the render gate cannot tell a \
+        "{source} compiles with diagnostics, and the render gate cannot tell a \
          refused node from a drawn one:\n{report}"
     );
 
-    let path = package_gate::root().join(COMPILED);
+    let path = package_gate::root().join(compiled);
     if std::env::var_os("UPDATE_GOLDENS").is_some() {
-        std::fs::write(&path, &bytes).expect("order.dsb is writable");
+        std::fs::write(&path, &bytes).expect("the compiled fixture is writable");
         return;
     }
-    let committed = read(COMPILED, COMPILED_HINT);
+    let committed = read(compiled, COMPILED_HINT);
     assert!(
         bytes == committed,
-        "{COMPILED} is not what {SOURCE} compiles to. If the change is meant, \
+        "{compiled} is not what {source} compiles to. If the change is meant, \
          regenerate with UPDATE_GOLDENS=1, review the diff, and commit."
     );
 }
@@ -188,4 +204,74 @@ fn the_order_fixture_keeps_its_six_nodes_and_their_colours() {
         children[3]["style"]["fontWeight"], 700,
         "the second run is in a second atlas"
     );
+}
+
+/// The clip fixture keeps the boxes and the colours that the gate's probes are
+/// written against.
+///
+/// Each node is a child of a frame that clips, and reaches past that frame, so
+/// the clip cuts it. The root does not clip, so a node in one such frame has one
+/// clip box, and the nested node has two. **Each of those two cuts a part of the
+/// nested node that the other keeps**: the inner box reaches below the outer one,
+/// and the node reaches past both. So a loop that leaves out either box draws a
+/// part that must not show. **The first clip box of the document is
+/// the solid's**, and no other node touches it, so a shader that reads box 0 for
+/// every instance draws the other nodes nowhere.
+#[test]
+fn the_clip_fixture_keeps_its_boxes_and_colours() {
+    let json: serde_json::Value =
+        serde_json::from_slice(&read(CLIP_SOURCE, SOURCE_HINT)).expect("clip.json parses");
+    let mut nodes = Vec::new();
+    list(&json["document"]["children"][0]["children"][0], &mut nodes);
+    let expected: [Listed<&str>; 12] = [
+        ("clip", false, [0, 0, 960, 680], Some([0, 0, 1])),
+        ("solid-clip", true, [60, 60, 200, 160], None),
+        ("solid", false, [100, 100, 240, 160], Some([1, 0, 0])),
+        ("gradient-clip", true, [60, 300, 200, 160], None),
+        ("gradient", false, [100, 340, 240, 160], Some([0, 1, 0])),
+        ("stroke-clip", true, [360, 60, 200, 160], None),
+        ("stroke", false, [400, 100, 240, 160], Some([1, 1, 1])),
+        ("glyph-clip", true, [360, 300, 260, 135], None),
+        ("glyphs", false, [380, 360, 160, 146], Some([0, 0, 0])),
+        ("outer-clip", true, [660, 60, 240, 240], None),
+        ("inner-clip", true, [700, 100, 160, 260], None),
+        ("nested", false, [720, 120, 170, 280], Some([0, 1, 1])),
+    ];
+    let expected: Vec<_> = expected
+        .into_iter()
+        .map(|(name, clips, bounds, colour)| (name.to_string(), clips, bounds, colour))
+        .collect();
+    assert_eq!(nodes, expected);
+}
+
+/// A node's name, whether it clips, its box and its paint colour.
+type Listed<Name> = (Name, bool, [i64; 4], Option<[i64; 3]>);
+
+/// Adds `node` and everything below it to `into`, in paint order. A gradient has
+/// a colour only where all its stops have the same one.
+fn list(node: &serde_json::Value, into: &mut Vec<Listed<String>>) {
+    let whole = |value: &serde_json::Value| {
+        let number = value.as_f64().unwrap();
+        assert_eq!(number.fract(), 0.0);
+        number as i64
+    };
+    let bounds = ["x", "y", "width", "height"].map(|k| whole(&node["absoluteBoundingBox"][k]));
+    let paint = node["fills"].get(0).or(node["strokes"].get(0));
+    let colour = paint.map(|paint| {
+        let colours: Vec<_> = match paint["gradientStops"].as_array() {
+            Some(stops) => stops.iter().map(|stop| &stop["color"]).collect(),
+            None => vec![&paint["color"]],
+        };
+        assert!(colours.iter().all(|c| *c == colours[0] && c["a"] == 1.0));
+        ["r", "g", "b"].map(|k| whole(&colours[0][k]))
+    });
+    into.push((
+        node["name"].as_str().unwrap().to_string(),
+        node["clipsContent"].as_bool().unwrap_or(false),
+        bounds,
+        colour,
+    ));
+    for child in node["children"].as_array().into_iter().flatten() {
+        list(child, into);
+    }
 }

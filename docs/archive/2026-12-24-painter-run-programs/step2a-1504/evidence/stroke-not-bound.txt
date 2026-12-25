@@ -1,0 +1,30 @@
+17105 pixels differ when the stroke material is left out of `BindHeap`.
+
+First measured on 2026-12-25 on the commit that gave the overlay class one
+material per kind, where `just unity-render` passed. Its pictures were not kept.
+Measured again on the same day after the review of the pull request, on a Mac,
+Metal, Unity 6000.3.23f1, with the three stroke materials left out:
+
+    -                BindHeapTo(_classMaterials[i], scalars);
+    +                if (i > 0 && DrawRouting.ProgramAt(i) == OrderedProgram.Stroke) { continue; }
+    +                BindHeapTo(_classMaterials[i], scalars);
+
+The same run also exchanged two counts that `OrderedRunAgreement` returns, which
+changes no picture. The gate fails now, at each of the three stroke probes. The first message:
+
+    FAILURE: the stroke at instance 30 reads (0.929, 0.929, 0.929) on the
+    UnlitOverlay frame, and the document's tables give (0.850, 0.250, 0.350).
+
+The frames of `v03-paint.dsb` against those of the correct painter, 1024x768,
+from `python compare.py <correct> <mutated> 0 0` (`../scripts/compare.py`):
+
+    control.png          1024x768 RGBA  0 pixels differ, largest 0 levels
+    cutout-high.png      1024x768 RGBA  0 pixels differ, largest 0 levels
+    cutout-low.png       1024x768 RGBA  0 pixels differ, largest 0 levels
+    overlay.png          1024x768 RGBA  17105 pixels differ, largest 186 levels  FAIL
+    settle-1.png         1024x768 RGBA  17105 pixels differ, largest 186 levels  FAIL
+    settle-60.png        1024x768 RGBA  17105 pixels differ, largest 186 levels  FAIL
+    settle.png           1024x768 RGBA  17105 pixels differ, largest 186 levels  FAIL
+    thread-cost.png      1024x768 RGBA  17105 pixels differ, largest 186 levels  FAIL
+
+`clip.png` and `order.png` are absent, because the run stops at the failure.

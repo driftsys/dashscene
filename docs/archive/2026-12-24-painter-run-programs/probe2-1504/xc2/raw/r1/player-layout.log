@@ -1,0 +1,154 @@
+         1704215954.125 20125 20143 W Unity   : [showcase] thread cost counters this player cannot record: Render Thread, Canvas.SendWillRenderCanvases, Canvas.BuildBatch, GC Allocated In Frame
+         1704215954.207 20125 20143 I Unity   : [showcase] entries: 7 (3 scene(s), 4 document(s))
+         1704215954.208 20125 20143 I Unity   : [showcase] drawable: 2340x1080 px, document framing 400
+         1704215954.209 20125 20143 I Unity   : [showcase] graphics: Vulkan, Adreno (TM) 620, Vulkan 1.1.0 [512.490.0 (0x801ea000)]
+         1704215954.239 20125 20143 W Unity   : [showcase] thread cost counters this player cannot record: Render Thread, Canvas.SendWillRenderCanvases, Canvas.BuildBatch, GC Allocated In Frame
+         1704215954.240 20125 20143 I Unity   : [showcase] pulse: off
+         1704215954.241 20125 20143 I Unity   : [showcase] entries: 7 (3 scene(s), 4 document(s))
+         1704215954.241 20125 20143 I Unity   : [showcase] renderer: painter
+         1704215954.241 20125 20143 I Unity   : [showcase] graphics: Vulkan, Adreno (TM) 620
+         1704215954.242 20125 20143 I Unity   : [showcase] renderer: painter
+         1704215954.266 20125 20143 W Unity   : [dashscene] shadows: not drawn — this painter emits no shadow instance.
+         1704215954.266 20125 20143 W Unity   : [dashscene] backdrop blurs: not drawn, and not fixable by adding a pass — a backdrop reads what the painter itself composited, and this painter's target also holds the engine's scene.
+         1704215954.266 20125 20143 W Unity   : [dashscene] image fills: not drawn — no texture is uploaded from the payload.
+         1704215954.266 20125 20143 W Unity   : [dashscene] baked vector nodes: not drawn — their outline is a coverage field rather than the parametric rounded box shaded here.
+         1704215954.267 20125 20143 W Unity   : [dashscene] render-target groups: not composited — a translucent group's overlapping children are drawn twice.
+         1704215954.267 20125 20143 W Unity   : [dashscene] 9 rect(s) affected, first at index 2. The document asked for these and this painter did not draw them.
+         1704215954.269 20125 20143 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215954.269 20125 20143 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215954.269 20125 20143 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215954.271 20125 20143 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215954.271 20125 20143 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215954.271 20125 20143 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215954.271 20125 20143 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215954.273 20125 20143 I Unity   : [showcase] drew scene surfaces: 88 instance(s), rung RawBuffer, refused shadows: not drawn — this painter emits no shadow instance. backdrop blurs: not drawn, and not fixable by adding a pass — a backdrop reads what the painter itself composited, and this painter's target also holds the engine's scene. image fills: not drawn — no texture is uploaded from the payload. baked vector nodes: not drawn — their outline is a coverage field rather than the parametric rounded box shaded here. render-target groups: not composited — a translucent group's overlapping children are drawn twice. 9 rect(s) affected, first at index 2. The document asked for these and this painter did not draw them.
+         1704215958.470 20125 20143 I Unity   : [showcase] gpu time — scene surfaces at 2340x1080 over 235 frames — gpu mean 7.06 p50 6.93 p95 8.37 max 14.62 ms, unread 5 | arm a, renderer painter, materials 4::LOOP
+         1704215960.601 20125 20143 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215960.601 20125 20143 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215960.601 20125 20143 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215960.602 20125 20143 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215960.602 20125 20143 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215960.603 20125 20143 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215960.603 20125 20143 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215960.604 20125 20143 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215960.604 20125 20143 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215960.604 20125 20143 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215960.605 20125 20143 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215960.605 20125 20143 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215960.605 20125 20143 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215960.605 20125 20143 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215960.606 20125 20143 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215960.608 20125 20143 I Unity   : [showcase] drew scene typography: 393 instance(s), rung RawBuffer
+         1704215961.865 20125 20143 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215961.865 20125 20143 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215961.866 20125 20143 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215961.866 20125 20143 I Unity   : [showcase] drew scene layout: 91 instance(s), rung RawBuffer
+         1704215965.864 20125 20143 I Unity   : [showcase] gpu time — scene layout at 2340x1080 over 239 frames — gpu mean 3.71 p50 3.72 p95 3.76 max 3.83 ms, unread 1 | arm a, renderer painter, materials 1::NOCLIP
+         1704215969.862 20125 20143 I Unity   : [showcase] gpu time — scene layout at 2340x1080 over 240 frames — gpu mean 3.73 p50 3.72 p95 3.76 max 3.87 ms, unread 0 | arm a, renderer painter, materials 1::NOCLIP
+         1704215973.859 20125 20143 I Unity   : [showcase] gpu time — scene layout at 2340x1080 over 240 frames — gpu mean 3.73 p50 3.73 p95 3.76 max 3.89 ms, unread 0 | arm a, renderer painter, materials 1::NOCLIP
+         1704215977.857 20125 20143 I Unity   : [showcase] gpu time — scene layout at 2340x1080 over 240 frames — gpu mean 3.73 p50 3.73 p95 3.76 max 3.89 ms, unread 0 | arm a, renderer painter, materials 1::NOCLIP
+         1704215981.855 20125 20143 I Unity   : [showcase] gpu time — scene layout at 2340x1080 over 240 frames — gpu mean 3.73 p50 3.72 p95 3.76 max 3.89 ms, unread 0 | arm a, renderer painter, materials 1::NOCLIP
+         1704215982.136 20125 20143 I Unity   : [showcase] renderer: painter
+         1704215982.168 20125 20143 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215982.168 20125 20143 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215982.169 20125 20143 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215982.169 20125 20143 I Unity   : [showcase] drew scene layout: 91 instance(s), rung RawBuffer
+         1704215983.404 20125 20143 I Unity   : [showcase] renderer: painter
+         1704215983.433 20125 20143 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215983.433 20125 20143 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215983.433 20125 20143 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215983.435 20125 20143 I Unity   : [showcase] drew scene layout: 91 instance(s), rung RawBuffer
+         1704215984.667 20125 20143 I Unity   : [showcase] renderer: painter
+         1704215984.698 20125 20143 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215984.699 20125 20143 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215984.699 20125 20143 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704215984.700 20125 20143 I Unity   : [showcase] drew scene layout: 91 instance(s), rung RawBuffer
+         1704215988.727 20125 20143 I Unity   : [showcase] gpu time — scene layout at 2340x1080 over 240 frames — gpu mean 3.09 p50 3.10 p95 3.14 max 3.27 ms, unread 0 | arm e, renderer painter, materials 3:KIND:NOCLIP+SOLID+STROKE
+         1704215992.725 20125 20143 I Unity   : [showcase] gpu time — scene layout at 2340x1080 over 240 frames — gpu mean 3.12 p50 3.11 p95 3.15 max 3.22 ms, unread 0 | arm e, renderer painter, materials 3:KIND:NOCLIP+SOLID+STROKE
+         1704215996.723 20125 20143 I Unity   : [showcase] gpu time — scene layout at 2340x1080 over 240 frames — gpu mean 3.12 p50 3.12 p95 3.15 max 3.21 ms, unread 0 | arm e, renderer painter, materials 3:KIND:NOCLIP+SOLID+STROKE
+         1704216000.720 20125 20143 I Unity   : [showcase] gpu time — scene layout at 2340x1080 over 240 frames — gpu mean 3.11 p50 3.11 p95 3.15 max 3.25 ms, unread 0 | arm e, renderer painter, materials 3:KIND:NOCLIP+SOLID+STROKE
+         1704216004.719 20125 20143 I Unity   : [showcase] gpu time — scene layout at 2340x1080 over 240 frames — gpu mean 3.12 p50 3.11 p95 3.14 max 3.25 ms, unread 0 | arm e, renderer painter, materials 3:KIND:NOCLIP+SOLID+STROKE
+         1704216004.983 20125 20143 I Unity   : [showcase] renderer: painter
+         1704216005.003 20125 20143 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216005.004 20125 20143 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216005.004 20125 20143 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216005.005 20125 20143 I Unity   : [showcase] drew scene layout: 91 instance(s), rung RawBuffer
+         1704216009.022 20125 20143 I Unity   : [showcase] gpu time — scene layout at 2340x1080 over 239 frames — gpu mean 1.51 p50 1.48 p95 1.53 max 3.16 ms, unread 1 | arm de, renderer painter, materials 3:KIND+LEAN:NOCLIP+SOLID+STROKE
+         1704216013.022 20125 20143 I Unity   : [showcase] gpu time — scene layout at 2340x1080 over 240 frames — gpu mean 1.50 p50 1.50 p95 1.53 max 1.54 ms, unread 0 | arm de, renderer painter, materials 3:KIND+LEAN:NOCLIP+SOLID+STROKE
+         1704216017.019 20125 20143 I Unity   : [showcase] gpu time — scene layout at 2340x1080 over 240 frames — gpu mean 1.50 p50 1.50 p95 1.53 max 1.61 ms, unread 0 | arm de, renderer painter, materials 3:KIND+LEAN:NOCLIP+SOLID+STROKE
+         1704216021.017 20125 20143 I Unity   : [showcase] gpu time — scene layout at 2340x1080 over 240 frames — gpu mean 1.50 p50 1.49 p95 1.53 max 1.65 ms, unread 0 | arm de, renderer painter, materials 3:KIND+LEAN:NOCLIP+SOLID+STROKE
+         1704216025.014 20125 20143 I Unity   : [showcase] gpu time — scene layout at 2340x1080 over 240 frames — gpu mean 1.49 p50 1.49 p95 1.53 max 1.58 ms, unread 0 | arm de, renderer painter, materials 3:KIND+LEAN:NOCLIP+SOLID+STROKE
+         1704216025.296 20125 20143 I Unity   : [showcase] renderer: painter
+         1704216025.327 20125 20143 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216025.327 20125 20143 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216025.328 20125 20143 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216025.328 20125 20143 I Unity   : [showcase] drew scene layout: 91 instance(s), rung RawBuffer
+         1704216026.555 20125 20143 I Unity   : [showcase] renderer: painter
+         1704216026.571 20125 20143 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216026.571 20125 20143 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216026.571 20125 20143 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216026.572 20125 20143 I Unity   : [showcase] drew scene layout: 91 instance(s), rung RawBuffer
+         1704216030.538 20125 20143 I Unity   : [showcase] gpu time — scene layout at 2340x1080 over 238 frames — gpu mean 3.10 p50 3.10 p95 3.14 max 3.25 ms, unread 2 | arm ec, renderer painter, materials 3:KIND:NOCLIP+SOLID+STROKE
+         1704216034.536 20125 20143 I Unity   : [showcase] gpu time — scene layout at 2340x1080 over 240 frames — gpu mean 3.11 p50 3.11 p95 3.14 max 3.18 ms, unread 0 | arm ec, renderer painter, materials 3:KIND:NOCLIP+SOLID+STROKE
+         1704216038.534 20125 20143 I Unity   : [showcase] gpu time — scene layout at 2340x1080 over 240 frames — gpu mean 3.12 p50 3.12 p95 3.15 max 3.27 ms, unread 0 | arm ec, renderer painter, materials 3:KIND:NOCLIP+SOLID+STROKE
+         1704216042.531 20125 20143 I Unity   : [showcase] gpu time — scene layout at 2340x1080 over 235 frames — gpu mean 3.11 p50 3.11 p95 3.14 max 3.22 ms, unread 5 | arm ec, renderer painter, materials 3:KIND:NOCLIP+SOLID+STROKE
+         1704216046.533 20125 20143 I Unity   : [showcase] gpu time — scene layout at 2340x1080 over 236 frames — gpu mean 3.11 p50 3.11 p95 3.15 max 3.18 ms, unread 4 | arm ec, renderer painter, materials 3:KIND:NOCLIP+SOLID+STROKE
+         1704216046.712 20125 20143 I Unity   : [showcase] renderer: painter
+         1704216046.727 20125 20143 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216046.727 20125 20143 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216046.728 20125 20143 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216046.728 20125 20143 I Unity   : [showcase] drew scene layout: 91 instance(s), rung RawBuffer
+         1704216050.695 20125 20143 I Unity   : [showcase] gpu time — scene layout at 2340x1080 over 239 frames — gpu mean 1.51 p50 1.50 p95 1.55 max 3.25 ms, unread 1 | arm xc, renderer painter, materials 3:KIND+LEAN:NOCLIP+SOLID+STROKE
+         1704216054.695 20125 20143 I Unity   : [showcase] gpu time — scene layout at 2340x1080 over 239 frames — gpu mean 1.52 p50 1.51 p95 1.55 max 1.64 ms, unread 1 | arm xc, renderer painter, materials 3:KIND+LEAN:NOCLIP+SOLID+STROKE
+         1704216058.690 20125 20143 I Unity   : [showcase] gpu time — scene layout at 2340x1080 over 239 frames — gpu mean 1.52 p50 1.51 p95 1.55 max 1.60 ms, unread 1 | arm xc, renderer painter, materials 3:KIND+LEAN:NOCLIP+SOLID+STROKE
+         1704216062.687 20125 20143 I Unity   : [showcase] gpu time — scene layout at 2340x1080 over 239 frames — gpu mean 1.52 p50 1.51 p95 1.55 max 1.60 ms, unread 1 | arm xc, renderer painter, materials 3:KIND+LEAN:NOCLIP+SOLID+STROKE
+         1704216066.685 20125 20143 I Unity   : [showcase] gpu time — scene layout at 2340x1080 over 239 frames — gpu mean 1.52 p50 1.52 p95 1.55 max 1.60 ms, unread 1 | arm xc, renderer painter, materials 3:KIND+LEAN:NOCLIP+SOLID+STROKE
+         1704216067.017 20125 20143 I Unity   : [showcase] renderer: painter
+         1704216067.037 20125 20143 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216067.037 20125 20143 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216067.038 20125 20143 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216067.039 20125 20143 I Unity   : [showcase] drew scene layout: 91 instance(s), rung RawBuffer
+         1704216070.999 20125 20143 I Unity   : [showcase] gpu time — scene layout at 2340x1080 over 239 frames — gpu mean 1.50 p50 1.50 p95 1.55 max 1.66 ms, unread 1 | arm xc2, renderer painter, materials 3:KIND+LEAN:NOCLIP+SOLID+STROKE
+         1704216074.996 20125 20143 I Unity   : [showcase] gpu time — scene layout at 2340x1080 over 239 frames — gpu mean 1.52 p50 1.52 p95 1.55 max 1.68 ms, unread 1 | arm xc2, renderer painter, materials 3:KIND+LEAN:NOCLIP+SOLID+STROKE
+         1704216078.994 20125 20143 I Unity   : [showcase] gpu time — scene layout at 2340x1080 over 239 frames — gpu mean 1.52 p50 1.52 p95 1.55 max 1.68 ms, unread 1 | arm xc2, renderer painter, materials 3:KIND+LEAN:NOCLIP+SOLID+STROKE
+         1704216082.992 20125 20143 I Unity   : [showcase] gpu time — scene layout at 2340x1080 over 238 frames — gpu mean 1.52 p50 1.51 p95 1.55 max 1.63 ms, unread 2 | arm xc2, renderer painter, materials 3:KIND+LEAN:NOCLIP+SOLID+STROKE
+         1704216086.989 20125 20143 I Unity   : [showcase] gpu time — scene layout at 2340x1080 over 240 frames — gpu mean 1.51 p50 1.51 p95 1.55 max 1.65 ms, unread 0 | arm xc2, renderer painter, materials 3:KIND+LEAN:NOCLIP+SOLID+STROKE
+         1704216087.338 20125 20143 I Unity   : [showcase] renderer: painter
+         1704216087.354 20125 20143 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216087.354 20125 20143 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216087.354 20125 20143 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216087.357 20125 20143 I Unity   : [showcase] drew scene layout: 91 instance(s), rung RawBuffer
+         1704216088.613 20125 20143 I Unity   : [showcase] renderer: painter
+         1704216088.641 20125 20143 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216088.641 20125 20143 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216088.641 20125 20143 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216088.642 20125 20143 I Unity   : [showcase] drew scene layout: 91 instance(s), rung RawBuffer
+         1704216089.876 20125 20143 I Unity   : [showcase] renderer: painter
+         1704216089.907 20125 20143 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216089.907 20125 20143 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216089.907 20125 20143 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216089.908 20125 20143 I Unity   : [showcase] drew scene layout: 91 instance(s), rung RawBuffer
+         1704216091.136 20125 20143 I Unity   : [showcase] renderer: painter
+         1704216091.156 20125 20143 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216091.156 20125 20143 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216091.156 20125 20143 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216091.157 20125 20143 I Unity   : [showcase] drew scene layout: 91 instance(s), rung RawBuffer
+         1704216092.401 20125 20143 I Unity   : [showcase] renderer: painter
+         1704216092.418 20125 20143 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216092.418 20125 20143 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216092.419 20125 20143 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704216092.419 20125 20143 I Unity   : [showcase] drew scene layout: 91 instance(s), rung RawBuffer
+         1704216093.475 20125 20143 I Unity   : [showcase] renderer: canvas
+         1704216093.563 20125 20143 I Unity   : [showcase] drew scene layout: 30 element(s) through the canvas, 5 sprite(s), 0 isolated, 0 run(s) without text
+         1704216097.550 20125 20143 I Unity   : [showcase] gpu time — scene layout at 2340x1080 over 239 frames — gpu mean 2.36 p50 2.16 p95 2.20 max 53.15 ms, unread 1 | arm canvas, renderer canvas, materials -
+         1704216101.548 20125 20143 I Unity   : [showcase] gpu time — scene layout at 2340x1080 over 239 frames — gpu mean 2.17 p50 2.17 p95 2.20 max 2.32 ms, unread 1 | arm canvas, renderer canvas, materials -
+         1704216105.547 20125 20143 I Unity   : [showcase] gpu time — scene layout at 2340x1080 over 240 frames — gpu mean 2.17 p50 2.17 p95 2.21 max 2.23 ms, unread 0 | arm canvas, renderer canvas, materials -
+         1704216109.543 20125 20143 I Unity   : [showcase] gpu time — scene layout at 2340x1080 over 237 frames — gpu mean 2.10 p50 2.06 p95 2.20 max 2.22 ms, unread 3 | arm canvas, renderer canvas, materials -
+         1704216113.540 20125 20143 I Unity   : [showcase] gpu time — scene layout at 2340x1080 over 240 frames — gpu mean 2.15 p50 2.17 p95 2.20 max 2.34 ms, unread 0 | arm canvas, renderer canvas, materials -
+         1704216113.807 20125 20143 I Unity   : [showcase] renderer: none
+         1704216113.812 20125 20143 I Unity   : [showcase] drew scene layout: the empty floor
+         1704216117.787 20125 20143 I Unity   : [showcase] gpu time — scene layout at 2340x1080 over 239 frames — gpu mean 0.70 p50 0.67 p95 0.71 max 2.27 ms, unread 1 | arm none, renderer none, materials -
+         1704216121.786 20125 20143 I Unity   : [showcase] gpu time — scene layout at 2340x1080 over 240 frames — gpu mean 0.69 p50 0.68 p95 0.71 max 0.83 ms, unread 0 | arm none, renderer none, materials -
+         1704216125.783 20125 20143 I Unity   : [showcase] gpu time — scene layout at 2340x1080 over 240 frames — gpu mean 0.69 p50 0.70 p95 0.72 max 0.84 ms, unread 0 | arm none, renderer none, materials -
+         1704216129.780 20125 20143 I Unity   : [showcase] gpu time — scene layout at 2340x1080 over 240 frames — gpu mean 0.69 p50 0.69 p95 0.71 max 0.84 ms, unread 0 | arm none, renderer none, materials -
+         1704216133.778 20125 20143 I Unity   : [showcase] gpu time — scene layout at 2340x1080 over 239 frames — gpu mean 0.69 p50 0.68 p95 0.71 max 0.76 ms, unread 1 | arm none, renderer none, materials -

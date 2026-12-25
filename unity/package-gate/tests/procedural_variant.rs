@@ -40,6 +40,9 @@ fn read(path: &str) -> String {
 
 /// Every program of a blended shader declares the local keyword, and no
 /// program of a lit shader names it in any pragma.
+///
+/// The variants a blended shader compiles are the product of its
+/// `multi_compile` lines, and R-E6 keeps them all, so the whole list is exact.
 #[test]
 fn the_blended_shaders_declare_the_procedural_variant_and_the_lit_shaders_do_not() {
     let pragma = format!("#pragma multi_compile_local _ {KEYWORD}");
@@ -75,6 +78,34 @@ fn the_blended_shaders_declare_the_procedural_variant_and_the_lit_shaders_do_not
                      exactly once. DASHSCENE_CLASS_{class} draws through \
                      DrawProcedural, and without the variant the material's \
                      keyword selects nothing."
+                );
+                let variants: Vec<&str> = body
+                    .lines()
+                    .map(str::trim)
+                    .filter(|line| {
+                        ["#pragma multi_compile", "#pragma shader_feature"]
+                            .iter()
+                            .any(|start| line.starts_with(start))
+                    })
+                    .collect();
+                let mut expected = vec![
+                    "#pragma multi_compile _ DOTS_INSTANCING_ON",
+                    "#pragma multi_compile_local _ DS_ONE_CLIP_BOX DS_HAS_CLIPS",
+                ];
+                if class == "UNLIT_OVERLAY" {
+                    expected.push("#pragma multi_compile_local _ DS_HAS_STROKES");
+                }
+                expected.push(&pragma);
+                if class == "UNLIT_OVERLAY" {
+                    expected.push(
+                        "#pragma multi_compile_local _ DS_ONLY_SOLID DS_ONLY_GRADIENT \
+                         DS_ONLY_STROKE",
+                    );
+                }
+                assert_eq!(
+                    variants, expected,
+                    "{path}: the HLSLPROGRAM at byte {at} does not declare exactly these \
+                     keyword groups."
                 );
                 declaring.insert(class.clone());
             } else {
@@ -132,6 +163,40 @@ fn the_editor_gate_compiles_the_procedural_variant() {
             "the keyword sets each declaring shader must yield bytes for are \
              not the keyword alone and with DOTS_INSTANCING_ON",
         ),
+        (
+            "RequiredOnlySets = { \"DASHSCENE_PROCEDURAL + DS_ONLY_SOLID\", \
+             \"DOTS_INSTANCING_ON + DASHSCENE_PROCEDURAL + DS_ONLY_SOLID\", \
+             \"DASHSCENE_PROCEDURAL + DS_ONLY_GRADIENT\", \
+             \"DOTS_INSTANCING_ON + DASHSCENE_PROCEDURAL + DS_ONLY_GRADIENT\", \
+             \"DASHSCENE_PROCEDURAL + DS_ONLY_STROKE\", \
+             \"DOTS_INSTANCING_ON + DASHSCENE_PROCEDURAL + DS_ONLY_STROKE\", \
+             \"DASHSCENE_PROCEDURAL + DS_ONE_CLIP_BOX + DS_ONLY_SOLID\", \
+             \"DOTS_INSTANCING_ON + DASHSCENE_PROCEDURAL + DS_ONE_CLIP_BOX + DS_ONLY_SOLID\", \
+             \"DASHSCENE_PROCEDURAL + DS_ONE_CLIP_BOX + DS_ONLY_GRADIENT\", \
+             \"DOTS_INSTANCING_ON + DASHSCENE_PROCEDURAL + DS_ONE_CLIP_BOX + DS_ONLY_GRADIENT\", \
+             \"DASHSCENE_PROCEDURAL + DS_ONE_CLIP_BOX + DS_ONLY_STROKE\", \
+             \"DOTS_INSTANCING_ON + DASHSCENE_PROCEDURAL + DS_ONE_CLIP_BOX + DS_ONLY_STROKE\", \
+             \"DASHSCENE_PROCEDURAL + DS_ONE_CLIP_BOX\", \
+             \"DOTS_INSTANCING_ON + DASHSCENE_PROCEDURAL + DS_ONE_CLIP_BOX\", \
+             \"DASHSCENE_PROCEDURAL + DS_ONE_CLIP_BOX + DS_HAS_STROKES\", \
+             \"DOTS_INSTANCING_ON + DASHSCENE_PROCEDURAL + DS_ONE_CLIP_BOX + DS_HAS_STROKES\", };",
+            "the keyword sets UnlitOverlay.shader must also yield bytes for are \
+             not each kind's program, without clip code and with the code for one \
+             box, and the general program under the one-box keyword, alone and with \
+             DOTS_INSTANCING_ON",
+        ),
+        (
+            "RequiredGlyphSets = { \"DASHSCENE_PROCEDURAL + DS_ONE_CLIP_BOX\", \
+             \"DOTS_INSTANCING_ON + DASHSCENE_PROCEDURAL + DS_ONE_CLIP_BOX\", };",
+            "the keyword sets Text.shader must also yield bytes for are not the \
+             program for one clip box, alone and with DOTS_INSTANCING_ON",
+        ),
+        (
+            "var requiredSets = RequiredProceduralSets.Concat( \
+             Path.GetFileName(path) == \"UnlitOverlay.shader\" ? RequiredOnlySets : RequiredGlyphSets);",
+            "the programs for one kind are not required of UnlitOverlay.shader, or \
+             the one-box program of Text.shader",
+        ),
     ] {
         assert!(
             squeezed_literals.contains(needle),
@@ -158,8 +223,20 @@ fn the_editor_gate_compiles_the_procedural_variant() {
              procedural variant does not fail the gate",
         ),
         (
-            "foreach (var set in RequiredProceduralSets) { if (!proceduralBySet.TryGetValue(set, out var compiled) || compiled == 0) { failures.Add(",
-            "a declaring shader that yields no variant for one of the two \
+            "var onlys = DeclaredKeywords(path, OnlyKeywordPrefix); foreach (var only in onlys) { \
+             keywordSets.Add(new[] { ProceduralKeyword, only }); \
+             keywordSets.Add(new[] { DotsKeyword, ProceduralKeyword, only }); \
+             keywordSets.Add(new[] { ProceduralKeyword, OneClipKeyword, only }); \
+             keywordSets.Add(new[] { DotsKeyword, ProceduralKeyword, OneClipKeyword, only }); } \
+             foreach (var set in OneClipSets(path)) { keywordSets.Add(set); \
+             keywordSets.Add(set.Prepend(DotsKeyword).ToArray()); }",
+            "the program of each kind, the one-box program of each kind and of a \
+             glyph, and the general program under the one-box keyword are not \
+             compiled for every graphics API, alone and with DOTS_INSTANCING_ON",
+        ),
+        (
+            "foreach (var set in requiredSets) { if (!proceduralBySet.TryGetValue(set, out var compiled) || compiled == 0) { failures.Add(",
+            "a declaring shader that yields no variant for one of its required \
              keyword sets does not fail the gate",
         ),
         (
@@ -183,8 +260,8 @@ fn the_editor_gate_compiles_the_procedural_variant() {
 /// The rows are read in the fragment stage there. Where the source reads them
 /// before it knows the kind, the compiled code loads a gradient's two rows and a
 /// solid's one for every pixel, so the most rows on one path is three. The
-/// shaders' correct count is always two, so the counter is also run on a fixed
-/// text in which it counts four. Its stroke and glyph rows have a swizzled index,
+/// correct count is two there, and one for the ordered path's solid program, so
+/// the counter is also run on a fixed text in which it counts four. Its stroke and glyph rows have a swizzled index,
 /// the form the compiled text has, so a pattern that misses that form fails
 /// there. The same step refuses a 16-bit value in the two blended shaders. **This pins that the steps run and reach `failures`**; the
 /// counts themselves need the editor.
@@ -196,7 +273,8 @@ fn the_editor_gate_counts_the_rows_a_pixel_loads() {
     for needle in [
         "DotsTextSets = { (\"LitCutout.shader\", 4), (\"LitOpaque.shader\", 4), \
          (\"Text.shader\", 2), (\"UnlitOverlay.shader\", 4), };",
-        "const int RowsPerPath = 2;",
+        "RowsPerPath = { (\"DS_ONLY_SOLID\", 1), (\"DS_ONLY_GRADIENT\", 2), \
+         (\"DS_ONLY_STROKE\", 2), (\"glyph\", 2), (\"general\", 2), };",
         "const int RowSampleLoads = 4;",
     ] {
         assert!(
@@ -230,9 +308,11 @@ fn the_editor_gate_counts_the_rows_a_pixel_loads() {
     assert!(
         run.contains(
             "CheckPrecisionSamples(failures); CheckRowLoadSample(failures); \
-             CheckBufferSample(failures); declaringShaders.Sort(StringComparer.Ordinal);"
+             CheckBufferSample(failures); CheckTextureSample(failures); \
+             CheckLocationSample(failures); \
+             declaringShaders.Sort(StringComparer.Ordinal);"
         ),
-        "{GATE}'s Run does not run the row counter and the buffer parser on their \
+        "{GATE}'s Run does not run the two counters and the two parsers on their \
          fixed samples on every run, after the shader loop."
     );
     assert!(
@@ -251,7 +331,8 @@ fn the_editor_gate_counts_the_rows_a_pixel_loads() {
          var info = pass.CompileVariant( UnityEditor.Rendering.ShaderType.Vertex, set, \
          UnityEditor.Rendering.ShaderCompilerPlatform.GLES3x, BuildTarget.Android);",
         "if (fragment == null) { failures.Add(",
-        "var loads = MostRowLoads(fragment); if (loads != RowsPerPath) { failures.Add(",
+        "var loads = MostRowLoads(fragment); var expectedRows = ExpectedRows(path, set); \
+         if (loads != expectedRows) { failures.Add(",
         "var faults = PrecisionFaults(fragment); \
          if (ProceduralShaders.Contains(Path.GetFileName(path))) { \
          foreach (var fault in faults) { failures.Add(",
@@ -271,9 +352,25 @@ fn the_editor_gate_counts_the_rows_a_pixel_loads() {
     );
     assert_runs_to_its_end("CheckDotsGlesText", &check);
     assert!(
+        gate_member(&raw, "private static int ExpectedRows(")
+            .1
+            .contains("return RowsPerPath .Where(row => row.Program == ProgramOf(path, set)) .Sum(row => row.Rows);"),
+        "{GATE}'s ExpectedRows is not the row of `RowsPerPath` for the program."
+    );
+    assert!(
+        gate_member(&raw, "private static string ProgramOf(")
+            .1
+            .contains(
+                "return set.FirstOrDefault( \
+             word => word.StartsWith(OnlyKeywordPrefix, StringComparison.Ordinal)) \
+             ?? (Path.GetFileName(path) == \"Text.shader\" ? \"glyph\" : \"general\");"
+            ),
+        "{GATE}'s ProgramOf does not name the program by its `DS_ONLY_*` keyword."
+    );
+    assert!(
         member("private static List<string[]> KindSets(").contains(
             "var sets = new List<string[]> { new[] { keyword } }; \
-             foreach (var kind in kinds) { \
+             foreach (var kind in DeclaredKeywords(path, KindKeywordPrefix)) { \
              sets.AddRange(sets.ConvertAll(set => set.Append(kind).ToArray())); } \
              return sets;"
         ),
@@ -307,18 +404,52 @@ fn the_editor_gate_reads_the_compiled_gles_text() {
              guarantees",
         ),
         (
-            "GlesTextSets = { (\"Text.shader\", 2), (\"UnlitOverlay.shader\", 4), };",
+            "GlesTextSets = { (\"Text.shader\", 3), (\"UnlitOverlay.shader\", 15), };",
             "the number of keyword sets each blended shader must be read under \
-             is not every combination of the DS_HAS_* keywords it declares",
+             is not every program the ordered path can draw with, and the general \
+             one under the one-box keyword",
+        ),
+        (
+            "const string OneClipKeyword = \"DS_ONE_CLIP_BOX\";",
+            "the one-box programs are not found by their keyword",
+        ),
+        (
+            "var oneBox = set.Contains(OneClipKeyword) && !loopsForOneBox; \
+             if (vertexBuffers.Contains(\"_DsClipBoxes\") != oneBox)",
+            "a vertex stage may read the clip boxes outside a one-box program, or \
+             need not read them in one",
+        ),
+        (
+            "const int MostLocations = 6; private const int MostOneClipLocations = 9;",
+            "the interpolant locations are not held to six, and to nine with one \
+             clip box",
+        ),
+        (
+            "const string OnlyKeywordPrefix = \"DS_ONLY_\";",
+            "the programs per kind are not found by their keywords' prefix",
+        ),
+        (
+            "ProgramTextures = { (\"DS_ONLY_SOLID\", new string[0]), \
+             (\"DS_ONLY_GRADIENT\", new[] { \"_DsGradientStrip\" }), \
+             (\"DS_ONLY_STROKE\", new string[0]), };",
+            "a solid or a stroke program may sample a texture, or a gradient \
+             program need not sample the strip",
+        ),
+        (
+            "ForeignBuffers = { (\"DS_ONLY_SOLID\", new[] { \"_DsGlyphs\", \"_DsStrokes\" }), \
+             (\"DS_ONLY_GRADIENT\", new[] { \"_DsGlyphs\", \"_DsStrokes\" }), \
+             (\"DS_ONLY_STROKE\", new[] { \"_DsGlyphs\", \"_DsPaints\" }), };",
+            "a program for one kind may read the table of another",
         ),
         (
             "vertexBuffers.Contains(\"_DsInstances\")",
             "the vertex stage's instance buffer is not looked for",
         ),
         (
-            "set.Contains(\"DS_HAS_CLIPS\") ? new[] { \"_DsClipBoxes\" } : Array.Empty<string>();",
+            "set.Contains(\"DS_HAS_CLIPS\") || loopsForOneBox ? new[] { \"_DsClipBoxes\" } \
+             : Array.Empty<string>();",
             "the storage buffers the fragment stage may read are not the clip \
-             boxes with DS_HAS_CLIPS and none without",
+             boxes with the clip loop and none without",
         ),
     ] {
         assert!(
@@ -361,9 +492,8 @@ fn the_editor_gate_reads_the_compiled_gles_text() {
     let check = member("private static void CheckGlesText(");
     for (needle, why) in [
         (
-            "foreach (var set in KindSets(path, ProceduralKeyword))",
-            "the sets are not the procedural keyword with every combination of \
-             the kind keywords",
+            "foreach (var set in OrderedSets(path))",
+            "the sets are not the programs the ordered path can draw with",
         ),
         (
             "pass.CompileVariant( UnityEditor.Rendering.ShaderType.Vertex, set, \
@@ -385,10 +515,31 @@ fn the_editor_gate_reads_the_compiled_gles_text() {
              guarantees does not fail the gate",
         ),
         (
+            "var locations = InterpolantLocations(vertex); \
+             var mostLocations = oneBox ? MostOneClipLocations : MostLocations; \
+             if (locations > mostLocations) { failures.Add(",
+            "a program with too many interpolant locations does not fail the gate",
+        ),
+        (
             "var vertexRows = MostRowLoads(vertex); \
-             if (vertexRows != RowsPerPath) { failures.Add(",
+             var expectedRows = ExpectedRows(path, set); \
+             if (vertexRows != expectedRows) { failures.Add(",
             "a vertex stage that loads the rows of a kind the instance does not \
              have does not fail the gate",
+        ),
+        (
+            "var foreign = ReadsOfAnotherKind( \
+             program, vertexBuffers.Concat(fragmentBuffers)); \
+             if (foreign.Count > 0) { failures.Add(",
+            "a program for one kind that reads the table of another does not fail \
+             the gate",
+        ),
+        (
+            "var textures = SampledTextures(fragment); \
+             foreach (var row in ProgramTextures.Where(row => row.Program == program)) { \
+             if (!textures.SequenceEqual(row.Textures)) { failures.Add(",
+            "a program for one kind that samples other textures than its own does \
+             not fail the gate",
         ),
         (
             "fragmentBuffers)}",
@@ -428,6 +579,63 @@ fn the_editor_gate_reads_the_compiled_gles_text() {
         );
     }
     assert_runs_to_its_end("CheckGlesText", &check);
+
+    let sets = gate_member(&raw, "private static List<string[]> OrderedSets(").1;
+    assert!(
+        sets.contains(
+            "var sets = KindSets(path, ProceduralKeyword); \
+             var onlys = DeclaredKeywords(path, OnlyKeywordPrefix); foreach (var only in onlys) { \
+             sets.Add(new[] { ProceduralKeyword, only }); \
+             sets.Add(new[] { ProceduralKeyword, \"DS_HAS_CLIPS\", only }); \
+             sets.Add(new[] { ProceduralKeyword, OneClipKeyword, only }); } \
+             sets.AddRange(OneClipSets(path)); return sets;"
+        ),
+        "{GATE}'s OrderedSets is not the general program with every combination of \
+         the DS_HAS_* keywords and under the one-box keyword, and each kind's program \
+         and the glyph's in the three clip states."
+    );
+    for (signature, needle) in [
+        (
+            "private static List<string[]> OneClipSets(",
+            "var sets = new List<string[]> { new[] { ProceduralKeyword, OneClipKeyword } }; \
+             foreach (var kind in DeclaredKeywords(path, KindKeywordPrefix) \
+             .Where(k => k != \"DS_HAS_CLIPS\")) { \
+             sets.Add(new[] { ProceduralKeyword, OneClipKeyword, kind }); } return sets;",
+        ),
+        (
+            "private static bool LoopsForOneBox(",
+            "return set.Contains(OneClipKeyword) && ProgramOf(path, set) == \"general\";",
+        ),
+    ] {
+        assert!(
+            gate_member(&raw, signature).1.contains(needle),
+            "{GATE}'s `{signature}` does not contain `{needle}`."
+        );
+    }
+    for (signature, needle) in [
+        (
+            "private static void CheckTextureSample(",
+            "var textures = SampledTextures(string.Join(\"\\n\", TextureSample)); \
+             if (!textures.SequenceEqual(TextureSampleNames)) { failures.Add(",
+        ),
+        (
+            "private static void CheckLocationSample(",
+            "var locations = InterpolantLocations(string.Join(\"\\n\", LocationSample)); \
+             if (locations != LocationSampleCount) { failures.Add(",
+        ),
+        (
+            "private static void CheckBufferSample(",
+            "foreach (var (program, expected) in ForeignBuffers) { \
+             var foreign = ReadsOfAnotherKind(program, buffers); \
+             if (!foreign.SequenceEqual(expected)) { failures.Add(",
+        ),
+    ] {
+        assert!(
+            gate_member(&raw, signature).1.contains(needle),
+            "{GATE}'s `{signature}` does not contain `{needle}`: a parser that finds \
+             nothing does not fail the gate."
+        );
+    }
 
     let sample = gate_member(&raw, "private static void CheckBufferSample(").1;
     assert!(

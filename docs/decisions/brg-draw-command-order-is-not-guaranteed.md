@@ -24,10 +24,10 @@
 ## Context
 
 A dashscene document is a flat list drawn back to front. The two SHADERS a text
-document draws through — `UnlitOverlay`, the class material, and `Text`, one
-material per glyph atlas — declare `ZWrite Off` and `ZTest Always`, so on that
-path there is no depth buffer and no depth test: sequence is the only thing that
-decides what covers what.
+document draws through — `UnlitOverlay`, for the nodes, and `Text`, whose
+materials belong to one glyph atlas each — declare `ZWrite Off` and
+`ZTest Always`, so on that path there is no depth buffer and no depth test:
+sequence is the only thing that decides what covers what.
 
 **`Text` is not a `MaterialClass`.** That enum has three values —
 `UnlitOverlay`, `LitOpaque` and `LitCutout` (`PaintHeap.cs`) — and the latter
@@ -53,7 +53,9 @@ painter's order through them.
 **Amended 2026-10-10 (story #1448): D1, D4 and D5 bind only the two lit
 classes.** `UnlitOverlay` nodes and every glyph run, in every painter, now draw
 through an ordered render-graph pass, one draw per contiguous same-material run
-in document order. On that pass the document order is the draw order, and no
+in document order. Since story #1504 the kind of paint and the clip state also
+select the material, so they end a run too, except in a frame where that gives
+more than 64 runs. On that pass the document order is the draw order, and no
 draw carries a sorting key. The reason is draw order, not the cost of one
 command per instance, and
 [`unity-painter-uses-brg.md`](unity-painter-uses-brg.md) D1's amendment states

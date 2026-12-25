@@ -1,0 +1,12 @@
+14:03:47 cost r1-clip-product start: -renderer painter -pulse 0; hash ok; battery 32.1 C, Thermal Status: 0, cores 0-7, governor schedutil
+14:07:20 cost r1-clip-product end: exit 0; hash ok; battery 33.0 C, Thermal Status: 0, cores 0-7, governor schedutil
+14:07:28 cost r1-clip-noneloop start: -renderer painter -pulse 0 -clip-state none-as-loop; hash ok; battery 33.0 C, Thermal Status: 0, cores 0-7, governor schedutil
+14:11:01 cost r1-clip-noneloop end: exit 0; hash ok; battery 33.9 C, Thermal Status: 0, cores 0-7, governor schedutil
+14:11:09 cost r1-clip-oneloop start: -renderer painter -pulse 0 -clip-state onebox-as-loop; hash ok; battery 33.9 C, Thermal Status: 0, cores 0-7, governor schedutil
+14:14:42 cost r1-clip-oneloop end: exit 0; hash ok; battery 35.1 C, Thermal Status: 0, cores 0-7, governor schedutil
+14:14:50 cost r2-clip-oneloop start: -renderer painter -pulse 0 -clip-state onebox-as-loop; hash ok; battery 35.1 C, Thermal Status: 1, cores 0-7, governor schedutil
+14:18:22 cost r2-clip-oneloop end: exit 0; hash ok; battery 35.2 C, Thermal Status: 1, cores 0-7, governor schedutil
+14:18:30 cost r2-clip-noneloop start: -renderer painter -pulse 0 -clip-state none-as-loop; hash ok; battery 35.2 C, Thermal Status: 1, cores 0-7, governor schedutil
+14:22:03 cost r2-clip-noneloop end: exit 0; hash ok; battery 33.8 C, Thermal Status: 0, cores 0-7, governor schedutil
+14:22:11 cost r2-clip-product start: -renderer painter -pulse 0; hash ok; battery 33.8 C, Thermal Status: 0, cores 0-7, governor schedutil
+14:25:44 cost r2-clip-product end: exit 0; hash ok; battery 33.2 C, Thermal Status: 0, cores 0-7, governor schedutil

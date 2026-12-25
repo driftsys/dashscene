@@ -509,6 +509,15 @@ and not a take of the six rows, which are taken again at the end of the story.
 The numbers are in `docs/design/android-toolchain.md`, "The vertex-stage reads,
 an interim reading (2026-12-24)".
 
+**A second interim reading, of 2026-12-25, does not rule on the criterion
+either.** Story #1504's step 2a moved the arithmetic that is constant or linear
+over a quad to the vertex stage, and draws each run with a program for its kind
+of paint and its clip state. On two rounds, at rest and in a transition, the
+painter's GPU time is below the Canvas's on `layout` and above it on `surfaces`
+and `typography`. The criterion is not ruled on before step 2b, when the six
+rows are taken again. The numbers are in `docs/design/android-toolchain.md`,
+"The run programs, an interim reading (2026-12-25)".
+
 **The budget record's D1 is met by the Unity painter**: `surfaces` at the panel
 rate in all three takes, at rest and in a transition.
 

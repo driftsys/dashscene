@@ -28,7 +28,7 @@ float4 clamp_radii(float2 half_size, float4 radii)
 {
     float f = 1.0;
 
-    float width_2 = (2.0 * half_size.x);
+    float width_3 = (2.0 * half_size.x);
     float height = (2.0 * half_size.y);
     float top = (radii.x + radii.y);
     float right = (radii.y + radii.z);
@@ -36,11 +36,11 @@ float4 clamp_radii(float2 half_size, float4 radii)
     float left = (radii.w + radii.x);
     if ((top > 0.0)) {
         float _e24 = f;
-        f = min(_e24, (width_2 / top));
+        f = min(_e24, (width_3 / top));
     }
     if ((bottom > 0.0)) {
         float _e29 = f;
-        f = min(_e29, (width_2 / bottom));
+        f = min(_e29, (width_3 / bottom));
     }
     if ((right > 0.0)) {
         float _e34 = f;
@@ -54,16 +54,27 @@ float4 clamp_radii(float2 half_size, float4 radii)
     return (radii * min(_e42, 1.0));
 }
 
-float rounded_box_sdf(float2 p, float2 half_size_1, float4 radii_in)
+float rounded_box_sdf_clamped(float2 p, float2 half_size_1, float4 radii_1)
 {
-    const float4 _e3 = clamp_radii(half_size_1, radii_in);
     bool top_1 = (p.y < 0.0);
     bool left_1 = (p.x < 0.0);
-    float top_r = (left_1 ? _e3.x : _e3.y);
-    float bottom_r = (left_1 ? _e3.w : _e3.z);
+    float top_r = (left_1 ? radii_1.x : radii_1.y);
+    float bottom_r = (left_1 ? radii_1.w : radii_1.z);
     float r = (top_1 ? top_r : bottom_r);
     float2 q = ((abs(p) - half_size_1) + (r).xx);
     return ((min(max(q.x, q.y), 0.0) + length(max(q, (0.0).xx))) - r);
+}
+
+float rounded_box_sdf(float2 p_1, float2 half_size_2, float4 radii_in)
+{
+    const float4 _e3 = clamp_radii(half_size_2, radii_in);
+    const float _e4 = rounded_box_sdf_clamped(p_1, half_size_2, _e3);
+    return _e4;
+}
+
+float coverage_ramp(float scaled)
+{
+    return clamp((0.5 - scaled), 0.0, 1.0);
 }
 
 float coverage(float d, float width)
@@ -71,7 +82,8 @@ float coverage(float d, float width)
     if ((width <= 0.0)) {
         return ((d <= 0.0) ? 1.0 : 0.0);
     }
-    return clamp((0.5 - (d / width)), 0.0, 1.0);
+    const float _e10 = coverage_ramp((d / width));
+    return _e10;
 }
 
 float median3_(float3 v)
@@ -86,7 +98,7 @@ float msdf_coverage(float3 sample_, float px_range)
     return clamp(((signed_distance * px_range) + 0.5), 0.0, 1.0);
 }
 
-float2 gradient_local(float2 p_1, float2 origin, float2 primary, float2 secondary)
+float2 gradient_local(float2 p_2, float2 origin, float2 primary, float2 secondary)
 {
     float2 u = (primary - origin);
     float2 v_1 = (secondary - origin);
@@ -94,36 +106,66 @@ float2 gradient_local(float2 p_1, float2 origin, float2 primary, float2 secondar
     if ((abs(det) <= 1e-20)) {
         return (0.0).xx;
     }
-    float2 d_2 = (p_1 - origin);
+    float2 d_2 = (p_2 - origin);
     return (float2(((d_2.x * v_1.y) - (d_2.y * v_1.x)), ((u.x * d_2.y) - (u.y * d_2.x))) / (det).xx);
 }
 
-float gradient_linear_t(float2 p_2, float2 origin_1, float2 primary_1, float2 secondary_1)
+float gradient_linear_from_local(float2 local)
 {
-    const float2 _e4 = gradient_local(p_2, origin_1, primary_1, secondary_1);
-    return clamp(_e4.x, 0.0, 1.0);
+    return clamp(local.x, 0.0, 1.0);
 }
 
-float gradient_radial_t(float2 p_3, float2 origin_2, float2 primary_2, float2 secondary_2)
+float gradient_linear_t(float2 p_3, float2 origin_1, float2 primary_1, float2 secondary_1)
 {
-    const float2 _e4 = gradient_local(p_3, origin_2, primary_2, secondary_2);
-    return clamp(length(_e4), 0.0, 1.0);
+    const float2 _e4 = gradient_local(p_3, origin_1, primary_1, secondary_1);
+    const float _e5 = gradient_linear_from_local(_e4);
+    return _e5;
 }
 
-float gradient_angular_t(float2 p_4, float2 origin_3, float2 primary_3, float2 secondary_3)
+float gradient_radial_from_local(float2 local_1)
 {
-    const float2 _e4 = gradient_local(p_4, origin_3, primary_3, secondary_3);
-    if ((dot(_e4, _e4) <= 0.0)) {
+    return clamp(length(local_1), 0.0, 1.0);
+}
+
+float gradient_radial_t(float2 p_4, float2 origin_2, float2 primary_2, float2 secondary_2)
+{
+    const float2 _e4 = gradient_local(p_4, origin_2, primary_2, secondary_2);
+    const float _e5 = gradient_radial_from_local(_e4);
+    return _e5;
+}
+
+float gradient_angular_from_local(float2 local_2)
+{
+    if ((dot(local_2, local_2) <= 0.0)) {
         return 0.0;
     }
-    return frac(((atan2(_e4.y, _e4.x) / 6.2831855) + 1.0));
+    return frac(((atan2(local_2.y, local_2.x) / 6.2831855) + 1.0));
 }
 
-float gradient_diamond_t(float2 p_5, float2 origin_4, float2 primary_4, float2 secondary_4)
+float gradient_angular_snapped_from_local(float2 local_3, float2 tolerance)
 {
-    const float2 _e4 = gradient_local(p_5, origin_4, primary_4, secondary_4);
-    float2 local = abs(_e4);
-    return clamp((local.x + local.y), 0.0, 1.0);
+    const float _e5 = gradient_angular_from_local((local_3 * step(tolerance, abs(local_3))));
+    return _e5;
+}
+
+float gradient_angular_t(float2 p_5, float2 origin_3, float2 primary_3, float2 secondary_3)
+{
+    const float2 _e4 = gradient_local(p_5, origin_3, primary_3, secondary_3);
+    const float _e5 = gradient_angular_from_local(_e4);
+    return _e5;
+}
+
+float gradient_diamond_from_local(float2 local_4)
+{
+    float2 folded = abs(local_4);
+    return clamp((folded.x + folded.y), 0.0, 1.0);
+}
+
+float gradient_diamond_t(float2 p_6, float2 origin_4, float2 primary_4, float2 secondary_4)
+{
+    const float2 _e4 = gradient_local(p_6, origin_4, primary_4, secondary_4);
+    const float _e5 = gradient_diamond_from_local(_e4);
+    return _e5;
 }
 
 float gradient_segment_t(float t, float lo, float hi)
@@ -174,7 +216,7 @@ float4 gradient_ramp(float t_1, float offsets[8], float4 colours[8], uint count)
     return _e36;
 }
 
-float stroke_coverage(float d_1, float width_1, float align, float aa)
+float2 stroke_band(float width_1, float align)
 {
     float centre = 0.0;
 
@@ -187,13 +229,24 @@ float stroke_coverage(float d_1, float width_1, float align, float aa)
             centre = (width_1 * 0.5);
         }
     }
-    float _e16 = centre;
-    float lo_1 = (_e16 - (width_1 * 0.5));
-    float _e20 = centre;
-    float hi_1 = (_e20 + (width_1 * 0.5));
-    const float _e25 = coverage((d_1 - hi_1), aa);
-    const float _e27 = coverage((d_1 - lo_1), aa);
-    return clamp((_e25 - _e27), 0.0, 1.0);
+    float _e14 = centre;
+    float _e18 = centre;
+    return float2((_e14 - (width_1 * 0.5)), (_e18 + (width_1 * 0.5)));
+}
+
+float stroke_band_coverage(float past_hi, float past_lo)
+{
+    const float _e2 = coverage_ramp(past_hi);
+    const float _e3 = coverage_ramp(past_lo);
+    return clamp((_e2 - _e3), 0.0, 1.0);
+}
+
+float stroke_coverage(float d_1, float width_2, float align_1, float aa)
+{
+    const float2 _e4 = stroke_band(width_2, align_1);
+    const float _e7 = coverage((d_1 - _e4.y), aa);
+    const float _e10 = coverage((d_1 - _e4.x), aa);
+    return clamp((_e7 - _e10), 0.0, 1.0);
 }
 
 float erf_approx(float x_in)
@@ -204,50 +257,50 @@ float erf_approx(float x_in)
     return (y_2 / sqrt((1.0 + (y_2 * y_2))));
 }
 
-float half_extent_at(float y, float2 half_size_2, float radius)
+float half_extent_at(float y, float2 half_size_3, float radius)
 {
-    float over = (abs(y) - (half_size_2.y - radius));
+    float over = (abs(y) - (half_size_3.y - radius));
     if ((over <= 0.0)) {
-        return half_size_2.x;
+        return half_size_3.x;
     }
     if ((over >= radius)) {
-        return (half_size_2.x - radius);
+        return (half_size_3.x - radius);
     }
-    return ((half_size_2.x - radius) + sqrt(max(((radius * radius) - (over * over)), 0.0)));
+    return ((half_size_3.x - radius) + sqrt(max(((radius * radius) - (over * over)), 0.0)));
 }
 
-float blur_row(float y_1, float px, float2 half_size_3, float4 radii_1, float inv)
+float blur_row(float y_1, float px, float2 half_size_4, float4 radii_2, float inv)
 {
     bool top_2 = (y_1 < 0.0);
-    float left_r = (top_2 ? radii_1.x : radii_1.w);
-    float right_r = (top_2 ? radii_1.y : radii_1.z);
-    const float _e13 = half_extent_at(y_1, half_size_3, left_r);
+    float left_r = (top_2 ? radii_2.x : radii_2.w);
+    float right_r = (top_2 ? radii_2.y : radii_2.z);
+    const float _e13 = half_extent_at(y_1, half_size_4, left_r);
     float left_2 = -(_e13);
-    const float _e15 = half_extent_at(y_1, half_size_3, right_r);
+    const float _e15 = half_extent_at(y_1, half_size_4, right_r);
     const float _e18 = erf_approx(((_e15 - px) * inv));
     const float _e21 = erf_approx(((left_2 - px) * inv));
     return (0.5 * (_e18 - _e21));
 }
 
-float blurred_rounded_box(float2 p_6, float2 half_size_4, float4 radii_in_1, float sigma)
+float blurred_rounded_box(float2 p_7, float2 half_size_5, float4 radii_in_1, float sigma)
 {
     float total = 0.0;
     int i_1 = int(0);
 
-    const float4 _e4 = clamp_radii(half_size_4, radii_in_1);
+    const float4 _e4 = clamp_radii(half_size_5, radii_in_1);
     if ((sigma <= 0.0)) {
-        const float _e7 = rounded_box_sdf(p_6, half_size_4, radii_in_1);
+        const float _e7 = rounded_box_sdf(p_7, half_size_5, radii_in_1);
         return ((_e7 <= 0.0) ? 1.0 : 0.0);
     }
     float inv_1 = (1.0 / (sigma * 1.4142135));
-    float box_lo = -(half_size_4.y);
-    float box_hi = half_size_4.y;
-    float lo_2 = max(box_lo, (p_6.y - (3.0 * sigma)));
-    float hi_2 = min(box_hi, (p_6.y + (3.0 * sigma)));
-    if ((hi_2 <= lo_2)) {
+    float box_lo = -(half_size_5.y);
+    float box_hi = half_size_5.y;
+    float lo_1 = max(box_lo, (p_7.y - (3.0 * sigma)));
+    float hi_1 = min(box_hi, (p_7.y + (3.0 * sigma)));
+    if ((hi_1 <= lo_1)) {
         return 0.0;
     }
-    float step_ = ((hi_2 - lo_2) / 12.0);
+    float step_ = ((hi_1 - lo_1) / 12.0);
     float norm = (0.3989423 / sigma);
     uint2 loop_bound_1 = uint2(4294967295u, 4294967295u);
     bool loop_init_1 = true;
@@ -266,27 +319,27 @@ float blurred_rounded_box(float2 p_6, float2 half_size_4, float4 radii_in_1, flo
         }
         {
             int _e44 = i_1;
-            float y_3 = (lo_2 + (step_ * (float(_e44) + 0.5)));
-            float dy = ((y_3 - p_6.y) / sigma);
+            float y_3 = (lo_1 + (step_ * (float(_e44) + 0.5)));
+            float dy = ((y_3 - p_7.y) / sigma);
             float _e53 = total;
-            const float _e55 = blur_row(y_3, p_6.x, half_size_4, _e4, inv_1);
+            const float _e55 = blur_row(y_3, p_7.x, half_size_5, _e4, inv_1);
             total = (_e53 + (((_e55 * norm) * exp(((-0.5 * dy) * dy))) * step_));
         }
     }
-    if ((lo_2 > box_lo)) {
-        const float _e71 = erf_approx(((lo_2 - p_6.y) * inv_1));
-        const float _e75 = erf_approx(((box_lo - p_6.y) * inv_1));
+    if ((lo_1 > box_lo)) {
+        const float _e71 = erf_approx(((lo_1 - p_7.y) * inv_1));
+        const float _e75 = erf_approx(((box_lo - p_7.y) * inv_1));
         float mass = (0.5 * (_e71 - _e75));
         float _e79 = total;
-        const float _e81 = blur_row(lo_2, p_6.x, half_size_4, _e4, inv_1);
+        const float _e81 = blur_row(lo_1, p_7.x, half_size_5, _e4, inv_1);
         total = (_e79 + (_e81 * mass));
     }
-    if ((hi_2 < box_hi)) {
-        const float _e88 = erf_approx(((box_hi - p_6.y) * inv_1));
-        const float _e92 = erf_approx(((hi_2 - p_6.y) * inv_1));
+    if ((hi_1 < box_hi)) {
+        const float _e88 = erf_approx(((box_hi - p_7.y) * inv_1));
+        const float _e92 = erf_approx(((hi_1 - p_7.y) * inv_1));
         float mass_1 = (0.5 * (_e88 - _e92));
         float _e96 = total;
-        const float _e98 = blur_row(hi_2, p_6.x, half_size_4, _e4, inv_1);
+        const float _e98 = blur_row(hi_1, p_7.x, half_size_5, _e4, inv_1);
         total = (_e96 + (_e98 * mass_1));
     }
     float _e101 = total;

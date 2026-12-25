@@ -1,0 +1,103 @@
+         1704272518.296  1840  3197 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.driftsys.dashscene.showcase/com.unity3d.player.UnityPlayerActivity (has extras)} with LAUNCH_SINGLE_TASK from uid 2000 (BAL_ALLOW_PERMISSION) result code=0
+         1704272520.866 26192 26210 W Unity   : [showcase] thread cost counters this player cannot record: Render Thread, Canvas.SendWillRenderCanvases, Canvas.BuildBatch, GC Allocated In Frame
+         1704272520.901 26192 26210 I Unity   : [showcase] entries: 8 (3 scene(s), 5 document(s))
+         1704272520.902 26192 26210 I Unity   : [showcase] drawable: 2340x1080 px, document framing 400
+         1704272520.903 26192 26210 I Unity   : [showcase] graphics: Vulkan, Adreno (TM) 620, Vulkan 1.1.0 [512.490.0 (0x801ea000)]
+         1704272520.937 26192 26210 W Unity   : [showcase] thread cost counters this player cannot record: Render Thread, Canvas.SendWillRenderCanvases, Canvas.BuildBatch, GC Allocated In Frame
+         1704272520.937 26192 26210 I Unity   : [showcase] pulse: off
+         1704272520.939 26192 26210 I Unity   : [showcase] entries: 8 (3 scene(s), 5 document(s))
+         1704272520.939 26192 26210 I Unity   : [showcase] renderer: painter
+         1704272520.939 26192 26210 I Unity   : [showcase] graphics: Vulkan, Adreno (TM) 620
+         1704272520.940 26192 26210 I Unity   : [session] entry scene surfaces: renderer painter, most runs 64 (product 64), clip state product, draw every frame no
+         1704272520.968 26192 26210 W Unity   : [dashscene] shadows: not drawn — this painter emits no shadow instance.
+         1704272520.968 26192 26210 W Unity   : [dashscene] backdrop blurs: not drawn, and not fixable by adding a pass — a backdrop reads what the painter itself composited, and this painter's target also holds the engine's scene.
+         1704272520.968 26192 26210 W Unity   : [dashscene] image fills: not drawn — no texture is uploaded from the payload.
+         1704272520.968 26192 26210 W Unity   : [dashscene] baked vector nodes: not drawn — their outline is a coverage field rather than the parametric rounded box shaded here.
+         1704272520.968 26192 26210 W Unity   : [dashscene] render-target groups: not composited — a translucent group's overlapping children are drawn twice.
+         1704272520.969 26192 26210 W Unity   : [dashscene] 9 rect(s) affected, first at index 2. The document asked for these and this painter did not draw them.
+         1704272520.972 26192 26210 I Unity   : [showcase] drew scene surfaces: 88 instance(s), rung RawBuffer, refused shadows: not drawn — this painter emits no shadow instance. backdrop blurs: not drawn, and not fixable by adding a pass — a backdrop reads what the painter itself composited, and this painter's target also holds the engine's scene. image fills: not drawn — no texture is uploaded from the payload. baked vector nodes: not drawn — their outline is a coverage field rather than the parametric rounded box shaded here. render-target groups: not composited — a translucent group's overlapping children are drawn twice. 9 rect(s) affected, first at index 2. The document asked for these and this painter did not draw them.
+         1704272520.973 26192 26210 I Unity   : [session] runs first — scene surfaces: runs 18, materials 6, bound crossed no; instances none 84 onebox 4 loop 0; runs none 16 onebox 2 loop 0; programs general 0 solid 5 gradient 6 stroke 5 text 2; edge 1; most runs 64 (product 64), clip state product, draw every frame no
+         1704272521.094 26192 26210 I Unity   : [session] runs at rest — scene surfaces: runs 18, materials 6, bound crossed no; instances none 84 onebox 4 loop 0; runs none 16 onebox 2 loop 0; programs general 0 solid 5 gradient 6 stroke 5 text 2; edge 1; most runs 64 (product 64), clip state product, draw every frame no
+         1704272521.094 26192 26210 I Unity   : [session] cut cost — scene surfaces: 1 draws, routing mean 107.200 max 107.200 us, routing and materials mean 117.800 us; most runs 64 (product 64), clip state product, draw every frame no
+         1704272522.473 26282 26282 I dashscene-cpu: 26192 (hscene.showcase) S 1037 1037 0 0 -1 1077936448 31432 0 0 0 128 40 0 0 10 -10 49 0 44338834 19406094336 68208 18446744073709551615 1 1 0 0 0 0 4612 1 1619039480 0 0 0 17 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+         1704272522.535 26289 26289 I dashscene-window: entry 1 start pid=26192
+         1704272522.999 26291 26291 I dashscene-cpu: 26192 (hscene.showcase) S 1037 1037 0 0 -1 1077936448 31922 0 0 0 142 48 0 0 10 -10 49 0 44338834 19408191488 68560 18446744073709551615 1 1 0 0 0 0 4612 1 1619039480 0 0 0 17 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+         1704272523.528 26294 26294 I dashscene-cpu: 26192 (hscene.showcase) S 1037 1037 0 0 -1 1077936448 32380 0 0 0 159 53 0 0 10 -10 49 0 44338834 19408191488 69055 18446744073709551615 1 1 0 0 0 0 4612 1 1619039480 0 0 0 17 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+         1704272524.062 26297 26297 I dashscene-cpu: 26192 (hscene.showcase) S 1037 1037 0 0 -1 1077936448 32817 0 0 0 177 58 0 0 10 -10 49 0 44338834 19408191488 69433 18446744073709551615 1 1 0 0 0 0 4612 1 1619039480 0 0 0 17 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+         1704272524.593 26300 26300 I dashscene-cpu: 26192 (hscene.showcase) S 1037 1037 0 0 -1 1077936448 33234 0 0 0 192 65 0 0 10 -10 49 0 44338834 19408191488 69877 18446744073709551615 1 1 0 0 0 0 4612 1 1619039480 0 0 0 17 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+         1704272525.062 26192 26210 I Unity   : [showcase] gpu time — scene surfaces at 2340x1080 over 235 frames — gpu mean 2.83 p50 2.71 p95 4.14 max 6.96 ms, unread 5
+         1704272525.078 26192 26210 I Unity   : [session] first window — scene surfaces: load frame 128.51 ms, longest after it 23.54 ms at 2, above 20 ms: 0:128.5 2:23.5; renderer painter
+         1704272525.080 26192 26210 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704272525.084 26192 26210 E Unity   : Local keyword DS_ONLY_SOLID doesn't exist in the shader.
+         1704272525.085 26192 26210 E Unity   : Local keyword DS_ONLY_GRADIENT doesn't exist in the shader.
+         1704272525.086 26192 26210 E Unity   : Local keyword DS_ONLY_STROKE doesn't exist in the shader.
+         1704272525.086 26192 26210 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704272525.087 26192 26210 E Unity   : Local keyword DS_ONLY_SOLID doesn't exist in the shader.
+         1704272525.087 26192 26210 E Unity   : Local keyword DS_ONLY_GRADIENT doesn't exist in the shader.
+         1704272525.088 26192 26210 E Unity   : Local keyword DS_ONLY_STROKE doesn't exist in the shader.
+         1704272525.089 26192 26210 I Unity   : [session] runs keywords — scene surfaces: runs 18, materials 6, bound crossed no; instances none 84 onebox 4 loop 0; runs none 16 onebox 2 loop 0; programs general 0 solid 5 gradient 6 stroke 5 text 2; disagreeing 0; edge 1; most runs 64 (product 64), clip state product, draw every frame no
+         1704272525.125 26303 26303 I dashscene-cpu: 26192 (hscene.showcase) S 1037 1037 0 0 -1 1077936448 33502 0 0 0 211 71 0 0 10 -10 49 0 44338834 19408191488 70136 18446744073709551615 1 1 0 0 0 0 4612 1 1619039480 0 0 0 17 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+         1704272525.658 26306 26306 I dashscene-cpu: 26192 (hscene.showcase) S 1037 1037 0 0 -1 1077936448 33631 0 0 0 228 77 0 0 10 -10 49 0 44338834 19408191488 70291 18446744073709551615 1 1 0 0 0 0 4612 1 1619039480 0 0 0 17 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+         1704272526.189 26309 26309 I dashscene-cpu: 26192 (hscene.showcase) S 1037 1037 0 0 -1 1077936448 33744 0 0 0 246 82 0 0 10 -10 49 0 44338834 19408191488 70424 18446744073709551615 1 1 0 0 0 0 4612 1 1619039480 0 0 0 17 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+         1704272526.718 26312 26312 I dashscene-cpu: 26192 (hscene.showcase) S 1037 1037 0 0 -1 1077936448 33848 0 0 0 263 87 0 0 10 -10 49 0 44338834 19408191488 70486 18446744073709551615 1 1 0 0 0 0 4612 1 1619039480 0 0 0 17 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+         1704272527.250 26315 26315 I dashscene-cpu: 26192 (hscene.showcase) S 1037 1037 0 0 -1 1077936448 33950 0 0 0 279 94 0 0 10 -10 49 0 44338834 19408191488 70616 18446744073709551615 1 1 0 0 0 0 4612 1 1619039480 0 0 0 17 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+         1704272527.781 26318 26318 I dashscene-cpu: 26192 (hscene.showcase) S 1037 1037 0 0 -1 1077936448 34054 0 0 0 298 98 0 0 10 -10 49 0 44338834 19408191488 70681 18446744073709551615 1 1 0 0 0 0 4612 1 1619039480 0 0 0 17 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+         1704272528.310 26321 26321 I dashscene-cpu: 26192 (hscene.showcase) S 1037 1037 0 0 -1 1077936448 34155 0 0 0 317 102 0 0 10 -10 49 0 44338834 19408191488 70811 18446744073709551615 1 1 0 0 0 0 4612 1 1619039480 0 0 0 17 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+         1704272528.839 26324 26324 I dashscene-cpu: 26192 (hscene.showcase) S 1037 1037 0 0 -1 1077936448 34260 0 0 0 334 107 0 0 10 -10 49 0 44338834 19408191488 70875 18446744073709551615 1 1 0 0 0 0 4612 1 1619039480 0 0 0 17 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+         1704272529.066 26192 26210 I Unity   : [showcase] gpu time — scene surfaces at 2340x1080 over 240 frames — gpu mean 2.72 p50 2.72 p95 2.80 max 2.86 ms, unread 0
+         1704272529.369 26327 26327 I dashscene-cpu: 26192 (hscene.showcase) S 1037 1037 0 0 -1 1077936448 34362 0 0 0 349 115 0 0 10 -10 49 0 44338834 19408191488 71005 18446744073709551615 1 1 0 0 0 0 4612 1 1619039480 0 0 0 17 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+         1704272529.899 26330 26330 I dashscene-cpu: 26192 (hscene.showcase) S 1037 1037 0 0 -1 1077936448 34465 0 0 0 367 120 0 0 10 -10 49 0 44338834 19408191488 71135 18446744073709551615 1 1 0 0 0 0 4612 1 1619039480 0 0 0 17 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+         1704272530.428 26333 26333 I dashscene-cpu: 26192 (hscene.showcase) S 1037 1037 0 0 -1 1077936448 34573 0 0 0 385 125 0 0 10 -10 49 0 44338834 19408191488 71198 18446744073709551615 1 1 0 0 0 0 4612 1 1619039480 0 0 0 17 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+         1704272530.957 26336 26336 I dashscene-cpu: 26192 (hscene.showcase) S 1037 1037 0 0 -1 1077936448 34669 0 0 0 401 132 0 0 10 -10 49 0 44338834 19408191488 71328 18446744073709551615 1 1 0 0 0 0 4612 1 1619039480 0 0 0 17 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+         1704272531.487 26339 26339 I dashscene-cpu: 26192 (hscene.showcase) S 1037 1037 0 0 -1 1077936448 34769 0 0 0 414 141 0 0 10 -10 49 0 44338834 19408191488 71393 18446744073709551615 1 1 0 0 0 0 4612 1 1619039480 0 0 0 17 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+         1704272532.018 26342 26342 I dashscene-cpu: 26192 (hscene.showcase) S 1037 1037 0 0 -1 1077936448 34873 0 0 0 430 149 0 0 10 -10 49 0 44338834 19408191488 71522 18446744073709551615 1 1 0 0 0 0 4612 1 1619039480 0 0 0 17 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+         1704272532.549 26345 26345 I dashscene-cpu: 26192 (hscene.showcase) S 1037 1037 0 0 -1 1077936448 34956 0 0 0 449 152 0 0 10 -10 49 0 44338834 19408191488 71588 18446744073709551615 1 1 0 0 0 0 4612 1 1619039480 0 0 0 17 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+         1704272533.071 26192 26210 I Unity   : [showcase] gpu time — scene surfaces at 2340x1080 over 240 frames — gpu mean 2.71 p50 2.72 p95 2.75 max 2.84 ms, unread 0
+         1704272533.079 26348 26348 I dashscene-cpu: 26192 (hscene.showcase) S 1037 1037 0 0 -1 1077936448 34965 0 0 0 468 157 0 0 10 -10 49 0 44338834 19408191488 71588 18446744073709551615 1 1 0 0 0 0 4612 1 1619039480 0 0 0 17 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+         1704272533.610 26352 26352 I dashscene-cpu: 26192 (hscene.showcase) S 1037 1037 0 0 -1 1077936448 34977 0 0 0 482 166 0 0 10 -10 49 0 44338834 19408191488 71588 18446744073709551615 1 1 0 0 0 0 4612 1 1619039480 0 0 0 17 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+         1704272534.142 26355 26355 I dashscene-cpu: 26192 (hscene.showcase) S 1037 1037 0 0 -1 1077936448 34982 0 0 0 497 173 0 0 10 -10 49 0 44338834 19408191488 71588 18446744073709551615 1 1 0 0 0 0 4612 1 1619039480 0 0 0 17 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+         1704272534.672 26358 26358 I dashscene-cpu: 26192 (hscene.showcase) S 1037 1037 0 0 -1 1077936448 34990 0 0 0 516 177 0 0 10 -10 49 0 44338834 19408191488 71588 18446744073709551615 1 1 0 0 0 0 4612 1 1619039480 0 0 0 17 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+         1704272535.203 26361 26361 I dashscene-cpu: 26192 (hscene.showcase) S 1037 1037 0 0 -1 1077936448 34999 0 0 0 533 183 0 0 10 -10 49 0 44338834 19408191488 71645 18446744073709551615 1 1 0 0 0 0 4612 1 1619039480 0 0 0 17 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+         1704272535.732 26364 26364 I dashscene-cpu: 26192 (hscene.showcase) S 1037 1037 0 0 -1 1077936448 35006 0 0 0 549 190 0 0 10 -10 49 0 44338834 19408191488 71645 18446744073709551615 1 1 0 0 0 0 4612 1 1619039480 0 0 0 17 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+         1704272536.262 26368 26368 I dashscene-cpu: 26192 (hscene.showcase) S 1037 1037 0 0 -1 1077936448 35012 0 0 0 564 198 0 0 10 -10 49 0 44338834 19408191488 71645 18446744073709551615 1 1 0 0 0 0 4612 1 1619039480 0 0 0 17 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+         1704272536.793 26371 26371 I dashscene-cpu: 26192 (hscene.showcase) S 1037 1037 0 0 -1 1077936448 35021 0 0 0 581 203 0 0 10 -10 49 0 44338834 19408191488 71645 18446744073709551615 1 1 0 0 0 0 4612 1 1619039480 0 0 0 17 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+         1704272537.080 26192 26210 I Unity   : [showcase] gpu time — scene surfaces at 2340x1080 over 240 frames — gpu mean 2.72 p50 2.72 p95 2.80 max 2.87 ms, unread 0
+         1704272537.324 26374 26374 I dashscene-cpu: 26192 (hscene.showcase) S 1037 1037 0 0 -1 1077936448 35030 0 0 0 597 210 0 0 10 -10 49 0 44338834 19408191488 71645 18446744073709551615 1 1 0 0 0 0 4612 1 1619039480 0 0 0 17 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+         1704272537.857 26377 26377 I dashscene-cpu: 26192 (hscene.showcase) S 1037 1037 0 0 -1 1077936448 35038 0 0 0 613 217 0 0 10 -10 49 0 44338834 19408191488 71645 18446744073709551615 1 1 0 0 0 0 4612 1 1619039480 0 0 0 17 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+         1704272538.391 26380 26380 I dashscene-cpu: 26192 (hscene.showcase) S 1037 1037 0 0 -1 1077936448 35047 0 0 0 630 222 0 0 10 -10 49 0 44338834 19408191488 71645 18446744073709551615 1 1 0 0 0 0 4612 1 1619039480 0 0 0 17 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+         1704272538.922 26383 26383 I dashscene-cpu: 26192 (hscene.showcase) S 1037 1037 0 0 -1 1077936448 35053 0 0 0 649 226 0 0 10 -10 49 0 44338834 19408191488 71645 18446744073709551615 1 1 0 0 0 0 4612 1 1619039480 0 0 0 17 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+         1704272539.451 26386 26386 I dashscene-cpu: 26192 (hscene.showcase) S 1037 1037 0 0 -1 1077936448 35065 0 0 0 670 228 0 0 10 -10 49 0 44338834 19408191488 71645 18446744073709551615 1 1 0 0 0 0 4612 1 1619039480 0 0 0 17 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+         1704272539.983 26389 26389 I dashscene-cpu: 26192 (hscene.showcase) S 1037 1037 0 0 -1 1077936448 35072 0 0 0 687 232 0 0 10 -10 49 0 44338834 19408191488 71700 18446744073709551615 1 1 0 0 0 0 4612 1 1619039480 0 0 0 17 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+         1704272540.516 26392 26392 I dashscene-cpu: 26192 (hscene.showcase) S 1037 1037 0 0 -1 1077936448 35079 0 0 0 704 239 0 0 10 -10 49 0 44338834 19408191488 71700 18446744073709551615 1 1 0 0 0 0 4612 1 1619039480 0 0 0 17 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+         1704272541.050 26395 26395 I dashscene-cpu: 26192 (hscene.showcase) S 1037 1037 0 0 -1 1077936448 35095 0 0 0 720 245 0 0 10 -10 49 0 44338834 19408191488 71700 18446744073709551615 1 1 0 0 0 0 4612 1 1619039480 0 0 0 17 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+         1704272541.085 26192 26210 I Unity   : [showcase] gpu time — scene surfaces at 2340x1080 over 240 frames — gpu mean 2.72 p50 2.72 p95 2.77 max 2.87 ms, unread 0
+         1704272541.582 26398 26398 I dashscene-cpu: 26192 (hscene.showcase) S 1037 1037 0 0 -1 1077936448 35107 0 0 0 738 250 0 0 10 -10 49 0 44338834 19408191488 71700 18446744073709551615 1 1 0 0 0 0 4612 1 1619039480 0 0 0 17 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+         1704272542.113 26401 26401 I dashscene-cpu: 26192 (hscene.showcase) S 1037 1037 0 0 -1 1077936448 35114 0 0 0 753 258 0 0 10 -10 49 0 44338834 19408191488 71700 18446744073709551615 1 1 0 0 0 0 4612 1 1619039480 0 0 0 17 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+         1704272542.643 26404 26404 I dashscene-cpu: 26192 (hscene.showcase) S 1037 1037 0 0 -1 1077936448 35122 0 0 0 767 266 0 0 10 -10 49 0 44338834 19408191488 71700 18446744073709551615 1 1 0 0 0 0 4612 1 1619039480 0 0 0 17 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+         1704272542.839 26408 26408 I dashscene-window: entry 8 end pid=24843
+         1704272542.953 26192 26210 I Unity   : [session] entry scene typography: renderer painter, most runs 64 (product 64), clip state product, draw every frame no
+         1704272542.982 26192 26210 I Unity   : [showcase] drew scene typography: 393 instance(s), rung RawBuffer
+         1704272542.982 26192 26210 I Unity   : [session] runs first — scene typography: runs 12, materials 5, bound crossed no; instances none 392 onebox 1 loop 0; runs none 11 onebox 1 loop 0; programs general 0 solid 5 gradient 0 stroke 0 text 7; edge 1; most runs 64 (product 64), clip state product, draw every frame no
+         1704272542.984 26192 26210 I Unity   : [session] runs at rest — scene typography: runs 12, materials 5, bound crossed no; instances none 392 onebox 1 loop 0; runs none 11 onebox 1 loop 0; programs general 0 solid 5 gradient 0 stroke 0 text 7; edge 1; most runs 64 (product 64), clip state product, draw every frame no
+         1704272542.984 26192 26210 I Unity   : [session] cut cost — scene typography: 1 draws, routing mean 24.000 max 24.000 us, routing and materials mean 37.300 us; most runs 64 (product 64), clip state product, draw every frame no
+         1704272543.172 26421 26421 I dashscene-cpu: 26192 (hscene.showcase) S 1037 1037 0 0 -1 1077936448 35847 0 0 0 783 271 0 0 10 -10 49 0 44338834 19408334848 72105 18446744073709551615 1 1 0 0 0 0 4612 1 1619039480 0 0 0 17 6 0 0 0 0 0 0 0 0 0 0 0 0 0
+         1704272543.698 26424 26424 I dashscene-cpu: 26192 (hscene.showcase) S 1037 1037 0 0 -1 1077936448 35863 0 0 0 799 273 0 0 10 -10 49 0 44338834 19408334848 72105 18446744073709551615 1 1 0 0 0 0 4612 1 1619039480 0 0 0 17 6 0 0 0 0 0 0 0 0 0 0 0 0 0
+         1704272544.229 26427 26427 I dashscene-cpu: 26192 (hscene.showcase) S 1037 1037 0 0 -1 1077936448 35872 0 0 0 812 279 0 0 10 -10 49 0 44338834 19408334848 72166 18446744073709551615 1 1 0 0 0 0 4612 1 1619039480 0 0 0 17 6 0 0 0 0 0 0 0 0 0 0 0 0 0
+         1704272544.757 26430 26430 I dashscene-cpu: 26192 (hscene.showcase) S 1037 1037 0 0 -1 1077936448 35885 0 0 0 827 284 0 0 10 -10 49 0 44338834 19408334848 72166 18446744073709551615 1 1 0 0 0 0 4612 1 1619039480 0 0 0 17 6 0 0 0 0 0 0 0 0 0 0 0 0 0
+         1704272545.288 26433 26433 I dashscene-cpu: 26192 (hscene.showcase) S 1037 1037 0 0 -1 1077936448 35897 0 0 0 844 291 0 0 10 -10 49 0 44338834 19408334848 72199 18446744073709551615 1 1 0 0 0 0 4612 1 1619039480 0 0 0 17 6 0 0 0 0 0 0 0 0 0 0 0 0 0
+         1704272545.819 26436 26436 I dashscene-cpu: 26192 (hscene.showcase) S 1037 1037 0 0 -1 1077936448 35905 0 0 0 862 294 0 0 10 -10 49 0 44338834 19408334848 72199 18446744073709551615 1 1 0 0 0 0 4612 1 1619039480 0 0 0 17 6 0 0 0 0 0 0 0 0 0 0 0 0 0
+         1704272547.593 26480 26480 I dashscene-window: entry 1 end pid=26192
+         1704272547.796 26494 26494 I dashscene-window: entry 2 start pid=26192
+         1704272572.859 26497 26497 I dashscene-window: entry 2 end pid=26192
+         1704272573.053 26511 26511 I dashscene-window: entry 3 start pid=26192
+         1704272598.110 26517 26517 I dashscene-window: entry 3 end pid=26192
+         1704272598.318 26531 26531 I dashscene-window: entry 4 start pid=26192
+         1704272623.363 26536 26536 I dashscene-window: entry 4 end pid=26192
+         1704272623.535 26550 26550 I dashscene-window: entry 5 start pid=26192
+         1704272648.589 26554 26554 I dashscene-window: entry 5 end pid=26192
+         1704272648.790 26568 26568 I dashscene-window: entry 6 start pid=26192
+         1704272673.838 26571 26571 I dashscene-window: entry 6 end pid=26192
+         1704272674.006 26585 26585 I dashscene-window: entry 7 start pid=26192
+         1704272699.061 26588 26588 I dashscene-window: entry 7 end pid=26192
+         1704272699.246 26602 26602 I dashscene-window: entry 8 start pid=26192
+         1704272724.302 26605 26605 I dashscene-window: entry 8 end pid=26192
