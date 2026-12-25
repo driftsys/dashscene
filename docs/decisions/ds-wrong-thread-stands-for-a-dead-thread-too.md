@@ -38,8 +38,7 @@ title is also how it is found.
 ## The question this record answers
 
 Under the layout story #1226 shipped —
-`thread(20) | index(12) |
-generation(32)`, thread numbers never recycled — two
+`thread(20) | index(12) | generation(32)`, thread numbers never recycled — two
 situations are indistinguishable from inside the library:
 
 - the minting thread is alive and this simply is not it;

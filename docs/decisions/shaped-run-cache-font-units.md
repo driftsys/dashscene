@@ -32,8 +32,7 @@ positions the (possibly shared) cached `ShapedText` against the requested
 `size`/`max_width`. This is a refinement of `docs/design/typeset-latin.md`'s
 "string + style" key: while the font is fixed per `Typesetter`, the only
 shaping-relevant style component is already pinned, so the key reduces to the
-string alone — a `(text,
-size)` pair is not needed because shaping output (glyph
+string alone — a `(text, size)` pair is not needed because shaping output (glyph
 ids, advances, offsets in font units) does not depend on size at all. Proven by
 `cache_hits_across_sizes_and_counts`: the same text at two different sizes
 produces one miss and two hits.

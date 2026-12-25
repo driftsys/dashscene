@@ -14,8 +14,7 @@ map, so resolving one ref needs a second REST call (`GET /images`) plus a
 download.
 
 `dashc` cannot make that call. It compiles to `wasm32-unknown-unknown`
-(`just
-wasm` is a required CI job), so it has no network and no filesystem.
+(`just wasm` is a required CI job), so it has no network and no filesystem.
 
 Nor can the bytes arrive later. `Document.images` holds real encoded bytes, and
 the load gate rejects a zero-byte asset (`asset.image-no-bytes`), so a two-phase

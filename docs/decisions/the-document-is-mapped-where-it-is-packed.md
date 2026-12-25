@@ -72,8 +72,7 @@ otherwise have had to assume:
 
 **D1 — the ABI gains a byte range, not a file descriptor.**
 
-`ds_runtime_load_document_mapped_range(runtime, path, offset, length,
-shown_root, faces, face_count)`.
+`ds_runtime_load_document_mapped_range(runtime, path, offset, length, shown_root, faces, face_count)`.
 The library opens the container itself and maps `length` bytes at `offset`.
 
 The alternative considered first was fd + offset + length, which is what

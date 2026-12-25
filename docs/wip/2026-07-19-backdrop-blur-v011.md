@@ -101,8 +101,7 @@ already-composited backdrop.** Every effect today is node-local:
   `crates/dashpaint/src/lib.rs:774-812`.
 
 The `Painter` trait is a single
-`paint(rects, paints, images, clips,
-groups, glyphs, dirty)` call over parallel
+`paint(rects, paints, images, clips, groups, glyphs, dirty)` call over parallel
 tables (`crates/dashpaint/src/lib.rs:845-853`), with pure back-to-front
 source-over stacking, and it explicitly grants the painter freedom to choose
 iteration order (opaque cores front-to-back,

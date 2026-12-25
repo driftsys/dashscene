@@ -117,8 +117,7 @@ shapes R-E2 enumerates — so it needs no `.meta`.
 
 **No CI job compiles it, and that is the third row's cost.** It was compiled by
 nothing at all until issue #1298 put the painter's wiring there.
-`just
-unity-editor` now copies it into its throwaway project's `Assets/` and
+`just unity-editor` now copies it into its throwaway project's `Assets/` and
 asserts it compiled, which is a developer's gate and not CI's.
 
 ## The painter, and where each rule it obeys comes from
@@ -1107,8 +1106,7 @@ uncompressed entry inside that APK, so the whole-file mapped loader answers
 
 `DocumentRange` is the value that says which of the two shapes a document is in:
 `WholeFile(path)`, which routes to the path loader, or
-`Window(container,
-offset, length)`, which routes to
+`Window(container, offset, length)`, which routes to
 `ds_runtime_load_document_mapped_range`. **They are separate C entry points
 rather than one with a sentinel length**, so the routing is a branch on
 `IsWholeFile` and not a magic zero — the library refuses a zero length with
@@ -1262,9 +1260,9 @@ atlas has one, in `Text.shader` alone, each at full precision. It reads text, so
 it cannot see what the compiler keeps.
 
 `unity/ffi-check` is the one story #1121 added. Before it, nothing compiled a C#
-P/Invoke against `crates/dashscene-ffi/include/dashscene.h` — issue #1266 item
-2. It is not, however, the only gate that executes: `abi-check` declares sixty
-`[DllImport]`s and round-trips structs by value through `dashpaint-abi`.
+P/Invoke against `crates/dashscene-ffi/include/dashscene.h` — issue #1266
+item 2. It is not, however, the only gate that executes: `abi-check` declares
+sixty `[DllImport]`s and round-trips structs by value through `dashpaint-abi`.
 `package-compat` is the one that only compiles.
 
 `just unity-ffi` reports the count it ran, and `unity/ffi-check/Program.cs` is
@@ -1643,8 +1641,8 @@ byte-identical files, and 1119 of the 4805 `*.cs.meta` files in the editor's own
   **What the ranged path costs on a device is measured, and it depends on the
   document's size.** On the showcase's `typography` scene — 381 instances, a
   512-slot batch, a 41072-byte whole upload — it HALVES the `draw` term, 0.14 to
-  0.15 ms against 0.26 to 0.29. On `surfaces` (56 instances) and `layout` (16 to
-  29) it is at or about 0.01 ms ABOVE the whole upload it replaces. Both
+  0.15 ms against 0.26 to 0.29. On `surfaces` (56 instances) and `layout` (16
+  to 29) it is at or about 0.01 ms ABOVE the whole upload it replaces. Both
   replicate across three interleaved rounds. The mechanism is one trade: the
   buffer is stream-major, so a ranged upload is at least five `SetData` calls
   per dirty range where a whole upload is one call at any size — so the calls
@@ -1760,8 +1758,7 @@ byte-identical files, and 1119 of the 4805 `*.cs.meta` files in the editor's own
   rather than on running.
 - **The `px_range` formula has two copies and nothing compares them.**
   `dashscene-gpu`'s `gpu_glyph_run` computes
-  `distance_range_px * size /
-  px_per_em` in Rust and `TextAtlas.PixelRange`
+  `distance_range_px * size / px_per_em` in Rust and `TextAtlas.PixelRange`
   computes it in C#. The same shape the heap row widths had before
   `unity/package-gate` held those together; issue #828's portable conformance
   suite is where the comparison belongs.
@@ -1922,8 +1919,7 @@ byte-identical files, and 1119 of the 4805 `*.cs.meta` files in the editor's own
   [`../decisions/the-native-library-ships-inside-the-unity-package.md`](../decisions/the-native-library-ships-inside-the-unity-package.md)
   D4 rules out, and those assemblies are Unity's to license rather than this
   repository's to vendor. A formatter is not a syntax gate:
-  `dotnet format
-  whitespace --verify-no-changes` runs over these files with no
+  `dotnet format whitespace --verify-no-changes` runs over these files with no
   reference assemblies at all and reports formatting drift, and it exits **0**
   over a copy of `DashsceneAndroidProbe.cs` carrying `error CS1026: ) expected`
   — so the cheap form of a Roslyn pass would need Roslyn as a library, which the

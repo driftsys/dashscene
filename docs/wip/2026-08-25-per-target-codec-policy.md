@@ -441,8 +441,7 @@ container, and no resident format has a variant there — ASTC and RGBA8 are
 exhaustive and fails loudly — but its doc comment invites the wrong fix:**
 
 - `dashpaint::ImageFormat::from_u32` ends in
-  `_ => panic!("no image format
-  carries this value")`, and it is the one place
+  `_ => panic!("no image format carries this value")`, and it is the one place
   the FFI `u32` is read back. A WebP `ImageEntry` crossing boundary B panics at
   run time rather than failing the build.
 - `SampledFormats::contains` ends in a catch-all guarded by a `debug_assert!`.

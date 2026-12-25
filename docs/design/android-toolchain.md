@@ -1520,8 +1520,7 @@ painter — one entry held under `-renderer painter` and again under
 count. **It could not be taken, and the reason is issue #1469.**
 
 At the time, `DashsceneCanvasBaseline.LoadManifest` read `showcase.json` through
-`File.ReadAllText(Path.Combine(Application.streamingAssetsPath,
-...))`, and on
+`File.ReadAllText(Path.Combine(Application.streamingAssetsPath, ...))`, and on
 Android that path is `jar:file:///data/app/<pkg>/base.apk!/assets`, which `File`
 cannot open — the hazard `DashsceneShowcase.ReadStreamingAssetText`'s own
 docstring recorded, measured on this device on 2026-08-29. Because `Attach` had
@@ -1530,8 +1529,7 @@ already destroyed `DashsceneShowcase`, a `-renderer` launch drew nothing at all:
 alike**, where the same APK with no `-renderer` drew normally.
 
 The argument itself was delivered: Unity logged
-`CommandLine:  -renderer
-painter`, and the single-token control
+`CommandLine:  -renderer painter`, and the single-token control
 `-e unity '-no-frame-cost'` suppressed the frame-cost line on the same build. So
 D1's CPU criterion had no Canvas reading on the target device until #1469 was
 fixed, and issue #1457 — the sampler and the compositor over one window — was
@@ -1894,8 +1892,7 @@ work-bound: their main-thread cost is bounded above by a frame and is not
 measured by this reading. Only `surfaces` exceeds the budget.
 
 **Two independent instruments agree on `surfaces`.**
-`dumpsys SurfaceFlinger
---timestats` over a 10 s window on the same build
+`dumpsys SurfaceFlinger --timestats` over a 10 s window on the same build
 reports `averageFPS = 33.130` across 326 frames with none dropped, and a
 present-to-present histogram of 272 intervals at 33 ms against 54 at 16 ms —
 against the player's own main-thread mean of 32.8 ms. The dumps are under
@@ -1969,8 +1966,7 @@ device too since story #1447's development player read it. `Render Thread` and
   the Android demo player built with `BuildOptions.Development` is neither
   `-batchmode` nor `BuildOptions.None`, and the counter still does not register.
   The player reports it rather than leaving it to be inferred —
-  `[showcase] thread cost counters this player cannot record: Render Thread,
-  Canvas.SendWillRenderCanvases`.
+  `[showcase] thread cost counters this player cannot record: Render Thread, Canvas.SendWillRenderCanvases`.
   What does register on that build and did not before is
   `GC Allocated In Frame`. Issue #1458 carries what is left.
 
@@ -2211,8 +2207,7 @@ property of this host and not a guarantee about the seam.
 **Two levers did not rotate this player, and one of them looked as though it
 had.** `settings put system user_rotation 1` — the lever `frame-capture.sh` uses
 for the Kotlin harness — moved nothing, and neither did
-`wm user-rotation lock
-1`: `mUserRotationMode` read `USER_ROTATION_FREE` and
+`wm user-rotation lock 1`: `mUserRotationMode` read `USER_ROTATION_FREE` and
 `mRotation=0` after both. A Unity build allowing all four orientations carries a
 sensor-following `screenOrientation` in its own manifest, so the display
 rotation follows the accelerometer and a handset on a desk stays portrait. **The

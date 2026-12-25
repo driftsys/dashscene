@@ -435,8 +435,7 @@ reason above. One difference is worth knowing when reading a merge group's run:
 linted on the pull request that entered the queue.
 
 The range those gates read is resolved **once**, by the
-`resolve the range this
-run is about` step, and the filter and the code detector
+`resolve the range this run is about` step, and the filter and the code detector
 both read that step's outputs. Until issue #1171 each derived it from the
 payload itself, with different dot semantics that agreed only while the batch's
 base was an ancestor of its head. The step resolves the merge base, which makes

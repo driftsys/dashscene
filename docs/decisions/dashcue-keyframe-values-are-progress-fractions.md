@@ -21,9 +21,8 @@ advance.
    `Keyframe { t: f32, value: f32 }` where `value` is the actual prop value at
    that timestamp.
 2. Progress fractions of the bound `from → to` span:
-   `Keyframe { t:
-   f32, value: f32 }` where `value` is `0.0` at `from` and
-   `1.0` at `to` (values outside `[0, 1]` are overshoot).
+   `Keyframe { t: f32, value: f32 }` where `value` is `0.0` at `from` and `1.0`
+   at `to` (values outside `[0, 1]` are overshoot).
 
 ## Choice
 

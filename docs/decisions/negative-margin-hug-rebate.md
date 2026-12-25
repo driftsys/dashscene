@@ -17,11 +17,9 @@ position correctly; only the intrinsic (max-content) container size mis-sums.
 The defect is in taffy 0.12 (`src/compute/flexbox.rs`,
 `determine_container_main_size`, the `MinContent | MaxContent` branch), verified
 against 0.12.1 and 0.12.2. The pass computes each item's `content_flex_fraction`
-as `diff / f32_max(1.0, flex_shrink *
-inner_flex_basis)` — divisor 1.0 for a
+as `diff / f32_max(1.0, flex_shrink * inner_flex_basis)` — divisor 1.0 for a
 shrink-0 item — and then reconstructs the item's size with
-`f32_max(1.0, flex_shrink) *
-inner_flex_basis * flex_fraction` — multiplier =
+`f32_max(1.0, flex_shrink) * inner_flex_basis * flex_fraction` — multiplier =
 the item's **inner** flex basis (its flex basis minus its own padding and
 border) for a shrink-0 item. The two disagree exactly when `diff < 0`, and a
 negative main-axis margin is what makes `diff` (content contribution minus flex

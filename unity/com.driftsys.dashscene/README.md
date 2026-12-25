@@ -117,8 +117,7 @@ What is here:
   requires every type under `Runtime/` to compile against netstandard2.1 and
   names `unity/package-compat` as the check; that project has no Unity reference
   assemblies, so a `MonoBehaviour` there fails R-E10's own check.
-  `Runtime/
-  Engine/` is the other answer to the same problem, for code that is
+  `Runtime/ Engine/` is the other answer to the same problem, for code that is
   not a sample.
 
 **The runtime is thread-affine and has no finalizer.** It is reachable only from

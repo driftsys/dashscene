@@ -106,11 +106,10 @@ CI (not proven by this spike — one machine only).
 - Shaping a mixed-direction string as a single run mis-orders embedded digits;
   the bidi split (unicode-bidi) must run before shaping, exactly as
   `docs/design/typeset-latin.md` already specifies.
-- Practical defaults for #27 confirmed by use:
-  `-type msdf -size 32
-  -pxrange 4`, glyph-id input, JSON output; the JSON
-  `distanceRange` and `size` must travel with the atlas into the metrics blob,
-  since the shader needs them for the screen-pixel range computation.
+- Practical defaults for #27 confirmed by use: `-type msdf -size 32 -pxrange 4`,
+  glyph-id input, JSON output; the JSON `distanceRange` and `size` must travel
+  with the atlas into the metrics blob, since the shader needs them for the
+  screen-pixel range computation.
 
 ## How to reproduce
 

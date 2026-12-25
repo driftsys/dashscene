@@ -240,8 +240,7 @@ argument, including the rebuttal that had to be answered first, is in
 **A third crate for the shared half.** Not taken, and the reason is a
 measurement rather than a preference: the shared half turned out to be one
 constant and two methods. They went onto `LiveScene` because
-`tick(dt, arena)
--> u64` already takes the delta that must be clamped and
+`tick(dt, arena) -> u64` already takes the delta that must be clamped and
 already returns the generation the gate reads, and because both hosts already
 depended on `dashlang`. A crate holding three items, that every embedder would
 have to depend on in addition to the one it wanted, would be a registry entry

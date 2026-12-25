@@ -31,8 +31,7 @@ stores exactly core's own struct.
 ## D2 — One builder method per `Prop` variant, except where a pairing already exists
 
 New chainable `Node` setters: `mode`, `gap`,
-`padding(left, top, right,
-bottom)`, `margin(left, top, right, bottom)`,
+`padding(left, top, right, bottom)`, `margin(left, top, right, bottom)`,
 `main_align`, `cross_align`, `sizing_h`, `sizing_v`, `min_width`, `max_width`,
 `min_height`, `max_height`.
 
@@ -43,8 +42,7 @@ is not a new DSL-level pairing. `sizing_h`/`sizing_v` and
 `sizing(h, v)` / `align(main, cross)`: the v0.2 goldens set them independently
 as often as together (e.g. a `Hug` node sets only `SizingH`), so a combined call
 would force every caller to restate an axis it does not want to touch. This
-differs from `at(x, y)`/`size(w,
-h)`, which bundle two `Prop` variants that are
+differs from `at(x, y)`/`size(w, h)`, which bundle two `Prop` variants that are
 always meaningful together (an offset, a size) — that precedent does not extend
 to axes the goldens demonstrate are set independently.
 
@@ -115,8 +113,7 @@ separate, explicit producer step.
 - Related decisions: `docs/decisions/dashlang-value-tree-builder.md` (this
   crate's original builder shape; separately extended by #118's `Built`
   return-type change, recorded there);
-  `docs/decisions/
-  flex-vocabulary-shape.md` (the core vocabulary this
-  mirrors); `docs/decisions/negative-gap-lowering.md` D3 (the deferral this
-  resolves); `docs/decisions/v02-flex-goldens-per-construct.md` (the
-  per-construct golden convention these ported assertions extend).
+  `docs/decisions/ flex-vocabulary-shape.md` (the core vocabulary this mirrors);
+  `docs/decisions/negative-gap-lowering.md` D3 (the deferral this resolves);
+  `docs/decisions/v02-flex-goldens-per-construct.md` (the per-construct golden
+  convention these ported assertions extend).

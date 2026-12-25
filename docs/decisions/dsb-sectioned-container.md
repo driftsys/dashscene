@@ -52,8 +52,7 @@ schema stories (#8, #13, #20, #26) immediately:
   route for a Rust producer. `flatc` caps struct `force_align` at 32; vector
   `force_align` above 32 parses, but only C++ codegen honors it (upstream
   documents the attribute as C++-only, and the C++ runtime asserts
-  `alignment <=
-  FLATBUFFERS_MAX_ALIGNMENT` (32) in debug builds). Rust codegen
+  `alignment <= FLATBUFFERS_MAX_ALIGNMENT` (32) in debug builds). Rust codegen
   silently ignores vector `force_align`, and `FlatBufferBuilder` in the Rust
   crate has no direct alignment method (no `ForceVectorAlignment`/`PreAlign`
   equivalent). The public `Push`/`PushAlignment` traits are uncapped, but the

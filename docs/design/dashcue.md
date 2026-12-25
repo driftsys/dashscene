@@ -73,8 +73,7 @@ All types live in `crates/dashcue/src/vocabulary.rs`, re-exported flat from
   `t`: sampling walks to the last, so a third would be a value no sample can
   return.
 - `TransitionSpec` — `Tween { duration, easing }`,
-  `Spring { stiffness,
-  damping_ratio }` (Compose's `SpringSpec` shape, so
+  `Spring { stiffness, damping_ratio }` (Compose's `SpringSpec` shape, so
   Compose specs map onto this as data), or `Keyframes { duration, frames }`.
 - `PropTransition { prop, spec }` — one prop's declared spec.
 - `VariantTransition { tracks, stagger }` — `stagger` is the delay in seconds
@@ -85,11 +84,9 @@ The scheduler lives in `crates/dashcue/src/scheduler.rs`:
 - `Scheduler::new() -> Self`.
 - `start(&mut self, key, from, to, spec, delay)` — starts or retargets one
   track.
-- `start_transition(&mut self, transition: &VariantTransition, bind: impl
-  FnMut(PropKey) -> Option<(f32, f32)>)`
+- `start_transition(&mut self, transition: &VariantTransition, bind: impl FnMut(PropKey) -> Option<(f32, f32)>)`
   — binds a declared transition: one `start` per track, in declaration order,
-  with `delay = stagger *
-  index`; `bind` supplies `(from, to)` per prop key.
+  with `delay = stagger * index`; `bind` supplies `(from, to)` per prop key.
   This is the entry point story #22 calls at commit time. `bind` returns `None`
   to decline a track, which then does not start — the caller owns what counts as
   an unchanged prop, and a declined prop would otherwise hold a live

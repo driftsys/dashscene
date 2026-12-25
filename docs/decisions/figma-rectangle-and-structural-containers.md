@@ -62,8 +62,7 @@ A `SECTION` with `sectionContentsHidden: true` hides its children in Figma. The
 document has no vocabulary for a hidden-contents section, so lowering the
 children anyway would silently render content Figma hides. The walk refuses it
 by name —
-`figma.unsupported: "a section with hidden contents
-(sectionContentsHidden)"` —
+`figma.unsupported: "a section with hidden contents (sectionContentsHidden)"` —
 rather than rendering them (P4).
 
 ## Why containers, not passthrough

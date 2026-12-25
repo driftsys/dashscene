@@ -153,8 +153,7 @@ The residual is not left dead. The alpha sweep — the seventh row above, at
 23.559 % on the residual and 0.422 % at threshold 40 — is an amplitude error
 across the whole blurred region, and the gate is blind to it by construction.
 Removal and confinement defects are the mirror image.
-`the_residual_and_the_
-gate_each_catch_what_the_other_passes` pins both
+`the_residual_and_the_ gate_each_catch_what_the_other_passes` pins both
 directions.
 
 ### The layer-clip mutation no longer reproduces

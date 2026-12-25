@@ -120,11 +120,10 @@ picture — stays out.
     sections 2 and 6). The committed instrument's first comparison is story
     #1451's, in "Results against D1" below. **Met when** both cadence readings
     are taken by the budget record's D2 procedure —
-    `measure/android/gpu-capture.sh <out>
-    com.driftsys.dashscene.showcase`
-    with `DS_GPU_WINDOW=10`, which bounds the `--timestats` window only; the
-    cadence is the `frameReady` deltas of the one `--latency` dump the script
-    takes after that window, which is the compositor's own ring rather than the
+    `measure/android/gpu-capture.sh <out> com.driftsys.dashscene.showcase` with
+    `DS_GPU_WINDOW=10`, which bounds the `--timestats` window only; the cadence
+    is the `frameReady` deltas of the one `--latency` dump the script takes
+    after that window, which is the compositor's own ring rather than the
     window. The entry is named by the player's own `[showcase] drew` line; where
     the cadence is the comparison, each take is one run of one player holding
     both renderers; and the painter's compared mean does not exceed the

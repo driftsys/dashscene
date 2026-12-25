@@ -27,12 +27,10 @@ named. The open question was where.
 ## Choice
 
 Option 2. The typesetter accumulates
-`WeightSubstitution { family,
-requested, resolved }` values, readable through
+`WeightSubstitution { family, requested, resolved }` values, readable through
 `Typesetter::weight_substitutions()`, deduplicated per distinct triple and in
 first-seen order. The production render walk prints each as
-`warning: text.weight-substituted: family N has no face at weight R;
-using weight S`
+`warning: text.weight-substituted: family N has no face at weight R; using weight S`
 on stderr, which is that path's only caller-visible surface — its return value
 is the PNG.
 

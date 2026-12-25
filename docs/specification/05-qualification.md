@@ -307,8 +307,8 @@ R4 requires animation to be reproducible in tests.
 `set_variant` switch that moves and grows one node is solved before and after by
 the retained `TaffySolver` (issue #164), a `VariantFlip` binds the declared
 `VariantTransition` onto `dashcue`'s scheduler (issue #22), and a fixed-step
-`advance` then `sample` reads the animated geometry at t = 0, t = 0.5, and t
-= 1. Each sample is composed into a full rect set and committed through a
+`advance` then `sample` reads the animated geometry at t = 0, t = 0.5, and
+t = 1. Each sample is composed into a full rect set and committed through a
 fixed-rect `LayoutSolver` (the `CachedSolver` pattern of
 `crates/dashlang/src/reactive.rs`), then rendered through the Skia reference
 painter and compared against the checked-in goldens
@@ -459,8 +459,7 @@ The parts that make this checkable:
 
 - The perceptual-diff harness, `goldens::oracle`
   (`goldens/tooling/src/oracle.rs`):
-  `diff(reference_png, design_source_png,
-  band)` decodes both images in the
+  `diff(reference_png, design_source_png, band)` decodes both images in the
   golden comparison space (unpremultiplied RGBA8888,
   `docs/decisions/golden-comparison-space.md`) and returns an `OracleDiff` — the
   differing-pixel count, the total, and the largest per-channel delta seen — so
@@ -468,15 +467,13 @@ The parts that make this checkable:
   checks the differing fraction against the band the diff was computed with; a
   dimension mismatch is an `Err` naming both sizes, never a silent pass.
 - Three pinned per-rule tolerance bands, not one global budget (G-11 requires
-  per-rule): `AA_EDGE` (`channel_delta = 40`, `differing_fraction =
-  0.02`) for
+  per-rule): `AA_EDGE` (`channel_delta = 40`, `differing_fraction = 0.02`) for
   hard rect edges, where a thin anti-aliased edge band can swing far per pixel
   but covers little of the canvas; `BLUR_FALLOFF` (`channel_delta = 24`,
   `differing_fraction = 0.12`) for a blurred shadow's soft falloff — including
   the sigma mapping, `docs/decisions/blur-sigma-is-figmas-mapping.md` — where
   many pixels disagree by a little across a wide region; `MSDF_TEXT`
-  (`channel_delta =
-  50`, `differing_fraction = 0.03`) for MSDF glyph edges,
+  (`channel_delta = 50`, `differing_fraction = 0.03`) for MSDF glyph edges,
   sparse but high-contrast. All three bands are now confirmed by real captures,
   none retuned (`aa-edge` by the two layout frames, `blur-falloff` by the two
   shadow frames, `msdf-text` by the three text frames). Full rationale: the

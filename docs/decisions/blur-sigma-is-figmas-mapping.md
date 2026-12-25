@@ -29,8 +29,7 @@ measurement lands.
 ## Why the constant changed
 
 Issue #412 measured Figma's `BACKGROUND_BLUR` as fitting nearer
-`0.42-0.45 *
-radius` and was held for three reasons. Two are now discharged; the
+`0.42-0.45 * radius` and was held for three reasons. Two are now discharged; the
 third turned out to point the opposite way from how it was read.
 
 1. ~~The `backdrop-blur` frame cannot decide it.~~ True of the frame's headline

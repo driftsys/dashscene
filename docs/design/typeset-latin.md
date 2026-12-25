@@ -89,8 +89,7 @@ running line count.
   first importer consumer sizing text boxes from `width`) settled what that
   means for a consumer (`docs/decisions/rtl-text-width-is-the-placed-extent.md`,
   closing #224): `width` is the content advance and, for a hugged box
-  (`max_width =
-  None`), the placed extent — every glyph then lies within
+  (`max_width = None`), the placed extent — every glyph then lies within
   `[0, width]`; a fixed-width box is bounded by its authored width, not by
   `width`. No bounds field is added.
 
@@ -125,8 +124,7 @@ The coupling with the build-time half is pinned by an acceptance test in two
 sizes: every glyph id production lays out for text composed from the declared
 charset is inside `charset_closure`'s coverage — a failure means the two modules
 drifted on direction, feature set, or digit selection. The corpus-charset
-variant runs on every `cargo
-test` (`tests/typeset_arabic.rs`); the full-charset
+variant runs on every `cargo test` (`tests/typeset_arabic.rs`); the full-charset
 E2 pin costs seconds of pairwise sweep and runs in CI's atlas-repro job behind
 its env gate (`tests/atlas_pipeline.rs`,
 `production_layout_stays_within_full_charset_coverage`).
@@ -253,8 +251,7 @@ The families flatten **family-major** into the one positional slot list
 `PositionedGlyph::font` indexes, so nothing at boundary B changes: a stager
 still mirrors the slot list into a parallel atlas list and indexes it directly.
 A Latin family at weights 400/600/700 followed by an Arabic family at 400 is
-mirrored by `[ascii, ascii-semibold, ascii-bold,
-arabic]`.
+mirrored by `[ascii, ascii-semibold, ascii-bold, arabic]`.
 
 Three properties of the cascade follow from resolving the weight before the
 coverage split:
@@ -383,8 +380,7 @@ publishing them before a consumer exists would freeze them into the public API.
 Document space is y-down, origin at the layout's top-left. `baseline_y` is a
 line's baseline measured from that origin. Each glyph's `(x, y)` is its pen
 position on that baseline with the shaping offsets applied: HarfBuzz/rustybuzz
-offsets are y-up, so `y = baseline_y - y_offset *
-scale`. Per-glyph offsets are
+offsets are y-up, so `y = baseline_y - y_offset * scale`. Per-glyph offsets are
 carried through, not dropped — GPOS positions marks through offsets (spike #25
 finding, `docs/technotes/arabic-atlas-coverage.md`). For offset-less Latin
 glyphs the negation is a no-op (`g.y == baseline_y`); Arabic marks exercise both
@@ -444,8 +440,7 @@ glyph order; the display reorder is `position_line`'s. `max_width: Option<f32>`:
 ## Cache semantics
 
 The caches live on `Typesetter` — one `LruCache<Box<str>, Arc<ShapedText>>` per
-posture for the shaped runs, one `LruCache<Box<str>,
-Arc<bidi::Resolved>>` for
+posture for the shaped runs, one `LruCache<Box<str>, Arc<bidi::Resolved>>` for
 the UAX #9 resolution, plus the counters. They are not separate types; each is
 too small to warrant its own module. Each is built by `text_cache`, which uses
 `LruCache::unbounded` then `resize` rather than `LruCache::new`: `new` is
@@ -509,8 +504,7 @@ capacity exists to bound.
   exists to size one against (issue #462) — so it is chosen to exceed the
   distinct paragraphs one frame lays out, below which eviction would move
   shaping into the frame loop.
-- `Typesetter::cache_stats() -> CacheStats { hits, misses,
-  bidi_resolutions, reorder_levels_copied, shaped_entries, bidi_entries }`
+- `Typesetter::cache_stats() -> CacheStats { hits, misses, bidi_resolutions, reorder_levels_copied, shaped_entries, bidi_entries }`
   makes the counts observable for tests and for #29's caller. The last two are
   entry counts rather than event counters, which is what lets a test pin the
   bound: `misses` keeps climbing across an eviction.

@@ -75,8 +75,7 @@ paint golden, generated on one architecture, differed by 32 of 9216 pixels
 Bit-exact comparison therefore holds only for content that renders identically
 across machines — integer-aligned, un-antialiased geometry (solid fills). For
 anti-aliased content the harness offers a differing-pixel **tolerance**:
-`assert_matches_golden_within(name, png,
-max_fraction)` fails only when more
+`assert_matches_golden_within(name, png, max_fraction)` fails only when more
 than `max_fraction` of pixels differ. This is
 `docs/technotes/rendering-and-painters.md`'s "tolerance-based perceptual diff",
 which the design placed at GPU painters, brought forward to CPU-raster AA
@@ -127,8 +126,7 @@ names fits under it too. Measured empirically on the story #35 review.
 The cause is a model mismatch: cross-machine coverage jitter scales with the
 scene's anti-aliased **edge count**, an absolute number, not with the canvas
 area. So text goldens use
-`assert_matches_golden_max_pixels(name,
-png, max_pixels)` — an absolute
+`assert_matches_golden_max_pixels(name, png, max_pixels)` — an absolute
 differing-pixel budget — sized to the edge count rather than the canvas:
 
 - The budget is set a few times the scene's anti-aliased edge population, so it

@@ -179,8 +179,7 @@ the Cargo workspace rather than moving on its own.
 
 - **`-renderer` draws on Android.** `DashsceneCanvasBaseline.LoadManifest` read
   `showcase.json` with
-  `File.ReadAllText(Path.Combine(Application.streamingAssetsPath,
-  ...))`, and
+  `File.ReadAllText(Path.Combine(Application.streamingAssetsPath, ...))`, and
   its font-cascade `ReadBytes` read the same way — on Android that path is
   `jar:file:///data/app/<pkg>/base.apk!/assets`, which `File` cannot open, so
   `LoadManifest` threw, `Fail` ran, and because `Attach` had already destroyed

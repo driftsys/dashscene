@@ -29,8 +29,7 @@ panel slides across the gallery, and what it blurs changes as it travels.
 
 You need [Rust](https://rustup.rs) 1.88 or newer, and `flatc`, the FlatBuffers
 compiler, on `PATH` — the `dashbuf` crate's build script runs it
-(`brew install
-flatbuffers`, or `apt-get install flatbuffers-compiler`).
+(`brew install flatbuffers`, or `apt-get install flatbuffers-compiler`).
 
 ```sh
 git clone https://github.com/driftsys/dashscene.git

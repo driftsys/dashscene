@@ -417,9 +417,8 @@ make the counts unnecessary.
 - **The `px_range` formula has two copies and nothing compares them** —
   `dashscene-gpu`'s `gpu_glyph_run` in Rust and the Unity package's
   `TextAtlas.PixelRange` in C#, both computing
-  `distance_range_px * size /
-  px_per_em`. The same shape the heap row widths
-  had before `unity/package-gate` held those together, and issue #828's portable
+  `distance_range_px * size / px_per_em`. The same shape the heap row widths had
+  before `unity/package-gate` held those together, and issue #828's portable
   conformance suite is where the comparison belongs.
 - ~~No host calls the mapped load~~ — **closed 2026-08-16 (issue #1035)**, while
   this record was in review. `dashscene-android` gained

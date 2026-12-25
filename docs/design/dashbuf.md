@@ -86,21 +86,18 @@ byte fixture, not by convention alone — see "Testing" below and
   content (strings + style refs), not a parallel node array.
 - The variant table (v0.4, story #20) mirrors §5's row for it verbatim: "sparse
   per-variant overrides, never duplicate trees."
-  `Document.variant_sets:
-  [VariantSet]` is a flat pool of
+  `Document.variant_sets: [VariantSet]` is a flat pool of
   independently-switchable groups — Figma's "component SET"
   (`docs/technotes/glossary.md`) — each holding a `members: [VariantMember]`
   list and an `active_member: uint32 = 0` selecting which one applies before any
   runtime `set_variant` call. A member carries `name: string` plus
   `overrides: [VariantOverride]`, sparse by construction: only the props that
   differ from the document's base `Node` values need an entry. One override is
-  `node:
-  uint32` (an index into `Document.nodes`, the same convention as
+  `node: uint32` (an index into `Document.nodes`, the same convention as
   `Node.parent`) plus a `VariantPropValue` union naming which prop and its value
   — `VariantX`/`VariantY`/`VariantWidth`/`VariantHeight` (each one
-  `{ value: float32 }`), `VariantFill` (`{ color: Color
-  (required) }`,
-  required for the same reason `Stroke.color` is), or `VariantVisible`
+  `{ value: float32 }`), `VariantFill` (`{ color: Color (required) }`, required
+  for the same reason `Stroke.color` is), or `VariantVisible`
   (`{ value: bool }`, story #283 — a variant that hides or shows a child). This
   is the slice of `dashscene-core`'s `Prop` vocabulary that proves resolved
   rect/paint correctness plus the child-count topology change, not the full
@@ -210,19 +207,16 @@ All types below are generated from the schema:
   #45; absent = no shadows, so a pre-v0.8 entry emits unchanged).
 - `ShadowKind` (`uint8` enum, v0.8) — `Drop`, `Inner`. `Shadow` (table, v0.8) —
   one drop or inner shadow: `kind`, `offset: Vec2`, `blur: float32`
-  (non-negative Gaussian radius), `spread: float32`,
-  `color: Color
-  (required)`. Authored intent; the resolved shadow shape is a
-  painter result (P1) — `docs/decisions/effects-vocabulary-shadows.md`.
-- `TextStyle` (table) — one text-style-pool entry: `family: string
-  (required)`
+  (non-negative Gaussian radius), `spread: float32`, `color: Color (required)`.
+  Authored intent; the resolved shadow shape is a painter result (P1) —
+  `docs/decisions/effects-vocabulary-shadows.md`.
+- `TextStyle` (table) — one text-style-pool entry: `family: string (required)`
   (font family name; the verifier rejects a family-less style at the load gate —
   P4, the same mechanism as `Gradient`'s required fields; a pool-indexed family
   was considered and rejected, since it would lose that verifier-enforced
   presence check and families repeat little once styles themselves are pooled),
-  `size: float32` (em size in document units), `weight: ushort =
-  400`
-  (CSS-scale weight, 100 to 900 inclusive), `color: Color`.
+  `size: float32` (em size in document units), `weight: ushort = 400` (CSS-scale
+  weight, 100 to 900 inclusive), `color: Color`.
 - `LayoutMode` (`uint8` enum) — `None`, `Horizontal`, `Vertical`, and since v0.8
   (story #43) `Wrap` (a horizontal wrapping row — Figma's `layoutWrap` exists
   for horizontal auto-layout only) and `Grid`.
@@ -256,8 +250,7 @@ All types below are generated from the schema:
 - `Node` (table) — `name: string`, `parent: uint32` (`uint32::MAX` sentinel for
   roots), `layout: FixedSizeLayout`, `paint: SolidFill` (legacy),
   `paint_entry: uint32 = uint32::MAX` (the document-level NO_PAINT sentinel;
-  index into `Document.paints`), `text: uint32 =
-  uint32::MAX` (index into
+  index into `Document.paints`), `text: uint32 = uint32::MAX` (index into
   `Document.strings`, or the sentinel for a node without text),
   `text_style: uint32 = uint32::MAX` (index into `Document.text_styles`, or the
   sentinel for unstyled text — a diagnostic once text validation exists, never a
@@ -268,21 +261,17 @@ All types below are generated from the schema:
   omits from the buffer, so a pre-v0.8 document emits unchanged;
   `docs/decisions/masks-and-group-opacity.md`).
 - `VariantX`, `VariantY`, `VariantWidth`, `VariantHeight` (tables) — each
-  `{ value: float32 }`; `VariantFill` (table) — `{ color: Color
-  (required) }`;
+  `{ value: float32 }`; `VariantFill` (table) — `{ color: Color (required) }`;
   `VariantVisible` (table) — `{ value: bool }` (v0.8, story #283: a variant that
   hides or shows a child, the "different child counts" topology change). The six
   `VariantPropValue` union members (five at v0.4, `VariantVisible` appended at
   v0.8, R7).
 - `VariantOverride` (table) — `node: uint32` (index into `Document.nodes`),
   `value: VariantPropValue`.
-- `VariantMember` (table) — `name: string`, `overrides:
-  [VariantOverride]`
+- `VariantMember` (table) — `name: string`, `overrides: [VariantOverride]`
   (sparse: absent means no change from the base `Node` values).
-- `VariantSet` (table) — `members: [VariantMember]`,
-  `active_member:
-  uint32 = 0` (flat index into `members`;
-  `docs/decisions/variant-set-flat-index.md`).
+- `VariantSet` (table) — `members: [VariantMember]`, `active_member: uint32 = 0`
+  (flat index into `members`; `docs/decisions/variant-set-flat-index.md`).
 - The binding tables (v0.7, story #167,
   `docs/decisions/binding-table-in-the-document.md`): `SignalDecl` (table) —
   `name: string` (the runtime lookup name; absent for an anonymous producer
@@ -297,8 +286,7 @@ All types below are generated from the schema:
   union members; union `NONE` means the identity transform, so the common
   Figma-authored row costs no transform table. `Binding` (table) —
   `signal: uint32` (index into `Document.signals`), `node: uint32` (index into
-  `Document.nodes`), `channel:
-  BindingChannel`, `transform: BindingTransform`.
+  `Document.nodes`), `channel: BindingChannel`, `transform: BindingTransform`.
 - `Document` (table, `root_type`) — `nodes: [Node]`, `images: [Image]`,
   `paints: [Paint]`, `strings: [string]`, `text_styles: [TextStyle]`,
   `variant_sets: [VariantSet]`, `signals: [SignalDecl]`, `bindings: [Binding]`.
@@ -368,8 +356,7 @@ are on those values — a shifted field id usually still decodes, and quietly
 returns another field's value or a default, which is the failure worth catching.
 
 The fixture is rewritten only under
-`UPDATE_DSB_FIXTURE=1 cargo test -p
-dashbuf --test schema_evolution` (the same
+`UPDATE_DSB_FIXTURE=1 cargo test -p dashbuf --test schema_evolution` (the same
 environment-gate posture as `goldens/`' `UPDATE_GOLDENS=1`), and only on a
 deliberate, reviewed format-generation bump — never to make the suite go green.
 A slice that adds schema fields adds them to the fixture in the same commit,

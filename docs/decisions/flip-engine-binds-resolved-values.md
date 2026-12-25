@@ -59,8 +59,7 @@ Option 2.
 
 The "engine owns the packing" intent is not yet uniform. The `dashlang` reactive
 layer (story #166) packs the same opaque `PropKey` differently —
-`(dense << 32) |
-code` versus the engine's `(index << 2) | channel`. The two use
+`(dense << 32) | code` versus the engine's `(index << 2) | channel`. The two use
 separate `Scheduler` instances, so there is no runtime collision today, but
 v0.7's serialised binding table needs one canonical packing that round-trips
 through the document. Reconciling the two packings is tracked in debt #208; the

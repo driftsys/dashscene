@@ -18,10 +18,8 @@ directly as the house-style reference.
 Follow those three repos' conventions:
 
 **Cargo workspace shape** (git-std): `resolver = "3"`; `[workspace.package]`
-with `edition = "2024"` (not 2021), `license =
-"MIT"`, shared `repository`;
-`[workspace.dependencies]` with `path +
-version` for every internal crate;
+with `edition = "2024"` (not 2021), `license = "MIT"`, shared `repository`;
+`[workspace.dependencies]` with `path + version` for every internal crate;
 `[profile.release]` — `lto = true`, `strip = true`, `codegen-units = 1`.
 
 **This repository diverges on the licence.** git-std's convention is MIT, and
@@ -207,8 +205,7 @@ matters because git-std's `write_version` splices exactly one span per entry, so
 a single unanchored entry would move one requirement and leave the rest at the
 old version behind a registry that looked covered. The workspace version itself
 needs no entry, since git-std's builtin Cargo handling moves
-`[workspace.package]
-version` section-scoped. The full reasoning, including the
+`[workspace.package] version` section-scoped. The full reasoning, including the
 eighteenth entry that was written and removed on review, is in
 [publishable-and-the-first-version.md](publishable-and-the-first-version.md).
 
@@ -227,13 +224,11 @@ ran neither it nor the markdown gate. For dashscene, add a `deno` job
 gate so Rust-only changes don't trigger it), a `wasm-build` job (`dashc` →
 `wasm32-unknown-unknown`, verifies the Deno importer's dependency actually
 builds) and a `wasm-gates` job (everything in `just check` and `just lint` that
-names that triple and is not `dashc` — `just
-wasm-painter`, `just wasm-host` and
+names that triple and is not `dashc` — `just wasm-painter`, `just wasm-host` and
 `just wasm-lint`, invoked as recipes so CI holds no second copy of the list).
 The two are separate because `deno` waits on the first for its artifact and need
 not wait on the second. Neither covers the **release**-profile wasm builds
-`just
-web-build` and `just measure-runtime` run, so a failure that appears only
+`just web-build` and `just measure-runtime` run, so a failure that appears only
 under `lto = true` is caught by no job.
 
 Every job that compiles something reaching `dashbuf` needs `flatc`, whose
@@ -281,8 +276,7 @@ binary-distribution concern, not relevant until dashscene ships a distributable
 binary of its own.
 
 The `test` job deviates from that template: it runs
-`cargo nextest run
---workspace` (the regression tier) plus
+`cargo nextest run --workspace` (the regression tier) plus
 `cargo test --workspace --doc` rather than a plain `cargo test`, and a
 `calibration` job runs the calibration tier on the `packer` path filter. The
 reason and the tier definitions are in [test-tiers.md](test-tiers.md).

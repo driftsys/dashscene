@@ -259,8 +259,7 @@ is the painter's job (#30), documented on the type.
 ## Determinism (R7)
 
 - Sorted, deduplicated gid list; fixed argument order (`tool::build_args`);
-  explicit `-yorigin bottom -potr -seed N
-  -nokerning` (kerning comes from GPOS
+  explicit `-yorigin bottom -potr -seed N -nokerning` (kerning comes from GPOS
   via rustybuzz at runtime, never from the atlas).
 - The tool's PNG bytes are stored untouched (no recompression).
 - postcard + pre-sorted vectors ⇒ canonical blob bytes
@@ -353,8 +352,7 @@ stale cached build) names its own cause. Every failure is named and actionable
 - **#30** (Skia glyph quads) must treat a shaped glyph id absent from the atlas
   as a named diagnostic, never a silent skip (P4) — this is the same contract
   `build_glyph_entries` enforces build-time (a requested gid missing from the
-  tool's layout is `AtlasError::
-  ToolOutput`, not a dropped glyph).
+  tool's layout is `AtlasError:: ToolOutput`, not a dropped glyph).
 - **#34** (per-locale charsets) delivered the shaping-based GSUB closure (see
   Charset closure above); `extra_glyph_ids` kept `AtlasSpec`'s contract stable
   across the change, as `docs/decisions/atlas-closure-cmap-plus-extras.md`

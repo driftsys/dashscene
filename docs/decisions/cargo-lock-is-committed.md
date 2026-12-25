@@ -29,8 +29,7 @@ an exact version:
   against a committed reference, so an `fdsm` bump must arrive the same way.
 
 The workspace has **16 external direct dependencies**
-(`cargo metadata
---no-deps`). The other 13 — `taffy`, `rustybuzz`, `ttf-parser`,
+(`cargo metadata --no-deps`). The other 13 — `taffy`, `rustybuzz`, `ttf-parser`,
 `nalgebra`, `image`, `serde`, `serde_json`, `postcard`, `blake3`,
 `unicode-bidi`, `unicode-properties`, `rustc-hash` and `tempfile` — all float on
 a caret requirement, and **every transitive dependency of all sixteen floats**,

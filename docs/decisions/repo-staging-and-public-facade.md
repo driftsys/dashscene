@@ -73,11 +73,10 @@ There is one repository now. The facade role folded into it.
   promotion step to get wrong later, and no second history to reconcile.
 - **The repository is public.** The visibility flip was the last part of this
   not yet done, and it is done:
-  `gh repo view driftsys/dashscene --json
-  visibility` returns `PUBLIC`. It
-  made one thing possible that this record did not anticipate — branch
-  protection and rulesets are free on a public repository, and `main` now
-  carries a ruleset requiring a pull request and a green `ci`
+  `gh repo view driftsys/dashscene --json visibility` returns `PUBLIC`. It made
+  one thing possible that this record did not anticipate — branch protection and
+  rulesets are free on a public repository, and `main` now carries a ruleset
+  requiring a pull request and a green `ci`
   (`docs/decisions/review-before-ready-not-before-open.md`). Every earlier
   statement in this repository that branch protection needs a paid plan was
   written against the private state and is superseded.

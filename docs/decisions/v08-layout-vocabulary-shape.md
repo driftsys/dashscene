@@ -145,8 +145,7 @@ content, so a fixed child larger than its cell keeps its authored size and
 Figma's reference behavior for this combination is uncaptured — none of
 `grid-basic.json`'s fixed children exceed their cells. Revisit at story #264
 when real grid captures exist; if Figma grows the track instead, the track
-lowering changes (for example to `minmax(auto,
-fr)`), which is an engine-mapping
+lowering changes (for example to `minmax(auto, fr)`), which is an engine-mapping
 change, not a schema change.
 
 ## Out of scope, appendable later

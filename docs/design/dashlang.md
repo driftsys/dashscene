@@ -24,9 +24,8 @@ returning `Node` values (`docs/archive/2026-07-14-design-1-seed.md` §6.2:
 
 All types and functions live in `crates/dashlang/src/lib.rs`:
 
-- `node(name: &str) -> Node` — a named node description; `anon() ->
-  Node` for
-  an unnamed one.
+- `node(name: &str) -> Node` — a named node description; `anon() -> Node` for an
+  unnamed one.
 - `rgba(r, g, b, a: f32) -> Color` — a plain constructor for
   `dashscene_core::Color`. Both `Color` and `Arena` are re-exported
   (`pub use dashscene_core::{Arena, Color}`) so a DSL consumer needs one import
@@ -36,8 +35,7 @@ All types and functions live in `crates/dashlang/src/lib.rs`:
   `children(impl IntoIterator<Item = Node>)` (append from an iterator).
   Declaration order is document (DFS) order — core pins sibling order to
   creation order. The v0.2 flex vocabulary (issue #118): `mode(LayoutMode)`,
-  `gap(f32)`, `padding(left, top, right,
-  bottom: f32)`,
+  `gap(f32)`, `padding(left, top, right, bottom: f32)`,
   `margin(left, top, right, bottom: f32)`, `main_align(MainAxisAlign)`,
   `cross_align(CrossAxisAlign)`, `sizing_h(AxisSizing)`, `sizing_v(AxisSizing)`,
   `min_width(f32)`, `max_width(f32)`, `min_height(f32)`, `max_height(f32)` — one
@@ -46,8 +44,7 @@ All types and functions live in `crates/dashlang/src/lib.rs`:
   vocabulary (issue #46): `cross_gap(f32)`, `grid_row(u16)`, `grid_column(u16)`,
   `grid_row_span(u16)`, `grid_column_span(u16)` — more `Layout`-mirroring
   setters — plus
-  `grid_rows`/`grid_columns(impl
-  IntoIterator<Item = GridTrack>)`, whose track
+  `grid_rows`/`grid_columns(impl IntoIterator<Item = GridTrack>)`, whose track
   lists are held as separate `Node` fields because they are variable-length and
   `Layout` is `Copy` (the same split core makes). `GridTrack` is re-exported.
   Each new prop is staged only when authored, so a non-grid node reaches the
@@ -137,8 +134,7 @@ reading that admits sugar at all is the 2026-08-01 extension to
 ## Build/commit mapping
 
 `Scene::build(&mut Arena) -> Built` and
-`Scene::build_with(&mut Arena,
-&mut dyn LayoutSolver) -> Built` are the DSL's
+`Scene::build_with(&mut Arena, &mut dyn LayoutSolver) -> Built` are the DSL's
 points of contact with `dashscene-core`: both open one `Txn`, walk the value
 tree depth-first (a private `add`, over an explicit stack rather than the call
 stack — issue #79 — calling `add_node` then `set_base_props` for each node
@@ -228,15 +224,13 @@ the `Node`, builds a `LiveScene`, and drives it per frame:
   `Node::bind_text(expr)` / `Node::visible_when(Signal<bool>)` — bindings
   declared on the node, where a designer annotates them in Figma (v0.7).
 - `Scene::roots(iter)` then
-  `Scene::build_live(&mut Arena, Box<dyn
-  LayoutSolver>) -> LiveScene` —
-  assigns `NodeId`s, resolves each declared binding to its target, seeds each
-  bound prop from its signal's initial value, commits once through the solver,
-  and keeps the solver for reflows.
+  `Scene::build_live(&mut Arena, Box<dyn LayoutSolver>) -> LiveScene` — assigns
+  `NodeId`s, resolves each declared binding to its target, seeds each bound prop
+  from its signal's initial value, commits once through the solver, and keeps
+  the solver for reflows.
 - `LiveScene::set(Signal, value)` marks the signal's bindings for the next flush
   (push-on-flush, never pull-on-paint, P3);
-  `LiveScene::tick(dt, &mut
-  Arena) -> u64` advances one frame.
+  `LiveScene::tick(dt, &mut Arena) -> u64` advances one frame.
 
 **Channels and transforms.** A `Channel` is one scalar prop slot — since story
 #167 it is `dashscene_core::Channel`, the document binding vocabulary,

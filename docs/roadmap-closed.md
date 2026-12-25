@@ -764,8 +764,8 @@ phase-end ritual rather than assumed. Four things changed in substance:
   or a target-hardware measurement behind it, and fixing one now yields a change
   whose only success criterion is that the tests still pass. **Resolvable is not
   the same as measurable** — the same argument #462 makes about the packer's
-  budget, applied to optimisation. The burn-down is 76 and the milestone holds
-  81.
+  budget, applied to optimisation. The burn-down is 76 and the milestone
+  holds 81.
 
 The seven items that needed a ruling or an owner-supplied input were worked
 immediately, and **four were settled the same day** — which is the argument for

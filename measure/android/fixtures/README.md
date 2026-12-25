@@ -28,8 +28,7 @@ URP floor" in `docs/design/android-toolchain.md`. It holds:
 - **one constructed thread-cost line**, the only line here carrying a number
   that was never captured. Its four unrecorded terms carry distinct numbers
   instead —
-  `render
-  mean 3.10 p50 2.90 p95 4.20 max 6.30 ms, canvas 5.30 ms, gc 640 B/frame`
+  `render mean 3.10 p50 2.90 p95 4.20 max 6.30 ms, canvas 5.30 ms, gc 640 B/frame`
   — and its epoch is moved one millisecond so it is its own record.
 
   **Why it has to be constructed.** No player on this device records the
@@ -49,8 +48,7 @@ reads those directly.
 
 Issue #1457 added six `dashscene-window` lines, each stating the app's own pid
 (`pid=23903`, the same pid every other line in this capture carries) rather than
-a sweep letter — the reason `WINDOW`'s own comment gives: `entry 1
-start`,
+a sweep letter — the reason `WINDOW`'s own comment gives: `entry 1 start`,
 `entry 1 end`/`entry 2 start` (the same instant — one entry's clear is the next
 one's window opening) and `entry 3 start`/`entry 2 end` likewise, then
 `entry 3 end`. `entry 1`'s window is placed to bracket the two `dashscene-cpu`

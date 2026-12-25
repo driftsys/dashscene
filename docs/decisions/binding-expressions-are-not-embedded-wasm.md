@@ -76,8 +76,7 @@ Embedded wasm is that same boundary approached from the other side.
 
 If more computed power is wanted in the file, the direction is to **widen the
 declarative transform union rather than embed a VM**.
-`dashscene_core::ScalarTransform` is `Identity | Scale | MapRange
-| Clamp`
+`dashscene_core::ScalarTransform` is `Identity | Scale | MapRange | Clamp`
 today; arms such as `Curve`, `Sum`, `Lerp` and `Select` would cover most of what
 producers reach for, stay validatable and diffable, cost about two instructions
 each, and the union is append-only by design. Anything beyond that belongs on

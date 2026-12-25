@@ -195,8 +195,7 @@ warning on a project meeting R-E5. Both halves are needed: without liveness a
 silent painter proves nothing, and without the second a painter warning on every
 frame would still pass. Measured 2026-08-24 over a player whose asset had
 `useSRPBatcher` true: `render pipeline instance live True`,
-`srp batcher after
-the first render True`, `painter R-E5 warnings 0`.
+`srp batcher after the first render True`, `painter R-E5 warnings 0`.
 
 **That check has a measured negative control.** Restoring the read to the
 constructor made the same run report `painter R-E5 warnings 1` and fail, naming
@@ -217,8 +216,7 @@ has no DOTS packages — which is this design's shape, since
 then: Unity `6000.3.22f1`, macOS/Metal, a windowed player. At the default of `0`
 the painter constructed its group, packed all 16 instances, submitted them and
 drew **nothing**, while Unity logged
-`Trying to render a BatchRendererGroup batch with wrong cbuffer setup. Missing
-DOTS_INSTANCING_ON variant?`
+`Trying to render a BatchRendererGroup batch with wrong cbuffer setup. Missing DOTS_INSTANCING_ON variant?`
 on every frame; setting it to `2` made the document appear. **The failure is
 silent from the painter's side** — every count it reports is the count a drawing
 frame would report — so a host meeting it reads it as a painter defect rather
@@ -389,8 +387,7 @@ requirement at all.
 painter shall emit at most 256 visible instances per `BatchDrawCommand`.
 _Check:_ assert the count. **This bound is a literal and R-E15's are not**: 256
 is fixed by the SRP core shader library, where `UnityDOTSInstancing.hlsl`
-declares `DOTSVisibleData
-unity_DOTSVisibleInstances[256]` against
+declares `DOTSVisibleData unity_DOTSVisibleInstances[256]` against
 `kBRGVisibilityUBOShaderArraySize`, so it is a property of the shader rather
 than of the adapter.
 

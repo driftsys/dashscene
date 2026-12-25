@@ -132,8 +132,7 @@ the above.
 **D4 — the keys are laid out behind the sheet, so no span can reach the
 camera.** Command `c` sits `(commandCount - 1 - c)` steps on the far side of the
 document from the viewer, which puts it at
-`distance + (commandCount - 1 - c) *
-step` from the camera: falling in `c`, at
+`distance + (commandCount - 1 - c) * step` from the camera: falling in `c`, at
 any span, with command 0 farthest. Since story #1448 `commandCount` counts only
 the instances that take the BatchRendererGroup path, which are a lit painter's
 nodes.

@@ -133,8 +133,7 @@ All types and the trait live in `crates/dashpaint/src/lib.rs`:
   indices for cross-table references
   (`docs/decisions/dsb-sectioned-container.md`). Eight bytes, pinned by test.
 - `FillSpec` — the same vocabulary as a producer authors it, with a gradient's
-  stops still owned: `Solid { color }`, `Gradient { gradient,
-  stops }`,
+  stops still owned: `Solid { color }`, `Gradient { gradient, stops }`,
   `Image(ImageFill)`. A producer has no table to index, so it describes the fill
   and `PaintTable::intern_fill` assigns the row. Same split, and the same
   reason, as `GlyphRunTable::push_run`'s.
@@ -199,8 +198,7 @@ All types and the trait live in `crates/dashpaint/src/lib.rs`:
 - `PaintTable` — a dense entry list behind a private field, indexed by
   `RectEntry.paint`: `new`, `push(&mut self, PaintEntry) -> PaintIndex` (returns
   the sequential index just assigned),
-  `get(&self, PaintIndex)
-  -> Option<&PaintEntry>`,
+  `get(&self, PaintIndex) -> Option<&PaintEntry>`,
   `resolve(&self, PaintIndex) -> &PaintEntry` (the lookup painters use — panics
   on an out-of-range index), `len`, `is_empty`. Since story #578 it also owns
   every flat array its ranges and row indices name: `all_shadows`, `all_blurs`,
@@ -265,9 +263,8 @@ All types and the trait live in `crates/dashpaint/src/lib.rs`:
 
   **`resolve` is unchanged and so is the `Painter` trait**, which is the point
   of the shape: no boundary-B type gained a lifetime, and a painter cannot tell
-  the two pools apart. `Region` is a one-method trait — `Send +
-  Sync`,
-  returning the whole region's bytes — with a blanket implementation for every
+  the two pools apart. `Region` is a one-method trait — `Send + Sync`, returning
+  the whole region's bytes — with a blanket implementation for every
   `AsRef<[u8]> + Send + Sync`, which a mapping satisfies and so does a `Vec`.
   Nothing here depends on `mmap` or on any crate outside this one.
 
@@ -294,9 +291,7 @@ All types and the trait live in `crates/dashpaint/src/lib.rs`:
   without a sentinel. `len()` counts it; a clip table is never empty, so there
   is no `is_empty`.
 - `Painter` — the one trait every paint backend implements:
-  `fn paint(&mut self, rects, paints: &PaintTable, images: &ImageTable,
-  clips: &ClipTable, groups: &[GroupComposite], glyphs: &GlyphRunTable,
-  pieces: &[Piece], dirty: Option<&[u32]>)`
+  `fn paint(&mut self, rects, paints: &PaintTable, images: &ImageTable, clips: &ClipTable, groups: &[GroupComposite], glyphs: &GlyphRunTable, pieces: &[Piece], dirty: Option<&[u32]>)`
   (an empty image table is valid input for image-less scenes; a fresh
   `ClipTable` for a scene that clips nothing; an empty `groups` slice for a
   scene with no render-target opacity; an empty `pieces` slice for every rect
@@ -351,8 +346,7 @@ because a hand-maintained one goes stale silently; `abi_surface!` in
 `crates/dashpaint-abi/src/lib.rs` is the list, and `dashpaint_abi_type_count`
 reports its length at run time.
 
-`Painter::paint` is infallible and the trait is object-safe (`Box<dyn
-Painter>`
+`Painter::paint` is infallible and the trait is object-safe (`Box<dyn Painter>`
 must work — backend selection is whole-scene, R3). Slice order defines stacking
 — a later entry composites over an earlier one, since DFS order encodes document
 stacking. The composited result is the contract; iteration order is the
