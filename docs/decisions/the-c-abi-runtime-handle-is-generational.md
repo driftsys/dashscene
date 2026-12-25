@@ -118,8 +118,8 @@ forbidden answer open is not a smaller record, it is an incomplete one.
 what the code says. The questions are kept as they were asked on 2026-08-18, so
 this record shows what was open rather than a surface with no seam in it:
 
-1. **The bit split**, and what each field's width bounds — subject to decision
-   2. Two candidate layouts fail it, for the reason decision 2 gives: a
+1. **The bit split**, and what each field's width bounds — subject to
+   decision 2. Two candidate layouts fail it, for the reason decision 2 gives: a
    per-thread slot index with a per-thread generation, and a thread field drawn
    from a registry that recycles thread numbers. Answered with question 5, which
    asks what happens when whatever supplies the uniqueness runs out.

@@ -35,8 +35,7 @@ which props a variant member is allowed to override.
    as one set whose members are the full cross product (`Default/Small`,
    `Default/Large`, `Hover/Small`, …).
 2. **Axis-keyed selection.** A `VariantSet` holds named axes, each with named
-   values (`State: [Default, Hover, Pressed]`, `Size: [Small,
-   Large]`);
+   values (`State: [Default, Hover, Pressed]`, `Size: [Small, Large]`);
    selection sets one axis at a time (`set_variant(set, "State", "Hover")`), and
    the runtime composes the overrides of every selected axis value.
 

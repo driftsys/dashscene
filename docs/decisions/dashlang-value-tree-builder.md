@@ -75,8 +75,7 @@ _return type_ of `build`/`build_with` — a bare `u64` cannot grow
 `.set()`/`.tick()` methods later without breaking every call site.
 
 **Choice.** Both `Scene::build` and the new
-`Scene::build_with(&self,
-arena: &mut Arena, solver: &mut dyn LayoutSolver)`
+`Scene::build_with(&self, arena: &mut Arena, solver: &mut dyn LayoutSolver)`
 return:
 
     pub struct Built { generation: u64 }
@@ -106,8 +105,7 @@ description of both methods.
 Blast radius at the time: `crates/dashlang/tests/builder.rs` has five `.build()`
 call sites, but only one of them pattern-matches on the return value; that one
 and the crate-doc example in `lib.rs` were the only places changing
-`generation == N` to `generation.generation() ==
-N`. The other four discard the
+`generation == N` to `generation.generation() == N`. The other four discard the
 return value and needed no change.
 
 ## What the charter permits (2026-08-01) — sugar yes, invented values no

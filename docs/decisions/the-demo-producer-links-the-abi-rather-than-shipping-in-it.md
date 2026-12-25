@@ -178,10 +178,8 @@ green under that mutation, which is the point of there being two.
 ### D6 — the demonstration library gets its own profile, and its own tests
 
 **`cargo build -p demo-producer --release` does not work.** It fails with
-`failed to get bitcode from object file for LTO (Can't find section
-__bitcode)`:
-`dashscene-ffi` declares `crate-type = ["rlib", "cdylib",
-"staticlib"]`, the
+`failed to get bitcode from object file for LTO (Can't find section __bitcode)`:
+`dashscene-ffi` declares `crate-type = ["rlib", "cdylib", "staticlib"]`, the
 rlib emitted alongside the other two carries no embedded bitcode, and
 `[profile.release]`'s `lto = true` requires it downstream. This library is the
 only member of the workspace that links another workspace crate as an rlib into

@@ -137,8 +137,7 @@ compression is worst at.
 ### 4. `AssetEntry.kind`, and who sets it
 
 The rule needs a key, so the schema gains
-`AssetKind { Image = 0,
-DistanceField = 1 }` and `AssetEntry.kind`. `Image` is
+`AssetKind { Image = 0, DistanceField = 1 }` and `AssetEntry.kind`. `Image` is
 value 0, so the field is omitted by `flatc` for every entry `dashc` writes today
 and **no committed `.dsb` byte moved** — proven by `dashc`'s
 `the_fixture_emits_the_golden_dsb`, which recompiles the committed golden

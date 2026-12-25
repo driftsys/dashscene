@@ -192,12 +192,10 @@ performed by the repository owner:
     settled at generation 1317 after 1315 ticks and 1312 presents
 
 Seven settles across the run. Every park reported
-`0 ticks and 0 presents ran
-while parked` except one, and that one is the frame
+`0 ticks and 0 presents ran while parked` except one, and that one is the frame
 the owner's key press forced — which is the forced-redraw path working, not the
 skip failing. A longer `--all` run recorded 90 park and wake cycles with 87
-reporting `0 ticks and 0
-presents`, the other three each preceded by a logged
+reporting `0 ticks and 0 presents`, the other three each preceded by a logged
 forced redraw after occlusion.
 
 So the static budget is not a small number to compare against the animated one.

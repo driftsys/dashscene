@@ -39,8 +39,7 @@ that property and improves on it: an empty range resolves to an empty slice, so
 the common read is a loop that runs zero times and needs no test at all.
 
 **Against a presence flag beside the value.**
-`PaintEntry { stroke: Stroke,
-has_stroke: u8 }` is FFI-legal — the story's own
+`PaintEntry { stroke: Stroke, has_stroke: u8 }` is FFI-legal — the story's own
 rules permit `u8` for booleans — but it stores one fact twice, and the two can
 disagree. The same objection this repo already records against a separate
 backdrop-sampling flag beside `BlurKind::Backdrop` (`PaintEntry::blurs`, "two

@@ -399,8 +399,7 @@ section was written — is the closest crate and is the wrong one: it holds stor
 #600's FFI-safety gate, the macro that makes a non-FFI-safe boundary-B type a
 compile error, and it depends only on `dashpaint`. The umbrella `dashscene` was
 considered and rejected: it is reserved as the Rust facade, and giving it
-`crate-type = ["cdylib",
-"staticlib"]` would make every consumer of that facade
+`crate-type = ["cdylib", "staticlib"]` would make every consumer of that facade
 build a dynamic library for a C API it does not use.
 
 **`-ffi` rather than `-abi` or `dashffi`.** The `dashscene-*` family is what

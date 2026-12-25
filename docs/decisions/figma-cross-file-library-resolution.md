@@ -15,8 +15,7 @@ already baked in (docs/decisions/figma-component-lowering.md), but the component
 library. The consumer's top-level `components` map carries an entry for the
 referenced component with `remote: true` and the component's global `key`; the
 verified REST shape is
-`Component = { key, name, description, componentSetId?,
-documentationLinks, remote }`
+`Component = { key, name, description, componentSetId?, documentationLinks, remote }`
 (`@figma/rest-api-spec` 0.41), which carries the key but no source-file key.
 
 Story #37's closure recorded such a remote component as a requirement and then

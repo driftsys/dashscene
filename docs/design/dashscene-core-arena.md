@@ -74,8 +74,7 @@ breaks its lines after the lowering — and skips `Grid` containers, whose gaps
 are track spacing, not flex-flow spacing
 (`docs/decisions/v08-layout-vocabulary-shape.md` D5). Node names are set at
 `add_node`, not a mutable prop. Adding a `String`-carrying variant means `Prop`
-can no longer derive `Copy` — it derives `Clone, Debug,
-PartialEq` as of v0.5;
+can no longer derive `Copy` — it derives `Clone, Debug, PartialEq` as of v0.5;
 nothing in `dashscene-core` or its `dashlang` consumer depended on `Prop: Copy`.
 
 Contract misuse (an out-of-range `NodeId`) panics with a message naming the id
@@ -130,8 +129,7 @@ path this story makes — everywhere else, variant resolution is additive.
 
 `Prop::Text(String)` and `Prop::TextStyle(TextStyle)` set/replace a node's text
 content and style;
-`TextStyle { family: String, size:
-f32, weight: u16, color: Color }` mirrors the
+`TextStyle { family: String, size: f32, weight: u16, color: Color }` mirrors the
 `dashbuf` `TextStyle` table field-for-field.
 `Arena::text(NodeId) -> Option<&str>` and
 `Arena::text_style(NodeId) -> Option<&TextStyle>` read them back — `None` for a
@@ -249,8 +247,7 @@ draws-nothing entry, which carries no shadows.
 
 The document binding tables live on the arena as intent metadata:
 `Txn::declare_signal(name, initial) -> SignalId` and
-`Txn::bind(node,
-channel, signal, transform)` stage them, `Arena::signals()` /
+`Txn::bind(node, channel, signal, transform)` stage them, `Arena::signals()` /
 `Arena::bindings()` read them back, and commit ignores them — flushing a
 signal's value through a binding is a producer-side runtime's job (`dashlang`'s
 reactive layer; P3), and signal values never enter the arena (P1). The

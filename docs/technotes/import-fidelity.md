@@ -28,8 +28,7 @@ Each vocabulary story landed additively (wire-compatible schema, the S1
 precedent) and with a self-authored committed frame in the import oracle.
 
 - **Standard-ligatures-off** (story #341). Figma's
-  `style.opentypeFlags
-  {"LIGA":0}` lowers to a `ligatures_off` text axis;
+  `style.opentypeFlags {"LIGA":0}` lowers to a `ligatures_off` text axis;
   shaping forces `liga`/`clig` off while leaving `rlig` and mandatory Arabic
   shaping untouched. Only an exact lone `{LIGA:0}` lowers — any other flag stays
   a named refusal ("widen by exactly what is measured"). All 58 hero TEXT nodes
@@ -61,8 +60,7 @@ precedent) and with a self-authored committed frame in the import oracle.
   fidelity gain, and an importer bug rather than a vocabulary gap: the `_`
   name-prefix trim sugar was deleting every component instance Landify names
   with Figma's private-component convention (`_Feature Item`,
-  `_Testimonial
-  item`, `_Client logo`, `_Button base`, …), emptying six of the
+  `_Testimonial item`, `_Client logo`, `_Button base`, …), emptying six of the
   hero's nine sections. The trim now exempts
   `INSTANCE`/`COMPONENT`/`COMPONENT_SET` nodes, and `just reprobe` surfaces the
   `trimmed:` lines that had hidden the drop.

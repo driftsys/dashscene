@@ -310,8 +310,7 @@ left to be discovered:
 
   **Two gates, and neither covers every permutation.** The `const` assertion
   fires only where `host.rs` compiles, which is `just android` and
-  `just
-  android-lint` and no test tier; the comparison against `DsFace.java`
+  `just android-lint` and no test tier; the comparison against `DsFace.java`
   runs in `just test` on every platform. So a type changed in `face.rs` and
   `host.rs` but not in `DsFace.java` is a failing test and not a compile error,
   and "it compiled" is not the same claim as "the three agree". `DsFace.java`'s

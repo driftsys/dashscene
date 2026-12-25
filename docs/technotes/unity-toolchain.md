@@ -430,8 +430,7 @@ still reading when the callback returns.
 
 **A run under the Built-in Render Pipeline reported the same answer and is not
 evidence.** Its log carries
-`BatchRendererGroup requires the use of a
-ScriptableRenderPipeline` at the
+`BatchRendererGroup requires the use of a ScriptableRenderPipeline` at the
 constructor, so the callback was firing on a group Unity had refused — 58
 invocations on a thing that does not draw. It was caught by grepping the run log
 for what Unity had complained about, not by reading the result line, which

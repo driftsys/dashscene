@@ -122,8 +122,7 @@ been measured on one.
 
 The Unity painter emitted its commands in exactly the right sequence and then
 passed `sortingPosition = 0` on every one of them,
-`instanceSortingPositions =
-null`, and `allDepthSorted = false`. It stated no
+`instanceSortingPositions = null`, and `allDepthSorted = false`. It stated no
 order at all. It assumed the emission order survives, and across materials it
 does not.
 

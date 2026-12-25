@@ -104,8 +104,7 @@ node grows taller as the text wraps. A known axis is returned unchanged.
   stays the default and this record's Choice is unchanged** — the showcase, the
   goldens and all but one test still lend, because they can. The exception is
   the test that holds on purpose,
-  `an_owning_solver_measures_through_its_\
-typesetter_and_retains_its_tree`,
+  `an_owning_solver_measures_through_its_\ typesetter_and_retains_its_tree`,
   which exists to cover the held arm. What the held variant is _not_ is the
   shape the showcase carried until issue #950: a wrapper owning a typesetter and
   building a fresh `TaffySolver` inside every call, which starts each solve with

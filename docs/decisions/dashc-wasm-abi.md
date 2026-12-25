@@ -12,8 +12,7 @@ Rust code path the native library call runs
 (`docs/decisions/dashc-document-model-and-load-path.md`;
 `docs/decisions/figma-importer-deno-plus-dashc-wasm.md`). Before story #17 that
 was aspiration, not fact: the crate was a bare `cdylib` with no
-`#[unsafe(no_mangle)]` exports and no bindgen, so `just
-wasm` produced an
+`#[unsafe(no_mangle)]` exports and no bindgen, so `just wasm` produced an
 86-byte module that exported nothing callable. The importer could not call
 `dashc` at all.
 
@@ -23,8 +22,7 @@ What has to cross the boundary is small:
                   images: &BTreeMap<String, ImageAsset>)
         -> Result<(Vec<u8>, Report), CompileError>
 
-A string, a two-variant enum, a map of `String -> ImageAsset { format,
-bytes }`,
+A string, a two-variant enum, a map of `String -> ImageAsset { format, bytes }`,
 returning `.dsb` bytes plus a diagnostics `Report`, or a four-variant
 `CompileError`. Core WebAssembly has four value types (`i32`, `i64`, `f32`,
 `f64`) and one linear memory — no string, array, or object type — so every

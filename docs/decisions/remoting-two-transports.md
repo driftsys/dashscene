@@ -38,16 +38,14 @@ Option 1 — two transports, two message kinds on the first:
     and parents precede children, so every prefix of the stream is a well-formed
     partial tree; the producer picks slice boundaries at visually coherent
     subtrees.
-  - A **delta** is a serialized commit:
-    `{base_generation,
-    new_generation, ops}` mirroring the staged mutation
-    surface — as-built today `add_node` / `set_prop` / `commit` (story #2),
-    `set_variant` at v0.4, and subtree removal when the API grows it; ops are
-    batched struct-of-arrays. A subtree-creating op carries its new nodes in the
-    same slice vocabulary — "a remote update is structurally a small document"
-    made literal. A commit may reference `dashcue` transition specs
-    (`docs/decisions/staged-mutation-v01-scope.md`); scheduling stays
-    runtime-side (P3).
+  - A **delta** is a serialized commit: `{base_generation, new_generation, ops}`
+    mirroring the staged mutation surface — as-built today `add_node` /
+    `set_prop` / `commit` (story #2), `set_variant` at v0.4, and subtree removal
+    when the API grows it; ops are batched struct-of-arrays. A subtree-creating
+    op carries its new nodes in the same slice vocabulary — "a remote update is
+    structurally a small document" made literal. A commit may reference
+    `dashcue` transition specs (`docs/decisions/staged-mutation-v01-scope.md`);
+    scheduling stays runtime-side (P3).
   - **Snapshots speak doc indices; deltas speak producer handles** (see the
     id-model record). The receiving arena owns handle→index mapping and
     re-flattens at commit, exactly as for local producers — remote and local

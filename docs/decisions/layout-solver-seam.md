@@ -19,11 +19,8 @@ story's design.
 ## Options
 
 1. Dependency inversion: core defines `LayoutSolver`
-   (`solve(&Arena)
-   -> Vec<(NodeId, SolvedRect)>`) and
-   `Txn::commit_with(&mut dyn
-   LayoutSolver)`; the engine implements the
-   trait.
+   (`solve(&Arena) -> Vec<(NodeId, SolvedRect)>`) and
+   `Txn::commit_with(&mut dyn LayoutSolver)`; the engine implements the trait.
 2. The engine wraps the arena and re-implements commit.
 3. The engine post-processes a committed scene (solve after commit, write a
    second geometry table).

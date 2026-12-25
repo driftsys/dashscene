@@ -174,10 +174,9 @@ runtime packs it — exactly what `Binding` already does.
 - **Keep the transition out of the arena and read it off the `dashbuf` buffer at
   the switch.** Rejected: `load_document` returns a generation and the document
   is dropped, so a host would have to keep the mapped buffer alive and re-read
-  it per switch, and `attach_live` is handed an `&mut
-  Arena` and not a
-  document. The arena is where the switch happens, so the arena is where the
-  spec has to be readable.
+  it per switch, and `attach_live` is handed an `&mut Arena` and not a document.
+  The arena is where the switch happens, so the arena is where the spec has to
+  be readable.
 - **A flat side table on `Document`, keyed `(set, member)`.** Rejected:
   `VariantOverride` already nests inside `VariantMember` by the same logic, and
   a side table admits orphan and duplicate rows a validator would then have to

@@ -190,8 +190,7 @@ runtime. See "Alternatives considered".
 
 `SurfaceRenderer::new` takes `impl Into<wgpu::SurfaceTarget<'static>>`, and
 `SurfaceTarget::DisplayAndWindow` accepts any
-`HasWindowHandle +
-HasDisplayHandle`. So each platform contributes a small
+`HasWindowHandle + HasDisplayHandle`. So each platform contributes a small
 handle type and nothing in the painter moves — the same shape the web needed,
 where `for_canvas` was the only addition.
 

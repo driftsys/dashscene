@@ -13,8 +13,7 @@ paint-less (layout-only) node at all.
 
 ## Options
 
-1. `PaintEntry { fill: Option<PaintKind>, stroke: Option<Stroke>,
-   corners: CornerRadii, clip: bool }`
+1. `PaintEntry { fill: Option<PaintKind>, stroke: Option<Stroke>, corners: CornerRadii, clip: bool }`
    as the table entry; `PaintKind` stays the fill vocabulary.
 2. Keep the entry a bare `PaintKind` and encode stroke/corners/clip inside every
    fill variant.

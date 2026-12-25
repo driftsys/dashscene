@@ -181,10 +181,10 @@ and paint cannot disagree (§7.2) — more robust than delegating, not less.
 
 For its job — rendering a _validated vocabulary_ on tiling-GPU embedded hardware
 — the architecture is designed to be faster and, more importantly, lighter and
-more predictable. Structural (not tuning) reasons: no GC (Compose = ART, Flutter
-= Dart, both GC → jank risk; ours is Rust, and this is what lets R4 promise
-_provable frame cost_); layout + typeset run once, not per-frame; no runtime
-tessellation / RT round-trips in the lean painter; per-frame CPU ≈
+more predictable. Structural (not tuning) reasons: no GC (Compose = ART,
+Flutter = Dart, both GC → jank risk; ours is Rust, and this is what lets R4
+promise _provable frame cost_); layout + typeset run once, not per-frame; no
+runtime tessellation / RT round-trips in the lean painter; per-frame CPU ≈
 instance-buffer upload; lighter footprint + mmap cold-start (R5). Tellingly,
 Flutter built a whole new renderer (Impeller, replacing Skia) largely to kill
 shader-compilation jank — even the best general engine fights frame-time

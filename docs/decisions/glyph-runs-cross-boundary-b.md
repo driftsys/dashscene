@@ -54,8 +54,7 @@ Option 1. One new parameter on the single `paint` call,
   render size, a fill color, and an atlas (one style per text node in v0.5).
 - `Atlas { image, width, height, px_per_em, distance_range_px, glyphs }` — a
   plain mirror of the metrics blob;
-  `AtlasGlyph { glyph_id,
-  plane_em, atlas_px }` per painted glyph, sorted by
+  `AtlasGlyph { glyph_id, plane_em, atlas_px }` per painted glyph, sorted by
   glyph id.
 - `GlyphRunTable` holds the runs and the atlases they index. Empty
   (`GlyphRunTable::new()`) for a text-free scene.

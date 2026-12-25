@@ -148,9 +148,8 @@ Of the three fields this record names as deliberately absent until they have
 both, **`kind` landed at v0.12** and two remain absent.
 
 - **`kind`** — **landed (story #432)**, as
-  `AssetKind { Image = 0,
-  DistanceField = 1 }`, with the rule that keys on it:
-  a distance field has no lossy rung under any profile
+  `AssetKind { Image = 0, DistanceField = 1 }`, with the rule that keys on it: a
+  distance field has no lossy rung under any profile
   (`asset-quality-profile-bands.md`). The producer sets it, because a baked MSDF
   atlas is a PNG on the wire exactly as an image fill is and nothing downstream
   can tell them apart from the bytes. `Image` is value 0, so the append wrote no

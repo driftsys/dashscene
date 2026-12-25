@@ -266,8 +266,7 @@ emits an out-of-range weight today; the gap is flagged for #41.
   (`ligatures_off` overrides an Arabic-context run's default-on ligatures),
   `crates/dashscene-typeset/tests/typeset_shape.rs` (`layout_with` honors each
   knob and `layout` is byte-identical to the default),
-  `goldens/tooling/tests/
-  v07_text_lowering.rs` (the lowered scene solves
+  `goldens/tooling/tests/ v07_text_lowering.rs` (the lowered scene solves
   through the measure callback and paints).
 - Related: `docs/decisions/figma-flex-lowering.md` (the shared walk conventions
   and per-axis sizing), `docs/decisions/rtl-text-width-is-the-placed-extent.md`

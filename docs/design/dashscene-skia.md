@@ -179,8 +179,7 @@ rects give the same picture, and fill rate is not this CPU painter's concern.
   `docs/decisions/effects-vocabulary-shadows.md`). A drop shadow draws before
   the fill: the node's rendered outline — its fill box grown by the stroke
   outset for an outside/center stroke — outset by `spread`, offset, filled with
-  the shadow color under a Gaussian blur mask filter (`sigma =
-  0.4375 * blur`,
+  the shadow color under a Gaussian blur mask filter (`sigma = 0.4375 * blur`,
   Figma's measured constant; no filter at `blur = 0`). An inner shadow draws
   after the stroke: clip to the shape, then fill an even-odd path (outer rect
   minus the offset, spread-inset inner rounded rect) so the blur bleeds inward.

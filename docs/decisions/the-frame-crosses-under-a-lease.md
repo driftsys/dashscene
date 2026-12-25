@@ -192,8 +192,8 @@ it is the intended one: it is diagnosable, where reading a freed table is not.
 It is named in the header, in the rustdoc and in `docs/design/c-abi.md`.
 
 **One new `DsStatus` variant — `FrameLeased`, the twentieth — and two new entry
-points, taking the surface to fourteen at the time, and `DS_ABI_VERSION` stays
-2.** Adding a symbol and appending a variant are both free by the rule in
+points, taking the surface to fourteen at the time, and `DS_ABI_VERSION`
+stays 2.** Adding a symbol and appending a variant are both free by the rule in
 `docs/design/c-abi.md`. Unlike `SurfaceLost`, which that record uses to show the
 rule's gap, `FrameLeased` re-routes no existing condition: nothing could reach
 it before leases existed, so a host on an older header meets it only on a call

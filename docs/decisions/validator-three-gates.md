@@ -118,8 +118,7 @@ will key on them.
 ### The validator does not depend on `dashscene-core`
 
 Publish order is
-`dashbuf → dashpaint → dashscene-core → … →
-dashscene-validator`, so core cannot
+`dashbuf → dashpaint → dashscene-core → … → dashscene-validator`, so core cannot
 call the validator. It does not need to: `CommittedScene`'s accessors already
 hand out `dashpaint` types (`rects() -> &[RectEntry]`,
 `paints() -> &PaintTable`), so the paint gate takes boundary-B types and the

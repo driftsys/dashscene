@@ -254,10 +254,8 @@ debt ticket is regularly closed from a story branch. The sequence is:
   was written that was the largest population there is — measured 2026-08-12, 52
   open `debt` issues carried no milestone against 42 in `v1` — and the triage
   that opened `v0.23` emptied it. Re-derive rather than assuming it is still
-  empty:
-  `gh issue list --label debt --state open --limit 300
-  --json milestone` is
-  the whole derivation.
+  empty: `gh issue list --label debt --state open --limit 300 --json milestone`
+  is the whole derivation.
 
 - **Review what the review changed, and stop at two passes.** Pass 1 reviews the
   whole pull request; pass 2 reviews only the fix diff, every change to the

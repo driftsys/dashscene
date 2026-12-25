@@ -59,8 +59,7 @@ size.
     (many-root layout bytes − one-root layout bytes) / extra roots
 
 and what is **asserted** is that difference against
-`the constant × extra
-roots`, not the quotient against the constant. Dividing
+`the constant × extra roots`, not the quotient against the constant. Dividing
 first truncates: over sixty-four extra roots, up to sixty-three bytes of new
 document-scaled cost divides away and the band stays green, which is the failure
 this term exists to close. The quotient is derived for the message and the log.

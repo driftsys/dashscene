@@ -31,8 +31,7 @@ shape that cannot be fielded is a named diagnostic (P4).
 
 The paint entry's shape channel is `Parametric | Field(shape_index)`. Before B1
 every node's shape was implicitly a (rounded) rectangle —
-`Paint { fill,
-stroke, corners, clip, shadows }`, where `corners` rounds the
+`Paint { fill, stroke, corners, clip, shadows }`, where `corners` rounds the
 box. That implicit rounded-rect is the parametric case. B1 makes the channel
 explicit and adds the `Field` alternative alongside it, additively.
 

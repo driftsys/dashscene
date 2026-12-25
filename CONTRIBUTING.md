@@ -70,8 +70,7 @@ off to `git std bootstrap`, which wires up repo-local git hooks.
 
    The `secrets` step needs [gitleaks](https://github.com/gitleaks/gitleaks),
    which `./bootstrap` reports on but does not install —
-   `brew install
-   gitleaks`, or a release binary. `just check` has two other
+   `brew install gitleaks`, or a release binary. `just check` has two other
    external prerequisites `./bootstrap` does not install either — `cargo-audit`
    for `just audit`, and a C toolchain for `just c-abi`. Each stops the gate
    rather than being skipped.

@@ -98,8 +98,7 @@ The outgoing presenter is dropped before the incoming one is built: both own a
 surface on one window, a CPU framebuffer on one side and a swapchain on the
 other, and holding two at once is a state neither backend is asked to support.
 Verified by hand on macOS — six swaps in one run,
-`gpu → skia → gpu → skia →
-gpu`, with the scene and the clock untouched across
+`gpu → skia → gpu → skia → gpu`, with the scene and the clock untouched across
 all of them.
 
 **D4.** The allocations were not a theoretical cost: at 1920x1200 the frame path

@@ -11,8 +11,7 @@
 ## Context
 
 Story #27's atlas closure is cmap-only
-(`docs/decisions/
-atlas-closure-cmap-plus-extras.md`): the atlas covers only the
+(`docs/decisions/ atlas-closure-cmap-plus-extras.md`): the atlas covers only the
 glyph ids reachable directly from a charset codepoint via cmap, plus whatever a
 caller lists in `extra_glyph_ids`. Story #28 shapes text with rustybuzz, which
 by default enables OpenType's standard ligature features (`liga`, `clig`). A

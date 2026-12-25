@@ -245,8 +245,7 @@ the criterion, the fairness rules and the story shape for the v0.21 epic that
 measures the Unity painter beside a faithful uGUI Canvas. Its plan,
 `…-canvas-plan.md`, was one more plan in a directory that has held many —
 seventeen were added here on `main` before it,
-`git log origin/main
---diff-filter=A --name-only -- 'docs/wip/*-plan.md' | sort -u`
+`git log origin/main --diff-filter=A --name-only -- 'docs/wip/*-plan.md' | sort -u`
 is the derivation, and the single-instance lane's above was staged here on a
 branch — written for an epic's ten stories rather than for one story. Neither
 held a driver prompt.

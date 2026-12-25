@@ -465,8 +465,7 @@ than left as wiring.
 standalone geometry math and not a `dashcue` producer:
 
 - `prop_key(node, channel) -> dashcue::PropKey` exposes core's one packing
-  (`dashscene_core::prop_key`: `(node slot << 8) | channel
-  code`, beside
+  (`dashscene_core::prop_key`: `(node slot << 8) | channel code`, beside
   `Channel` — the document binding vocabulary) as the typed `dashcue` key FLIP
   tracks carry; `decode_prop_key` wraps core's one canonical decoder. Since
   story #167 there is no other packing — `dashlang`'s reactive layer builds its

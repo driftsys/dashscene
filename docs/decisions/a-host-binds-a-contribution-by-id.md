@@ -167,8 +167,7 @@ unrelated layer.
 
 It carries the id rather than an index into `bound`, which is what it carried
 first. `Waiver::matches` is
-`diagnostic.rule == self.rule && diagnostic.at ==
-self.at`, so a positional
+`diagnostic.rule == self.rule && diagnostic.at == self.at`, so a positional
 location binds a waiver to a position in the host's argument list: reordering
 `bound` moves the waiver onto a different binding, suppressing one overload
 while the waiver's own recorded reason names the other, and

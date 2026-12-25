@@ -85,9 +85,8 @@ the intent to resolve: `Prop::Clip(bool)` and `Prop::Corners { .. }`.
   entry bits are bit-identical and would otherwise be reported clean and never
   repainted. Regions compare by `f32::to_bits`, like every other clause.
 - **Region interning** keys on
-  `(parent's region index, parent's
-  clip-box bits)`. Equal ancestor chains
-  take equal keys by induction, so regions deduplicate by value at O(1) per node
+  `(parent's region index, parent's clip-box bits)`. Equal ancestor chains take
+  equal keys by induction, so regions deduplicate by value at O(1) per node
   without hashing a chain-shaped key: one clipping ancestor's whole subtree
   shares one region entry.
 - A clipping node does not clip _itself_ — only its descendants. Its own rounded

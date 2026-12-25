@@ -417,8 +417,7 @@ way. The **message clone** is gone from the key: the replaced code cloned the
 rendered prose on every `report` call, folded copies included, where a bucket
 allocates on its first push and then holds a short vector of indices. The
 **lookup** gains a scan beneath the surviving map search on
-`(authored layer,
-rule)`, over how many different things one authored layer says
+`(authored layer, rule)`, over how many different things one authored layer says
 under one rule — small, but rarely one, since a single switch that lowers
 nowhere and declares a refused curve already puts two sentences under one rule.
 The **`Location`** is no longer built for a finding that folds:
@@ -557,8 +556,7 @@ beside the JSON and images (the compile request's ABI v2 section).
 `figma::bindings::apply` maps each row's Figma node id onto the document node
 the walk lowered it to, and its property path onto a binding channel:
 `itemSpacing` becomes a `Gap` row, a solid fill's `fills[i].color` becomes four
-`Fill` channel rows with `.r/.g/
-.b/.a` signal suffixes. Signals intern by name
+`Fill` channel rows with `.r/.g/ .b/.a` signal suffixes. Signals intern by name
 in first-use row order (R7). A path with no channel yet, or a row targeting an
 unlowered node, is a named warning — the resolved literal still ships (P4); an
 inconsistent signal declaration is a named error. `Document` mirrors the

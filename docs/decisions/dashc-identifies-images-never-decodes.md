@@ -138,8 +138,7 @@ rather than in
 
 **The ruling: the existing `EmitPolicy` axis decides, not a new flag.**
 `EmitPolicy` is already plumbed through the wasm ABI as
-`1 = strict, 0 =
-partial` (`importers/figma/src/wasm.ts`,
+`1 = strict, 0 = partial` (`importers/figma/src/wasm.ts`,
 `crates/dashc/src/abi/wire.rs`), with `Strict` the Rust library default.
 
 - **`EmitPolicy::Strict` (default): abort, unchanged.** The caller asked for
