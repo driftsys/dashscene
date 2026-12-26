@@ -1,0 +1,29 @@
+   Compiling dashc v0.0.0 (<worktrees>/v021-fragment-cost-3/crates/dashc)
+   Compiling package-gate v0.0.0 (<worktrees>/v021-fragment-cost-3/unity/package-gate)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 3.59s
+     Running tests/single_instance_commands.rs (target/debug/deps/single_instance_commands-267f3633317b7b46)
+
+running 7 tests
+test no_material_run_walk_survives_anywhere_in_the_painter ... ok
+test the_command_count_is_the_brg_path_instance_count ... ok
+test each_class_takes_the_path_the_spec_names ... ok
+test the_culling_callback_emits_only_brg_path_instances ... ok
+test the_ordered_pass_issues_one_draw_per_material_run_in_run_order ... FAILED
+test every_flagged_draw_command_names_one_visible_instance ... ok
+test a_forced_cut_is_compiled_for_the_render_gate_alone ... ok
+
+failures:
+
+---- the_ordered_pass_issues_one_draw_per_material_run_in_run_order stdout ----
+
+thread 'the_ordered_pass_issues_one_draw_per_material_run_in_run_order' (219251927) panicked at unity/package-gate/tests/single_instance_commands.rs:412:9:
+Runtime/Engine/BrgPainter.cs's CutRuns no longer cuts this frame's instances with `DrawRouting.CutRuns( _packer.Paint, _packer.InstanceAtlas, new CutInputs( _packer.Quad, _packer.Corners, _packer.Shade, _packer.Pivot, _packer.Extents, _packer.ClipBoxes, _packer.Paints, _packer.GradientBase, EdgeWidth), documentClip, InstanceCount, _atlasTextures.Length, _materialClass, _keyedRuns, general);`.
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    the_ordered_pass_issues_one_draw_per_material_run_in_run_order
+
+test result: FAILED. 6 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.14s
+
+error: test failed, to rerun pass `-p package-gate --test single_instance_commands`

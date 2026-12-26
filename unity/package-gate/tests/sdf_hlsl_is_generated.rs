@@ -93,7 +93,7 @@ fn every_function_the_wgsl_declares_survives_into_the_hlsl() {
     // byte comparison. The number below is what the library carries; raising
     // it when a function is added is the point, and lowering it is a decision
     // someone has to write down.
-    const DECLARED_TODAY: usize = 26;
+    const DECLARED_TODAY: usize = 27;
     assert!(
         names.len() >= DECLARED_TODAY,
         "the WGSL shader library declares {} top-level functions and this gate \
@@ -405,7 +405,8 @@ fn the_heap_row_widths_agree_across_the_three_places_that_state_them() {
     for taken in [
         "float4 colour = float4(rows.row0.rgb, rows.row0.a * shade.x);",
         "if (kind == DS_KIND_STROKE) { \
-         box.zw = stroke_band(rows.row1.x, rows.row1.y) / width; }",
+         band = stroke_band(rows.row1.x, rows.row1.y); }",
+        "if (kind == DS_KIND_STROKE) { box.zw = band / width; }",
     ] {
         assert!(
             vertex.contains(taken),

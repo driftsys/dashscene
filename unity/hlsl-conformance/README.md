@@ -119,6 +119,12 @@ kept in
     stroke_band                            1.0e-6        0            0
     stroke_band_coverage                   1.0e-6        0            0
 
+`stroke_hole_inset` joined the table on 2026-12-26. Measured the same way, its
+worst error is 0 in both languages against a tolerance of 1.0e-5. The output of
+both runs is in
+`docs/archive/2026-12-26-painter-remaining-fragment-cost/review-pass2/conformance-figures.txt`,
+and every figure above is unchanged there.
+
 Two readings are worth keeping, and neither was predicted:
 
 - **The worst error is the same figure on eleven of the first table's
@@ -154,7 +160,7 @@ comparing, and each had already been a real defect in this repository's own
 consumer. They are met here rather than rediscovered:
 
 - **The counts are pinned outside the file.** `DashsceneHlslConformance.Pinned`
-  states 22 functions, their probe counts, their component counts, their
+  states 23 functions, their probe counts, their component counts, their
   positional argument names **and their tolerances**; `PinnedProbes` and
   `PinnedValues` state the two totals separately, so a typo in one statement is
   caught by the other. The set comparison runs both ways — **a function in the
@@ -181,7 +187,8 @@ consumer. They are met here rather than rediscovered:
 this ports one, which is issue #1324. The two fixture-validity guards among the
 properties are about the data rather than the implementation, so the Rust suite
 running them covers this consumer too. What is unevaluated in HLSL is the three
-regime properties, the stroke alignment sweep, and
+regime properties, the stroke alignment sweep,
+`a_stroke_covers_nothing_inside_its_hole`, and
 `a_sample_on_the_edge_is_half_covered`, which
 [`dashscene-gpu.md`](../../docs/design/dashscene-gpu.md) names as a property
 over widths the table does not carry.
@@ -240,7 +247,7 @@ of 1e-3, and component 2 of `gradient_ramp`'s probe 3, a `vec4f` row against
    agrees with the right one. `gradient_ramp`'s probe 3 component 2 is flat
    index 14, which a dropped divisor reports as probe 14 and a swapped mapping
    as `probe 2[3]`;
-3. **exactly two of 2750 values differing.** Without it, any mutation that makes
+3. **exactly two of 2818 values differing.** Without it, any mutation that makes
    the gate reject _everything_ — a zeroed tolerance, a broken readback — passes
    the control, because the corrupted probes are among the failures too.
 

@@ -1,0 +1,13 @@
+diff --git a/unity/com.driftsys.dashscene/Runtime/Engine/BrgPainter.cs b/unity/com.driftsys.dashscene/Runtime/Engine/BrgPainter.cs
+index f0b236c9..b5594403 100644
+--- a/unity/com.driftsys.dashscene/Runtime/Engine/BrgPainter.cs
++++ b/unity/com.driftsys.dashscene/Runtime/Engine/BrgPainter.cs
+@@ -1946,7 +1946,7 @@ namespace Driftsys.Dashscene
+                         run.Key, run.Program, OrderedClip.Loop, run.Offset, run.Count);
+                 }
+             }
+-            for (var r = 0; CutForGate == GateCut.FullQuadStrokes && r < _keyedRuns.Count; r++)
++            for (var r = 0; CutForGate == GateCut.FullQuadStrokes && r < 0 && r < _keyedRuns.Count; r++)
+             {
+                 var run = _keyedRuns[r];
+                 if (run.Program == OrderedProgram.Stroke)

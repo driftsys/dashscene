@@ -1,0 +1,13 @@
+diff --git a/unity/render-gate/DashsceneRenderGate.cs b/unity/render-gate/DashsceneRenderGate.cs
+index 277e3d90..6823f105 100644
+--- a/unity/render-gate/DashsceneRenderGate.cs
++++ b/unity/render-gate/DashsceneRenderGate.cs
+@@ -3431,7 +3431,7 @@ public sealed class DashsceneRenderGate : MonoBehaviour
+     private void JudgeStrokePictures(string strokeProgram, string generalProgram)
+     {
+         var own = Shot(strokeProgram);
+-        var full = Shot(generalProgram);
++        var full = Shot(strokeProgram);
+         if (own == null || full == null)
+         {
+             return;

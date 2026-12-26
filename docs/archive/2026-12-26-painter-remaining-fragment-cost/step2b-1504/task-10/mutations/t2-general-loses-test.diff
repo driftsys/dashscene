@@ -1,0 +1,13 @@
+diff --git a/unity/com.driftsys.dashscene/Runtime/Shaders/DashsceneInstance.hlsl b/unity/com.driftsys.dashscene/Runtime/Shaders/DashsceneInstance.hlsl
+index c4ba8404..4a76bd5a 100644
+--- a/unity/com.driftsys.dashscene/Runtime/Shaders/DashsceneInstance.hlsl
++++ b/unity/com.driftsys.dashscene/Runtime/Shaders/DashsceneInstance.hlsl
+@@ -1216,7 +1216,7 @@ DsVaryings DsVertex(DsAttributes input)
+ // loop has no need of this function: it calls `coverage` with the width itself.
+ float DsScaledDistance(float d)
+ {
+-#if DS_GENERAL
++#if 0
+     return _DsGlobals.x > 0.0 ? d : 0.5 - coverage(d, 0.0);
+ #else
+     return d;

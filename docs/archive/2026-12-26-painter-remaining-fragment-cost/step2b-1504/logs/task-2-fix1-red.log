@@ -1,0 +1,14 @@
+== GREEN rc 0
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.08s
+== first text empty rc 101
+unity/editor-compat/DashsceneEditorCompat.cs's `ScalarsSamples` has no text in which the vertex stage alone reads the scalars: `u_xlat0.x = _DsGlobals.x;` is absent.
+test result: FAILED. 7 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s
+error: test failed, to rerun pass `-p package-gate --test procedural_variant`
+== second text empty rc 101
+unity/editor-compat/DashsceneEditorCompat.cs's `ScalarsSamples` has no text in which the fragment stage alone reads the scalars: `u_xlatb4 = 0.0<_DsGlobals.x;` is absent.
+test result: FAILED. 7 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s
+error: test failed, to rerun pass `-p package-gate --test procedural_variant`
+== array empty rc 101
+unity/editor-compat/DashsceneEditorCompat.cs's `ScalarsSamples` is not one text for `false`, then one for `true`.
+test result: FAILED. 7 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s
+error: test failed, to rerun pass `-p package-gate --test procedural_variant`

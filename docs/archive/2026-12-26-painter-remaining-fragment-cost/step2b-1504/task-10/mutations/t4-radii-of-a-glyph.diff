@@ -1,0 +1,21 @@
+diff --git a/unity/com.driftsys.dashscene/Runtime/DrawRouting.cs b/unity/com.driftsys.dashscene/Runtime/DrawRouting.cs
+index 9b859d49..e9056d29 100644
+--- a/unity/com.driftsys.dashscene/Runtime/DrawRouting.cs
++++ b/unity/com.driftsys.dashscene/Runtime/DrawRouting.cs
+@@ -341,6 +341,7 @@ namespace Driftsys.Dashscene
+             switch ((PaintKindTag)paint[at * 4])
+             {
+                 case PaintKindTag.FillSolid:
++                case PaintKindTag.Text:
+                     var corners = inputs.Corners;
+                     var row = at * 4;
+                     return corners[row] == 0.0f
+@@ -349,8 +350,6 @@ namespace Driftsys.Dashscene
+                         && corners[row + 3] == 0.0f
+                             ? OrderedProgram.Square
+                             : OrderedProgram.Solid;
+-                case PaintKindTag.Text:
+-                    return OrderedProgram.Solid;
+                 case PaintKindTag.FillGradient:
+                     return GradientProgramFor(inputs, (int)paint[(at * 4) + 1]);
+                 case PaintKindTag.Stroke:

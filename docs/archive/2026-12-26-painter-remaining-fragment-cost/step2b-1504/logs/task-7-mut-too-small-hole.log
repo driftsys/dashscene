@@ -1,0 +1,110 @@
+   Compiling dashscene-gpu v0.0.0 (<worktrees>/v021-fragment-cost-3/crates/dashscene-gpu)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 3.71s
+     Running tests/layer2_conformance.rs (target/debug/deps/layer2_conformance-d54a84919a2059d8)
+
+running 41 tests
+test a_nan_is_outside_every_tolerance ... ok
+test a_nan_reaches_the_failure_list ... ok
+test every_function_in_the_shader_library_is_probed_or_named_as_a_helper ... ok
+test record_the_probe_table ... ignored, rewrites conformance/layer2-probes.json; run it by name and review the diff
+test every_probe_entry_point_is_reached_by_the_table ... ok
+test the_committed_table_matches_the_specs_that_recorded_it ... ok
+test the_adapter_is_recorded ... ok
+test the_gradient_frames_in_the_file_can_fail_a_wrong_painter ... ok
+test a_sample_on_the_edge_is_half_covered ... ok
+test a_stroke_band_sits_where_its_alignment_puts_it ... ok
+test the_error_function_saturates_rather_than_overflowing ... ok
+test the_recorded_angular_gradients_from_local_match_the_reference ... ok
+test the_recorded_angular_gradients_match_the_reference ... ok
+test every_point_inside_a_pill_is_inside_the_shape ... ok
+test a_blurred_box_saturates_inside_and_vanishes_outside ... ok
+test the_recorded_clamp_radii_match_the_reference ... ok
+test the_recorded_coverage_matches_the_reference ... ok
+test the_per_pixel_stroke_part_agrees_with_stroke_coverage ... ok
+test the_recorded_diamond_gradients_from_local_match_the_reference ... ok
+test the_recorded_diamond_gradients_match_the_reference ... ok
+test the_recorded_coverage_ramp_matches_the_reference ... ok
+test the_recorded_linear_gradients_from_local_match_the_reference ... ok
+test the_recorded_linear_gradients_match_the_reference ... ok
+test the_recorded_error_function_matches_the_reference ... ok
+test the_recorded_medians_match_the_reference ... ok
+test the_recorded_msdf_coverage_matches_the_reference ... ok
+test the_recorded_radial_gradients_from_local_match_the_reference ... ok
+test the_recorded_radial_gradients_match_the_reference ... ok
+test the_recorded_snapped_angular_gradients_match_the_reference ... ok
+test the_recorded_stop_ramps_match_the_reference ... ok
+test the_recorded_clamped_box_distances_match_the_reference ... ok
+test the_recorded_stroke_bands_match_the_reference ... ok
+test the_recorded_stroke_hole_insets_match_the_reference ... ok
+test the_recorded_stroke_band_coverage_matches_the_reference ... ok
+test the_recorded_stroke_coverage_matches_the_reference ... ok
+test the_stop_ramps_in_the_file_can_fail_a_wrong_painter ... ok
+test the_recorded_rounded_box_distances_match_the_reference ... ok
+test a_stroke_covers_nothing_inside_its_hole ... ok
+test the_shader_matches_the_committed_probe_table ... FAILED
+test a_hairline_blur_on_a_wide_element_still_covers_it ... ok
+test the_recorded_blurred_boxes_match_the_reference ... ok
+
+failures:
+
+---- the_shader_matches_the_committed_probe_table stdout ----
+clamp_radii                             5 probe(s), worst 0.000e0 of 1.000e-5, mean 0.000e0
+rounded_box_sdf                        56 probe(s), worst 7.629e-6 of 2.000e-2, mean 1.172e-6
+  worst at p = [49.0,29.0], half_size = [50.0,30.0], radii = [30.0,0.0,0.0,12.0]
+rounded_box_sdf_clamped                27 probe(s), worst 3.815e-6 of 2.000e-2, mean 7.241e-7
+  worst at p = [-60.0,-36.0], half_size = [50.0,30.0], radii = [30.000001907348633,30.000001907348633,30.000001907348633,30.0000019…
+coverage                               39 probe(s), worst 0.000e0 of 1.000e-6, mean 0.000e0
+coverage_ramp                          11 probe(s), worst 0.000e0 of 1.000e-6, mean 0.000e0
+median3                                 8 probe(s), worst 0.000e0 of 1.000e-7, mean 0.000e0
+msdf_coverage                          24 probe(s), worst 0.000e0 of 1.000e-6, mean 0.000e0
+gradient_linear_t                      22 probe(s), worst 1.192e-7 of 1.000e-5, mean 8.128e-9
+  worst at p = [0.9,0.1], origin = [0.25,0.25], primary = [0.75,0.5], secondary = [0.15,0.45]
+gradient_radial_t                      22 probe(s), worst 5.960e-8 of 1.000e-5, mean 5.419e-9
+  worst at p = [0.75,0.5], origin = [0.6,0.1], primary = [0.2,0.9], secondary = [0.95,0.6]
+gradient_angular_t                     22 probe(s), worst 1.192e-7 of 1.000e-5, mean 1.084e-8
+  worst at p = [0.25,0.75], origin = [0.25,0.25], primary = [0.75,0.5], secondary = [0.15,0.45]
+gradient_diamond_t                     22 probe(s), worst 5.960e-8 of 1.000e-5, mean 2.709e-9
+  worst at p = [0.75,0.5], origin = [0.6,0.1], primary = [0.2,0.9], secondary = [0.95,0.6]
+gradient_linear_from_local             11 probe(s), worst 0.000e0 of 1.000e-5, mean 0.000e0
+gradient_radial_from_local             11 probe(s), worst 0.000e0 of 1.000e-5, mean 0.000e0
+gradient_angular_from_local            11 probe(s), worst 1.192e-7 of 1.000e-5, mean 2.709e-8
+  worst at local = [0.25,0.5]
+gradient_angular_snapped_from_local    18 probe(s), worst 5.960e-8 of 1.000e-5, mean 3.311e-9
+  worst at local = [-0.5,-0.001], tolerance = [0.0,0.0]
+gradient_diamond_from_local            11 probe(s), worst 0.000e0 of 1.000e-5, mean 0.000e0
+gradient_ramp                          49 probe(s), worst 5.960e-8 of 1.000e-6, mean 1.140e-9
+  worst at t = 0.05000000074505806, offsets = [0.0,0.14285700023174286,0.2857140004634857,0.4285709857940674,0.5714290142059326,0.7…
+stroke_band                             9 probe(s), worst 0.000e0 of 1.000e-6, mean 0.000e0
+stroke_band_coverage                   44 probe(s), worst 0.000e0 of 1.000e-6, mean 0.000e0
+stroke_coverage                       243 probe(s), worst 0.000e0 of 1.000e-5, mean 0.000e0
+stroke_hole_inset                      40 probe(s), worst 2.000e0 of 1.000e-5, mean 1.250e0
+  worst at band_lo = -4.0, radii = [0.0,0.0,0.0,0.0], margin = 2.0
+erf_approx                            801 probe(s), worst 2.347e-4 of 1.000e-3, mean 1.086e-4
+  worst at x = -0.98
+blurred_rounded_box                  1113 probe(s), worst 3.501e-3 of 3.922e-3, mean 4.957e-4
+  worst at p = [-20.0,30.0], half_size = [60.0,40.0], radii = [9999.0,9999.0,9999.0,9999.0], sigma = 8.0
+
+thread 'the_shader_matches_the_committed_probe_table' (223162644) panicked at crates/dashscene-gpu/tests/layer2_conformance.rs:1642:5:
+40 of 2790 value(s) differ from conformance/layer2-probes.json:
+stroke_hole_inset probe 0 component 0: shader gave 5, the table says 4.5 (difference 5.000e-1, tolerance 0.00001) at band_lo = -4.0, radii = [0.0,0.0,0.0,0.0], margin = 0.5
+stroke_hole_inset probe 1 component 0: shader gave 8, the table says 6 (difference 2.000e0, tolerance 0.00001) at band_lo = -4.0, radii = [0.0,0.0,0.0,0.0], margin = 2.0
+stroke_hole_inset probe 2 component 0: shader gave 21, the table says 20.5 (difference 5.000e-1, tolerance 0.00001) at band_lo = -4.0, radii = [16.0,4.0,8.0,2.0], margin = 0.5
+stroke_hole_inset probe 3 component 0: shader gave 24, the table says 22 (difference 2.000e0, tolerance 0.00001) at band_lo = -4.0, radii = [16.0,4.0,8.0,2.0], margin = 2.0
+stroke_hole_inset probe 4 component 0: shader gave 21, the table says 20.5 (difference 5.000e-1, tolerance 0.00001) at band_lo = -4.0, radii = [2.0,16.0,4.0,8.0], margin = 0.5
+stroke_hole_inset probe 5 component 0: shader gave 24, the table says 22 (difference 2.000e0, tolerance 0.00001) at band_lo = -4.0, radii = [2.0,16.0,4.0,8.0], margin = 2.0
+stroke_hole_inset probe 6 component 0: shader gave 21, the table says 20.5 (difference 5.000e-1, tolerance 0.00001) at band_lo = -4.0, radii = [8.0,2.0,16.0,4.0], margin = 0.5
+stroke_hole_inset probe 7 component 0: shader gave 24, the table says 22 (difference 2.000e0, tolerance 0.00001) at band_lo = -4.0, radii = [8.0,2.0,16.0,4.0], margin = 2.0
+stroke_hole_inset probe 8 component 0: shader gave 21, the table says 20.5 (difference 5.000e-1, tolerance 0.00001) at band_lo = -4.0, radii = [4.0,8.0,2.0,16.0], margin = 0.5
+stroke_hole_inset probe 9 component 0: shader gave 24, the table says 22 (difference 2.000e0, tolerance 0.00001) at band_lo = -4.0, radii = [4.0,8.0,2.0,16.0], margin = 2.0
+stroke_hole_inset probe 10 component 0: shader gave 3, the table says 2.5 (difference 5.000e-1, tolerance 0.00001) at band_lo = -2.0, radii = [0.0,0.0,0.0,0.0], margin = 0.5
+stroke_hole_inset probe 11 component 0: shader gave 6, the table says 4 (difference 2.000e0, tolerance 0.00001) at band_lo = -2.0, radii = [0.0,0.0,0.0,0.0], margin = 2.0
+… and 28 more
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    the_shader_matches_the_committed_probe_table
+
+test result: FAILED. 39 passed; 1 failed; 1 ignored; 0 measured; 0 filtered out; finished in 14.97s
+
+error: test failed, to rerun pass `-p dashscene-gpu --test layer2_conformance`

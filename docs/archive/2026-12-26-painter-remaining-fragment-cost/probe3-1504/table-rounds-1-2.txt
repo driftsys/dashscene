@@ -1,0 +1,117 @@
+floor mean 0.687 ms, 14 readings, 0.682..0.690
+
+S1                    rounds    mean  spread       -P  -Canvas  draws and programs
+p              1.054 / 1.034   1.044   0.020   +0.000   +0.022  1:::SOLID=1
+ramp           0.970 / 1.004   0.987   0.034   -0.057   -0.035  1:RAMP::SOLID=1
+radsel         1.038 / 1.040   1.039   0.002   -0.005   +0.017  1:RADSEL::SOLID=1
+layout         1.058 / 1.060   1.059   0.002   +0.015   +0.037  1:LAYOUT::SOLID=1
+textk          1.060 / 1.038   1.049   0.022   +0.005   +0.027  1:::SOLID=1
+all            0.988 / 0.990   0.989   0.002   -0.055   -0.033  1:ALL::SOLID=1
+port           0.990 / 0.984   0.987   0.006   -0.057   -0.035  1:PORT::SOLID=1
+k              1.008 / 1.000   1.004   0.008   -0.040   -0.018  1:CONST::SOLID=1
+sq             0.988 / 0.980   0.984   0.008   -0.060   -0.038  1:::SQUARE=1
+sg             1.004 / 0.988   0.996   0.016   -0.048   -0.026  1:::SQUARE=1
+w              1.010 / 0.990   1.000   0.020   -0.044   -0.022  1:::SQUARE=1
+wq             0.986 / 0.990   0.988   0.004   -0.056   -0.034  1:RAMP::SQUARE=1
+wqa            0.984 / 0.990   0.987   0.006   -0.057   -0.035  1:ALL::SQUARE=1
+canvas         1.040 / 1.004   1.022   0.036   -0.022   +0.000  -
+none           0.690 / 0.686   0.688   0.004   -0.356   -0.334  -
+
+RR1                   rounds    mean  spread       -P  -Canvas  draws and programs
+p              1.052 / 1.058   1.055   0.006   +0.000   +0.026  1:::SOLID=1
+ramp           1.004 / 1.000   1.002   0.004   -0.053   -0.027  1:RAMP::SOLID=1
+radsel         1.040 / 1.060   1.050   0.020   -0.005   +0.021  1:RADSEL::SOLID=1
+layout         1.038 / 1.060   1.049   0.022   -0.006   +0.020  1:LAYOUT::SOLID=1
+textk          1.040 / 1.038   1.039   0.002   -0.016   +0.010  1:::SOLID=1
+all            0.984 / 1.008   0.996   0.024   -0.059   -0.033  1:ALL::SOLID=1
+port           0.990 / 1.002   0.996   0.012   -0.059   -0.033  1:PORT::SOLID=1
+k              0.986 / 0.980   0.983   0.006   -0.072   -0.046  1:CONST::SOLID=1
+sq             1.032 / 1.036   1.034   0.004   -0.021   +0.005  1:::SOLID=1
+sg             1.034 / 1.036   1.035   0.002   -0.020   +0.006  1:::SOLID=1
+w              1.034 / 1.034   1.034   0.000   -0.021   +0.005  1:::SOLID=1
+wq             0.988 / 0.990   0.989   0.002   -0.066   -0.040  1:RAMP::SOLID=1
+wqa            0.978 / 0.990   0.984   0.012   -0.071   -0.045  1:ALL::SOLID=1
+canvas         1.020 / 1.038   1.029   0.018   -0.026   +0.000  -
+none           0.682 / 0.688   0.685   0.006   -0.370   -0.344  -
+
+G1                    rounds    mean  spread       -P  -Canvas  draws and programs
+p              1.250 / 1.220   1.235   0.030   +0.000   +0.129  1:::GRADIENT=1
+k              1.000 / 0.972   0.986   0.028   -0.249   -0.120  1:CONST::GRADIENT=1
+sq             1.224 / 1.224   1.224   0.000   -0.011   +0.118  1:::GRADIENT=1
+sg             1.150 / 1.128   1.139   0.022   -0.096   +0.033  1:::LINEAR=1
+w              1.150 / 1.126   1.138   0.024   -0.097   +0.032  1:::LINEAR=1
+wq             1.068 / 1.094   1.081   0.026   -0.154   -0.025  1:RAMP::LINEAR=1
+wqa            1.094 / 1.092   1.093   0.002   -0.142   -0.013  1:ALL::LINEAR=1
+canvas         1.112 / 1.100   1.106   0.012   -0.129   +0.000  -
+none           0.688 / 0.688   0.688   0.000   -0.547   -0.418  -
+
+A6                    rounds    mean  spread       -P  -Canvas  draws and programs
+p              3.000 / 3.004   3.002   0.004   +0.000   +0.433  1:::SOLID=1
+ramp           2.570 / 2.580   2.575   0.010   -0.427   +0.006  1:RAMP::SOLID=1
+radsel         2.998 / 3.000   2.999   0.002   -0.003   +0.430  1:RADSEL::SOLID=1
+layout         3.000 / 3.010   3.005   0.010   +0.003   +0.436  1:LAYOUT::SOLID=1
+textk          3.000 / 3.008   3.004   0.008   +0.002   +0.435  1:::SOLID=1
+all            2.580 / 2.560   2.570   0.020   -0.432   +0.001  1:ALL::SOLID=1
+port           2.558 / 2.580   2.569   0.022   -0.433   +0.000  1:PORT::SOLID=1
+k              2.530 / 2.530   2.530   0.000   -0.472   -0.039  1:CONST::SOLID=1
+sq             2.540 / 2.530   2.535   0.010   -0.467   -0.034  1:::SQUARE=1
+sg             2.530 / 2.534   2.532   0.004   -0.470   -0.037  1:::SQUARE=1
+w              2.530 / 2.532   2.531   0.002   -0.471   -0.038  1:::SQUARE=1
+wq             2.530 / 2.516   2.523   0.014   -0.479   -0.046  1:RAMP::SQUARE=1
+wqa            2.514 / 2.530   2.522   0.016   -0.480   -0.047  1:ALL::SQUARE=1
+canvas         2.570 / 2.568   2.569   0.002   -0.433   +0.000  -
+none           0.686 / 0.686   0.686   0.000   -2.316   -1.883  -
+old-xc         2.578 / 2.580   2.579   0.002   -0.423   +0.010  1:KIND+LEAN:SOLID
+old-canvas     2.576 / 2.568   2.572   0.008   -0.430   +0.003  -
+
+surfaces              rounds    mean  spread       -P  -Canvas  draws and programs
+p              2.708 / 2.724   2.716   0.016   +0.000   +0.529  18:::GRADIENT=4,GRADIENT/box=2,SOLID=5,STROKE=5,TEXT=2
+k              1.778 / 1.758   1.768   0.020   -0.948   -0.419  18:CONST::GRADIENT=4,GRADIENT/box=2,SOLID=5,STROKE=5,TEXT=2
+sq             2.720 / 2.720   2.720   0.000   +0.004   +0.533  18:::GRADIENT=4,GRADIENT/box=2,SOLID=5,STROKE=5,TEXT=2
+sg             2.500 / 2.510   2.505   0.010   -0.211   +0.318  19:::ANGULAR=1,ANGULAR/box=1,DIAMOND=1,LINEAR=2,RADIAL=1,RADIAL/box=1,SOLID=5,STROKE=5,TEXT=2
+w              2.290 / 2.304   2.297   0.014   -0.419   +0.110  19:::ANGULAR=1,ANGULAR/box=1,DIAMOND=1,LINEAR=2,RADIAL=1,RADIAL/box=1,RING/v24=5,SOLID=5,TEXT=2
+wq             2.080 / 2.080   2.080   0.000   -0.636   -0.107  19:RAMP:TEXTONLY:ANGULAR=1,ANGULAR/box=1,DIAMOND=1,LINEAR=2,RADIAL=1,RADIAL/box=1,RING/v24=5,SOLID=5,TEXT=2
+wqa            2.080 / 2.082   2.081   0.002   -0.635   -0.106  19:ALL:TEXTONLY:ANGULAR=1,ANGULAR/box=1,DIAMOND=1,LINEAR=2,RADIAL=1,RADIAL/box=1,RING/v24=5,SOLID=5,TEXT=2
+canvas         2.188 / 2.186   2.187   0.002   -0.529   +0.000  -
+none           0.684 / 0.690   0.687   0.006   -2.029   -1.500  -
+
+typography            rounds    mean  spread       -P  -Canvas  draws and programs
+p              1.768 / 1.770   1.769   0.002   +0.000   +0.170  12:::SOLID=5,TEXT=6,TEXT/box=1
+ramp           1.616 / 1.640   1.628   0.024   -0.141   +0.029  12:RAMP::SOLID=5,TEXT=6,TEXT/box=1
+radsel         1.750 / 1.750   1.750   0.000   -0.019   +0.151  12:RADSEL::SOLID=5,TEXT=6,TEXT/box=1
+layout         1.750 / 1.750   1.750   0.000   -0.019   +0.151  12:LAYOUT::SOLID=5,TEXT=6,TEXT/box=1
+textk          1.730 / 1.730   1.730   0.000   -0.039   +0.131  12::TEXTONLY:SOLID=5,TEXT=6,TEXT/box=1
+all            1.636 / 1.614   1.625   0.022   -0.144   +0.026  12:ALL::SOLID=5,TEXT=6,TEXT/box=1
+port           1.544 / 1.564   1.554   0.020   -0.215   -0.045  12:PORT::SOLID=5,TEXT=6,TEXT/box=1
+k              1.470 / 1.490   1.480   0.020   -0.289   -0.119  12:CONST::SOLID=5,TEXT=6,TEXT/box=1
+sq             1.660 / 1.662   1.661   0.002   -0.108   +0.062  12:::SOLID=4,SQUARE=1,TEXT=6,TEXT/box=1
+sg             1.660 / 1.668   1.664   0.008   -0.105   +0.065  12:::SOLID=4,SQUARE=1,TEXT=6,TEXT/box=1
+w              1.660 / 1.660   1.660   0.000   -0.109   +0.061  12:::SOLID=4,SQUARE=1,TEXT=6,TEXT/box=1
+wq             1.586 / 1.536   1.561   0.050   -0.208   -0.038  12:RAMP:TEXTONLY:SOLID=4,SQUARE=1,TEXT=6,TEXT/box=1
+wqa            1.588 / 1.560   1.574   0.028   -0.195   -0.025  12:ALL:TEXTONLY:SOLID=4,SQUARE=1,TEXT=6,TEXT/box=1
+canvas         1.598 / 1.600   1.599   0.002   -0.170   +0.000  -
+none           0.690 / 0.688   0.689   0.002   -1.080   -0.910  -
+old-xc         1.568 / 1.568   1.568   0.000   -0.201   -0.031  12:KIND+LEAN:CLIP1+SOLID+TEXT
+old-canvas     1.612 / 1.626   1.619   0.014   -0.150   +0.020  -
+
+layout                rounds    mean  spread       -P  -Canvas  draws and programs
+p              1.628 / 1.660   1.644   0.032   +0.000   -0.518  3:::SOLID=2,STROKE=1
+ramp           1.490 / 1.490   1.490   0.000   -0.154   -0.672  3:RAMP::SOLID=2,STROKE=1
+radsel         1.652 / 1.630   1.641   0.022   -0.003   -0.521  3:RADSEL::SOLID=2,STROKE=1
+layout         1.640 / 1.660   1.650   0.020   +0.006   -0.512  3:LAYOUT::SOLID=2,STROKE=1
+textk          1.654 / 1.658   1.656   0.004   +0.012   -0.506  3:::SOLID=2,STROKE=1
+all            1.490 / 1.490   1.490   0.000   -0.154   -0.672  3:ALL::SOLID=2,STROKE=1
+port           1.490 / 1.508   1.499   0.018   -0.145   -0.663  3:PORT::SOLID=2,STROKE=1
+k              1.454 / 1.488   1.471   0.034   -0.173   -0.691  3:CONST::SOLID=2,STROKE=1
+sq             1.620 / 1.644   1.632   0.024   -0.012   -0.530  4:::SOLID=2,SQUARE=1,STROKE=1
+sg             1.640 / 1.640   1.640   0.000   -0.004   -0.522  4:::SOLID=2,SQUARE=1,STROKE=1
+w              1.620 / 1.618   1.619   0.002   -0.025   -0.543  4:::RING/v24=1,SOLID=2,SQUARE=1
+wq             1.500 / 1.500   1.500   0.000   -0.144   -0.662  4:RAMP::RING/v24=1,SOLID=2,SQUARE=1
+wqa            1.500 / 1.480   1.490   0.020   -0.154   -0.672  4:ALL::RING/v24=1,SOLID=2,SQUARE=1
+canvas         2.154 / 2.170   2.162   0.016   +0.518   +0.000  -
+none           0.688 / 0.684   0.686   0.004   -0.958   -1.476  -
+old-xc         1.508 / 1.510   1.509   0.002   -0.135   -0.653  3:KIND+LEAN:SOLID+STROKE
+old-canvas     2.158 / 2.166   2.162   0.008   +0.518   +0.000  -
+
+largest spreads [(0.05, 'typography', 'wq'), (0.036, 'S1', 'canvas'), (0.034, 'layout', 'k'), (0.034, 'S1', 'ramp'), (0.032, 'layout', 'p')]
+largest range of windows in one reading (0.1200000000000001, ('typography', 'port', '1'))

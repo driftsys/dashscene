@@ -23,7 +23,9 @@
 //! Story #1450 adds two facts the variant shares with the mesh path: `DsVertex`
 //! decodes an occlusion piece and selects each quad edge the same way whichever
 //! path supplied the corner, and `DsProceduralCorner` returns exactly the
-//! corners `BrgPainter.UnitQuad` holds, in its index order.
+//! corners `BrgPainter.UnitQuad` holds, in its index order. The program for
+//! strokes is the exception to the first: it selects among the eight corners of
+//! a ring, which `fragment_reads.rs` pins.
 
 use std::collections::BTreeSet;
 
@@ -98,7 +100,8 @@ fn the_blended_shaders_declare_the_procedural_variant_and_the_lit_shaders_do_not
                 expected.push(&pragma);
                 if class == "UNLIT_OVERLAY" {
                     expected.push(
-                        "#pragma multi_compile_local _ DS_ONLY_SOLID DS_ONLY_GRADIENT \
+                        "#pragma multi_compile_local _ DS_ONLY_SOLID DS_ONLY_SQUARE \
+                         DS_ONLY_LINEAR DS_ONLY_RADIAL DS_ONLY_ANGULAR DS_ONLY_DIAMOND \
                          DS_ONLY_STROKE",
                     );
                 }
@@ -166,14 +169,30 @@ fn the_editor_gate_compiles_the_procedural_variant() {
         (
             "RequiredOnlySets = { \"DASHSCENE_PROCEDURAL + DS_ONLY_SOLID\", \
              \"DOTS_INSTANCING_ON + DASHSCENE_PROCEDURAL + DS_ONLY_SOLID\", \
-             \"DASHSCENE_PROCEDURAL + DS_ONLY_GRADIENT\", \
-             \"DOTS_INSTANCING_ON + DASHSCENE_PROCEDURAL + DS_ONLY_GRADIENT\", \
+             \"DASHSCENE_PROCEDURAL + DS_ONLY_SQUARE\", \
+             \"DOTS_INSTANCING_ON + DASHSCENE_PROCEDURAL + DS_ONLY_SQUARE\", \
+             \"DASHSCENE_PROCEDURAL + DS_ONLY_LINEAR\", \
+             \"DOTS_INSTANCING_ON + DASHSCENE_PROCEDURAL + DS_ONLY_LINEAR\", \
+             \"DASHSCENE_PROCEDURAL + DS_ONLY_RADIAL\", \
+             \"DOTS_INSTANCING_ON + DASHSCENE_PROCEDURAL + DS_ONLY_RADIAL\", \
+             \"DASHSCENE_PROCEDURAL + DS_ONLY_ANGULAR\", \
+             \"DOTS_INSTANCING_ON + DASHSCENE_PROCEDURAL + DS_ONLY_ANGULAR\", \
+             \"DASHSCENE_PROCEDURAL + DS_ONLY_DIAMOND\", \
+             \"DOTS_INSTANCING_ON + DASHSCENE_PROCEDURAL + DS_ONLY_DIAMOND\", \
              \"DASHSCENE_PROCEDURAL + DS_ONLY_STROKE\", \
              \"DOTS_INSTANCING_ON + DASHSCENE_PROCEDURAL + DS_ONLY_STROKE\", \
              \"DASHSCENE_PROCEDURAL + DS_ONE_CLIP_BOX + DS_ONLY_SOLID\", \
              \"DOTS_INSTANCING_ON + DASHSCENE_PROCEDURAL + DS_ONE_CLIP_BOX + DS_ONLY_SOLID\", \
-             \"DASHSCENE_PROCEDURAL + DS_ONE_CLIP_BOX + DS_ONLY_GRADIENT\", \
-             \"DOTS_INSTANCING_ON + DASHSCENE_PROCEDURAL + DS_ONE_CLIP_BOX + DS_ONLY_GRADIENT\", \
+             \"DASHSCENE_PROCEDURAL + DS_ONE_CLIP_BOX + DS_ONLY_SQUARE\", \
+             \"DOTS_INSTANCING_ON + DASHSCENE_PROCEDURAL + DS_ONE_CLIP_BOX + DS_ONLY_SQUARE\", \
+             \"DASHSCENE_PROCEDURAL + DS_ONE_CLIP_BOX + DS_ONLY_LINEAR\", \
+             \"DOTS_INSTANCING_ON + DASHSCENE_PROCEDURAL + DS_ONE_CLIP_BOX + DS_ONLY_LINEAR\", \
+             \"DASHSCENE_PROCEDURAL + DS_ONE_CLIP_BOX + DS_ONLY_RADIAL\", \
+             \"DOTS_INSTANCING_ON + DASHSCENE_PROCEDURAL + DS_ONE_CLIP_BOX + DS_ONLY_RADIAL\", \
+             \"DASHSCENE_PROCEDURAL + DS_ONE_CLIP_BOX + DS_ONLY_ANGULAR\", \
+             \"DOTS_INSTANCING_ON + DASHSCENE_PROCEDURAL + DS_ONE_CLIP_BOX + DS_ONLY_ANGULAR\", \
+             \"DASHSCENE_PROCEDURAL + DS_ONE_CLIP_BOX + DS_ONLY_DIAMOND\", \
+             \"DOTS_INSTANCING_ON + DASHSCENE_PROCEDURAL + DS_ONE_CLIP_BOX + DS_ONLY_DIAMOND\", \
              \"DASHSCENE_PROCEDURAL + DS_ONE_CLIP_BOX + DS_ONLY_STROKE\", \
              \"DOTS_INSTANCING_ON + DASHSCENE_PROCEDURAL + DS_ONE_CLIP_BOX + DS_ONLY_STROKE\", \
              \"DASHSCENE_PROCEDURAL + DS_ONE_CLIP_BOX\", \
@@ -181,7 +200,7 @@ fn the_editor_gate_compiles_the_procedural_variant() {
              \"DASHSCENE_PROCEDURAL + DS_ONE_CLIP_BOX + DS_HAS_STROKES\", \
              \"DOTS_INSTANCING_ON + DASHSCENE_PROCEDURAL + DS_ONE_CLIP_BOX + DS_HAS_STROKES\", };",
             "the keyword sets UnlitOverlay.shader must also yield bytes for are \
-             not each kind's program, without clip code and with the code for one \
+             not each `DS_ONLY_*` program, without clip code and with the code for one \
              box, and the general program under the one-box keyword, alone and with \
              DOTS_INSTANCING_ON",
         ),
@@ -260,7 +279,7 @@ fn the_editor_gate_compiles_the_procedural_variant() {
 /// The rows are read in the fragment stage there. Where the source reads them
 /// before it knows the kind, the compiled code loads a gradient's two rows and a
 /// solid's one for every pixel, so the most rows on one path is three. The
-/// correct count is two there, and one for the ordered path's solid program, so
+/// correct count is two there, and one for the ordered path's two programs for solids, so
 /// the counter is also run on a fixed text in which it counts four. Its stroke and glyph rows have a swizzled index,
 /// the form the compiled text has, so a pattern that misses that form fails
 /// there. The same step refuses a 16-bit value in the two blended shaders. **This pins that the steps run and reach `failures`**; the
@@ -273,8 +292,9 @@ fn the_editor_gate_counts_the_rows_a_pixel_loads() {
     for needle in [
         "DotsTextSets = { (\"LitCutout.shader\", 4), (\"LitOpaque.shader\", 4), \
          (\"Text.shader\", 2), (\"UnlitOverlay.shader\", 4), };",
-        "RowsPerPath = { (\"DS_ONLY_SOLID\", 1), (\"DS_ONLY_GRADIENT\", 2), \
-         (\"DS_ONLY_STROKE\", 2), (\"glyph\", 2), (\"general\", 2), };",
+        "RowsPerPath = { (\"DS_ONLY_SOLID\", 1), (\"DS_ONLY_SQUARE\", 1), \
+         (\"DS_ONLY_LINEAR\", 2), (\"DS_ONLY_RADIAL\", 2), (\"DS_ONLY_ANGULAR\", 2), \
+         (\"DS_ONLY_DIAMOND\", 2), (\"DS_ONLY_STROKE\", 2), (\"glyph\", 2), (\"general\", 2), };",
         "const int RowSampleLoads = 4;",
     ] {
         assert!(
@@ -297,6 +317,26 @@ fn the_editor_gate_counts_the_rows_a_pixel_loads() {
             "{GATE}'s `RowSample` does not contain `{needle}`."
         );
     }
+    // An empty array, or an empty text, would leave `CheckScalarsSamples` with
+    // nothing to compare in one of the two stages.
+    let scalars = literals
+        .split("ScalarsSamples = {")
+        .nth(1)
+        .and_then(|rest| rest.split("}, true), };").next())
+        .and_then(|rest| rest.split_once("}, false),"))
+        .unwrap_or_else(|| {
+            panic!("{GATE}'s `ScalarsSamples` is not one text for `false`, then one for `true`.")
+        });
+    for (text, stage, needle) in [
+        (scalars.0, "vertex", "u_xlat0.x = _DsGlobals.x;"),
+        (scalars.1, "fragment", "u_xlatb4 = 0.0<_DsGlobals.x;"),
+    ] {
+        assert!(
+            text.contains(needle),
+            "{GATE}'s `ScalarsSamples` has no text in which the {stage} stage alone \
+             reads the scalars: `{needle}` is absent."
+        );
+    }
 
     let member = |signature: &str| gate_member(&raw, signature).0;
     let run = member("public static void Run()");
@@ -309,10 +349,10 @@ fn the_editor_gate_counts_the_rows_a_pixel_loads() {
         run.contains(
             "CheckPrecisionSamples(failures); CheckRowLoadSample(failures); \
              CheckBufferSample(failures); CheckTextureSample(failures); \
-             CheckLocationSample(failures); \
+             CheckLocationSample(failures); CheckScalarsSamples(failures); \
              declaringShaders.Sort(StringComparer.Ordinal);"
         ),
-        "{GATE}'s Run does not run the two counters and the two parsers on their \
+        "{GATE}'s Run does not run the two counters and the three parsers on their \
          fixed samples on every run, after the shader loop."
     );
     assert!(
@@ -404,7 +444,7 @@ fn the_editor_gate_reads_the_compiled_gles_text() {
              guarantees",
         ),
         (
-            "GlesTextSets = { (\"Text.shader\", 3), (\"UnlitOverlay.shader\", 15), };",
+            "GlesTextSets = { (\"Text.shader\", 3), (\"UnlitOverlay.shader\", 27), };",
             "the number of keyword sets each blended shader must be read under \
              is not every program the ordered path can draw with, and the general \
              one under the one-box keyword",
@@ -425,20 +465,34 @@ fn the_editor_gate_reads_the_compiled_gles_text() {
              clip box",
         ),
         (
+            "var needsScalars = program == \"general\" ||",
+            "the scalars are not required of the general program",
+        ),
+        (
             "const string OnlyKeywordPrefix = \"DS_ONLY_\";",
             "the programs per kind are not found by their keywords' prefix",
         ),
         (
             "ProgramTextures = { (\"DS_ONLY_SOLID\", new string[0]), \
-             (\"DS_ONLY_GRADIENT\", new[] { \"_DsGradientStrip\" }), \
-             (\"DS_ONLY_STROKE\", new string[0]), };",
-            "a solid or a stroke program may sample a texture, or a gradient \
-             program need not sample the strip",
+             (\"DS_ONLY_SQUARE\", new string[0]), \
+             (\"DS_ONLY_LINEAR\", new[] { \"_DsGradientStrip\" }), \
+             (\"DS_ONLY_RADIAL\", new[] { \"_DsGradientStrip\" }), \
+             (\"DS_ONLY_ANGULAR\", new[] { \"_DsGradientStrip\" }), \
+             (\"DS_ONLY_DIAMOND\", new[] { \"_DsGradientStrip\" }), \
+             (\"DS_ONLY_STROKE\", new string[0]), \
+             (\"glyph\", new[] { \"_DsAtlas\" }), };",
+            "a solid or a stroke program may sample a texture, a gradient program \
+             need not sample the strip alone, or a glyph program the atlas alone",
         ),
         (
             "ForeignBuffers = { (\"DS_ONLY_SOLID\", new[] { \"_DsGlyphs\", \"_DsStrokes\" }), \
-             (\"DS_ONLY_GRADIENT\", new[] { \"_DsGlyphs\", \"_DsStrokes\" }), \
-             (\"DS_ONLY_STROKE\", new[] { \"_DsGlyphs\", \"_DsPaints\" }), };",
+             (\"DS_ONLY_SQUARE\", new[] { \"_DsGlyphs\", \"_DsStrokes\" }), \
+             (\"DS_ONLY_LINEAR\", new[] { \"_DsGlyphs\", \"_DsStrokes\" }), \
+             (\"DS_ONLY_RADIAL\", new[] { \"_DsGlyphs\", \"_DsStrokes\" }), \
+             (\"DS_ONLY_ANGULAR\", new[] { \"_DsGlyphs\", \"_DsStrokes\" }), \
+             (\"DS_ONLY_DIAMOND\", new[] { \"_DsGlyphs\", \"_DsStrokes\" }), \
+             (\"DS_ONLY_STROKE\", new[] { \"_DsGlyphs\", \"_DsPaints\" }), \
+             (\"glyph\", new[] { \"_DsPaints\", \"_DsStrokes\" }), };",
             "a program for one kind may read the table of another",
         ),
         (
@@ -542,6 +596,13 @@ fn the_editor_gate_reads_the_compiled_gles_text() {
              not fail the gate",
         ),
         (
+            "var needsScalars = program == \"       \" || allowedBuffers.Length > 0; \
+             if (FragmentReadsScalars(text) != needsScalars) { failures.Add(",
+            "a program for one kind or for glyphs that tests the edge width for \
+             every pixel, or a general program that does not, does not fail the gate \
+             where the program has no clip loop",
+        ),
+        (
             "fragmentBuffers)}",
             "the buffers the fragment stage declares are not logged",
         ),
@@ -622,6 +683,17 @@ fn the_editor_gate_reads_the_compiled_gles_text() {
             "private static void CheckLocationSample(",
             "var locations = InterpolantLocations(string.Join(\"\\n\", LocationSample)); \
              if (locations != LocationSampleCount) { failures.Add(",
+        ),
+        (
+            "private static bool FragmentReadsScalars(",
+            "var fragment = GlesSection(text, \"#ifdef FRAGMENT\", null); \
+             return fragment != null && Regex.IsMatch(fragment, \"\\\\b_DsGlobals\\\\b\");",
+        ),
+        (
+            "private static void CheckScalarsSamples(",
+            "foreach (var (sample, expected) in ScalarsSamples) { \
+             var reads = FragmentReadsScalars(string.Join(\"\\n\", sample)); \
+             if (reads != expected) { failures.Add(",
         ),
         (
             "private static void CheckBufferSample(",
@@ -762,7 +834,10 @@ const HLSL: &str = "unity/com.driftsys.dashscene/Runtime/Shaders/DashsceneInstan
 /// `lo`, and `lo + corner * (hi - lo)` reproduces `hi` only up to rounding. The
 /// corner source is the mesh on the BatchRendererGroup path and
 /// `DsProceduralCorner` on the `DASHSCENE_PROCEDURAL` path, and the selection
-/// after it is shared. `just unity-render`'s seam and edge probes draw the
+/// after it is shared by every program but the one for strokes. That one selects
+/// among the eight corners of a ring, by `DsRingCorner`, and
+/// `the_stroke_program_draws_a_ring_round_its_hole` in `fragment_reads.rs` pins
+/// it. `just unity-render`'s seam and edge probes draw the
 /// result on Metal; this text pins it for every API that gate does not run.
 #[test]
 fn ds_vertex_decodes_a_piece_and_selects_its_corners_on_both_paths() {

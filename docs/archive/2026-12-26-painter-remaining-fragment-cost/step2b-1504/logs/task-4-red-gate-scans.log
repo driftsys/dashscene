@@ -1,0 +1,47 @@
+   Compiling package-gate v0.0.0 (<worktrees>/v021-fragment-cost-3/unity/package-gate)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1.15s
+     Running tests/kind_set_keywords.rs (target/debug/deps/kind_set_keywords-1227de110d228f39)
+
+running 12 tests
+test the_reach_table_names_every_keyword_the_shading_guards ... ok
+test every_class_that_reaches_an_arm_declares_the_keyword_that_removes_it ... ok
+test the_overlay_shader_alone_declares_one_program_per_kind ... ok
+test the_painter_spells_the_keywords_the_shading_guards ... ok
+test the_keyword_readback_covers_every_material_and_the_kind_keywords ... ok
+test the_blended_shaders_alone_declare_the_one_box_clip_state ... ok
+test the_render_gate_draws_the_programs_that_no_document_selects ... FAILED
+test keywords_for_is_a_pure_static_outside_the_engine_half ... ok
+test the_render_gate_judges_the_kinds_the_runs_and_the_class_materials ... FAILED
+test the_render_gate_reads_a_pixel_just_inside_three_hard_edges ... ok
+test the_render_gate_reads_each_kind_inside_and_outside_its_clip_box ... FAILED
+test the_run_readback_compares_each_run_and_no_frame_calls_it ... ok
+
+failures:
+
+---- the_render_gate_draws_the_programs_that_no_document_selects stdout ----
+
+thread 'the_render_gate_draws_the_programs_that_no_document_selects' (211794581) panicked at unity/package-gate/tests/kind_set_keywords.rs:724:5:
+unity/render-gate/DashsceneRenderGate.cs does not contain `ClipTake[] ClipTakes = { new ClipTake("clip", "None", true, PixelWidth, 1, 3, 3, 1, 1, 5, 2), new ClipTake("clip-general", "General", true, PixelWidth, 3, 0, 0, 0, 0, 0, 3), new ClipTake( "clip-general-unclipped", "GeneralWithoutClips", false, PixelWidth, 3, 0, 0, 0, 0, 0, 0), new ClipTake("clip-loop", "LoopForOneBox", true, PixelWidth, 1, 3, 3, 1, 1, 0, 7), new ClipTake("clip-hard", "None", true, 0.0f, 3, 0, 0, 0, 0, 0, 3), };`.
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- the_render_gate_judges_the_kinds_the_runs_and_the_class_materials stdout ----
+
+thread 'the_render_gate_judges_the_kinds_the_runs_and_the_class_materials' (211794582) panicked at unity/package-gate/tests/kind_set_keywords.rs:698:13:
+unity/render-gate/DashsceneRenderGate.cs: `void JudgeClip(` does not contain `var counts = new[] { r.General, r.Solid, r.Square, r.Gradient, r.Stroke, r.OneBox, r.Loop };`.
+
+---- the_render_gate_reads_each_kind_inside_and_outside_its_clip_box stdout ----
+
+thread 'the_render_gate_reads_each_kind_inside_and_outside_its_clip_box' (211794584) panicked at unity/package-gate/tests/kind_set_keywords.rs:794:5:
+unity/render-gate/DashsceneRenderGate.cs: `JudgeClip` does not read exactly the points `var points = new[] { ClipAt("solid", solid, 1, 180, 160, true, red), ClipAt("solid", solid, 1, 300, 160, false, red), ClipAt("gradient", gradient, 1, 180, 400, true, green), ClipAt("gradient", gradient, 1, 300, 400, false, green), ClipAt("stroke", stroke, 1, 410, 160, true, Color.white), ClipAt("stroke", stroke, 1, 630, 160, false, Color.white), ClipAt("glyph", glyph, 1, stem, 415, true, Color.black), ClipAt("glyph", glyph, 1, stem, 455, false, Color.black), ClipAt("nested", nested, 2, 780, 160, true, cyan), ClipAt("nested inner box", nested, 2, 875, 160, false, cyan), ClipAt("nested outer box", nested, 2, 780, 330, false, cyan), ClipAt("backdrop", backdrop, 0, 30, 30, true, ClipBackdrop), ClipAt("rounded", rounded, 0, 160, 640, true, yellow), ArcAt("rounded", rounded, 0, 64, 716, yellow), ClipAt("rounded in one box", roundedOne, 1, 450, 640, true, magenta), ClipAt("rounded in one box", roundedOne, 1, 550, 640, false, magenta), ArcAt("rounded in one box", roundedOne, 1, 384, 716, magenta), ClipAt("rounded in two boxes", roundedTwo, 2, 780, 660, true, green), ClipAt("rounded in two boxes, inner box", roundedTwo, 2, 780, 610, false, green), ClipAt("rounded in two boxes, outer box", roundedTwo, 2, 870, 660, false, green), ArcAt("rounded in two boxes", roundedTwo, 2, 684, 716, green), }; foreach (var probe in points)`.
+
+
+failures:
+    the_render_gate_draws_the_programs_that_no_document_selects
+    the_render_gate_judges_the_kinds_the_runs_and_the_class_materials
+    the_render_gate_reads_each_kind_inside_and_outside_its_clip_box
+
+test result: FAILED. 9 passed; 3 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+error: test failed, to rerun pass `-p package-gate --test kind_set_keywords`
+error: 1 target failed:
+    `-p package-gate --test kind_set_keywords`

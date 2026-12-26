@@ -27,6 +27,7 @@ use package_gate::{
 const HLSL: &str = "unity/com.driftsys.dashscene/Runtime/Shaders/DashsceneInstance.hlsl";
 const VERTEX: &str = "DsVaryings DsVertex(DsAttributes input)";
 const SHADE: &str = "float4 DsShade(DsVaryings input)";
+const RING_CORNER: &str = "float3 DsRingCorner(uint vertexId)";
 const ROWS: &str = "DsRows DsFixedRows(uint kind, uint row)";
 const ORDERED_SHADE: &str = "float4 DsShadeOrdered(DsVaryings input)";
 const GRADIENT_T: &str = "float DsGradientT(uint shape, float2 at, float2 tolerance)";
@@ -60,9 +61,10 @@ const FRAGMENT_FUNCTIONS: [&str; 8] = [
 ];
 
 /// The functions of `HLSL` the vertex stage runs on the ordered path.
-const VERTEX_FUNCTIONS: [&str; 8] = [
+const VERTEX_FUNCTIONS: [&str; 9] = [
     "void DsLoad(uint instanceId)",
     "float2 DsProceduralCorner(uint vertexId)",
+    RING_CORNER,
     ROWS,
     HANDLES,
     ANGULAR_TOLERANCE,
@@ -156,6 +158,17 @@ fn ordered_branches(body: &str) -> (&str, &str) {
         "not one `#if DS_ORDERED` in: {body}"
     );
     let rest = body.split_once(OPEN).unwrap().1;
+    let (split, end) = conditional_end(rest);
+    let split = split.unwrap_or_else(|| panic!("no `#else` in: {body}"));
+    (
+        rest[..split].trim(),
+        rest[split + "#else".len()..end].trim(),
+    )
+}
+
+/// Where the `#else` and the `#endif` of the conditional that `rest` is inside of
+/// begin. Those of a conditional within it are passed over.
+fn conditional_end(rest: &str) -> (Option<usize>, usize) {
     let mut depth = 0;
     let mut otherwise = None;
     for (at, _) in rest.match_indices('#') {
@@ -167,11 +180,49 @@ fn ordered_branches(body: &str) -> (&str, &str) {
         } else if directive.starts_with("#else") {
             otherwise = Some(at);
         } else if directive.starts_with("#endif") {
-            let split = otherwise.unwrap_or_else(|| panic!("no `#else` in: {body}"));
-            return (rest[..split].trim(), rest[split + "#else".len()..at].trim());
+            return (otherwise, at);
         }
     }
-    panic!("the `#if DS_ORDERED` never closes in: {body}")
+    panic!("a conditional never closes in: {rest}")
+}
+
+/// The parts of `DsVertex` that a draw path or a program has alone, squeezed.
+struct VertexParts {
+    /// What the ordered path computes before it chooses the corner.
+    first: String,
+    /// What the stroke program computes in place of the quad's corner.
+    ring: String,
+    /// What the ordered path computes after the rotation.
+    ordered: String,
+    /// What the BatchRendererGroup path writes in place of `ordered`.
+    brg: String,
+}
+
+/// `DsVertex`'s two `#if DS_ORDERED` and the `#if DS_DRAWS_A_RING` between them.
+fn vertex_parts() -> VertexParts {
+    let vertex = hlsl_function(HLSL, VERTEX);
+    let parts: Vec<&str> = vertex.split("#if DS_ORDERED ").collect();
+    assert_eq!(
+        parts.len(),
+        3,
+        "{HLSL}'s DsVertex does not have two `#if DS_ORDERED`: {vertex}"
+    );
+    let (otherwise, end) = conditional_end(parts[1]);
+    assert_eq!(otherwise, None, "the first `#if DS_ORDERED` has an `#else`");
+    let placed = &parts[1][end..];
+    let ring = placed
+        .strip_prefix("#endif #if DS_DRAWS_A_RING ")
+        .unwrap_or_else(|| panic!("{HLSL}'s DsVertex does not choose the ring next: {placed}"));
+    let last = format!("#if DS_ORDERED {}", parts[2]);
+    let (ordered, brg) = ordered_branches(&last);
+    VertexParts {
+        first: parts[1][..end].trim().to_owned(),
+        ring: ring[..conditional_end(ring).0.expect("an `#else`")]
+            .trim()
+            .to_owned(),
+        ordered: ordered.to_owned(),
+        brg: brg.to_owned(),
+    }
 }
 
 #[test]
@@ -385,14 +436,29 @@ fn the_varyings_carry_what_the_vertex_stage_computes() {
          and the flat values the fragment stage needs."
     );
     let vertex = hlsl_function(HLSL, VERTEX);
-    let (ordered, brg) = ordered_branches(&vertex);
-    assert_eq!(
+    let VertexParts {
+        first,
         ordered,
-        "float width = _DsGlobals.x > 0.0 ? _DsGlobals.x : 1.0; \
-         uint4 paint = _DsPaint; \
+        brg,
+        ..
+    } = vertex_parts();
+    assert_eq!(
+        first,
+        "uint4 paint = _DsPaint; \
          uint kind = DsKind(paint.x); \
          float4 corners = _DsCorners; \
          DsRows rows = DsFixedRows(kind, paint.y); \
+         float2 halfSize = quad.zw * 0.5; \
+         float4 clamped = clamp_radii(halfSize, corners); \
+         float2 band = float2(0.0, 0.0); \
+         #if DS_DRAWS_STROKES if (kind == DS_KIND_STROKE) { \
+         band = stroke_band(rows.row1.x, rows.row1.y); } #endif",
+        "{HLSL}'s DsVertex does not take the instance's rows, its clamped radii and \
+         its stroke's band before it chooses the corner."
+    );
+    assert_eq!(
+        ordered,
+        "float width = _DsGlobals.x > 0.0 ? _DsGlobals.x : 1.0; \
          float4 position = float4(0.0, 0.0, 0.0, 0.0); \
          float4 box = float4(0.0, 0.0, 0.0, 0.0); \
          float4 radii; \
@@ -405,12 +471,11 @@ fn the_varyings_carry_what_the_vertex_stage_computes() {
          DsAtlasMap map = DsMsdfMap(rect, quad, 0.5 * scale, local); \
          position.xy = map.uv; radii = map.limits; box.z = msdf.z; \
          if (msdf.w == 0.0) { colour.a = 0.0; } } else #endif { \
-         float2 halfSize = quad.zw * 0.5; \
          position.xy = (local - (quad.xy + halfSize)) / width; \
          box.xy = halfSize / width; \
-         radii = clamp_radii(halfSize, corners) / width; \
+         radii = clamped / width; \
          #if DS_DRAWS_STROKES if (kind == DS_KIND_STROKE) { \
-         box.zw = stroke_band(rows.row1.x, rows.row1.y) / width; } #endif \
+         box.zw = band / width; } #endif \
          if (kind == DS_KIND_FILL_GRADIENT) { \
          DsHandles handles = DsGradientHandles(rows.row0, rows.row1, quad); \
          position.zw = gradient_local( local, handles.origin, handles.primary, handles.secondary); \
@@ -449,6 +514,144 @@ fn the_varyings_carry_what_the_vertex_stage_computes() {
             1 + brg.matches(&written).count(),
             "{HLSL}'s DsVertex writes `output.{name}` outside its `#if DS_ORDERED`."
         );
+    }
+}
+
+/// Vertex `vertex_id` of `DsRingCorner`: which corner of a rectangle it is, and
+/// whether the rectangle is the hole. The test below pins the text it mirrors.
+fn ring_corner(vertex_id: u32) -> ((bool, bool), bool) {
+    // `DsProceduralCorner`, which `procedural_variant.rs` pins and mirrors too.
+    let unit = |v: u32| {
+        let q = if v < 3 {
+            v
+        } else if v == 3 {
+            0
+        } else {
+            v - 2
+        };
+        (q == 1 || q == 2, q >= 2)
+    };
+    let (along, inward) = unit(vertex_id % 6);
+    let q = (vertex_id / 6 + u32::from(along)) % 4;
+    ((q == 1 || q == 2, q >= 2), inward)
+}
+
+/// The stroke program draws a ring of four trapezoids round the hole that
+/// `stroke_hole_inset` reports, and the 24 corners cover the ring once.
+///
+/// **The hole's three inputs are held by this text alone.** With a depth that is
+/// too large the hole does not open: the picture is the same, and only the GPU time
+/// shows it. The radii before `clamp_radii` give another depth only for a box that
+/// has no hole with either, so no picture shows that.
+///
+/// **Each hole edge stops at the centre of the box**, so a box too small for a hole
+/// has an empty one and not one that is turned inside out. It is then clamped to the
+/// outer rectangle, which for an occlusion piece is a part of the box.
+///
+/// **Two triangles meet in an edge with the same two corners in both**, and each
+/// corner has one position. So the GPU gives a pixel on that edge to one of them.
+/// That a GPU computes equal positions for equal expressions is a premise here.
+/// `just unity-render` draws the ring on Metal, at 64 angles.
+#[test]
+fn the_stroke_program_draws_a_ring_round_its_hole() {
+    let raw = std::fs::read_to_string(package_gate::root().join(HLSL)).unwrap();
+    let code = squeeze(&hlsl_code(HLSL, &raw));
+    let chosen = "#if DS_ORDERED && DS_ONLY_STROKE \
+                  #define DS_DRAWS_A_RING 1 #else #define DS_DRAWS_A_RING 0 #endif";
+    assert!(
+        code.contains(chosen),
+        "{HLSL} does not contain `{chosen}`: a program that is drawn with six vertices \
+         has the ring, or the stroke program does not."
+    );
+    assert_eq!(code.matches("#define DS_DRAWS_A_RING").count(), 2);
+    assert_eq!(
+        vertex_parts().ring,
+        "float depth = stroke_hole_inset(band.x, clamped, _DsGlobals.x); \
+         float2 centre = quad.xy + halfSize; \
+         float2 holeLo = clamp(min(quad.xy + depth.xx, centre), lo, hi); \
+         float2 holeHi = clamp(max(quad.xy + quad.zw - depth.xx, centre), lo, hi); \
+         float3 corner = DsRingCorner(input.vertexID); \
+         float2 low = corner.z > 0.5 ? holeLo : lo; \
+         float2 high = corner.z > 0.5 ? holeHi : hi; \
+         float2 local = float2(corner.x > 0.5 ? high.x : low.x, corner.y > 0.5 ? high.y : low.y);",
+        "{HLSL}'s DsVertex does not place the ring between the outer rectangle and the \
+         hole of `stroke_hole_inset`."
+    );
+    assert_eq!(
+        calls(&hlsl_function(HLSL, VERTEX), "stroke_hole_inset"),
+        1,
+        "{HLSL}'s DsVertex takes the hole's depth outside the stroke program."
+    );
+    assert_eq!(
+        hlsl_function(HLSL, RING_CORNER),
+        format!(
+            "{RING_CORNER} {{ float2 at = DsProceduralCorner(vertexId % 6u); \
+             uint q = (vertexId / 6u + (at.x > 0.5 ? 1u : 0u)) % 4u; \
+             return float3((q == 1u || q == 2u) ? 1.0 : 0.0, q >= 2u ? 1.0 : 0.0, at.y);"
+        ),
+        "{HLSL}'s DsRingCorner changed; the mirror of this test must change with it."
+    );
+
+    // An outer rectangle and a hole that is not in its middle.
+    let place = |((right, lower), hole): ((bool, bool), bool)| -> (f64, f64) {
+        let (x, y) = if hole {
+            ((2.0, 7.0), (1.0, 4.0))
+        } else {
+            ((0.0, 10.0), (0.0, 6.0))
+        };
+        (if right { x.1 } else { x.0 }, if lower { y.1 } else { y.0 })
+    };
+    let corners: Vec<_> = (0..24).map(ring_corner).collect();
+    let side = |a: (f64, f64), b: (f64, f64), p: (f64, f64)| {
+        (b.0 - a.0) * (p.1 - a.1) - (b.1 - a.1) * (p.0 - a.0)
+    };
+
+    // How many of the eight triangles have each edge, by its two corners. The unit
+    // quad's triangles, (0, 0), (1, 0), (1, 1) and (0, 0), (1, 1), (0, 1), have a
+    // positive `side` too.
+    let mut edges = std::collections::BTreeMap::new();
+    for triangle in corners.chunks(3) {
+        let at = [0, 1, 2].map(|i| place(triangle[i]));
+        assert!(
+            side(at[0], at[1], at[2]) > 0.0,
+            "the triangle {triangle:?} is wound unlike the unit quad's, or has no area"
+        );
+        for i in 0..3 {
+            let (a, b) = (triangle[i], triangle[(i + 1) % 3]);
+            *edges.entry((a.min(b), a.max(b))).or_insert(0) += 1;
+        }
+    }
+    for corner in [(false, false), (true, false), (true, true), (false, true)] {
+        assert_eq!(
+            edges.get(&((corner, false), (corner, true))),
+            Some(&2),
+            "two trapezoids do not share the edge from the corner {corner:?} of the \
+             outer rectangle to the same corner of the hole"
+        );
+    }
+    // The four shared edges and the four diagonals are in two triangles each. The
+    // outer rectangle's four sides and the hole's four are in one.
+    let mut uses: Vec<i32> = edges.values().copied().collect();
+    uses.sort_unstable();
+    assert_eq!(uses, [1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2]);
+
+    // The steps put no point on an edge.
+    for x in (0..100).map(|i| f64::from(i) * 0.1 + 0.0137) {
+        for y in (0..60).map(|i| f64::from(i) * 0.1 + 0.0291) {
+            let covering = corners
+                .chunks(3)
+                .filter(|triangle| {
+                    let at = [0, 1, 2].map(|i| place(triangle[i]));
+                    (0..3).all(|i| side(at[i], at[(i + 1) % 3], (x, y)) > 0.0)
+                })
+                .count();
+            let in_the_hole = x > 2.0 && x < 7.0 && y > 1.0 && y < 4.0;
+            assert_eq!(
+                covering,
+                usize::from(!in_the_hole),
+                "the point ({x}, {y}) is in {covering} triangle(s) of the ring"
+            );
+        }
     }
 }
 
@@ -517,16 +720,18 @@ fn the_ordered_fragment_stage_only_evaluates() {
             );
         }
     }
-    // The shape's own call, and the one clip box's.
+    // `rounded_box_sdf_clamped`: the shape's own call, the one with zero radii that
+    // replaces it in the square program, and the one clip box's. Each gradient
+    // part: the call in the program of its type, and the one in the general program.
     for (part, expected) in [
-        ("rounded_box_sdf_clamped", 2),
+        ("rounded_box_sdf_clamped", 3),
         ("coverage_ramp", 2),
         ("stroke_band_coverage", 1),
         ("msdf_coverage", 1),
-        ("gradient_linear_from_local", 1),
-        ("gradient_radial_from_local", 1),
-        ("gradient_angular_snapped_from_local", 1),
-        ("gradient_diamond_from_local", 1),
+        ("gradient_linear_from_local", 2),
+        ("gradient_radial_from_local", 2),
+        ("gradient_angular_snapped_from_local", 2),
+        ("gradient_diamond_from_local", 2),
     ] {
         let count: usize = bodies.iter().map(|(_, _, body)| calls(body, part)).sum();
         assert_eq!(
@@ -534,10 +739,12 @@ fn the_ordered_fragment_stage_only_evaluates() {
             "the ordered fragment stage calls `{part}` {count} time(s)."
         );
     }
+    // `clamp_radii`: the shape's and the one clip box's. The stroke program's ring
+    // and its shading take one result, so there is no other call.
     let vertex = hlsl_function(HLSL, VERTEX);
     for (part, expected) in per_corner.into_iter().zip([2, 1, 1]) {
         assert_eq!(
-            calls(ordered_branches(&vertex).0, part),
+            calls(&vertex, part),
             expected,
             "{HLSL}'s DsVertex does not call `{part}` {expected} time(s) on the ordered path."
         );
@@ -552,7 +759,12 @@ fn the_ordered_fragment_stage_only_evaluates() {
              #ifdef DASHSCENE_CLASS_TEXT if (kind == DS_KIND_TEXT) {{ \
              shape = msdf_coverage(DsMsdfTexel(input.position.xy, input.radii), input.box.z); \
              }} else #endif {{ \
+             #if DS_ONLY_SQUARE \
+             float d = rounded_box_sdf_clamped(input.position.xy, input.box.xy, \
+             float4(0.0, 0.0, 0.0, 0.0)); \
+             #else \
              float d = rounded_box_sdf_clamped(input.position.xy, input.box.xy, input.radii); \
+             #endif \
              #if DS_DRAWS_STROKES if (kind == DS_KIND_STROKE) {{ \
              shape = stroke_band_coverage( \
              DsScaledDistance(d - input.box.w), DsScaledDistance(d - input.box.z)); \
@@ -575,14 +787,20 @@ fn the_ordered_fragment_stage_only_evaluates() {
     assert_eq!(
         hlsl_function(HLSL, GRADIENT_T),
         format!(
-            "{GRADIENT_T} {{ float t; \
+            "{GRADIENT_T} {{ \
+             #if DS_ONLY_LINEAR return gradient_linear_from_local(at); \
+             #elif DS_ONLY_RADIAL return gradient_radial_from_local(at); \
+             #elif DS_ONLY_ANGULAR return gradient_angular_snapped_from_local(at, tolerance); \
+             #elif DS_ONLY_DIAMOND return gradient_diamond_from_local(at); \
+             #else float t; \
              [branch] if (shape == DS_GRADIENT_ANGULAR) {{ \
              t = gradient_angular_snapped_from_local(at, tolerance); }} \
              else if (shape == DS_GRADIENT_RADIAL) {{ t = gradient_radial_from_local(at); }} \
              else if (shape == DS_GRADIENT_DIAMOND) {{ t = gradient_diamond_from_local(at); }} \
-             else {{ t = gradient_linear_from_local(at); }} return t;"
+             else {{ t = gradient_linear_from_local(at); }} return t; #endif"
         ),
-        "{HLSL}'s DsGradientT does not evaluate each parameterization's own part."
+        "{HLSL}'s DsGradientT does not evaluate each parameterization's own part, or \
+         the program of one gradient type evaluates another type's."
     );
 }
 
@@ -654,27 +872,33 @@ fn the_per_pixel_parts_do_no_per_corner_work() {
 }
 
 /// A `DS_ONLY_*` keyword makes the kind a constant, on the ordered path alone, and
-/// `DS_ONLY_STROKE` compiles the stroke arms without `DS_HAS_STROKES`.
+/// `DS_ONLY_STROKE` compiles the stroke arms without `DS_HAS_STROKES`. The text
+/// class makes it a constant there without a keyword. The keyword of a gradient
+/// type also chooses the part that `DsGradientT` evaluates, which
+/// `the_ordered_fragment_stage_only_evaluates` pins.
 ///
 /// Both stages take the kind from `DsKind`, which the bodies pinned above show, so
 /// the compiler removes the arms of the other kinds from both. The names of the
-/// keywords are held to the pragma by `kind_set_keywords.rs`. **Each name occurs
-/// nowhere else**, so none changes the BatchRendererGroup path.
+/// keywords are held to the pragma by `kind_set_keywords.rs`. **They occur in no
+/// other place but `DS_ONE_GRADIENT`, `DS_DRAWS_STROKES`, `DS_DRAWS_A_RING`,
+/// `DS_GENERAL`, `DsGradientT` and `DsShadeOrdered`.** The first four test `DS_ORDERED` too, and
+/// the BatchRendererGroup path does not call `DsGradientT` and does not compile
+/// `DsShadeOrdered`, so no keyword changes that path.
 #[test]
 fn a_kind_keyword_makes_the_kind_a_constant_on_the_ordered_path_alone() {
     assert_eq!(
         hlsl_function(HLSL, KIND),
         format!(
             "{KIND} {{ \
-             #if DS_ORDERED && DS_ONLY_SOLID return DS_KIND_FILL_SOLID; \
-             #elif DS_ORDERED && DS_ONLY_GRADIENT return DS_KIND_FILL_GRADIENT; \
+             #if DS_ORDERED && (DS_ONLY_SOLID || DS_ONLY_SQUARE) \
+             return DS_KIND_FILL_SOLID; \
+             #elif DS_ONE_GRADIENT return DS_KIND_FILL_GRADIENT; \
              #elif DS_ORDERED && DS_ONLY_STROKE return DS_KIND_STROKE; \
-             #elif DS_ORDERED && DS_ONE_CLIP_BOX && defined(DASHSCENE_CLASS_TEXT) \
-             return DS_KIND_TEXT; \
+             #elif DS_ORDERED && defined(DASHSCENE_CLASS_TEXT) return DS_KIND_TEXT; \
              #else return tag; #endif"
         ),
-        "{HLSL}'s DsKind does not give each keyword's own kind, and the \
-         instance's kind without one."
+        "{HLSL}'s DsKind does not give each keyword's own kind, the glyph kind in \
+         the text class, and the instance's kind in every other program."
     );
     let raw = std::fs::read_to_string(package_gate::root().join(HLSL)).unwrap();
     let code = squeeze(&hlsl_code(HLSL, &raw));
@@ -686,11 +910,21 @@ fn a_kind_keyword_makes_the_kind_a_constant_on_the_ordered_path_alone() {
          or a kind keyword changes the BatchRendererGroup path."
     );
     assert_eq!(code.matches("#define DS_DRAWS_STROKES").count(), 2);
+    let gradient = "#if DS_ORDERED \
+                    && (DS_ONLY_LINEAR || DS_ONLY_RADIAL || DS_ONLY_ANGULAR || DS_ONLY_DIAMOND) \
+                    #define DS_ONE_GRADIENT 1 #else #define DS_ONE_GRADIENT 0 #endif";
+    assert!(
+        code.contains(gradient),
+        "{HLSL} does not contain `{gradient}`: the program of a gradient type does not \
+         have the gradient arm alone, or its keyword changes the BatchRendererGroup path."
+    );
+    assert_eq!(code.matches("#define DS_ONE_GRADIENT").count(), 2);
     assert_eq!(
         code.matches("DS_ONLY_").count(),
-        7,
-        "{HLSL} names a `DS_ONLY_*` keyword outside `DsKind`, `DS_DRAWS_STROKES` and \
-         `DS_CLIP_BOX`."
+        17,
+        "{HLSL} names a `DS_ONLY_*` keyword outside `DsKind`, `DS_ONE_GRADIENT`, \
+         `DS_DRAWS_STROKES`, `DS_DRAWS_A_RING`, `DS_GENERAL`, `DsGradientT` and \
+         `DsShadeOrdered`."
     );
 }
 
@@ -699,15 +933,12 @@ fn a_kind_keyword_makes_the_kind_a_constant_on_the_ordered_path_alone() {
 ///
 /// Two macros choose it, `DS_CLIP_BOX` and `DS_CLIP_LOOP`, and the ordered
 /// branches that the tests above pin test those. `DS_ONE_CLIP_BOX` occurs in the
-/// two definitions and in `DsKind`. **It occurs nowhere else**, and each use is
-/// behind `DS_ORDERED`, so it does not change the BatchRendererGroup path. In
-/// `DsKind` it makes the kind of a glyph a constant: the text vertex stage reads
-/// four storage buffers when it can draw every kind, and the clip boxes would be a
-/// fifth.
+/// two definitions. **It occurs nowhere else**, and each use is behind
+/// `DS_ORDERED`, so it does not change the BatchRendererGroup path.
 ///
-/// **The general program of the overlay takes the loop under that keyword too.**
-/// With `DS_HAS_STROKES` its vertex stage reads four storage buffers already. No
-/// material draws with the combination, but a player ships it.
+/// **The general program of the overlay, `DS_GENERAL`, takes the loop under that
+/// keyword too.** With `DS_HAS_STROKES` its vertex stage reads four storage buffers
+/// already. No material draws with the combination, but a player ships it.
 #[test]
 fn one_function_reads_a_clip_box_for_the_loop_and_for_the_one_box_program() {
     assert_eq!(
@@ -737,8 +968,7 @@ fn one_function_reads_a_clip_box_for_the_loop_and_for_the_one_box_program() {
     let code = squeeze(&hlsl_code(HLSL, &raw));
     for (chosen, what) in [
         (
-            "#if DS_ORDERED && DS_ONE_CLIP_BOX && (defined(DASHSCENE_CLASS_TEXT) || \
-             DS_ONLY_SOLID || DS_ONLY_GRADIENT || DS_ONLY_STROKE) \
+            "#if DS_ORDERED && DS_ONE_CLIP_BOX && !DS_GENERAL \
              #define DS_CLIP_BOX 1 #else #define DS_CLIP_BOX 0 #endif",
             "a program that draws every kind can read a clip box in the vertex stage, \
              as a fifth storage buffer",
@@ -754,7 +984,7 @@ fn one_function_reads_a_clip_box_for_the_loop_and_for_the_one_box_program() {
             "{HLSL} does not contain `{chosen}`: {what}."
         );
     }
-    assert_eq!(code.matches("DS_ONE_CLIP_BOX").count(), 3);
+    assert_eq!(code.matches("DS_ONE_CLIP_BOX").count(), 2);
     assert_eq!(code.matches("DS_HAS_CLIPS").count(), 1);
     assert_eq!(code.matches("#define DS_CLIP_BOX").count(), 2);
     assert_eq!(code.matches("#define DS_CLIP_LOOP").count(), 2);
@@ -808,26 +1038,41 @@ fn both_paths_read_a_gradient_with_the_same_two_functions() {
     );
 }
 
-/// On the ordered path an edge width of zero or less gives a hard edge.
+/// On the ordered path an edge width of zero or less gives a hard edge, and the
+/// general program alone tests for it.
 ///
 /// `BrgPainter.EdgeWidth` is a public float. A division by it gives an infinity
 /// or a NaN at zero, and turns the shape inside out below zero. The vertex stage
-/// then divides by one, and the fragment stage takes the coverage of a zero width
-/// from `coverage`. **No picture gate draws with such a width**, so this text is
-/// what holds it.
+/// then divides by one, and the fragment stage of the general program takes the
+/// coverage of a zero width from `coverage`. `DrawRouting.CutRuns` gives a frame
+/// of such a width to that program, which `unity/ffi-check` executes, so the test
+/// is not in the programs that every other frame draws with. `just unity-render`
+/// draws one frame at a width of zero. It is not in CI, and this text is.
 #[test]
 fn an_edge_width_of_zero_or_less_is_a_hard_edge_on_the_ordered_path() {
     assert_eq!(
         hlsl_function(HLSL, SCALED_DISTANCE),
         format!(
             "{SCALED_DISTANCE} {{ \
-             return _DsGlobals.x > 0.0 ? d : 0.5 - coverage(d, 0.0);"
+             #if DS_GENERAL return _DsGlobals.x > 0.0 ? d : 0.5 - coverage(d, 0.0); \
+             #else return d; #endif"
         ),
-        "{HLSL}'s DsScaledDistance does not give the ramps the distance whose \
-         coverage is that of a zero edge width."
+        "{HLSL}'s DsScaledDistance does not give the ramps of the general program the \
+         distance whose coverage is that of a zero edge width, or another program \
+         tests the width for every pixel."
     );
-    let vertex = hlsl_function(HLSL, VERTEX);
-    let ordered = ordered_branches(&vertex).0;
+    let raw = std::fs::read_to_string(package_gate::root().join(HLSL)).unwrap();
+    let code = squeeze(&hlsl_code(HLSL, &raw));
+    let general = "#if DS_ORDERED && defined(DASHSCENE_CLASS_UNLIT_OVERLAY) \
+                   && !(DS_ONLY_SOLID || DS_ONLY_SQUARE || DS_ONE_GRADIENT || DS_ONLY_STROKE) \
+                   #define DS_GENERAL 1 #else #define DS_GENERAL 0 #endif";
+    assert!(
+        code.contains(general),
+        "{HLSL} does not contain `{general}`: the program that `DrawRouting.CutRuns` \
+         gives a frame of zero edge width to is not the one that tests for it."
+    );
+    assert_eq!(code.matches("#define DS_GENERAL").count(), 2);
+    let ordered = vertex_parts().ordered;
     assert!(ordered.starts_with("float width = _DsGlobals.x > 0.0 ? _DsGlobals.x : 1.0; "));
     assert_eq!(
         (
@@ -998,9 +1243,10 @@ fn one_function_reads_the_fixed_rows() {
     let vertex = hlsl_function(HLSL, VERTEX);
     assert_eq!(calls(&vertex, "DsFixedRows"), 1);
     assert_eq!(
-        calls(ordered_branches(&vertex).0, "DsFixedRows"),
+        calls(&vertex_parts().first, "DsFixedRows"),
         1,
-        "{HLSL}'s DsVertex does not call `DsFixedRows` on the ordered path alone."
+        "{HLSL}'s DsVertex does not call `DsFixedRows` on the ordered path alone, \
+         before it chooses the corner."
     );
 }
 

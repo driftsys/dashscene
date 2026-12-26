@@ -1,0 +1,12 @@
+diff --git a/unity/editor-compat/DashsceneEditorCompat.cs b/unity/editor-compat/DashsceneEditorCompat.cs
+index 7eee8fe8..41f3ff28 100644
+--- a/unity/editor-compat/DashsceneEditorCompat.cs
++++ b/unity/editor-compat/DashsceneEditorCompat.cs
+@@ -196,7 +196,6 @@ public static class DashsceneEditorCompat
+         ("DS_ONLY_ANGULAR", new[] { "_DsGradientStrip" }),
+         ("DS_ONLY_DIAMOND", new[] { "_DsGradientStrip" }),
+         ("DS_ONLY_STROKE", new string[0]),
+-        ("glyph", new[] { "_DsAtlas" }),
+     };
+ 
+     /// The tables of other kinds, which a program for one kind may read in

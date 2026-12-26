@@ -1,0 +1,168 @@
+[02:50:15]    Compiling dashscene-ffi v0.0.0 (<worktrees>/v021-fragment-cost-3/crates/dashscene-ffi)
+[02:50:18]     Finished `demo-release` profile [optimized] target(s) in 2.94s
+[02:50:18]    Compiling dashscene-ffi v0.0.0 (<worktrees>/v021-fragment-cost-3/crates/dashscene-ffi)
+[02:50:19]    Compiling demo-producer v0.0.0 (<worktrees>/v021-fragment-cost-3/unity/demo-producer)
+[02:50:31]     Finished `demo-release` profile [optimized] target(s) in 12.81s
+[02:50:31]    Compiling dashscene-ffi v0.0.0 (<worktrees>/v021-fragment-cost-3/crates/dashscene-ffi)
+[02:50:33]     Finished `demo-release` profile [optimized] target(s) in 2.01s
+[02:50:33] demo-exports: OK (demo-release) — 20 shipped entry points present unchanged, 9 ds_demo_ added:
+[02:50:33]   ds_demo_action
+[02:50:33]   ds_demo_build
+[02:50:33]   ds_demo_face_key
+[02:50:33]   ds_demo_pulse
+[02:50:33]   ds_demo_run_text
+[02:50:33]   ds_demo_scene_count
+[02:50:33]   ds_demo_scene_name
+[02:50:33]   ds_demo_scene_summary
+[02:50:33]   ds_demo_signal
+[02:50:33]    Compiling cfg-if v1.0.4
+[02:50:33]    Compiling bitflags v2.13.1
+[02:50:33]    Compiling libm v0.2.16
+[02:50:33]    Compiling libc v0.2.189
+[02:50:33]    Compiling foldhash v0.2.0
+[02:50:33]    Compiling num-traits v0.2.19
+[02:50:33]    Compiling allocator-api2 v0.2.21
+[02:50:33]    Compiling bytemuck v1.25.2
+[02:50:33]    Compiling equivalent v1.0.2
+[02:50:33]    Compiling thiserror v2.0.19
+[02:50:33]    Compiling arrayvec v0.7.8
+[02:50:33]    Compiling log v0.4.33
+[02:50:33]    Compiling hashbrown v0.17.1
+[02:50:33]    Compiling once_cell v1.21.4
+[02:50:33]    Compiling smallvec v1.15.2
+[02:50:34]    Compiling libloading v0.8.9
+[02:50:34]    Compiling serde_core v1.0.229
+[02:50:34]    Compiling indexmap v2.14.0
+[02:50:34]    Compiling zerocopy v0.8.55
+[02:50:34]    Compiling simd-adler32 v0.3.10
+[02:50:34]    Compiling rustc-hash v1.1.0
+[02:50:34]    Compiling crc32fast v1.5.0
+[02:50:34]    Compiling flatbuffers v25.12.19
+[02:50:34]    Compiling blake3 v1.8.5
+[02:50:34]    Compiling naga v30.0.0
+[02:50:34]    Compiling jni-sys-macros v0.4.1
+[02:50:34]    Compiling naga-types v30.0.0
+[02:50:34]    Compiling jni-sys v0.3.1
+[02:50:34]    Compiling bit-vec v0.9.1
+[02:50:34]    Compiling constant_time_eq v0.4.2
+[02:50:34]    Compiling pkg-config v0.3.33
+[02:50:35]    Compiling ash v0.38.0+1.3.281
+[02:50:35]    Compiling unicode-width v0.2.2
+[02:50:35]    Compiling arrayref v0.3.9
+[02:50:35]    Compiling adler2 v2.0.1
+[02:50:35]    Compiling serde v1.0.229
+[02:50:35]    Compiling codespan-reporting v0.13.1
+[02:50:35]    Compiling miniz_oxide v0.8.9
+[02:50:35]    Compiling dashbuf v0.0.0 (<worktrees>/v021-fragment-cost-3/crates/dashbuf)
+[02:50:35]    Compiling parking_lot_core v0.9.12
+[02:50:35]    Compiling wayland-sys v0.31.11
+[02:50:35]    Compiling bit-set v0.10.0
+[02:50:35]    Compiling jni-sys v0.4.1
+[02:50:36]    Compiling memmap2 v0.9.11
+[02:50:36]    Compiling spirv v0.4.0+sdk-1.4.341.0
+[02:50:36]    Compiling dashpaint v0.0.0 (<worktrees>/v021-fragment-cost-3/crates/dashpaint)
+[02:50:36]    Compiling raw-window-handle v0.6.2
+[02:50:36]    Compiling scopeguard v1.2.0
+[02:50:36]    Compiling khronos-egl v6.0.0
+[02:50:36]    Compiling static_assertions v1.1.0
+[02:50:36]    Compiling unicode-ident v1.0.24
+[02:50:36]    Compiling wgpu-types v30.0.0
+[02:50:36]    Compiling zmij v1.0.23
+[02:50:36]    Compiling lock_api v0.4.14
+[02:50:36]    Compiling flate2 v1.1.9
+[02:50:37]    Compiling fdeflate v0.3.7
+[02:50:37]    Compiling dlib v0.5.3
+[02:50:37]    Compiling hashbrown v0.16.1
+[02:50:37]    Compiling wgpu-hal v30.0.0
+[02:50:37]    Compiling presser v0.3.1
+[02:50:37]    Compiling byteorder v1.5.0
+[02:50:37]    Compiling serde_json v1.0.157
+[02:50:37]    Compiling hash32 v0.2.1
+[02:50:37]    Compiling rustix v1.1.4
+[02:50:37]    Compiling getrandom v0.4.3
+[02:50:37]    Compiling heapless v0.7.17
+[02:50:37]    Compiling png v0.18.1
+[02:50:37]    Compiling ndk-sys v0.6.0+11769913
+[02:50:37]    Compiling parking_lot v0.12.5
+[02:50:37]    Compiling android_system_properties v0.1.5
+[02:50:37]    Compiling errno v0.3.14
+[02:50:37]    Compiling ordered-float v5.3.0
+[02:50:37]    Compiling core_maths v0.1.1
+[02:50:37]    Compiling safe_arch v0.7.4
+[02:50:37]    Compiling glow v0.17.0
+[02:50:37]    Compiling itoa v1.0.18
+[02:50:37]    Compiling linux-raw-sys v0.12.1
+[02:50:37]    Compiling memchr v2.8.3
+[02:50:37]    Compiling renderdoc-sys v1.1.0
+[02:50:37]    Compiling profiling v1.0.18
+[02:50:38]    Compiling stable_deref_trait v1.2.1
+[02:50:38]    Compiling wide v0.7.33
+[02:50:38]    Compiling ttf-parser v0.25.1
+[02:50:38]    Compiling matrixmultiply v0.3.11
+[02:50:38]    Compiling slotmap v1.1.1
+[02:50:38]    Compiling cobs v0.3.0
+[02:50:38]    Compiling num-complex v0.4.6
+[02:50:38]    Compiling num-integer v0.1.46
+[02:50:38]    Compiling approx v0.5.1
+[02:50:38]    Compiling lru v0.18.2
+[02:50:38]    Compiling wgpu-core v30.0.0
+[02:50:38]    Compiling rustc-hash v2.1.3
+[02:50:38]    Compiling fastrand v2.5.0
+[02:50:38]    Compiling unicode-ccc v0.4.0
+[02:50:38]    Compiling unicode-bidi-mirroring v0.4.0
+[02:50:38]    Compiling pxfm v0.1.30
+[02:50:38]    Compiling rawpointer v0.2.1
+[02:50:38]    Compiling unicode-properties v0.1.4
+[02:50:38]    Compiling unicode-script v0.5.8
+[02:50:38]    Compiling rustybuzz v0.20.1
+[02:50:38]    Compiling tempfile v3.27.0
+[02:50:38]    Compiling postcard v1.1.3
+[02:50:38]    Compiling simba v0.9.1
+[02:50:39]    Compiling moxcms v0.8.1
+[02:50:39]    Compiling num-rational v0.4.2
+[02:50:39]    Compiling byteorder-lite v0.1.0
+[02:50:39]    Compiling grid v1.0.1
+[02:50:39]    Compiling typenum v1.20.1
+[02:50:39]    Compiling unicode-bidi v0.3.18
+[02:50:39]    Compiling dashcue v0.0.0 (<worktrees>/v021-fragment-cost-3/crates/dashcue)
+[02:50:39]    Compiling taffy v0.12.2
+[02:50:39]    Compiling image v0.25.10
+[02:50:39]    Compiling wgpu v30.0.0
+[02:50:39]    Compiling euclid v0.22.14
+[02:50:39]    Compiling pollster v1.0.1
+[02:50:39]    Compiling etagere v0.3.0
+[02:50:39]    Compiling half v2.7.1
+[02:50:40]    Compiling dashscene-typeset v0.0.0 (<worktrees>/v021-fragment-cost-3/crates/dashscene-typeset)
+[02:50:41]    Compiling gpu-allocator v0.28.0
+[02:50:42]    Compiling nalgebra v0.34.2
+[02:50:43]    Compiling dashscene-core v0.0.0 (<worktrees>/v021-fragment-cost-3/crates/dashscene-core)
+[02:50:43]    Compiling dashscene-validator v0.0.0 (<worktrees>/v021-fragment-cost-3/crates/dashscene-validator)
+[02:50:47]    Compiling dashlang v0.0.0 (<worktrees>/v021-fragment-cost-3/crates/dashlang)
+[02:50:47]    Compiling dashscene-engine v0.0.0 (<worktrees>/v021-fragment-cost-3/crates/dashscene-engine)
+[02:50:49]    Compiling fdsm v0.8.0
+[02:50:49]    Compiling dashc v0.0.0 (<worktrees>/v021-fragment-cost-3/crates/dashc)
+[02:51:38]    Compiling showcase v0.0.0 (<worktrees>/v021-fragment-cost-3/corpus/showcase)
+[02:51:49]    Compiling wgpu-naga-bridge v30.0.0
+[02:52:17]    Compiling wgpu-core-deps-windows-linux-android v30.0.0
+[02:52:50]    Compiling dashscene-gpu v0.0.0 (<worktrees>/v021-fragment-cost-3/crates/dashscene-gpu)
+[02:52:56]    Compiling dashscene-ffi v0.0.0 (<worktrees>/v021-fragment-cost-3/crates/dashscene-ffi)
+[02:52:58]    Compiling demo-producer v0.0.0 (<worktrees>/v021-fragment-cost-3/unity/demo-producer)
+[02:53:24]     Finished `demo-release` profile [optimized] target(s) in 2m 50s
+[02:53:24] unity-demo-android: staged libdemo_producer.so as libdashscene_ffi.so
+[02:53:24] unity-demo-android: producer profile demo-release, commit 1229fe7d
+[02:53:26] _tmp-essentials: 37 asset(s) into <worktrees>/v021-fragment-cost-3/target/unity-demo-android/Assets/TextMesh Pro
+[02:53:26] unity-demo-android: building the TMP font assets (log: <worktrees>/v021-fragment-cost-3/target/unity-demo-android/fonts.log)
+[02:55:18] [demo-fonts] Assets/Resources/DashsceneFont-Inter-400.asset from Assets/Fonts/Inter-400.otf
+[02:55:18] [demo-fonts] Assets/Resources/DashsceneFont-Inter-600.asset from Assets/Fonts/Inter-600.otf
+[02:55:18] [demo-fonts] Assets/Resources/DashsceneFont-NotoSansArabic-400.asset from Assets/Fonts/NotoSansArabic-400.ttf
+[02:55:18] [demo-fonts] OK
+[02:55:18] unity-demo-android: building the APK in 6000.3.23f1 (log: <worktrees>/v021-fragment-cost-3/target/unity-demo-android/editor.log)
+[03:00:28] [demo-build] URP defaults before the floor: supportsHDR True, msaa 1, depthTexture False, opaqueTexture False, postProcessData null
+[03:00:28] [demo-build] android: IL2CPP, ARM64 exactly, minSdk 33, autorotation on, optimized frame pacing on, frame timing stats on, graphics Vulkan, id com.driftsys.dashscene.showcase
+[03:00:28] [demo-build] player options None
+[03:00:28] [demo-build] build Succeeded, 0 error(s)
+[03:00:28] [demo-build] player <worktrees>/v021-fragment-cost-3/target/unity-demo-android/Build/DashsceneShowcase.apk
+[03:00:28] [demo-build] OK
+[03:00:28] unity-demo-android: the APK holds the staged library
+[03:00:28] unity-demo-android: built and not run, as asked
+[03:00:28] unity-demo-android: <worktrees>/v021-fragment-cost-3/target/unity-demo-android/Build/DashsceneShowcase.apk

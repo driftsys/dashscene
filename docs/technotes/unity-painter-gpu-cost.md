@@ -1,9 +1,10 @@
 # Technote — where the Unity painter's GPU time goes
 
     status   informative. Measured 2026-12-23 on one device, with two probes of
-             2026-12-24 on the same one. The shader changed after them, in story
-             #1504, so the rates here are not the current ones. Nothing depends on
-             this note: the criterion, the verdicts and the rulings are in
+             2026-12-24 and one of 2026-12-25 on the same one. The shader changed
+             after them, in story #1504, so the rates here are not the current
+             ones. Nothing depends on this note: the criterion, the verdicts and
+             the rulings are in
              docs/decisions/the-unity-painter-is-measured-against-a-faithful-canvas.md,
              and the comparison table is in docs/design/android-toolchain.md,
              "The Unity painter beside a faithful Canvas (2026-12-23)"
@@ -167,15 +168,15 @@ one launch and one launch per entry. Raw, with every arm:
 `docs/archive/2026-12-24-painter-run-programs/probe2-1504/`. GPU frame time at
 rest, in milliseconds, mean of two rounds:
 
-| arm                                                 | `surfaces` | `typography` | `layout` |
-| --------------------------------------------------- | ---------: | -----------: | -------: |
-| the shader after the first step                     |      6.915 |        3.006 |    3.732 |
-| per-corner arithmetic in the vertex stage           |      4.179 |        2.361 |    2.127 |
-| one program per kind of paint                       |      4.963 |        2.431 |    3.120 |
-| both                                                |      4.311 |        2.324 |    1.515 |
-| both, and the clip code chosen per run              |      3.123 |        1.567 |    1.504 |
-| that, and the added programs and strokes of step 2b |      2.111 |        1.590 |    1.507 |
-| the Canvas                                          |      2.192 |        1.611 |    2.166 |
+| arm                                               | `surfaces` | `typography` | `layout` |
+| ------------------------------------------------- | ---------: | -----------: | -------: |
+| the shader after the first step                   |      6.915 |        3.006 |    3.732 |
+| per-corner arithmetic in the vertex stage         |      4.179 |        2.361 |    2.127 |
+| one program per kind of paint                     |      4.963 |        2.431 |    3.120 |
+| both                                              |      4.311 |        2.324 |    1.515 |
+| both, and the clip code chosen per run            |      3.123 |        1.567 |    1.504 |
+| that, with more programs, and strokes with a hole |      2.111 |        1.590 |    1.507 |
+| the Canvas                                        |      2.192 |        1.611 |    2.166 |
 
 - **Clip code was most of what the first two changes leave** on `surfaces` and
   `typography`. One clipped instance put the clip loop in every program of the
@@ -192,15 +193,58 @@ rest, in milliseconds, mean of two rounds:
   on `typography`, by 0.179 ms. Neither is explained by a measurement, so a
   change has to be measured as a whole.
 
-The last painter arm is not shipped. It has a program per gradient type and for
-square solids, and draws a stroke without its empty middle. Step 2b of story
-#1504 is to build it.
+The last painter arm has a program per gradient type and for square solids, and
+draws a stroke without its empty middle. All three are shipped, in the form that
+`docs/design/unity-csharp-host.md` describes.
+
+## What the third probe settled
+
+It was taken in the night of 2026-12-25 to 26, on the shader with the per-corner
+arithmetic, the kind programs and the clip states. That shader drew a solid
+pixel slower than the second probe's arm did. Raw, with every arm:
+`docs/archive/2026-12-26-painter-remaining-fragment-cost/probe3-1504/`. GPU
+frame time at rest, in milliseconds, mean of two rounds; `A6` is the document of
+six layers above:
+
+| arm                                                      |  `A6` | `surfaces` | `typography` | `layout` |
+| -------------------------------------------------------- | ----: | ---------: | -----------: | -------: |
+| that shader                                              | 3.002 |      2.716 |        1.769 |    1.644 |
+| that, without the test for an edge width of zero or less | 2.575 |          — |        1.628 |    1.490 |
+| square and gradient programs, and strokes with a hole    | 2.531 |      2.297 |        1.660 |    1.619 |
+| that, without the test, and a text program for glyphs    | 2.523 |      2.080 |        1.561 |    1.500 |
+| the Canvas                                               | 2.569 |      2.187 |        1.599 |    2.162 |
+
+- **The test for an edge width of zero or less was the cost of the solid
+  pixel.** It read the width from a uniform buffer for each pixel. Without it
+  `A6` falls by 0.427 ms, to the Canvas's time, `typography` by 0.141 and
+  `layout` by 0.154. `typography` then stays 0.05 to 0.06 ms above the second
+  probe's arm with the clip code chosen per run. That most of this is the text
+  program, which held the code of every kind, is inferred.
+- **Refuted: that the way the corner radius is selected, or one more
+  interpolant, explains it.** Neither changed `A6` by more than the spread.
+- **The square program removes the same cost another way.** It keeps the test
+  and selects no corner, and `A6` reads 2.535.
+- **On `surfaces` the gradient programs, the hole and the last row's two changes
+  give about 0.21 ms each.** Without the last row's two changes the scene stays
+  above the Canvas. No arm left out one of the others alone.
+- **The same changes bring the one-layer gradient `G1` from 1.235 ms to 1.081**,
+  against 1.106 for the Canvas: 0.085 ms from the program for its type, and
+  0.057 from the last row's two changes.
+- **On `typography` the margin is small**: 0.051 ms below the Canvas over six
+  launches, as large as the range of the readings.
+
+The shipped form takes the decision about the edge width in the cut, which no
+arm did. Its reading is in `docs/design/android-toolchain.md`, "The remaining
+fragment cost, an interim reading (2026-12-26)".
 
 ## What is inference
 
 - **Why code that does not run costs time.** Compiling the solid path alone
   takes a solid from 0.60 to 0.29 ms/Mpx with the same picture. A larger
   register footprint is the usual explanation; no register count was read.
+- **Why the test of the edge width costs so much in the rounded program and
+  almost nothing in the square one.** The same explanation would fit. Whether
+  the buffer read or the selects cost the time was not separated.
 - **Why the two full-precision texture declarations, added to the shader of
   before story #1504, cost time on the three scenes** (0.06 to 0.29 ms, interim)
   **and save it on `RR1`, `G1` and `A6`.** The same explanation is the likely

@@ -1,0 +1,13 @@
+diff --git a/unity/render-gate/DashsceneRenderGate.cs b/unity/render-gate/DashsceneRenderGate.cs
+index 277e3d90..9d74f5ba 100644
+--- a/unity/render-gate/DashsceneRenderGate.cs
++++ b/unity/render-gate/DashsceneRenderGate.cs
+@@ -1515,7 +1515,7 @@ public sealed class DashsceneRenderGate : MonoBehaviour
+                 var known = Array.Find(
+                     GradientPoints, p => (float)p.Type == packer.Paints[at + 6]);
+                 name = known.Type.ToString();
+-                own = known.Document;
++                own = new Vector2(known.Document.x, known.Document.y);
+                 if (!new Rect(origin, size).Contains(own))
+                 {
+                     continue;

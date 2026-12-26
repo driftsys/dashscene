@@ -1,0 +1,31 @@
+UnlitOverlay P-solid DS_ONLY_SOLID
+UnlitOverlay P-solid-box DS_ONLY_SOLID DS_ONE_CLIP_BOX
+UnlitOverlay P-gradient DS_ONLY_GRADIENT
+UnlitOverlay P-gradient-box DS_ONLY_GRADIENT DS_ONE_CLIP_BOX
+UnlitOverlay P-stroke DS_ONLY_STROKE
+Text P-text
+Text P-text-box DS_ONE_CLIP_BOX
+UnlitOverlay RAMP-solid DS_ONLY_SOLID DS_P_RAMP
+UnlitOverlay RAMP-solid-box DS_ONLY_SOLID DS_P_RAMP DS_ONE_CLIP_BOX
+UnlitOverlay RAMP-gradient DS_ONLY_GRADIENT DS_P_RAMP
+UnlitOverlay RAMP-stroke DS_ONLY_STROKE DS_P_RAMP
+UnlitOverlay RADSEL-solid DS_ONLY_SOLID DS_P_RADSEL
+UnlitOverlay LAYOUT-solid DS_ONLY_SOLID DS_P_LAYOUT
+UnlitOverlay ALL-solid DS_ONLY_SOLID DS_P_ALL
+UnlitOverlay PORT-solid DS_ONLY_SOLID DS_P_PORT
+UnlitOverlay PORT-stroke DS_ONLY_STROKE DS_P_PORT
+UnlitOverlay PORT-gradient-box DS_ONLY_GRADIENT DS_P_PORT DS_ONE_CLIP_BOX
+UnlitOverlay K-solid DS_ONLY_SOLID DS_P_CONST
+Text TEXTK-text DS_P_TEXTONLY
+Text PORT-text DS_P_PORT
+Text RAMP-text DS_P_RAMP
+UnlitOverlay SQ-square DS_ONLY_SQUARE
+UnlitOverlay SG-linear DS_ONLY_LINEAR
+UnlitOverlay SG-radial-box DS_ONLY_RADIAL DS_ONE_CLIP_BOX
+UnlitOverlay SG-angular DS_ONLY_ANGULAR
+UnlitOverlay SG-diamond DS_ONLY_DIAMOND
+UnlitOverlay W-ring DS_ONLY_RING
+UnlitOverlay WQ-square DS_ONLY_SQUARE DS_P_RAMP
+UnlitOverlay WQ-linear DS_ONLY_LINEAR DS_P_RAMP
+UnlitOverlay WQ-ring DS_ONLY_RING DS_P_RAMP
+UnlitOverlay WQA-square DS_ONLY_SQUARE DS_P_ALL

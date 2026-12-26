@@ -69,7 +69,7 @@ namespace Driftsys.Dashscene
         /// The `UnlitOverlay.shader` program that draws solid fills and nothing
         /// else (story #1504).
         ///
-        /// **This and the two below exclude each other**: the shader declares
+        /// **This and the six below exclude each other**: the shader declares
         /// them as one group, and with none it compiles the program that draws
         /// every kind. They have an effect on the ordered path alone. No bit of
         /// the kind set names one, so `KeywordsFor` returns none.
@@ -77,8 +77,21 @@ namespace Driftsys.Dashscene
         /// enables it on the material of that program when it makes it.
         public const string OnlySolid = "DS_ONLY_SOLID";
 
-        /// The program that draws gradient fills and nothing else.
-        public const string OnlyGradient = "DS_ONLY_GRADIENT";
+        /// The program that draws solid fills whose four corner radii are 0, and
+        /// nothing else.
+        public const string OnlySquare = "DS_ONLY_SQUARE";
+
+        /// The program that draws linear gradient fills and nothing else.
+        public const string OnlyLinear = "DS_ONLY_LINEAR";
+
+        /// The program that draws radial gradient fills and nothing else.
+        public const string OnlyRadial = "DS_ONLY_RADIAL";
+
+        /// The program that draws angular gradient fills and nothing else.
+        public const string OnlyAngular = "DS_ONLY_ANGULAR";
+
+        /// The program that draws diamond gradient fills and nothing else.
+        public const string OnlyDiamond = "DS_ONLY_DIAMOND";
 
         /// The program that draws strokes and nothing else. It has the stroke
         /// arm whether or not `DS_HAS_STROKES` is set.
@@ -159,7 +172,7 @@ namespace Driftsys.Dashscene
         /// [`Clips`] belongs to the material's clip state, and [`Strokes`] is on
         /// the general program alone: a program for one kind has the arm of that
         /// kind whether or not the keyword is set, and `just unity-editor`
-        /// compiles none of the three with it.
+        /// compiles none of them with it.
         internal static uint DocumentBits(DrawPath path, OrderedProgram program)
         {
             if (path == DrawPath.Brg)
@@ -206,8 +219,16 @@ namespace Driftsys.Dashscene
                     return null;
                 case OrderedProgram.Solid:
                     return OnlySolid;
-                case OrderedProgram.Gradient:
-                    return OnlyGradient;
+                case OrderedProgram.Square:
+                    return OnlySquare;
+                case OrderedProgram.Linear:
+                    return OnlyLinear;
+                case OrderedProgram.Radial:
+                    return OnlyRadial;
+                case OrderedProgram.Angular:
+                    return OnlyAngular;
+                case OrderedProgram.Diamond:
+                    return OnlyDiamond;
                 case OrderedProgram.Stroke:
                     return OnlyStroke;
                 default:

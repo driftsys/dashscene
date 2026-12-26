@@ -8,22 +8,29 @@
 //
 // **Drawn on the ordered pass since story #1448**, through the
 // `DASHSCENE_PROCEDURAL` variant: one `DrawProcedural` per contiguous run of
-// one kind of paint and one clip state, in document order, with no sorting key —
+// one shader program and one clip state, in document order, with no sorting key —
 // `docs/design/unity-csharp-host.md`, "Two draw paths". The
 // `DOTS_INSTANCING_ON` variant is still built and is the BatchRendererGroup
 // path's.
 //
 // **On the ordered pass there is a program for each kind of paint, beside the
-// general one that draws them all** (story #1504). `DS_ONLY_SOLID`,
-// `DS_ONLY_GRADIENT` or `DS_ONLY_STROKE` selects the program that holds the code
-// of that kind and of no other. The clip keywords below give each of the four its
-// clip states. `BrgPainter` has eleven materials over this shader: three for each
-// kind, without clip code, with the code for one clip box and with the loop, and
-// two for the general program, without clip code and with the loop. A run draws
-// with the one for its kind and clip state. The general program draws a kind it
-// does not know, and every node but the glyphs of a frame that would need more
-// than `DrawRouting.MostOrderedRuns` runs. In such a frame neither the kind nor
-// the clip state ends a run.
+// general one that draws them all** (story #1504). `DS_ONLY_SOLID` or
+// `DS_ONLY_STROKE` selects the program that holds the code of that kind and of no
+// other. `DS_ONLY_SQUARE` selects a second one for solids, for those whose four
+// corner radii are 0. `DS_ONLY_LINEAR`, `DS_ONLY_RADIAL`, `DS_ONLY_ANGULAR` and
+// `DS_ONLY_DIAMOND` each select the program for one type of gradient. The clip
+// keywords below give each of the eight its clip states. `BrgPainter` has
+// twenty-three materials over this shader: three for each of these seven programs,
+// without clip code, with the code for one clip box and with the loop, and two for
+// the general program, without clip code and with the loop. A run draws with the one
+// for its kind, for its corners if it is of solids, for its type if it is of
+// gradients, and for its clip state. The general program draws a kind or a gradient
+// type that it does not know, and every node but the glyphs of a frame that
+// `DrawRouting.CutRuns` cuts by material key alone: one whose programs and clip
+// states add too many runs, or whose edge width is below
+// `DrawRouting.LeastEdgeWidth`. In such a frame neither the program nor the clip
+// state ends a run. Before that, `CutRuns` gives the square solids of a frame with
+// too many runs to `DS_ONLY_SOLID`.
 Shader "Dashscene/UnlitOverlay"
 {
     Properties
@@ -116,13 +123,14 @@ Shader "Dashscene/UnlitOverlay"
             // `DashsceneInstance.hlsl` lets it win over DOTS_INSTANCING_ON
             // when both are set, a combination compiled and never drawn.
             #pragma multi_compile_local _ DASHSCENE_PROCEDURAL
-            // Story #1504. One program per kind of paint, on ONE line because
-            // the names exclude each other. The empty choice is the general
-            // program. They have an effect with DASHSCENE_PROCEDURAL alone;
-            // without it each compiles to the same code as the empty choice.
-            // DS_HAS_STROKES changes nothing in these three programs, and
+            // Story #1504. One program for solids and a second one for those with
+            // square corners, one per type of gradient, and one for strokes, on
+            // ONE line because the names exclude each other. The empty choice is
+            // the general program. They have an effect with DASHSCENE_PROCEDURAL
+            // alone; without it each compiles to the same code as the empty
+            // choice. DS_HAS_STROKES changes nothing in these seven programs, and
             // `BrgPainter` never sets the two together.
-            #pragma multi_compile_local _ DS_ONLY_SOLID DS_ONLY_GRADIENT DS_ONLY_STROKE
+            #pragma multi_compile_local _ DS_ONLY_SOLID DS_ONLY_SQUARE DS_ONLY_LINEAR DS_ONLY_RADIAL DS_ONLY_ANGULAR DS_ONLY_DIAMOND DS_ONLY_STROKE
             #pragma vertex DsVertexStage
             #pragma fragment DsFragmentStage
 

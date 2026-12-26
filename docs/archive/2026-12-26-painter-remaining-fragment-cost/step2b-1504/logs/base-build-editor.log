@@ -1,0 +1,270 @@
+Start importing Packages/com.driftsys.dashscene/Runtime/Resources/Dashscene/LitOpaque.shader using Guid(d1fd015fc67bb48faad4334e1cda3aa2) (ShaderImporter) -> (artifact id: 'f6e12bebbd28394b4dcd8de50f744457') in 0.024458833 seconds
+Start importing Packages/com.driftsys.dashscene/Runtime/Resources/Dashscene/LitCutout.shader using Guid(32e7db75365f3475ab0ff2eced903dd8) (ShaderImporter) -> (artifact id: 'bc6db2b3aef43cb84082a754c7ca17cb') in 0.022346417 seconds
+Start importing Packages/com.driftsys.dashscene/Runtime/Resources/Dashscene/UnlitOverlay.shader using Guid(c3db15a6b2fbc49c1aa8f44b9012e028) (ShaderImporter) -> (artifact id: '2438d2b594e1e0891ffc9e1941060921') in 0.009552334 seconds
+Start importing Packages/com.driftsys.dashscene/Runtime/Resources/Dashscene/Text.shader using Guid(48036af3c67fe46bd855f06424e9b7b2) (ShaderImporter) -> (artifact id: '86ac77c133641b267ad76cee34149a23') in 0.012273125 seconds
+Compiling shader "Dashscene/LitCutout"
+  Pass DashsceneLitCutout (vp, vulkan) finished in 1.99 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 8 variants (11.53s CPU time), skipped 0 variants.
+Serialized binary data for shader Dashscene/LitCutout in 0.00s
+Shader warning in 'Dashscene/LitCutout': use of potentially uninitialized variable (DsShade) at Packages/com.driftsys.dashscene/Runtime/Shaders/DashsceneInstance.hlsl(1231) (on metal)
+Shader warning in 'Dashscene/LitCutout': use of potentially uninitialized variable (DsShade) at Packages/com.driftsys.dashscene/Runtime/Shaders/DashsceneInstance.hlsl(1231) (on vulkan)
+Shader warning in 'Dashscene/LitCutout': use of potentially uninitialized variable (colour) use of potentially uninitialized variable (shape) at Packages/com.driftsys.dashscene/Runtime/Shaders/DashsceneInstance.hlsl(1289) (on metal)
+Shader warning in 'Dashscene/LitCutout': use of potentially uninitialized variable (colour) use of potentially uninitialized variable (shape) at Packages/com.driftsys.dashscene/Runtime/Shaders/DashsceneInstance.hlsl(1289) (on vulkan)
+Compiling shader "Dashscene/Text"
+  Pass DashsceneText (vp, vulkan) finished in 0.52 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 12 variants (3.31s CPU time), skipped 0 variants.
+Serialized binary data for shader Dashscene/Text in 0.00s
+Shader warning in 'Dashscene/Text': use of potentially uninitialized variable (DsShade) at Packages/com.driftsys.dashscene/Runtime/Shaders/DashsceneInstance.hlsl(1189) (on metal)
+Shader warning in 'Dashscene/Text': use of potentially uninitialized variable (DsShade) at Packages/com.driftsys.dashscene/Runtime/Shaders/DashsceneInstance.hlsl(1189) (on vulkan)
+Shader warning in 'Dashscene/Text': use of potentially uninitialized variable (DsShade) at Packages/com.driftsys.dashscene/Runtime/Shaders/DashsceneInstance.hlsl(1231) (on metal)
+Shader warning in 'Dashscene/Text': use of potentially uninitialized variable (DsShade) at Packages/com.driftsys.dashscene/Runtime/Shaders/DashsceneInstance.hlsl(1231) (on vulkan)
+Shader warning in 'Dashscene/Text': use of potentially uninitialized variable (colour) use of potentially uninitialized variable (shape) at Packages/com.driftsys.dashscene/Runtime/Shaders/DashsceneInstance.hlsl(1289) (on metal)
+Shader warning in 'Dashscene/Text': use of potentially uninitialized variable (colour) use of potentially uninitialized variable (shape) at Packages/com.driftsys.dashscene/Runtime/Shaders/DashsceneInstance.hlsl(1289) (on vulkan)
+Compiling shader "Dashscene/Samples/SpriteBake"
+  Pass DashsceneSpriteBake (vp, vulkan) finished in 0.05 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 1 variants (0.05s CPU time), skipped 0 variants.
+  Pass DashsceneGradientBake (vp, vulkan) finished in 0.09 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 1 variants (0.09s CPU time), skipped 0 variants.
+Serialized binary data for shader Dashscene/Samples/SpriteBake in 0.00s
+Compiling shader "Dashscene/UnlitOverlay"
+  Pass DashsceneUnlitOverlay (vp, vulkan) finished in 3.08 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 96 variants (23.54s CPU time), skipped 0 variants.
+Serialized binary data for shader Dashscene/UnlitOverlay in 0.00s
+Shader warning in 'Dashscene/UnlitOverlay': use of potentially uninitialized variable (DsShade) at Packages/com.driftsys.dashscene/Runtime/Shaders/DashsceneInstance.hlsl(1231) (on metal)
+Shader warning in 'Dashscene/UnlitOverlay': use of potentially uninitialized variable (DsShade) at Packages/com.driftsys.dashscene/Runtime/Shaders/DashsceneInstance.hlsl(1231) (on vulkan)
+Shader warning in 'Dashscene/UnlitOverlay': use of potentially uninitialized variable (colour) use of potentially uninitialized variable (shape) at Packages/com.driftsys.dashscene/Runtime/Shaders/DashsceneInstance.hlsl(1289) (on metal)
+Shader warning in 'Dashscene/UnlitOverlay': use of potentially uninitialized variable (colour) use of potentially uninitialized variable (shape) at Packages/com.driftsys.dashscene/Runtime/Shaders/DashsceneInstance.hlsl(1289) (on vulkan)
+Compressed shader 'Dashscene/UnlitOverlay' on vulkan from 1.05MB to 0.21MB
+Compressed shader 'Dashscene/UnlitOverlay' in 0.01s
+Compiling shader "TextMeshPro/Sprite"
+  Pass Default (vp, vulkan) finished in 0.05 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 4 variants (0.15s CPU time), skipped 0 variants.
+Compiling shader "Dashscene/LitOpaque"
+  Pass DashsceneLitOpaque (vp, vulkan) finished in 0.56 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 8 variants (3.67s CPU time), skipped 0 variants.
+Serialized binary data for shader Dashscene/LitOpaque in 0.00s
+Shader warning in 'Dashscene/LitOpaque': use of potentially uninitialized variable (DsShade) at Packages/com.driftsys.dashscene/Runtime/Shaders/DashsceneInstance.hlsl(1231) (on metal)
+Shader warning in 'Dashscene/LitOpaque': use of potentially uninitialized variable (DsShade) at Packages/com.driftsys.dashscene/Runtime/Shaders/DashsceneInstance.hlsl(1231) (on vulkan)
+Shader warning in 'Dashscene/LitOpaque': use of potentially uninitialized variable (colour) at Packages/com.driftsys.dashscene/Runtime/Shaders/DashsceneInstance.hlsl(1289) (on metal)
+Shader warning in 'Dashscene/LitOpaque': use of potentially uninitialized variable (colour) at Packages/com.driftsys.dashscene/Runtime/Shaders/DashsceneInstance.hlsl(1289) (on vulkan)
+Compiling shader "TextMeshPro/Mobile/Distance Field"
+  Pass  (vp, vulkan) finished in 0.14 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 12 variants (0.81s CPU time), skipped 0 variants.
+Compiling shader "Hidden/Universal Render Pipeline/Sampling"
+  Pass BoxDownsample (vp, vulkan) finished in 0.05 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 1 variants (0.05s CPU time), skipped 0 variants.
+Compiling shader "Hidden/CoreSRP/CoreCopy"
+  Pass Copy (vp, vulkan) finished in 0.02 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 2 variants (0.03s CPU time), skipped 0 variants.
+  Pass CopyMS (vp, vulkan) finished in 0.02 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 2 variants (0.04s CPU time), skipped 0 variants.
+Compiling shader "Hidden/Universal Render Pipeline/ClusterDeferred"
+Compiling shader "Hidden/TerrainEngine/Details/UniversalPipeline/BillboardWavingDoublePass"
+  Pass ForwardLit (vp, vulkan) finished in 0.23 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 2 variants (0.43s CPU time), skipped 0 variants.
+  Pass DepthOnly (vp, vulkan) finished in 0.22 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 1 variants (0.14s CPU time), skipped 0 variants.
+  Pass DepthNormals (vp, vulkan) finished in 0.22 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 1 variants (0.08s CPU time), skipped 0 variants.
+Compiling shader "Hidden/Core/FallbackError"
+  Pass  (vp, vulkan) finished in 0.02 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 1 variants (0.02s CPU time), skipped 0 variants.
+Compiling shader "Hidden/Universal Render Pipeline/XR/XROcclusionMesh"
+Compiling shader "Hidden/Universal/HDRDebugView"
+  Pass  (vp, vulkan) finished in 0.06 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 1 variants (0.06s CPU time), skipped 0 variants.
+  Pass  (vp, vulkan) finished in 0.18 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 1 variants (0.18s CPU time), skipped 0 variants.
+Compiling shader "Hidden/Core/VrsVisualization"
+  Pass VrsVisualization (vp, vulkan) finished in 0.03 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 1 variants (0.03s CPU time), skipped 0 variants.
+Compiling shader "Hidden/Universal Render Pipeline/StencilDitherMaskSeed"
+  Pass StencilDitherMaskSeed (vp, vulkan) finished in 0.05 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 1 variants (0.05s CPU time), skipped 0 variants.
+Compiling shader "Hidden/Universal/CoreBlit"
+  Pass Nearest (vp, vulkan) finished in 0.07 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 1 variants (0.07s CPU time), skipped 0 variants.
+  Pass Bilinear (vp, vulkan) finished in 0.09 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 1 variants (0.09s CPU time), skipped 0 variants.
+  Pass NearestQuad (vp, vulkan) finished in 0.09 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 1 variants (0.08s CPU time), skipped 0 variants.
+  Pass BilinearQuad (vp, vulkan) finished in 0.10 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 1 variants (0.10s CPU time), skipped 0 variants.
+  Pass NearestQuadPadding (vp, vulkan) finished in 0.11 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 1 variants (0.11s CPU time), skipped 0 variants.
+  Pass BilinearQuadPadding (vp, vulkan) finished in 0.11 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 1 variants (0.11s CPU time), skipped 0 variants.
+  Pass NearestQuadPaddingRepeat (vp, vulkan) finished in 0.11 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 1 variants (0.10s CPU time), skipped 0 variants.
+  Pass BilinearQuadPaddingRepeat (vp, vulkan) finished in 0.13 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 1 variants (0.13s CPU time), skipped 0 variants.
+  Pass BilinearQuadPaddingOctahedral (vp, vulkan) finished in 0.16 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 1 variants (0.16s CPU time), skipped 0 variants.
+  Pass NearestQuadPaddingAlphaBlend (vp, vulkan) finished in 0.14 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 1 variants (0.12s CPU time), skipped 0 variants.
+  Pass BilinearQuadPaddingAlphaBlend (vp, vulkan) finished in 0.13 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 1 variants (0.05s CPU time), skipped 0 variants.
+  Pass NearestQuadPaddingAlphaBlendRepeat (vp, vulkan) finished in 0.13 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 1 variants (0.09s CPU time), skipped 0 variants.
+  Pass BilinearQuadPaddingAlphaBlendRepeat (vp, vulkan) finished in 0.12 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 1 variants (0.11s CPU time), skipped 0 variants.
+  Pass BilinearQuadPaddingAlphaBlendOctahedral (vp, vulkan) finished in 0.13 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 1 variants (0.13s CPU time), skipped 0 variants.
+  Pass CubeToOctahedral (vp, vulkan) finished in 0.09 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 1 variants (0.05s CPU time), skipped 0 variants.
+  Pass CubeToOctahedralLuminance (vp, vulkan) finished in 0.14 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 1 variants (0.14s CPU time), skipped 0 variants.
+  Pass CubeToOctahedralAlpha (vp, vulkan) finished in 0.14 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 1 variants (0.11s CPU time), skipped 0 variants.
+  Pass CubeToOctahedralRed (vp, vulkan) finished in 0.12 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 1 variants (0.11s CPU time), skipped 0 variants.
+  Pass BilinearQuadLuminance (vp, vulkan) finished in 0.12 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 1 variants (0.05s CPU time), skipped 0 variants.
+  Pass BilinearQuadAlpha (vp, vulkan) finished in 0.11 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 1 variants (0.11s CPU time), skipped 0 variants.
+  Pass BilinearQuadRed (vp, vulkan) finished in 0.11 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 1 variants (0.11s CPU time), skipped 0 variants.
+  Pass NearestCubeToOctahedralPadding (vp, vulkan) finished in 0.12 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 2 variants (0.20s CPU time), skipped 0 variants.
+  Pass BilinearCubeToOctahedralPadding (vp, vulkan) finished in 0.14 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 2 variants (0.25s CPU time), skipped 0 variants.
+  Pass BilinearDebugDraw (vp, vulkan) finished in 0.11 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 2 variants (0.20s CPU time), skipped 0 variants.
+  Pass NearestDebugDraw (vp, vulkan) finished in 0.11 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 2 variants (0.18s CPU time), skipped 0 variants.
+Compiling shader "Hidden/Universal/BlitHDROverlay"
+Compiling shader "Hidden/Universal Render Pipeline/CameraMotionVectors"
+  Pass Camera Motion Vectors (vp, vulkan) finished in 0.03 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 1 variants (0.03s CPU time), skipped 0 variants.
+Compiling shader "Hidden/Universal Render Pipeline/Debug/DebugReplacement"
+  Pass Vertex Attributes (vp, vulkan) finished in 0.17 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 2 variants (0.34s CPU time), skipped 0 variants.
+Compiling shader "Hidden/Universal/CoreBlitColorAndDepth"
+  Pass ColorOnly (vp, vulkan) finished in 0.03 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 4 variants (0.09s CPU time), skipped 0 variants.
+  Pass ColorAndDepth (vp, vulkan) finished in 0.04 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 4 variants (0.10s CPU time), skipped 0 variants.
+  Pass DepthOnly (vp, vulkan) finished in 0.03 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 4 variants (0.09s CPU time), skipped 0 variants.
+Compiling shader "Hidden/Universal Render Pipeline/XR/XRMirrorView"
+Compiling shader "Hidden/Universal Render Pipeline/CopyDepth"
+  Pass CopyDepth (vp, vulkan) finished in 0.11 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 8 variants (0.73s CPU time), skipped 0 variants.
+Compiling shader "Hidden/TerrainEngine/Details/UniversalPipeline/WavingDoublePass"
+  Pass ForwardLit (vp, vulkan) finished in 0.38 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 4 variants (1.40s CPU time), skipped 0 variants.
+  Pass DepthOnly (vp, vulkan) finished in 0.38 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 1 variants (0.24s CPU time), skipped 0 variants.
+  Pass DepthNormalsOnly (vp, vulkan) finished in 0.38 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 1 variants (0.09s CPU time), skipped 0 variants.
+Compiling shader "Hidden/Universal Render Pipeline/FallbackError"
+  Pass  (vp, vulkan) finished in 0.04 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 2 variants (0.06s CPU time), skipped 0 variants.
+Compiling shader "Hidden/Universal Render Pipeline/StencilDeferred"
+Compiling shader "Hidden/Universal Render Pipeline/DBufferClear"
+Compiling shader "Hidden/TerrainEngine/Details/UniversalPipeline/Vertexlit"
+  Pass TerrainDetailVertex (vp, vulkan) finished in 0.31 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 4 variants (1.09s CPU time), skipped 0 variants.
+  Pass TerrainDetailVertex - GBuffer (vp, vulkan) finished in 0.41 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 4 variants (0.98s CPU time), skipped 0 variants.
+  Pass DepthOnly (vp, vulkan) finished in 0.21 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 1 variants (0.06s CPU time), skipped 0 variants.
+  Pass DepthNormals (vp, vulkan) finished in 0.15 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 1 variants (0.15s CPU time), skipped 0 variants.
+Compiling shader "Hidden/Universal Render Pipeline/XR/XRMotionVector"
+    finished in 0.00 seconds. 1 of 1 variants left
+    1 variants, starting compilation...
+    finished in 0.08 seconds. Local cache hits 0, remote cache hits 0, compiled 1 variants
+    finished in 0.00 seconds. 24 of 24 variants left
+    24 variants, starting compilation...
+    finished in 0.13 seconds. Local cache hits 0, remote cache hits 0, compiled 24 variants
+Compiling shader "Skybox/Procedural"
+  Pass  (vp, vulkan) finished in 0.09 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 3 variants (0.22s CPU time), skipped 0 variants.
+Compiling shader "Legacy Shaders/VertexLit"
+  Pass  (vp, vulkan) finished in 0.06 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 3 variants (0.15s CPU time), skipped 0 variants.
+  Pass  (vp, vulkan) finished in 0.06 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 1 variants (0.02s CPU time), skipped 0 variants.
+  Pass ShadowCaster (vp, vulkan) finished in 0.06 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 2 variants (0.06s CPU time), skipped 0 variants.
+Compiling shader "Legacy Shaders/Diffuse"
+  Pass FORWARD (vp, vulkan) finished in 0.11 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 8 variants (0.64s CPU time), skipped 0 variants.
+  Pass FORWARD (vp, vulkan) finished in 0.08 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 5 variants (0.27s CPU time), skipped 0 variants.
+  Pass DEFERRED (vp, vulkan) finished in 0.08 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 4 variants (0.21s CPU time), skipped 0 variants.
+Compiling shader "Hidden/Internal-StencilWrite"
+  Pass  (vp, vulkan) finished in 0.01 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 1 variants (0.01s CPU time), skipped 0 variants.
+Compiling shader "Hidden/Internal-DepthNormalsTexture"
+  Pass  (vp, vulkan) finished in 0.04 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 1 variants (0.04s CPU time), skipped 0 variants.
+  Pass  (vp, vulkan) finished in 0.04 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 1 variants (0.03s CPU time), skipped 0 variants.
+  Pass  (vp, vulkan) finished in 0.06 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 1 variants (0.06s CPU time), skipped 0 variants.
+  Pass  (vp, vulkan) finished in 0.08 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 1 variants (0.08s CPU time), skipped 0 variants.
+  Pass  (vp, vulkan) finished in 0.08 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 1 variants (0.03s CPU time), skipped 0 variants.
+  Pass  (vp, vulkan) finished in 0.08 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 1 variants (0.04s CPU time), skipped 0 variants.
+  Pass  (vp, vulkan) finished in 0.08 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 1 variants (0.05s CPU time), skipped 0 variants.
+  Pass  (vp, vulkan) finished in 0.05 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 1 variants (0.02s CPU time), skipped 0 variants.
+  Pass  (vp, vulkan) finished in 0.05 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 1 variants (0.05s CPU time), skipped 0 variants.
+  Pass  (vp, vulkan) finished in 0.05 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 1 variants (0.05s CPU time), skipped 0 variants.
+Compiling shader "Hidden/Internal-ScreenSpaceShadows"
+  Pass  (vp, vulkan) finished in 0.09 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 4 variants (0.27s CPU time), skipped 0 variants.
+  Pass  (vp, vulkan) finished in 0.14 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 4 variants (0.36s CPU time), skipped 0 variants.
+  Pass  (vp, vulkan) finished in 0.16 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 4 variants (0.45s CPU time), skipped 0 variants.
+  Pass  (vp, vulkan) finished in 0.14 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 4 variants (0.36s CPU time), skipped 0 variants.
+Compiling shader "Hidden/Internal-CombineDepthNormals"
+  Pass  (vp, vulkan) finished in 0.02 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 1 variants (0.02s CPU time), skipped 0 variants.
+Compiling shader "Hidden/BlitCopy"
+  Pass  (vp, vulkan) finished in 0.02 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 1 variants (0.02s CPU time), skipped 0 variants.
+Compiling shader "Hidden/BlitCopyDepth"
+  Pass  (vp, vulkan) finished in 0.02 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 1 variants (0.02s CPU time), skipped 0 variants.
+Compiling shader "Hidden/ConvertTexture"
+  Pass  (vp, vulkan) finished in 0.02 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 1 variants (0.02s CPU time), skipped 0 variants.
+Compiling shader "Hidden/Internal-DeferredShading"
+  Pass  (vp, vulkan) finished in 0.31 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 26 variants (2.06s CPU time), skipped 0 variants.
+  Pass  (vp, vulkan) finished in 0.09 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 1 variants (0.03s CPU time), skipped 0 variants.
+Compiling shader "Hidden/Internal-DeferredReflections"
+  Pass  (vp, vulkan) finished in 0.05 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 1 variants (0.05s CPU time), skipped 0 variants.
+  Pass  (vp, vulkan) finished in 0.05 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 2 variants (0.04s CPU time), skipped 0 variants.
+Compiling shader "Hidden/Internal-MotionVectors"
+  Pass  (vp, vulkan) finished in 0.04 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 1 variants (0.04s CPU time), skipped 0 variants.
+  Pass  (vp, vulkan) finished in 0.04 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 1 variants (0.02s CPU time), skipped 0 variants.
+  Pass  (vp, vulkan) finished in 0.04 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 1 variants (0.03s CPU time), skipped 0 variants.
+Compiling shader "Hidden/Internal-Flare"
+  Pass  (vp, vulkan) finished in 0.02 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 1 variants (0.02s CPU time), skipped 0 variants.
+Compiling shader "Hidden/Internal-Halo"
+  Pass  (vp, vulkan) finished in 0.02 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 1 variants (0.02s CPU time), skipped 0 variants.
+Compiling shader "Hidden/BlitCopyWithDepth"
+  Pass  (vp, vulkan) finished in 0.02 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 1 variants (0.02s CPU time), skipped 0 variants.
+Compiling shader "Hidden/BlitToDepth"
+  Pass  (vp, vulkan) finished in 0.01 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 1 variants (0.01s CPU time), skipped 0 variants.
+Compiling shader "Hidden/BlitToDepth_MSAA"
+  Pass  (vp, vulkan) finished in 0.02 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 1 variants (0.02s CPU time), skipped 0 variants.
+Compiling shader "Hidden/BlitCopyHDRTonemap"
+  Pass  (vp, vulkan) finished in 0.03 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 1 variants (0.03s CPU time), skipped 0 variants.
+Compiling shader "Hidden/Internal-DebugPattern"
+  Pass Target Color and DepthStencil (vp, vulkan) finished in 0.03 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 1 variants (0.03s CPU time), skipped 0 variants.
+  Pass Target only Color (vp, vulkan) finished in 0.03 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 1 variants (0.01s CPU time), skipped 0 variants.
+  Pass Target only DepthStencil (vp, vulkan) finished in 0.03 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 1 variants (0.03s CPU time), skipped 0 variants.
+Compiling shader "Hidden/Internal-GUITextureClip"
+  Pass  (vp, vulkan) finished in 0.02 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 1 variants (0.02s CPU time), skipped 0 variants.
+  Pass  (vp, vulkan) finished in 0.02 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 1 variants (0.02s CPU time), skipped 0 variants.
+Compiling shader "Hidden/Internal-GUITextureClipText"
+  Pass  (vp, vulkan) finished in 0.02 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 1 variants (0.02s CPU time), skipped 0 variants.
+  Pass  (vp, vulkan) finished in 0.02 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 1 variants (0.02s CPU time), skipped 0 variants.
+Compiling shader "Hidden/Internal-GUITexture"
+  Pass  (vp, vulkan) finished in 0.02 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 1 variants (0.02s CPU time), skipped 0 variants.
+  Pass  (vp, vulkan) finished in 0.02 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 1 variants (0.02s CPU time), skipped 0 variants.
+Compiling shader "Hidden/Internal-GUITextureBlit"
+  Pass  (vp, vulkan) finished in 0.02 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 1 variants (0.02s CPU time), skipped 0 variants.
+  Pass  (vp, vulkan) finished in 0.02 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 1 variants (0.02s CPU time), skipped 0 variants.
+Compiling shader "Hidden/Internal-GUIRoundedRect"
+  Pass  (vp, vulkan) finished in 0.05 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 1 variants (0.05s CPU time), skipped 0 variants.
+  Pass  (vp, vulkan) finished in 0.05 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 1 variants (0.04s CPU time), skipped 0 variants.
+Compiling shader "Hidden/Internal-GUIRoundedRectWithColorPerBorder"
+  Pass  (vp, vulkan) finished in 0.08 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 1 variants (0.08s CPU time), skipped 0 variants.
+  Pass  (vp, vulkan) finished in 0.08 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 1 variants (0.04s CPU time), skipped 0 variants.
+Compiling shader "Hidden/Internal-UIRDefault"
+  Pass  (vp, vulkan) finished in 2.12 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 40 variants (16.28s CPU time), skipped 0 variants.
+Compiling shader "Hidden/Internal-UIRAtlasBlitCopy"
+  Pass  (vp, vulkan) finished in 0.02 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 1 variants (0.02s CPU time), skipped 0 variants.
+Compiling shader "Sprites/Default"
+  Pass  (vp, vulkan) finished in 0.02 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 4 variants (0.08s CPU time), skipped 0 variants.
+Compiling shader "Sprites/Mask"
+  Pass  (vp, vulkan) finished in 0.06 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 4 variants (0.13s CPU time), skipped 0 variants.
+Compiling shader "UI/Default"
+  Pass Default (vp, vulkan) finished in 0.07 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 4 variants (0.17s CPU time), skipped 0 variants.
+Compiling shader "UI/DefaultETC1"
+  Pass Default (vp, vulkan) finished in 0.03 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 4 variants (0.11s CPU time), skipped 0 variants.
+Compiling shader "Hidden/CubeBlur"
+  Pass  (vp, vulkan) finished in 0.05 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 1 variants (0.05s CPU time), skipped 0 variants.
+  Pass  (vp, vulkan) finished in 0.05 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 1 variants (0.03s CPU time), skipped 0 variants.
+Compiling shader "Hidden/CubeCopy"
+  Pass  (vp, vulkan) finished in 0.02 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 1 variants (0.02s CPU time), skipped 0 variants.
+  Pass  (vp, vulkan) finished in 0.02 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 1 variants (0.02s CPU time), skipped 0 variants.
+Compiling shader "Hidden/CubeBlend"
+  Pass  (vp, vulkan) finished in 0.02 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 1 variants (0.02s CPU time), skipped 0 variants.
+  Pass  (vp, vulkan) finished in 0.02 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 1 variants (0.02s CPU time), skipped 0 variants.
+Compiling shader "Hidden/VR/BlitTexArraySlice"
+  Pass  (vp, vulkan) finished in 0.01 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 1 variants (0.01s CPU time), skipped 0 variants.
+Compiling shader "Hidden/Internal-ODSWorldTexture"
+  Pass  (vp, vulkan) finished in 0.08 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 1 variants (0.08s CPU time), skipped 0 variants.
+  Pass  (vp, vulkan) finished in 0.08 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 1 variants (0.05s CPU time), skipped 0 variants.
+  Pass  (vp, vulkan) finished in 0.08 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 1 variants (0.05s CPU time), skipped 0 variants.
+  Pass  (vp, vulkan) finished in 0.08 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 1 variants (0.07s CPU time), skipped 0 variants.
+  Pass  (vp, vulkan) finished in 0.08 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 1 variants (0.02s CPU time), skipped 0 variants.
+  Pass  (vp, vulkan) finished in 0.08 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 1 variants (0.03s CPU time), skipped 0 variants.
+  Pass  (vp, vulkan) finished in 0.08 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 1 variants (0.03s CPU time), skipped 0 variants.
+  Pass  (vp, vulkan) finished in 0.06 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 1 variants (0.02s CPU time), skipped 0 variants.
+  Pass  (vp, vulkan) finished in 0.05 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 1 variants (0.04s CPU time), skipped 0 variants.
+  Pass  (vp, vulkan) finished in 0.05 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 1 variants (0.04s CPU time), skipped 0 variants.
+Compiling shader "Hidden/Internal-CubemapToEquirect"
+  Pass  (vp, vulkan) finished in 0.02 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 1 variants (0.02s CPU time), skipped 0 variants.
+Compiling shader "Hidden/VR/BlitFromTex2DToTexArraySlice"
+  Pass  (vp, vulkan) finished in 0.02 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 1 variants (0.02s CPU time), skipped 0 variants.
+Compiling shader "Hidden/VideoComposite"
+  Pass Default (vp, vulkan) finished in 0.02 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 1 variants (0.02s CPU time), skipped 0 variants.
+Compiling shader "Hidden/VideoDecode"
+  Pass YCbCr_To_RGB1 (vp, vulkan) finished in 0.07 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 2 variants (0.10s CPU time), skipped 0 variants.
+  Pass YCbCrA_To_RGBAFull (vp, vulkan) finished in 0.07 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 2 variants (0.09s CPU time), skipped 0 variants.
+  Pass YCbCrA_To_RGBA (vp, vulkan) finished in 0.07 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 2 variants (0.05s CPU time), skipped 0 variants.
+  Pass Flip_RGBA_To_RGBA (vp, vulkan) finished in 0.07 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 2 variants (0.05s CPU time), skipped 0 variants.
+  Pass Flip_RGBASplit_To_RGBA (vp, vulkan) finished in 0.05 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 2 variants (0.04s CPU time), skipped 0 variants.
+  Pass Flip_NV12_To_RGB1 (vp, vulkan) finished in 0.04 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 2 variants (0.07s CPU time), skipped 0 variants.
+  Pass Flip_NV12_To_RGBA (vp, vulkan) finished in 0.03 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 2 variants (0.05s CPU time), skipped 0 variants.
+  Pass Flip_P010_To_RGB1 (vp, vulkan) finished in 0.03 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 1 variants (0.02s CPU time), skipped 0 variants.
+Compiling shader "Hidden/VideoDecodeAndroid"
+Compiling shader "Hidden/TextCore/Distance Field SSD"
+  Pass  (vp, vulkan) finished in 0.03 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 1 variants (0.03s CPU time), skipped 0 variants.
+Compiling shader "Hidden/Physics2D/SDF_CircleGeometry"
+  Pass  (vp, vulkan) finished in 0.04 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 1 variants (0.04s CPU time), skipped 0 variants.
+Compiling shader "Hidden/Physics2D/SDF_CapsuleGeometry"
+  Pass  (vp, vulkan) finished in 0.04 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 1 variants (0.04s CPU time), skipped 0 variants.
+Compiling shader "Hidden/Physics2D/SDF_PolygonGeometry"
+  Pass  (vp, vulkan) finished in 0.12 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 1 variants (0.12s CPU time), skipped 0 variants.
+Compiling shader "Hidden/Physics2D/SDF_Line"
+  Pass  (vp, vulkan) finished in 0.04 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 1 variants (0.04s CPU time), skipped 0 variants.
+Compiling shader "Hidden/Physics2D/SDF_Point"
+  Pass  (vp, vulkan) finished in 0.03 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 1 variants (0.03s CPU time), skipped 0 variants.
+ 222.5 kb	 0.0% Packages/com.driftsys.dashscene/Runtime/Resources/Dashscene/UnlitOverlay.shader
+ 46.8 kb	 0.0% Packages/com.driftsys.dashscene/Runtime/Resources/Dashscene/Text.shader
+ 40.8 kb	 0.0% Packages/com.driftsys.dashscene/Runtime/Resources/Dashscene/LitCutout.shader
+ 24.2 kb	 0.0% Packages/com.driftsys.dashscene/Runtime/Resources/Dashscene/LitOpaque.shader
+Build Finished, Result: Success.
+[demo-build] build Succeeded, 0 error(s)

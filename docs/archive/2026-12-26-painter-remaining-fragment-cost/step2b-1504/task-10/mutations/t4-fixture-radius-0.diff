@@ -1,0 +1,20 @@
+diff --git a/unity/render-gate/clip.json b/unity/render-gate/clip.json
+index 058522d6..83ddfe96 100644
+--- a/unity/render-gate/clip.json
++++ b/unity/render-gate/clip.json
+@@ -434,7 +434,7 @@
+                   "horizontal": "LEFT"
+                 },
+                 "children": [],
+-                "cornerRadius": 40
++                "cornerRadius": 0
+               },
+               {
+                 "id": "1:15",
+@@ -831,4 +831,4 @@
+       }
+     ]
+   }
+-}
++}
+\ No newline at end of file

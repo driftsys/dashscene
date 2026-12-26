@@ -1,0 +1,13 @@
+diff --git a/unity/com.driftsys.dashscene/Runtime/DrawRouting.cs b/unity/com.driftsys.dashscene/Runtime/DrawRouting.cs
+index 9b859d49..35bca513 100644
+--- a/unity/com.driftsys.dashscene/Runtime/DrawRouting.cs
++++ b/unity/com.driftsys.dashscene/Runtime/DrawRouting.cs
+@@ -371,7 +371,7 @@ namespace Driftsys.Dashscene
+         /// with 24.
+         internal static int VerticesOf(OrderedProgram program)
+         {
+-            return program == OrderedProgram.Stroke ? 24 : 6;
++            return program == OrderedProgram.Stroke ? 6 : 6;
+         }
+ 
+         /// The program that draws gradient row `row`, by the type in the third float

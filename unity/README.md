@@ -70,10 +70,10 @@ repository builds and records.
                               compares them against a committed table — the one
                               below runs shader code too, and reads PIXELS.
                               Needs an editor, so it runs on no CI runner
-    render-gate/              two scripts and the fixtures `order.dsb` and
-                              `clip.dsb` (each compiled from the `.json` beside
-                              it) `just unity-render` copies into
-                              another throwaway project: it builds a PLAYER,
+    render-gate/              two scripts and the fixtures `order.dsb`,
+                              `clip.dsb` and `stroke.dsb` (each compiled from
+                              the `.json` beside it) `just unity-render` copies
+                              into another throwaway project: it builds a PLAYER,
                               runs it, draws a document into a RenderTexture
                               and reads that back. The only CHECK here that
                               draws — `demo/` below draws too, and asserts
@@ -117,7 +117,7 @@ repository builds and records.
                               so it runs on no CI runner
     demo-producer/            the native producer that player draws the
                               showcase scenes through: `dashscene-ffi` linked
-                              as an rlib plus seven `ds_demo_*` entry points, so
+                              as an rlib plus nine `ds_demo_*` entry points, so
                               it carries ONE runtime table and a handle minted
                               by `ds_runtime_new` resolves in `ds_demo_build`.
                               A separate crate and not a feature of the shipped

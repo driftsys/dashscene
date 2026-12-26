@@ -1688,6 +1688,7 @@ unity-ffi:
 
     DASHSCENE_FFI_LIB="${lib}" DASHSCENE_FFI_FIXTURE="${fixture}" \
       DASHSCENE_FFI_TEXT_FIXTURE="${text_fixture}" DASHSCENE_FFI_CORPUS=corpus \
+      DASHSCENE_FFI_GRADIENT_FIXTURE=unity/ffi-check/gradients.dsb \
       DASHSCENE_FFI_STUB="${older}" \
       DASHSCENE_FFI_STUB_SKEW="${older_skew}" \
       DASHSCENE_FFI_STUB_SILENT="${older_silent}" \
@@ -1724,6 +1725,7 @@ unity-ffi:
 
     DASHSCENE_FFI_LIB="${demo_lib}" DASHSCENE_FFI_FIXTURE="${fixture}" \
       DASHSCENE_FFI_TEXT_FIXTURE="${text_fixture}" DASHSCENE_FFI_CORPUS=corpus \
+      DASHSCENE_FFI_GRADIENT_FIXTURE=unity/ffi-check/gradients.dsb \
       DASHSCENE_FFI_STUB="${older}" \
       DASHSCENE_FFI_STUB_SKEW="${older_skew}" \
       DASHSCENE_FFI_STUB_SILENT="${older_silent}" \
@@ -1911,15 +1913,19 @@ unity-render unity_version="6000.3.23f1" timeout="180":
     #
     # `unity/render-gate/clip.dsb` is the clip phase's fixture (story #1504), from
     # `clip.json` in the same way, and it is drawn through the same cascade.
+    # `unity/render-gate/stroke.dsb`, from `stroke.json`, is the stroke phase's. It
+    # has no text.
     order="${root}/unity/render-gate/order.dsb"
     clip="${root}/unity/render-gate/clip.dsb"
+    stroke="${root}/unity/render-gate/stroke.dsb"
     fonts="${root}/corpus/fonts/inter"
     atlases="${root}/corpus/atlas"
-    for input in "${order}" "${clip}" "${fonts}/Inter-Regular.otf" "${fonts}/Inter-Bold.otf" \
+    for input in "${order}" "${clip}" "${stroke}" \
+      "${fonts}/Inter-Regular.otf" "${fonts}/Inter-Bold.otf" \
       "${atlases}/inter-ascii/atlas.png" "${atlases}/inter-ascii/atlas.metrics" \
       "${atlases}/inter-ascii-bold/atlas.png" "${atlases}/inter-ascii-bold/atlas.metrics"; do
       if [ ! -f "${input}" ]; then
-        echo "unity-render: ${input} is missing; the order and clip fixtures cannot be drawn" >&2
+        echo "unity-render: ${input} is missing; the order, clip and stroke fixtures cannot be drawn" >&2
         exit 1
       fi
     done
@@ -1927,6 +1933,7 @@ unity-render unity_version="6000.3.23f1" timeout="180":
       "${project}/Assets/StreamingAssets/cascade/bold"
     cp "${order}" "${project}/Assets/StreamingAssets/order.dsb"
     cp "${clip}" "${project}/Assets/StreamingAssets/clip.dsb"
+    cp "${stroke}" "${project}/Assets/StreamingAssets/stroke.dsb"
     cp "${fonts}/Inter-Regular.otf" "${project}/Assets/StreamingAssets/cascade/Inter-Regular.otf"
     cp "${fonts}/Inter-Bold.otf" "${project}/Assets/StreamingAssets/cascade/Inter-Bold.otf"
     cp "${atlases}/inter-ascii/atlas.png" "${project}/Assets/StreamingAssets/cascade/regular/atlas.png"
@@ -2289,7 +2296,7 @@ unity-conformance table="conformance/layer2-probes.json" unity_version="6000.3.2
 #   2. BOTH corrupted values named, which pins the index arithmetic that maps a
 #      flat value back to a probe and a component. A one-component corruption
 #      alone cannot: `at / 1` equals `at`, so a broken mapping is invisible;
-#   3. **exactly two of 2750 values differing.** Without this, any mutation that
+#   3. **exactly two of 2818 values differing.** Without this, any mutation that
 #      makes the gate reject EVERYTHING passes the control — setting the
 #      tolerance to zero, say — because the corrupted probes are then among the
 #      failures too. **It is a tight assertion on purpose and it can go red for
@@ -2394,8 +2401,8 @@ unity-conformance-negative unity_version="6000.3.23f1":
     # Exactly the two, and nothing else. A gate that rejects everything names
     # them too, so without this the control passes over one with no teeth at
     # all — a zeroed tolerance, a broken readback, a wrong kernel everywhere.
-    if ! grep -q "^\\[unity-conformance\\] 2 of 2750 value(s) differ" "${log}"; then
-      echo "negative: unity-conformance did not report exactly 2 of 2750 values as" >&2
+    if ! grep -q "^\\[unity-conformance\\] 2 of 2818 value(s) differ" "${log}"; then
+      echo "negative: unity-conformance did not report exactly 2 of 2818 values as" >&2
       echo "negative: differing. It named the corrupted probes, but it is failing on" >&2
       echo "negative: more than them. Full log: ${log}" >&2
       grep -m 1 "value(s) differ" "${log}" >&2 || true

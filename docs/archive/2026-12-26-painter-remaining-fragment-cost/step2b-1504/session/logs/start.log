@@ -1,0 +1,97 @@
+18:48:06 install Success; installed hash 2bc03db9234913b12117866c4c4b725387cf34a93a14bc7776b42f0bae20146d; battery 20.0 C, thermal 0, cores 0-7, governor schedutil
+18:48:15 pm clear: Success
+18:48:15 first first-painter-1 start: -renderer painter -pulse 0.5 -entries surfaces,typography,layout,S1,RR1,G1,A6,K400,rows33,thin,thick,stroke; hash ok; battery 20.0 C, thermal 0, cores 0-7, governor schedutil
+18:49:13 first first-painter-1 end: hash ok; battery 20.0 C, thermal 0, cores 0-7, governor schedutil
+18:49:21 second first-painter-1-again start: -renderer painter -pulse 0.5 -entries surfaces,typography,layout,S1,RR1,G1,A6,K400,rows33,thin,thick,stroke; hash ok; battery 20.0 C, thermal 0, cores 0-7, governor schedutil
+18:50:18 second first-painter-1-again end: hash ok; battery 20.2 C, thermal 0, cores 0-7, governor schedutil
+18:50:26 pm clear: Success
+18:50:26 first first-canvas-1 start: -renderer canvas -pulse 0.5 -entries surfaces,typography,layout,S1,RR1,G1,A6,K400,rows33,thin,thick,stroke; hash ok; battery 20.2 C, thermal 0, cores 0-7, governor schedutil
+18:51:22 first first-canvas-1 end: hash ok; battery 20.3 C, thermal 0, cores 0-7, governor schedutil
+18:51:30 second first-canvas-1-again start: -renderer canvas -pulse 0.5 -entries surfaces,typography,layout,S1,RR1,G1,A6,K400,rows33,thin,thick,stroke; hash ok; battery 20.3 C, thermal 0, cores 0-7, governor schedutil
+18:52:26 second first-canvas-1-again end: hash ok; battery 20.4 C, thermal 0, cores 0-7, governor schedutil
+18:52:34 pm clear: Success
+18:52:35 first first-none-1 start: -renderer none -pulse 0.5 -entries surfaces,typography,layout,S1,RR1,G1,A6,K400,rows33,thin,thick,stroke; hash ok; battery 20.4 C, thermal 0, cores 0-7, governor schedutil
+18:53:32 first first-none-1 end: hash ok; battery 20.6 C, thermal 0, cores 0-7, governor schedutil
+18:53:40 pm clear: Success
+18:53:40 first first-canvas-2 start: -renderer canvas -pulse 0.5 -entries surfaces,typography,layout,S1,RR1,G1,A6,K400,rows33,thin,thick,stroke; hash ok; battery 20.6 C, thermal 0, cores 0-7, governor schedutil
+18:54:37 first first-canvas-2 end: hash ok; battery 20.6 C, thermal 0, cores 0-7, governor schedutil
+18:54:45 pm clear: Success
+18:54:45 first first-painter-2 start: -renderer painter -pulse 0.5 -entries surfaces,typography,layout,S1,RR1,G1,A6,K400,rows33,thin,thick,stroke; hash ok; battery 20.6 C, thermal 0, cores 0-7, governor schedutil
+18:55:42 first first-painter-2 end: hash ok; battery 20.8 C, thermal 0, cores 0-7, governor schedutil
+18:55:50 refuse refuse-cut start: -renderer painter -pulse 0 -gate-cut Foo -entries surfaces,typography,layout; hash ok; battery 20.8 C, thermal 0, cores 0-7, governor schedutil
+18:55:59 refuse refuse-cut: [dashscene] -gate-cut takes one of None, General, GeneralWithoutClips, LoopForOneBox, FullQuadStrokes, and got 'Foo'.; 0 drew line(s)
+18:55:59 refuse refuse-cut end: hash ok; battery 20.9 C, thermal 0, cores 0-7, governor schedutil
+18:56:07 refuse refuse-entries start: -renderer painter -pulse 0 -entries surfaces,foo; hash ok; battery 20.9 C, thermal 0, cores 0-7, governor schedutil
+18:56:15 refuse refuse-entries: [dashscene] -entries takes the last words of different labels, and got 'foo'.; 0 drew line(s)
+18:56:16 refuse refuse-entries end: hash ok; battery 20.9 C, thermal 0, cores 0-7, governor schedutil
+18:56:24 shots product start: -renderer painter -pulse 0 -entries surfaces,typography,layout,S1,RR1,G1,A6,K400,rows33,thin,thick,stroke; hash ok; battery 20.9 C, thermal 0, cores 0-7, governor schedutil
+18:56:37 shot product scene surfaces: renderer painter, draw every frame no, pulse 0; cut None, draws 19, materials 10, edge 1: Angular/None[DASHSCENE_PROCEDURAL+DS_ONLY_ANGULAR] runs 1 instances 1 vertices 6, Angular/OneBox[DASHSCENE_PROCEDURAL+DS_ONE_CLIP_BOX+DS_ONLY_ANGULAR] runs 1 instances 1 vertices 6, Diamond/None[DASHSCENE_PROCEDURAL+DS_ONLY_DIAMOND] runs 1 instances 1 vertices 6, Linear/None[DASHSCENE_PROCEDURAL+DS_ONLY_LINEA
+18:56:47 shot product scene typography: renderer painter, draw every frame no, pulse 0; cut None, draws 12, materials 6, edge 1: Solid/None[DASHSCENE_PROCEDURAL+DS_ONLY_SOLID] runs 4 instances 8 vertices 48, Square/None[DASHSCENE_PROCEDURAL+DS_ONLY_SQUARE] runs 1 instances 10 vertices 60, Text/None[DASHSCENE_PROCEDURAL] runs 6 instances 374 vertices 2244, Text/OneBox[DASHSCENE_PROCEDURAL+DS_ONE_CLIP_BOX] runs 1 instances 1 vertices 6
+18:56:57 shot product scene layout: renderer painter, draw every frame no, pulse 0; cut None, draws 4, materials 3, edge 1: Solid/None[DASHSCENE_PROCEDURAL+DS_ONLY_SOLID] runs 2 instances 75 vertices 450, Square/None[DASHSCENE_PROCEDURAL+DS_ONLY_SQUARE] runs 1 instances 15 vertices 90, Stroke/None[DASHSCENE_PROCEDURAL+DS_ONLY_STROKE] runs 1 instances 1 vertices 24
+18:57:06 shot product diag S1: renderer painter, draw every frame no, pulse 0; cut None, draws 1, materials 1, edge 1: Square/None[DASHSCENE_PROCEDURAL+DS_ONLY_SQUARE] runs 1 instances 1 vertices 6
+18:57:16 shot product diag RR1: renderer painter, draw every frame no, pulse 0; cut None, draws 1, materials 1, edge 1: Solid/None[DASHSCENE_PROCEDURAL+DS_ONLY_SOLID] runs 1 instances 1 vertices 6
+18:57:26 shot product diag G1: renderer painter, draw every frame no, pulse 0; cut None, draws 1, materials 1, edge 1: Linear/None[DASHSCENE_PROCEDURAL+DS_ONLY_LINEAR] runs 1 instances 1 vertices 6
+18:57:36 shot product diag A6: renderer painter, draw every frame no, pulse 0; cut None, draws 1, materials 1, edge 1: Square/None[DASHSCENE_PROCEDURAL+DS_ONLY_SQUARE] runs 1 instances 6 vertices 36
+18:57:45 shot product diag K400: renderer painter, draw every frame no, pulse 0; cut None, draws 1, materials 1, edge 1: General/None[DASHSCENE_PROCEDURAL+DS_HAS_STROKES] runs 1 instances 400 vertices 2400
+18:57:55 shot product diag rows33: renderer painter, draw every frame no, pulse 0; cut None, draws 66, materials 2, edge 1: Square/None[DASHSCENE_PROCEDURAL+DS_ONLY_SQUARE] runs 33 instances 33 vertices 198, Text/None[DASHSCENE_PROCEDURAL] runs 33 instances 726 vertices 4356
+18:58:05 shot product diag thin: renderer painter, draw every frame no, pulse 0; cut None, draws 1, materials 1, edge 1: Stroke/None[DASHSCENE_PROCEDURAL+DS_ONLY_STROKE] runs 1 instances 16 vertices 384
+18:58:15 shot product diag thick: renderer painter, draw every frame no, pulse 0; cut None, draws 1, materials 1, edge 1: Stroke/None[DASHSCENE_PROCEDURAL+DS_ONLY_STROKE] runs 1 instances 16 vertices 384
+18:58:25 shot product diag stroke: renderer painter, draw every frame no, pulse 0; cut None, draws 6, materials 4, edge 1: Square/None[DASHSCENE_PROCEDURAL+DS_ONLY_SQUARE] runs 2 instances 7 vertices 42, Stroke/Loop[DASHSCENE_PROCEDURAL+DS_HAS_CLIPS+DS_ONLY_STROKE] runs 1 instances 1 vertices 24, Stroke/None[DASHSCENE_PROCEDURAL+DS_ONLY_STROKE] runs 2 instances 138 vertices 3312, Stroke/OneBox[DASHSCENE_PROCEDURAL+DS_ONE_CLIP_BOX+D
+18:58:25 shots product end: hash ok; battery 21.0 C, thermal 0, cores 0-7, governor schedutil
+18:58:33 shots loop start: -renderer painter -pulse 0 -gate-cut LoopForOneBox -entries surfaces,typography,layout,S1,RR1,G1,A6,K400,rows33,thin,thick,stroke; hash ok; battery 21.0 C, thermal 0, cores 0-7, governor schedutil
+18:58:46 shot loop scene surfaces: renderer painter, draw every frame no, pulse 0; cut LoopForOneBox, draws 19, materials 10, edge 1: Angular/Loop[DASHSCENE_PROCEDURAL+DS_HAS_CLIPS+DS_ONLY_ANGULAR] runs 1 instances 1 vertices 6, Angular/None[DASHSCENE_PROCEDURAL+DS_ONLY_ANGULAR] runs 1 instances 1 vertices 6, Diamond/None[DASHSCENE_PROCEDURAL+DS_ONLY_DIAMOND] runs 1 instances 1 vertices 6, Linear/None[DASHSCENE_PROCEDURAL+DS_ONLY_L
+18:58:56 shot loop scene typography: renderer painter, draw every frame no, pulse 0; cut LoopForOneBox, draws 12, materials 6, edge 1: Solid/None[DASHSCENE_PROCEDURAL+DS_ONLY_SOLID] runs 4 instances 8 vertices 48, Square/None[DASHSCENE_PROCEDURAL+DS_ONLY_SQUARE] runs 1 instances 10 vertices 60, Text/Loop[DASHSCENE_PROCEDURAL+DS_HAS_CLIPS] runs 1 instances 1 vertices 6, Text/None[DASHSCENE_PROCEDURAL] runs 6 instances 374 vertices 224
+18:59:05 shot loop scene layout: renderer painter, draw every frame no, pulse 0; cut LoopForOneBox, draws 4, materials 3, edge 1: Solid/None[DASHSCENE_PROCEDURAL+DS_ONLY_SOLID] runs 2 instances 75 vertices 450, Square/None[DASHSCENE_PROCEDURAL+DS_ONLY_SQUARE] runs 1 instances 15 vertices 90, Stroke/None[DASHSCENE_PROCEDURAL+DS_ONLY_STROKE] runs 1 instances 1 vertices 24
+18:59:15 shot loop diag S1: renderer painter, draw every frame no, pulse 0; cut LoopForOneBox, draws 1, materials 1, edge 1: Square/None[DASHSCENE_PROCEDURAL+DS_ONLY_SQUARE] runs 1 instances 1 vertices 6
+18:59:25 shot loop diag RR1: renderer painter, draw every frame no, pulse 0; cut LoopForOneBox, draws 1, materials 1, edge 1: Solid/None[DASHSCENE_PROCEDURAL+DS_ONLY_SOLID] runs 1 instances 1 vertices 6
+18:59:34 shot loop diag G1: renderer painter, draw every frame no, pulse 0; cut LoopForOneBox, draws 1, materials 1, edge 1: Linear/None[DASHSCENE_PROCEDURAL+DS_ONLY_LINEAR] runs 1 instances 1 vertices 6
+18:59:44 shot loop diag A6: renderer painter, draw every frame no, pulse 0; cut LoopForOneBox, draws 1, materials 1, edge 1: Square/None[DASHSCENE_PROCEDURAL+DS_ONLY_SQUARE] runs 1 instances 6 vertices 36
+18:59:54 shot loop diag K400: renderer painter, draw every frame no, pulse 0; cut LoopForOneBox, draws 1, materials 1, edge 1: General/None[DASHSCENE_PROCEDURAL+DS_HAS_STROKES] runs 1 instances 400 vertices 2400
+19:00:04 shot loop diag rows33: renderer painter, draw every frame no, pulse 0; cut LoopForOneBox, draws 66, materials 2, edge 1: Square/None[DASHSCENE_PROCEDURAL+DS_ONLY_SQUARE] runs 33 instances 33 vertices 198, Text/None[DASHSCENE_PROCEDURAL] runs 33 instances 726 vertices 4356
+19:00:14 shot loop diag thin: renderer painter, draw every frame no, pulse 0; cut LoopForOneBox, draws 1, materials 1, edge 1: Stroke/None[DASHSCENE_PROCEDURAL+DS_ONLY_STROKE] runs 1 instances 16 vertices 384
+19:00:24 shot loop diag thick: renderer painter, draw every frame no, pulse 0; cut LoopForOneBox, draws 1, materials 1, edge 1: Stroke/None[DASHSCENE_PROCEDURAL+DS_ONLY_STROKE] runs 1 instances 16 vertices 384
+19:00:34 shot loop diag stroke: renderer painter, draw every frame no, pulse 0; cut LoopForOneBox, draws 6, materials 3, edge 1: Square/None[DASHSCENE_PROCEDURAL+DS_ONLY_SQUARE] runs 2 instances 7 vertices 42, Stroke/Loop[DASHSCENE_PROCEDURAL+DS_HAS_CLIPS+DS_ONLY_STROKE] runs 2 instances 2 vertices 48, Stroke/None[DASHSCENE_PROCEDURAL+DS_ONLY_STROKE] runs 2 instances 138 vertices 3312
+19:00:34 shots loop end: hash ok; battery 21.1 C, thermal 0, cores 0-7, governor schedutil
+19:00:42 shots full start: -renderer painter -pulse 0 -gate-cut FullQuadStrokes -entries surfaces,typography,layout,S1,RR1,G1,A6,K400,rows33,thin,thick,stroke; hash ok; battery 21.1 C, thermal 0, cores 0-7, governor schedutil
+19:00:55 shot full scene surfaces: renderer painter, draw every frame no, pulse 0; cut FullQuadStrokes, draws 19, materials 10, edge 1: Angular/None[DASHSCENE_PROCEDURAL+DS_ONLY_ANGULAR] runs 1 instances 1 vertices 6, Angular/OneBox[DASHSCENE_PROCEDURAL+DS_ONE_CLIP_BOX+DS_ONLY_ANGULAR] runs 1 instances 1 vertices 6, Diamond/None[DASHSCENE_PROCEDURAL+DS_ONLY_DIAMOND] runs 1 instances 1 vertices 6, General/None[DASHSCENE_PROCEDURAL+D
+19:01:04 shot full scene typography: renderer painter, draw every frame no, pulse 0; cut FullQuadStrokes, draws 12, materials 6, edge 1: Solid/None[DASHSCENE_PROCEDURAL+DS_ONLY_SOLID] runs 4 instances 8 vertices 48, Square/None[DASHSCENE_PROCEDURAL+DS_ONLY_SQUARE] runs 1 instances 10 vertices 60, Text/None[DASHSCENE_PROCEDURAL] runs 6 instances 374 vertices 2244, Text/OneBox[DASHSCENE_PROCEDURAL+DS_ONE_CLIP_BOX] runs 1 instances 1 ve
+19:01:14 shot full scene layout: renderer painter, draw every frame no, pulse 0; cut FullQuadStrokes, draws 4, materials 3, edge 1: General/None[DASHSCENE_PROCEDURAL+DS_HAS_STROKES] runs 1 instances 1 vertices 6, Solid/None[DASHSCENE_PROCEDURAL+DS_ONLY_SOLID] runs 2 instances 75 vertices 450, Square/None[DASHSCENE_PROCEDURAL+DS_ONLY_SQUARE] runs 1 instances 15 vertices 90
+19:01:24 shot full diag S1: renderer painter, draw every frame no, pulse 0; cut FullQuadStrokes, draws 1, materials 1, edge 1: Square/None[DASHSCENE_PROCEDURAL+DS_ONLY_SQUARE] runs 1 instances 1 vertices 6
+19:01:33 shot full diag RR1: renderer painter, draw every frame no, pulse 0; cut FullQuadStrokes, draws 1, materials 1, edge 1: Solid/None[DASHSCENE_PROCEDURAL+DS_ONLY_SOLID] runs 1 instances 1 vertices 6
+19:01:43 shot full diag G1: renderer painter, draw every frame no, pulse 0; cut FullQuadStrokes, draws 1, materials 1, edge 1: Linear/None[DASHSCENE_PROCEDURAL+DS_ONLY_LINEAR] runs 1 instances 1 vertices 6
+19:01:53 shot full diag A6: renderer painter, draw every frame no, pulse 0; cut FullQuadStrokes, draws 1, materials 1, edge 1: Square/None[DASHSCENE_PROCEDURAL+DS_ONLY_SQUARE] runs 1 instances 6 vertices 36
+19:02:03 shot full diag K400: renderer painter, draw every frame no, pulse 0; cut FullQuadStrokes, draws 1, materials 1, edge 1: General/None[DASHSCENE_PROCEDURAL+DS_HAS_STROKES] runs 1 instances 400 vertices 2400
+19:02:13 shot full diag rows33: renderer painter, draw every frame no, pulse 0; cut FullQuadStrokes, draws 66, materials 2, edge 1: Square/None[DASHSCENE_PROCEDURAL+DS_ONLY_SQUARE] runs 33 instances 33 vertices 198, Text/None[DASHSCENE_PROCEDURAL] runs 33 instances 726 vertices 4356
+19:02:23 shot full diag thin: renderer painter, draw every frame no, pulse 0; cut FullQuadStrokes, draws 1, materials 1, edge 1: General/None[DASHSCENE_PROCEDURAL+DS_HAS_STROKES] runs 1 instances 16 vertices 96
+19:02:33 shot full diag thick: renderer painter, draw every frame no, pulse 0; cut FullQuadStrokes, draws 1, materials 1, edge 1: General/None[DASHSCENE_PROCEDURAL+DS_HAS_STROKES] runs 1 instances 16 vertices 96
+19:02:43 shot full diag stroke: renderer painter, draw every frame no, pulse 0; cut FullQuadStrokes, draws 6, materials 3, edge 1: General/Loop[DASHSCENE_PROCEDURAL+DS_HAS_CLIPS+DS_HAS_STROKES] runs 2 instances 2 vertices 12, General/None[DASHSCENE_PROCEDURAL+DS_HAS_STROKES] runs 2 instances 138 vertices 828, Square/None[DASHSCENE_PROCEDURAL+DS_ONLY_SQUARE] runs 2 instances 7 vertices 42
+19:02:43 shots full end: hash ok; battery 21.3 C, thermal 0, cores 0-7, governor schedutil
+19:02:51 shots product-2 start: -renderer painter -pulse 0 -entries surfaces,typography,layout,S1,RR1,G1,A6,K400,rows33,thin,thick,stroke; hash ok; battery 21.3 C, thermal 0, cores 0-7, governor schedutil
+19:03:04 shot product-2 scene surfaces: renderer painter, draw every frame no, pulse 0; cut None, draws 19, materials 10, edge 1: Angular/None[DASHSCENE_PROCEDURAL+DS_ONLY_ANGULAR] runs 1 instances 1 vertices 6, Angular/OneBox[DASHSCENE_PROCEDURAL+DS_ONE_CLIP_BOX+DS_ONLY_ANGULAR] runs 1 instances 1 vertices 6, Diamond/None[DASHSCENE_PROCEDURAL+DS_ONLY_DIAMOND] runs 1 instances 1 vertices 6, Linear/None[DASHSCENE_PROCEDURAL+DS_ONLY_LINEA
+19:03:14 shot product-2 scene typography: renderer painter, draw every frame no, pulse 0; cut None, draws 12, materials 6, edge 1: Solid/None[DASHSCENE_PROCEDURAL+DS_ONLY_SOLID] runs 4 instances 8 vertices 48, Square/None[DASHSCENE_PROCEDURAL+DS_ONLY_SQUARE] runs 1 instances 10 vertices 60, Text/None[DASHSCENE_PROCEDURAL] runs 6 instances 374 vertices 2244, Text/OneBox[DASHSCENE_PROCEDURAL+DS_ONE_CLIP_BOX] runs 1 instances 1 vertices 6
+19:03:24 shot product-2 scene layout: renderer painter, draw every frame no, pulse 0; cut None, draws 4, materials 3, edge 1: Solid/None[DASHSCENE_PROCEDURAL+DS_ONLY_SOLID] runs 2 instances 75 vertices 450, Square/None[DASHSCENE_PROCEDURAL+DS_ONLY_SQUARE] runs 1 instances 15 vertices 90, Stroke/None[DASHSCENE_PROCEDURAL+DS_ONLY_STROKE] runs 1 instances 1 vertices 24
+19:03:33 shot product-2 diag S1: renderer painter, draw every frame no, pulse 0; cut None, draws 1, materials 1, edge 1: Square/None[DASHSCENE_PROCEDURAL+DS_ONLY_SQUARE] runs 1 instances 1 vertices 6
+19:03:43 shot product-2 diag RR1: renderer painter, draw every frame no, pulse 0; cut None, draws 1, materials 1, edge 1: Solid/None[DASHSCENE_PROCEDURAL+DS_ONLY_SOLID] runs 1 instances 1 vertices 6
+19:03:53 shot product-2 diag G1: renderer painter, draw every frame no, pulse 0; cut None, draws 1, materials 1, edge 1: Linear/None[DASHSCENE_PROCEDURAL+DS_ONLY_LINEAR] runs 1 instances 1 vertices 6
+19:04:02 shot product-2 diag A6: renderer painter, draw every frame no, pulse 0; cut None, draws 1, materials 1, edge 1: Square/None[DASHSCENE_PROCEDURAL+DS_ONLY_SQUARE] runs 1 instances 6 vertices 36
+19:04:12 shot product-2 diag K400: renderer painter, draw every frame no, pulse 0; cut None, draws 1, materials 1, edge 1: General/None[DASHSCENE_PROCEDURAL+DS_HAS_STROKES] runs 1 instances 400 vertices 2400
+19:04:22 shot product-2 diag rows33: renderer painter, draw every frame no, pulse 0; cut None, draws 66, materials 2, edge 1: Square/None[DASHSCENE_PROCEDURAL+DS_ONLY_SQUARE] runs 33 instances 33 vertices 198, Text/None[DASHSCENE_PROCEDURAL] runs 33 instances 726 vertices 4356
+19:04:32 shot product-2 diag thin: renderer painter, draw every frame no, pulse 0; cut None, draws 1, materials 1, edge 1: Stroke/None[DASHSCENE_PROCEDURAL+DS_ONLY_STROKE] runs 1 instances 16 vertices 384
+19:04:42 shot product-2 diag thick: renderer painter, draw every frame no, pulse 0; cut None, draws 1, materials 1, edge 1: Stroke/None[DASHSCENE_PROCEDURAL+DS_ONLY_STROKE] runs 1 instances 16 vertices 384
+19:04:52 shot product-2 diag stroke: renderer painter, draw every frame no, pulse 0; cut None, draws 6, materials 4, edge 1: Square/None[DASHSCENE_PROCEDURAL+DS_ONLY_SQUARE] runs 2 instances 7 vertices 42, Stroke/Loop[DASHSCENE_PROCEDURAL+DS_HAS_CLIPS+DS_ONLY_STROKE] runs 1 instances 1 vertices 24, Stroke/None[DASHSCENE_PROCEDURAL+DS_ONLY_STROKE] runs 2 instances 138 vertices 3312, Stroke/OneBox[DASHSCENE_PROCEDURAL+DS_ONE_CLIP_BOX+D
+19:04:52 shots product-2 end: hash ok; battery 21.4 C, thermal 0, cores 0-7, governor schedutil
+19:05:00 shots canvas start: -renderer canvas -pulse 0 -entries surfaces,typography,layout,S1,RR1,G1,A6,K400,rows33,thin,thick,stroke; hash ok; battery 21.4 C, thermal 0, cores 0-7, governor schedutil
+19:05:13 shot canvas scene surfaces: renderer canvas, draw every frame no, pulse 0; no painter
+19:05:23 shot canvas scene typography: renderer canvas, draw every frame no, pulse 0; no painter
+19:05:33 shot canvas scene layout: renderer canvas, draw every frame no, pulse 0; no painter
+19:05:42 shot canvas diag S1: renderer canvas, draw every frame no, pulse 0; no painter
+19:05:52 shot canvas diag RR1: renderer canvas, draw every frame no, pulse 0; no painter
+19:06:02 shot canvas diag G1: renderer canvas, draw every frame no, pulse 0; no painter
+19:06:12 shot canvas diag A6: renderer canvas, draw every frame no, pulse 0; no painter
+19:06:21 shot canvas diag K400: renderer canvas, draw every frame no, pulse 0; no painter
+19:06:31 shot canvas diag rows33: renderer canvas, draw every frame no, pulse 0; no painter
+19:06:41 shot canvas diag thin: renderer canvas, draw every frame no, pulse 0; no painter
+19:06:51 shot canvas diag thick: renderer canvas, draw every frame no, pulse 0; no painter
+19:07:01 shot canvas diag stroke: renderer canvas, draw every frame no, pulse 0; no painter
+19:07:01 shots canvas end: hash ok; battery 21.5 C, thermal 0, cores 0-7, governor schedutil
+start.sh complete

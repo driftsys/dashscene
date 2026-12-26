@@ -153,13 +153,12 @@ components `expected` carries; every component is compared against the same
 shader — a sort for the median, brute-force outline sampling for the distance,
 Simpson integration for the error function, a 512-row quadrature for the blurred
 box — or **transliterated** from the same expression, which `coverage`, the four
-gradient parameterizations and the per-pixel parts of those five
-(`coverage_ramp` and `gradient_*_from_local`,
-`gradient_angular_snapped_from_local` included) are because those functions
-_are_ their definitions and there is no second derivation to write. A
-transliterated row still catches an error on the shader side; it checks the
-transliteration and not the mathematics, and a reader should not think
-otherwise.
+gradient parameterizations, the per-pixel parts of those five (`coverage_ramp`
+and `gradient_*_from_local`, `gradient_angular_snapped_from_local` included) and
+`stroke_hole_inset` are because those functions _are_ their definitions and
+there is no second derivation to write. A transliterated row still catches an
+error on the shader side; it checks the transliteration and not the mathematics,
+and a reader should not think otherwise.
 
 `stroke_coverage` is a third case and its `reference` field says so: the band's
 overlap with the pixel footprint is a different derivation from the shader's
@@ -232,9 +231,9 @@ rules rename things in this table**:
       float gradient_linear_t(float2 p_3, float2 origin_1, float2 primary_1,
                               float2 secondary_1)
 
-  Counted over a generated translation of this library: **53** such identifiers,
+  Counted over a generated translation of this library: **54** such identifiers,
   including `half_size_1..5`, `p_1..7`, `origin_1..4`, `primary_1..4`,
-  `secondary_1..4`, `d_1`, `d_2`, `t_1`, `width_1..3`, `radii_1`, `radii_2`.
+  `secondary_1..4`, `d_1`, `d_2`, `t_1`, `width_1..3`, `radii_1..3`.
 
 **This paragraph said the opposite until a review caught it.** It claimed one
 rule accounted for every rename and that no two names here collide — true of the

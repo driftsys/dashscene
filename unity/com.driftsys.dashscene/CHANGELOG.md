@@ -10,22 +10,35 @@ the Cargo workspace rather than moving on its own.
 
 - **The overlay class draws each run with a program for its kind of paint**
   (story #1504). `UnlitOverlay.shader` has the local keywords `DS_ONLY_SOLID`,
-  `DS_ONLY_GRADIENT` and `DS_ONLY_STROKE`, one group, so at most one is set.
-  Each makes the kind a constant in both stages of the ordered path, so the
-  program holds the code of that kind alone. With none the program is the
-  general one, which draws every kind. An overlay painter has class materials
-  for each program, and `DrawRouting.CutRuns` also ends a run where the kind
+  `DS_ONLY_SQUARE`, `DS_ONLY_LINEAR`, `DS_ONLY_RADIAL`, `DS_ONLY_ANGULAR`,
+  `DS_ONLY_DIAMOND` and `DS_ONLY_STROKE`, one group, so at most one is set. Each
+  makes the kind a constant in both stages of the ordered path, so the program
+  holds the code of that kind alone. With none the program is the general one,
+  which draws every kind. `DS_ONLY_SQUARE` is for a solid whose four corner
+  radii are 0, and its fragment stage reads no radius. Each gradient type has a
+  program, which holds the arithmetic of that type alone.
+  `DrawRouting.ProgramFor` reads the radii and the gradient type on every
+  `BrgPainter.Draw`, so a radius in a transition changes the program in the
+  frame that shows it, and a gradient of an unknown type draws with the general
+  program. An overlay painter has class materials for each program, and
+  `DrawRouting.CutRuns` also ends a run where the kind changes, where solids
+  with square corners meet solids with a rounded one, or where the gradient type
   changes, so a document takes more draws than before. A frame that would need
-  more than 64 runs that way (`DrawRouting.MostOrderedRuns`) is cut by material
-  alone, as before, and its nodes are drawn with the general program. No picture
-  changes, except that a pixel on the edge of a single clip box can change by
-  rounding, because the general program has no code for one box and uses the
-  clip loop. `BrgPainter.KindSetKeywordAgreement` takes the document's kind set
-  and compares each material with the keywords of its own program, and
-  `BrgPainter.OrderedRunAgreement` does the same for the material of each run.
-  Both are for a test. `Runtime/KindSetKeywords.cs` spells the names. The group
-  multiplies the shader's keyword combinations by four, and R-E6's `KeepAll`
-  compiles them all into a player.
+  more than 64 runs that way (`DrawRouting.MostOrderedRuns`), and more than a
+  cut by material alone, first draws its square solids with `DS_ONLY_SOLID`. If
+  that is still more than both, it is cut by material alone, as before, and its
+  nodes are drawn with the general program. So a list of more than 64 runs whose
+  nodes and labels alternate keeps its programs, and more than 64 gradients
+  whose types alternate do not. No picture changes but by rounding, in two
+  places. A pixel on the edge of a single clip box can change, because the
+  general program has no code for one box and uses the clip loop. A pixel of a
+  stroke can change by 1 level of 255, because the stroke program draws a ring,
+  as the entry under "Changed" says. `BrgPainter.KindSetKeywordAgreement` takes
+  the document's kind set and compares each material with the keywords of its
+  own program, and `BrgPainter.OrderedRunAgreement` does the same for the
+  material of each run. Both are for a test. `Runtime/KindSetKeywords.cs` spells
+  the names. The group multiplies the shader's keyword combinations by eight,
+  and R-E6's `KeepAll` compiles them all into a player.
 
 - **A GPU-time instrument, beside the frame-cost and thread-cost lines** (story
   #1451). `Runtime/Engine/DashsceneGpuTime.cs` reads `gpuFrameTime` from Unity's
@@ -85,11 +98,13 @@ the Cargo workspace rather than moving on its own.
   quad from that row and grows only the edges that lie on the box, so the pieces
   of one rect neither overlap nor leave a gap. Both draw paths carry the word:
   the `BatchRendererGroup` streams and the ordered pass's `_DsInstances` rows,
-  so an `UnlitOverlay` rect is cut as a lit one is. `_DsExtents` is read in the
-  vertex stage on both paths, so the OpenGL ES 3.x concern issue #1492 records
-  now covers the lit classes too. A rect a later opaque core covers entirely
-  draws nothing. A partial pack also refuses a commit in which any rect's extent
-  rows moved. On the `LitOpaque` class a frame with any rect that has a corner
+  so an `UnlitOverlay` rect is cut as a lit one is. A stroke that the
+  `DS_ONLY_STROKE` program draws is the exception under a rotated sheet, as the
+  entry on its ring under "Changed" says. `_DsExtents` is read in the vertex
+  stage on both paths, so the OpenGL ES 3.x concern issue #1492 records now
+  covers the lit classes too. A rect a later opaque core covers entirely draws
+  nothing. A partial pack also refuses a commit in which any rect's extent rows
+  moved. On the `LitOpaque` class a frame with any rect that has a corner
   radius, a clip, a stroke or an opacity below 1 (the rects that class refuses
   with `CoverageNotExpressible` when nothing refuses them first) packs every
   rect whole, so a refused opaque core leaves no hole in the rects beneath it. A
@@ -382,6 +397,36 @@ the Cargo workspace rather than moving on its own.
 
 ### Changed
 
+- **A stroke is drawn as a ring round its empty middle** (story #1504). On the
+  ordered path the `DS_ONLY_STROKE` program draws four trapezoids, 24 vertices
+  per instance, between the quad's edge and the hole that `stroke_hole_inset` of
+  `Sdf.hlsl` reports, so no pixel of that hole is shaded. Every other program
+  draws six vertices, and `DrawRouting.VerticesOf` gives the number. **A pixel
+  of a stroke can change by 1 level of 255**, because its distance is now
+  interpolated between other vertices. A pill or a circle gets no hole and is
+  shaded over its whole quad as before. So is every stroke of a frame that is
+  cut by material alone. A pixel of a stroke on the edge between two occlusion
+  pieces of one rect can be missed or drawn twice where that edge is neither
+  horizontal nor vertical on the render target: under a rotated
+  `BrgPainter.DocumentToWorld`, a rolled camera, or a perspective view of a
+  tilted sheet. `BrgPainter.OrderedRunAgreement` also returns the vertices of
+  the stroke runs and of the others. The `BatchRendererGroup` path is unchanged.
+- **The text program holds glyph code only** (story #1504). On the ordered path
+  `DsKind` returns the glyph kind as a constant in all three clip states of
+  `Text.shader`, and not only with `DS_ONE_CLIP_BOX`. The compiled programs then
+  read no `_DsPaints` and sample `_DsAtlas` alone. No keyword changes, and the
+  `BatchRendererGroup` path is unchanged. On a Mac, with Metal, three pixels on
+  the edges of glyphs in the seven demo pictures change by 1 level of 255, and
+  no frame of the render gate changes. The cause is inferred to be rounding in
+  the shorter compiled program.
+- **An `EdgeWidth` below 1e-4 is decided for the whole frame** (story #1504).
+  `DrawRouting.CutRuns` cuts such a frame by material key alone, the last of its
+  three cuts: its nodes are drawn with the general program, and its runs take
+  the clip state of the document. A width of zero or less is a hard edge as
+  before. On the ordered path, outside the clip loop, only the general program
+  tests for it in the fragment stage. Such a frame costs more GPU time than one
+  with a usual width, and a pixel on the edge of a single clip box can change in
+  it, because the clip loop computes that edge.
 - **On the ordered path the clip code follows the run and not the document**
   (story #1504). `DrawRouting.ClipStateOf` tests each instance on every
   `BrgPainter.Draw`, and an instance that lies fully inside its clip boxes is
@@ -396,14 +441,15 @@ the Cargo workspace rather than moving on its own.
   and the fragment stage reads no table. One that names more has the loop over
   the boxes, `DS_HAS_CLIPS`. The two are one keyword group, which
   `UnlitOverlay.shader` and `Text.shader` declare, so `UnlitOverlay.shader` has
-  96 keyword combinations and `Text.shader` 12. The general program takes the
+  192 keyword combinations and `Text.shader` 12. The general program takes the
   loop for one box as well, because its vertex stage has no storage buffer left.
-  An overlay painter has eleven class materials, and every painter three text
-  materials per atlas. `DrawRouting.CutRuns` also ends a run where the clip
-  state changes. A frame past `DrawRouting.MostOrderedRuns` takes the clip state
-  of the document. `BrgPainter.ApplyKindSet` now sets `DS_HAS_CLIPS` on a lit
-  painter's class material alone. `BrgPainter.EnabledKindSetKeywords` reads the
-  general class material that the document's clip bit names, and
+  An overlay painter has twenty-three class materials, and every painter three
+  text materials per atlas. `DrawRouting.CutRuns` also ends a run where the clip
+  state changes. A frame that is cut by material alone, because of
+  `DrawRouting.MostOrderedRuns` or of an `EdgeWidth` below 1e-4, takes the clip
+  state of the document. `BrgPainter.ApplyKindSet` now sets `DS_HAS_CLIPS` on a
+  lit painter's class material alone. `BrgPainter.EnabledKindSetKeywords` reads
+  the general class material that the document's clip bit names, and
   `BrgPainter.OrderedRunAgreement` also counts the runs with the clip loop and
   those with the code for one clip box. A pixel on the edge of a single clip box
   can move by a level or two at an edge width near one pixel, and by more where

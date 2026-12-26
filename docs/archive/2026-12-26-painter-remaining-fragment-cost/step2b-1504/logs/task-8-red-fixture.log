@@ -1,0 +1,22 @@
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.15s
+     Running tests/order_fixture.rs (target/debug/deps/order_fixture-b07b846990b8d24f)
+
+running 2 tests
+test the_stroke_fixture_holds_its_cases ... FAILED
+test the_stroke_fixture_is_what_its_source_compiles_to ... ok
+
+failures:
+
+---- the_stroke_fixture_holds_its_cases stdout ----
+
+thread 'the_stroke_fixture_holds_its_cases' (230970501) panicked at unity/package-gate/tests/order_fixture.rs:504:5:
+the fixture has opaque strokes at 0 different rotations, not at 64 or more
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    the_stroke_fixture_holds_its_cases
+
+test result: FAILED. 1 passed; 1 failed; 0 ignored; 0 measured; 5 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `-p package-gate --test order_fixture`

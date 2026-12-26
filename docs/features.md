@@ -683,8 +683,9 @@ Checked against `crates/dashpaint/src/lib.rs`, `crates/dashscene-skia/src/`,
       text of both stages, and since story #1504 the gate reads it: the table
       rows of the fragment stage, its precision in the two blended shaders,
       and on the ordered path the storage buffers of both stages, the table
-      rows of the vertex stage, and the textures that each overlay program for
-      one kind of paint samples.
+      rows and the interpolants of the vertex stage, the textures that each
+      program for one kind of paint samples, and which programs read the edge
+      width per pixel.
 
       **And it has been run.** `just unity-render` builds a **player**, draws
       `goldens/dsb/v03-paint.dsb` and reads the pixels back. The package's
@@ -693,7 +694,7 @@ Checked against `crates/dashpaint/src/lib.rs`, `crates/dashscene-skia/src/`,
       which asserts nothing about what it drew. The scenes carry their
       scripted pulse, and the one that declares a variant set carries that
       too, while the documents carry neither, because the motion comes from `unity/demo-producer` — a
-      demonstration library that is `dashscene-ffi` plus seven `ds_demo_*`
+      demonstration library that is `dashscene-ffi` plus nine `ds_demo_*`
       entry points — and not from the shipped ABI, which still has no
       producer-side call (story #1342). `Samples~/FrameLoop` is compiled by `just unity-editor` and run
       by nothing. Measured on
@@ -717,13 +718,15 @@ Checked against `crates/dashpaint/src/lib.rs`, `crates/dashscene-skia/src/`,
       (`docs/design/android-toolchain.md`). Both held 60 frames per second on
       every scene. This renderer took 3.1 to 5.1 times the graphics processor
       time on that date, where the requirement is no more than the same; story
-      #1504 is the work on that. The same record holds an interim reading of its
-      first two steps: after the second, this renderer takes less graphics
-      processor time than the other on one scene of the three, `layout`, and
-      still more on `surfaces` and `typography`. In the measurement of
-      2026-12-23 this renderer took less processor time per frame on five of the
-      six readings, and slightly more on one, the `layout` scene when nothing
-      moves.
+      #1504 is the work on that. The same record holds interim readings of its
+      steps. In the last one, of 2026-12-26, this renderer's graphics processor
+      time is below the other's on all three scenes, in one of the six readings
+      by less than the readings vary. That does not settle the requirement,
+      because on two scenes and part of the third the display did not keep its
+      rate closely enough for the comparison to count. In the
+      measurement of 2026-12-23 this renderer took less processor time per frame
+      on five of the six readings, and slightly more on one, the `layout` scene
+      when nothing moves.
       A second processor requirement, on the main thread alone, could not be
       measured, and the owner withdrew it on 2026-12-24. The readings are taken
       again after story #1504.

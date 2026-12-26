@@ -1,0 +1,13 @@
+diff --git a/unity/com.driftsys.dashscene/Runtime/DrawRouting.cs b/unity/com.driftsys.dashscene/Runtime/DrawRouting.cs
+index 9b859d49..b00eeb7c 100644
+--- a/unity/com.driftsys.dashscene/Runtime/DrawRouting.cs
++++ b/unity/com.driftsys.dashscene/Runtime/DrawRouting.cs
+@@ -850,7 +850,7 @@ namespace Driftsys.Dashscene
+             {
+                 return new KeyedRun(run.Key, OrderedProgram.General, documentClip, run.Offset, run.Count);
+             }
+-            return cut == RunCut.MergedSolids && run.Program == OrderedProgram.Square
++            return cut == RunCut.MergedSolids && run.Program == OrderedProgram.Stroke && run.Count < 0
+                 ? new KeyedRun(run.Key, OrderedProgram.Solid, run.Clip, run.Offset, run.Count)
+                 : run;
+         }

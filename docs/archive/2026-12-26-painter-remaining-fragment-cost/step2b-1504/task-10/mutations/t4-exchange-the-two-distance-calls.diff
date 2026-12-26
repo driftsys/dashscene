@@ -1,0 +1,13 @@
+diff --git a/unity/com.driftsys.dashscene/Runtime/Shaders/DashsceneInstance.hlsl b/unity/com.driftsys.dashscene/Runtime/Shaders/DashsceneInstance.hlsl
+index c4ba8404..12a097b6 100644
+--- a/unity/com.driftsys.dashscene/Runtime/Shaders/DashsceneInstance.hlsl
++++ b/unity/com.driftsys.dashscene/Runtime/Shaders/DashsceneInstance.hlsl
+@@ -1246,7 +1246,7 @@ float4 DsShadeOrdered(DsVaryings input)
+         // A constant in place of `input.radii`, so the compiler removes the choice
+         // of a corner. `DrawRouting.ProgramFor` gives this program a solid only
+         // where its four radii are 0.
+-#if DS_ONLY_SQUARE
++#if !DS_ONLY_SQUARE
+         float d = rounded_box_sdf_clamped(input.position.xy, input.box.xy, float4(0.0, 0.0, 0.0, 0.0));
+ #else
+         float d = rounded_box_sdf_clamped(input.position.xy, input.box.xy, input.radii);

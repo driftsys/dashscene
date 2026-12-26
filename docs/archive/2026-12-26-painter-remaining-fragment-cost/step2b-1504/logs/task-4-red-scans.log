@@ -1,0 +1,150 @@
+   Compiling dashc v0.0.0 (<worktrees>/v021-fragment-cost-3/crates/dashc)
+   Compiling package-gate v0.0.0 (<worktrees>/v021-fragment-cost-3/unity/package-gate)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1.88s
+     Running tests/fragment_reads.rs (target/debug/deps/fragment_reads-bc43cf91a0216904)
+
+running 28 tests
+test a_branch_ends_at_its_own_directive ... ok
+test an_assignment_is_told_from_a_read ... ok
+test each_arm_asks_for_its_own_kinds_rows ... ok
+test every_function_is_named_with_the_stage_that_runs_it ... ok
+test an_edge_width_of_zero_or_less_is_a_hard_edge_on_the_ordered_path ... FAILED
+test each_kind_reads_its_own_rows ... ok
+test a_kind_keyword_makes_the_kind_a_constant_on_the_ordered_path_alone ... FAILED
+test both_paths_read_a_gradient_with_the_same_two_functions ... ok
+test one_function_reads_a_clip_box_for_the_loop_and_for_the_one_box_program ... ok
+test every_storage_buffer_is_named_here ... ok
+test no_other_file_and_no_macro_reaches_the_instance_row_or_a_table ... ok
+test the_batch_renderer_group_branch_keeps_the_listed_terms ... ok
+test no_macro_replaces_a_name_that_is_not_the_packages ... ok
+test the_angular_tolerance_is_a_fraction_of_a_pixel_in_the_handle_frame ... ok
+test both_paths_map_a_glyph_with_the_same_two_functions ... ok
+test the_entry_points_are_the_pinned_stage_functions ... ok
+test each_sampled_texture_is_declared_once_at_full_precision ... ok
+test the_ordered_macro_follows_the_procedural_keyword ... ok
+test the_stage_wrappers_pass_the_interpolants_through ... ok
+test the_editor_gates_sample_has_every_storage_buffer ... ok
+test the_varyings_carry_what_the_vertex_stage_computes ... ok
+test the_fragment_stage_reads_only_what_crosses ... ok
+test the_fragment_stage_loads_no_instance_row ... ok
+test the_per_pixel_parts_do_no_per_corner_work ... ok
+test the_ordered_fragment_stage_only_evaluates ... FAILED
+test one_function_reads_the_fixed_rows ... ok
+test the_fragment_stage_changes_no_value_that_crosses ... ok
+test the_vertex_stage_reads_no_more_buffers_than_vulkan_guarantees ... ok
+
+failures:
+
+---- an_edge_width_of_zero_or_less_is_a_hard_edge_on_the_ordered_path stdout ----
+
+thread 'an_edge_width_of_zero_or_less_is_a_hard_edge_on_the_ordered_path' (211748720) panicked at unity/package-gate/tests/fragment_reads.rs:843:5:
+unity/com.driftsys.dashscene/Runtime/Shaders/DashsceneInstance.hlsl does not contain `#if DS_ORDERED && defined(DASHSCENE_CLASS_UNLIT_OVERLAY) && !(DS_ONLY_SOLID || DS_ONLY_SQUARE || DS_ONLY_GRADIENT || DS_ONLY_STROKE) #define DS_GENERAL 1 #else #define DS_GENERAL 0 #endif`: the program that `DrawRouting.CutRuns` gives a frame of zero edge width to is not the one that tests for it.
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- a_kind_keyword_makes_the_kind_a_constant_on_the_ordered_path_alone stdout ----
+
+thread 'a_kind_keyword_makes_the_kind_a_constant_on_the_ordered_path_alone' (211748718) panicked at unity/package-gate/tests/fragment_reads.rs:673:5:
+assertion `left == right` failed: unity/com.driftsys.dashscene/Runtime/Shaders/DashsceneInstance.hlsl's DsKind does not give each keyword's own kind, the glyph kind in the text class, and the instance's kind in every other program.
+  left: "uint DsKind(uint tag) { #if DS_ORDERED && DS_ONLY_SOLID return DS_KIND_FILL_SOLID; #elif DS_ORDERED && DS_ONLY_GRADIENT return DS_KIND_FILL_GRADIENT; #elif DS_ORDERED && DS_ONLY_STROKE return DS_KIND_STROKE; #elif DS_ORDERED && defined(DASHSCENE_CLASS_TEXT) return DS_KIND_TEXT; #else return tag; #endif"
+ right: "uint DsKind(uint tag) { #if DS_ORDERED && (DS_ONLY_SOLID || DS_ONLY_SQUARE) return DS_KIND_FILL_SOLID; #elif DS_ORDERED && DS_ONLY_GRADIENT return DS_KIND_FILL_GRADIENT; #elif DS_ORDERED && DS_ONLY_STROKE return DS_KIND_STROKE; #elif DS_ORDERED && defined(DASHSCENE_CLASS_TEXT) return DS_KIND_TEXT; #else return tag; #endif"
+
+---- the_ordered_fragment_stage_only_evaluates stdout ----
+
+thread 'the_ordered_fragment_stage_only_evaluates' (211748739) panicked at unity/package-gate/tests/fragment_reads.rs:533:9:
+assertion `left == right` failed: the ordered fragment stage calls `rounded_box_sdf_clamped` 2 time(s).
+  left: 2
+ right: 3
+
+
+failures:
+    a_kind_keyword_makes_the_kind_a_constant_on_the_ordered_path_alone
+    an_edge_width_of_zero_or_less_is_a_hard_edge_on_the_ordered_path
+    the_ordered_fragment_stage_only_evaluates
+
+test result: FAILED. 25 passed; 3 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+error: test failed, to rerun pass `-p package-gate --test fragment_reads`
+     Running tests/kind_set_keywords.rs (target/debug/deps/kind_set_keywords-1227de110d228f39)
+
+running 12 tests
+test the_reach_table_names_every_keyword_the_shading_guards ... ok
+test every_class_that_reaches_an_arm_declares_the_keyword_that_removes_it ... ok
+test the_painter_spells_the_keywords_the_shading_guards ... ok
+test the_blended_shaders_alone_declare_the_one_box_clip_state ... ok
+test the_overlay_shader_alone_declares_one_program_per_kind ... FAILED
+test the_keyword_readback_covers_every_material_and_the_kind_keywords ... ok
+test keywords_for_is_a_pure_static_outside_the_engine_half ... ok
+test the_render_gate_reads_each_kind_inside_and_outside_its_clip_box ... ok
+test the_render_gate_draws_the_programs_that_no_document_selects ... ok
+test the_render_gate_reads_a_pixel_just_inside_three_hard_edges ... ok
+test the_render_gate_judges_the_kinds_the_runs_and_the_class_materials ... ok
+test the_run_readback_compares_each_run_and_no_frame_calls_it ... ok
+
+failures:
+
+---- the_overlay_shader_alone_declares_one_program_per_kind stdout ----
+
+thread 'the_overlay_shader_alone_declares_one_program_per_kind' (211748753) panicked at unity/package-gate/tests/kind_set_keywords.rs:367:17:
+assertion `left == right` failed: unity/com.driftsys.dashscene/Runtime/Resources/Dashscene/UnlitOverlay.shader: the HLSLPROGRAM at byte 4599 must declare `#pragma multi_compile_local _ DS_ONLY_SOLID DS_ONLY_SQUARE DS_ONLY_GRADIENT DS_ONLY_STROKE` once.
+  left: ["#pragma multi_compile_local _ DS_ONLY_SOLID DS_ONLY_GRADIENT DS_ONLY_STROKE"]
+ right: ["#pragma multi_compile_local _ DS_ONLY_SOLID DS_ONLY_SQUARE DS_ONLY_GRADIENT DS_ONLY_STROKE"]
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    the_overlay_shader_alone_declares_one_program_per_kind
+
+test result: FAILED. 11 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+error: test failed, to rerun pass `-p package-gate --test kind_set_keywords`
+     Running tests/procedural_variant.rs (target/debug/deps/procedural_variant-8380635d9dc54677)
+
+running 8 tests
+test a_multi_byte_literal_above_a_member_does_not_shift_its_text ... ok
+test ds_vertex_decodes_a_piece_and_selects_its_corners_on_both_paths ... ok
+test the_blended_shaders_declare_the_procedural_variant_and_the_lit_shaders_do_not ... FAILED
+test the_editor_gate_counts_the_rows_a_pixel_loads ... FAILED
+test the_editor_gate_compiles_the_procedural_variant ... FAILED
+test the_unit_quad_and_the_procedural_corner_agree_on_exact_corners ... ok
+test the_editor_gate_reads_the_compiled_gles_text ... FAILED
+test the_editor_gate_refuses_a_16_bit_value ... ok
+
+failures:
+
+---- the_blended_shaders_declare_the_procedural_variant_and_the_lit_shaders_do_not stdout ----
+
+thread 'the_blended_shaders_declare_the_procedural_variant_and_the_lit_shaders_do_not' (211748766) panicked at unity/package-gate/tests/procedural_variant.rs:105:17:
+assertion `left == right` failed: unity/com.driftsys.dashscene/Runtime/Resources/Dashscene/UnlitOverlay.shader: the HLSLPROGRAM at byte 4599 does not declare exactly these keyword groups.
+  left: ["#pragma multi_compile _ DOTS_INSTANCING_ON", "#pragma multi_compile_local _ DS_ONE_CLIP_BOX DS_HAS_CLIPS", "#pragma multi_compile_local _ DS_HAS_STROKES", "#pragma multi_compile_local _ DASHSCENE_PROCEDURAL", "#pragma multi_compile_local _ DS_ONLY_SOLID DS_ONLY_GRADIENT DS_ONLY_STROKE"]
+ right: ["#pragma multi_compile _ DOTS_INSTANCING_ON", "#pragma multi_compile_local _ DS_ONE_CLIP_BOX DS_HAS_CLIPS", "#pragma multi_compile_local _ DS_HAS_STROKES", "#pragma multi_compile_local _ DASHSCENE_PROCEDURAL", "#pragma multi_compile_local _ DS_ONLY_SOLID DS_ONLY_SQUARE DS_ONLY_GRADIENT DS_ONLY_STROKE"]
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- the_editor_gate_counts_the_rows_a_pixel_loads stdout ----
+
+thread 'the_editor_gate_counts_the_rows_a_pixel_loads' (211748768) panicked at unity/package-gate/tests/procedural_variant.rs:284:9:
+unity/editor-compat/DashsceneEditorCompat.cs does not contain `RowsPerPath = { ("DS_ONLY_SOLID", 1), ("DS_ONLY_SQUARE", 1), ("DS_ONLY_GRADIENT", 2), ("DS_ONLY_STROKE", 2), ("glyph", 2), ("general", 2), };` outside its comments.
+
+---- the_editor_gate_compiles_the_procedural_variant stdout ----
+
+thread 'the_editor_gate_compiles_the_procedural_variant' (211748767) panicked at unity/package-gate/tests/procedural_variant.rs:205:9:
+unity/editor-compat/DashsceneEditorCompat.cs does not contain `RequiredOnlySets = { "DASHSCENE_PROCEDURAL + DS_ONLY_SOLID", "DOTS_INSTANCING_ON + DASHSCENE_PROCEDURAL + DS_ONLY_SOLID", "DASHSCENE_PROCEDURAL + DS_ONLY_SQUARE", "DOTS_INSTANCING_ON + DASHSCENE_PROCEDURAL + DS_ONLY_SQUARE", "DASHSCENE_PROCEDURAL + DS_ONLY_GRADIENT", "DOTS_INSTANCING_ON + DASHSCENE_PROCEDURAL + DS_ONLY_GRADIENT", "DASHSCENE_PROCEDURAL + DS_ONLY_STROKE", "DOTS_INSTANCING_ON + DASHSCENE_PROCEDURAL + DS_ONLY_STROKE", "DASHSCENE_PROCEDURAL + DS_ONE_CLIP_BOX + DS_ONLY_SOLID", "DOTS_INSTANCING_ON + DASHSCENE_PROCEDURAL + DS_ONE_CLIP_BOX + DS_ONLY_SOLID", "DASHSCENE_PROCEDURAL + DS_ONE_CLIP_BOX + DS_ONLY_SQUARE", "DOTS_INSTANCING_ON + DASHSCENE_PROCEDURAL + DS_ONE_CLIP_BOX + DS_ONLY_SQUARE", "DASHSCENE_PROCEDURAL + DS_ONE_CLIP_BOX + DS_ONLY_GRADIENT", "DOTS_INSTANCING_ON + DASHSCENE_PROCEDURAL + DS_ONE_CLIP_BOX + DS_ONLY_GRADIENT", "DASHSCENE_PROCEDURAL + DS_ONE_CLIP_BOX + DS_ONLY_STROKE", "DOTS_INSTANCING_ON + DASHSCENE_PROCEDURAL + DS_ONE_CLIP_BOX + DS_ONLY_STROKE", "DASHSCENE_PROCEDURAL + DS_ONE_CLIP_BOX", "DOTS_INSTANCING_ON + DASHSCENE_PROCEDURAL + DS_ONE_CLIP_BOX", "DASHSCENE_PROCEDURAL + DS_ONE_CLIP_BOX + DS_HAS_STROKES", "DOTS_INSTANCING_ON + DASHSCENE_PROCEDURAL + DS_ONE_CLIP_BOX + DS_HAS_STROKES", };` outside its comments: the keyword sets UnlitOverlay.shader must also yield bytes for are not each kind's program, without clip code and with the code for one box, and the general program under the one-box keyword, alone and with DOTS_INSTANCING_ON.
+
+---- the_editor_gate_reads_the_compiled_gles_text stdout ----
+
+thread 'the_editor_gate_reads_the_compiled_gles_text' (211748769) panicked at unity/package-gate/tests/procedural_variant.rs:487:9:
+unity/editor-compat/DashsceneEditorCompat.cs does not contain `GlesTextSets = { ("Text.shader", 3), ("UnlitOverlay.shader", 18), };` outside its comments: the number of keyword sets each blended shader must be read under is not every program the ordered path can draw with, and the general one under the one-box keyword.
+
+
+failures:
+    the_blended_shaders_declare_the_procedural_variant_and_the_lit_shaders_do_not
+    the_editor_gate_compiles_the_procedural_variant
+    the_editor_gate_counts_the_rows_a_pixel_loads
+    the_editor_gate_reads_the_compiled_gles_text
+
+test result: FAILED. 4 passed; 4 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+
+error: test failed, to rerun pass `-p package-gate --test procedural_variant`
+error: 3 targets failed:
+    `-p package-gate --test fragment_reads`
+    `-p package-gate --test kind_set_keywords`
+    `-p package-gate --test procedural_variant`

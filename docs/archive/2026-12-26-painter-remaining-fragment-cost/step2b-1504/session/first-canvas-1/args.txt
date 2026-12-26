@@ -1,0 +1,1 @@
+-renderer canvas -pulse 0.5 -entries surfaces,typography,layout,S1,RR1,G1,A6,K400,rows33,thin,thick,stroke

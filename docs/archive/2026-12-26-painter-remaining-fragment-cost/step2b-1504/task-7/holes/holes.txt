@@ -1,0 +1,30 @@
+   Compiling dashscene-gpu v0.0.0 (<worktrees>/v021-fragment-cost-3/crates/dashscene-gpu)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 2.15s
+     Running tests/p1504_holes.rs (target/debug/deps/p1504_holes-233222310d36c034)
+
+running 1 test
+## surfaces
+| node box (x, y) | half-size | radii as given | clamped | width | align | instances | inset | probe's inset | hole | quad px | removed px | removed | probe removed px |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 50.4, 50.4 | 1119.6 x 66.6 | [18.0, 18.0, 18.0, 18.0] | [18.0, 18.0, 18.0, 18.0] | 2.6999998 | Inside | 1 | 21.7 | 21.7 | yes | 303010 | 197183 | 65.1 % | 197183 |
+| 50.4, 212.4 | 126.5 x 126.5 | [18.0, 18.0, 18.0, 18.0] | [18.0, 18.0, 18.0, 18.0] | 7.2 | Inside | 1 | 26.2 | 26.2 | yes | 65025 | 40240 | 61.9 % | 40240 |
+| 332.2, 212.4 | 126.5 x 126.5 | [0.0, 0.0, 0.0, 0.0] | [0.0, 0.0, 0.0, 0.0] | 7.2 | Center | 1 | 4.6 | 4.6 | yes | 68749 | 59438 | 86.5 % | 59438 |
+| 614.0, 212.4 | 126.5 x 126.5 | [0.0, 0.0, 0.0, 0.0] | [0.0, 0.0, 0.0, 0.0] | 7.2 | Outside | 1 | 1 | 1 | yes | 72576 | 63001 | 86.8 % | 63001 |
+| 162.4, 433.0 | 268.7 x 188.0 | [28.800001, 28.800001, 28.800001, 28.800001] | [28.800001, 28.800001, 28.800001, 28.800001] | 2.6999998 | Inside | 1 | 32.5 | 32.5 | yes | 203849 | 146877 | 72.1 % | 146877 |
+total: 5 stroke(s), 5 instance(s), quads 713209 px, removed 506740 px (71.1 %), by the probe's rule 506740 px
+
+## typography
+| node box (x, y) | half-size | radii as given | clamped | width | align | instances | inset | probe's inset | hole | quad px | removed px | removed | probe removed px |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+total: 0 stroke(s), 0 instance(s), quads 0 px, removed 0 px (0.0 %), by the probe's rule 0 px
+
+## layout
+| node box (x, y) | half-size | radii as given | clamped | width | align | instances | inset | probe's inset | hole | quad px | removed px | removed | probe removed px |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 939.6, 916.3 | 108.0 x 36.6 | [8.64, 8.64, 8.64, 8.64] | [8.64, 8.64, 8.64, 8.64] | 3.6 | Inside | 1 | 13.24 | 13.24 | yes | 16383 | 8845 | 54.0 % | 8845 |
+total: 1 stroke(s), 1 instance(s), quads 16383 px, removed 8845 px (54.0 %), by the probe's rule 8845 px
+
+test holes ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.23s
+

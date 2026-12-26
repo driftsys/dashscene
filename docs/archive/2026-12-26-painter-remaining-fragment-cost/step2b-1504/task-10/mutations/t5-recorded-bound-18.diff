@@ -1,0 +1,13 @@
+diff --git a/unity/com.driftsys.dashscene/Runtime/DrawRouting.cs b/unity/com.driftsys.dashscene/Runtime/DrawRouting.cs
+index 9b859d49..20adf784 100644
+--- a/unity/com.driftsys.dashscene/Runtime/DrawRouting.cs
++++ b/unity/com.driftsys.dashscene/Runtime/DrawRouting.cs
+@@ -643,7 +643,7 @@ namespace Driftsys.Dashscene
+         /// **The value was kept from the reading of 2026-12-25 on a Pixel 5**,
+         /// which `docs/design/unity-csharp-host.md` states under "Two draw
+         /// paths". The three showcase scenes stay below it.
+-        internal const int MostOrderedRuns = 64;
++        internal const int MostOrderedRuns = 18;
+ 
+         /// The least edge width at which a frame is cut by shader program and clip
+         /// state. Below it [`CutRuns`] cuts the frame by material key alone.

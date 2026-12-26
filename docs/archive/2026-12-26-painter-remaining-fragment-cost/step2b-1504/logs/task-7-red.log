@@ -1,0 +1,23 @@
+   Compiling dashscene-typeset v0.0.0 (<worktrees>/v021-fragment-cost-3/crates/dashscene-typeset)
+   Compiling dashc v0.0.0 (<worktrees>/v021-fragment-cost-3/crates/dashc)
+   Compiling dashscene-gpu v0.0.0 (<worktrees>/v021-fragment-cost-3/crates/dashscene-gpu)
+   Compiling dashscene-engine v0.0.0 (<worktrees>/v021-fragment-cost-3/crates/dashscene-engine)
+   Compiling showcase v0.0.0 (<worktrees>/v021-fragment-cost-3/corpus/showcase)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 10.84s
+     Running tests/layer2_conformance.rs (target/debug/deps/layer2_conformance-d54a84919a2059d8)
+
+running 1 test
+
+thread 'a_stroke_covers_nothing_inside_its_hole' (222844524) panicked at crates/dashscene-gpu/tests/layer2_conformance.rs:3206:9:
+25953 of 59500 sample(s) inside a hole have a stroke coverage other than 0. The first is 1 at [-49.0, -29.0], a distance of -1, in StrokedBox { half: [50.0, 30.0], radii: [0.0, 0.0, 0.0, 0.0], width: 31.0, align: 0.0, aa: 1.0 }, whose hole begins 1 inside the box
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+test a_stroke_covers_nothing_inside_its_hole ... FAILED
+
+failures:
+
+failures:
+    a_stroke_covers_nothing_inside_its_hole
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 39 filtered out; finished in 2.04s
+
+error: test failed, to rerun pass `-p dashscene-gpu --test layer2_conformance`

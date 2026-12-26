@@ -1,0 +1,7 @@
+UnlitOverlay P-solid DS_ONLY_SOLID
+UnlitOverlay P-solid-box DS_ONLY_SOLID DS_ONE_CLIP_BOX
+UnlitOverlay P-gradient DS_ONLY_GRADIENT
+UnlitOverlay P-gradient-box DS_ONLY_GRADIENT DS_ONE_CLIP_BOX
+UnlitOverlay P-stroke DS_ONLY_STROKE
+Text P-text
+Text P-text-box DS_ONE_CLIP_BOX

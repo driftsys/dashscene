@@ -1,0 +1,13 @@
+diff --git a/unity/com.driftsys.dashscene/Runtime/Engine/BrgPainter.cs b/unity/com.driftsys.dashscene/Runtime/Engine/BrgPainter.cs
+index f0b236c9..32593c8f 100644
+--- a/unity/com.driftsys.dashscene/Runtime/Engine/BrgPainter.cs
++++ b/unity/com.driftsys.dashscene/Runtime/Engine/BrgPainter.cs
+@@ -712,7 +712,7 @@ namespace Driftsys.Dashscene
+                 clips[(int)run.Clip]++;
+                 if (run.Program == OrderedProgram.Stroke)
+                 {
+-                    strokeVertices += _runs[r].Vertices;
++                    strokeVertices += 24;
+                 }
+                 else
+                 {

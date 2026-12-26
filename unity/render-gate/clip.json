@@ -133,16 +133,16 @@
                         "type": "GRADIENT_LINEAR",
                         "gradientHandlePositions": [
                           {
-                            "x": 0.0,
-                            "y": 0.5
+                            "x": 0.5,
+                            "y": 0.125
                           },
                           {
-                            "x": 1.0,
-                            "y": 0.5
+                            "x": 0.5,
+                            "y": 1.125
                           },
                           {
                             "x": 0.0,
-                            "y": 1.0
+                            "y": 0.125
                           }
                         ],
                         "gradientStops": [
@@ -157,8 +157,8 @@
                           },
                           {
                             "color": {
-                              "r": 0.0,
-                              "g": 1.0,
+                              "r": 1.0,
+                              "g": 0.0,
                               "b": 0.0,
                               "a": 1.0
                             },
@@ -399,6 +399,429 @@
                         "children": []
                       }
                     ]
+                  }
+                ]
+              },
+              {
+                "id": "1:14",
+                "name": "rounded",
+                "type": "FRAME",
+                "scrollBehavior": "SCROLLS",
+                "blendMode": "PASS_THROUGH",
+                "clipsContent": false,
+                "fills": [
+                  {
+                    "blendMode": "NORMAL",
+                    "type": "SOLID",
+                    "color": {
+                      "r": 1.0,
+                      "g": 1.0,
+                      "b": 0.0,
+                      "a": 1.0
+                    }
+                  }
+                ],
+                "strokes": [],
+                "strokeWeight": 1,
+                "absoluteBoundingBox": {
+                  "x": 60,
+                  "y": 600,
+                  "width": 200,
+                  "height": 120
+                },
+                "constraints": {
+                  "vertical": "TOP",
+                  "horizontal": "LEFT"
+                },
+                "children": [],
+                "cornerRadius": 40
+              },
+              {
+                "id": "1:15",
+                "name": "rounded-clip",
+                "type": "FRAME",
+                "scrollBehavior": "SCROLLS",
+                "blendMode": "PASS_THROUGH",
+                "clipsContent": true,
+                "fills": [],
+                "strokes": [],
+                "strokeWeight": 1,
+                "absoluteBoundingBox": {
+                  "x": 360,
+                  "y": 580,
+                  "width": 160,
+                  "height": 150
+                },
+                "constraints": {
+                  "vertical": "TOP",
+                  "horizontal": "LEFT"
+                },
+                "children": [
+                  {
+                    "id": "1:16",
+                    "name": "rounded-one",
+                    "type": "FRAME",
+                    "scrollBehavior": "SCROLLS",
+                    "blendMode": "PASS_THROUGH",
+                    "clipsContent": false,
+                    "fills": [
+                      {
+                        "blendMode": "NORMAL",
+                        "type": "SOLID",
+                        "color": {
+                          "r": 1.0,
+                          "g": 0.0,
+                          "b": 1.0,
+                          "a": 1.0
+                        }
+                      }
+                    ],
+                    "strokes": [],
+                    "strokeWeight": 1,
+                    "absoluteBoundingBox": {
+                      "x": 380,
+                      "y": 600,
+                      "width": 200,
+                      "height": 120
+                    },
+                    "constraints": {
+                      "vertical": "TOP",
+                      "horizontal": "LEFT"
+                    },
+                    "children": [],
+                    "cornerRadius": 40
+                  }
+                ]
+              },
+              {
+                "id": "1:17",
+                "name": "rounded-outer-clip",
+                "type": "FRAME",
+                "scrollBehavior": "SCROLLS",
+                "blendMode": "PASS_THROUGH",
+                "clipsContent": true,
+                "fills": [],
+                "strokes": [],
+                "strokeWeight": 1,
+                "absoluteBoundingBox": {
+                  "x": 640,
+                  "y": 580,
+                  "width": 220,
+                  "height": 150
+                },
+                "constraints": {
+                  "vertical": "TOP",
+                  "horizontal": "LEFT"
+                },
+                "children": [
+                  {
+                    "id": "1:18",
+                    "name": "rounded-inner-clip",
+                    "type": "FRAME",
+                    "scrollBehavior": "SCROLLS",
+                    "blendMode": "PASS_THROUGH",
+                    "clipsContent": true,
+                    "fills": [],
+                    "strokes": [],
+                    "strokeWeight": 1,
+                    "absoluteBoundingBox": {
+                      "x": 660,
+                      "y": 620,
+                      "width": 260,
+                      "height": 110
+                    },
+                    "constraints": {
+                      "vertical": "TOP",
+                      "horizontal": "LEFT"
+                    },
+                    "children": [
+                      {
+                        "id": "1:19",
+                        "name": "rounded-two",
+                        "type": "FRAME",
+                        "scrollBehavior": "SCROLLS",
+                        "blendMode": "PASS_THROUGH",
+                        "clipsContent": false,
+                        "fills": [
+                          {
+                            "blendMode": "NORMAL",
+                            "type": "SOLID",
+                            "color": {
+                              "r": 0.0,
+                              "g": 1.0,
+                              "b": 0.0,
+                              "a": 1.0
+                            }
+                          }
+                        ],
+                        "strokes": [],
+                        "strokeWeight": 1,
+                        "absoluteBoundingBox": {
+                          "x": 680,
+                          "y": 600,
+                          "width": 200,
+                          "height": 120
+                        },
+                        "constraints": {
+                          "vertical": "TOP",
+                          "horizontal": "LEFT"
+                        },
+                        "children": [],
+                        "cornerRadius": 40
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "1:20",
+                "name": "radial-clip",
+                "type": "FRAME",
+                "scrollBehavior": "SCROLLS",
+                "blendMode": "PASS_THROUGH",
+                "clipsContent": true,
+                "fills": [],
+                "strokes": [],
+                "strokeWeight": 1,
+                "absoluteBoundingBox": {
+                  "x": 60,
+                  "y": 520,
+                  "width": 120,
+                  "height": 50
+                },
+                "constraints": {
+                  "vertical": "TOP",
+                  "horizontal": "LEFT"
+                },
+                "children": [
+                  {
+                    "id": "1:21",
+                    "name": "radial",
+                    "type": "FRAME",
+                    "scrollBehavior": "SCROLLS",
+                    "blendMode": "PASS_THROUGH",
+                    "clipsContent": false,
+                    "fills": [
+                      {
+                        "blendMode": "NORMAL",
+                        "type": "GRADIENT_RADIAL",
+                        "gradientHandlePositions": [
+                          {
+                            "x": 0.5,
+                            "y": -0.5
+                          },
+                          {
+                            "x": 0.5,
+                            "y": 3.5
+                          },
+                          {
+                            "x": -0.25,
+                            "y": -0.5
+                          }
+                        ],
+                        "gradientStops": [
+                          {
+                            "color": {
+                              "r": 1.0,
+                              "g": 0.0,
+                              "b": 0.0,
+                              "a": 1.0
+                            },
+                            "position": 0.0
+                          },
+                          {
+                            "color": {
+                              "r": 0.0,
+                              "g": 1.0,
+                              "b": 0.0,
+                              "a": 1.0
+                            },
+                            "position": 1.0
+                          }
+                        ]
+                      }
+                    ],
+                    "strokes": [],
+                    "strokeWeight": 1,
+                    "absoluteBoundingBox": {
+                      "x": 80,
+                      "y": 530,
+                      "width": 160,
+                      "height": 40
+                    },
+                    "constraints": {
+                      "vertical": "TOP",
+                      "horizontal": "LEFT"
+                    },
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "id": "1:22",
+                "name": "angular-clip",
+                "type": "FRAME",
+                "scrollBehavior": "SCROLLS",
+                "blendMode": "PASS_THROUGH",
+                "clipsContent": true,
+                "fills": [],
+                "strokes": [],
+                "strokeWeight": 1,
+                "absoluteBoundingBox": {
+                  "x": 360,
+                  "y": 520,
+                  "width": 120,
+                  "height": 50
+                },
+                "constraints": {
+                  "vertical": "TOP",
+                  "horizontal": "LEFT"
+                },
+                "children": [
+                  {
+                    "id": "1:23",
+                    "name": "angular",
+                    "type": "FRAME",
+                    "scrollBehavior": "SCROLLS",
+                    "blendMode": "PASS_THROUGH",
+                    "clipsContent": false,
+                    "fills": [
+                      {
+                        "blendMode": "NORMAL",
+                        "type": "GRADIENT_ANGULAR",
+                        "gradientHandlePositions": [
+                          {
+                            "x": 0.5,
+                            "y": -0.5
+                          },
+                          {
+                            "x": 0.5,
+                            "y": 3.5
+                          },
+                          {
+                            "x": -0.25,
+                            "y": -0.5
+                          }
+                        ],
+                        "gradientStops": [
+                          {
+                            "color": {
+                              "r": 1.0,
+                              "g": 1.0,
+                              "b": 0.0,
+                              "a": 1.0
+                            },
+                            "position": 0.0
+                          },
+                          {
+                            "color": {
+                              "r": 1.0,
+                              "g": 0.0,
+                              "b": 1.0,
+                              "a": 1.0
+                            },
+                            "position": 1.0
+                          }
+                        ]
+                      }
+                    ],
+                    "strokes": [],
+                    "strokeWeight": 1,
+                    "absoluteBoundingBox": {
+                      "x": 380,
+                      "y": 530,
+                      "width": 160,
+                      "height": 40
+                    },
+                    "constraints": {
+                      "vertical": "TOP",
+                      "horizontal": "LEFT"
+                    },
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "id": "1:24",
+                "name": "diamond-clip",
+                "type": "FRAME",
+                "scrollBehavior": "SCROLLS",
+                "blendMode": "PASS_THROUGH",
+                "clipsContent": true,
+                "fills": [],
+                "strokes": [],
+                "strokeWeight": 1,
+                "absoluteBoundingBox": {
+                  "x": 660,
+                  "y": 520,
+                  "width": 120,
+                  "height": 50
+                },
+                "constraints": {
+                  "vertical": "TOP",
+                  "horizontal": "LEFT"
+                },
+                "children": [
+                  {
+                    "id": "1:25",
+                    "name": "diamond",
+                    "type": "FRAME",
+                    "scrollBehavior": "SCROLLS",
+                    "blendMode": "PASS_THROUGH",
+                    "clipsContent": false,
+                    "fills": [
+                      {
+                        "blendMode": "NORMAL",
+                        "type": "GRADIENT_DIAMOND",
+                        "gradientHandlePositions": [
+                          {
+                            "x": 0.5,
+                            "y": -0.5
+                          },
+                          {
+                            "x": 0.5,
+                            "y": 3.5
+                          },
+                          {
+                            "x": -0.25,
+                            "y": -0.5
+                          }
+                        ],
+                        "gradientStops": [
+                          {
+                            "color": {
+                              "r": 1.0,
+                              "g": 0.0,
+                              "b": 1.0,
+                              "a": 1.0
+                            },
+                            "position": 0.0
+                          },
+                          {
+                            "color": {
+                              "r": 1.0,
+                              "g": 1.0,
+                              "b": 0.0,
+                              "a": 1.0
+                            },
+                            "position": 1.0
+                          }
+                        ]
+                      }
+                    ],
+                    "strokes": [],
+                    "strokeWeight": 1,
+                    "absoluteBoundingBox": {
+                      "x": 680,
+                      "y": 530,
+                      "width": 160,
+                      "height": 40
+                    },
+                    "constraints": {
+                      "vertical": "TOP",
+                      "horizontal": "LEFT"
+                    },
+                    "children": []
                   }
                 ]
               }

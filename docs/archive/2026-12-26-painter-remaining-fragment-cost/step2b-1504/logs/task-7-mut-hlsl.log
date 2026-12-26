@@ -1,0 +1,32 @@
+   Compiling dashc v0.0.0 (<worktrees>/v021-fragment-cost-3/crates/dashc)
+   Compiling package-gate v0.0.0 (<worktrees>/v021-fragment-cost-3/unity/package-gate)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 4.82s
+     Running tests/sdf_hlsl_is_generated.rs (target/debug/deps/sdf_hlsl_is_generated-ffecd1c5c4e824cc)
+
+running 7 tests
+test the_path_this_gate_reads_is_the_one_dashscene_gpu_includes ... ok
+test the_two_renamed_symbols_are_the_ones_the_record_names ... ok
+test every_function_the_wgsl_declares_survives_into_the_hlsl ... ok
+test the_piece_grow_bits_agree_across_the_three_places_that_state_them ... ok
+test the_committed_hlsl_is_what_the_wgsl_compiles_to ... FAILED
+test the_heap_row_widths_agree_across_the_three_places_that_state_them ... ok
+test the_shading_includes_the_generated_file_and_redefines_nothing_in_it ... ok
+
+failures:
+
+---- the_committed_hlsl_is_what_the_wgsl_compiles_to stdout ----
+
+thread 'the_committed_hlsl_is_what_the_wgsl_compiles_to' (223246075) panicked at unity/package-gate/tests/sdf_hlsl_is_generated.rs:53:9:
+unity/com.driftsys.dashscene/Runtime/Shaders/Sdf.hlsl is not what crates/dashscene-gpu/src/shaders/sdf.wgsl compiles to. Either the WGSL changed and the HLSL was not regenerated, or the HLSL was edited by hand. Run `just sdf-hlsl`; do not edit the HLSL.
+first difference at line 255:
+  committed:     return ((max(-(band_lo), 0.0) + margin) + largest);
+  generated:     return ((max(-(band_lo), 0.0) + largest) + margin);
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    the_committed_hlsl_is_what_the_wgsl_compiles_to
+
+test result: FAILED. 6 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+error: test failed, to rerun pass `-p package-gate --test sdf_hlsl_is_generated`

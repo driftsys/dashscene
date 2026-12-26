@@ -148,6 +148,16 @@ if (string.IsNullOrWhiteSpace(textFixture) || !File.Exists(textFixture))
 
 Console.WriteLine($"ffi-check: text fixture {textFixture}");
 
+// The gradients whose types are not in the order of the enum, for the check that cuts
+// a packed document. Refused rather than skipped, on the same rule.
+var gradientFixture = Environment.GetEnvironmentVariable("DASHSCENE_FFI_GRADIENT_FIXTURE");
+if (string.IsNullOrWhiteSpace(gradientFixture) || !File.Exists(gradientFixture))
+{
+    Console.Error.WriteLine("ffi-check: set DASHSCENE_FFI_GRADIENT_FIXTURE to gradients.dsb.");
+    Console.Error.WriteLine("ffi-check: `just unity-ffi` points it at unity/ffi-check/.");
+    return 2;
+}
+
 var failures = new List<string>();
 var checks = 0;
 
@@ -2523,9 +2533,11 @@ Check("KeywordsFor maps each bit to its own keyword, in bit order", () =>
     Expect(KindSetKeywords.Strokes == "DS_HAS_STROKES", "DS_HAS_STROKES was renamed");
     Expect(KindSetKeywords.OneClipBox == "DS_ONE_CLIP_BOX", "OneClipBox is not DS_ONE_CLIP_BOX");
     Expect(KindSetKeywords.OnlySolid == "DS_ONLY_SOLID", "OnlySolid is not DS_ONLY_SOLID");
-    Expect(
-        KindSetKeywords.OnlyGradient == "DS_ONLY_GRADIENT",
-        "OnlyGradient is not DS_ONLY_GRADIENT");
+    Expect(KindSetKeywords.OnlySquare == "DS_ONLY_SQUARE", "OnlySquare is not DS_ONLY_SQUARE");
+    Expect(KindSetKeywords.OnlyLinear == "DS_ONLY_LINEAR", "OnlyLinear is not DS_ONLY_LINEAR");
+    Expect(KindSetKeywords.OnlyRadial == "DS_ONLY_RADIAL", "OnlyRadial is not DS_ONLY_RADIAL");
+    Expect(KindSetKeywords.OnlyAngular == "DS_ONLY_ANGULAR", "OnlyAngular is not DS_ONLY_ANGULAR");
+    Expect(KindSetKeywords.OnlyDiamond == "DS_ONLY_DIAMOND", "OnlyDiamond is not DS_ONLY_DIAMOND");
     Expect(KindSetKeywords.OnlyStroke == "DS_ONLY_STROKE", "OnlyStroke is not DS_ONLY_STROKE");
 
     // The keyword that selects each program. An exchanged pair draws one kind
@@ -2533,8 +2545,16 @@ Check("KeywordsFor maps each bit to its own keyword, in bit order", () =>
     Expect(KindSetKeywords.ProgramKeyword(OrderedProgram.General) == null, "the general program has a keyword");
     Expect(KindSetKeywords.ProgramKeyword(OrderedProgram.Solid) == KindSetKeywords.OnlySolid,
         "the solid program is not selected by OnlySolid");
-    Expect(KindSetKeywords.ProgramKeyword(OrderedProgram.Gradient) == KindSetKeywords.OnlyGradient,
-        "the gradient program is not selected by OnlyGradient");
+    Expect(KindSetKeywords.ProgramKeyword(OrderedProgram.Square) == KindSetKeywords.OnlySquare,
+        "the square program is not selected by OnlySquare");
+    Expect(KindSetKeywords.ProgramKeyword(OrderedProgram.Linear) == KindSetKeywords.OnlyLinear,
+        "the linear program is not selected by OnlyLinear");
+    Expect(KindSetKeywords.ProgramKeyword(OrderedProgram.Radial) == KindSetKeywords.OnlyRadial,
+        "the radial program is not selected by OnlyRadial");
+    Expect(KindSetKeywords.ProgramKeyword(OrderedProgram.Angular) == KindSetKeywords.OnlyAngular,
+        "the angular program is not selected by OnlyAngular");
+    Expect(KindSetKeywords.ProgramKeyword(OrderedProgram.Diamond) == KindSetKeywords.OnlyDiamond,
+        "the diamond program is not selected by OnlyDiamond");
     Expect(KindSetKeywords.ProgramKeyword(OrderedProgram.Stroke) == KindSetKeywords.OnlyStroke,
         "the stroke program is not selected by OnlyStroke");
 
@@ -5069,16 +5089,29 @@ uint[] PaintOf(params PaintKindTag[] kinds)
     return paint;
 }
 
-/// The clip inputs of `count` instances at the origin with no clip box, for the
-/// checks whose instances name none.
-ClipInputs Unclipped(int count)
+/// The `Corners` stream of `count` instances whose four corner radii are `radius`.
+float[] Radii(int count, float radius)
 {
-    return new ClipInputs(
-        new float[count * 4],
-        new float[count * 4],
-        new float[count * 4],
+    return Enumerable.Repeat(radius, count * 4).ToArray();
+}
+
+/// Four gradient rows of zeros, so the type of each is linear. `PaintOf` gives a
+/// gradient the row 3.
+float[] LinearRows = new float[4 * PaintHeap.GradientWords * 4];
+
+/// The cut inputs of instances at the origin with no clip box and with the corner
+/// words `corners`, for the checks whose instances name no box.
+CutInputs Unclipped(float[] corners, float[] paints = null, int gradientBase = 0)
+{
+    return new CutInputs(
+        new float[corners.Length],
+        corners,
+        new float[corners.Length],
+        new float[corners.Length],
         Array.Empty<float>(),
         Array.Empty<float>(),
+        paints ?? LinearRows,
+        gradientBase,
         1.0f);
 }
 
@@ -5091,7 +5124,7 @@ List<(int Key, int Offset, int Count)> RunsOf(
     // what it was handed shows here.
     var into = new List<KeyedRun> { new KeyedRun(99, OrderedProgram.Stroke, OrderedClip.Loop, 99, 99) };
     DrawRouting.CutRuns(
-        PaintOf(kinds), atlas, Unclipped(kinds.Length), OrderedClip.None, count, textMaterials, c, into);
+        PaintOf(kinds), atlas, Unclipped(Radii(kinds.Length, 4)), OrderedClip.None, count, textMaterials, c, into);
     return into.Select(r => (r.Key, r.Offset, r.Count)).ToList();
 }
 
@@ -5100,7 +5133,7 @@ OrderedProgram[] ProgramsOf(PaintKindTag[] kinds, int[] atlas, int textMaterials
 {
     var into = new List<KeyedRun>();
     DrawRouting.CutRuns(
-        PaintOf(kinds), atlas, Unclipped(kinds.Length), OrderedClip.None, kinds.Length, textMaterials, c, into);
+        PaintOf(kinds), atlas, Unclipped(Radii(kinds.Length, 4)), OrderedClip.None, kinds.Length, textMaterials, c, into);
     return into.Select(r => r.Program).ToArray();
 }
 
@@ -5218,8 +5251,8 @@ Check("the ordered runs are cut at every change of kind, and each names its prog
     var programs = ProgramsOf(kinds, atlas, 1, MaterialClass.UnlitOverlay);
     var named = new[]
     {
-        OrderedProgram.Solid, OrderedProgram.Gradient, OrderedProgram.Stroke, OrderedProgram.Solid,
-        OrderedProgram.Stroke, OrderedProgram.Gradient, OrderedProgram.Solid, OrderedProgram.General,
+        OrderedProgram.Solid, OrderedProgram.Linear, OrderedProgram.Stroke, OrderedProgram.Solid,
+        OrderedProgram.Stroke, OrderedProgram.Linear, OrderedProgram.Solid, OrderedProgram.General,
         OrderedProgram.Solid,
     };
     Expect(programs.SequenceEqual(named),
@@ -5247,89 +5280,259 @@ Check("a glyph with no text material draws with the solid program, an unknown ki
         $"a lit painter's glyph runs: got {string.Join(", ", lit)}");
 });
 
-Check("past the most runs, the frame is cut by material alone and its nodes drawn with the general program", () =>
+Check("a solid whose four corner radii are zero draws with the square program", () =>
 {
-    // Solids and gradients that alternate: one run each while the cut by kind is
-    // kept.
-    const int Most = DrawRouting.MostOrderedRuns;
-    PaintKindTag[] Alternating(int length)
+    OrderedProgram Of(PaintKindTag kind, params float[] corners)
     {
-        return Enumerable.Range(0, length).Select(i => i % 2 == 0 ? N : Gr).ToArray();
+        return DrawRouting.ProgramFor(PaintOf(kind), Unclipped(corners), 0);
     }
 
-    int[] Nodes(int length)
+    Expect(Of(N, 0, 0, 0, 0) == OrderedProgram.Square, $"four zero radii give {Of(N, 0, 0, 0, 0)}");
+    Expect(Of(N, -0f, -0f, -0f, -0f) == OrderedProgram.Square,
+        $"four radii of minus zero give {Of(N, -0f, -0f, -0f, -0f)}");
+
+    // One radius that is not 0, in each of the four places alone.
+    foreach (var radius in new[] { 4f, -1f, float.NaN })
     {
-        return Enumerable.Repeat(-1, length).ToArray();
+        for (var place = 0; place < 4; place++)
+        {
+            var corners = new float[4];
+            corners[place] = radius;
+            Expect(Of(N, corners) == OrderedProgram.Solid,
+                $"a radius of {radius} in place {place} gives {Of(N, corners)}, not Solid");
+        }
     }
 
-    var kept = RunsOf(Alternating(Most), Nodes(Most), Most, 1, MaterialClass.UnlitOverlay);
-    Expect(kept.Count == Most, $"{Most} runs by kind were cut into {kept.Count}");
-    var keptPrograms = ProgramsOf(Alternating(Most), Nodes(Most), 1, MaterialClass.UnlitOverlay);
-    Expect(!keptPrograms.Contains(OrderedProgram.General),
-        "a frame of exactly the most runs is drawn with the general program");
-
-    // One more is the cut by material alone. `RunsOf` hands over a list that
-    // held a run, and the refused cut leaves its own runs in it, so one run
-    // also says that both were removed.
-    var past = RunsOf(Alternating(Most + 1), Nodes(Most + 1), Most + 1, 1, MaterialClass.UnlitOverlay);
-    var one = new[] { (Cls, 0, Most + 1) };
-    Expect(Same(past, one), $"past the bound: got {Shown(past)}, expected {Shown(one)}");
-    var pastPrograms = ProgramsOf(Alternating(Most + 1), Nodes(Most + 1), 1, MaterialClass.UnlitOverlay);
-    Expect(pastPrograms.SequenceEqual(new[] { OrderedProgram.General }),
-        $"past the bound the programs are {string.Join(", ", pastPrograms)}");
-
-    // The atlas still cuts there, and a glyph run between nodes stays its own.
-    var mixed = Alternating(Most + 1).Concat(new[] { G, G, N }).ToArray();
-    var atlas = Nodes(Most + 1).Concat(new[] { 0, 1, -1 }).ToArray();
-    var cut = RunsOf(mixed, atlas, mixed.Length, 2, MaterialClass.UnlitOverlay);
-    var byMaterial = new[] { (Cls, 0, Most + 1), (0, Most + 1, 1), (1, Most + 2, 1), (Cls, Most + 3, 1) };
-    Expect(Same(cut, byMaterial),
-        $"past the bound with glyphs: got {Shown(cut)}, expected {Shown(byMaterial)}");
-
-    // The bound is on the total number of runs of the cut by kind, whatever
-    // caused them. These nodes are all solids, so the kinds add no run, and
-    // both cuts give the same runs. The second cut has no bound and keeps each
-    // one, and every node then takes the general program.
-    var letters = Enumerable.Range(0, Most + 2).Select(i => i % 2 == 0 ? N : G).ToArray();
-    var sheets = Enumerable.Range(0, Most + 2).Select(i => i % 2 == 0 ? -1 : 0).ToArray();
-    var each = RunsOf(letters, sheets, letters.Length, 1, MaterialClass.UnlitOverlay);
-    Expect(each.Count == Most + 2, $"{Most + 2} runs by material were cut into {each.Count}");
-    var eachProgram = ProgramsOf(letters, sheets, 1, MaterialClass.UnlitOverlay);
-    Expect(eachProgram.All(p => p == OrderedProgram.General),
-        "past the bound, a solid between glyphs is not drawn with the general program");
+    // Only a solid is tested.
+    Expect(Of(Gr, 0, 0, 0, 0) == OrderedProgram.Linear, "a gradient with zero radii loses its program");
+    Expect(Of(St, 0, 0, 0, 0) == OrderedProgram.Stroke, "a stroke with zero radii loses its program");
+    // The corner words of a glyph are a rectangle in atlas texels.
+    Expect(Of(G, 0, 0, 0, 0) == OrderedProgram.Solid,
+        $"a glyph with no atlas and four zero words gives {Of(G, 0, 0, 0, 0)}, not Solid");
+    Expect(Of(G, 8, 8, 24, 40) == OrderedProgram.Solid,
+        $"a glyph with no atlas gives {Of(G, 8, 8, 24, 40)}, not Solid");
 });
 
-Check("the bound that a caller gives replaces the recorded one", () =>
+Check("the square program is chosen from the instance's own radii, and a run ends where it changes", () =>
 {
-    // The render gate forces the general program with a bound of 0. A solid alone
-    // is one run, which is more than 0 and far fewer than the recorded bound.
+    // Rounded, square, square, rounded, and a glyph with no atlas and zero words.
+    var kinds = new[] { N, N, N, N, G };
+    var corners = Radii(1, 4).Concat(Radii(2, 0)).Concat(Radii(1, 4)).Concat(Radii(1, 0)).ToArray();
     var into = new List<KeyedRun>();
     DrawRouting.CutRuns(
-        PaintOf(N), new[] { -1 }, Unclipped(1), OrderedClip.None, 1, 1, MaterialClass.UnlitOverlay, into, most: 0);
-    Expect(into.Count == 1 && into[0].Program == OrderedProgram.General,
-        $"with a bound of 0 a solid draws with {string.Join(", ", into.Select(r => r.Program))}, not General");
+        PaintOf(kinds), new[] { -1, -1, -1, -1, -1 }, Unclipped(corners), OrderedClip.None, 5, 1,
+        MaterialClass.UnlitOverlay, into);
+    var runs = into.Select(r => (r.Program, r.Offset, r.Count)).ToArray();
+    Expect(
+        runs.SequenceEqual(new[]
+        {
+            (OrderedProgram.Solid, 0, 1), (OrderedProgram.Square, 1, 2), (OrderedProgram.Solid, 3, 2),
+        }),
+        $"rounded, two square, rounded and a glyph: got {string.Join(", ", runs)}");
+});
+
+Check("a radius that leaves zero and comes back changes the program in the same cut", () =>
+{
+    // The same arrays in each cut, as the packer keeps them. Nothing but the
+    // radius changes.
+    var paint = PaintOf(N);
+    var corners = Radii(1, 0);
+    var into = new List<KeyedRun>();
+    OrderedProgram At(float radius)
+    {
+        corners[2] = radius;
+        DrawRouting.CutRuns(
+            paint, new[] { -1 }, Unclipped(corners), OrderedClip.None, 1, 1, MaterialClass.UnlitOverlay, into);
+        return into.Single().Program;
+    }
+
+    var programs = new[] { At(0), At(4), At(0) };
+    Expect(
+        programs.SequenceEqual(new[] { OrderedProgram.Square, OrderedProgram.Solid, OrderedProgram.Square }),
+        $"a radius of 0, 4 and 0 gives {string.Join(", ", programs)}");
+});
+
+/// The paint heap of `solids` solid rows and one gradient row for each of `types`.
+///
+/// Every float but the type is 7, which is the type of no gradient, so a reading
+/// of any other float of the heap gives the general program.
+float[] GradientRows(int solids, params float[] types)
+{
+    var paints = Enumerable.Repeat(7f, (solids + types.Length * PaintHeap.GradientWords) * 4).ToArray();
+    for (var row = 0; row < types.Length; row++)
+    {
+        paints[(solids + row * PaintHeap.GradientWords + 1) * 4 + 2] = types[row];
+    }
+    return paints;
+}
+
+/// The programs of the runs of one gradient per entry of `rows`, each drawing from
+/// that gradient row of `paints`.
+OrderedProgram[] GradientPrograms(float[] paints, int gradientBase, params uint[] rows)
+{
+    var paint = PaintOf(rows.Select(_ => Gr).ToArray());
+    for (var i = 0; i < rows.Length; i++)
+    {
+        paint[i * 4 + 1] = rows[i];
+    }
+    var into = new List<KeyedRun>();
+    DrawRouting.CutRuns(
+        paint, rows.Select(_ => -1).ToArray(), Unclipped(Radii(rows.Length, 0), paints, gradientBase),
+        OrderedClip.None, rows.Length, 1, MaterialClass.UnlitOverlay, into);
+    return into.Select(r => r.Program).ToArray();
+}
+
+Check("each gradient type draws with its own program, and an unknown one with the general program", () =>
+{
+    var expected = new Dictionary<GradientKind, OrderedProgram>
+    {
+        [GradientKind.Linear] = OrderedProgram.Linear,
+        [GradientKind.Radial] = OrderedProgram.Radial,
+        [GradientKind.Angular] = OrderedProgram.Angular,
+        [GradientKind.Diamond] = OrderedProgram.Diamond,
+    };
+    var wrong = Enum.GetValues<GradientKind>()
+        .Select(type => (Type: type, Program: GradientPrograms(GradientRows(0, (float)type), 0, 0).Single()))
+        .Where(got => got.Program != expected[got.Type])
+        .Select(got => $"{got.Type} gives {got.Program}")
+        .Concat(new[] { 4f, -1f, 0.5f, 1.5f, 2.5f, float.NaN }
+            .Select(type => (Type: type, Program: GradientPrograms(GradientRows(0, type), 0, 0).Single()))
+            .Where(got => got.Program != OrderedProgram.General)
+            .Select(got => $"a type of {got.Type} gives {got.Program}, not General"))
+        .ToArray();
+    Expect(wrong.Length == 0, string.Join("; ", wrong));
+});
+
+Check("the gradient type is read from the instance's own row, past the solid colours", () =>
+{
+    // Three solid colours, and three rows of different types, each drawn twice and
+    // not in row order.
+    const int Solids = 3;
+    var paints = GradientRows(
+        Solids, (float)GradientKind.Diamond, (float)GradientKind.Radial, (float)GradientKind.Angular);
+    var programs = GradientPrograms(paints, Solids * PaintHeap.SolidWords, 1, 1, 2, 0, 0, 2);
+    Expect(
+        programs.SequenceEqual(new[]
+        {
+            OrderedProgram.Radial, OrderedProgram.Angular, OrderedProgram.Diamond, OrderedProgram.Angular,
+        }),
+        $"gradients of rows 1, 1, 2, 0, 0 and 2: got {string.Join(", ", programs)}");
+});
+
+Check("the cut of a packed document gives each gradient the program of its type", () =>
+{
+    // **The arrays that the packer writes, as `BrgPainter` hands them to the cut.**
+    // Every other check of the cut has a heap written by hand, and does not see a
+    // packer that writes the type elsewhere or states another `GradientBase`. The
+    // expected row and program come from the frame's own tables and not from the
+    // packer. The document's types are not in the order of the enum, so a row number
+    // written in the place of a type is another type.
+    using var runtime = new DashsceneRuntime();
+    runtime.LoadDocument(File.ReadAllBytes(gradientFixture));
+    using var lease = runtime.AcquireFrame();
+    var packer = new FramePacker();
+    packer.Pack(lease.Frame, MaterialClass.UnlitOverlay);
+    Expect(packer.Diagnostics.IsClean, $"the fixture packs with diagnostics {packer.Diagnostics}");
+    Expect(lease.Frame.Solids.CountAsLong > 0, "the fixture has no solid colour before its gradients");
+
+    // One instance for each rect with a fill, in rect order: no node of the fixture has
+    // a stroke, a second fill or a part under another node, and its root has no fill.
+    var entries = FrameRows.Of<PaintEntry>(lease.Frame.PaintEntries);
+    var gradients = FrameRows.Of<Gradient>(lease.Frame.Gradients);
+    var fills = new List<PaintKind>();
+    foreach (var rect in FrameRows.Of<RectEntry>(lease.Frame.Rects))
+    {
+        var entry = entries[(int)rect.Paint];
+        if (entry.Fill.Tag != PaintTag.None)
+        {
+            fills.Add(entry.Fill);
+        }
+    }
+    Expect(packer.InstanceCount == fills.Count,
+        $"{fills.Count} filled rects pack to {packer.InstanceCount} instances");
+
+    var into = new List<KeyedRun>();
+    DrawRouting.CutRuns(
+        packer.Paint, packer.InstanceAtlas,
+        new CutInputs(
+            packer.Quad, packer.Corners, packer.Shade, packer.Pivot, packer.Extents, packer.ClipBoxes,
+            packer.Paints, packer.GradientBase, 1.0f),
+        OrderedClip.Loop, packer.InstanceCount, 0, MaterialClass.UnlitOverlay, into);
+
+    var seen = new HashSet<GradientKind>();
+    var wrong = new List<string>();
+    foreach (var run in into)
+    {
+        for (var i = run.Offset; i < run.Offset + run.Count; i++)
+        {
+            var fill = fills[i];
+            if (fill.Tag != PaintTag.Gradient)
+            {
+                continue;
+            }
+            if (packer.Paint[i * 4] != (uint)Gr || packer.Paint[(i * 4) + 1] != fill.Index)
+            {
+                wrong.Add($"instance {i} has kind {packer.Paint[i * 4]} and row "
+                    + $"{packer.Paint[(i * 4) + 1]}, not gradient row {fill.Index}");
+            }
+            var type = gradients[(int)fill.Index].Kind;
+            seen.Add(type);
+            var expected = type switch
+            {
+                GradientKind.Linear => OrderedProgram.Linear,
+                GradientKind.Radial => OrderedProgram.Radial,
+                GradientKind.Angular => OrderedProgram.Angular,
+                GradientKind.Diamond => OrderedProgram.Diamond,
+                _ => OrderedProgram.General,
+            };
+            if (run.Program != expected)
+            {
+                wrong.Add($"instance {i}, {type}, draws with {run.Program}");
+            }
+        }
+    }
+    Expect(wrong.Count == 0, string.Join("; ", wrong));
+    Expect(seen.SetEquals(Enum.GetValues<GradientKind>()),
+        $"the fixture packs the gradient types {string.Join(", ", seen)}, not all four");
+});
+
+Check("a gradient type that changes between two cuts changes the program", () =>
+{
+    // The same array in each cut, as the packer keeps it. Nothing but the type
+    // changes.
+    var paints = GradientRows(1, (float)GradientKind.Linear);
+    OrderedProgram At(GradientKind type)
+    {
+        paints[(1 + 1) * 4 + 2] = (float)type;
+        return GradientPrograms(paints, 1, 0).Single();
+    }
+
+    var programs = new[] { At(GradientKind.Radial), At(GradientKind.Diamond), At(GradientKind.Radial) };
+    Expect(
+        programs.SequenceEqual(new[] { OrderedProgram.Radial, OrderedProgram.Diamond, OrderedProgram.Radial }),
+        $"radial, diamond and radial give {string.Join(", ", programs)}");
 });
 
 Check("the most runs of a frame cut by kind is the recorded 64", () =>
 {
     // The value that `docs/design/unity-csharp-host.md` records with the reading
-    // behind it. The other checks derive their frames from the constant, so they
-    // hold for any value.
+    // behind it. Some of the other checks derive their frames from the constant.
+    // Others are written for 64, with frames of 64 and of 65 runs.
     Expect(DrawRouting.MostOrderedRuns == 64,
         $"MostOrderedRuns is {DrawRouting.MostOrderedRuns}, not the recorded 64");
 });
 
-Check("eighteen runs of alternating kinds keep the program of each kind", () =>
+Check("nineteen runs of alternating kinds keep the program of each kind", () =>
 {
     // The number of runs of the showcase's `surfaces` scene, which has the most
     // of the three scenes. A bound below it would draw that scene with the
     // general program. The number is written here and not derived from the
     // bound, so a lower bound fails.
-    const int Surfaces = 18;
+    const int Surfaces = 19;
     var kinds = Enumerable.Range(0, Surfaces).Select(i => i % 2 == 0 ? N : Gr).ToArray();
     var programs = ProgramsOf(kinds, Enumerable.Repeat(-1, Surfaces).ToArray(), 1, MaterialClass.UnlitOverlay);
     var expected = Enumerable.Range(0, Surfaces)
-        .Select(i => i % 2 == 0 ? OrderedProgram.Solid : OrderedProgram.Gradient);
+        .Select(i => i % 2 == 0 ? OrderedProgram.Solid : OrderedProgram.Linear);
     Expect(programs.SequenceEqual(expected),
         $"{Surfaces} alternating instances: got {string.Join(", ", programs)}");
 });
@@ -5365,13 +5568,16 @@ OrderedClip ClipOf(
     // The piece is row 1, after a row far outside every box.
     var extents = new float[] { 900, 900, 901, 901 }.Concat(piece ?? new float[4]).ToArray();
     var named = word ?? (piece == null ? 0.0f : (2 * PaintHeap.ExtentIndexScale) + PaintHeap.GrowLeft);
-    var inputs = new ClipInputs(
+    var inputs = new CutInputs(
         new float[] { 900, 900, 1, 1 }.Concat(quad).ToArray(),
+        Radii(2, 4),
         new float[] { 1, 0, 0, 0, 1, outset, rotation, named },
         // The instance before this one turns about a point far from every box.
         new float[] { 1e6f, 1e6f, 0, 0, pivot[0], pivot[1], 0, 0 },
         extents,
         heap,
+        LinearRows,
+        0,
         edge);
     return DrawRouting.ClipStateOf(
         new uint[] { 0, 0, 0, 1, (uint)N, 0, 1, (uint)boxes.Length }, inputs, 1);
@@ -5410,7 +5616,7 @@ Check("an instance that lies inside every clip box needs no clip code", () =>
 {
     // No box at all, and the arrays that hold them are empty.
     IsNone(
-        DrawRouting.ClipStateOf(PaintOf(N), Unclipped(1), 0),
+        DrawRouting.ClipStateOf(PaintOf(N), Unclipped(Radii(1, 4)), 0),
         "an instance with a clip count of 0");
     IsNone(ClipOf(), "an instance well inside one box");
     IsNone(ClipOf(boxes: new[] { ClipBoxOf(), new float[] { 40, 30, 20, 20, 0, 0, 0, 0 } }),
@@ -5472,8 +5678,9 @@ Check("a clipped instance takes the clip code when the edge width is not above z
             edge: 0),
         "a quad on the edge of its box, with an edge width of 0");
 
-    var none = new ClipInputs(
-        new float[4], new float[4], new float[4], Array.Empty<float>(), Array.Empty<float>(), 0.0f);
+    var none = new CutInputs(
+        new float[4], Radii(1, 4), new float[4], new float[4], Array.Empty<float>(), Array.Empty<float>(),
+        LinearRows, 0, 0.0f);
     IsNone(DrawRouting.ClipStateOf(PaintOf(N), none, 0), "an instance with no clip box, with an edge width of 0");
 });
 
@@ -5652,6 +5859,22 @@ List<(int Key, OrderedClip Clip, int Offset, int Count)> ClipRunsOf(
     float[] pivots = null,
     int[] counts = null)
 {
+    var into = new List<KeyedRun>();
+    CutClipped(into, kinds, lefts, edge, documentClip, c, pivots, counts);
+    return into.Select(r => (r.Key, r.Clip, r.Offset, r.Count)).ToList();
+}
+
+/// Cut the frame that `ClipRunsOf` describes into the given list.
+void CutClipped(
+    List<KeyedRun> into,
+    PaintKindTag[] kinds,
+    float[] lefts,
+    float edge,
+    OrderedClip documentClip,
+    MaterialClass c,
+    float[] pivots = null,
+    int[] counts = null)
+{
     var paint = PaintOf(kinds);
     for (var i = 0; i < kinds.Length; i++)
     {
@@ -5659,16 +5882,17 @@ List<(int Key, OrderedClip Clip, int Offset, int Count)> ClipRunsOf(
         paint[i * 4 + 3] = (uint)(counts?[i] ?? 1);
     }
     var atlas = kinds.Select(k => k == G ? 0 : -1).ToArray();
-    var inputs = new ClipInputs(
+    var inputs = new CutInputs(
         lefts.SelectMany(x => new float[] { x, 40, 4, 4 }).ToArray(),
+        Radii(kinds.Length, 4),
         new float[kinds.Length * 4],
         (pivots ?? lefts).SelectMany(x => new float[] { x, 40, 0, 0 }).ToArray(),
         Array.Empty<float>(),
         ClipBoxOf().Concat(ClipBoxOf()).ToArray(),
+        LinearRows,
+        0,
         edge);
-    var into = new List<KeyedRun>();
     DrawRouting.CutRuns(paint, atlas, inputs, documentClip, kinds.Length, 1, c, into);
-    return into.Select(r => (r.Key, r.Clip, r.Offset, r.Count)).ToList();
 }
 
 Check("the ordered runs are cut where the clip state changes, for nodes and for glyphs", () =>
@@ -5721,23 +5945,478 @@ Check("the same frame cut again with a larger edge width takes the clip code", (
     Expect(wide.SequenceEqual(new[] { (Cls, OneBox, 0, 1) }), $"at a width of 1.5: {string.Join(", ", wide)}");
 });
 
-Check("past the most runs, every run takes the clip state of the document", () =>
-{
-    // Clip states that alternate count towards the bound as kinds do.
-    const int Most = DrawRouting.MostOrderedRuns;
-    var kept = ClipRunsOf(
-        Enumerable.Repeat(N, Most).ToArray(),
-        Enumerable.Range(0, Most).Select(i => i % 2 == 0 ? 50f : 10f).ToArray());
-    Expect(kept.Count == Most, $"{Most} runs by clip state were cut into {kept.Count}");
+/// The gradient rows that a `CutCase` names by its type: one row for each of the
+/// four types, then one whose type is no gradient's.
+var TypeRows = GradientRows(
+    0, (float)GradientKind.Linear, (float)GradientKind.Radial, (float)GradientKind.Angular,
+    (float)GradientKind.Diamond, 7f);
 
-    var kinds = Enumerable.Repeat(N, Most + 1).Append(G).ToArray();
-    var lefts = Enumerable.Range(0, Most + 2).Select(i => i % 2 == 0 ? 50f : 10f).ToArray();
+/// The packed arrays of a frame of `cases`, each a 4 by 4 instance that lies inside
+/// its clip boxes or that each of them cuts.
+(uint[] Paint, int[] Atlas, CutInputs Inputs) FrameOf(CutCase[] cases)
+{
+    var paint = PaintOf(cases.Select(x => x.Kind).ToArray());
+    for (var i = 0; i < cases.Length; i++)
+    {
+        if (cases[i].Kind == Gr)
+        {
+            paint[i * 4 + 1] = (uint)cases[i].Type;
+        }
+        paint[i * 4 + 2] = 0u;
+        paint[i * 4 + 3] = (uint)cases[i].Boxes;
+    }
+    var placed = cases.SelectMany(x => new float[] { x.Inside ? 50 : 10, 40, 4, 4 }).ToArray();
+    var inputs = new CutInputs(
+        placed,
+        cases.SelectMany(x => Radii(1, x.Radius)).ToArray(),
+        new float[cases.Length * 4],
+        placed,
+        Array.Empty<float>(),
+        ClipBoxOf().Concat(ClipBoxOf()).ToArray(),
+        TypeRows,
+        0,
+        1.0f);
+    return (paint, cases.Select(x => x.Atlas).ToArray(), inputs);
+}
+
+/// The runs `DrawRouting.CutRuns` cuts from `cases`, in a painter with two atlases.
+/// The document's clip state is the loop unless one is given. Without `most` the
+/// bound is the default of `CutRuns`, which is the one that the painter uses.
+KeyedRun[] CutOf(
+    CutCase[] cases,
+    MaterialClass c = MaterialClass.UnlitOverlay,
+    bool general = false,
+    int? most = null,
+    OrderedClip document = OrderedClip.Loop)
+{
+    var (paint, atlas, inputs) = FrameOf(cases);
+    // Seeded with a run that no frame has, so a cut that does not clear the list
+    // fails.
+    var into = new List<KeyedRun> { new KeyedRun(99, OrderedProgram.Stroke, OrderedClip.Loop, 99, 99) };
+    if (most is { } bound)
+    {
+        DrawRouting.CutRuns(paint, atlas, inputs, document, cases.Length, 2, c, into, general, bound);
+    }
+    else
+    {
+        DrawRouting.CutRuns(paint, atlas, inputs, document, cases.Length, 2, c, into, general);
+    }
+    return into.ToArray();
+}
+
+string Listed(IEnumerable<KeyedRun> runs)
+{
+    return string.Join(", ", runs.Select(r => (r.Key, r.Program, r.Clip, r.Offset, r.Count)));
+}
+
+void ExpectRuns(string frame, KeyedRun[] got, params KeyedRun[] expected)
+{
+    Expect(got.SequenceEqual(expected),
+        $"{frame}: got {got.Length} run(s) {Listed(got)}, expected {expected.Length}: {Listed(expected)}");
+}
+
+/// `length` instances that take the entries of `cases` in turn.
+CutCase[] InTurn(int length, params CutCase[] cases)
+{
+    return Enumerable.Range(0, length).Select(i => cases[i % cases.Length]).ToArray();
+}
+
+var Rounded = new CutCase(N);
+var SquareBox = new CutCase(N, Radius: 0);
+var Outline = new CutCase(St);
+var Label = new CutCase(G, Atlas: 0);
+var CutLabel = new CutCase(G, Atlas: 0, Boxes: 1, Inside: false);
+
+Check("a frame whose cut by material key has as many runs keeps its programs above the bound", () =>
+{
+    // Each row of a list is a solid and its label. The cut by material key has 66
+    // runs too, so it would save no draw.
+    var rows = InTurn(66, Rounded, Label);
+    ExpectRuns(
+        "33 rows of a solid and a label", CutOf(rows),
+        Enumerable.Range(0, 66).Select(i => i % 2 == 0
+            ? new KeyedRun(Cls, OrderedProgram.Solid, None, i, 1)
+            : new KeyedRun(0, OrderedProgram.General, None, i, 1)).ToArray());
+
+    // One more clip state inside the last run of glyphs: 67 runs against 66.
+    ExpectRuns(
+        "the same with one clip state more", CutOf(rows.Append(CutLabel).ToArray()),
+        Enumerable.Range(0, 66).Select(i => i % 2 == 0
+            ? new KeyedRun(Cls, OrderedProgram.General, Loop, i, 1)
+            : new KeyedRun(0, OrderedProgram.General, Loop, i, i == 65 ? 2 : 1)).ToArray());
+});
+
+Check("sixty-four runs keep their programs, whatever the cut by material key has", () =>
+{
+    ExpectRuns(
+        "64 alternating solids and strokes", CutOf(InTurn(64, Rounded, Outline)),
+        Enumerable.Range(0, 64).Select(i => new KeyedRun(
+            Cls, i % 2 == 0 ? OrderedProgram.Solid : OrderedProgram.Stroke, None, i, 1)).ToArray());
+});
+
+Check("past the bound, square solids join the rounded ones before the kinds are given up", () =>
+{
+    // The run that rejects the full cut is the last instance of the first frame.
+    foreach (var length in new[] { 65, 100 })
+    {
+        ExpectRuns(
+            $"{length} alternating square and rounded solids", CutOf(InTurn(length, SquareBox, Rounded)),
+            new KeyedRun(Cls, OrderedProgram.Solid, None, 0, length));
+    }
+
+    // Runs that are not merged keep their program and clip state, before the
+    // rejection and after it.
+    var clipped = new CutCase(N, Radius: 0, Boxes: 1, Inside: false);
+    var frame = new[] { Outline, clipped }
+        .Concat(InTurn(65, SquareBox, Rounded))
+        .Concat(new[] { clipped, Label, Outline })
+        .ToArray();
+    ExpectRuns(
+        "a stroke, a clipped square, squares and rounded, a clipped square, a label and a stroke", CutOf(frame),
+        new KeyedRun(Cls, OrderedProgram.Stroke, None, 0, 1),
+        new KeyedRun(Cls, OrderedProgram.Solid, OneBox, 1, 1),
+        new KeyedRun(Cls, OrderedProgram.Solid, None, 2, 65),
+        new KeyedRun(Cls, OrderedProgram.Solid, OneBox, 67, 1),
+        new KeyedRun(0, OrderedProgram.General, None, 68, 1),
+        new KeyedRun(Cls, OrderedProgram.Stroke, None, 69, 1));
+});
+
+Check("past the bound, alternating gradient types take the general program and the document's clip state", () =>
+{
+    var linear = new CutCase(Gr, Type: (int)GradientKind.Linear);
+    var radial = new CutCase(Gr, Type: (int)GradientKind.Radial);
     foreach (var document in new[] { None, Loop })
     {
-        var past = ClipRunsOf(kinds, lefts, documentClip: document);
-        var expected = new[] { (Cls, document, 0, Most + 1), (0, document, Most + 1, 1) };
-        Expect(past.SequenceEqual(expected),
-            $"past the bound: got {string.Join(", ", past)}, expected {string.Join(", ", expected)}");
+        ExpectRuns(
+            "65 alternating linear and radial gradients", CutOf(InTurn(65, linear, radial), document: document),
+            new KeyedRun(Cls, OrderedProgram.General, document, 0, 65));
+    }
+
+    // Clip states that alternate count towards the bound as kinds do.
+    var clipped = new CutCase(N, Boxes: 1, Inside: false);
+    ExpectRuns(
+        "65 solids that a box cuts in turn", CutOf(InTurn(65, Rounded, clipped)),
+        new KeyedRun(Cls, OrderedProgram.General, Loop, 0, 65));
+
+    // The atlas still ends a run there.
+    ExpectRuns(
+        "the gradients, a glyph of each atlas and a solid",
+        CutOf(InTurn(65, linear, radial)
+            .Concat(new[] { Label, new CutCase(G, Atlas: 1), Rounded }).ToArray()),
+        new KeyedRun(Cls, OrderedProgram.General, Loop, 0, 65),
+        new KeyedRun(0, OrderedProgram.General, Loop, 65, 1),
+        new KeyedRun(1, OrderedProgram.General, Loop, 66, 1),
+        new KeyedRun(Cls, OrderedProgram.General, Loop, 67, 1));
+});
+
+Check("a frame that loses the full cut can lose the one with merged solids later", () =>
+{
+    // The first 70 instances are one run once their solids are merged. The strokes
+    // and solids after them add one run each.
+    CutCase[] Frame(int more)
+    {
+        return InTurn(70, SquareBox, Rounded).Concat(InTurn(more, Outline, Rounded)).ToArray();
+    }
+
+    ExpectRuns(
+        "64 runs of merged solids and strokes", CutOf(Frame(63)),
+        Enumerable.Range(0, 64).Select(i => i == 0
+            ? new KeyedRun(Cls, OrderedProgram.Solid, None, 0, 70)
+            : new KeyedRun(
+                Cls, i % 2 == 0 ? OrderedProgram.Solid : OrderedProgram.Stroke, None, 69 + i, 1)).ToArray());
+
+    // The run that rejects the second cut is the last instance, and then not.
+    foreach (var more in new[] { 64, 80 })
+    {
+        ExpectRuns(
+            $"squares and rounded, then {more} strokes and solids", CutOf(Frame(more)),
+            new KeyedRun(Cls, OrderedProgram.General, Loop, 0, 70 + more));
+    }
+});
+
+Check("a lit painter's node ends a glyph run in every cut", () =>
+{
+    // A lit painter's glyph runs differ in clip state alone, so its frame has the
+    // full cut or the one by material key: the merge of the solids joins nothing.
+    const MaterialClass Lit = MaterialClass.LitOpaque;
+    ExpectRuns(
+        "a glyph, a node and a glyph", CutOf(new[] { Label, Rounded, Label }, Lit),
+        new KeyedRun(0, OrderedProgram.General, None, 0, 1),
+        new KeyedRun(0, OrderedProgram.General, None, 2, 1));
+    ExpectRuns(
+        "the same, by material key", CutOf(new[] { Label, Rounded, Label }, Lit, general: true),
+        new KeyedRun(0, OrderedProgram.General, Loop, 0, 1),
+        new KeyedRun(0, OrderedProgram.General, Loop, 2, 1));
+
+    // The node before the run that rejects the cut, and after it.
+    foreach (var before in new[] { 33, 65 })
+    {
+        var frame = InTurn(before, Label, CutLabel).Append(Rounded)
+            .Concat(InTurn(33, Label, CutLabel)).ToArray();
+        ExpectRuns(
+            $"{before} glyphs of alternating clip state, a node and 33 more", CutOf(frame, Lit),
+            new KeyedRun(0, OrderedProgram.General, Loop, 0, before),
+            new KeyedRun(0, OrderedProgram.General, Loop, before + 1, 33));
+    }
+});
+
+Check("no instance, and nodes of a lit painter alone, give no run in any cut", () =>
+{
+    // A bound of 0 rejects a cut at its first run, and there is none.
+    foreach (var general in new[] { false, true })
+    {
+        foreach (var most in new[] { DrawRouting.MostOrderedRuns, 0 })
+        {
+            foreach (var c in Enum.GetValues<MaterialClass>())
+            {
+                ExpectRuns($"an empty frame of {c}", CutOf(Array.Empty<CutCase>(), c, general, most));
+            }
+            ExpectRuns(
+                "70 nodes of a lit painter",
+                CutOf(InTurn(70, SquareBox, Rounded, Outline), MaterialClass.LitOpaque, general, most));
+        }
+    }
+});
+
+Check("a cut that is asked for by material key alone names the general program", () =>
+{
+    ExpectRuns(
+        "one solid", CutOf(new[] { Rounded }, general: true),
+        new KeyedRun(Cls, OrderedProgram.General, Loop, 0, 1));
+    ExpectRuns(
+        "a solid, a stroke, a label and a square", CutOf(
+            new[] { Rounded, Outline, Label, SquareBox }, general: true, document: None),
+        new KeyedRun(Cls, OrderedProgram.General, None, 0, 2),
+        new KeyedRun(0, OrderedProgram.General, None, 2, 1),
+        new KeyedRun(Cls, OrderedProgram.General, None, 3, 1));
+});
+
+Check("the walk equals three separate cuts and the rule", () =>
+{
+    // The material of a case, written from the case and not read from
+    // `DrawRouting`. Null is an instance that the ordered path does not draw.
+    (int Key, OrderedProgram Program, OrderedClip Clip)? MaterialOf(CutCase x, MaterialClass c)
+    {
+        var clip = x.Boxes == 0 || x.Inside ? None : x.Boxes == 1 ? OneBox : Loop;
+        if (x.Kind == G && x.Atlas is 0 or 1)
+        {
+            return (x.Atlas, OrderedProgram.General, clip);
+        }
+        if (c != MaterialClass.UnlitOverlay)
+        {
+            return null;
+        }
+        var program = x.Kind switch
+        {
+            N => x.Radius == 0 ? OrderedProgram.Square : OrderedProgram.Solid,
+            G => OrderedProgram.Solid,
+            St => OrderedProgram.Stroke,
+            Gr => x.Type switch
+            {
+                0 => OrderedProgram.Linear,
+                1 => OrderedProgram.Radial,
+                2 => OrderedProgram.Angular,
+                3 => OrderedProgram.Diamond,
+                _ => OrderedProgram.General,
+            },
+            _ => OrderedProgram.General,
+        };
+        return (Cls, program, program == OrderedProgram.General && clip == OneBox ? Loop : clip);
+    }
+
+    // One cut of a whole frame: a run is a longest stretch of one material.
+    KeyedRun[] Cut((int Key, OrderedProgram Program, OrderedClip Clip)?[] materials)
+    {
+        var runs = new List<KeyedRun>();
+        for (var start = 0; start < materials.Length;)
+        {
+            var end = start + 1;
+            while (end < materials.Length && materials[end] == materials[start])
+            {
+                end++;
+            }
+            if (materials[start] is { } m)
+            {
+                runs.Add(new KeyedRun(m.Key, m.Program, m.Clip, start, end - start));
+            }
+            start = end;
+        }
+        return runs.ToArray();
+    }
+
+    var random = new Random(1504);
+    var kinds = new[] { N, N, N, G, Gr, St, (PaintKindTag)9 };
+    var radii = new[] { 0f, 0f, 4f, -1f, float.NaN };
+    CutCase Any()
+    {
+        return new CutCase(
+            kinds[random.Next(kinds.Length)], radii[random.Next(radii.Length)], random.Next(5), random.Next(3),
+            random.Next(3) != 0, random.Next(4) - 1);
+    }
+
+    const int Frames = 20000;
+    var results = new int[3];
+    for (var f = 0; f < Frames; f++)
+    {
+        // A few cases for each frame, so that a material comes back in it.
+        var palette = Enumerable.Range(0, random.Next(1, 6)).Select(_ => Any()).ToArray();
+        var cases = Enumerable.Range(0, random.Next(41)).Select(_ => palette[random.Next(palette.Length)]).ToArray();
+        var c = random.Next(4) == 0 ? MaterialClass.LitOpaque : MaterialClass.UnlitOverlay;
+        var document = random.Next(2) == 0 ? None : Loop;
+        var most = random.Next(1, 9);
+
+        var full = cases.Select(x => MaterialOf(x, c)).ToArray();
+        var cuts = new[]
+        {
+            Cut(full),
+            Cut(full.Select(m => m is { Program: OrderedProgram.Square } s
+                ? (s.Key, OrderedProgram.Solid, s.Clip) : m).ToArray()),
+            Cut(full.Select(m => m is { } s
+                ? (s.Key, OrderedProgram.General, document)
+                : ((int, OrderedProgram, OrderedClip)?)null).ToArray()),
+        };
+        var bound = Math.Max(most, cuts[2].Length);
+        var finest = Array.FindIndex(cuts, cut => cut.Length <= bound);
+        results[finest]++;
+        ExpectRuns(
+            $"frame {f} of {c}, bound {most}, cut {"abc"[finest]}, [{string.Join("; ", cases)}]",
+            CutOf(cases, c, most: most, document: document), cuts[finest]);
+    }
+    Expect(results.All(n => n >= 100), $"of {Frames} frames the three cuts gave {string.Join(", ", results)}");
+});
+
+Check("a second cut of a frame allocates nothing, whichever cut it takes", () =>
+{
+    var gradients = InTurn(
+        80, new CutCase(Gr, Type: (int)GradientKind.Linear), new CutCase(Gr, Type: (int)GradientKind.Radial));
+    foreach (var (name, cases, program) in new[]
+    {
+        ("the full cut", InTurn(40, Rounded, Outline), OrderedProgram.Solid),
+        ("the cut with merged solids", InTurn(80, SquareBox, Rounded), OrderedProgram.Solid),
+        ("the cut by material key", gradients, OrderedProgram.General),
+    })
+    {
+        var (paint, atlas, inputs) = FrameOf(cases);
+        var into = new List<KeyedRun>();
+        void Again()
+        {
+            DrawRouting.CutRuns(
+                paint, atlas, inputs, Loop, cases.Length, 2, MaterialClass.UnlitOverlay, into);
+        }
+
+        Again();
+        var before = GC.GetAllocatedBytesForCurrentThread();
+        Again();
+        var allocated = GC.GetAllocatedBytesForCurrentThread() - before;
+        Expect(allocated == 0, $"{name}: the second cut allocated {allocated} bytes");
+        Expect(into[0].Program == program && into.Count == (cases.Length == 40 ? 40 : 1),
+            $"the frame for {name} gives {Listed(into)}");
+    }
+});
+
+Check("at an edge width below the least one, the frame is cut by material key alone", () =>
+{
+    // One node of each kind and a glyph inside the clip box, and a solid that
+    // the box cuts.
+    var kinds = new[] { N, Gr, St, G, N };
+    var lefts = new float[] { 50, 50, 50, 50, 10 };
+    List<KeyedRun> At(float edge, OrderedClip document, MaterialClass c = MaterialClass.UnlitOverlay)
+    {
+        var into = new List<KeyedRun>();
+        CutClipped(into, kinds, lefts, edge, document, c);
+        return into;
+    }
+
+    string Named(List<KeyedRun> runs)
+    {
+        return string.Join(", ", runs.Select(r => (r.Key, r.Program, r.Clip, r.Offset, r.Count)));
+    }
+
+    // The value that `docs/design/unity-csharp-host.md` records, written here and
+    // not read from the constant. A larger one would send the frames of a host with
+    // small document units to the general program. One near 1e-5 would let the
+    // painter keep a bound width of 0.
+    const float Least = 1e-4f;
+    Expect(DrawRouting.LeastEdgeWidth == Least,
+        $"LeastEdgeWidth is {DrawRouting.LeastEdgeWidth:R}, not the recorded {Least:R}");
+
+    // 5e-6 is above zero, and Unity's comparison of the bound scalars does not
+    // tell it from 0. The last one is the largest `float` below the limit.
+    foreach (var edge in new[] { 0f, -1f, float.NaN, 5e-6f, MathF.BitDecrement(Least) })
+    {
+        foreach (var document in new[] { None, Loop })
+        {
+            var runs = At(edge, document);
+            Expect(runs.All(r => r.Program == OrderedProgram.General),
+                $"at an edge width of {edge:R} a run does not name General: {Named(runs)}");
+            Expect(runs.All(r => r.Clip == document),
+                $"at an edge width of {edge:R} a run does not have the document's {document}: {Named(runs)}");
+            // The nodes before the glyph join, whatever their kinds.
+            Expect(
+                runs.Select(r => (r.Key, r.Offset, r.Count))
+                    .SequenceEqual(new[] { (Cls, 0, 3), (0, 3, 1), (Cls, 4, 1) }),
+                $"at an edge width of {edge:R} the runs are {Named(runs)}");
+        }
+    }
+
+    // The limit itself keeps the program of each kind and the state of each
+    // instance. Each names one clip box, and so small a width is too little margin
+    // at these coordinates to leave the box out, so each state is the one-box one
+    // and never the document's.
+    foreach (var document in new[] { None, Loop })
+    {
+        ExpectRuns(
+            $"the least edge width in a document of state {document}", At(Least, document).ToArray(),
+            new KeyedRun(Cls, OrderedProgram.Solid, OneBox, 0, 1),
+            new KeyedRun(Cls, OrderedProgram.Linear, OneBox, 1, 1),
+            new KeyedRun(Cls, OrderedProgram.Stroke, OneBox, 2, 1),
+            new KeyedRun(0, OrderedProgram.General, OneBox, 3, 1),
+            new KeyedRun(Cls, OrderedProgram.Solid, OneBox, 4, 1));
+    }
+});
+
+Check("a frame after one with an edge width of zero has its kind programs again", () =>
+{
+    // One list, as the painter keeps one.
+    var kinds = new[] { N, Gr, St, G, N };
+    var lefts = new float[] { 50, 50, 50, 50, 10 };
+    var into = new List<KeyedRun>();
+    KeyedRun[] At(float edge)
+    {
+        CutClipped(into, kinds, lefts, edge, Loop, MaterialClass.UnlitOverlay);
+        return into.ToArray();
+    }
+
+    var before = At(1f);
+    var between = At(0f);
+    var after = At(1f);
+    Expect(before.Where(r => r.Key == Cls).All(r => r.Program != OrderedProgram.General),
+        "at a width of 1 a node's run names General");
+    Expect(between.All(r => r.Program == OrderedProgram.General),
+        "at a width of 0 a run names the program of one kind");
+    Expect(after.SequenceEqual(before), "a width of 1 after a width of 0 gives other runs than before it");
+});
+
+Check("at an edge width of zero a lit painter's cut glyph takes the document's clip state", () =>
+{
+    // The second glyph is cut by exactly one box.
+    var kinds = new[] { N, G, G };
+    var lefts = new float[] { 50, 50, 10 };
+    foreach (var document in new[] { None, Loop })
+    {
+        var runs = ClipRunsOf(kinds, lefts, edge: 0f, documentClip: document, c: MaterialClass.LitOpaque);
+        Expect(runs.SequenceEqual(new[] { (0, document, 1, 2) }),
+            $"a lit painter's glyph runs at a width of 0: {string.Join(", ", runs)}, not {document}");
+    }
+});
+
+Check("a stroke is drawn with the 24 vertices of its ring, and every other program draws a quad", () =>
+{
+    foreach (var program in Enum.GetValues<OrderedProgram>())
+    {
+        var expected = program == OrderedProgram.Stroke ? 24 : 6;
+        Expect(DrawRouting.VerticesOf(program) == expected,
+            $"{program} draws {DrawRouting.VerticesOf(program)} vertices per instance, not {expected}");
     }
 });
 
@@ -5762,7 +6441,7 @@ Check("an overlay painter has a class material per program and clip state it dra
                 $"class material {at} is not the one of {program} and {clip}");
         }
     }
-    Expect(indices.OrderBy(i => i).SequenceEqual(Enumerable.Range(0, 11)),
+    Expect(indices.OrderBy(i => i).SequenceEqual(Enumerable.Range(0, 23)),
         $"the class materials have the indices {string.Join(", ", indices)}");
 
     // Asked for it, the lookup answers with the loop, which is right for every
@@ -5787,8 +6466,8 @@ Check("an overlay painter has a class material per program and clip state it dra
         $"the text materials of three atlases have the indices {string.Join(", ", texts)}");
 
     Expect(DrawRouting.TextMaterials(1) == 3, "an atlas does not have three text materials");
-    Expect(DrawRouting.ClassMaterials(MaterialClass.UnlitOverlay) == 11,
-        "an overlay painter does not have two general class materials and three for each kind");
+    Expect(DrawRouting.ClassMaterials(MaterialClass.UnlitOverlay) == 23,
+        "an overlay painter does not have two general class materials and three for each other program");
     Expect(DrawRouting.ClassMaterials(MaterialClass.LitOpaque) == 1, "an opaque lit painter has a kind material");
     Expect(DrawRouting.ClassMaterials(MaterialClass.LitCutout) == 1, "a cutout lit painter has a kind material");
     // A lit painter's one material is the first, whatever the document clips.
@@ -5814,7 +6493,7 @@ Check("a lit painter's glyph runs are cut around its nodes, and its nodes cut no
     var one = new[] { (0, 0, 1) };
     Expect(Same(stray, one), $"a stray lit glyph: got {Shown(stray)}, expected {Shown(one)}");
     Expect(
-        DrawRouting.OrderedKeyOf(PaintOf(G), new[] { -1 }, 0, 1, MaterialClass.LitOpaque).Key
+        DrawRouting.OrderedKeyOf(PaintOf(G), new[] { -1 }, Unclipped(Radii(1, 4)), 0, 1, MaterialClass.LitOpaque).Key
             == DrawRouting.NotOrdered,
         "a lit glyph with no atlas resolves to a material on the ordered path");
 });
@@ -5825,17 +6504,17 @@ Check("a lit painter's node never takes a text material, whatever atlas it carri
     // packer writes has atlas -1, so only a fixture that gives a node a valid
     // atlas can tell a guard that is there from one that is not.
     Expect(
-        DrawRouting.OrderedKeyOf(PaintOf(N), new[] { 0 }, 0, 2, MaterialClass.LitOpaque).Key
+        DrawRouting.OrderedKeyOf(PaintOf(N), new[] { 0 }, Unclipped(Radii(1, 4)), 0, 2, MaterialClass.LitOpaque).Key
             == DrawRouting.NotOrdered,
         "a lit painter's node with atlas 0 resolves to a material on the ordered path");
     Expect(
-        DrawRouting.OrderedKeyOf(PaintOf(N), new[] { 1 }, 0, 2, MaterialClass.LitCutout).Key
+        DrawRouting.OrderedKeyOf(PaintOf(N), new[] { 1 }, Unclipped(Radii(1, 4)), 0, 2, MaterialClass.LitCutout).Key
             == DrawRouting.NotOrdered,
         "a lit cutout painter's node with atlas 1 resolves to a material on the ordered path");
     // **An overlay painter's node takes the class material whatever its atlas
     // says**: only a glyph reads the atlas.
     Expect(
-        DrawRouting.OrderedKeyOf(PaintOf(N), new[] { 0 }, 0, 2, MaterialClass.UnlitOverlay).Key == Cls,
+        DrawRouting.OrderedKeyOf(PaintOf(N), new[] { 0 }, Unclipped(Radii(1, 4)), 0, 2, MaterialClass.UnlitOverlay).Key == Cls,
         "an overlay painter's node with atlas 0 resolves to a text material");
     var runs = RunsOf(new[] { N, G, N }, new[] { 0, 0, 1 }, 3, 2, MaterialClass.LitOpaque);
     var expected = new[] { (0, 1, 1) };
@@ -5847,11 +6526,11 @@ Check("an atlas exactly at the material count is the class material, not an inde
 {
     // Two text materials: indices 0 and 1 are materials, 2 is one past the end.
     var paint = PaintOf(G);
-    Expect(DrawRouting.OrderedKeyOf(paint, new[] { 1 }, 0, 2, MaterialClass.UnlitOverlay).Key == 1,
+    Expect(DrawRouting.OrderedKeyOf(paint, new[] { 1 }, Unclipped(Radii(1, 4)), 0, 2, MaterialClass.UnlitOverlay).Key == 1,
         "the last text material's atlas does not resolve to itself");
-    Expect(DrawRouting.OrderedKeyOf(paint, new[] { 2 }, 0, 2, MaterialClass.UnlitOverlay).Key == Cls,
+    Expect(DrawRouting.OrderedKeyOf(paint, new[] { 2 }, Unclipped(Radii(1, 4)), 0, 2, MaterialClass.UnlitOverlay).Key == Cls,
         "an atlas equal to the material count resolves to an index past the array");
-    Expect(DrawRouting.OrderedKeyOf(paint, new[] { 2 }, 0, 2, MaterialClass.LitOpaque).Key
+    Expect(DrawRouting.OrderedKeyOf(paint, new[] { 2 }, Unclipped(Radii(1, 4)), 0, 2, MaterialClass.LitOpaque).Key
             == DrawRouting.NotOrdered,
         "a lit glyph with an atlas equal to the material count is drawn");
     var runs = RunsOf(new[] { G, G }, new[] { 1, 2 }, 2, 2, MaterialClass.UnlitOverlay);
@@ -6374,3 +7053,8 @@ if (checks == 0)
 
 Console.WriteLine($"ffi-check: {checks} checks passed");
 return 0;
+
+/// One instance of a frame for the checks of the three cuts. `Type` is a row of
+/// `TypeRows`, and `Inside` says that no clip box cuts the instance.
+internal readonly record struct CutCase(
+    PaintKindTag Kind, float Radius = 4, int Type = 0, int Boxes = 0, bool Inside = true, int Atlas = -1);

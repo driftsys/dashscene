@@ -1,0 +1,138 @@
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.61s
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.11s
+ffi-check: library <worktrees>/scratch-task10/target/debug/libdashscene_ffi.dylib
+ffi-check: fixture goldens/dsb/v03-paint.dsb
+ffi-check: text fixture goldens/dsb/v07-text-hug-in-fill.dsb
+  ok    every declared entry point resolves in the library
+  ok    every import is private, and reached through a forwarder that catches a missing symbol
+  ok    no [DllImport] hides in package sources this project does not compile
+  ok    ds_abi_version resolves and matches the package's DS_ABI_VERSION
+  ok    the handshake accepts a matching library (R-E16)
+  ok    a MISMATCHED version is refused, reporting both numbers (R-E16)
+  ok    the CONSTRUCTOR performs the handshake, not just the seam (R-E16)
+  ok    a runtime is created and freed, and says so on both properties
+  ok    a tick with no document is NoDocument, and carries a message
+  ok    bytes that are not a .dsb are Open
+  ok    a mapped load of a missing path is Map
+  ok    a document at an OFFSET inside a container loads (story #1124)
+  ok    DocumentRange refuses a range that cannot name bytes, before any call
+  ok    a missing entry point is reported as an ABI mismatch with equal numbers
+  ok    EVERY forwarder turns a missing symbol into the R-E16 type, named for itself
+  ok    the reported version is READ from the library, not assumed equal (#1308)
+  ok    a library exporting NEITHER the symbol nor the handshake is handed back unchanged
+  ok    a package newer than its library passes the handshake and constructs (#1308)
+  ok    every managed entry point a host can call reports the missing symbol
+  ok    Dispose reports a free that never reached the library, and does not throw
+  ok    Dispose records a LEASE release that never reached the library, and does not throw
+  ok    a free that ANSWERS, with no channel to describe it, still does not throw
+  ok    a runtime CAN be freed while LastDisposeStatus reports a failure
+  ok    the ranged loader over a whole file equals the path loader, and so does WholeFile
+  ok    a retired handle is BadHandle
+  ok    a real document loads, and its frame's strides all match (R-E17)
+  ok    a MUTATED row size makes the host refuse EVERY array (R-E17)
+  ok    the pieces slice names its rects and lies inside them, and the band reaches it (story #1450)
+  ok    a second acquire is refused with FrameLeased
+  ok    a tick under an outstanding lease is FrameLeased
+  ok    releasing ends the lease, and ticking works again
+  ok    disposing a runtime with a lease outstanding still frees it
+  ok    a released lease refuses to hand out its frame
+  ok    a reduced commit rate averages the rate that was asked for
+  ok    a reduced commit rate conserves scene time
+  ok    a commit rate of 0 commits every frame and reports the frame delta
+  ok    the wrapper refuses a second acquire before the library has to
+  ok    NearestDivisor advises a rate that divides, or leaves it alone
+  ok    the settle loop skips only when nothing advanced and nothing is pending
+  ok    an unchanged heap table is not uploaded again, and a changed one is
+  ok    a fresh runtime's first tick advances, so a load needs no forced redraw
+  ok    the kind set is the document's, and a lease does not change it
+  ok    the gradient strip is one baked row per gradient, and row 0 is the ramp
+  ok    the strip is copied again when the bake moves, and not otherwise
+  ok    KeywordsFor maps each bit to its own keyword, in bit order
+  ok    the thread-cost arithmetic is the frame-cost line's
+  ok    the accumulator's window is 240 frames after 60 warmed up, and is not re-warmed
+  ok    a key change discards the partial window rather than carrying it
+  ok    a steady frame allocates no managed bytes in the accumulator
+  ok    a counter this player cannot record is an em dash on the line, never a zero
+  ok    240 known GPU times close one window, and its line is the published text
+  ok    239 GPU times leave the window open
+  ok    an unread GPU time is counted and excluded from the statistics
+  ok    a window with no GPU time read reports em dashes, never zeros
+  ok    Reset discards the open GPU-time window
+  ok    an extent change discards the open GPU-time window
+  ok    an entry change discards the open GPU-time window, though both carry one label
+  ok    a new label for the same entry leaves the GPU-time window open
+
+  ok    the packer turns a real frame into instances (D5)
+  ok    the packer's growth preserves the instances already written
+  ok    the opaque material class refuses each thing it cannot express (P4)
+  ok    a solid, gradient or stroke row past its table is refused, and the last row of each is drawn
+  ok    a cut rect packs its ink once per piece, on its box, with the lean painter's extent word (story #1450)
+  ok    a dirty rect that gains a cut piece renumbers the extents behind it, and is packed whole (story #1450)
+  ok    on the opaque class a refused core does not leave a hole: the frame packs whole (story #1450)
+  ok    a piece past the rect table is refused, and a change between whole and cut packs whole (story #1450)
+  ok    a covered rect's glyph run still packs (story #1450)
+  ok    a document loaded with faces reports its atlas, and one without reports none
+  ok    an atlas index is a font slot, and the C# loop reads each one (#1123 D2)
+  ok    an index past the set is NoSuchAtlas, and the package's enum names it
+  ok    reading atlases with no document is refused rather than answered as none
+  ok    the copied glyph table is sorted, and TryGlyph finds every row in it
+  ok    the packer turns glyph runs into instances, and says so when it cannot
+  ok    a run naming an atlas the installed set does not hold is a corrupt row
+  ok    the glyph geometry is the reference painter's, rule by rule (#851)
+  ok    a run the packer could not resolve gets a ZEROED heap row
+  ok    StreamLayout is FillStaging's layout: a batch head, then five streams
+  ok    a ranged upload needs all five of its conditions, and each one alone refuses
+  ok    a run table a dirty walk cannot follow is refused, both shapes
+  ok    coalescing follows dashscene-gpu's dirty_ranges, all four cases
+  ok    each class takes the path its record names, and a glyph takes the ordered one
+  ok    the BRG-path count is the culling callback's predicate over the range
+  ok    the ordered runs follow instance order and are cut at every material change
+  ok    the ordered runs are cut at every change of kind, and each names its program
+  ok    a glyph with no text material draws with the solid program, an unknown kind with the general one
+  ok    a solid whose four corner radii are zero draws with the square program
+  ok    the square program is chosen from the instance's own radii, and a run ends where it changes
+  ok    a radius that leaves zero and comes back changes the program in the same cut
+  ok    each gradient type draws with its own program, and an unknown one with the general program
+  ok    the gradient type is read from the instance's own row, past the solid colours
+  ok    a gradient type that changes between two cuts changes the program
+  ok    the most runs of a frame cut by kind is the recorded 64
+  ok    nineteen runs of alternating kinds keep the program of each kind
+  ok    an instance that lies inside every clip box needs no clip code
+  ok    the clip test keeps an instance clear of the squares of all four rounded corners
+  ok    a clipped instance takes the clip code when the edge width is not above zero
+  ok    a clipped instance takes the clip code when the edge width is small against its coordinates
+  ok    a glyph whose text node turns about a distant pivot takes the clip code
+  ok    an instance that a clip box may cut takes the one-box state with one box, and the loop with two
+  ok    a NaN in any input of the clip test selects the clip code
+  ok    the ordered runs are cut where the clip state changes, for nodes and for glyphs
+  ok    the general program takes the loop for an instance with one clip box
+  ok    the same frame cut again with a larger edge width takes the clip code
+  FAIL  a frame whose cut by material key has as many runs keeps its programs above the bound: the same with one clip state more: got 67 run(s) (-1, General, None, 0, 1), (0, General, None, 1, 1), (-1, General, None, 2, 1), (0, General, None, 3, 1), (-1, General, None, 4, 1), (0, General, None, 5, 1), (-1, General, None, 6, 1), (0, General, None, 7, 1), (-1, General, None, 8, 1), (0, General, None, 9, 1), (-1, General, None, 10, 1), (0, General, None, 11, 1), (-1, General, None, 12, 1), (0, General, None, 13, 1), (-1, General, None, 14, 1), (0, General, None, 15, 1), (-1, General, None, 16, 1), (0, General, None, 17, 1), (-1, General, None, 18, 1), (0, General, None, 19, 1), (-1, General, None, 20, 1), (0, General, None, 21, 1), (-1, General, None, 22, 1), (0, General, None, 23, 1), (-1, General, None, 24, 1), (0, General, None, 25, 1), (-1, General, None, 26, 1), (0, General, None, 27, 1), (-1, General, None, 28, 1), (0, General, None, 29, 1), (-1, General, None, 30, 1), (0, General, None, 31, 1), (-1, General, None, 32, 1), (0, General, None, 33, 1), (-1, General, None, 34, 1), (0, General, None, 35, 1), (-1, General, None, 36, 1), (0, General, None, 37, 1), (-1, General, None, 38, 1), (0, General, None, 39, 1), (-1, General, None, 40, 1), (0, General, None, 41, 1), (-1, General, None, 42, 1), (0, General, None, 43, 1), (-1, General, None, 44, 1), (0, General, None, 45, 1), (-1, General, None, 46, 1), (0, General, None, 47, 1), (-1, General, None, 48, 1), (0, General, None, 49, 1), (-1, General, None, 50, 1), (0, General, None, 51, 1), (-1, General, None, 52, 1), (0, General, None, 53, 1), (-1, General, None, 54, 1), (0, General, None, 55, 1), (-1, General, None, 56, 1), (0, General, None, 57, 1), (-1, General, None, 58, 1), (0, General, None, 59, 1), (-1, General, None, 60, 1), (0, General, None, 61, 1), (-1, General, None, 62, 1), (0, General, None, 63, 1), (-1, General, None, 64, 1), (0, General, None, 65, 1), (0, General, OneBox, 66, 1), expected 66: (-1, General, Loop, 0, 1), (0, General, Loop, 1, 1), (-1, General, Loop, 2, 1), (0, General, Loop, 3, 1), (-1, General, Loop, 4, 1), (0, General, Loop, 5, 1), (-1, General, Loop, 6, 1), (0, General, Loop, 7, 1), (-1, General, Loop, 8, 1), (0, General, Loop, 9, 1), (-1, General, Loop, 10, 1), (0, General, Loop, 11, 1), (-1, General, Loop, 12, 1), (0, General, Loop, 13, 1), (-1, General, Loop, 14, 1), (0, General, Loop, 15, 1), (-1, General, Loop, 16, 1), (0, General, Loop, 17, 1), (-1, General, Loop, 18, 1), (0, General, Loop, 19, 1), (-1, General, Loop, 20, 1), (0, General, Loop, 21, 1), (-1, General, Loop, 22, 1), (0, General, Loop, 23, 1), (-1, General, Loop, 24, 1), (0, General, Loop, 25, 1), (-1, General, Loop, 26, 1), (0, General, Loop, 27, 1), (-1, General, Loop, 28, 1), (0, General, Loop, 29, 1), (-1, General, Loop, 30, 1), (0, General, Loop, 31, 1), (-1, General, Loop, 32, 1), (0, General, Loop, 33, 1), (-1, General, Loop, 34, 1), (0, General, Loop, 35, 1), (-1, General, Loop, 36, 1), (0, General, Loop, 37, 1), (-1, General, Loop, 38, 1), (0, General, Loop, 39, 1), (-1, General, Loop, 40, 1), (0, General, Loop, 41, 1), (-1, General, Loop, 42, 1), (0, General, Loop, 43, 1), (-1, General, Loop, 44, 1), (0, General, Loop, 45, 1), (-1, General, Loop, 46, 1), (0, General, Loop, 47, 1), (-1, General, Loop, 48, 1), (0, General, Loop, 49, 1), (-1, General, Loop, 50, 1), (0, General, Loop, 51, 1), (-1, General, Loop, 52, 1), (0, General, Loop, 53, 1), (-1, General, Loop, 54, 1), (0, General, Loop, 55, 1), (-1, General, Loop, 56, 1), (0, General, Loop, 57, 1), (-1, General, Loop, 58, 1), (0, General, Loop, 59, 1), (-1, General, Loop, 60, 1), (0, General, Loop, 61, 1), (-1, General, Loop, 62, 1), (0, General, Loop, 63, 1), (-1, General, Loop, 64, 1), (0, General, Loop, 65, 2)
+  ok    sixty-four runs keep their programs, whatever the cut by material key has
+  ok    past the bound, square solids join the rounded ones before the kinds are given up
+  FAIL  past the bound, alternating gradient types take the general program and the document's clip state: 65 alternating linear and radial gradients: got 1 run(s) (-1, General, None, 0, 65), expected 1: (-1, General, Loop, 0, 65)
+  FAIL  a frame that loses the full cut can lose the one with merged solids later: squares and rounded, then 64 strokes and solids: got 1 run(s) (-1, General, None, 0, 134), expected 1: (-1, General, Loop, 0, 134)
+  FAIL  a lit painter's node ends a glyph run in every cut: 33 glyphs of alternating clip state, a node and 33 more: got 66 run(s) (0, General, None, 0, 1), (0, General, OneBox, 1, 1), (0, General, None, 2, 1), (0, General, OneBox, 3, 1), (0, General, None, 4, 1), (0, General, OneBox, 5, 1), (0, General, None, 6, 1), (0, General, OneBox, 7, 1), (0, General, None, 8, 1), (0, General, OneBox, 9, 1), (0, General, None, 10, 1), (0, General, OneBox, 11, 1), (0, General, None, 12, 1), (0, General, OneBox, 13, 1), (0, General, None, 14, 1), (0, General, OneBox, 15, 1), (0, General, None, 16, 1), (0, General, OneBox, 17, 1), (0, General, None, 18, 1), (0, General, OneBox, 19, 1), (0, General, None, 20, 1), (0, General, OneBox, 21, 1), (0, General, None, 22, 1), (0, General, OneBox, 23, 1), (0, General, None, 24, 1), (0, General, OneBox, 25, 1), (0, General, None, 26, 1), (0, General, OneBox, 27, 1), (0, General, None, 28, 1), (0, General, OneBox, 29, 1), (0, General, None, 30, 1), (0, General, OneBox, 31, 1), (0, General, None, 32, 1), (0, General, None, 34, 1), (0, General, OneBox, 35, 1), (0, General, None, 36, 1), (0, General, OneBox, 37, 1), (0, General, None, 38, 1), (0, General, OneBox, 39, 1), (0, General, None, 40, 1), (0, General, OneBox, 41, 1), (0, General, None, 42, 1), (0, General, OneBox, 43, 1), (0, General, None, 44, 1), (0, General, OneBox, 45, 1), (0, General, None, 46, 1), (0, General, OneBox, 47, 1), (0, General, None, 48, 1), (0, General, OneBox, 49, 1), (0, General, None, 50, 1), (0, General, OneBox, 51, 1), (0, General, None, 52, 1), (0, General, OneBox, 53, 1), (0, General, None, 54, 1), (0, General, OneBox, 55, 1), (0, General, None, 56, 1), (0, General, OneBox, 57, 1), (0, General, None, 58, 1), (0, General, OneBox, 59, 1), (0, General, None, 60, 1), (0, General, OneBox, 61, 1), (0, General, None, 62, 1), (0, General, OneBox, 63, 1), (0, General, None, 64, 1), (0, General, OneBox, 65, 1), (0, General, Loop, 66, 1), expected 2: (0, General, Loop, 0, 33), (0, General, Loop, 34, 33)
+  ok    no instance, and nodes of a lit painter alone, give no run in any cut
+  ok    a cut that is asked for by material key alone names the general program
+  FAIL  the walk equals three separate cuts and the rule: frame 8 of UnlitOverlay, bound 1, cut c, [CutCase { Kind = 9, Radius = NaN, Type = 1, Boxes = 1, Inside = False, Atlas = 1 }; CutCase { Kind = 9, Radius = NaN, Type = 1, Boxes = 1, Inside = False, Atlas = 1 }; CutCase { Kind = FillSolid, Radius = 0, Type = 0, Boxes = 0, Inside = True, Atlas = 2 }]: got 2 run(s) (-1, General, Loop, 0, 2), (-1, General, None, 2, 1), expected 1: (-1, General, Loop, 0, 3)
+  FAIL  a second cut of a frame allocates nothing, whichever cut it takes: the frame for the cut by material key gives (-1, General, None, 0, 65), (-1, General, Loop, 65, 15)
+  ok    at an edge width below the least one, the frame is cut by material key alone
+  ok    a frame after one with an edge width of zero has its kind programs again
+  ok    at an edge width of zero a lit painter's cut glyph takes the document's clip state
+  ok    a stroke is drawn with the 24 vertices of its ring, and every other program draws a quad
+  ok    an overlay painter has a class material per program and clip state it draws with, and a lit one has one
+  ok    a lit painter's glyph runs are cut around its nodes, and its nodes cut none
+  ok    a lit painter's node never takes a text material, whatever atlas it carries
+  ok    an atlas exactly at the material count is the class material, not an index
+  ok    the ordered buffer grows only when it is short, by doubling from the larger of its capacity and 64
+  ok    an ordered row is the five streams' bits in DsInstance order, for the rows asked for
+  ok    the painter registry subscribes on the first painter and unsubscribes on the last
+ffi-check: 6 of 124 checks failed
+  a frame whose cut by material key has as many runs keeps its programs above the bound: the same with one clip state more: got 67 run(s) (-1, General, None, 0, 1), (0, General, None, 1, 1), (-1, General, None, 2, 1), (0, General, None, 3, 1), (-1, General, None, 4, 1), (0, General, None, 5, 1), (-1, General, None, 6, 1), (0, General, None, 7, 1), (-1, General, None, 8, 1), (0, General, None, 9, 1), (-1, General, None, 10, 1), (0, General, None, 11, 1), (-1, General, None, 12, 1), (0, General, None, 13, 1), (-1, General, None, 14, 1), (0, General, None, 15, 1), (-1, General, None, 16, 1), (0, General, None, 17, 1), (-1, General, None, 18, 1), (0, General, None, 19, 1), (-1, General, None, 20, 1), (0, General, None, 21, 1), (-1, General, None, 22, 1), (0, General, None, 23, 1), (-1, General, None, 24, 1), (0, General, None, 25, 1), (-1, General, None, 26, 1), (0, General, None, 27, 1), (-1, General, None, 28, 1), (0, General, None, 29, 1), (-1, General, None, 30, 1), (0, General, None, 31, 1), (-1, General, None, 32, 1), (0, General, None, 33, 1), (-1, General, None, 34, 1), (0, General, None, 35, 1), (-1, General, None, 36, 1), (0, General, None, 37, 1), (-1, General, None, 38, 1), (0, General, None, 39, 1), (-1, General, None, 40, 1), (0, General, None, 41, 1), (-1, General, None, 42, 1), (0, General, None, 43, 1), (-1, General, None, 44, 1), (0, General, None, 45, 1), (-1, General, None, 46, 1), (0, General, None, 47, 1), (-1, General, None, 48, 1), (0, General, None, 49, 1), (-1, General, None, 50, 1), (0, General, None, 51, 1), (-1, General, None, 52, 1), (0, General, None, 53, 1), (-1, General, None, 54, 1), (0, General, None, 55, 1), (-1, General, None, 56, 1), (0, General, None, 57, 1), (-1, General, None, 58, 1), (0, General, None, 59, 1), (-1, General, None, 60, 1), (0, General, None, 61, 1), (-1, General, None, 62, 1), (0, General, None, 63, 1), (-1, General, None, 64, 1), (0, General, None, 65, 1), (0, General, OneBox, 66, 1), expected 66: (-1, General, Loop, 0, 1), (0, General, Loop, 1, 1), (-1, General, Loop, 2, 1), (0, General, Loop, 3, 1), (-1, General, Loop, 4, 1), (0, General, Loop, 5, 1), (-1, General, Loop, 6, 1), (0, General, Loop, 7, 1), (-1, General, Loop, 8, 1), (0, General, Loop, 9, 1), (-1, General, Loop, 10, 1), (0, General, Loop, 11, 1), (-1, General, Loop, 12, 1), (0, General, Loop, 13, 1), (-1, General, Loop, 14, 1), (0, General, Loop, 15, 1), (-1, General, Loop, 16, 1), (0, General, Loop, 17, 1), (-1, General, Loop, 18, 1), (0, General, Loop, 19, 1), (-1, General, Loop, 20, 1), (0, General, Loop, 21, 1), (-1, General, Loop, 22, 1), (0, General, Loop, 23, 1), (-1, General, Loop, 24, 1), (0, General, Loop, 25, 1), (-1, General, Loop, 26, 1), (0, General, Loop, 27, 1), (-1, General, Loop, 28, 1), (0, General, Loop, 29, 1), (-1, General, Loop, 30, 1), (0, General, Loop, 31, 1), (-1, General, Loop, 32, 1), (0, General, Loop, 33, 1), (-1, General, Loop, 34, 1), (0, General, Loop, 35, 1), (-1, General, Loop, 36, 1), (0, General, Loop, 37, 1), (-1, General, Loop, 38, 1), (0, General, Loop, 39, 1), (-1, General, Loop, 40, 1), (0, General, Loop, 41, 1), (-1, General, Loop, 42, 1), (0, General, Loop, 43, 1), (-1, General, Loop, 44, 1), (0, General, Loop, 45, 1), (-1, General, Loop, 46, 1), (0, General, Loop, 47, 1), (-1, General, Loop, 48, 1), (0, General, Loop, 49, 1), (-1, General, Loop, 50, 1), (0, General, Loop, 51, 1), (-1, General, Loop, 52, 1), (0, General, Loop, 53, 1), (-1, General, Loop, 54, 1), (0, General, Loop, 55, 1), (-1, General, Loop, 56, 1), (0, General, Loop, 57, 1), (-1, General, Loop, 58, 1), (0, General, Loop, 59, 1), (-1, General, Loop, 60, 1), (0, General, Loop, 61, 1), (-1, General, Loop, 62, 1), (0, General, Loop, 63, 1), (-1, General, Loop, 64, 1), (0, General, Loop, 65, 2)
+  past the bound, alternating gradient types take the general program and the document's clip state: 65 alternating linear and radial gradients: got 1 run(s) (-1, General, None, 0, 65), expected 1: (-1, General, Loop, 0, 65)
+  a frame that loses the full cut can lose the one with merged solids later: squares and rounded, then 64 strokes and solids: got 1 run(s) (-1, General, None, 0, 134), expected 1: (-1, General, Loop, 0, 134)
+  a lit painter's node ends a glyph run in every cut: 33 glyphs of alternating clip state, a node and 33 more: got 66 run(s) (0, General, None, 0, 1), (0, General, OneBox, 1, 1), (0, General, None, 2, 1), (0, General, OneBox, 3, 1), (0, General, None, 4, 1), (0, General, OneBox, 5, 1), (0, General, None, 6, 1), (0, General, OneBox, 7, 1), (0, General, None, 8, 1), (0, General, OneBox, 9, 1), (0, General, None, 10, 1), (0, General, OneBox, 11, 1), (0, General, None, 12, 1), (0, General, OneBox, 13, 1), (0, General, None, 14, 1), (0, General, OneBox, 15, 1), (0, General, None, 16, 1), (0, General, OneBox, 17, 1), (0, General, None, 18, 1), (0, General, OneBox, 19, 1), (0, General, None, 20, 1), (0, General, OneBox, 21, 1), (0, General, None, 22, 1), (0, General, OneBox, 23, 1), (0, General, None, 24, 1), (0, General, OneBox, 25, 1), (0, General, None, 26, 1), (0, General, OneBox, 27, 1), (0, General, None, 28, 1), (0, General, OneBox, 29, 1), (0, General, None, 30, 1), (0, General, OneBox, 31, 1), (0, General, None, 32, 1), (0, General, None, 34, 1), (0, General, OneBox, 35, 1), (0, General, None, 36, 1), (0, General, OneBox, 37, 1), (0, General, None, 38, 1), (0, General, OneBox, 39, 1), (0, General, None, 40, 1), (0, General, OneBox, 41, 1), (0, General, None, 42, 1), (0, General, OneBox, 43, 1), (0, General, None, 44, 1), (0, General, OneBox, 45, 1), (0, General, None, 46, 1), (0, General, OneBox, 47, 1), (0, General, None, 48, 1), (0, General, OneBox, 49, 1), (0, General, None, 50, 1), (0, General, OneBox, 51, 1), (0, General, None, 52, 1), (0, General, OneBox, 53, 1), (0, General, None, 54, 1), (0, General, OneBox, 55, 1), (0, General, None, 56, 1), (0, General, OneBox, 57, 1), (0, General, None, 58, 1), (0, General, OneBox, 59, 1), (0, General, None, 60, 1), (0, General, OneBox, 61, 1), (0, General, None, 62, 1), (0, General, OneBox, 63, 1), (0, General, None, 64, 1), (0, General, OneBox, 65, 1), (0, General, Loop, 66, 1), expected 2: (0, General, Loop, 0, 33), (0, General, Loop, 34, 33)
+  the walk equals three separate cuts and the rule: frame 8 of UnlitOverlay, bound 1, cut c, [CutCase { Kind = 9, Radius = NaN, Type = 1, Boxes = 1, Inside = False, Atlas = 1 }; CutCase { Kind = 9, Radius = NaN, Type = 1, Boxes = 1, Inside = False, Atlas = 1 }; CutCase { Kind = FillSolid, Radius = 0, Type = 0, Boxes = 0, Inside = True, Atlas = 2 }]: got 2 run(s) (-1, General, Loop, 0, 2), (-1, General, None, 2, 1), expected 1: (-1, General, Loop, 0, 3)
+  a second cut of a frame allocates nothing, whichever cut it takes: the frame for the cut by material key gives (-1, General, None, 0, 65), (-1, General, Loop, 65, 15)
+error: recipe `unity-ffi` failed with exit code 1

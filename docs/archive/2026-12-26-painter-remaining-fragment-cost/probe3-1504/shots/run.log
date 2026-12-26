@@ -1,0 +1,100 @@
+== launch player1.apk typography p,ramp,radsel,layout,textk,all,port,k,sq,sg,w,wq,wqa,canvas hash 3662cc5a6c09 23:46:28 battery 22.3 C, Thermal Status: 0, rotation 1, Physical size: 1080x2340
+shot typography p: scene typography arm p: 12:::SOLID=5,TEXT=6,TEXT/box=1; 0 stroke(s), 0 rotated, edge width 1
+shot typography ramp: scene typography arm ramp: 12:RAMP::SOLID=5,TEXT=6,TEXT/box=1; 0 stroke(s), 0 rotated, edge width 1
+shot typography radsel: scene typography arm radsel: 12:RADSEL::SOLID=5,TEXT=6,TEXT/box=1; 0 stroke(s), 0 rotated, edge width 1
+shot typography layout: scene typography arm layout: 12:LAYOUT::SOLID=5,TEXT=6,TEXT/box=1; 0 stroke(s), 0 rotated, edge width 1
+shot typography textk: scene typography arm textk: 12::TEXTONLY:SOLID=5,TEXT=6,TEXT/box=1; 0 stroke(s), 0 rotated, edge width 1
+shot typography all: scene typography arm all: 12:ALL::SOLID=5,TEXT=6,TEXT/box=1; 0 stroke(s), 0 rotated, edge width 1
+shot typography port: scene typography arm port: 12:PORT::SOLID=5,TEXT=6,TEXT/box=1; 0 stroke(s), 0 rotated, edge width 1
+shot typography k: scene typography arm k: 12:CONST::SOLID=5,TEXT=6,TEXT/box=1; 0 stroke(s), 0 rotated, edge width 1
+shot typography sq: scene typography arm sq: 12:::SOLID=4,SQUARE=1,TEXT=6,TEXT/box=1; 0 stroke(s), 0 rotated, edge width 1
+shot typography sg: scene typography arm sg: 12:::SOLID=4,SQUARE=1,TEXT=6,TEXT/box=1; 0 stroke(s), 0 rotated, edge width 1
+shot typography w: scene typography arm w: 12:::SOLID=4,SQUARE=1,TEXT=6,TEXT/box=1; 0 stroke(s), 0 rotated, edge width 1
+shot typography wq: scene typography arm wq: 12:RAMP:TEXTONLY:SOLID=4,SQUARE=1,TEXT=6,TEXT/box=1; 0 stroke(s), 0 rotated, edge width 1
+shot typography wqa: scene typography arm wqa: 12:ALL:TEXTONLY:SOLID=4,SQUARE=1,TEXT=6,TEXT/box=1; 0 stroke(s), 0 rotated, edge width 1
+shot typography canvas: scene typography: 16 element(s) through the canvas
+== done typography 23:48:00 battery 22.4 C
+== launch player1.apk surfaces p,k,sq,sg,w,wq,wqa,canvas hash 3662cc5a6c09 23:48:21 battery 22.4 C, Thermal Status: 0, rotation 1, Physical size: 1080x2340
+shot surfaces p: scene surfaces arm p: 18:::GRADIENT=4,GRADIENT/box=2,SOLID=5,STROKE=5,TEXT=2; 5 stroke(s), 0 rotated, edge width 1
+shot surfaces k: scene surfaces arm k: 18:CONST::GRADIENT=4,GRADIENT/box=2,SOLID=5,STROKE=5,TEXT=2; 5 stroke(s), 0 rotated, edge width 1
+shot surfaces sq: scene surfaces arm sq: 18:::GRADIENT=4,GRADIENT/box=2,SOLID=5,STROKE=5,TEXT=2; 5 stroke(s), 0 rotated, edge width 1
+shot surfaces sg: scene surfaces arm sg: 19:::ANGULAR=1,ANGULAR/box=1,DIAMOND=1,LINEAR=2,RADIAL=1,RADIAL/box=1,SOLID=5,STROKE=5,TEXT=2; 5 stroke(s), 0 rotated, edge width 1
+shot surfaces w: scene surfaces arm w: 19:::ANGULAR=1,ANGULAR/box=1,DIAMOND=1,LINEAR=2,RADIAL=1,RADIAL/box=1,RING/v24=5,SOLID=5,TEXT=2; 5 stroke(s), 0 rotated, edge width 1
+shot surfaces wq: scene surfaces arm wq: 19:RAMP:TEXTONLY:ANGULAR=1,ANGULAR/box=1,DIAMOND=1,LINEAR=2,RADIAL=1,RADIAL/box=1,RING/v24=5,SOLID=5,TEXT=2; 5 stroke(s), 0 rotated, edge width 1
+shot surfaces wqa: scene surfaces arm wqa: 19:ALL:TEXTONLY:ANGULAR=1,ANGULAR/box=1,DIAMOND=1,LINEAR=2,RADIAL=1,RADIAL/box=1,RING/v24=5,SOLID=5,TEXT=2; 5 stroke(s), 0 rotated, edge width 1
+shot surfaces canvas: scene surfaces: 33 element(s) through the canvas, 
+== done surfaces 23:49:13 battery 22.6 C
+== launch player1.apk G1 p,k,sq,sg,w,wq,wqa,canvas hash 3662cc5a6c09 23:49:28 battery 22.7 C, Thermal Status: 0, rotation 1, Physical size: 1080x2340
+shot G1 p: diag G1 arm p: 1:::GRADIENT=1; 0 stroke(s), 0 rotated, edge width 1
+shot G1 k: diag G1 arm k: 1:CONST::GRADIENT=1; 0 stroke(s), 0 rotated, edge width 1
+shot G1 sq: diag G1 arm sq: 1:::GRADIENT=1; 0 stroke(s), 0 rotated, edge width 1
+shot G1 sg: diag G1 arm sg: 1:::LINEAR=1; 0 stroke(s), 0 rotated, edge width 1
+shot G1 w: diag G1 arm w: 1:::LINEAR=1; 0 stroke(s), 0 rotated, edge width 1
+shot G1 wq: diag G1 arm wq: 1:RAMP::LINEAR=1; 0 stroke(s), 0 rotated, edge width 1
+shot G1 wqa: diag G1 arm wqa: 1:ALL::LINEAR=1; 0 stroke(s), 0 rotated, edge width 1
+shot G1 canvas: diag G1: 2 element(s) through the canvas, 0 sprite
+== done G1 23:50:26 battery 22.8 C
+== launch player1.apk layout p,ramp,radsel,layout,textk,all,port,k,sq,sg,w,wq,wqa,canvas hash 3662cc5a6c09 23:50:41 battery 22.8 C, Thermal Status: 0, rotation 1, Physical size: 1080x2340
+shot layout p: scene layout arm p: 3:::SOLID=2,STROKE=1; 1 stroke(s), 0 rotated, edge width 1
+shot layout ramp: scene layout arm ramp: 3:RAMP::SOLID=2,STROKE=1; 1 stroke(s), 0 rotated, edge width 1
+shot layout radsel: scene layout arm radsel: 3:RADSEL::SOLID=2,STROKE=1; 1 stroke(s), 0 rotated, edge width 1
+shot layout layout: scene layout arm layout: 3:LAYOUT::SOLID=2,STROKE=1; 1 stroke(s), 0 rotated, edge width 1
+shot layout textk: scene layout arm textk: 3:::SOLID=2,STROKE=1; 1 stroke(s), 0 rotated, edge width 1
+shot layout all: scene layout arm all: 3:ALL::SOLID=2,STROKE=1; 1 stroke(s), 0 rotated, edge width 1
+shot layout port: scene layout arm port: 3:PORT::SOLID=2,STROKE=1; 1 stroke(s), 0 rotated, edge width 1
+shot layout k: scene layout arm k: 3:CONST::SOLID=2,STROKE=1; 1 stroke(s), 0 rotated, edge width 1
+shot layout sq: scene layout arm sq: 4:::SOLID=2,SQUARE=1,STROKE=1; 1 stroke(s), 0 rotated, edge width 1
+shot layout sg: scene layout arm sg: 4:::SOLID=2,SQUARE=1,STROKE=1; 1 stroke(s), 0 rotated, edge width 1
+shot layout w: scene layout arm w: 4:::RING/v24=1,SOLID=2,SQUARE=1; 1 stroke(s), 0 rotated, edge width 1
+shot layout wq: scene layout arm wq: 4:RAMP::RING/v24=1,SOLID=2,SQUARE=1; 1 stroke(s), 0 rotated, edge width 1
+shot layout wqa: scene layout arm wqa: 4:ALL::RING/v24=1,SOLID=2,SQUARE=1; 1 stroke(s), 0 rotated, edge width 1
+shot layout canvas: scene layout: 30 element(s) through the canvas, 5 
+== done layout 23:52:15 battery 22.9 C
+== launch player1.apk S1 p,ramp,radsel,layout,textk,all,port,k,sq,sg,w,wq,wqa,canvas hash 3662cc5a6c09 23:52:30 battery 23.0 C, Thermal Status: 0, rotation 1, Physical size: 1080x2340
+shot S1 p: diag S1 arm p: 1:::SOLID=1; 0 stroke(s), 0 rotated, edge width 1
+shot S1 ramp: diag S1 arm ramp: 1:RAMP::SOLID=1; 0 stroke(s), 0 rotated, edge width 1
+shot S1 radsel: diag S1 arm radsel: 1:RADSEL::SOLID=1; 0 stroke(s), 0 rotated, edge width 1
+shot S1 layout: diag S1 arm layout: 1:LAYOUT::SOLID=1; 0 stroke(s), 0 rotated, edge width 1
+shot S1 textk: diag S1 arm textk: 1:::SOLID=1; 0 stroke(s), 0 rotated, edge width 1
+shot S1 all: diag S1 arm all: 1:ALL::SOLID=1; 0 stroke(s), 0 rotated, edge width 1
+shot S1 port: diag S1 arm port: 1:PORT::SOLID=1; 0 stroke(s), 0 rotated, edge width 1
+shot S1 k: diag S1 arm k: 1:CONST::SOLID=1; 0 stroke(s), 0 rotated, edge width 1
+shot S1 sq: diag S1 arm sq: 1:::SQUARE=1; 0 stroke(s), 0 rotated, edge width 1
+shot S1 sg: diag S1 arm sg: 1:::SQUARE=1; 0 stroke(s), 0 rotated, edge width 1
+shot S1 w: diag S1 arm w: 1:::SQUARE=1; 0 stroke(s), 0 rotated, edge width 1
+shot S1 wq: diag S1 arm wq: 1:RAMP::SQUARE=1; 0 stroke(s), 0 rotated, edge width 1
+shot S1 wqa: diag S1 arm wqa: 1:ALL::SQUARE=1; 0 stroke(s), 0 rotated, edge width 1
+shot S1 canvas: diag S1: 2 element(s) through the canvas, 1 sprite
+== done S1 23:54:05 battery 23.2 C
+== launch player1.apk RR1 p,ramp,radsel,layout,textk,all,port,k,sq,sg,w,wq,wqa,canvas hash 3662cc5a6c09 23:54:20 battery 23.2 C, Thermal Status: 0, rotation 1, Physical size: 1080x2340
+shot RR1 p: diag RR1 arm p: 1:::SOLID=1; 0 stroke(s), 0 rotated, edge width 1
+shot RR1 ramp: diag RR1 arm ramp: 1:RAMP::SOLID=1; 0 stroke(s), 0 rotated, edge width 1
+shot RR1 radsel: diag RR1 arm radsel: 1:RADSEL::SOLID=1; 0 stroke(s), 0 rotated, edge width 1
+shot RR1 layout: diag RR1 arm layout: 1:LAYOUT::SOLID=1; 0 stroke(s), 0 rotated, edge width 1
+shot RR1 textk: diag RR1 arm textk: 1:::SOLID=1; 0 stroke(s), 0 rotated, edge width 1
+shot RR1 all: diag RR1 arm all: 1:ALL::SOLID=1; 0 stroke(s), 0 rotated, edge width 1
+shot RR1 port: diag RR1 arm port: 1:PORT::SOLID=1; 0 stroke(s), 0 rotated, edge width 1
+shot RR1 k: diag RR1 arm k: 1:CONST::SOLID=1; 0 stroke(s), 0 rotated, edge width 1
+shot RR1 sq: diag RR1 arm sq: 1:::SOLID=1; 0 stroke(s), 0 rotated, edge width 1
+shot RR1 sg: diag RR1 arm sg: 1:::SOLID=1; 0 stroke(s), 0 rotated, edge width 1
+shot RR1 w: diag RR1 arm w: 1:::SOLID=1; 0 stroke(s), 0 rotated, edge width 1
+shot RR1 wq: diag RR1 arm wq: 1:RAMP::SOLID=1; 0 stroke(s), 0 rotated, edge width 1
+shot RR1 wqa: diag RR1 arm wqa: 1:ALL::SOLID=1; 0 stroke(s), 0 rotated, edge width 1
+shot RR1 canvas: diag RR1: 2 element(s) through the canvas, 1 sprit
+== done RR1 23:55:57 battery 23.3 C
+== launch player1.apk A6 p,ramp,radsel,layout,textk,all,port,k,sq,sg,w,wq,wqa,canvas hash 3662cc5a6c09 23:56:12 battery 23.3 C, Thermal Status: 0, rotation 1, Physical size: 1080x2340
+shot A6 p: diag A6 arm p: 1:::SOLID=1; 0 stroke(s), 0 rotated, edge width 1
+shot A6 ramp: diag A6 arm ramp: 1:RAMP::SOLID=1; 0 stroke(s), 0 rotated, edge width 1
+shot A6 radsel: diag A6 arm radsel: 1:RADSEL::SOLID=1; 0 stroke(s), 0 rotated, edge width 1
+shot A6 layout: diag A6 arm layout: 1:LAYOUT::SOLID=1; 0 stroke(s), 0 rotated, edge width 1
+shot A6 textk: diag A6 arm textk: 1:::SOLID=1; 0 stroke(s), 0 rotated, edge width 1
+shot A6 all: diag A6 arm all: 1:ALL::SOLID=1; 0 stroke(s), 0 rotated, edge width 1
+shot A6 port: diag A6 arm port: 1:PORT::SOLID=1; 0 stroke(s), 0 rotated, edge width 1
+shot A6 k: diag A6 arm k: 1:CONST::SOLID=1; 0 stroke(s), 0 rotated, edge width 1
+shot A6 sq: diag A6 arm sq: 1:::SQUARE=1; 0 stroke(s), 0 rotated, edge width 1
+shot A6 sg: diag A6 arm sg: 1:::SQUARE=1; 0 stroke(s), 0 rotated, edge width 1
+shot A6 w: diag A6 arm w: 1:::SQUARE=1; 0 stroke(s), 0 rotated, edge width 1
+shot A6 wq: diag A6 arm wq: 1:RAMP::SQUARE=1; 0 stroke(s), 0 rotated, edge width 1
+shot A6 wqa: diag A6 arm wqa: 1:ALL::SQUARE=1; 0 stroke(s), 0 rotated, edge width 1
+shot A6 canvas: diag A6: 7 element(s) through the canvas, 1 sprite
+== done A6 23:57:51 battery 23.5 C

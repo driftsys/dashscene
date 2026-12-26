@@ -261,16 +261,17 @@ the Canvas's on all six rows, and its process CPU per presented frame was lower
 on five rows of six. **Two items hold the epic open**:
 
 - **The GPU rows, all six.** Story #1504, an eleventh story, works on the
-  painter's cost per shaded pixel, and the rows are taken again after it. Two
-  steps are built, both on the ordered path: the vertex stage reads the instance
-  and parameter tables, and then step 2a computes the per-corner arithmetic
-  there, within R-T5, and draws each run with a program for its kind of paint
-  and its clip state. An interim reading after step 2a at rest is below the
-  Canvas on `layout`, and 1.24 and 1.07 times the Canvas on `surfaces` and
-  `typography`. It does not rule on the clause: the verdict of 2026-12-23 stands
-  until the rows are taken again after step 2b. What waits is step 2b: programs
-  per gradient type and for square solids, and strokes drawn without their empty
-  middle.
+  painter's cost per shaded pixel, and the rows are taken again after it. Its
+  steps are built, all on the ordered path: the vertex stage reads the instance
+  and parameter tables; step 2a computes the per-corner arithmetic there, within
+  R-T5, and draws each run with a program for its kind of paint and its clip
+  state; and step 2b adds programs per gradient type and for square solids, and
+  draws strokes without their empty middle. An interim reading after step 2b has
+  the painter's `gpuFrameTime` below the Canvas's on all six rows, on
+  `typography` in a transition by less than the band. It does not rule on the
+  clause, because the panel-rate test fails on five of them: the verdict of
+  2026-12-23 stands. **What waits is the retake of the six rows**, which has to
+  pass that test in every round or take the `frameReady` cadence.
 - **The process-CPU row on `layout` at rest**, where the painter is not lower:
   6.83 against 6.74 ms. The row stands as recorded, and is read with the CPU
   band the owner set when the rows are retaken after story #1504.

@@ -1,0 +1,13 @@
+diff --git a/unity/com.driftsys.dashscene/Runtime/DrawRouting.cs b/unity/com.driftsys.dashscene/Runtime/DrawRouting.cs
+index 9b859d49..a7abc274 100644
+--- a/unity/com.driftsys.dashscene/Runtime/DrawRouting.cs
++++ b/unity/com.driftsys.dashscene/Runtime/DrawRouting.cs
+@@ -835,7 +835,7 @@ namespace Driftsys.Dashscene
+                 }
+ 
+                 into.Add(run);
+-                while (cut != RunCut.ByKey && into.Count > most && into.Count > runsByKey)
++                while (cut != RunCut.ByKey && into.Count > most)
+                 {
+                     cut++;
+                     ChangeTo(cut, into, documentClip);

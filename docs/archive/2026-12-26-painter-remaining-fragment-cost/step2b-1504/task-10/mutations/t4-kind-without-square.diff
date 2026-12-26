@@ -1,0 +1,13 @@
+diff --git a/unity/com.driftsys.dashscene/Runtime/Shaders/DashsceneInstance.hlsl b/unity/com.driftsys.dashscene/Runtime/Shaders/DashsceneInstance.hlsl
+index c4ba8404..9594d2ac 100644
+--- a/unity/com.driftsys.dashscene/Runtime/Shaders/DashsceneInstance.hlsl
++++ b/unity/com.driftsys.dashscene/Runtime/Shaders/DashsceneInstance.hlsl
+@@ -663,7 +663,7 @@ float DsClipCoverage(uint offset, uint count, float2 p)
+ // Metal.
+ uint DsKind(uint tag)
+ {
+-#if DS_ORDERED && (DS_ONLY_SOLID || DS_ONLY_SQUARE)
++#if DS_ORDERED && DS_ONLY_SOLID
+     return DS_KIND_FILL_SOLID;
+ #elif DS_ONE_GRADIENT
+     return DS_KIND_FILL_GRADIENT;

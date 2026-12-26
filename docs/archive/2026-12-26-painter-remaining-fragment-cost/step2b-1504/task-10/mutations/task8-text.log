@@ -1,0 +1,56 @@
+[no-black-solid] thread 'the_stroke_fixture_holds_its_cases' (249863123) panicked at unity/package-gate/tests/order_fixture.rs:559:9:
+[no-black-solid] assertion `left == right` failed: the fixture has no single node `cover`
+[no-black-solid]   left: 0
+[solid-below] thread 'the_stroke_fixture_holds_its_cases' (249863319) panicked at unity/package-gate/tests/order_fixture.rs:644:9:
+[solid-below] `cover` is not above `cut`
+[no-half-twin] thread 'the_stroke_fixture_holds_its_cases' (249863597) panicked at unity/package-gate/tests/order_fixture.rs:510:5:
+[no-half-twin] a rotation has no opaque stroke or none at half opacity
+[half-is-opaque] thread 'the_stroke_fixture_holds_its_cases' (249863861) panicked at unity/package-gate/tests/order_fixture.rs:510:5:
+[half-is-opaque] a rotation has no opaque stroke or none at half opacity
+[one-alignment] thread 'the_stroke_fixture_holds_its_cases' (249864090) panicked at unity/package-gate/tests/order_fixture.rs:549:5:
+[one-alignment] assertion `left == right` failed: the rotated strokes do not have each of the three alignments with square, round and mixed corners: {("INSIDE", "mixed"), ("INSIDE", "round"), ("INSIDE", "square")}
+[one-alignment]   left: 3
+[at-45] thread 'the_stroke_fixture_holds_its_cases' (249864349) panicked at unity/package-gate/tests/order_fixture.rs:520:9:
+[at-45] turned-7 is at a multiple of 45 degrees
+[no-hole] thread 'the_stroke_fixture_holds_its_cases' (249864498) panicked at unity/package-gate/tests/order_fixture.rs:536:9:
+[no-hole] turned-7 has no empty middle, or a band too thin to read
+[small-radius] thread 'the_stroke_fixture_holds_its_cases' (249865308) panicked at unity/package-gate/tests/order_fixture.rs:576:5:
+[small-radius] `pill` does not have radii above its size
+[thin-thick] thread 'the_stroke_fixture_holds_its_cases' (249865825) panicked at unity/package-gate/tests/order_fixture.rs:571:5:
+[thin-thick] `thick` is not an inside stroke thicker than half its box
+[some-width] thread 'the_stroke_fixture_holds_its_cases' (249866117) panicked at unity/package-gate/tests/order_fixture.rs:588:5:
+[some-width] assertion failed: width == 0.0 && least(empty) > 10.0
+[some-size] thread 'the_stroke_fixture_holds_its_cases' (249866482) panicked at unity/package-gate/tests/order_fixture.rs:590:5:
+[some-size] `zero-size` is not a stroke that draws outside a box of no size
+[box-cuts-nothing] thread 'the_stroke_fixture_holds_its_cases' (249866832) panicked at unity/package-gate/tests/order_fixture.rs:617:13:
+[box-cuts-nothing] box 1 of `in-two-boxes` cuts no side that the other box keeps
+[grey-root] thread 'the_stroke_fixture_holds_its_cases' (249867127) panicked at unity/package-gate/tests/order_fixture.rs:656:9:
+[grey-root] assertion `left == right` failed: the root is not black
+[grey-root]   left: Number(0.2)
+[overlap] thread 'the_stroke_fixture_holds_its_cases' (249867426) panicked at unity/package-gate/tests/order_fixture.rs:669:13:
+[overlap] assertion `left == right` failed: thick and zero-width
+[overlap]   left: true
+[not-white] thread 'the_stroke_fixture_holds_its_cases' (249867708) panicked at unity/package-gate/tests/order_fixture.rs:432:13:
+[not-white] assertion `left == right` failed: a stroke is white and a solid is black, so that a fault is far above one level
+[not-white]   left: [1.0, 0.5, 1.0, 1.0]
+[source-alone] thread 'the_stroke_fixture_is_what_its_source_compiles_to' (249867759) panicked at unity/package-gate/tests/order_fixture.rs:82:5:
+[source-alone] unity/render-gate/stroke.dsb is not what unity/render-gate/stroke.json compiles to. If the change is meant, regenerate with UPDATE_GOLDENS=1, review the diff, and commit.
+[not-staged] thread 'the_recipe_stages_the_fixtures_and_both_faces' (249868887) panicked at unity/package-gate/tests/order_gate_claims.rs:224:9:
+[not-staged] the `unity-render` recipe no longer copies `${stroke}` to `StreamingAssets/stroke.dsb`, so the order, clip or stroke phase would load nothing, or one sheet.
+[limit-2] thread 'the_render_gate_compares_the_stroke_program_with_the_general_one' (249869773) panicked at unity/package-gate/tests/kind_set_keywords.rs:825:9:
+[limit-2] unity/render-gate/DashsceneRenderGate.cs does not contain `private const int MostStrokeLevels = 1;`.
+[no-compare] thread 'the_render_gate_judges_the_kinds_the_runs_and_the_class_materials' (249870369) panicked at unity/package-gate/tests/kind_set_keywords.rs:772:13:
+[no-compare] unity/render-gate/DashsceneRenderGate.cs: `void Update(` does not contain `JudgeStroke(StrokeTakes[_take]); if (_take + 1 == StrokeTakes.Length) { JudgeStrokePictures(`.
+[no-compare] thread 'the_render_gate_compares_the_stroke_program_with_the_general_one' (249870367) panicked at unity/package-gate/tests/kind_set_keywords.rs:825:9:
+[no-compare] unity/render-gate/DashsceneRenderGate.cs does not contain `JudgeStrokePictures("stroke-loop", "stroke-full");`.
+[no-compare] 
+[no-judge] thread 'the_render_gate_judges_the_kinds_the_runs_and_the_class_materials' (249870426) panicked at unity/package-gate/tests/kind_set_keywords.rs:772:13:
+[no-judge] unity/render-gate/DashsceneRenderGate.cs: `void Update(` does not contain `JudgeStroke(StrokeTakes[_take]); if (_take + 1 == StrokeTakes.Length) { JudgeStrokePictures(`.
+[no-phase] thread 'the_render_gate_judges_the_kinds_the_runs_and_the_class_materials' (249870484) panicked at unity/package-gate/tests/kind_set_keywords.rs:772:13:
+[no-phase] unity/render-gate/DashsceneRenderGate.cs: `void Update(` does not contain `if (_take + 1 == ClipTakes.Length ? !BeginStroke() : !BeginTake(ClipTakes, _take + 1, ClipDocumentFile))`.
+[no-full-take] thread 'the_render_gate_compares_the_stroke_program_with_the_general_one' (249872449) panicked at unity/package-gate/tests/kind_set_keywords.rs:825:9:
+[no-full-take] unity/render-gate/DashsceneRenderGate.cs does not contain `Take[] StrokeTakes = { new Take("stroke", "None", true, PixelWidth, 0, 0, 2, 0, 0, 0, 0, 4, 1, 1), new Take("stroke-loop", "LoopForOneBox", true, PixelWidth, 0, 0, 2, 0, 0, 0, 0, 4, 0, 2), new Take("stroke-full", "FullQuadStrokes", true, PixelWidth, 4, 0, 2, 0, 0, 0, 0, 
+[no-identity-check] thread 'the_render_gate_compares_the_stroke_program_with_the_general_one' (249873144) panicked at unity/package-gate/tests/kind_set_keywords.rs:849:9:
+[no-identity-check] unity/render-gate/DashsceneRenderGate.cs: `JudgeStrokePictures` does not contain `if (own == full || _strokeProgramRuns[strokeProgram] == 0 || _strokeProgramRuns[generalProgram] != 0)`.
+[pin-one-box] thread 'a_forced_cut_is_compiled_for_the_render_gate_alone' (249873480) panicked at unity/package-gate/tests/single_instance_commands.rs:547:5:
+[pin-one-box] Runtime/Engine/BrgPainter.cs's CutRuns does not contain `for (var r = 0; CutForGate == GateCut.FullQuadStrokes && r < _keyedRuns.Count; r++) { var run = _keyedRuns[r]; if (run.Program == OrderedProgram.Stroke) { _keyedRuns[r] = new KeyedRun( run.Key, OrderedProgram.General, run.Clip == OrderedClip.OneBox ? OrderedClip.Loop : run

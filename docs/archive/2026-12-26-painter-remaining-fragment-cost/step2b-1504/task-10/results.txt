@@ -1,0 +1,22 @@
+HEAD 15daf8ad85a1bbdc9be8fbf216762e1e97e53422 started Sat Dec 26 16:46:32 CET 2026; git status: ''
+[16:50:17] rc=0 225s | just test |      Summary [  79.039s] 2610 tests run: 2610 passed, 12 skipped
+[16:52:39] rc=0 141s | just test-regression |      Summary [ 124.279s] 2649 tests run: 2649 passed, 19 skipped
+[16:52:48] rc=0 9s | just lint | prim lint .
+[16:55:26] rc=0 158s | just harness-tests | attach-timing-test: all 17 cases held;frame-capture-test: all 27 cases held;unity-lifecycle-test: all 29 cases held
+[16:55:26] rc=1 0s | just verify | 13/16 valid
+[16:55:26] rc=1 0s | git std lint --range origin/main..HEAD | 13/16 valid
+[16:55:28] rc=0 2s | just audit | warning: 19 allowed warnings found
+[16:56:03] rc=0 35s | just secrets --all --not --remotes | ── pattern grep: --all --not --remotes — the objects this push adds ──;pattern grep: clean — 1366 publishable objects read
+[16:56:04] rc=0 1s | just sdf-hlsl | sdf-hlsl: unity/com.driftsys.dashscene/Runtime/Shaders/Sdf.hlsl is already current
+[16:56:27] rc=0 23s | just unity-ffi | ffi-check: 124 checks passed;ffi-check: 130 checks passed
+[16:58:43] rc=0 136s | just unity-editor | unity-editor: OK
+[16:59:53] rc=0 70s | just unity-conformance | unity-conformance: OK
+[17:01:08] rc=0 75s | just unity-conformance-negative | negative: OK — the gate reported exactly the two corrupted values:
+[17:08:39] rc=0 451s | bash docs/archive/2026-12-26-painter-remaining-fragment-cost/step2b-1504/scripts/take.sh <worktrees>/v021-fragment-cost-3 docs/archive/2026-12-26-painter-remaining-fragment-cost/step2b-1504/task-10 | unity-render: OK — frames in <worktrees>/v021-fragment-cost-3/target/unity-render-gate/frames;unity-demo: PASS — every entry within the 0.28 band;unity-demo: PASS — every entry within the 0.28 band
+finished Sat Dec 26 17:08:39 CET 2026; git status: ''
+Inside take.sh:
+    [17:03:42] just unity-render rc=0
+    [17:08:39] just unity-demo compare rc=0
+    files       42 empty        0 True 42 procedural 28 dots 14
+    unity-demo: PASS — every entry within the 0.28 band
+    unity-render: OK — frames in <worktrees>/v021-fragment-cost-3/target/unity-render-gate/frames

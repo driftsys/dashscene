@@ -53,11 +53,13 @@ painter's order through them.
 **Amended 2026-10-10 (story #1448): D1, D4 and D5 bind only the two lit
 classes.** `UnlitOverlay` nodes and every glyph run, in every painter, now draw
 through an ordered render-graph pass, one draw per contiguous same-material run
-in document order. Since story #1504 the kind of paint and the clip state also
-select the material, so they end a run too, except in a frame where that gives
-more than 64 runs. On that pass the document order is the draw order, and no
-draw carries a sorting key. The reason is draw order, not the cost of one
-command per instance, and
+in document order. Since story #1504 the kind of paint, for a solid whether its
+corners are square, for a gradient its type, and the clip state also select the
+material, so they end a run too. In a frame where that gives more than 64 runs,
+square corners and then all of these can stop ending a run, where that saves
+draws, and in a frame whose edge width is below 1e-4 none of them does. On that
+pass the document order is the draw order, and no draw carries a sorting key.
+The reason is draw order, not the cost of one command per instance, and
 [`unity-painter-uses-brg.md`](unity-painter-uses-brg.md) D1's amendment states
 it with the reading that rules the cost out.
 [`../design/unity-csharp-host.md`](../design/unity-csharp-host.md), "Two draw

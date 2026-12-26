@@ -1,0 +1,9 @@
+== launch player1.apk surfaces p,k,sq,sg,w,wq,wqa,canvas,none hash 3662cc5a6c09 00:06:09 battery 24.5 C, Thermal Status: 0, rotation 1, Physical size: 1080x2340
+1|surfaces|p|2.7200|2.720|2.720|5|unread 159|18:::GRADIENT=4,GRADIENT/box=2,SOLID=5,STROKE=5,TEXT=2|scene surfaces: 88 instance(s), rung RawBuffer, refused shad
+1|surfaces|k|1.7620|1.720|1.780|5|unread 0|18:CONST::GRADIENT=4,GRADIENT/box=2,SOLID=5,STROKE=5,TEXT=2|scene surfaces: 88 instance(s), rung RawBuffer, refused shad
+1|surfaces|sq|2.7200|2.720|2.720|5|unread 191|18:::GRADIENT=4,GRADIENT/box=2,SOLID=5,STROKE=5,TEXT=2|scene surfaces: 88 instance(s), rung RawBuffer, refused shad
+1|surfaces|sg|2.5000|2.500|2.500|5|unread 0|19:::ANGULAR=1,ANGULAR/box=1,DIAMOND=1,LINEAR=2,RADIAL=1,RADIAL/box=1,SOLID=5,STROKE=5,TEXT=2|scene surfaces: 88 instance(s), rung RawBuffer, refused shad
+1|surfaces|w|2.2880|2.280|2.290|5|unread 0|19:::ANGULAR=1,ANGULAR/box=1,DIAMOND=1,LINEAR=2,RADIAL=1,RADIAL/box=1,RING/v24=5,SOLID=5,TEXT=2|scene surfaces: 88 instance(s), rung RawBuffer, refused shad
+1|surfaces|wq|2.0800|2.080|2.080|5|unread 0|19:RAMP:TEXTONLY:ANGULAR=1,ANGULAR/box=1,DIAMOND=1,LINEAR=2,RADIAL=1,RADIAL/box=1,RING/v24=5,SOLID=5,TEXT=2|scene surfaces: 88 instance(s), rung RawBuffer, refused shad
+1|surfaces|wqa|2.0800|2.080|2.080|5|unread 0|19:ALL:TEXTONLY:ANGULAR=1,ANGULAR/box=1,DIAMOND=1,LINEAR=2,RADIAL=1,RADIAL/box=1,RING/v24=5,SOLID=5,TEXT=2|scene surfaces: 88 instance(s), rung RawBuffer, refused shad
+REFUSED surfaces WINDOW canvas ('scene surfaces', '2340x1080', '240', '76861433541.46', '2.18', '18446744049429.20', '0', 'canvas', 'canvas', '-')

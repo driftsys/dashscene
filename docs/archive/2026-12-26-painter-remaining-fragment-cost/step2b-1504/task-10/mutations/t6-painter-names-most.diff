@@ -1,0 +1,14 @@
+diff --git a/unity/com.driftsys.dashscene/Runtime/Engine/BrgPainter.cs b/unity/com.driftsys.dashscene/Runtime/Engine/BrgPainter.cs
+index f0b236c9..84c26a7b 100644
+--- a/unity/com.driftsys.dashscene/Runtime/Engine/BrgPainter.cs
++++ b/unity/com.driftsys.dashscene/Runtime/Engine/BrgPainter.cs
+@@ -1935,7 +1935,8 @@ namespace Driftsys.Dashscene
+                 _atlasTextures.Length,
+                 _materialClass,
+                 _keyedRuns,
+-                general);
++                general,
++                most: 64);
+ #if DASHSCENE_RENDER_GATE
+             for (var r = 0; CutForGate == GateCut.LoopForOneBox && r < _keyedRuns.Count; r++)
+             {

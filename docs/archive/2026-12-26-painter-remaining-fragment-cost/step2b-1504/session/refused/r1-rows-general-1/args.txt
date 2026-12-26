@@ -1,0 +1,1 @@
+-renderer painter -pulse 0 -gate-cut General -entries rows33

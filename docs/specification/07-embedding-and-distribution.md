@@ -419,31 +419,45 @@ frame first, and one the clear colour satisfies fails the run. The two glyph
 runs are held to two atlas indices in the packing, not counted at the cascade.
 The fixture is re-derived from `order.json`, its boxes and glyph strings pinned,
 by `unity/package-gate/tests/order_fixture.rs`, and the phase's hooks and probe
-names by `order_gate_claims.rs`. **The fixture's nodes are all solid**, and
-since story #1504 the overlay class has another material for gradients, one for
-strokes and a general one. The gate's other overlay frame, of
-`goldens/dsb/v03-paint.dsb`, holds the first two to the same tolerance: one
-point in the band of each of its three strokes, and one point of its linear
-gradient, each against the colour the document's tables give, and each refused
-if the undrawn frame has that colour. The gradient shapes other than linear have
-no such point. Since story #1504 each program of one kind and each atlas also
-has a material for the instances that exactly one clip box may cut, and one with
-the clip loop for those with more boxes. A third document,
-`unity/render-gate/clip.dsb`, holds the first sort to the same tolerance: one
-point that the box keeps and one that it cuts, for a solid, a gradient, a stroke
+names by `order_gate_claims.rs`. **The fixture's nodes are all solid with square
+corners**, and since story #1504 the overlay class has another material for each
+of the four gradient types, one for strokes, one for solids with a rounded
+corner and a general one. The gate's other overlay frame, of
+`goldens/dsb/v03-paint.dsb`, holds the strokes and the gradients to the same
+tolerance: one point in the band of each of its three strokes, and one point of
+each of its four gradients, one of each type, at which another type would give
+another colour, each against the colour the document's tables give, and each
+refused if the undrawn frame has that colour. Since story #1504 each program of
+one kind and each atlas also has a material for the instances that exactly one
+clip box may cut, and one with the clip loop for those with more boxes. A third
+document, `unity/render-gate/clip.dsb`, holds the first sort to the same
+tolerance: one point that the box keeps and one that it cuts, for a solid, a
+gradient of each type, where another type would give another colour, a stroke
 and a glyph of the regular atlas, and three points for a solid with the loop and
-two boxes, one that both keep and one that each alone cuts. No document of the
-gate has a run of the general program on the ordered path, or a gradient, a
-stroke or a glyph with the loop. So the gate draws that third document three
-times more, with the cut of its runs forced, and holds the same points to the
-same tolerance: with the loop for every run, every node but the glyphs with the
-general program and the glyphs with the glyph program; with the same programs
-and no clip code, where a point outside a box has the node's own colour; and
-with the loop for each one-box run. **No probe holds the one-box material or the
-loop material of a second atlas**: the glyphs of that document name one. One
-graphics API, the developer's Metal, as every `unity-render` claim is; until
-issue #1402 the gate drew a document with no glyph runs, which is how issue
-#1389 reached every platform green.
+two boxes, one that both keep and one that each alone cuts. **It holds the two
+programs for solids in each of the three clip states**: those solids have square
+corners, as the backdrop has, which no box cuts, and three more solids have
+rounded ones, of which no box, one box and two boxes cut one each. Each rounded
+solid also has a point just outside the arc of a corner, which must keep the
+clear colour. At a usual edge width no document of the gate has a run of the
+general program on the ordered path, or a gradient or a glyph with the loop. So
+the gate draws that third document three times more, with the cut of its runs
+forced, and holds the same points to the same tolerance: with the loop for every
+run, every node but the glyphs with the general program and the glyphs with the
+glyph program; with the same programs and no clip code, where a point outside a
+box has the node's own colour; and with the loop for each one-box run. It draws
+the document once more with an edge width of zero, for which the painter itself
+chooses the general program and the loop, and there it also holds one pixel just
+inside an edge of a solid, of a stroke and of a clip box to that tolerance. A
+fourth document, `unity/render-gate/stroke.dsb`, has white strokes on a black
+root, and two black solids that each cover a part of one: one point in the band
+of each stroke, of which 64 are rotated and opaque and 64 rotated and at half
+opacity, and one point that the clip box of a stroke keeps and one that it cuts,
+to the same tolerance, in the painter's own cut and in two forced ones. **No
+probe holds the one-box material or the loop material of a second atlas**: the
+glyphs of `clip.dsb` name one. One graphics API, the developer's Metal, as every
+`unity-render` claim is; until issue #1402 the gate drew a document with no
+glyph runs, which is how issue #1389 reached every platform green.
 
 **R-E22 is not an ordering requirement**, and deliberately so. The order the
 order fixture draws in is pinned by the same gate since issue #1402: through the

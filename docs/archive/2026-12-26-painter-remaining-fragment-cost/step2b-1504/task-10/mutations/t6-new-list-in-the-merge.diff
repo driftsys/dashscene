@@ -1,0 +1,14 @@
+diff --git a/unity/com.driftsys.dashscene/Runtime/DrawRouting.cs b/unity/com.driftsys.dashscene/Runtime/DrawRouting.cs
+index 9b859d49..db54e034 100644
+--- a/unity/com.driftsys.dashscene/Runtime/DrawRouting.cs
++++ b/unity/com.driftsys.dashscene/Runtime/DrawRouting.cs
+@@ -860,7 +860,8 @@ namespace Driftsys.Dashscene
+         private static void ChangeTo(RunCut cut, List<KeyedRun> runs, OrderedClip documentClip)
+         {
+             var kept = 0;
+-            for (var r = 0; r < runs.Count; r++)
++            var copy = new List<KeyedRun>(runs);
++            for (var r = 0; r < copy.Count; r++)
+             {
+                 var run = InCut(cut, runs[r], documentClip);
+                 if (kept > 0 && Joins(runs[kept - 1], run))

@@ -1,0 +1,13 @@
+diff --git a/unity/com.driftsys.dashscene/Runtime/Engine/BrgPainter.cs b/unity/com.driftsys.dashscene/Runtime/Engine/BrgPainter.cs
+index f0b236c9..967aad61 100644
+--- a/unity/com.driftsys.dashscene/Runtime/Engine/BrgPainter.cs
++++ b/unity/com.driftsys.dashscene/Runtime/Engine/BrgPainter.cs
+@@ -1954,7 +1954,7 @@ namespace Driftsys.Dashscene
+                     _keyedRuns[r] = new KeyedRun(
+                         run.Key,
+                         OrderedProgram.General,
+-                        run.Clip == OrderedClip.OneBox ? OrderedClip.Loop : run.Clip,
++                        run.Clip,
+                         run.Offset,
+                         run.Count);
+                 }

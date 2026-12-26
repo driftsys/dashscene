@@ -1,0 +1,2 @@
+unity-frame-cost: device Pixel 5, commit 15daf8ad, 1 sweep(s) of 25s per entry, player arguments '-renderer painter -pulse 0 -entries surfaces,typography,layout'
+unity-frame-cost: sweep A

@@ -1,0 +1,192 @@
+The checks of `just unity-ffi`, `just unity-render` and the layer 2 conformance test
+that the first review of pull request 1516 added or made stricter, each with the
+mutation that turns it red. The mutations of the `package-gate` checks are in
+`../review-pass2/mutations.txt`. Every mutation was reverted after its run.
+<tree> is the root of the repository.
+
+----------------------------------------
+mutation: document-clip-at-least
+- ? documentClip
++ || inputs.EdgeWidth == LeastEdgeWidth ? documentClip
+gate: just unity-ffi, exit 1
+  FAIL  at an edge width below the least one, the frame is cut by material key alone: the least edge width in a document of state None: got 5 run(s) (-1, Solid, None, 0, 1), (-1, Linear, None, 1, 1), (-1, Stroke, None, 2, 1), (0, General, None, 3, 1), (-1, Solid, None, 4, 1), expected 5: (-1, Solid, OneBox, 0, 1), (-1, Linear, OneBox, 1, 1), (-1, Stroke, OneBox, 2, 1), (0, General, OneBox, 3, 1), (-1, Solid, OneBox, 4, 1)
+ffi-check: 1 of 125 checks failed
+  at an edge width below the least one, the frame is cut by material key alone: the least edge width in a document of state None: got 5 run(s) (-1, Solid, None, 0, 1), (-1, Linear, None, 1, 1), (-1, Stroke, None, 2, 1), (0, General, None, 3, 1), (-1, Solid, None, 4, 1), expected 5: (-1, Solid, OneBox, 0, 1), (-1, Linear, OneBox, 1, 1), (-1, Stroke, OneBox, 2, 1), (0, General, OneBox, 3, 1), (-1, Solid, OneBox, 4, 1)
+error: recipe `unity-ffi` failed with exit code 1
+
+----------------------------------------
+mutation: fraction-above-1
+- : type == (float)GradientKind.Radial ?
++ : (int)type == (int)GradientKind.Radial ?
+gate: just unity-ffi, exit 1
+  FAIL  each gradient type draws with its own program, and an unknown one with the general program: a type of 1.5 gives Radial, not General
+ffi-check: 1 of 125 checks failed
+error: recipe `unity-ffi` failed with exit code 1
+
+----------------------------------------
+mutation: fraction-above-2
+- : type == (float)GradientKind.Angular ?
++ : (int)type == (int)GradientKind.Angular ?
+gate: just unity-ffi, exit 1
+  FAIL  each gradient type draws with its own program, and an unknown one with the general program: a type of 2.5 gives Angular, not General
+ffi-check: 1 of 125 checks failed
+error: recipe `unity-ffi` failed with exit code 1
+
+----------------------------------------
+mutation: gradient-base-0
+- GradientBase = solidCount * PaintHeap.SolidWords;
++ GradientBase = 0;
+gate: just unity-ffi, exit 1
+  FAIL  the cut of a packed document gives each gradient the program of its type: instance 25, Linear, draws with General; instance 26, Radial, draws with General; instance 27, Angular, draws with General; instance 28, Diamond, draws with General
+ffi-check: 1 of 125 checks failed
+error: recipe `unity-ffi` failed with exit code 1
+
+----------------------------------------
+mutation: gradient-base-plus-1
+- GradientBase = solidCount * PaintHeap.SolidWords;
++ GradientBase = 1 + solidCount * PaintHeap.SolidWords;
+gate: just unity-ffi, exit 1
+  FAIL  the cut of a packed document gives each gradient the program of its type: instance 25, Linear, draws with Radial; instance 27, Angular, draws with Radial; instance 28, Diamond, draws with Radial
+ffi-check: 1 of 125 checks failed
+error: recipe `unity-ffi` failed with exit code 1
+
+----------------------------------------
+mutation: least-1.0
+- LeastEdgeWidth = 1e-4f
++ LeastEdgeWidth = 1.0f
+gate: just unity-ffi, exit 1
+  FAIL  at an edge width below the least one, the frame is cut by material key alone: LeastEdgeWidth is 1, not the recorded 0.0001
+ffi-check: 1 of 125 checks failed
+  at an edge width below the least one, the frame is cut by material key alone: LeastEdgeWidth is 1, not the recorded 0.0001
+error: recipe `unity-ffi` failed with exit code 1
+
+----------------------------------------
+mutation: least-6e-6
+- LeastEdgeWidth = 1e-4f
++ LeastEdgeWidth = 6e-6f
+gate: just unity-ffi, exit 1
+  FAIL  at an edge width below the least one, the frame is cut by material key alone: LeastEdgeWidth is 6E-06, not the recorded 0.0001
+ffi-check: 1 of 125 checks failed
+  at an edge width below the least one, the frame is cut by material key alone: LeastEdgeWidth is 6E-06, not the recorded 0.0001
+error: recipe `unity-ffi` failed with exit code 1
+
+----------------------------------------
+mutation: type-and-count-swapped
+- _paints[at++] = (float)g.Kind;
+                _paints[at++] = count;
++ _paints[at++] = count;
+                _paints[at++] = (float)g.Kind;
+gate: just unity-ffi, exit 1
+  FAIL  the cut of a packed document gives each gradient the program of its type: instance 25, Linear, draws with Diamond; instance 26, Radial, draws with Diamond; instance 27, Angular, draws with Diamond
+ffi-check: 1 of 125 checks failed
+error: recipe `unity-ffi` failed with exit code 1
+
+----------------------------------------
+mutation: unmutated
+gate: just unity-ffi, exit 0
+ffi-check: 125 checks passed
+ffi-check: 131 checks passed
+
+----------------------------------------
+mutation: cover-half-moved-off-its-stroke
+- "name": "cover-half",
+-                 "type": "FRAME",
+-                 "clipsContent": false,
+-                 "absoluteBoundingBox": {
+-                   "x": 300,
++ "name": "cover-half",
++                 "type": "FRAME",
++                 "clipsContent": false,
++                 "absoluteBoundingBox": {
++                   "x": 440,
+gate: just unity-render, exit 1
+unity-render: stroke: ink in the band of 137 of 137 stroke instances; cut to an occlusion piece: 3 opaque, 0 at half opacity; rotated: 64 opaque, 64 at half opacity; 1 with radii above half the box, 1 of width 0, 1 on a box of no size
+unity-render: FAILURE: stroke: the packing of stroke.dsb has lost a case of the document: see the counts in the line above.
+unity-render: stroke-loop: ink in the band of 137 of 137 stroke instances; cut to an occlusion piece: 3 opaque, 0 at half opacity; rotated: 64 opaque, 64 at half opacity; 1 with radii above half the box, 1 of width 0, 1 on a box of no size
+unity-render: FAILURE: stroke-loop: the packing of stroke.dsb has lost a case of the document: see the counts in the line above.
+unity-render: stroke-full: ink in the band of 137 of 137 stroke instances; cut to an occlusion piece: 3 opaque, 0 at half opacity; rotated: 64 opaque, 64 at half opacity; 1 with radii above half the box, 1 of width 0, 1 on a box of no size
+unity-render: FAILURE: stroke-full: the packing of stroke.dsb has lost a case of the document: see the counts in the line above.
+
+----------------------------------------
+mutation: gradient-of-another-type-in-clipped-programs
+- #if DS_ONLY_LINEAR
+-     return gradient_linear_from_local(at);
++ #if DS_ONLY_LINEAR
++ #if DS_CLIP_BOX || DS_CLIP_LOOP
++     return gradient_radial_from_local(at);
++ #else
++     return gradient_linear_from_local(at);
++ #endif
+- #elif DS_ONLY_RADIAL
+-     return gradient_radial_from_local(at);
++ #elif DS_ONLY_RADIAL
++ #if DS_CLIP_BOX || DS_CLIP_LOOP
++     return gradient_diamond_from_local(at);
++ #else
++     return gradient_radial_from_local(at);
++ #endif
+- #elif DS_ONLY_ANGULAR
+-     return gradient_angular_snapped_from_local(at, tolerance);
++ #elif DS_ONLY_ANGULAR
++ #if DS_CLIP_BOX || DS_CLIP_LOOP
++     return gradient_linear_from_local(at);
++ #else
++     return gradient_angular_snapped_from_local(at, tolerance);
++ #endif
+- #elif DS_ONLY_DIAMOND
+-     return gradient_diamond_from_local(at);
++ #elif DS_ONLY_DIAMOND
++ #if DS_CLIP_BOX || DS_CLIP_LOOP
++     return gradient_radial_from_local(at);
++ #else
++     return gradient_diamond_from_local(at);
++ #endif
+gate: just unity-render, exit 1
+unity-render: FAILURE: clip: Linear gradient probe, kept: the point reads (0.553, 0.447, 0.000), not (0.250, 0.750, 0.000). The clip removed a part of the node that it should keep, or the node drew nothing or another colour.
+unity-render: FAILURE: clip: Radial gradient probe, kept: the point reads (0.251, 0.749, 0.000), not (0.441, 0.559, 0.000). The clip removed a part of the node that it should keep, or the node drew nothing or another colour.
+unity-render: FAILURE: clip: Angular gradient probe, kept: the point reads (1.000, 0.753, 0.247), not (1.000, 0.824, 0.176). The clip removed a part of the node that it should keep, or the node drew nothing or another colour.
+unity-render: FAILURE: clip: Diamond gradient probe, kept: the point reads (1.000, 0.557, 0.443), not (1.000, 0.750, 0.250). The clip removed a part of the node that it should keep, or the node drew nothing or another colour.
+unity-render: FAILURE: clip-loop: Linear gradient probe, kept: the point reads (0.553, 0.447, 0.000), not (0.250, 0.750, 0.000). The clip removed a part of the node that it should keep, or the node drew nothing or another colour.
+unity-render: FAILURE: clip-loop: Radial gradient probe, kept: the point reads (0.251, 0.749, 0.000), not (0.441, 0.559, 0.000). The clip removed a part of the node that it should keep, or the node drew nothing or another colour.
+unity-render: FAILURE: clip-loop: Angular gradient probe, kept: the point reads (1.000, 0.753, 0.247), not (1.000, 0.824, 0.176). The clip removed a part of the node that it should keep, or the node drew nothing or another colour.
+unity-render: FAILURE: clip-loop: Diamond gradient probe, kept: the point reads (1.000, 0.557, 0.443), not (1.000, 0.750, 0.250). The clip removed a part of the node that it should keep, or the node drew nothing or another colour.
+
+----------------------------------------
+mutation: half-opacity-strokes-not-drawn
+- box.zw = band / width;
+-         }
++ box.zw = band / width;
++             colour.a = colour.a < 0.75 ? 0.0 : colour.a;
++         }
+gate: just unity-render, exit 1
+unity-render: FAILURE: stroke: stroke instance 6 reads (0.000, 0.000, 0.000) in its band at (89.9, 41.5), not (0.500, 0.500, 0.500), or the undrawn frame has that colour there: (0.149, 0.149, 0.180).
+unity-render: FAILURE: stroke: stroke instance 8 reads (0.000, 0.000, 0.000) in its band at (197.0, 29.5), not (0.500, 0.500, 0.500), or the undrawn frame has that colour there: (0.149, 0.149, 0.180).
+unity-render: FAILURE: stroke: stroke instance 10 reads (0.000, 0.000, 0.000) in its band at (330.9, 15.5), not (0.500, 0.500, 0.500), or the undrawn frame has that colour there: (0.149, 0.149, 0.180).
+unity-render: FAILURE: stroke: stroke instance 12 reads (0.000, 0.000, 0.000) in its band at (461.5, 31.0), not (0.500, 0.500, 0.500), or the undrawn frame has that colour there: (0.149, 0.149, 0.180).
+unity-render: FAILURE: stroke: stroke instance 14 reads (0.000, 0.000, 0.000) in its band at (568.6, 42.9), not (0.500, 0.500, 0.500), or the undrawn frame has that colour there: (0.149, 0.149, 0.180).
+unity-render: FAILURE: stroke: stroke instance 16 reads (0.000, 0.000, 0.000) in its band at (675.6, 28.0), not (0.500, 0.500, 0.500), or the undrawn frame has that colour there: (0.149, 0.149, 0.180).
+unity-render: FAILURE: stroke: stroke instance 18 reads (0.000, 0.000, 0.000) in its band at (811.8, 18.6), not (0.500, 0.500, 0.500), or the undrawn frame has that colour there: (0.149, 0.149, 0.180).
+unity-render: FAILURE: stroke: stroke instance 20 reads (0.000, 0.000, 0.000) in its band at (942.8, 32.4), not (0.500, 0.500, 0.500), or the undrawn frame has that colour there: (0.149, 0.149, 0.180).
+unity-render: stroke: ink in the band of 72 of 139 stroke instances; cut to an occlusion piece: 3 opaque, 3 at half opacity; rotated: 64 opaque, 64 at half opacity; 1 with radii above half the box, 1 of width 0, 1 on a box of no size
+unity-render: stroke-loop: ink in the band of 72 of 139 stroke instances; cut to an occlusion piece: 3 opaque, 3 at half opacity; rotated: 64 opaque, 64 at half opacity; 1 with radii above half the box, 1 of width 0, 1 on a box of no size
+unity-render: stroke-full: ink in the band of 72 of 139 stroke instances; cut to an occlusion piece: 3 opaque, 3 at half opacity; rotated: 64 opaque, 64 at half opacity; 1 with radii above half the box, 1 of width 0, 1 on a box of no size
+
+[193 more FAILURE lines of the same form]
+----------------------------------------
+stroke_hole_inset without max(largest, 0.0)
+gate: cargo test -p dashscene-gpu --test layer2_conformance
+16 of 32800 sample(s) inside a hole have a stroke coverage other than 0. The first is 1 at [-47.0, -27.0], a distance of -3, in StrokedBox { half: [50.0, 30.0], radii: [-6.0, -6.0, -6.0, -6.0], width: 8.0, align: 0.0, aa: 1.0 }, whose hole begins 3 inside the box
+stroke_hole_inset                      48 probe(s), worst 2.000e0 of 1.000e-5, mean 3.333e-1
+stroke_hole_inset probe 10 component 0: shader gave 2.5, the table says 4.5 (difference 2.000e0, tolerance 0.00001) at band_lo = -4.0, radii = [-6.0,-4.0,-8.0,-2.0], margin = 0.5
+stroke_hole_inset probe 11 component 0: shader gave 4, the table says 6 (difference 2.000e0, tolerance 0.00001) at band_lo = -4.0, radii = [-6.0,-4.0,-8.0,-2.0], margin = 2.0
+stroke_hole_inset probe 22 component 0: shader gave 0.5, the table says 2.5 (difference 2.000e0, tolerance 0.00001) at band_lo = -2.0, radii = [-6.0,-4.0,-8.0,-2.0], margin = 0.5
+stroke_hole_inset probe 23 component 0: shader gave 2, the table says 4 (difference 2.000e0, tolerance 0.00001) at band_lo = -2.0, radii = [-6.0,-4.0,-8.0,-2.0], margin = 2.0
+stroke_hole_inset probe 34 component 0: shader gave -1.5, the table says 0.5 (difference 2.000e0, tolerance 0.00001) at band_lo = 0.0, radii = [-6.0,-4.0,-8.0,-2.0], margin = 0.5
+stroke_hole_inset probe 35 component 0: shader gave 0, the table says 2 (difference 2.000e0, tolerance 0.00001) at band_lo = 0.0, radii = [-6.0,-4.0,-8.0,-2.0], margin = 2.0
+stroke_hole_inset probe 46 component 0: shader gave -1.5, the table says 0.5 (difference 2.000e0, tolerance 0.00001) at band_lo = 1.5, radii = [-6.0,-4.0,-8.0,-2.0], margin = 0.5
+stroke_hole_inset probe 47 component 0: shader gave 0, the table says 2 (difference 2.000e0, tolerance 0.00001) at band_lo = 1.5, radii = [-6.0,-4.0,-8.0,-2.0], margin = 2.0
+test a_stroke_covers_nothing_inside_its_hole ... FAILED
+test result: FAILED. 38 passed; 2 failed; 1 ignored; 0 measured; 0 filtered out; finished in 7.33s
+test the_shader_matches_the_committed_probe_table ... FAILED
+thread 'a_stroke_covers_nothing_inside_its_hole' panicked at crates/dashscene-gpu/tests/layer2_conformance.rs:3275:9:
+thread 'the_shader_matches_the_committed_probe_table' panicked at crates/dashscene-gpu/tests/layer2_conformance.rs:1643:5:

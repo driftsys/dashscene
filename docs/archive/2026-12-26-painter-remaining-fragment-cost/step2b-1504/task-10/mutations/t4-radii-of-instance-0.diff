@@ -1,0 +1,13 @@
+diff --git a/unity/com.driftsys.dashscene/Runtime/DrawRouting.cs b/unity/com.driftsys.dashscene/Runtime/DrawRouting.cs
+index 9b859d49..d3cf8737 100644
+--- a/unity/com.driftsys.dashscene/Runtime/DrawRouting.cs
++++ b/unity/com.driftsys.dashscene/Runtime/DrawRouting.cs
+@@ -342,7 +342,7 @@ namespace Driftsys.Dashscene
+             {
+                 case PaintKindTag.FillSolid:
+                     var corners = inputs.Corners;
+-                    var row = at * 4;
++                    var row = 0;
+                     return corners[row] == 0.0f
+                         && corners[row + 1] == 0.0f
+                         && corners[row + 2] == 0.0f

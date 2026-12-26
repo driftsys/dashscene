@@ -1,0 +1,55 @@
+The figures of each function of conformance/layer2-probes.json, after the eight
+probes with a negative radius joined it. 2026-12-26, Apple M3, Metal.
+
+HLSL: just unity-conformance, Unity 6000.3.23f1
+
+clamp_radii                             5 probe(s), worst 0.000E+000 of 1.000E-005, mean 0.000E+000
+rounded_box_sdf                        56 probe(s), worst 7.629E-006 of 2.000E-002, mean 1.172E-006
+rounded_box_sdf_clamped                27 probe(s), worst 3.815E-006 of 2.000E-002, mean 7.241E-007
+coverage                               39 probe(s), worst 0.000E+000 of 1.000E-006, mean 0.000E+000
+coverage_ramp                          11 probe(s), worst 0.000E+000 of 1.000E-006, mean 0.000E+000
+median3                                 8 probe(s), worst 0.000E+000 of 1.000E-007, mean 0.000E+000
+msdf_coverage                          24 probe(s), worst 0.000E+000 of 1.000E-006, mean 0.000E+000
+gradient_linear_t                      22 probe(s), worst 1.192E-007 of 1.000E-005, mean 8.128E-009
+gradient_radial_t                      22 probe(s), worst 5.960E-008 of 1.000E-005, mean 5.419E-009
+gradient_angular_t                     22 probe(s), worst 1.848E-006 of 1.000E-005, mean 1.149E-006
+gradient_diamond_t                     22 probe(s), worst 5.960E-008 of 1.000E-005, mean 2.709E-009
+gradient_linear_from_local             11 probe(s), worst 0.000E+000 of 1.000E-005, mean 0.000E+000
+gradient_radial_from_local             11 probe(s), worst 0.000E+000 of 1.000E-005, mean 0.000E+000
+gradient_angular_from_local            11 probe(s), worst 5.364E-007 of 1.000E-005, mean 1.897E-007
+gradient_angular_snapped_from_local    18 probe(s), worst 4.172E-007 of 1.000E-005, mean 9.371E-008
+gradient_diamond_from_local            11 probe(s), worst 0.000E+000 of 1.000E-005, mean 0.000E+000
+gradient_ramp                          49 probe(s), worst 2.980E-008 of 1.000E-006, mean 1.216E-009
+stroke_band                             9 probe(s), worst 0.000E+000 of 1.000E-006, mean 0.000E+000
+stroke_band_coverage                   44 probe(s), worst 0.000E+000 of 1.000E-006, mean 0.000E+000
+stroke_coverage                       243 probe(s), worst 0.000E+000 of 1.000E-005, mean 0.000E+000
+stroke_hole_inset                      48 probe(s), worst 0.000E+000 of 1.000E-005, mean 0.000E+000
+erf_approx                            801 probe(s), worst 2.347E-004 of 1.000E-003, mean 1.086E-004
+blurred_rounded_box                  1113 probe(s), worst 3.501E-003 of 3.922E-003, mean 4.957E-004
+OK: 2627 probe(s) of 23 function(s), 2798 value(s), evaluated through the generated Sdf.hlsl on Metal (Apple M3). A pass here is a pass on this backend: it is not a statement about the GLES or Vulkan translation the target fleet runs, and not about a player build.
+
+WGSL: cargo nextest run -p dashscene-gpu --test layer2_conformance --no-capture
+
+clamp_radii                             5 probe(s), worst 0.000e0 of 1.000e-5, mean 0.000e0
+rounded_box_sdf                        56 probe(s), worst 7.629e-6 of 2.000e-2, mean 1.172e-6
+rounded_box_sdf_clamped                27 probe(s), worst 3.815e-6 of 2.000e-2, mean 7.241e-7
+coverage                               39 probe(s), worst 0.000e0 of 1.000e-6, mean 0.000e0
+coverage_ramp                          11 probe(s), worst 0.000e0 of 1.000e-6, mean 0.000e0
+median3                                 8 probe(s), worst 0.000e0 of 1.000e-7, mean 0.000e0
+msdf_coverage                          24 probe(s), worst 0.000e0 of 1.000e-6, mean 0.000e0
+gradient_linear_t                      22 probe(s), worst 1.192e-7 of 1.000e-5, mean 8.128e-9
+gradient_radial_t                      22 probe(s), worst 5.960e-8 of 1.000e-5, mean 5.419e-9
+gradient_angular_t                     22 probe(s), worst 1.192e-7 of 1.000e-5, mean 1.084e-8
+gradient_diamond_t                     22 probe(s), worst 5.960e-8 of 1.000e-5, mean 2.709e-9
+gradient_linear_from_local             11 probe(s), worst 0.000e0 of 1.000e-5, mean 0.000e0
+gradient_radial_from_local             11 probe(s), worst 0.000e0 of 1.000e-5, mean 0.000e0
+gradient_angular_from_local            11 probe(s), worst 1.192e-7 of 1.000e-5, mean 2.709e-8
+gradient_angular_snapped_from_local    18 probe(s), worst 5.960e-8 of 1.000e-5, mean 3.311e-9
+gradient_diamond_from_local            11 probe(s), worst 0.000e0 of 1.000e-5, mean 0.000e0
+gradient_ramp                          49 probe(s), worst 5.960e-8 of 1.000e-6, mean 1.140e-9
+stroke_band                             9 probe(s), worst 0.000e0 of 1.000e-6, mean 0.000e0
+stroke_band_coverage                   44 probe(s), worst 0.000e0 of 1.000e-6, mean 0.000e0
+stroke_coverage                       243 probe(s), worst 0.000e0 of 1.000e-5, mean 0.000e0
+stroke_hole_inset                      48 probe(s), worst 0.000e0 of 1.000e-5, mean 0.000e0
+erf_approx                            801 probe(s), worst 2.347e-4 of 1.000e-3, mean 1.086e-4
+blurred_rounded_box                  1113 probe(s), worst 3.501e-3 of 3.922e-3, mean 4.957e-4

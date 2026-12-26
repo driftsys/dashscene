@@ -12,6 +12,7 @@
 
 using System;
 using System.Collections.Generic;
+using Driftsys.Dashscene.BoundaryB;
 
 namespace Driftsys.Dashscene
 {
@@ -28,9 +29,11 @@ namespace Driftsys.Dashscene
 
         /// `OrderedDrawPass`: one `DrawProcedural` per contiguous run of
         /// instances that share a material, in instance order, with no key. In
-        /// the overlay class each kind of paint has its own materials, and
-        /// each kind and each atlas has one material per [`OrderedClip`], up to
-        /// `DrawRouting.MostOrderedRuns` runs.
+        /// the overlay class each [`OrderedProgram`] has its own materials: solids
+        /// with square corners have theirs, and so has each type of gradient. Each
+        /// program for one kind of paint and each atlas has one
+        /// material per [`OrderedClip`]. `DrawRouting.CutRuns` says which frames are
+        /// drawn with the general program instead.
         /// The overlay class and text, which write no depth and test none, so
         /// the order of the draws is the picture.
         Ordered,
@@ -45,17 +48,34 @@ namespace Driftsys.Dashscene
     {
         /// The program that draws every kind of paint. It is the only one of a
         /// lit painter, and the one a glyph run names, because `Text.shader`
-        /// has no program per kind.
+        /// has no program per kind. It alone has a case for an edge width of
+        /// zero or less.
         General = 0,
 
-        /// The program that draws solid fills alone.
+        /// The program that draws solid fills alone, whatever their corner radii.
         Solid = 1,
 
-        /// The program that draws gradient fills alone.
-        Gradient = 2,
+        /// The program that draws solid fills whose four corner radii are 0, which
+        /// [`DrawRouting.ProgramFor`] decides. Its fragment stage reads no radius.
+        Square = 2,
+
+        /// The program that draws linear gradient fills alone.
+        ///
+        /// **No program draws the four gradient types but the general one.** The
+        /// fragment stage of the program of one type does not read the type.
+        Linear = 3,
+
+        /// The program that draws radial gradient fills alone.
+        Radial = 4,
+
+        /// The program that draws angular gradient fills alone.
+        Angular = 5,
+
+        /// The program that draws diamond gradient fills alone.
+        Diamond = 6,
 
         /// The program that draws strokes alone.
-        Stroke = 3,
+        Stroke = 7,
     }
 
     /// The clip code a material of the ordered path has (story #1504).
@@ -79,31 +99,41 @@ namespace Driftsys.Dashscene
         Loop = 2,
     }
 
-    /// What [`DrawRouting.ClipStateOf`] reads beside the `Paint` stream: the
-    /// packer's arrays of the same names, and the painter's current edge width.
+    /// What [`DrawRouting.CutRuns`] reads beside the `Paint` stream: the packer's
+    /// arrays of the same names, and the painter's current edge width.
     ///
     /// **Built for each cut and never kept.** The edge width can change without
     /// a commit that dirties an instance, so a clip state kept with a packed row
     /// could be out of date.
-    internal readonly struct ClipInputs
+    internal readonly struct CutInputs
     {
-        internal ClipInputs(
+        internal CutInputs(
             float[] quad,
+            float[] corners,
             float[] shade,
             float[] pivot,
             float[] extents,
             float[] clipBoxes,
+            float[] paints,
+            int gradientBase,
             float edgeWidth)
         {
             Quad = quad;
+            Corners = corners;
             Shade = shade;
             Pivot = pivot;
             Extents = extents;
             ClipBoxes = clipBoxes;
+            Paints = paints;
+            GradientBase = gradientBase;
             EdgeWidth = edgeWidth;
         }
 
         internal float[] Quad { get; }
+
+        /// Four words per instance. A node's are its corner radii, and a glyph's
+        /// are a rectangle in atlas texels.
+        internal float[] Corners { get; }
 
         internal float[] Shade { get; }
 
@@ -114,6 +144,13 @@ namespace Driftsys.Dashscene
         internal float[] Extents { get; }
 
         internal float[] ClipBoxes { get; }
+
+        /// The solid colours, then the gradient rows of `PaintHeap.GradientWords`
+        /// words each. A word is four floats.
+        internal float[] Paints { get; }
+
+        /// The word of [`Paints`] at which the first gradient row starts.
+        internal int GradientBase { get; }
 
         internal float EdgeWidth { get; }
     }
@@ -257,7 +294,7 @@ namespace Driftsys.Dashscene
         /// packer resolves atlases against the set the painter holds, and a
         /// missing glyph rather than a garbled quad if that ever stops holding.
         internal static (int Key, OrderedProgram Program) OrderedKeyOf(
-            uint[] paint, int[] atlas, int at, int atlases, MaterialClass c)
+            uint[] paint, int[] atlas, in CutInputs inputs, int at, int atlases, MaterialClass c)
         {
             if (PathOf(paint, at, c) != DrawPath.Ordered)
             {
@@ -278,33 +315,87 @@ namespace Driftsys.Dashscene
                 }
             }
 
-            return (ClassMaterial, ProgramFor(paint[at * 4]));
+            return (ClassMaterial, ProgramFor(paint, inputs, at));
         }
 
-        /// The program that draws an instance of kind `tag`, the first word of
-        /// its Paint row, with a class material.
+        /// The program that draws instance `at` with a class material. Its kind is
+        /// the first word of its Paint row.
+        ///
+        /// **A solid takes the square one where its four corner radii are 0**, and
+        /// otherwise the solid one, which draws both. The comparison is equality,
+        /// so a radius below 0 and a NaN are not 0. The radii are read on every
+        /// cut, because a transition can move one away from 0.
         ///
         /// **A glyph takes the solid one.** It comes here only when no text
         /// material exists for its atlas. The general program shades that tag
         /// with the arm of a solid, because none of its other arms takes it, so
-        /// the picture is the same and the glyph joins a run of solids.
+        /// the picture is the same and the glyph can join a run of solids. Its
+        /// corner words are atlas texels and not radii, so they are not tested.
         ///
         /// **An unknown tag takes the general one**, which reads the tag. A
         /// program for one kind does not.
-        internal static OrderedProgram ProgramFor(uint tag)
+        ///
+        /// **A gradient takes the program of its type**, by [`GradientProgramFor`].
+        internal static OrderedProgram ProgramFor(uint[] paint, in CutInputs inputs, int at)
         {
-            switch ((PaintKindTag)tag)
+            switch ((PaintKindTag)paint[at * 4])
             {
                 case PaintKindTag.FillSolid:
+                    var corners = inputs.Corners;
+                    var row = at * 4;
+                    return corners[row] == 0.0f
+                        && corners[row + 1] == 0.0f
+                        && corners[row + 2] == 0.0f
+                        && corners[row + 3] == 0.0f
+                            ? OrderedProgram.Square
+                            : OrderedProgram.Solid;
                 case PaintKindTag.Text:
                     return OrderedProgram.Solid;
                 case PaintKindTag.FillGradient:
-                    return OrderedProgram.Gradient;
+                    return GradientProgramFor(inputs, (int)paint[(at * 4) + 1]);
                 case PaintKindTag.Stroke:
                     return OrderedProgram.Stroke;
                 default:
                     return OrderedProgram.General;
             }
+        }
+
+        /// How many vertices of one instance `program` draws: a run of it is one
+        /// draw with that many.
+        ///
+        /// **The stroke program draws a ring of four trapezoids round the stroke's
+        /// empty middle**, `DsRingCorner` in `DashsceneInstance.hlsl`. Every other
+        /// program draws a quad, and so does the general program for a stroke. With 6
+        /// the stroke program would draw one side of its strokes. With 24 a quad would
+        /// have the same picture and cost more vertex work: `DsProceduralCorner` gives
+        /// every vertex from the sixth on one and the same corner, so the other six
+        /// triangles are empty.
+        internal static int VerticesOf(OrderedProgram program)
+        {
+            return program == OrderedProgram.Stroke ? 24 : 6;
+        }
+
+        /// The program that draws gradient row `row`, by the type in the third float
+        /// of the row's second word.
+        ///
+        /// **A value that is no type takes the general program.** The comparison is
+        /// equality, so a NaN and a value between two types take it too. That program
+        /// converts the value to a whole number, so it draws 1.5 as radial, and it
+        /// draws as linear a value whose whole number is no type. No row of a document
+        /// has such a value, because the packer writes the type from an enum. The type
+        /// is read on every cut, because it can change without a change of the
+        /// instance.
+        ///
+        /// The packer refuses an instance whose row is past its table.
+        private static OrderedProgram GradientProgramFor(in CutInputs inputs, int row)
+        {
+            var type = inputs.Paints[
+                ((inputs.GradientBase + (row * PaintHeap.GradientWords) + 1) * 4) + 2];
+            return type == (float)GradientKind.Linear ? OrderedProgram.Linear
+                : type == (float)GradientKind.Radial ? OrderedProgram.Radial
+                : type == (float)GradientKind.Angular ? OrderedProgram.Angular
+                : type == (float)GradientKind.Diamond ? OrderedProgram.Diamond
+                : OrderedProgram.General;
         }
 
         /// The edge width that [`ClipStateOf`] needs to leave the clip code out,
@@ -351,9 +442,11 @@ namespace Driftsys.Dashscene
         /// lie on the box.
         ///
         /// **An edge width that is not greater than zero, or that is small
-        /// against the coordinates, gives a clipped instance clip code.** The
-        /// margin of this test against rounding in the shader's distance is half
-        /// an edge width, and that rounding grows with the coordinates.
+        /// against the coordinates, gives a clipped instance clip code.**
+        /// [`CutRuns`] does not ask below [`LeastEdgeWidth`], where the runs take
+        /// the document's clip state. The margin of this test against rounding in
+        /// the shader's distance is half an edge width, and that rounding grows
+        /// with the coordinates.
         /// [`LeastEdgePerCoordinate`] says how the two are compared.
         ///
         /// **Each comparison is one that must hold for "none".** A NaN makes
@@ -361,7 +454,7 @@ namespace Driftsys.Dashscene
         /// code. For one box that is the one-box state, and it is correct: that
         /// program and the loop agree for one box up to rounding, as
         /// `docs/design/unity-csharp-host.md` states under "Two draw paths".
-        internal static OrderedClip ClipStateOf(uint[] paint, in ClipInputs inputs, int at)
+        internal static OrderedClip ClipStateOf(uint[] paint, in CutInputs inputs, int at)
         {
             var row = at * 4;
             var count = paint[row + 3];
@@ -462,8 +555,8 @@ namespace Driftsys.Dashscene
             return OrderedClip.None;
         }
 
-        /// How many materials the ordered path has for the program of one kind
-        /// or for one atlas: one per [`OrderedClip`].
+        /// How many materials the ordered path has for each program but the general
+        /// one, or for one atlas: one per [`OrderedClip`].
         private const int ClipStates = (int)OrderedClip.Loop + 1;
 
         /// How many it has for the general program: without clip code, and with
@@ -473,7 +566,7 @@ namespace Driftsys.Dashscene
         /// How many class materials a painter of class `c` has.
         ///
         /// Where the class draws its nodes on the ordered path, the general
-        /// program has [`GeneralClipStates`] and the program of each kind
+        /// program has [`GeneralClipStates`] and each other program
         /// [`ClipStates`]. A lit class has one, at index 0, whose
         /// keywords all follow the document: a program for one kind and a clip
         /// state for a run have an effect on the ordered path only.
@@ -485,7 +578,7 @@ namespace Driftsys.Dashscene
         }
 
         /// The index of an overlay painter's class material: the general ones
-        /// first, then those of each kind.
+        /// first, then those of each other program.
         ///
         /// The general program has no material for one box, and the index is then
         /// that of the loop, which is right for every instance.
@@ -542,22 +635,35 @@ namespace Driftsys.Dashscene
             return (OrderedClip)(index % ClipStates);
         }
 
-        /// The most runs a frame is cut into by kind of paint and clip state. A
-        /// frame that needs more is cut by material key alone, as [`CutRuns`]
-        /// says.
+        /// The number of runs up to which a frame always keeps the cut by shader
+        /// program and clip state. With more it keeps that cut only when the cut by
+        /// material key has as many, as [`CutRuns`] says.
         ///
-        /// **It bounds the total number of runs of the first cut, whatever
-        /// caused them.** Each run is one draw, and a document whose kinds or
-        /// clip states alternate would otherwise cost one draw per instance. A
-        /// frame whose nodes and glyphs alternate can exceed it too, where the
-        /// kinds and the clip states add no run. The cut by material key then
-        /// has the same number of runs, saves no draw, and its nodes take the
-        /// general program. That second cut has no bound.
+        /// **It bounds the runs that the programs and the clip states add.** Each
+        /// run is one draw, and a document whose programs or clip states alternate
+        /// would otherwise cost one draw per instance. The runs that the order of
+        /// the nodes and the glyphs needs have no bound, because no cut has fewer.
         ///
         /// **The value was kept from the reading of 2026-12-25 on a Pixel 5**,
         /// which `docs/design/unity-csharp-host.md` states under "Two draw
         /// paths". The three showcase scenes stay below it.
         internal const int MostOrderedRuns = 64;
+
+        /// The least edge width at which a frame is cut by shader program and clip
+        /// state. Below it [`CutRuns`] cuts the frame by material key alone.
+        ///
+        /// **Only the general program has a case for an edge width of zero or
+        /// less**, `DsScaledDistance` in `DashsceneInstance.hlsl`. The program of
+        /// one kind and the program for one clip box do not test the width.
+        ///
+        /// **The limit is above 0 for two reasons.** `BrgPainter.UploadHeap` binds
+        /// the scalars again only when `scalars != _boundScalars`, and Unity's
+        /// comparison calls two rows equal when their distance is below 1e-5.
+        /// After a frame at 0, a width of 5e-6 is not bound and the shader still
+        /// reads 0. A step from 0 to this limit is always bound. The limit also
+        /// keeps the lengths that `DsVertex` divides by the edge width far from
+        /// overflow in the programs that do not test it.
+        internal const float LeastEdgeWidth = 1e-4f;
 
         /// Words one instance occupies in the `_DsInstances` buffer: the five
         /// streams interleaved, Quad, Corners, Shade, Pivot and Paint, four
@@ -621,6 +727,25 @@ namespace Driftsys.Dashscene
             return unchecked((uint)BitConverter.SingleToInt32Bits(value));
         }
 
+        /// The three cuts that [`CutRuns`] chooses from, the finest first.
+        ///
+        /// **Each run of a cut is made of whole runs of the one before it**, so
+        /// [`InCut`] changes the runs of one into those of the next.
+        private enum RunCut
+        {
+            /// By material key, program and clip state.
+            ByProgram,
+
+            /// The same, with [`OrderedProgram.Square`] drawn as
+            /// [`OrderedProgram.Solid`], which draws every solid. The gradient types
+            /// stay apart, because only the general program draws them all.
+            MergedSolids,
+
+            /// By material key alone, with [`OrderedProgram.General`] and the clip
+            /// state of the document.
+            ByKey,
+        }
+
         /// Cut the first `count` instances into the runs the ordered path
         /// draws, in instance order, replacing what `into` held.
         ///
@@ -630,111 +755,143 @@ namespace Driftsys.Dashscene
         /// An instance not drawn on this path has the key [`NotOrdered`], so a
         /// run never spans a lit node and a lit painter's glyph runs are cut
         /// around every node between them. **The resolved material, not the
-        /// atlas**: a solid node and an unresolved glyph of an overlay painter
+        /// atlas**: a rounded solid and an unresolved glyph of an overlay painter
         /// both resolve to the solid program's material, which is one draw, not
         /// two.
         ///
-        /// **More than [`MostOrderedRuns`] runs, and the frame is cut again by
-        /// the material key alone.** Every run then names
-        /// [`OrderedProgram.General`] and `documentClip`, the clip state that is
-        /// right for every instance of the document. The general program draws
-        /// every kind with the same arithmetic, and the loop leaves an instance
-        /// that nothing cuts unchanged. An instance with one box that cuts it is
-        /// the exception: the one-box state interpolates its position in the box
-        /// after a division by the edge width, and the loop divides for each
-        /// pixel, so a pixel on the clip edge can differ by rounding.
+        /// **The frame takes the finest [`RunCut`] with at most B runs**, where B
+        /// is the larger of `most` and the number of runs of [`RunCut.ByKey`]. That
+        /// cut always has at most B, so one of the three applies. A frame keeps its
+        /// programs above `most` when giving them up would save no draw.
+        ///
+        /// **Above `most`, one run more than the cut by key gives every node to the
+        /// general program**, the slowest one, unless merging the solids removes it.
+        /// A second kind or clip state inside one run of that cut is enough. So are
+        /// more than `most` gradients whose types alternate.
+        ///
+        /// In [`RunCut.ByKey`] every run names [`OrderedProgram.General`] and
+        /// `documentClip`, the clip state that is right for every instance of the
+        /// document. The general program draws every kind with the same arithmetic,
+        /// and the loop leaves an instance that nothing cuts unchanged. There are two
+        /// exceptions, by rounding. The general program draws a stroke with a quad and
+        /// not with a ring, so its distance is interpolated between other vertices.
+        /// And an instance with one box that cuts it can differ: the one-box state
+        /// interpolates its position in the box after a division by the edge width,
+        /// and the loop divides for each pixel, so a pixel on the clip edge can
+        /// differ by rounding.
+        ///
+        /// **An edge width below [`LeastEdgeWidth`] gives that cut**, whatever
+        /// the number of runs, and so does `general`. The comparison is one that a
+        /// NaN fails, so a NaN gives it too.
+        ///
+        /// **One walk, and each instance is resolved once.** The walk starts in the
+        /// finest cut and counts the runs of the cut by key beside it. The excess of
+        /// a finer cut over that count never falls along the frame, so a cut that
+        /// has more than `most` runs and more than that count is wrong for the
+        /// whole frame. Its runs are then changed in place into those of the next
+        /// cut, and the walk goes on. No list is made, so a steady document
+        /// allocates nothing.
         ///
         /// `atlases` is the number of atlases this painter holds materials for.
-        /// `most` is [`MostOrderedRuns`] in every shipped build.
+        /// `most` is [`MostOrderedRuns`] in every build but `unity/ffi-check`.
         ///
         /// **Never sorted.** The order of the runs is the order of the draws,
         /// and the order of the draws is the picture.
         internal static void CutRuns(
             uint[] paint,
             int[] atlas,
-            in ClipInputs inputs,
+            in CutInputs inputs,
             OrderedClip documentClip,
             int count,
             int atlases,
             MaterialClass c,
             List<KeyedRun> into,
+            bool general = false,
             int most = MostOrderedRuns)
         {
-            if (!TryCut(paint, atlas, inputs, null, count, atlases, c, most, into))
-            {
-                TryCut(paint, atlas, inputs, documentClip, count, atlases, c, int.MaxValue, into);
-            }
-        }
-
-        /// Cut by the material key, the program and the clip state, or by the
-        /// material key alone when `general` has a value. Every run then names the
-        /// general program and that clip state.
-        ///
-        /// Returns false as soon as there are more than `most` runs, which
-        /// leaves `into` with part of the frame.
-        private static bool TryCut(
-            uint[] paint,
-            int[] atlas,
-            in ClipInputs inputs,
-            OrderedClip? general,
-            int count,
-            int atlases,
-            MaterialClass c,
-            int most,
-            List<KeyedRun> into)
-        {
             into.Clear();
-            var start = 0;
-            var run = count > 0 ? RunKeyOf(paint, atlas, inputs, general, 0, atlases, c) : default;
-            while (start < count)
+            var cut = general || !(inputs.EdgeWidth >= LeastEdgeWidth) ? RunCut.ByKey : RunCut.ByProgram;
+            var runsByKey = 0;
+            var before = NotOrdered;
+            for (var at = 0; at < count; at++)
             {
-                // The key of the next run is the one that ended this run, so the
-                // clip test runs once for each instance.
-                var next = run;
-                var end = start + 1;
-                while (end < count)
+                var (key, program) = OrderedKeyOf(paint, atlas, inputs, at, atlases, c);
+                if (key != before && key != NotOrdered)
                 {
-                    next = RunKeyOf(paint, atlas, inputs, general, end, atlases, c);
-                    if (next != run)
-                    {
-                        break;
-                    }
-                    end++;
+                    runsByKey++;
+                }
+                before = key;
+                if (key == NotOrdered)
+                {
+                    continue;
                 }
 
-                if (run.Key != NotOrdered)
+                // The cut by key takes the document's clip state, so it makes no
+                // clip test.
+                var clip = cut == RunCut.ByKey
+                    ? documentClip
+                    : RunClipOf(key, program, ClipStateOf(paint, inputs, at));
+                var run = InCut(cut, new KeyedRun(key, program, clip, at, 1), documentClip);
+                if (into.Count > 0 && Joins(into[into.Count - 1], run))
                 {
-                    into.Add(new KeyedRun(run.Key, run.Program, run.Clip, start, end - start));
-                    if (into.Count > most)
-                    {
-                        return false;
-                    }
+                    into[into.Count - 1] = Joined(into[into.Count - 1], run);
+                    continue;
                 }
-                start = end;
-                run = next;
+
+                into.Add(run);
+                while (cut != RunCut.ByKey && into.Count > most && into.Count > runsByKey)
+                {
+                    cut++;
+                    ChangeTo(cut, into, documentClip);
+                }
             }
-            return true;
         }
 
-        /// What instance `at` shares with the others of its run, in one of
-        /// [`TryCut`]'s two cuts.
-        private static (int Key, OrderedProgram Program, OrderedClip Clip) RunKeyOf(
-            uint[] paint,
-            int[] atlas,
-            in ClipInputs inputs,
-            OrderedClip? general,
-            int at,
-            int atlases,
-            MaterialClass c)
+        /// `run`, a run of an earlier cut or of `cut` itself, as `cut` draws it.
+        private static KeyedRun InCut(RunCut cut, in KeyedRun run, OrderedClip documentClip)
         {
-            var (key, program) = OrderedKeyOf(paint, atlas, at, atlases, c);
-            if (key == NotOrdered)
+            if (cut == RunCut.ByKey)
             {
-                return (key, OrderedProgram.General, OrderedClip.None);
+                return new KeyedRun(run.Key, OrderedProgram.General, documentClip, run.Offset, run.Count);
             }
-            return general.HasValue
-                ? (key, OrderedProgram.General, general.Value)
-                : (key, program, RunClipOf(key, program, ClipStateOf(paint, inputs, at)));
+            return cut == RunCut.MergedSolids && run.Program == OrderedProgram.Square
+                ? new KeyedRun(run.Key, OrderedProgram.Solid, run.Clip, run.Offset, run.Count)
+                : run;
+        }
+
+        /// Change the runs of an earlier cut into those of `cut`, in the list that
+        /// holds them.
+        private static void ChangeTo(RunCut cut, List<KeyedRun> runs, OrderedClip documentClip)
+        {
+            var kept = 0;
+            for (var r = 0; r < runs.Count; r++)
+            {
+                var run = InCut(cut, runs[r], documentClip);
+                if (kept > 0 && Joins(runs[kept - 1], run))
+                {
+                    runs[kept - 1] = Joined(runs[kept - 1], run);
+                }
+                else
+                {
+                    runs[kept++] = run;
+                }
+            }
+            runs.RemoveRange(kept, runs.Count - kept);
+        }
+
+        /// Whether `next` draws with the material of `run` and starts where it ends.
+        /// An instance between them has the key [`NotOrdered`].
+        private static bool Joins(in KeyedRun run, in KeyedRun next)
+        {
+            return run.Key == next.Key
+                && run.Program == next.Program
+                && run.Clip == next.Clip
+                && run.Offset + run.Count == next.Offset;
+        }
+
+        private static KeyedRun Joined(in KeyedRun run, in KeyedRun next)
+        {
+            return new KeyedRun(run.Key, run.Program, run.Clip, run.Offset, run.Count + next.Count);
         }
 
         /// The clip state a run draws with, for an instance whose own is `clip`.

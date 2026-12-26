@@ -35,6 +35,7 @@
 #pragma kernel ProbeStrokeBand
 #pragma kernel ProbeStrokeBandCoverage
 #pragma kernel ProbeStrokeCoverage
+#pragma kernel ProbeStrokeHoleInset
 #pragma kernel ProbeErf
 #pragma kernel ProbeBlurredRoundedBox
 
@@ -299,6 +300,17 @@ void ProbeStrokeCoverage(uint3 id : SV_DispatchThreadID)
     if (i >= _ProbeCount) { return; }
     Probe probe = _Probes[i];
     _Results[i] = stroke_coverage(probe.v1.x, probe.v1.y, probe.v1.z, probe.v1.w);
+}
+
+// `stroke_hole_inset(band_lo, radii, margin)` — band_lo is `v1.x`, radii is
+// `v0`, margin is `v1.y`.
+[numthreads(64, 1, 1)]
+void ProbeStrokeHoleInset(uint3 id : SV_DispatchThreadID)
+{
+    uint i = id.x;
+    if (i >= _ProbeCount) { return; }
+    Probe probe = _Probes[i];
+    _Results[i] = stroke_hole_inset(probe.v1.x, probe.v0, probe.v1.y);
 }
 
 // `erf_approx(x)` — x is `v1.x`.

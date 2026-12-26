@@ -224,6 +224,16 @@ fn probe_stroke_coverage(@builtin(global_invocation_id) id: vec3u) {
     results[i] = stroke_coverage(probe.v1.x, probe.v1.y, probe.v1.z, probe.v1.w);
 }
 
+// `stroke_hole_inset(band_lo, radii, margin)` — band_lo is `v1.x`, radii is
+// `v0`, margin is `v1.y`.
+@compute @workgroup_size(64)
+fn probe_stroke_hole_inset(@builtin(global_invocation_id) id: vec3u) {
+    let i = id.x;
+    if i >= arrayLength(&probes) { return; }
+    let probe = probes[i];
+    results[i] = stroke_hole_inset(probe.v1.x, probe.v0, probe.v1.y);
+}
+
 // `erf_approx(x)` — x is `v1.x`.
 @compute @workgroup_size(64)
 fn probe_erf(@builtin(global_invocation_id) id: vec3u) {

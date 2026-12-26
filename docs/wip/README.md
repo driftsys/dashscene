@@ -72,9 +72,10 @@ written and kept outside this repository while it ran. Eighteen files are in
 `docs/archive/` under `2026-08-15-v020-wave2-*` and `2026-08-16-v020-wave3-*` —
 seventeen lane prompts and one serialised gate — archived at the slice close for
 the record rather than gardened into anything, the disposition this file's own
-rule gives a spent driver prompt. So the count above is ten because ten is what
-is held, not because v0.20 left nothing behind. `docs/archive/README.md` says
-what that set does and does not cover, including which lanes it misses.
+rule gives a spent driver prompt. So the captures counted above are ten because
+ten is what is held, not because v0.20 left nothing behind.
+`docs/archive/README.md` says what that set does and does not cover, including
+which lanes it misses.
 
 Not all ten are untouched: several are **partly gardened**, their implemented
 halves already written into records and their `status` lines saying which half
@@ -263,8 +264,17 @@ the readings are in `docs/design/android-toolchain.md`.
 specification and the plan of that step were held here while the branch was
 built, without a row in the table below. The commit that wrote their records
 archived both, as `2026-12-24-painter-run-programs.md` and
-`2026-12-24-painter-run-programs-plan.md`. The story is still open: its step 2b
-has no file here yet.
+`2026-12-24-painter-run-programs-plan.md`. The story is still open.
+
+**Eleven on the branch of story #1504's step 2b**, when its specification,
+`2026-12-26-painter-remaining-fragment-cost.md`, was added (2026-12-26).
+**Twelve when its plan**, `2026-12-26-painter-remaining-fragment-cost-plan.md`,
+was added later the same day.
+
+**Ten again, when that pair was archived** (2026-12-26). The step is built and
+has an interim reading on the phone. How it works and what was considered are in
+`docs/design/unity-csharp-host.md`, "Two draw paths", and the reading is in
+`docs/design/android-toolchain.md`. The story and its epic are still open.
 
 **Two prompts for one slice has happened before and is not a supersession.**
 v0.19 carried an Android prompt and a debt prompt at once, each for a different
@@ -607,7 +617,8 @@ one change, and nothing enforces it. **The driver prompt archived most recently
 is `2026-08-29-v021-DEVICE-LANE-DRIVER-PROMPT.md`, on 2026-08-29**, which went
 straight to `docs/archive/` with the commit that built the work. The files that
 left this directory most recently are not prompts: the Canvas-parity
-specification and plan, on 2026-12-23. Before that prompt, v0.21's two, both on
+specification and plan, on 2026-12-23, and after them those of story #1504's two
+steps, the last on 2026-12-26. Before that prompt, v0.21's two, both on
 2026-08-17 — `2026-08-17-v021-UNITY-TOOLCHAIN-DRIVER-PROMPT.md` and
 `2026-08-17-v021-ANDROID-MEASUREMENT-DRIVER-PROMPT.md`, each reaching
 `docs/archive/` with the pull request that briefed it rather than through this

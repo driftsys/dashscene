@@ -9,9 +9,10 @@
 // (`docs/decisions/brg-draw-command-order-is-not-guaranteed.md`). Here the
 // order of the draws IS document order: one `DrawProcedural` per contiguous
 // run of instances that share a material, in instance order, with no key. The
-// overlay class has a material for each kind of paint, so a change of kind ends
-// a run too (story #1504); `DrawRouting.CutRuns` cuts them and bounds how many
-// that adds.
+// overlay class has a material for each kind of paint, a second one for solids
+// with square corners and one for each type of gradient, so a change of any of
+// these ends a run too (story #1504); `DrawRouting.CutRuns` cuts them and bounds
+// how many that adds.
 //
 // **Injected by the package, not by a renderer feature.** A
 // `ScriptableRendererFeature` takes effect only once it is added to the host's
@@ -34,13 +35,16 @@ namespace Driftsys.Dashscene
     ///
     /// `Offset` is the run's first row in the painter's `_DsInstances` buffer,
     /// which is its first instance index, and `Count` the number of instances.
+    /// `Vertices` is the number of vertices that each of them has. It belongs to
+    /// the program of `Material`, by `DrawRouting.VerticesOf`.
     internal readonly struct OrderedRun
     {
-        internal OrderedRun(Material material, int offset, int count)
+        internal OrderedRun(Material material, int offset, int count, int vertices)
         {
             Material = material;
             Offset = offset;
             Count = count;
+            Vertices = vertices;
         }
 
         internal Material Material { get; }
@@ -48,6 +52,8 @@ namespace Driftsys.Dashscene
         internal int Offset { get; }
 
         internal int Count { get; }
+
+        internal int Vertices { get; }
     }
 
     /// Draws every registered painter's ordered runs after the transparent
@@ -227,7 +233,7 @@ namespace Driftsys.Dashscene
                     foreach (var run in d.Runs)
                     {
                         d.Block.SetInteger(FirstInstanceId, run.Offset);
-                        ctx.cmd.DrawProcedural(d.Sheet, run.Material, 0, MeshTopology.Triangles, 6, run.Count, d.Block);
+                        ctx.cmd.DrawProcedural(d.Sheet, run.Material, 0, MeshTopology.Triangles, run.Vertices, run.Count, d.Block);
                     }
                 });
             }

@@ -1,0 +1,1 @@
+-renderer canvas -pulse 0 -entries layout,typography,surfaces

@@ -1,0 +1,13 @@
+diff --git a/unity/com.driftsys.dashscene/Runtime/Shaders/DashsceneInstance.hlsl b/unity/com.driftsys.dashscene/Runtime/Shaders/DashsceneInstance.hlsl
+index c4ba8404..9509f6bc 100644
+--- a/unity/com.driftsys.dashscene/Runtime/Shaders/DashsceneInstance.hlsl
++++ b/unity/com.driftsys.dashscene/Runtime/Shaders/DashsceneInstance.hlsl
+@@ -879,7 +879,7 @@ float DsGradientT(uint shape, float2 at, float2 tolerance)
+ #elif DS_ONLY_RADIAL
+     return gradient_radial_from_local(at);
+ #elif DS_ONLY_ANGULAR
+-    return gradient_angular_snapped_from_local(at, tolerance);
++    return gradient_linear_from_local(at);
+ #elif DS_ONLY_DIAMOND
+     return gradient_diamond_from_local(at);
+ #else

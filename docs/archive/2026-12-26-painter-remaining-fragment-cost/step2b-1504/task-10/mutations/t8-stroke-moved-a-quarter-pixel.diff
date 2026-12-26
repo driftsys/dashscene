@@ -1,0 +1,14 @@
+diff --git a/unity/com.driftsys.dashscene/Runtime/Shaders/DashsceneInstance.hlsl b/unity/com.driftsys.dashscene/Runtime/Shaders/DashsceneInstance.hlsl
+index c4ba8404..cf9efc12 100644
+--- a/unity/com.driftsys.dashscene/Runtime/Shaders/DashsceneInstance.hlsl
++++ b/unity/com.driftsys.dashscene/Runtime/Shaders/DashsceneInstance.hlsl
+@@ -1196,6 +1196,9 @@ DsVaryings DsVertex(DsAttributes input)
+     // …))`: it resolves the DOTS instanced object-to-world where one is bound
+     // and the per-draw matrix where one is not, so the shader draws the same
+     // whether or not `DOTS_INSTANCING_ON` is set.
++#if defined(DS_ONLY_STROKE)
++    placed += 0.25 * _DsGlobals.xx;
++#endif
+     output.positionCS = TransformObjectToHClip(float3(placed, 0.0));
+     return output;
+ }

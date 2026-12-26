@@ -36,12 +36,13 @@ const PROBES: [&str; 7] = [
     "bold-glyph",
 ];
 
-/// What the `unity-render` recipe copies for the order phase and the clip phase,
-/// as (a token of the source, the destination under `StreamingAssets`): the two
+/// What the `unity-render` recipe copies for the order, clip and stroke phases,
+/// as (a token of the source, the destination under `StreamingAssets`): the three
 /// fixtures and the two faces, each with its sheet.
-const STAGED: [(&str, &str); 8] = [
+const STAGED: [(&str, &str); 9] = [
     ("${order}", "StreamingAssets/order.dsb"),
     ("${clip}", "StreamingAssets/clip.dsb"),
+    ("${stroke}", "StreamingAssets/stroke.dsb"),
     (
         "Inter-Regular.otf",
         "StreamingAssets/cascade/Inter-Regular.otf",
@@ -209,11 +210,11 @@ fn the_seven_probes_keep_their_names() {
     );
 }
 
-/// The recipe copies the fixture and both faces with their sheets into the
+/// The recipe copies the fixtures and both faces with their sheets into the
 /// player's `StreamingAssets`, which is what makes the bold glyphs a second
 /// text material.
 #[test]
-fn the_recipe_stages_the_fixture_and_both_faces() {
+fn the_recipe_stages_the_fixtures_and_both_faces() {
     let code = package_gate::recipe_code(&read("justfile"), "unity-render");
     for (source, destination) in STAGED {
         let copied = code.lines().any(|line| {
@@ -223,7 +224,7 @@ fn the_recipe_stages_the_fixture_and_both_faces() {
         assert!(
             copied,
             "the `unity-render` recipe no longer copies `{source}` to `{destination}`, so \
-             the order phase or the clip phase would load nothing, or one sheet."
+             the order, clip or stroke phase would load nothing, or one sheet."
         );
     }
 }

@@ -1,0 +1,80 @@
+Mono path[0] = '<worktrees>/v021-fragment-cost-3/target/unity-demo/Build/DashsceneShowcase.app/Contents/Resources/Data/Managed'
+Mono config path = '<worktrees>/v021-fragment-cost-3/target/unity-demo/Build/DashsceneShowcase.app/Contents/MonoBleedingEdge/etc'
+Input System module state changed to: Initialized.
+[Physics::Module] Initialized fallback backend.
+[Physics::Module] Id: 0xdecafbad
+Initialize engine version: 6000.3.23f1 (09d2ecc7fb28)
+[Subsystems] Discovering subsystems at path <worktrees>/v021-fragment-cost-3/target/unity-demo/Build/DashsceneShowcase.app/Contents/Resources/Data/UnitySubsystems
+GfxDevice: creating device client; kGfxThreadingModeNonThreaded
+ preferred device: Apple M3 (high power)
+Metal devices available: 1
+0: Apple M3 (high power)
+Using device Apple M3 (high power)
+Initializing Metal device caps: Apple M3
+Mac GPU Family: 2
+Apple GPU Family: 9
+MSL Version: 3.0
+Has Float MSAA: 1
+Has Float Filtering: 1
+ReadWrite Texture Tier: 2
+Begin MonoManager ReloadAssembly
+- Loaded All Assemblies, in  0.080 seconds
+- Finished resetting the current domain, in  0.001 seconds
+[Physics::Module] Selected backend.
+[Physics::Module] Name: PhysX
+[Physics::Module] Id: 0xf2b8ea05
+[Physics::Module] SDK Version: 4.1.2
+[Physics::Module] Integration Version: 1.0.0
+[Physics::Module] Threading Mode: Multi-Threaded
+UnloadTime: 0.380083 ms
+[showcase] thread cost counters this player cannot record: Render Thread, Canvas.SendWillRenderCanvases, GC Allocated In Frame
+[showcase] entries: 7 (3 scene(s), 4 document(s))
+[showcase] drawable: 640x480 px, document framing 400
+[showcase] graphics: Metal, Apple M3, Metal
+[showcase] thread cost counters this player cannot record: Render Thread, Canvas.SendWillRenderCanvases, GC Allocated In Frame
+[showcase] gpu time disarmed: frame timing stats are off in this player (PlayerSettings.enableFrameTimingStats)
+[showcase] pulse: every 2.5 s
+[showcase] entries: 7 (3 scene(s), 4 document(s))
+[showcase] renderer: painter
+[showcase] graphics: Metal, Apple M3
+[dashscene] shadows: not drawn — this painter emits no shadow instance.
+[dashscene] backdrop blurs: not drawn, and not fixable by adding a pass — a backdrop reads what the painter itself composited, and this painter's target also holds the engine's scene.
+[dashscene] image fills: not drawn — no texture is uploaded from the payload.
+[dashscene] baked vector nodes: not drawn — their outline is a coverage field rather than the parametric rounded box shaded here.
+[dashscene] render-target groups: not composited — a translucent group's overlapping children are drawn twice.
+[dashscene] 9 rect(s) affected, first at index 2. The document asked for these and this painter did not draw them.
+SCRATCHDRAWS 19 of 58
+[showcase] drew scene surfaces: 58 instance(s), rung RawBuffer, refused shadows: not drawn — this painter emits no shadow instance. backdrop blurs: not drawn, and not fixable by adding a pass — a backdrop reads what the painter itself composited, and this painter's target also holds the engine's scene. image fills: not drawn — no texture is uploaded from the payload. baked vector nodes: not drawn — their outline is a coverage field rather than the parametric rounded box shaded here. render-target groups: not composited — a translucent group's overlapping children are drawn twice. 9 rect(s) affected, first at index 2. The document asked for these and this painter did not draw them.
+[showcase] judged scene surfaces -> <worktrees>/v021-fragment-cost-3/target/unity-demo/compare/painter/00.png
+SCRATCHDRAWS 13 of 393
+[showcase] drew scene typography: 393 instance(s), rung RawBuffer
+[showcase] judged scene typography -> <worktrees>/v021-fragment-cost-3/target/unity-demo/compare/painter/01.png
+SCRATCHDRAWS 4 of 93
+[showcase] drew scene layout: 93 instance(s), rung RawBuffer
+[showcase] judged scene layout -> <worktrees>/v021-fragment-cost-3/target/unity-demo/compare/painter/02.png
+[dashscene] image fills: not drawn — no texture is uploaded from the payload.
+[dashscene] 1 rect(s) affected, first at index 6. The document asked for these and this painter did not draw them.
+SCRATCHDRAWS 14 of 42
+[showcase] drew paint: fills, strokes, corners, and one image fill the painter refuses: 42 instance(s), rung RawBuffer, refused image fills: not drawn — no texture is uploaded from the payload. 1 rect(s) affected, first at index 6. The document asked for these and this painter did not draw them.
+[showcase] judged paint: fills, strokes, corners, and one image fill the painter refuses -> <worktrees>/v021-fragment-cost-3/target/unity-demo/compare/painter/03.png
+SCRATCHDRAWS 2 of 4
+[showcase] drew layout: a variant set, at rest — nothing here can switch it: 4 instance(s), rung RawBuffer
+[showcase] judged layout: a variant set, at rest — nothing here can switch it -> <worktrees>/v021-fragment-cost-3/target/unity-demo/compare/painter/04.png
+SCRATCHDRAWS 1 of 3
+[showcase] drew layout: the variant shelf: 3 instance(s), rung RawBuffer
+[showcase] judged layout: the variant shelf -> <worktrees>/v021-fragment-cost-3/target/unity-demo/compare/painter/05.png
+SCRATCHDRAWS 3 of 22
+[showcase] drew text: MSDF glyphs through the cascade: 22 instance(s), rung RawBuffer
+[showcase] all 7 entries drew (3 scene(s), 4 document(s))
+[showcase] judged text: MSDF glyphs through the cascade -> <worktrees>/v021-fragment-cost-3/target/unity-demo/compare/painter/06.png
+[showcase] judged 7 entries into <worktrees>/v021-fragment-cost-3/target/unity-demo/compare/painter
+Thread 0x17148f000 may have been prematurely finalized
+[Physics::Module] Cleanup current backend.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.
+Thread 0x1701ab000 may have been prematurely finalized
+Thread 0x170237000 may have been prematurely finalized
+Thread 0x1702c3000 may have been prematurely finalized
+Thread 0x17034f000 may have been prematurely finalized

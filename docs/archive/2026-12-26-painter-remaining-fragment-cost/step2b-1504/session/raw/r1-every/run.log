@@ -1,0 +1,8 @@
+unity-frame-cost: device Pixel 5, commit 15daf8ad, 1 sweep(s) of 25s per entry, player arguments '-renderer painter -pulse 0 -draw-every-frame -entries surfaces,typography,layout,rows33,K400'
+unity-frame-cost: sweep A
+unity-frame-cost: sweep A: 30 sample(s) over 5 entries
+unity-frame-cost: sweep A: extent(s) 2340x1080 
+unity-frame-cost: held at rest (-pulse 0): no frame-cost or thread-cost table
+unity-frame-cost: wrote docs/archive/2026-12-26-painter-remaining-fragment-cost/step2b-1504/session/raw/r1-every/unity-cpu.md — 5 row(s) from 5 dump(s)
+unity-frame-cost: wrote docs/archive/2026-12-26-painter-remaining-fragment-cost/step2b-1504/session/raw/r1-every/unity-gpu.md — 30 row(s) from 30 captured line(s)
+unity-frame-cost: one extent (2340x1080 ) and one API (Vulkan ) across every sweep
