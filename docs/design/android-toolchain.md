@@ -1885,7 +1885,7 @@ second session of the section above:
 
 - **`layout` is below the Canvas; `surfaces` and `typography` are above it.**
   This reading does not rule on the GPU clause of D1: the verdict of 2026-12-23
-  stands until the six rows are taken again after step 2b.
+  stands until the six rows are taken again.
 - **More than half of the gain since step 1 does not come from the runs.** With
   a bound of 0 every run of nodes draws with the general program, and the scenes
   already read 3.942, 2.292 and 2.337 ms. The cut by kind and clip state adds
@@ -1893,8 +1893,11 @@ second session of the section above:
   from another session, and the readings with a bound of 0 are from later
   rounds, on a warmer phone.
 - **`typography` and `layout` read 0.16 and 0.14 ms above the probe's arm** with
-  the same parts, and `surfaces` 0.425 ms below it. The cause was not looked
-  for.
+  the same parts. A later probe found the cause of most of it: the test for an
+  edge width of zero
+  ([`../technotes/unity-painter-gpu-cost.md`](../technotes/unity-painter-gpu-cost.md),
+  "What the third probe settled"). `surfaces` reads 0.425 ms below the probe's
+  arm, and the cause of that was not looked for.
 
 **One kind of paint alone**, GPU time at rest in milliseconds, mean of the
 rounds with the spread, on the documents of the section above, which cover 49 %
@@ -1909,9 +1912,11 @@ XC (`docs/archive/2026-12-24-painter-run-programs/probe2-1504/RESULTS.md`):
 | `A6`, six translucent solids | 2.996 (0.012) | 2.575 (0.002) | 0.700 (0.000) |  5.598 | 2.582 |
 
 - **A solid pixel costs more than in the probe.** `A6` reads 2.996 ms, against
-  2.582 for the probe and 2.575 for the Canvas. The cause was not looked for.
-- **A gradient pixel costs less than in the probe**, and more than in the
-  Canvas. The cause was not looked for.
+  2.582 for the probe and 2.575 for the Canvas. A later probe found the cause
+  ([`../technotes/unity-painter-gpu-cost.md`](../technotes/unity-painter-gpu-cost.md)).
+- **A gradient pixel costs less than in the probe**, and the cause of that was
+  not looked for. It costs more than in the Canvas, and the same technote says
+  what removed that.
 - **The step 1 and probe values come from other players**, each installed in its
   own session. The probe also switched its arms inside one launch. Between the
   probe's session and this one the Canvas and the floor moved by at most 0.018
@@ -1967,6 +1972,134 @@ every launch. The session does not explain it. Issue #1513 holds the question.
 
 Not covered: the one-box programs of a solid and of a stroke, which no entry
 draws, the lit classes, OpenGL ES, the GPU clock, and any other phone.
+
+### The remaining fragment cost, an interim reading (2026-12-26)
+
+    status  **interim**: step 2b of story #1504, and not a take of D1's six
+            rows, so it does not rule on the criterion of epic #1441. **Its GPU
+            values are `gpuFrameTime` readings and not D1 verdicts**, because
+            D1's test of the panel rate fails on five rows of six and no
+            `frameReady` cadence was taken. Taken on the same Pixel 5 (Adreno
+            620, Vulkan) from one APK, its hash equal to the installed file
+            before and after every launch. Unity 6000.3.23f1, at `15daf8ad`,
+            plus `applied.patch` and `session.patch`, which add documents,
+            launch arguments, forced cuts and log lines and change no shader.
+            2340x1080, rotated display. The archive is
+            `docs/archive/2026-12-26-painter-remaining-fragment-cost/step2b-1504/session/`,
+            and each path below is relative to it; `RESULTS.md` there holds the
+            whole analysis.
+
+Step 2b adds a program for square solids and one for each gradient type, draws a
+stroke as a ring round its empty middle, and takes the test for an edge width of
+zero out of the programs for one kind of paint
+([`unity-csharp-host.md`](unity-csharp-host.md), "Two draw paths"). `15daf8ad`
+is a commit of the story's branch from before its commits are squashed.
+
+**Procedure.** That of the section above, with six interleaved rounds for the
+painter and the Canvas at rest and two for every other arm. The band is the
+larger of the two renderers' spreads between rounds.
+
+**GPU frame time**, `gpuFrameTime` in milliseconds, mean of the rounds, with the
+spread (`tables.txt`):
+
+| scene        | state | painter       | Canvas        | painter minus Canvas |  band | panel rate |
+| ------------ | ----- | ------------- | ------------- | -------------------: | ----: | ---------- |
+| `surfaces`   | rest  | 2.038 (0.018) | 2.136 (0.044) |               -0.098 | 0.044 | fails      |
+| `typography` | rest  | 1.506 (0.036) | 1.562 (0.022) |               -0.056 | 0.036 | fails      |
+| `layout`     | rest  | 1.457 (0.016) | 2.123 (0.016) |               -0.666 | 0.016 | fails      |
+| `surfaces`   | pulse | 1.984 (0.012) | 2.131 (0.090) |               -0.147 | 0.090 | fails      |
+| `typography` | pulse | 1.500 (0.040) | 1.570 (0.076) |               -0.070 | 0.076 | fails      |
+| `layout`     | pulse | 1.433 (0.038) | 2.122 (0.036) |               -0.689 | 0.038 | passes     |
+
+- **The painter's mean is below the Canvas's on all six rows**, on `typography`
+  in a transition by less than the band. At rest it is below in each of the six
+  rounds.
+- **On the one-layer gradient the painter's mean is not below the Canvas's.**
+  `G1` reads 1.020 ms against 1.012, inside the band of 0.036, so no result.
+  `A6` reads 2.508 against 2.539, below by more than the band of 0.018. In step
+  2a the painter read 1.240 and 2.996.
+- **The panel-rate test** allows at most 1 % of the presented intervals above 17
+  ms in every round. The largest share is 1.83 % (`panel-rate.txt`). D1 then
+  compares the cadence, so five rows have no verdict here.
+- **8391 of 100800 GPU frames could not be read**, with both renderers and the
+  floor, and the rounds that hold them read higher. Between rounds of the same
+  kind the signs hold: `surfaces` is then at -0.082 (`unread.txt`).
+
+**Process CPU per frame**, in milliseconds:
+
+| scene        | state | painter     | Canvas      | painter minus Canvas | band | by D1's band |
+| ------------ | ----- | ----------- | ----------- | -------------------: | ---: | ------------ |
+| `surfaces`   | rest  | 7.29 (0.18) | 7.15 (0.25) |                +0.14 | 0.25 | no result    |
+| `typography` | rest  | 6.89 (0.28) | 6.97 (0.27) |                -0.08 | 0.28 | no result    |
+| `layout`     | rest  | 6.77 (0.37) | 6.84 (0.28) |                -0.07 | 0.37 | no result    |
+| `surfaces`   | pulse | 7.93 (0.03) | 8.41 (0.04) |                -0.48 | 0.04 | below        |
+| `typography` | pulse | 7.65 (0.19) | 7.98 (0.19) |                -0.33 | 0.19 | below        |
+| `layout`     | pulse | 7.30 (0.06) | 7.79 (0.36) |                -0.49 | 0.36 | below        |
+
+- **On `surfaces` at rest the painter is above the Canvas in six rounds of six
+  under the count used**, although the difference is inside the band. With the
+  composed frames alone it is below in two of the six. The cause is not known.
+- **The count of frames is not the one of D1's tool.** That tool divides by the
+  compositor's count for the player's layer, which was broken in this session:
+  the compositor logged `timeRecords is at its maximum size[64]` and lost about
+  65 frames with each such line. The table divides by the composed plus the
+  missed frames, a rule that was set during the session. The composed frames
+  alone and the player's own count give the same verdicts. With the layer's
+  count `surfaces` and `typography` in a transition become "no result"
+  (`cpu-counts.txt`).
+
+**The compositor missed frames, and the cause is not verified.** It missed up to
+56 in an entry's 25 s in the accepted launches, and 578 to 710 in three refused
+ones. It missed none in the scene launches of the section above. The floor,
+which draws nothing, missed them too. The logs rule out as the difference the 25
+s windows, a restart of the phone, heat, an application opened by a person and,
+for these arms, `-draw-every-frame`. These stay open: the overlay session that
+Google Play's game service starts at each launch, the phone's Wi-Fi activity,
+the session's own build and patch, and three entries a launch in place of eight.
+
+**The hole of a stroke opens.** Two documents hold the same 16 boxes of 620x380:
+strokes of 8 px read 0.891 ms, and strokes of 200 px, which leave no hole, read
+1.962 with the same program. With the general program, which draws full quads,
+the thin ones read 2.774.
+
+**Draws**: `surfaces` 19, `typography` 12, `layout` 4. A document of 33 rows of
+a solid and a label keeps its programs at 66 draws, and reads 0.114 ms of GPU
+time less than with the general program.
+
+**The cut costs 3 to 19 µs a call more than in step 2a** at rest: 20.5 µs on
+`surfaces`, 62.4 on `typography` and 18.8 on `layout`. The largest increase, 19
+µs, is on K400, which takes 59.4. The likely cause, not tested, is
+`DrawRouting.CutRuns` itself, which now reads each solid's radii and each
+gradient's type. A settled document is cut once and not on each frame.
+
+**The pictures are inside their limits** (`pictures.txt`). With full-quad
+strokes the three scenes equal step 2a's, `typography` included. The ring
+changes 27 pixels of `surfaces` and 208 of `layout`, and 2188 of the render
+gate's stroke fixture with the loop for one box, each by 1 level. **The logs
+hold no shader compile or link error, no missing variant and no pipeline
+error**; no validation layer was on.
+
+**First windows.** The table has the longest interval after the frame that loads
+an entry, in milliseconds (`first.txt`, `issue-1513.md`). The application's data
+was cleared before two launches of each renderer:
+
+| entry        | painter, cleared | Canvas, cleared | painter, all launches | Canvas, all launches |
+| ------------ | ---------------: | --------------: | --------------------: | -------------------: |
+| `surfaces`   |       32.9, 35.3 |      36.0, 31.5 |          26.8 to 36.2 |         18.5 to 36.0 |
+| `typography` |       31.2, 33.4 |      18.4, 18.6 |          31.2 to 38.0 |         17.9 to 39.3 |
+| K400         |       39.8, 49.0 |      18.4, 20.1 |          18.9 to 56.1 |         18.4 to 20.1 |
+
+So a long interval on `surfaces` is not particular to the painter. The 18.9 ms
+on K400 is from the launch that drew the strokes with full quads, and every
+other launch read 39.8 or more. Which program a long frame belongs to is not
+known, and issue #1513 stays open.
+
+Not covered: the programs of a solid with either kind of corner, of a linear and
+of a diamond gradient, each with one clip box or with the loop, which no entry
+drew with any cut. Those of an angular and of a radial gradient and of text drew
+with the loop only under a forced cut. Also not covered: the lit classes, OpenGL
+ES (issue #1492), the clocks of the GPU and the CPU, the published player, which
+has no `DASHSCENE_RENDER_GATE`, and any other phone.
 
 ### The thread-time line, and the URP floor (2026-09-05)
 

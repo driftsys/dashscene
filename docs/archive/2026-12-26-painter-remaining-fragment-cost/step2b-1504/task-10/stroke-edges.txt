@@ -1,0 +1,21 @@
+00.png against base      :  245 pixels, largest 1, at 1 level 245; signs +224 -24 over 248 channel values; inked by a stroke 243, on a stroke edge 243, not inked 2; not inked at [(265, 43), (285, 45)]
+00.png against full quads:  243 pixels, largest 1, at 1 level 243; signs +222 -24 over 246 channel values; inked by a stroke 243, on a stroke edge 243, not inked 0
+   stroke pixels 6739, of them edges 5599
+01.png against base      :    1 pixels, largest 1, at 1 level 1; signs +1 -0 over 1 channel values; inked by a stroke 0, on a stroke edge 0, not inked 1; not inked at [(409, 138)]
+01.png against full quads:    0 pixels, largest 0, at 1 level 0; signs +0 -0 over 0 channel values; inked by a stroke 0, on a stroke edge 0, not inked 0
+   stroke pixels 0, of them edges 0
+02.png against base      :   80 pixels, largest 1, at 1 level 80; signs +4 -76 over 80 channel values; inked by a stroke 80, on a stroke edge 80, not inked 0
+02.png against full quads:   80 pixels, largest 1, at 1 level 80; signs +4 -76 over 80 channel values; inked by a stroke 80, on a stroke edge 80, not inked 0
+   stroke pixels 590, of them edges 442
+03.png against base      :    0 pixels, largest 0, at 1 level 0; signs +0 -0 over 0 channel values; inked by a stroke 0, on a stroke edge 0, not inked 0
+03.png against full quads:    0 pixels, largest 0, at 1 level 0; signs +0 -0 over 0 channel values; inked by a stroke 0, on a stroke edge 0, not inked 0
+   stroke pixels 7180, of them edges 1800
+04.png against base      :    0 pixels, largest 0, at 1 level 0; signs +0 -0 over 0 channel values; inked by a stroke 0, on a stroke edge 0, not inked 0
+04.png against full quads:    0 pixels, largest 0, at 1 level 0; signs +0 -0 over 0 channel values; inked by a stroke 0, on a stroke edge 0, not inked 0
+   stroke pixels 0, of them edges 0
+05.png against base      :    0 pixels, largest 0, at 1 level 0; signs +0 -0 over 0 channel values; inked by a stroke 0, on a stroke edge 0, not inked 0
+05.png against full quads:    0 pixels, largest 0, at 1 level 0; signs +0 -0 over 0 channel values; inked by a stroke 0, on a stroke edge 0, not inked 0
+   stroke pixels 0, of them edges 0
+06.png against base      :    0 pixels, largest 0, at 1 level 0; signs +0 -0 over 0 channel values; inked by a stroke 0, on a stroke edge 0, not inked 0
+06.png against full quads:    0 pixels, largest 0, at 1 level 0; signs +0 -0 over 0 channel values; inked by a stroke 0, on a stroke edge 0, not inked 0
+   stroke pixels 0, of them edges 0

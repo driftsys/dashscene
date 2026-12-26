@@ -348,12 +348,14 @@ fn the_ordered_pass_issues_one_draw_per_material_run_in_run_order() {
             )
         });
     let draw = body
-        .find("ctx.cmd.DrawProcedural(d.Sheet, run.Material, 0, MeshTopology.Triangles, 6, run.Count, d.Block);")
+        .find("ctx.cmd.DrawProcedural(d.Sheet, run.Material, 0, MeshTopology.Triangles, run.Vertices, run.Count, d.Block);")
         .unwrap_or_else(|| {
             panic!(
                 "{PASS} no longer draws each run with the seven-argument \
-                 `DrawProcedural`: six vertices per instance, `run.Count` \
-                 instances, the run's material and the block"
+                 `DrawProcedural`: `run.Vertices` vertices per instance, `run.Count` \
+                 instances, the run's material and the block. With another number \
+                 a stroke run draws one side of its ring, or the quad of another \
+                 run also draws empty triangles"
             )
         });
     assert!(
@@ -377,8 +379,8 @@ fn the_ordered_pass_issues_one_draw_per_material_run_in_run_order() {
 
     // **The cut is executed, not scanned.** `DrawRouting.CutRuns` walks the
     // instances in order, and cuts where the resolved material key, the
-    // program of the kind or the clip state changes (R8, story #1504), or by
-    // the key alone past `MostOrderedRuns`; `unity/ffi-check` runs it over an
+    // program or the clip state changes (R8, story #1504), in the finest of
+    // three cuts that the bound allows; `unity/ffi-check` runs it over an
     // overlay and a lit
     // painter, and reversing the runs or misplacing a run's start turns it
     // red. What is left here is the engine half: the painter cuts this
@@ -401,13 +403,13 @@ fn the_ordered_pass_issues_one_draw_per_material_run_in_run_order() {
         );
     }
     let delegated = "DrawRouting.CutRuns( _packer.Paint, _packer.InstanceAtlas, \
-                     new ClipInputs( _packer.Quad, _packer.Shade, _packer.Pivot, \
-                     _packer.Extents, _packer.ClipBoxes, EdgeWidth), documentClip, \
-                     InstanceCount, _atlasTextures.Length, _materialClass, _keyedRuns, most);";
+                     new CutInputs( _packer.Quad, _packer.Corners, _packer.Shade, \
+                     _packer.Pivot, _packer.Extents, _packer.ClipBoxes, _packer.Paints, \
+                     _packer.GradientBase, EdgeWidth), documentClip, InstanceCount, _atlasTextures.Length, _materialClass, _keyedRuns, general);";
     let named = "_runs.Clear(); for (var r = 0; r < _keyedRuns.Count; r++) { var run = \
                  _keyedRuns[r]; var material = run.Key == DrawRouting.ClassMaterial ? \
                  _classMaterials[DrawRouting.ClassMaterialAt(run.Program, run.Clip)] : \
-                 _textMaterials[DrawRouting.TextMaterialAt(run.Key, run.Clip)]; _runs.Add(new OrderedRun(material, run.Offset, run.Count)); }";
+                 _textMaterials[DrawRouting.TextMaterialAt(run.Key, run.Clip)]; _runs.Add(new OrderedRun( material, run.Offset, run.Count, DrawRouting.VerticesOf(run.Program))); }";
     let at_cut = cut.find(delegated).unwrap_or_else(|| {
         panic!(
             "{PAINTER}'s CutRuns no longer cuts this frame's instances with \
@@ -417,7 +419,8 @@ fn the_ordered_pass_issues_one_draw_per_material_run_in_run_order() {
     let at_named = cut.find(named).unwrap_or_else(|| {
         panic!(
             "{PAINTER}'s CutRuns no longer turns each cut run, in order, into \
-             one `OrderedRun` with the material of its key, program and clip state: \
+             one `OrderedRun` with the material of its key, program and clip state, \
+             and the vertices of its program: \
              `{named}`."
         )
     });
@@ -426,9 +429,11 @@ fn the_ordered_pass_issues_one_draw_per_material_run_in_run_order() {
         "{PAINTER}'s CutRuns names the runs' materials before it cuts them."
     );
 
-    // **The bound is the recorded one, in every build but the render gate's.**
-    // `unity/ffi-check` pins the value too, and this pins that the painter hands
-    // over that constant and the document's own clip state.
+    // **The bound is the recorded one, in every build.** It is the default of
+    // `DrawRouting.CutRuns`, and `unity/ffi-check` cuts frames of 64 and of 65 runs
+    // with that default. This pins that the painter names no other bound. It also
+    // pins that the painter asks for no cut by key alone, and hands over the
+    // document's own clip state, in every build but the render gate's.
     let routing = package_gate::package_cs_files()
         .into_iter()
         .find(|(path, _)| path.ends_with(ROUTING))
@@ -440,7 +445,13 @@ fn the_ordered_pass_issues_one_draw_per_material_run_in_run_order() {
         "{ROUTING}'s `MostOrderedRuns` is not the 64 that \
          `docs/design/unity-csharp-host.md` records."
     );
-    let handed = "{ var most = DrawRouting.MostOrderedRuns; \
+    assert_eq!(
+        words(&painter[s..=e], "most"),
+        0,
+        "{PAINTER}'s CutRuns names `most`, the bound that `unity/ffi-check` alone \
+         gives."
+    );
+    let handed = "{ var general = false; \
                   var documentClip = KindSetKeywords.ClipStateOf(_kindSet); \
                   #if DASHSCENE_RENDER_GATE ";
     assert!(
@@ -448,7 +459,7 @@ fn the_ordered_pass_issues_one_draw_per_material_run_in_run_order() {
         "{PAINTER}'s CutRuns does not begin with `{handed}`."
     );
     let shipped = without_render_gate_code(&painter[s..=e]);
-    for (name, count) in [("most", 2), ("documentClip", 2)] {
+    for (name, count) in [("general", 2), ("documentClip", 2)] {
         assert_eq!(
             words(&shipped, name),
             count,
@@ -464,12 +475,12 @@ fn the_ordered_pass_issues_one_draw_per_material_run_in_run_order() {
         1,
         "{PAINTER}'s Draw does not cut the runs exactly once per frame."
     );
-    // The cut past the bound takes the clip state from `_kindSet`.
+    // The cut by material key takes the clip state from `_kindSet`.
     let applied = draw.find("ApplyKindSet(lease.Runtime.KindSet());");
     assert!(
         applied.is_some() && applied < draw.find("CutRuns();"),
         "{PAINTER}'s Draw does not read the document's kind set before it cuts \
-         the runs, so a cut past the bound can take the clip state of the \
+         the runs, so a cut by material key can take the clip state of the \
          previous frame's document."
     );
 }
@@ -523,6 +534,20 @@ fn a_forced_cut_is_compiled_for_the_render_gate_alone() {
         words(&painter, "CutForGate") > 1,
         "{PAINTER} has no `CutForGate`, so the render gate cannot draw the general \
          program or every clip loop."
+    );
+    // The general program has no material for one clip box, so a stroke run that has
+    // that state takes the loop with it. No other run changes.
+    let (s, e) = member_body(&painter, "private void CutRuns()");
+    let cut = package_gate::cs_scan::squeeze(&painter[s..=e]);
+    let full = "for (var r = 0; CutForGate == GateCut.FullQuadStrokes && r < _keyedRuns.Count; r++) \
+                { var run = _keyedRuns[r]; if (run.Program == OrderedProgram.Stroke) { \
+                _keyedRuns[r] = new KeyedRun( run.Key, OrderedProgram.General, \
+                run.Clip == OrderedClip.OneBox ? OrderedClip.Loop : run.Clip, \
+                run.Offset, run.Count); } }";
+    assert!(
+        cut.contains(full),
+        "{PAINTER}'s CutRuns does not contain `{full}`, so the render gate does not \
+         draw every stroke with the general program."
     );
     for (path, source) in package_gate::package_cs_files() {
         let scanned = package_gate::cs_scan::blank_comments_and_strings(&source);

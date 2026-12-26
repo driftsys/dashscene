@@ -1,0 +1,13 @@
+diff --git a/unity/editor-compat/DashsceneEditorCompat.cs b/unity/editor-compat/DashsceneEditorCompat.cs
+index 7eee8fe8..d65bab6f 100644
+--- a/unity/editor-compat/DashsceneEditorCompat.cs
++++ b/unity/editor-compat/DashsceneEditorCompat.cs
+@@ -1316,7 +1316,7 @@ public static class DashsceneEditorCompat
+     /// name does not match.
+     private static bool FragmentReadsScalars(string text)
+     {
+-        var fragment = GlesSection(text, "#ifdef FRAGMENT", null);
++        var fragment = GlesSection(text, "#ifdef VERTEX", "#ifdef FRAGMENT");
+         return fragment != null && Regex.IsMatch(fragment, "\\b_DsGlobals\\b");
+     }
+ 

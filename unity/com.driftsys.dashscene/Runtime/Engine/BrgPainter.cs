@@ -97,8 +97,8 @@ namespace Driftsys.Dashscene
         /// **`Material.SetBuffer(string, …)` hashes the name on every call**,
         /// and [`BindHeap`] makes six of those calls per material on a frame it
         /// runs on, plus one more for each text material — so an overlay painter
-        /// with a cascade of four faces, which has eleven class materials
-        /// and twelve text materials, would pay 150 name lookups, where the
+        /// with a cascade of four faces, which has twenty-three class materials
+        /// and twelve text materials, would pay 222 name lookups, where the
         /// process-wide binding paid five. R-T4 bounds what a frame may spend, and this is
         /// the same `Shader.PropertyToID` the metadata builders below already
         /// use.
@@ -201,7 +201,7 @@ namespace Driftsys.Dashscene
 
         /// The class materials, indexed by `DrawRouting.ClassMaterialAt`: for an
         /// overlay painter two general ones, without clip code and with the
-        /// clip loop, and one per [`OrderedClip`] for each kind.
+        /// clip loop, and one per [`OrderedClip`] for each other program.
         ///
         /// **All made in the constructor**, so [`BindHeap`]'s next run covers
         /// every one of them: a material made when a document first draws its
@@ -568,9 +568,9 @@ namespace Driftsys.Dashscene
         /// **The one whose set is the document's kind set.** A lit painter has
         /// one class material and this is it. An overlay painter has two general
         /// ones, with and without the clip loop, and this is the one that the
-        /// document's clip bit names. A run past `DrawRouting.MostOrderedRuns`
-        /// draws with it. The other class materials do not carry the document's
-        /// set, and [`KindSetKeywordAgreement`] reads all of them.
+        /// document's clip bit names. The nodes of a frame that is cut by material
+        /// key alone draw with it. The other class materials do not carry the
+        /// document's set, and [`KindSetKeywordAgreement`] reads all of them.
         ///
         /// **Read back from the material, not reported from the field the
         /// painter set.** What decides which variant a fragment runs is the
@@ -675,7 +675,9 @@ namespace Driftsys.Dashscene
         /// How many of the last [`Draw`]'s ordered runs name each program, how
         /// many name each state with clip code, and how many draw with a
         /// material that does not carry the keywords of the run's own program
-        /// and clip state for the kind set `bits`.
+        /// and clip state for the kind set `bits`. The last two are the vertices of
+        /// one instance, added up over the runs of the stroke program, and over the
+        /// other runs.
         ///
         /// [`KindSetKeywordAgreement`] reads the materials, and this reads
         /// which of them each run draws with. A solid or a gradient run given
@@ -687,12 +689,20 @@ namespace Driftsys.Dashscene
             int Disagreeing,
             int General,
             int Solid,
-            int Gradient,
+            int Square,
+            int Linear,
+            int Radial,
+            int Angular,
+            int Diamond,
             int Stroke,
             int OneBox,
-            int Loop) OrderedRunAgreement(uint bits)
+            int Loop,
+            int StrokeVertices,
+            int OtherVertices) OrderedRunAgreement(uint bits)
         {
             var disagreeing = 0;
+            var strokeVertices = 0;
+            var otherVertices = 0;
             var clips = new int[(int)OrderedClip.Loop + 1];
             var runs = new int[(int)OrderedProgram.Stroke + 1];
             for (var r = 0; r < _runs.Count; r++)
@@ -700,6 +710,14 @@ namespace Driftsys.Dashscene
                 var run = _keyedRuns[r];
                 runs[(int)run.Program]++;
                 clips[(int)run.Clip]++;
+                if (run.Program == OrderedProgram.Stroke)
+                {
+                    strokeVertices += _runs[r].Vertices;
+                }
+                else
+                {
+                    otherVertices += _runs[r].Vertices;
+                }
                 if (!CarriesKeywordsOf(
                     _runs[r].Material, bits, DrawPath.Ordered, run.Program, run.Clip))
                 {
@@ -710,10 +728,16 @@ namespace Driftsys.Dashscene
                 disagreeing,
                 runs[(int)OrderedProgram.General],
                 runs[(int)OrderedProgram.Solid],
-                runs[(int)OrderedProgram.Gradient],
+                runs[(int)OrderedProgram.Square],
+                runs[(int)OrderedProgram.Linear],
+                runs[(int)OrderedProgram.Radial],
+                runs[(int)OrderedProgram.Angular],
+                runs[(int)OrderedProgram.Diamond],
                 runs[(int)OrderedProgram.Stroke],
                 clips[(int)OrderedClip.OneBox],
-                clips[(int)OrderedClip.Loop]);
+                clips[(int)OrderedClip.Loop],
+                strokeVertices,
+                otherVertices);
         }
 
 #if DASHSCENE_RENDER_GATE
@@ -721,17 +745,20 @@ namespace Driftsys.Dashscene
         ///
         /// **In no build but that gate's player**, which defines
         /// `DASHSCENE_RENDER_GATE`. The general program draws a node of a known
-        /// kind only in a frame of more than `DrawRouting.MostOrderedRuns` runs,
-        /// and none of the gate's documents has as many. None has a gradient, a
-        /// stroke or a glyph that needs the clip loop either.
+        /// kind only in a frame that `DrawRouting.CutRuns` cuts by material key
+        /// alone. That needs more than `DrawRouting.MostOrderedRuns` runs or an
+        /// [`EdgeWidth`] below `DrawRouting.LeastEdgeWidth`. None of the
+        /// gate's documents has as many runs, and the gate draws one frame with
+        /// such a width. None has a gradient or a glyph that needs the clip loop
+        /// at a usual width either.
         public enum GateCut
         {
             /// The painter's own cut.
             None,
 
-            /// Every run names the general program, as past the bound, and has
-            /// the clip state of the document. The glyph program still draws
-            /// the glyphs.
+            /// The cut by material key alone: every run names the general
+            /// program and has the clip state of the document. The glyph program
+            /// still draws the glyphs.
             General,
 
             /// The same, with the clip state of a document that names no clip
@@ -741,6 +768,12 @@ namespace Driftsys.Dashscene
             /// The painter's own cut, with the clip loop for each run that has
             /// the code for one clip box.
             LoopForOneBox,
+
+            /// The painter's own cut, with the general program for each stroke run,
+            /// which draws a stroke with a quad over its whole box and not with a ring
+            /// round its empty middle. That program has
+            /// no code for one clip box, so a stroke run with it takes the loop.
+            FullQuadStrokes,
         }
 
         /// The cut that the next [`Draw`] makes.
@@ -752,7 +785,7 @@ namespace Driftsys.Dashscene
         /// declares.
         ///
         /// A keyword the shader does not declare cannot disagree: `Text.shader`
-        /// declares no `DS_HAS_STROKES`, only `UnlitOverlay.shader` the three
+        /// declares no `DS_HAS_STROKES`, only `UnlitOverlay.shader` the ones
         /// that select a program, and a lit shader no `DS_ONE_CLIP_BOX`.
         /// [`EnableProgram`] throws in the constructor when that shader lacks
         /// one, and [`SetClipState`] throws for the two clip keywords.
@@ -825,6 +858,12 @@ namespace Driftsys.Dashscene
         /// document drawn at twice the scale halves this. Passed to the shader
         /// rather than taken from `fwidth`, because the layer-2 conformance
         /// harness that checks the same arithmetic has no derivatives at all.
+        ///
+        /// **Zero or less is a hard edge**, and a width below zero also draws each
+        /// quad smaller by it. An overlay painter draws its nodes with the general
+        /// program in a frame whose width is below 1e-4
+        /// (`DrawRouting.LeastEdgeWidth`), which costs more GPU time. The next
+        /// [`Draw`] with a usual width has the program of each kind again.
         public float EdgeWidth { get; set; } = 1.0f;
 
         /// The coverage below which [`MaterialClass.LitCutout`] discards a
@@ -1852,12 +1891,13 @@ namespace Driftsys.Dashscene
         }
 
         /// Cut this frame's instances into the runs the ordered pass draws, and
-        /// name each run's material.
+        /// name each run's material and its number of vertices.
         ///
         /// **The cut is `DrawRouting.CutRuns`'s**, executed by
         /// `unity/ffi-check`: runs in instance order, contiguous, ended where
         /// the material key, the program or the clip state changes, never
-        /// sorted, and cut by the key alone past `DrawRouting.MostOrderedRuns`.
+        /// sorted. That method says which frames are cut with the square solids
+        /// drawn as the others, or by the key alone.
         /// What is left here is the engine half — the material each key, program
         /// and clip state names — in the order the runs were cut.
         ///
@@ -1865,12 +1905,12 @@ namespace Driftsys.Dashscene
         /// the cut by key alone, and with the [`EdgeWidth`] of this draw.
         private void CutRuns()
         {
-            var most = DrawRouting.MostOrderedRuns;
+            var general = false;
             var documentClip = KindSetKeywords.ClipStateOf(_kindSet);
 #if DASHSCENE_RENDER_GATE
             if (CutForGate == GateCut.General || CutForGate == GateCut.GeneralWithoutClips)
             {
-                most = 0;
+                general = true;
             }
             if (CutForGate == GateCut.GeneralWithoutClips)
             {
@@ -1880,19 +1920,22 @@ namespace Driftsys.Dashscene
             DrawRouting.CutRuns(
                 _packer.Paint,
                 _packer.InstanceAtlas,
-                new ClipInputs(
+                new CutInputs(
                     _packer.Quad,
+                    _packer.Corners,
                     _packer.Shade,
                     _packer.Pivot,
                     _packer.Extents,
                     _packer.ClipBoxes,
+                    _packer.Paints,
+                    _packer.GradientBase,
                     EdgeWidth),
                 documentClip,
                 InstanceCount,
                 _atlasTextures.Length,
                 _materialClass,
                 _keyedRuns,
-                most);
+                general);
 #if DASHSCENE_RENDER_GATE
             for (var r = 0; CutForGate == GateCut.LoopForOneBox && r < _keyedRuns.Count; r++)
             {
@@ -1901,6 +1944,19 @@ namespace Driftsys.Dashscene
                 {
                     _keyedRuns[r] = new KeyedRun(
                         run.Key, run.Program, OrderedClip.Loop, run.Offset, run.Count);
+                }
+            }
+            for (var r = 0; CutForGate == GateCut.FullQuadStrokes && r < _keyedRuns.Count; r++)
+            {
+                var run = _keyedRuns[r];
+                if (run.Program == OrderedProgram.Stroke)
+                {
+                    _keyedRuns[r] = new KeyedRun(
+                        run.Key,
+                        OrderedProgram.General,
+                        run.Clip == OrderedClip.OneBox ? OrderedClip.Loop : run.Clip,
+                        run.Offset,
+                        run.Count);
                 }
             }
 #endif
@@ -1912,7 +1968,8 @@ namespace Driftsys.Dashscene
                 var material = run.Key == DrawRouting.ClassMaterial
                     ? _classMaterials[DrawRouting.ClassMaterialAt(run.Program, run.Clip)]
                     : _textMaterials[DrawRouting.TextMaterialAt(run.Key, run.Clip)];
-                _runs.Add(new OrderedRun(material, run.Offset, run.Count));
+                _runs.Add(new OrderedRun(
+                    material, run.Offset, run.Count, DrawRouting.VerticesOf(run.Program)));
             }
         }
 
@@ -3046,7 +3103,7 @@ namespace Driftsys.Dashscene
             _batchCount = 0;
         }
 
-        /// The unit quad every instance draws.
+        /// The unit quad every instance on the BatchRendererGroup path draws.
         ///
         /// `[0, 1] x [0, 1]` in the xy plane, so the vertex stage reads a
         /// corner as a fraction of the node's box and needs no per-instance

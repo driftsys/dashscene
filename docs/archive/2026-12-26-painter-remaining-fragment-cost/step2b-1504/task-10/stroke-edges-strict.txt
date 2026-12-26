@@ -1,0 +1,6 @@
+00.png: beside a pixel without stroke ink: changed 243 of 243, all stroke pixels 5406 of 6739
+00.png: less ink than a 4-neighbour by more than 2 levels: changed 234 of 243, all stroke pixels 3112 of 6739
+00.png: either: changed 243 of 243, all stroke pixels 5591 of 6739
+02.png: beside a pixel without stroke ink: changed 80 of 80, all stroke pixels 442 of 590
+02.png: less ink than a 4-neighbour by more than 2 levels: changed 80 of 80, all stroke pixels 380 of 590
+02.png: either: changed 80 of 80, all stroke pixels 442 of 590

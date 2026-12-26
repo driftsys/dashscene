@@ -1,0 +1,13 @@
+diff --git a/unity/render-gate/DashsceneRenderGate.cs b/unity/render-gate/DashsceneRenderGate.cs
+index 277e3d90..e26b62bc 100644
+--- a/unity/render-gate/DashsceneRenderGate.cs
++++ b/unity/render-gate/DashsceneRenderGate.cs
+@@ -3210,7 +3210,7 @@ public sealed class DashsceneRenderGate : MonoBehaviour
+ 
+     /// The vertices of one instance of a stroke run, which draws a ring of four
+     /// trapezoids, and of any other run, which draws a quad.
+-    private const int RingVertices = 24;
++    private const int RingVertices = 6;
+     private const int QuadVertices = 6;
+ 
+     /// The frame has exactly the runs that its take states, each with a material of

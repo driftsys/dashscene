@@ -1,0 +1,4 @@
+<worktrees>/scratch-task10/unity/com.driftsys.dashscene/Runtime/DrawRouting.cs(820,1): error WHITESPACE: Fix whitespace formatting. Replace 34 characters with '\n\n\s\s\s\s\s\s\s\s\s\s\s\s\s\s\s\s'. [<worktrees>/scratch-task10/unity/ffi-check/FfiCheck.csproj]
+<worktrees>/scratch-task10/unity/com.driftsys.dashscene/Runtime/DrawRouting.cs(822,82): error WHITESPACE: Fix whitespace formatting. Replace 17 characters with '\n\s\s\s\s\s\s\s\s\s\s\s\s\s\s\s\s'. [<worktrees>/scratch-task10/unity/ffi-check/FfiCheck.csproj]
+<worktrees>/scratch-task10/unity/com.driftsys.dashscene/Runtime/DrawRouting.cs(823,30): error WHITESPACE: Fix whitespace formatting. Replace 17 characters with '\n\s\s\s\s\s\s\s\s\s\s\s\s\s\s\s\s'. [<worktrees>/scratch-task10/unity/ffi-check/FfiCheck.csproj]
+error: recipe `unity-ffi` failed with exit code 2

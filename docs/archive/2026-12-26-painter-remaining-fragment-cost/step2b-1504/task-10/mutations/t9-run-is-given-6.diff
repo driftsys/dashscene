@@ -1,0 +1,13 @@
+diff --git a/unity/com.driftsys.dashscene/Runtime/Engine/BrgPainter.cs b/unity/com.driftsys.dashscene/Runtime/Engine/BrgPainter.cs
+index f0b236c9..b7f10fc8 100644
+--- a/unity/com.driftsys.dashscene/Runtime/Engine/BrgPainter.cs
++++ b/unity/com.driftsys.dashscene/Runtime/Engine/BrgPainter.cs
+@@ -1969,7 +1969,7 @@ namespace Driftsys.Dashscene
+                     ? _classMaterials[DrawRouting.ClassMaterialAt(run.Program, run.Clip)]
+                     : _textMaterials[DrawRouting.TextMaterialAt(run.Key, run.Clip)];
+                 _runs.Add(new OrderedRun(
+-                    material, run.Offset, run.Count, DrawRouting.VerticesOf(run.Program)));
++                    material, run.Offset, run.Count, 6));
+             }
+         }
+ 

@@ -1,0 +1,13 @@
+diff --git a/unity/com.driftsys.dashscene/Runtime/Shaders/DashsceneInstance.hlsl b/unity/com.driftsys.dashscene/Runtime/Shaders/DashsceneInstance.hlsl
+index c4ba8404..dbcefbab 100644
+--- a/unity/com.driftsys.dashscene/Runtime/Shaders/DashsceneInstance.hlsl
++++ b/unity/com.driftsys.dashscene/Runtime/Shaders/DashsceneInstance.hlsl
+@@ -1051,7 +1051,7 @@ DsVaryings DsVertex(DsAttributes input)
+     if (kind == DS_KIND_STROKE)
+     {
+         // The stroke's second row is `(width, align, 0, 0)`.
+-        band = stroke_band(rows.row1.x, rows.row1.y);
++        band = stroke_band(max(rows.row1.x, 2.0), rows.row1.y);
+     }
+ #endif
+ #endif

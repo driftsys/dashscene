@@ -1,0 +1,13 @@
+diff --git a/unity/com.driftsys.dashscene/Runtime/DrawRouting.cs b/unity/com.driftsys.dashscene/Runtime/DrawRouting.cs
+index 9b859d49..d8e98445 100644
+--- a/unity/com.driftsys.dashscene/Runtime/DrawRouting.cs
++++ b/unity/com.driftsys.dashscene/Runtime/DrawRouting.cs
+@@ -391,7 +391,7 @@ namespace Driftsys.Dashscene
+                 : type == (float)GradientKind.Radial ? OrderedProgram.Radial
+                 : type == (float)GradientKind.Angular ? OrderedProgram.Angular
+                 : type == (float)GradientKind.Diamond ? OrderedProgram.Diamond
+-                : OrderedProgram.General;
++                : OrderedProgram.Linear;
+         }
+ 
+         /// The edge width that [`ClipStateOf`] needs to leave the clip code out,

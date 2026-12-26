@@ -1,0 +1,13 @@
+diff --git a/unity/com.driftsys.dashscene/Runtime/Engine/OrderedDrawPass.cs b/unity/com.driftsys.dashscene/Runtime/Engine/OrderedDrawPass.cs
+index 6cf3d534..9e982db8 100644
+--- a/unity/com.driftsys.dashscene/Runtime/Engine/OrderedDrawPass.cs
++++ b/unity/com.driftsys.dashscene/Runtime/Engine/OrderedDrawPass.cs
+@@ -233,7 +233,7 @@ namespace Driftsys.Dashscene
+                     foreach (var run in d.Runs)
+                     {
+                         d.Block.SetInteger(FirstInstanceId, run.Offset);
+-                        ctx.cmd.DrawProcedural(d.Sheet, run.Material, 0, MeshTopology.Triangles, run.Vertices, run.Count, d.Block);
++                        ctx.cmd.DrawProcedural(d.Sheet, run.Material, 0, MeshTopology.Triangles, 6, run.Count, d.Block);
+                     }
+                 });
+             }

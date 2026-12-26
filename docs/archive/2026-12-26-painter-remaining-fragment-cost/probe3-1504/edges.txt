@@ -1,0 +1,13 @@
+p: 0 of 10 edges above 0.015
+ramp: 0 of 10 edges above 0.015
+radsel: 0 of 10 edges above 0.015
+layout: 0 of 10 edges above 0.015
+textk: 0 of 10 edges above 0.015
+all: 0 of 10 edges above 0.015
+port: 0 of 10 edges above 0.015
+sq: 0 of 10 edges above 0.015
+sg: 0 of 10 edges above 0.015
+w: 0 of 10 edges above 0.015
+wq: 0 of 10 edges above 0.015
+wqa: 0 of 10 edges above 0.015
+canvas: 8 of 10 edges above 0.015

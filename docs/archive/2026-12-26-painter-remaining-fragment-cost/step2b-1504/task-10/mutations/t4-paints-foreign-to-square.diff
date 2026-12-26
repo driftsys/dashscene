@@ -1,0 +1,13 @@
+diff --git a/unity/editor-compat/DashsceneEditorCompat.cs b/unity/editor-compat/DashsceneEditorCompat.cs
+index 7eee8fe8..b3af86ca 100644
+--- a/unity/editor-compat/DashsceneEditorCompat.cs
++++ b/unity/editor-compat/DashsceneEditorCompat.cs
+@@ -205,7 +205,7 @@ public static class DashsceneEditorCompat
+     private static readonly (string Program, string[] Buffers)[] ForeignBuffers =
+     {
+         ("DS_ONLY_SOLID", new[] { "_DsGlyphs", "_DsStrokes" }),
+-        ("DS_ONLY_SQUARE", new[] { "_DsGlyphs", "_DsStrokes" }),
++        ("DS_ONLY_SQUARE", new[] { "_DsGlyphs", "_DsPaints", "_DsStrokes" }),
+         ("DS_ONLY_LINEAR", new[] { "_DsGlyphs", "_DsStrokes" }),
+         ("DS_ONLY_RADIAL", new[] { "_DsGlyphs", "_DsStrokes" }),
+         ("DS_ONLY_ANGULAR", new[] { "_DsGlyphs", "_DsStrokes" }),

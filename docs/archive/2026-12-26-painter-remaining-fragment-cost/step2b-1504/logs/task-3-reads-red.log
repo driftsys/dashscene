@@ -1,0 +1,89 @@
+   Compiling package-gate v0.0.0 (<worktrees>/v021-fragment-cost-3/unity/package-gate)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.88s
+     Running tests/fragment_reads.rs (target/debug/deps/fragment_reads-bc43cf91a0216904)
+
+running 28 tests
+test a_branch_ends_at_its_own_directive ... ok
+test an_assignment_is_told_from_a_read ... ok
+test a_kind_keyword_makes_the_kind_a_constant_on_the_ordered_path_alone ... FAILED
+test both_paths_map_a_glyph_with_the_same_two_functions ... ok
+test both_paths_read_a_gradient_with_the_same_two_functions ... ok
+test each_arm_asks_for_its_own_kinds_rows ... ok
+test every_function_is_named_with_the_stage_that_runs_it ... ok
+test each_kind_reads_its_own_rows ... ok
+test every_storage_buffer_is_named_here ... ok
+test an_edge_width_of_zero_or_less_is_a_hard_edge_on_the_ordered_path ... ok
+test no_macro_replaces_a_name_that_is_not_the_packages ... ok
+test one_function_reads_a_clip_box_for_the_loop_and_for_the_one_box_program ... FAILED
+test the_angular_tolerance_is_a_fraction_of_a_pixel_in_the_handle_frame ... ok
+test no_other_file_and_no_macro_reaches_the_instance_row_or_a_table ... ok
+test the_entry_points_are_the_pinned_stage_functions ... ok
+test the_batch_renderer_group_branch_keeps_the_listed_terms ... ok
+test the_fragment_stage_loads_no_instance_row ... ok
+test the_ordered_macro_follows_the_procedural_keyword ... ok
+test each_sampled_texture_is_declared_once_at_full_precision ... ok
+test the_fragment_stage_changes_no_value_that_crosses ... ok
+test the_stage_wrappers_pass_the_interpolants_through ... ok
+test the_fragment_stage_reads_only_what_crosses ... ok
+test the_editor_gates_sample_has_every_storage_buffer ... ok
+test the_per_pixel_parts_do_no_per_corner_work ... ok
+test the_varyings_carry_what_the_vertex_stage_computes ... ok
+test one_function_reads_the_fixed_rows ... ok
+test the_ordered_fragment_stage_only_evaluates ... ok
+test the_vertex_stage_reads_no_more_buffers_than_vulkan_guarantees ... ok
+
+failures:
+
+---- a_kind_keyword_makes_the_kind_a_constant_on_the_ordered_path_alone stdout ----
+
+thread 'a_kind_keyword_makes_the_kind_a_constant_on_the_ordered_path_alone' (209731733) panicked at unity/package-gate/tests/fragment_reads.rs:665:5:
+assertion `left == right` failed: unity/com.driftsys.dashscene/Runtime/Shaders/DashsceneInstance.hlsl's DsKind does not give each keyword's own kind, the glyph kind in the text class, and the instance's kind in every other program.
+  left: "uint DsKind(uint tag) { #if DS_ORDERED && DS_ONLY_SOLID return DS_KIND_FILL_SOLID; #elif DS_ORDERED && DS_ONLY_GRADIENT return DS_KIND_FILL_GRADIENT; #elif DS_ORDERED && DS_ONLY_STROKE return DS_KIND_STROKE; #elif DS_ORDERED && DS_ONE_CLIP_BOX && defined(DASHSCENE_CLASS_TEXT) return DS_KIND_TEXT; #else return tag; #endif"
+ right: "uint DsKind(uint tag) { #if DS_ORDERED && DS_ONLY_SOLID return DS_KIND_FILL_SOLID; #elif DS_ORDERED && DS_ONLY_GRADIENT return DS_KIND_FILL_GRADIENT; #elif DS_ORDERED && DS_ONLY_STROKE return DS_KIND_STROKE; #elif DS_ORDERED && defined(DASHSCENE_CLASS_TEXT) return DS_KIND_TEXT; #else return tag; #endif"
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- one_function_reads_a_clip_box_for_the_loop_and_for_the_one_box_program stdout ----
+
+thread 'one_function_reads_a_clip_box_for_the_loop_and_for_the_one_box_program' (209731745) panicked at unity/package-gate/tests/fragment_reads.rs:752:5:
+assertion `left == right` failed
+  left: 3
+ right: 2
+
+
+failures:
+    a_kind_keyword_makes_the_kind_a_constant_on_the_ordered_path_alone
+    one_function_reads_a_clip_box_for_the_loop_and_for_the_one_box_program
+
+test result: FAILED. 26 passed; 2 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+error: test failed, to rerun pass `-p package-gate --test fragment_reads`
+     Running tests/procedural_variant.rs (target/debug/deps/procedural_variant-8380635d9dc54677)
+
+running 8 tests
+test a_multi_byte_literal_above_a_member_does_not_shift_its_text ... ok
+test the_blended_shaders_declare_the_procedural_variant_and_the_lit_shaders_do_not ... ok
+test ds_vertex_decodes_a_piece_and_selects_its_corners_on_both_paths ... ok
+test the_editor_gate_reads_the_compiled_gles_text ... FAILED
+test the_unit_quad_and_the_procedural_corner_agree_on_exact_corners ... ok
+test the_editor_gate_compiles_the_procedural_variant ... ok
+test the_editor_gate_refuses_a_16_bit_value ... ok
+test the_editor_gate_counts_the_rows_a_pixel_loads ... ok
+
+failures:
+
+---- the_editor_gate_reads_the_compiled_gles_text stdout ----
+
+thread 'the_editor_gate_reads_the_compiled_gles_text' (209732053) panicked at unity/package-gate/tests/procedural_variant.rs:481:9:
+unity/editor-compat/DashsceneEditorCompat.cs does not contain `ProgramTextures = { ("DS_ONLY_SOLID", new string[0]), ("DS_ONLY_GRADIENT", new[] { "_DsGradientStrip" }), ("DS_ONLY_STROKE", new string[0]), ("glyph", new[] { "_DsAtlas" }), };` outside its comments: a solid or a stroke program may sample a texture, a gradient program need not sample the strip alone, or a glyph program the atlas alone.
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    the_editor_gate_reads_the_compiled_gles_text
+
+test result: FAILED. 7 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+
+error: test failed, to rerun pass `-p package-gate --test procedural_variant`
+error: 2 targets failed:
+    `-p package-gate --test fragment_reads`
+    `-p package-gate --test procedural_variant`

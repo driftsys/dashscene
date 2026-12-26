@@ -84,14 +84,30 @@ public static class DashsceneEditorCompat
     {
         "DASHSCENE_PROCEDURAL + DS_ONLY_SOLID",
         "DOTS_INSTANCING_ON + DASHSCENE_PROCEDURAL + DS_ONLY_SOLID",
-        "DASHSCENE_PROCEDURAL + DS_ONLY_GRADIENT",
-        "DOTS_INSTANCING_ON + DASHSCENE_PROCEDURAL + DS_ONLY_GRADIENT",
+        "DASHSCENE_PROCEDURAL + DS_ONLY_SQUARE",
+        "DOTS_INSTANCING_ON + DASHSCENE_PROCEDURAL + DS_ONLY_SQUARE",
+        "DASHSCENE_PROCEDURAL + DS_ONLY_LINEAR",
+        "DOTS_INSTANCING_ON + DASHSCENE_PROCEDURAL + DS_ONLY_LINEAR",
+        "DASHSCENE_PROCEDURAL + DS_ONLY_RADIAL",
+        "DOTS_INSTANCING_ON + DASHSCENE_PROCEDURAL + DS_ONLY_RADIAL",
+        "DASHSCENE_PROCEDURAL + DS_ONLY_ANGULAR",
+        "DOTS_INSTANCING_ON + DASHSCENE_PROCEDURAL + DS_ONLY_ANGULAR",
+        "DASHSCENE_PROCEDURAL + DS_ONLY_DIAMOND",
+        "DOTS_INSTANCING_ON + DASHSCENE_PROCEDURAL + DS_ONLY_DIAMOND",
         "DASHSCENE_PROCEDURAL + DS_ONLY_STROKE",
         "DOTS_INSTANCING_ON + DASHSCENE_PROCEDURAL + DS_ONLY_STROKE",
         "DASHSCENE_PROCEDURAL + DS_ONE_CLIP_BOX + DS_ONLY_SOLID",
         "DOTS_INSTANCING_ON + DASHSCENE_PROCEDURAL + DS_ONE_CLIP_BOX + DS_ONLY_SOLID",
-        "DASHSCENE_PROCEDURAL + DS_ONE_CLIP_BOX + DS_ONLY_GRADIENT",
-        "DOTS_INSTANCING_ON + DASHSCENE_PROCEDURAL + DS_ONE_CLIP_BOX + DS_ONLY_GRADIENT",
+        "DASHSCENE_PROCEDURAL + DS_ONE_CLIP_BOX + DS_ONLY_SQUARE",
+        "DOTS_INSTANCING_ON + DASHSCENE_PROCEDURAL + DS_ONE_CLIP_BOX + DS_ONLY_SQUARE",
+        "DASHSCENE_PROCEDURAL + DS_ONE_CLIP_BOX + DS_ONLY_LINEAR",
+        "DOTS_INSTANCING_ON + DASHSCENE_PROCEDURAL + DS_ONE_CLIP_BOX + DS_ONLY_LINEAR",
+        "DASHSCENE_PROCEDURAL + DS_ONE_CLIP_BOX + DS_ONLY_RADIAL",
+        "DOTS_INSTANCING_ON + DASHSCENE_PROCEDURAL + DS_ONE_CLIP_BOX + DS_ONLY_RADIAL",
+        "DASHSCENE_PROCEDURAL + DS_ONE_CLIP_BOX + DS_ONLY_ANGULAR",
+        "DOTS_INSTANCING_ON + DASHSCENE_PROCEDURAL + DS_ONE_CLIP_BOX + DS_ONLY_ANGULAR",
+        "DASHSCENE_PROCEDURAL + DS_ONE_CLIP_BOX + DS_ONLY_DIAMOND",
+        "DOTS_INSTANCING_ON + DASHSCENE_PROCEDURAL + DS_ONE_CLIP_BOX + DS_ONLY_DIAMOND",
         "DASHSCENE_PROCEDURAL + DS_ONE_CLIP_BOX + DS_ONLY_STROKE",
         "DOTS_INSTANCING_ON + DASHSCENE_PROCEDURAL + DS_ONE_CLIP_BOX + DS_ONLY_STROKE",
         "DASHSCENE_PROCEDURAL + DS_ONE_CLIP_BOX",
@@ -126,8 +142,8 @@ public static class DashsceneEditorCompat
     /// How many keyword sets the GLES text of each blended shader is read
     /// under on the ordered path: the general program under two to the power of
     /// the `DS_HAS_*` keywords, and under the one-box keyword with and without
-    /// `DS_HAS_STROKES`; and the program of each kind, and of a glyph, in the
-    /// three clip states. `BrgPainter` draws with all of them but the general
+    /// `DS_HAS_STROKES`; and each `DS_ONLY_*` program, and the one of a glyph, in
+    /// the three clip states. `BrgPainter` draws with all of them but the general
     /// program under the one-box keyword.
     ///
     /// **Stated, not only derived.** The keywords come from each shader's own
@@ -136,7 +152,7 @@ public static class DashsceneEditorCompat
     private static readonly (string Shader, int Sets)[] GlesTextSets =
     {
         ("Text.shader", 3),
-        ("UnlitOverlay.shader", 15),
+        ("UnlitOverlay.shader", 27),
     };
 
     /// The same for the BatchRendererGroup path, which every shader has. A
@@ -159,7 +175,11 @@ public static class DashsceneEditorCompat
     private static readonly (string Program, int Rows)[] RowsPerPath =
     {
         ("DS_ONLY_SOLID", 1),
-        ("DS_ONLY_GRADIENT", 2),
+        ("DS_ONLY_SQUARE", 1),
+        ("DS_ONLY_LINEAR", 2),
+        ("DS_ONLY_RADIAL", 2),
+        ("DS_ONLY_ANGULAR", 2),
+        ("DS_ONLY_DIAMOND", 2),
         ("DS_ONLY_STROKE", 2),
         ("glyph", 2),
         ("general", 2),
@@ -170,8 +190,13 @@ public static class DashsceneEditorCompat
     private static readonly (string Program, string[] Textures)[] ProgramTextures =
     {
         ("DS_ONLY_SOLID", new string[0]),
-        ("DS_ONLY_GRADIENT", new[] { "_DsGradientStrip" }),
+        ("DS_ONLY_SQUARE", new string[0]),
+        ("DS_ONLY_LINEAR", new[] { "_DsGradientStrip" }),
+        ("DS_ONLY_RADIAL", new[] { "_DsGradientStrip" }),
+        ("DS_ONLY_ANGULAR", new[] { "_DsGradientStrip" }),
+        ("DS_ONLY_DIAMOND", new[] { "_DsGradientStrip" }),
         ("DS_ONLY_STROKE", new string[0]),
+        ("glyph", new[] { "_DsAtlas" }),
     };
 
     /// The tables of other kinds, which a program for one kind may read in
@@ -180,8 +205,13 @@ public static class DashsceneEditorCompat
     private static readonly (string Program, string[] Buffers)[] ForeignBuffers =
     {
         ("DS_ONLY_SOLID", new[] { "_DsGlyphs", "_DsStrokes" }),
-        ("DS_ONLY_GRADIENT", new[] { "_DsGlyphs", "_DsStrokes" }),
+        ("DS_ONLY_SQUARE", new[] { "_DsGlyphs", "_DsStrokes" }),
+        ("DS_ONLY_LINEAR", new[] { "_DsGlyphs", "_DsStrokes" }),
+        ("DS_ONLY_RADIAL", new[] { "_DsGlyphs", "_DsStrokes" }),
+        ("DS_ONLY_ANGULAR", new[] { "_DsGlyphs", "_DsStrokes" }),
+        ("DS_ONLY_DIAMOND", new[] { "_DsGlyphs", "_DsStrokes" }),
         ("DS_ONLY_STROKE", new[] { "_DsGlyphs", "_DsPaints" }),
+        ("glyph", new[] { "_DsPaints", "_DsStrokes" }),
     };
 
     /// The most storage buffers the ordered path's vertex stage may declare: the
@@ -304,6 +334,49 @@ public static class DashsceneEditorCompat
         "_DsFetched",
         "_DsGradientStrip",
         "_DsPlain",
+    };
+
+    /// GLES text of both stages in the form Unity writes it, and whether
+    /// `FragmentReadsScalars` finds the scalars there. In the first text the
+    /// vertex stage alone reads them, and the fragment stage has the name that
+    /// Unity gives to a member no statement reads. In the second the fragment
+    /// stage alone reads them.
+    private static readonly (string[] Text, bool Reads)[] ScalarsSamples =
+    {
+        (new[]
+        {
+            "#ifdef VERTEX",
+            "    vec4                _DsGlobals;",
+            "void main()",
+            "{",
+            "    u_xlat0.x = _DsGlobals.x;",
+            "}",
+            "#endif",
+            "#ifdef FRAGMENT",
+            "    vec4 Xhlslcc_UnusedX_DsGlobals;",
+            "void main()",
+            "{",
+            "    u_xlat0 = clamp(u_xlat0, 0.0, 1.0);",
+            "}",
+            "#endif",
+        }, false),
+        (new[]
+        {
+            "#ifdef VERTEX",
+            "    vec4 Xhlslcc_UnusedX_DsGlobals;",
+            "void main()",
+            "{",
+            "    gl_Position = u_xlat0;",
+            "}",
+            "#endif",
+            "#ifdef FRAGMENT",
+            "    vec4                _DsGlobals;",
+            "void main()",
+            "{",
+            "    u_xlatb4 = 0.0<_DsGlobals.x;",
+            "}",
+            "#endif",
+        }, true),
     };
 
     /// GLES text in the form Unity writes it, with a fault of each kind
@@ -755,6 +828,7 @@ public static class DashsceneEditorCompat
         CheckBufferSample(failures);
         CheckTextureSample(failures);
         CheckLocationSample(failures);
+        CheckScalarsSamples(failures);
 
         // **The declaring shaders are the expected two, by name.** The
         // per-shader rules above hold over the shaders the pragma scan found,
@@ -856,9 +930,16 @@ public static class DashsceneEditorCompat
     /// them, so a one-box program has its own limit.
     ///
     /// **A program for one kind reads that kind's table and texture only.** It
-    /// has a `DS_ONLY_*` keyword, and the compiler removes the arms of the other
-    /// kinds from both stages. An arm that stays shows as a sampled texture, as
-    /// another kind's table or as a row too many.
+    /// has a `DS_ONLY_*` keyword or is a program of `Text.shader`, and the
+    /// compiler removes the arms of the other kinds from both stages. An arm that
+    /// stays shows as a sampled texture, as another kind's table or as a row too
+    /// many.
+    ///
+    /// **The fragment stage reads the edge width in the general program and in
+    /// the clip loop, and nowhere else** (story #1504). The general program alone
+    /// draws a frame whose edge width is zero or less, so the test for one is in
+    /// no program for one kind of paint and in no glyph program. The width is the
+    /// first component of `_DsGlobals`, whose others the vertex stage reads.
     ///
     /// **The vertex stage loads the rows of the instance's own kind.** Where
     /// the compiler does the loads of two kinds and selects, one of them has an
@@ -981,6 +1062,19 @@ public static class DashsceneEditorCompat
                                 + $"[{string.Join(", ", row.Textures)}], so the program holds the "
                                 + "code of another kind of paint, or not its own.");
                         }
+                    }
+
+                    var needsScalars = program == "general" || allowedBuffers.Length > 0;
+                    if (FragmentReadsScalars(text) != needsScalars)
+                    {
+                        failures.Add(
+                            $"{name}: the fragment stage "
+                            + (needsScalars
+                                ? "does not name _DsGlobals. The general program and the clip "
+                                    + "loop answer an edge width of zero or less there."
+                                : "names _DsGlobals. This program needs no test of the edge "
+                                    + "width: the cut gives the nodes of a frame of zero or less to "
+                                    + "the general program, and a glyph has no edge distance."));
                     }
 
                     foreach (var fault in PrecisionFaults(fragment))
@@ -1214,6 +1308,33 @@ public static class DashsceneEditorCompat
             failures.Add(
                 "the location count does not read its fixed sample of GLES text: it counts "
                 + $"{locations} location(s), not {LocationSampleCount}.");
+        }
+    }
+
+    /// Whether the fragment stage of Unity's GLES text names `_DsGlobals`. Unity
+    /// writes a member that no statement of a stage reads with a prefix, and that
+    /// name does not match.
+    private static bool FragmentReadsScalars(string text)
+    {
+        var fragment = GlesSection(text, "#ifdef FRAGMENT", null);
+        return fragment != null && Regex.IsMatch(fragment, "\\b_DsGlobals\\b");
+    }
+
+    /// Runs `FragmentReadsScalars` on the fixed samples.
+    ///
+    /// The vertex stage of every program reads the scalars, so a check that read
+    /// that stage would find them in each.
+    private static void CheckScalarsSamples(List<string> failures)
+    {
+        foreach (var (sample, expected) in ScalarsSamples)
+        {
+            var reads = FragmentReadsScalars(string.Join("\n", sample));
+            if (reads != expected)
+            {
+                failures.Add(
+                    "the check of the scalars does not read its fixed samples of GLES text: it "
+                    + $"answers {reads} for a fragment stage where the answer is {expected}.");
+            }
         }
     }
 

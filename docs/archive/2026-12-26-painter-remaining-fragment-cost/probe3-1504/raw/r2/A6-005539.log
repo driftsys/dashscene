@@ -1,0 +1,657 @@
+--------- beginning of main
+         1704312009.131  1253  1253 V Unity   : Context Type: ActivityOrService
+         1704312009.161  1253  1277 I Unity   : MemoryManager: Using 'Dynamic Heap' Allocator.
+         1704312009.178  1253  1277 I Unity   : SystemInfo CPU = ARM64 FP ASIMD AES, Cores = 8, Memory = 7461mb
+         1704312009.178  1253  1277 I Unity   : SystemInfo ARM big.LITTLE configuration: 2 big (mask: 0xc0), 6 little (mask: 0x3f)
+         1704312009.178  1253  1277 I Unity   : ApplicationInfo 'com.driftsys.dashscene.showcase', Version '1.0', Min API Level '33', Target API Level '36'
+         1704312009.178  1253  1277 I Unity   : Built from '6000.3/staging' branch, Version '6000.3.23f1 (09d2ecc7fb28)', Build type 'Release', Scripting Backend 'il2cpp', CPU 'arm64-v8a', Stripping 'Enabled'
+         1704312009.178  1253  1277 I Unity   : Device Model 'Google Pixel 5', OS 'Android OS 14 (API 34)'
+         1704312009.312  1253  1277 I Unity   : Company Name: driftsys
+         1704312009.312  1253  1277 I Unity   : Product Name: DashsceneShowcase
+         1704312011.651  1253  1277 W Unity   : [showcase] thread cost counters this player cannot record: Render Thread, Canvas.SendWillRenderCanvases, Canvas.BuildBatch, GC Allocated In Frame
+         1704312011.651  1253  1277 W Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704312011.651  1253  1277 W Unity   : Driftsys.Dashscene.Samples.DashsceneShowcase:Awake()
+         1704312011.651  1253  1277 W Unity   : 
+         1704312011.725  1253  1277 I Unity   : [showcase] entries: 7 (3 scene(s), 4 document(s))
+         1704312011.725  1253  1277 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704312011.725  1253  1277 I Unity   : Driftsys.Dashscene.Samples.DashsceneShowcase:Awake()
+         1704312011.725  1253  1277 I Unity   : 
+         1704312011.725  1253  1277 I Unity   : [showcase] drawable: 2340x1080 px, document framing 400
+         1704312011.725  1253  1277 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704312011.725  1253  1277 I Unity   : Driftsys.Dashscene.Samples.DashsceneShowcase:Awake()
+         1704312011.725  1253  1277 I Unity   : 
+         1704312011.726  1253  1277 I Unity   : [showcase] graphics: Vulkan, Adreno (TM) 620, Vulkan 1.1.0 [512.490.0 (0x801ea000)]
+         1704312011.726  1253  1277 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704312011.726  1253  1277 I Unity   : Driftsys.Dashscene.Samples.DashsceneShowcase:Awake()
+         1704312011.726  1253  1277 I Unity   : 
+         1704312011.758  1253  1277 W Unity   : [showcase] thread cost counters this player cannot record: Render Thread, Canvas.SendWillRenderCanvases, Canvas.BuildBatch, GC Allocated In Frame
+         1704312011.758  1253  1277 W Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704312011.758  1253  1277 W Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Awake()
+         1704312011.758  1253  1277 W Unity   : UnityEngine.GameObject:Internal_AddComponentWithType(Type)
+         1704312011.758  1253  1277 W Unity   : UnityEngine.GameObject:AddComponent()
+         1704312011.758  1253  1277 W Unity   : 
+         1704312011.759  1253  1277 I Unity   : [showcase] pulse: off
+         1704312011.759  1253  1277 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704312011.759  1253  1277 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Awake()
+         1704312011.759  1253  1277 I Unity   : UnityEngine.GameObject:Internal_AddComponentWithType(Type)
+         1704312011.759  1253  1277 I Unity   : UnityEngine.GameObject:AddComponent()
+         1704312011.759  1253  1277 I Unity   : 
+         1704312011.759  1253  1277 I Unity   : [showcase] entries: 7 (3 scene(s), 4 document(s))
+         1704312011.759  1253  1277 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704312011.759  1253  1277 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Awake()
+         1704312011.759  1253  1277 I Unity   : UnityEngine.GameObject:Internal_AddComponentWithType(Type)
+         1704312011.759  1253  1277 I Unity   : UnityEngine.GameObject:AddComponent()
+         1704312011.759  1253  1277 I Unity   : 
+         1704312011.760  1253  1277 I Unity   : [showcase] renderer: painter
+         1704312011.760  1253  1277 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704312011.760  1253  1277 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Awake()
+         1704312011.760  1253  1277 I Unity   : UnityEngine.GameObject:Internal_AddComponentWithType(Type)
+         1704312011.760  1253  1277 I Unity   : UnityEngine.GameObject:AddComponent()
+         1704312011.760  1253  1277 I Unity   : 
+         1704312011.760  1253  1277 I Unity   : [showcase] graphics: Vulkan, Adreno (TM) 620
+         1704312011.760  1253  1277 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704312011.760  1253  1277 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Awake()
+         1704312011.760  1253  1277 I Unity   : UnityEngine.GameObject:Internal_AddComponentWithType(Type)
+         1704312011.760  1253  1277 I Unity   : UnityEngine.GameObject:AddComponent()
+         1704312011.760  1253  1277 I Unity   : 
+         1704312011.760  1253  1277 I Unity   : [probe] launch arms none,canvas,wqa,wq,w,sg,sq,k,port,all,textk,layout,radsel,ramp,p
+         1704312011.760  1253  1277 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704312011.760  1253  1277 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Awake()
+         1704312011.760  1253  1277 I Unity   : UnityEngine.GameObject:Internal_AddComponentWithType(Type)
+         1704312011.760  1253  1277 I Unity   : UnityEngine.GameObject:AddComponent()
+         1704312011.760  1253  1277 I Unity   : 
+         1704312011.760  1253  1277 I Unity   : [probe] arm: none
+         1704312011.760  1253  1277 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704312011.760  1253  1277 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:SetArm(Int32)
+         1704312011.760  1253  1277 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Awake()
+         1704312011.760  1253  1277 I Unity   : UnityEngine.GameObject:Internal_AddComponentWithType(Type)
+         1704312011.760  1253  1277 I Unity   : UnityEngine.GameObject:AddComponent()
+         1704312011.760  1253  1277 I Unity   : 
+         1704312011.784  1253  1277 I Unity   : [showcase] drew scene surfaces: the empty floor
+         1704312011.784  1253  1277 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704312011.784  1253  1277 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704312011.784  1253  1277 I Unity   : 
+         1704312015.850  1253  1277 I Unity   : [showcase] gpu time — scene surfaces at 2340x1080 over 236 frames — gpu mean 0.84 p50 0.69 p95 2.22 max 3.55 ms, unread 4 | arm none, renderer none, materials -
+         1704312015.850  1253  1277 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704312015.850  1253  1277 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704312015.850  1253  1277 I Unity   : 
+         1704312018.066  1253  1277 I Unity   : [showcase] drew scene typography: the empty floor
+         1704312018.066  1253  1277 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704312018.066  1253  1277 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704312018.066  1253  1277 I Unity   : 
+         1704312019.315  1253  1277 I Unity   : [showcase] drew scene layout: the empty floor
+         1704312019.315  1253  1277 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704312019.315  1253  1277 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704312019.315  1253  1277 I Unity   : 
+         1704312020.400  1253  1277 I Unity   : [showcase] drew diag S1: the empty floor
+         1704312020.400  1253  1277 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704312020.400  1253  1277 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704312020.400  1253  1277 I Unity   : 
+         1704312021.666  1253  1277 I Unity   : [showcase] drew diag RR1: the empty floor
+         1704312021.666  1253  1277 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704312021.666  1253  1277 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704312021.666  1253  1277 I Unity   : 
+         1704312022.933  1253  1277 I Unity   : [showcase] drew diag G1: the empty floor
+         1704312022.933  1253  1277 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704312022.933  1253  1277 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704312022.933  1253  1277 I Unity   : 
+         1704312024.200  1253  1277 I Unity   : [showcase] drew diag A6: the empty floor
+         1704312024.200  1253  1277 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704312024.200  1253  1277 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704312024.200  1253  1277 I Unity   : 
+         1704312024.200  1253  1277 I Unity   : [showcase] all 7 entries drew (3 scene(s), 4 document(s))
+         1704312024.200  1253  1277 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704312024.200  1253  1277 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:AnnounceIfEveryEntryHasDrawn()
+         1704312024.200  1253  1277 I Unity   : 
+         1704312028.184  1253  1277 I Unity   : [showcase] gpu time — diag A6 at 2340x1080 over 240 frames — gpu mean 0.68 p50 0.67 p95 0.71 max 0.74 ms, unread 0 | arm none, renderer none, materials -
+         1704312028.184  1253  1277 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704312028.184  1253  1277 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704312028.184  1253  1277 I Unity   : 
+         1704312032.184  1253  1277 I Unity   : [showcase] gpu time — diag A6 at 2340x1080 over 240 frames — gpu mean 0.69 p50 0.68 p95 0.71 max 0.77 ms, unread 0 | arm none, renderer none, materials -
+         1704312032.184  1253  1277 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704312032.184  1253  1277 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704312032.184  1253  1277 I Unity   : 
+         1704312036.184  1253  1277 I Unity   : [showcase] gpu time — diag A6 at 2340x1080 over 240 frames — gpu mean 0.68 p50 0.68 p95 0.71 max 0.73 ms, unread 0 | arm none, renderer none, materials -
+         1704312036.184  1253  1277 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704312036.184  1253  1277 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704312036.184  1253  1277 I Unity   : 
+         1704312040.184  1253  1277 I Unity   : [showcase] gpu time — diag A6 at 2340x1080 over 240 frames — gpu mean 0.68 p50 0.68 p95 0.71 max 0.75 ms, unread 0 | arm none, renderer none, materials -
+         1704312040.184  1253  1277 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704312040.184  1253  1277 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704312040.184  1253  1277 I Unity   : 
+         1704312044.185  1253  1277 I Unity   : [showcase] gpu time — diag A6 at 2340x1080 over 240 frames — gpu mean 0.69 p50 0.69 p95 0.71 max 0.73 ms, unread 0 | arm none, renderer none, materials -
+         1704312044.185  1253  1277 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704312044.185  1253  1277 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704312044.185  1253  1277 I Unity   : 
+         1704312048.186  1253  1277 I Unity   : [showcase] gpu time — diag A6 at 2340x1080 over 239 frames — gpu mean 0.69 p50 0.69 p95 0.71 max 0.73 ms, unread 1 | arm none, renderer none, materials -
+         1704312048.186  1253  1277 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704312048.186  1253  1277 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704312048.186  1253  1277 I Unity   : 
+         1704312048.302  1253  1277 I Unity   : [probe] arm: canvas
+         1704312048.302  1253  1277 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704312048.302  1253  1277 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:SetArm(Int32)
+         1704312048.302  1253  1277 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704312048.302  1253  1277 I Unity   : 
+         1704312048.360  1253  1277 I Unity   : [showcase] drew diag A6: 7 element(s) through the canvas, 1 sprite(s), 0 isolated, 0 run(s) without text
+         1704312048.360  1253  1277 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704312048.360  1253  1277 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:ReportDrew()
+         1704312048.360  1253  1277 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704312048.360  1253  1277 I Unity   : 
+         1704312052.343  1253  1277 I Unity   : [showcase] gpu time — diag A6 at 2340x1080 over 239 frames — gpu mean 2.67 p50 2.55 p95 2.59 max 35.07 ms, unread 1 | arm canvas, renderer canvas, materials -
+         1704312052.343  1253  1277 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704312052.343  1253  1277 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704312052.343  1253  1277 I Unity   : 
+         1704312056.343  1253  1277 I Unity   : [showcase] gpu time — diag A6 at 2340x1080 over 240 frames — gpu mean 2.57 p50 2.57 p95 2.59 max 2.61 ms, unread 0 | arm canvas, renderer canvas, materials -
+         1704312056.343  1253  1277 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704312056.343  1253  1277 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704312056.343  1253  1277 I Unity   : 
+         1704312060.343  1253  1277 I Unity   : [showcase] gpu time — diag A6 at 2340x1080 over 240 frames — gpu mean 2.56 p50 2.56 p95 2.59 max 2.60 ms, unread 0 | arm canvas, renderer canvas, materials -
+         1704312060.343  1253  1277 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704312060.343  1253  1277 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704312060.343  1253  1277 I Unity   : 
+         1704312064.343  1253  1277 I Unity   : [showcase] gpu time — diag A6 at 2340x1080 over 240 frames — gpu mean 2.57 p50 2.56 p95 2.59 max 2.63 ms, unread 0 | arm canvas, renderer canvas, materials -
+         1704312064.343  1253  1277 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704312064.343  1253  1277 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704312064.343  1253  1277 I Unity   : 
+         1704312068.345  1253  1277 I Unity   : [showcase] gpu time — diag A6 at 2340x1080 over 240 frames — gpu mean 2.57 p50 2.57 p95 2.60 max 2.64 ms, unread 0 | arm canvas, renderer canvas, materials -
+         1704312068.345  1253  1277 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704312068.345  1253  1277 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704312068.345  1253  1277 I Unity   : 
+         1704312072.345  1253  1277 I Unity   : [showcase] gpu time — diag A6 at 2340x1080 over 240 frames — gpu mean 2.57 p50 2.57 p95 2.60 max 2.62 ms, unread 0 | arm canvas, renderer canvas, materials -
+         1704312072.345  1253  1277 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704312072.345  1253  1277 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704312072.345  1253  1277 I Unity   : 
+         1704312072.659  1253  1277 I Unity   : [probe] arm: wqa
+         1704312072.659  1253  1277 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704312072.659  1253  1277 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:SetArm(Int32)
+         1704312072.659  1253  1277 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704312072.659  1253  1277 I Unity   : 
+         1704312072.667  1253  1277 I Unity   : [showcase] drew diag A6: 6 instance(s), rung RawBuffer
+         1704312072.667  1253  1277 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704312072.667  1253  1277 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:ReportDrew()
+         1704312072.667  1253  1277 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704312072.667  1253  1277 I Unity   : 
+         1704312072.675  1253  1277 I Unity   : [probe] drawn diag A6 arm wqa: 1:ALL::SQUARE=1; 0 stroke(s), 0 rotated, edge width 1
+         1704312072.675  1253  1277 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704312072.675  1253  1277 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704312072.675  1253  1277 I Unity   : 
+         1704312076.664  1253  1277 I Unity   : [showcase] gpu time — diag A6 at 2340x1080 over 240 frames — gpu mean 2.52 p50 2.52 p95 2.56 max 2.57 ms, unread 0 | arm wqa, renderer painter, materials 1:ALL::SQUARE=1
+         1704312076.664  1253  1277 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704312076.664  1253  1277 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704312076.664  1253  1277 I Unity   : 
+         1704312080.663  1253  1277 I Unity   : [showcase] gpu time — diag A6 at 2340x1080 over 240 frames — gpu mean 2.53 p50 2.54 p95 2.56 max 2.57 ms, unread 0 | arm wqa, renderer painter, materials 1:ALL::SQUARE=1
+         1704312080.663  1253  1277 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704312080.663  1253  1277 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704312080.663  1253  1277 I Unity   : 
+         1704312084.663  1253  1277 I Unity   : [showcase] gpu time — diag A6 at 2340x1080 over 240 frames — gpu mean 2.53 p50 2.52 p95 2.56 max 2.58 ms, unread 0 | arm wqa, renderer painter, materials 1:ALL::SQUARE=1
+         1704312084.663  1253  1277 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704312084.663  1253  1277 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704312084.663  1253  1277 I Unity   : 
+         1704312088.664  1253  1277 I Unity   : [showcase] gpu time — diag A6 at 2340x1080 over 240 frames — gpu mean 2.53 p50 2.52 p95 2.56 max 2.60 ms, unread 0 | arm wqa, renderer painter, materials 1:ALL::SQUARE=1
+         1704312088.664  1253  1277 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704312088.664  1253  1277 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704312088.664  1253  1277 I Unity   : 
+         1704312092.665  1253  1277 I Unity   : [showcase] gpu time — diag A6 at 2340x1080 over 240 frames — gpu mean 2.53 p50 2.52 p95 2.56 max 2.59 ms, unread 0 | arm wqa, renderer painter, materials 1:ALL::SQUARE=1
+         1704312092.665  1253  1277 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704312092.665  1253  1277 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704312092.665  1253  1277 I Unity   : 
+         1704312096.665  1253  1277 I Unity   : [showcase] gpu time — diag A6 at 2340x1080 over 240 frames — gpu mean 2.53 p50 2.53 p95 2.56 max 2.57 ms, unread 0 | arm wqa, renderer painter, materials 1:ALL::SQUARE=1
+         1704312096.665  1253  1277 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704312096.665  1253  1277 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704312096.665  1253  1277 I Unity   : 
+         1704312096.763  1253  1277 I Unity   : [probe] arm: wq
+         1704312096.763  1253  1277 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704312096.763  1253  1277 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:SetArm(Int32)
+         1704312096.763  1253  1277 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704312096.763  1253  1277 I Unity   : 
+         1704312096.782  1253  1277 I Unity   : [showcase] drew diag A6: 6 instance(s), rung RawBuffer
+         1704312096.782  1253  1277 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704312096.782  1253  1277 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:ReportDrew()
+         1704312096.782  1253  1277 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704312096.782  1253  1277 I Unity   : 
+         1704312096.783  1253  1277 I Unity   : [probe] drawn diag A6 arm wq: 1:RAMP::SQUARE=1; 0 stroke(s), 0 rotated, edge width 1
+         1704312096.783  1253  1277 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704312096.783  1253  1277 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704312096.783  1253  1277 I Unity   : 
+         1704312100.766  1253  1277 I Unity   : [showcase] gpu time — diag A6 at 2340x1080 over 239 frames — gpu mean 2.53 p50 2.52 p95 2.56 max 2.60 ms, unread 1 | arm wq, renderer painter, materials 1:RAMP::SQUARE=1
+         1704312100.766  1253  1277 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704312100.766  1253  1277 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704312100.766  1253  1277 I Unity   : 
+         1704312104.766  1253  1277 I Unity   : [showcase] gpu time — diag A6 at 2340x1080 over 240 frames — gpu mean 2.51 p50 2.52 p95 2.56 max 2.57 ms, unread 0 | arm wq, renderer painter, materials 1:RAMP::SQUARE=1
+         1704312104.766  1253  1277 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704312104.766  1253  1277 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704312104.766  1253  1277 I Unity   : 
+         1704312108.766  1253  1277 I Unity   : [showcase] gpu time — diag A6 at 2340x1080 over 240 frames — gpu mean 2.48 p50 2.45 p95 2.56 max 2.57 ms, unread 0 | arm wq, renderer painter, materials 1:RAMP::SQUARE=1
+         1704312108.766  1253  1277 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704312108.766  1253  1277 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704312108.766  1253  1277 I Unity   : 
+         1704312112.767  1253  1277 I Unity   : [showcase] gpu time — diag A6 at 2340x1080 over 240 frames — gpu mean 2.53 p50 2.52 p95 2.56 max 2.58 ms, unread 0 | arm wq, renderer painter, materials 1:RAMP::SQUARE=1
+         1704312112.767  1253  1277 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704312112.767  1253  1277 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704312112.767  1253  1277 I Unity   : 
+         1704312116.768  1253  1277 I Unity   : [showcase] gpu time — diag A6 at 2340x1080 over 240 frames — gpu mean 2.53 p50 2.53 p95 2.56 max 2.59 ms, unread 0 | arm wq, renderer painter, materials 1:RAMP::SQUARE=1
+         1704312116.768  1253  1277 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704312116.768  1253  1277 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704312116.768  1253  1277 I Unity   : 
+         1704312120.768  1253  1277 I Unity   : [showcase] gpu time — diag A6 at 2340x1080 over 240 frames — gpu mean 2.53 p50 2.53 p95 2.56 max 2.61 ms, unread 0 | arm wq, renderer painter, materials 1:RAMP::SQUARE=1
+         1704312120.768  1253  1277 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704312120.768  1253  1277 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704312120.768  1253  1277 I Unity   : 
+         1704312120.833  1253  1277 I Unity   : [probe] arm: w
+         1704312120.833  1253  1277 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704312120.833  1253  1277 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:SetArm(Int32)
+         1704312120.833  1253  1277 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704312120.833  1253  1277 I Unity   : 
+         1704312120.850  1253  1277 I Unity   : [showcase] drew diag A6: 6 instance(s), rung RawBuffer
+         1704312120.850  1253  1277 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704312120.850  1253  1277 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:ReportDrew()
+         1704312120.850  1253  1277 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704312120.850  1253  1277 I Unity   : 
+         1704312120.850  1253  1277 I Unity   : [probe] drawn diag A6 arm w: 1:::SQUARE=1; 0 stroke(s), 0 rotated, edge width 1
+         1704312120.850  1253  1277 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704312120.850  1253  1277 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704312120.850  1253  1277 I Unity   : 
+         1704312124.836  1253  1277 I Unity   : [showcase] gpu time — diag A6 at 2340x1080 over 240 frames — gpu mean 2.52 p50 2.52 p95 2.55 max 2.60 ms, unread 0 | arm w, renderer painter, materials 1:::SQUARE=1
+         1704312124.836  1253  1277 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704312124.836  1253  1277 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704312124.836  1253  1277 I Unity   : 
+         1704312128.836  1253  1277 I Unity   : [showcase] gpu time — diag A6 at 2340x1080 over 240 frames — gpu mean 2.54 p50 2.54 p95 2.56 max 2.58 ms, unread 0 | arm w, renderer painter, materials 1:::SQUARE=1
+         1704312128.836  1253  1277 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704312128.836  1253  1277 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704312128.836  1253  1277 I Unity   : 
+         1704312132.836  1253  1277 I Unity   : [showcase] gpu time — diag A6 at 2340x1080 over 240 frames — gpu mean 2.53 p50 2.53 p95 2.56 max 2.57 ms, unread 0 | arm w, renderer painter, materials 1:::SQUARE=1
+         1704312132.836  1253  1277 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704312132.836  1253  1277 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704312132.836  1253  1277 I Unity   : 
+         1704312136.837  1253  1277 I Unity   : [showcase] gpu time — diag A6 at 2340x1080 over 240 frames — gpu mean 2.53 p50 2.53 p95 2.56 max 2.58 ms, unread 0 | arm w, renderer painter, materials 1:::SQUARE=1
+         1704312136.837  1253  1277 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704312136.837  1253  1277 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704312136.837  1253  1277 I Unity   : 
+         1704312140.837  1253  1277 I Unity   : [showcase] gpu time — diag A6 at 2340x1080 over 240 frames — gpu mean 2.53 p50 2.53 p95 2.56 max 2.57 ms, unread 0 | arm w, renderer painter, materials 1:::SQUARE=1
+         1704312140.837  1253  1277 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704312140.837  1253  1277 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704312140.837  1253  1277 I Unity   : 
+         1704312144.837  1253  1277 I Unity   : [showcase] gpu time — diag A6 at 2340x1080 over 240 frames — gpu mean 2.53 p50 2.53 p95 2.56 max 2.58 ms, unread 0 | arm w, renderer painter, materials 1:::SQUARE=1
+         1704312144.837  1253  1277 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704312144.837  1253  1277 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704312144.837  1253  1277 I Unity   : 
+         1704312144.952  1253  1277 I Unity   : [probe] arm: sg
+         1704312144.952  1253  1277 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704312144.952  1253  1277 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:SetArm(Int32)
+         1704312144.952  1253  1277 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704312144.952  1253  1277 I Unity   : 
+         1704312144.976  1253  1277 I Unity   : [showcase] drew diag A6: 6 instance(s), rung RawBuffer
+         1704312144.976  1253  1277 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704312144.976  1253  1277 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:ReportDrew()
+         1704312144.976  1253  1277 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704312144.976  1253  1277 I Unity   : 
+         1704312144.977  1253  1277 I Unity   : [probe] drawn diag A6 arm sg: 1:::SQUARE=1; 0 stroke(s), 0 rotated, edge width 1
+         1704312144.977  1253  1277 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704312144.977  1253  1277 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704312144.977  1253  1277 I Unity   : 
+         1704312148.937  1253  1277 I Unity   : [showcase] gpu time — diag A6 at 2340x1080 over 240 frames — gpu mean 2.53 p50 2.52 p95 2.56 max 2.63 ms, unread 0 | arm sg, renderer painter, materials 1:::SQUARE=1
+         1704312148.937  1253  1277 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704312148.937  1253  1277 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704312148.937  1253  1277 I Unity   : 
+         1704312152.937  1253  1277 I Unity   : [showcase] gpu time — diag A6 at 2340x1080 over 240 frames — gpu mean 2.53 p50 2.53 p95 2.56 max 2.61 ms, unread 0 | arm sg, renderer painter, materials 1:::SQUARE=1
+         1704312152.937  1253  1277 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704312152.937  1253  1277 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704312152.937  1253  1277 I Unity   : 
+         1704312156.938  1253  1277 I Unity   : [showcase] gpu time — diag A6 at 2340x1080 over 240 frames — gpu mean 2.54 p50 2.54 p95 2.57 max 2.60 ms, unread 0 | arm sg, renderer painter, materials 1:::SQUARE=1
+         1704312156.938  1253  1277 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704312156.938  1253  1277 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704312156.938  1253  1277 I Unity   : 
+         1704312160.938  1253  1277 I Unity   : [showcase] gpu time — diag A6 at 2340x1080 over 240 frames — gpu mean 2.53 p50 2.54 p95 2.56 max 2.60 ms, unread 0 | arm sg, renderer painter, materials 1:::SQUARE=1
+         1704312160.938  1253  1277 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704312160.938  1253  1277 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704312160.938  1253  1277 I Unity   : 
+         1704312164.938  1253  1277 I Unity   : [showcase] gpu time — diag A6 at 2340x1080 over 240 frames — gpu mean 2.53 p50 2.54 p95 2.56 max 2.58 ms, unread 0 | arm sg, renderer painter, materials 1:::SQUARE=1
+         1704312164.938  1253  1277 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704312164.938  1253  1277 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704312164.938  1253  1277 I Unity   : 
+         1704312168.938  1253  1277 I Unity   : [showcase] gpu time — diag A6 at 2340x1080 over 240 frames — gpu mean 2.54 p50 2.54 p95 2.56 max 2.58 ms, unread 0 | arm sg, renderer painter, materials 1:::SQUARE=1
+         1704312168.938  1253  1277 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704312168.938  1253  1277 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704312168.938  1253  1277 I Unity   : 
+         1704312169.020  1253  1277 I Unity   : [probe] arm: sq
+         1704312169.020  1253  1277 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704312169.020  1253  1277 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:SetArm(Int32)
+         1704312169.020  1253  1277 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704312169.020  1253  1277 I Unity   : 
+         1704312169.037  1253  1277 I Unity   : [showcase] drew diag A6: 6 instance(s), rung RawBuffer
+         1704312169.037  1253  1277 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704312169.037  1253  1277 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:ReportDrew()
+         1704312169.037  1253  1277 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704312169.037  1253  1277 I Unity   : 
+         1704312169.038  1253  1277 I Unity   : [probe] drawn diag A6 arm sq: 1:::SQUARE=1; 0 stroke(s), 0 rotated, edge width 1
+         1704312169.038  1253  1277 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704312169.038  1253  1277 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704312169.038  1253  1277 I Unity   : 
+         1704312173.006  1253  1277 I Unity   : [showcase] gpu time — diag A6 at 2340x1080 over 240 frames — gpu mean 2.53 p50 2.52 p95 2.56 max 2.58 ms, unread 0 | arm sq, renderer painter, materials 1:::SQUARE=1
+         1704312173.006  1253  1277 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704312173.006  1253  1277 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704312173.006  1253  1277 I Unity   : 
+         1704312177.006  1253  1277 I Unity   : [showcase] gpu time — diag A6 at 2340x1080 over 240 frames — gpu mean 2.54 p50 2.54 p95 2.56 max 2.57 ms, unread 0 | arm sq, renderer painter, materials 1:::SQUARE=1
+         1704312177.006  1253  1277 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704312177.006  1253  1277 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704312177.006  1253  1277 I Unity   : 
+         1704312181.006  1253  1277 I Unity   : [showcase] gpu time — diag A6 at 2340x1080 over 240 frames — gpu mean 2.53 p50 2.53 p95 2.56 max 2.58 ms, unread 0 | arm sq, renderer painter, materials 1:::SQUARE=1
+         1704312181.006  1253  1277 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704312181.006  1253  1277 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704312181.006  1253  1277 I Unity   : 
+         1704312185.007  1253  1277 I Unity   : [showcase] gpu time — diag A6 at 2340x1080 over 240 frames — gpu mean 2.53 p50 2.53 p95 2.56 max 2.60 ms, unread 0 | arm sq, renderer painter, materials 1:::SQUARE=1
+         1704312185.007  1253  1277 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704312185.007  1253  1277 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704312185.007  1253  1277 I Unity   : 
+         1704312189.007  1253  1277 I Unity   : [showcase] gpu time — diag A6 at 2340x1080 over 240 frames — gpu mean 2.52 p50 2.52 p95 2.56 max 2.59 ms, unread 0 | arm sq, renderer painter, materials 1:::SQUARE=1
+         1704312189.007  1253  1277 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704312189.007  1253  1277 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704312189.007  1253  1277 I Unity   : 
+         1704312193.006  1253  1277 I Unity   : [showcase] gpu time — diag A6 at 2340x1080 over 240 frames — gpu mean 2.53 p50 2.53 p95 2.56 max 2.57 ms, unread 0 | arm sq, renderer painter, materials 1:::SQUARE=1
+         1704312193.006  1253  1277 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704312193.006  1253  1277 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704312193.006  1253  1277 I Unity   : 
+         1704312193.258  1253  1277 I Unity   : [probe] arm: k
+         1704312193.258  1253  1277 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704312193.258  1253  1277 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:SetArm(Int32)
+         1704312193.258  1253  1277 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704312193.258  1253  1277 I Unity   : 
+         1704312193.273  1253  1277 I Unity   : [showcase] drew diag A6: 6 instance(s), rung RawBuffer
+         1704312193.273  1253  1277 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704312193.273  1253  1277 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:ReportDrew()
+         1704312193.273  1253  1277 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704312193.273  1253  1277 I Unity   : 
+         1704312193.274  1253  1277 I Unity   : [probe] drawn diag A6 arm k: 1:CONST::SOLID=1; 0 stroke(s), 0 rotated, edge width 1
+         1704312193.274  1253  1277 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704312193.274  1253  1277 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704312193.274  1253  1277 I Unity   : 
+         1704312197.257  1253  1277 I Unity   : [showcase] gpu time — diag A6 at 2340x1080 over 240 frames — gpu mean 2.52 p50 2.52 p95 2.56 max 2.61 ms, unread 0 | arm k, renderer painter, materials 1:CONST::SOLID=1
+         1704312197.257  1253  1277 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704312197.257  1253  1277 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704312197.257  1253  1277 I Unity   : 
+         1704312201.257  1253  1277 I Unity   : [showcase] gpu time — diag A6 at 2340x1080 over 240 frames — gpu mean 2.53 p50 2.52 p95 2.56 max 2.59 ms, unread 0 | arm k, renderer painter, materials 1:CONST::SOLID=1
+         1704312201.257  1253  1277 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704312201.257  1253  1277 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704312201.257  1253  1277 I Unity   : 
+         1704312205.257  1253  1277 I Unity   : [showcase] gpu time — diag A6 at 2340x1080 over 240 frames — gpu mean 2.53 p50 2.53 p95 2.56 max 2.59 ms, unread 0 | arm k, renderer painter, materials 1:CONST::SOLID=1
+         1704312205.257  1253  1277 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704312205.257  1253  1277 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704312205.257  1253  1277 I Unity   : 
+         1704312209.261  1253  1277 I Unity   : [showcase] gpu time — diag A6 at 2340x1080 over 240 frames — gpu mean 2.53 p50 2.52 p95 2.56 max 2.60 ms, unread 0 | arm k, renderer painter, materials 1:CONST::SOLID=1
+         1704312209.261  1253  1277 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704312209.261  1253  1277 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704312209.261  1253  1277 I Unity   : 
+         1704312213.258  1253  1277 I Unity   : [showcase] gpu time — diag A6 at 2340x1080 over 240 frames — gpu mean 2.53 p50 2.52 p95 2.56 max 2.58 ms, unread 0 | arm k, renderer painter, materials 1:CONST::SOLID=1
+         1704312213.258  1253  1277 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704312213.258  1253  1277 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704312213.258  1253  1277 I Unity   : 
+         1704312217.258  1253  1277 I Unity   : [showcase] gpu time — diag A6 at 2340x1080 over 240 frames — gpu mean 2.53 p50 2.54 p95 2.56 max 2.57 ms, unread 0 | arm k, renderer painter, materials 1:CONST::SOLID=1
+         1704312217.258  1253  1277 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704312217.258  1253  1277 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704312217.258  1253  1277 I Unity   : 
+         1704312217.523  1253  1277 I Unity   : [probe] arm: port
+         1704312217.523  1253  1277 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704312217.523  1253  1277 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:SetArm(Int32)
+         1704312217.523  1253  1277 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704312217.523  1253  1277 I Unity   : 
+         1704312217.541  1253  1277 I Unity   : [showcase] drew diag A6: 6 instance(s), rung RawBuffer
+         1704312217.541  1253  1277 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704312217.541  1253  1277 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:ReportDrew()
+         1704312217.541  1253  1277 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704312217.541  1253  1277 I Unity   : 
+         1704312217.542  1253  1277 I Unity   : [probe] drawn diag A6 arm port: 1:PORT::SOLID=1; 0 stroke(s), 0 rotated, edge width 1
+         1704312217.542  1253  1277 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704312217.542  1253  1277 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704312217.542  1253  1277 I Unity   : 
+         1704312221.535  1253  1277 I Unity   : [showcase] gpu time — diag A6 at 2340x1080 over 240 frames — gpu mean 2.56 p50 2.55 p95 2.60 max 2.62 ms, unread 0 | arm port, renderer painter, materials 1:PORT::SOLID=1
+         1704312221.535  1253  1277 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704312221.535  1253  1277 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704312221.535  1253  1277 I Unity   : 
+         1704312225.535  1253  1277 I Unity   : [showcase] gpu time — diag A6 at 2340x1080 over 237 frames — gpu mean 2.58 p50 2.58 p95 2.61 max 2.62 ms, unread 3 | arm port, renderer painter, materials 1:PORT::SOLID=1
+         1704312225.535  1253  1277 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704312225.535  1253  1277 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704312225.535  1253  1277 I Unity   : 
+         1704312229.535  1253  1277 I Unity   : [showcase] gpu time — diag A6 at 2340x1080 over 238 frames — gpu mean 2.58 p50 2.58 p95 2.61 max 2.62 ms, unread 2 | arm port, renderer painter, materials 1:PORT::SOLID=1
+         1704312229.535  1253  1277 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704312229.535  1253  1277 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704312229.535  1253  1277 I Unity   : 
+         1704312233.536  1253  1277 I Unity   : [showcase] gpu time — diag A6 at 2340x1080 over 238 frames — gpu mean 2.58 p50 2.58 p95 2.61 max 2.62 ms, unread 2 | arm port, renderer painter, materials 1:PORT::SOLID=1
+         1704312233.536  1253  1277 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704312233.536  1253  1277 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704312233.536  1253  1277 I Unity   : 
+         1704312237.537  1253  1277 I Unity   : [showcase] gpu time — diag A6 at 2340x1080 over 239 frames — gpu mean 2.58 p50 2.57 p95 2.61 max 2.63 ms, unread 1 | arm port, renderer painter, materials 1:PORT::SOLID=1
+         1704312237.537  1253  1277 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704312237.537  1253  1277 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704312237.537  1253  1277 I Unity   : 
+         1704312241.538  1253  1277 I Unity   : [showcase] gpu time — diag A6 at 2340x1080 over 237 frames — gpu mean 2.58 p50 2.57 p95 2.61 max 2.64 ms, unread 3 | arm port, renderer painter, materials 1:PORT::SOLID=1
+         1704312241.538  1253  1277 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704312241.538  1253  1277 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704312241.538  1253  1277 I Unity   : 
+         1704312241.768  1253  1277 I Unity   : [probe] arm: all
+         1704312241.768  1253  1277 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704312241.768  1253  1277 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:SetArm(Int32)
+         1704312241.768  1253  1277 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704312241.768  1253  1277 I Unity   : 
+         1704312241.774  1253  1277 I Unity   : [showcase] drew diag A6: 6 instance(s), rung RawBuffer
+         1704312241.774  1253  1277 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704312241.774  1253  1277 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:ReportDrew()
+         1704312241.774  1253  1277 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704312241.774  1253  1277 I Unity   : 
+         1704312241.774  1253  1277 I Unity   : [probe] drawn diag A6 arm all: 1:ALL::SOLID=1; 0 stroke(s), 0 rotated, edge width 1
+         1704312241.774  1253  1277 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704312241.774  1253  1277 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704312241.774  1253  1277 I Unity   : 
+         1704312245.760  1253  1277 I Unity   : [showcase] gpu time — diag A6 at 2340x1080 over 239 frames — gpu mean 2.57 p50 2.56 p95 2.60 max 2.64 ms, unread 1 | arm all, renderer painter, materials 1:ALL::SOLID=1
+         1704312245.760  1253  1277 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704312245.760  1253  1277 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704312245.760  1253  1277 I Unity   : 
+         1704312249.760  1253  1277 I Unity   : [showcase] gpu time — diag A6 at 2340x1080 over 240 frames — gpu mean 2.57 p50 2.56 p95 2.60 max 2.63 ms, unread 0 | arm all, renderer painter, materials 1:ALL::SOLID=1
+         1704312249.760  1253  1277 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704312249.760  1253  1277 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704312249.760  1253  1277 I Unity   : 
+         1704312253.761  1253  1277 I Unity   : [showcase] gpu time — diag A6 at 2340x1080 over 240 frames — gpu mean 2.57 p50 2.57 p95 2.60 max 2.63 ms, unread 0 | arm all, renderer painter, materials 1:ALL::SOLID=1
+         1704312253.761  1253  1277 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704312253.761  1253  1277 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704312253.761  1253  1277 I Unity   : 
+         1704312257.761  1253  1277 I Unity   : [showcase] gpu time — diag A6 at 2340x1080 over 240 frames — gpu mean 2.57 p50 2.58 p95 2.61 max 2.62 ms, unread 0 | arm all, renderer painter, materials 1:ALL::SOLID=1
+         1704312257.761  1253  1277 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704312257.761  1253  1277 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704312257.761  1253  1277 I Unity   : 
+         1704312261.761  1253  1277 I Unity   : [showcase] gpu time — diag A6 at 2340x1080 over 240 frames — gpu mean 2.57 p50 2.58 p95 2.60 max 2.62 ms, unread 0 | arm all, renderer painter, materials 1:ALL::SOLID=1
+         1704312261.761  1253  1277 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704312261.761  1253  1277 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704312261.761  1253  1277 I Unity   : 
+         1704312265.761  1253  1277 I Unity   : [showcase] gpu time — diag A6 at 2340x1080 over 240 frames — gpu mean 2.52 p50 2.49 p95 2.60 max 2.64 ms, unread 0 | arm all, renderer painter, materials 1:ALL::SOLID=1
+         1704312265.761  1253  1277 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704312265.761  1253  1277 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704312265.761  1253  1277 I Unity   : 
+         1704312265.976  1253  1277 I Unity   : [probe] arm: textk
+         1704312265.976  1253  1277 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704312265.976  1253  1277 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:SetArm(Int32)
+         1704312265.976  1253  1277 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704312265.976  1253  1277 I Unity   : 
+         1704312265.993  1253  1277 I Unity   : [showcase] drew diag A6: 6 instance(s), rung RawBuffer
+         1704312265.993  1253  1277 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704312265.993  1253  1277 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:ReportDrew()
+         1704312265.993  1253  1277 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704312265.993  1253  1277 I Unity   : 
+         1704312266.001  1253  1277 I Unity   : [probe] drawn diag A6 arm textk: 1:::SOLID=1; 0 stroke(s), 0 rotated, edge width 1
+         1704312266.001  1253  1277 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704312266.001  1253  1277 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704312266.001  1253  1277 I Unity   : 
+         1704312269.971  1253  1277 I Unity   : [showcase] gpu time — diag A6 at 2340x1080 over 238 frames — gpu mean 2.97 p50 2.99 p95 3.04 max 3.06 ms, unread 2 | arm textk, renderer painter, materials 1:::SOLID=1
+         1704312269.971  1253  1277 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704312269.971  1253  1277 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704312269.971  1253  1277 I Unity   : 
+         1704312273.971  1253  1277 I Unity   : [showcase] gpu time — diag A6 at 2340x1080 over 232 frames — gpu mean 3.01 p50 3.01 p95 3.04 max 3.11 ms, unread 8 | arm textk, renderer painter, materials 1:::SOLID=1
+         1704312273.971  1253  1277 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704312273.971  1253  1277 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704312273.971  1253  1277 I Unity   : 
+         1704312277.972  1253  1277 I Unity   : [showcase] gpu time — diag A6 at 2340x1080 over 239 frames — gpu mean 3.01 p50 3.01 p95 3.03 max 3.05 ms, unread 1 | arm textk, renderer painter, materials 1:::SOLID=1
+         1704312277.972  1253  1277 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704312277.972  1253  1277 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704312277.972  1253  1277 I Unity   : 
+         1704312281.972  1253  1277 I Unity   : [showcase] gpu time — diag A6 at 2340x1080 over 239 frames — gpu mean 3.00 p50 3.01 p95 3.03 max 3.05 ms, unread 1 | arm textk, renderer painter, materials 1:::SOLID=1
+         1704312281.972  1253  1277 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704312281.972  1253  1277 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704312281.972  1253  1277 I Unity   : 
+         1704312285.972  1253  1277 I Unity   : [showcase] gpu time — diag A6 at 2340x1080 over 239 frames — gpu mean 3.01 p50 3.01 p95 3.03 max 3.04 ms, unread 1 | arm textk, renderer painter, materials 1:::SOLID=1
+         1704312285.972  1253  1277 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704312285.972  1253  1277 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704312285.972  1253  1277 I Unity   : 
+         1704312289.972  1253  1277 I Unity   : [showcase] gpu time — diag A6 at 2340x1080 over 239 frames — gpu mean 3.01 p50 3.01 p95 3.03 max 3.04 ms, unread 1 | arm textk, renderer painter, materials 1:::SOLID=1
+         1704312289.972  1253  1277 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704312289.972  1253  1277 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704312289.972  1253  1277 I Unity   : 
+         1704312290.055  1253  1277 I Unity   : [probe] arm: layout
+         1704312290.055  1253  1277 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704312290.055  1253  1277 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:SetArm(Int32)
+         1704312290.055  1253  1277 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704312290.055  1253  1277 I Unity   : 
+         1704312290.061  1253  1277 I Unity   : [showcase] drew diag A6: 6 instance(s), rung RawBuffer
+         1704312290.061  1253  1277 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704312290.061  1253  1277 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:ReportDrew()
+         1704312290.061  1253  1277 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704312290.061  1253  1277 I Unity   : 
+         1704312290.061  1253  1277 I Unity   : [probe] drawn diag A6 arm layout: 1:LAYOUT::SOLID=1; 0 stroke(s), 0 rotated, edge width 1
+         1704312290.061  1253  1277 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704312290.061  1253  1277 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704312290.061  1253  1277 I Unity   : 
+         1704312294.056  1253  1277 I Unity   : [showcase] gpu time — diag A6 at 2340x1080 over 237 frames — gpu mean 2.99 p50 2.99 p95 3.03 max 3.09 ms, unread 3 | arm layout, renderer painter, materials 1:LAYOUT::SOLID=1
+         1704312294.056  1253  1277 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704312294.056  1253  1277 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704312294.056  1253  1277 I Unity   : 
+         1704312298.057  1253  1277 I Unity   : [showcase] gpu time — diag A6 at 2340x1080 over 238 frames — gpu mean 3.01 p50 3.00 p95 3.04 max 3.09 ms, unread 2 | arm layout, renderer painter, materials 1:LAYOUT::SOLID=1
+         1704312298.057  1253  1277 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704312298.057  1253  1277 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704312298.057  1253  1277 I Unity   : 
+         1704312302.058  1253  1277 I Unity   : [showcase] gpu time — diag A6 at 2340x1080 over 238 frames — gpu mean 3.01 p50 3.00 p95 3.04 max 3.06 ms, unread 2 | arm layout, renderer painter, materials 1:LAYOUT::SOLID=1
+         1704312302.058  1253  1277 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704312302.058  1253  1277 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704312302.058  1253  1277 I Unity   : 
+         1704312306.059  1253  1277 I Unity   : [showcase] gpu time — diag A6 at 2340x1080 over 239 frames — gpu mean 3.01 p50 3.01 p95 3.03 max 3.07 ms, unread 1 | arm layout, renderer painter, materials 1:LAYOUT::SOLID=1
+         1704312306.059  1253  1277 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704312306.059  1253  1277 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704312306.059  1253  1277 I Unity   : 
+         1704312310.059  1253  1277 I Unity   : [showcase] gpu time — diag A6 at 2340x1080 over 238 frames — gpu mean 3.01 p50 3.01 p95 3.03 max 3.04 ms, unread 2 | arm layout, renderer painter, materials 1:LAYOUT::SOLID=1
+         1704312310.059  1253  1277 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704312310.059  1253  1277 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704312310.059  1253  1277 I Unity   : 
+         1704312314.060  1253  1277 I Unity   : [showcase] gpu time — diag A6 at 2340x1080 over 240 frames — gpu mean 3.01 p50 3.01 p95 3.03 max 3.07 ms, unread 0 | arm layout, renderer painter, materials 1:LAYOUT::SOLID=1
+         1704312314.060  1253  1277 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704312314.060  1253  1277 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704312314.060  1253  1277 I Unity   : 
+         1704312314.124  1253  1277 I Unity   : [probe] arm: radsel
+         1704312314.124  1253  1277 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704312314.124  1253  1277 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:SetArm(Int32)
+         1704312314.124  1253  1277 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704312314.124  1253  1277 I Unity   : 
+         1704312314.130  1253  1277 I Unity   : [showcase] drew diag A6: 6 instance(s), rung RawBuffer
+         1704312314.130  1253  1277 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704312314.130  1253  1277 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:ReportDrew()
+         1704312314.130  1253  1277 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704312314.130  1253  1277 I Unity   : 
+         1704312314.130  1253  1277 I Unity   : [probe] drawn diag A6 arm radsel: 1:RADSEL::SOLID=1; 0 stroke(s), 0 rotated, edge width 1
+         1704312314.130  1253  1277 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704312314.130  1253  1277 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704312314.130  1253  1277 I Unity   : 
+         1704312318.117  1253  1277 I Unity   : [showcase] gpu time — diag A6 at 2340x1080 over 238 frames — gpu mean 2.99 p50 2.98 p95 3.02 max 3.08 ms, unread 2 | arm radsel, renderer painter, materials 1:RADSEL::SOLID=1
+         1704312318.117  1253  1277 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704312318.117  1253  1277 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704312318.117  1253  1277 I Unity   : 
+         1704312322.117  1253  1277 I Unity   : [showcase] gpu time — diag A6 at 2340x1080 over 240 frames — gpu mean 3.00 p50 2.99 p95 3.03 max 3.04 ms, unread 0 | arm radsel, renderer painter, materials 1:RADSEL::SOLID=1
+         1704312322.117  1253  1277 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704312322.117  1253  1277 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704312322.117  1253  1277 I Unity   : 
+         1704312326.118  1253  1277 I Unity   : [showcase] gpu time — diag A6 at 2340x1080 over 240 frames — gpu mean 3.00 p50 3.00 p95 3.03 max 3.04 ms, unread 0 | arm radsel, renderer painter, materials 1:RADSEL::SOLID=1
+         1704312326.118  1253  1277 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704312326.118  1253  1277 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704312326.118  1253  1277 I Unity   : 
+         1704312330.119  1253  1277 I Unity   : [showcase] gpu time — diag A6 at 2340x1080 over 240 frames — gpu mean 3.00 p50 3.00 p95 3.02 max 3.04 ms, unread 0 | arm radsel, renderer painter, materials 1:RADSEL::SOLID=1
+         1704312330.119  1253  1277 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704312330.119  1253  1277 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704312330.119  1253  1277 I Unity   : 
+         1704312334.120  1253  1277 I Unity   : [showcase] gpu time — diag A6 at 2340x1080 over 240 frames — gpu mean 3.00 p50 3.00 p95 3.03 max 3.05 ms, unread 0 | arm radsel, renderer painter, materials 1:RADSEL::SOLID=1
+         1704312334.120  1253  1277 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704312334.120  1253  1277 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704312334.120  1253  1277 I Unity   : 
+         1704312338.121  1253  1277 I Unity   : [showcase] gpu time — diag A6 at 2340x1080 over 240 frames — gpu mean 3.00 p50 3.00 p95 3.02 max 3.06 ms, unread 0 | arm radsel, renderer painter, materials 1:RADSEL::SOLID=1
+         1704312338.121  1253  1277 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704312338.121  1253  1277 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704312338.121  1253  1277 I Unity   : 
+         1704312338.302  1253  1277 I Unity   : [probe] arm: ramp
+         1704312338.302  1253  1277 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704312338.302  1253  1277 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:SetArm(Int32)
+         1704312338.302  1253  1277 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704312338.302  1253  1277 I Unity   : 
+         1704312338.320  1253  1277 I Unity   : [showcase] drew diag A6: 6 instance(s), rung RawBuffer
+         1704312338.320  1253  1277 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704312338.320  1253  1277 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:ReportDrew()
+         1704312338.320  1253  1277 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704312338.320  1253  1277 I Unity   : 
+         1704312338.320  1253  1277 I Unity   : [probe] drawn diag A6 arm ramp: 1:RAMP::SOLID=1; 0 stroke(s), 0 rotated, edge width 1
+         1704312338.320  1253  1277 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704312338.320  1253  1277 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704312338.320  1253  1277 I Unity   : 
+         1704312342.314  1253  1277 I Unity   : [showcase] gpu time — diag A6 at 2340x1080 over 240 frames — gpu mean 2.58 p50 2.57 p95 2.61 max 3.12 ms, unread 0 | arm ramp, renderer painter, materials 1:RAMP::SOLID=1
+         1704312342.314  1253  1277 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704312342.314  1253  1277 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704312342.314  1253  1277 I Unity   : 
+         1704312346.315  1253  1277 I Unity   : [showcase] gpu time — diag A6 at 2340x1080 over 240 frames — gpu mean 2.58 p50 2.57 p95 2.62 max 2.64 ms, unread 0 | arm ramp, renderer painter, materials 1:RAMP::SOLID=1
+         1704312346.315  1253  1277 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704312346.315  1253  1277 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704312346.315  1253  1277 I Unity   : 
+         1704312350.315  1253  1277 I Unity   : [showcase] gpu time — diag A6 at 2340x1080 over 240 frames — gpu mean 2.58 p50 2.59 p95 2.61 max 2.65 ms, unread 0 | arm ramp, renderer painter, materials 1:RAMP::SOLID=1
+         1704312350.315  1253  1277 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704312350.315  1253  1277 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704312350.315  1253  1277 I Unity   : 
+         1704312354.316  1253  1277 I Unity   : [showcase] gpu time — diag A6 at 2340x1080 over 238 frames — gpu mean 2.58 p50 2.58 p95 2.61 max 2.63 ms, unread 2 | arm ramp, renderer painter, materials 1:RAMP::SOLID=1
+         1704312354.316  1253  1277 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704312354.316  1253  1277 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704312354.316  1253  1277 I Unity   : 
+         1704312358.317  1253  1277 I Unity   : [showcase] gpu time — diag A6 at 2340x1080 over 239 frames — gpu mean 2.58 p50 2.58 p95 2.61 max 2.64 ms, unread 1 | arm ramp, renderer painter, materials 1:RAMP::SOLID=1
+         1704312358.317  1253  1277 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704312358.317  1253  1277 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704312358.317  1253  1277 I Unity   : 
+         1704312362.318  1253  1277 I Unity   : [showcase] gpu time — diag A6 at 2340x1080 over 238 frames — gpu mean 2.58 p50 2.58 p95 2.61 max 2.62 ms, unread 2 | arm ramp, renderer painter, materials 1:RAMP::SOLID=1
+         1704312362.318  1253  1277 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704312362.318  1253  1277 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704312362.318  1253  1277 I Unity   : 
+         1704312362.666  1253  1277 I Unity   : [probe] arm: p
+         1704312362.666  1253  1277 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704312362.666  1253  1277 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:SetArm(Int32)
+         1704312362.666  1253  1277 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704312362.666  1253  1277 I Unity   : 
+         1704312362.672  1253  1277 I Unity   : [showcase] drew diag A6: 6 instance(s), rung RawBuffer
+         1704312362.672  1253  1277 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704312362.672  1253  1277 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:ReportDrew()
+         1704312362.672  1253  1277 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704312362.672  1253  1277 I Unity   : 
+         1704312362.672  1253  1277 I Unity   : [probe] drawn diag A6 arm p: 1:::SOLID=1; 0 stroke(s), 0 rotated, edge width 1
+         1704312362.672  1253  1277 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704312362.672  1253  1277 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704312362.672  1253  1277 I Unity   : 
+         1704312366.652  1253  1277 I Unity   : [showcase] gpu time — diag A6 at 2340x1080 over 240 frames — gpu mean 2.99 p50 2.99 p95 3.03 max 3.05 ms, unread 0 | arm p, renderer painter, materials 1:::SOLID=1
+         1704312366.652  1253  1277 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704312366.652  1253  1277 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704312366.652  1253  1277 I Unity   : 
+         1704312370.652  1253  1277 I Unity   : [showcase] gpu time — diag A6 at 2340x1080 over 240 frames — gpu mean 3.01 p50 3.01 p95 3.03 max 3.06 ms, unread 0 | arm p, renderer painter, materials 1:::SOLID=1
+         1704312370.652  1253  1277 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704312370.652  1253  1277 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704312370.652  1253  1277 I Unity   : 
+         1704312374.653  1253  1277 I Unity   : [showcase] gpu time — diag A6 at 2340x1080 over 239 frames — gpu mean 3.01 p50 3.00 p95 3.03 max 3.05 ms, unread 1 | arm p, renderer painter, materials 1:::SOLID=1
+         1704312374.653  1253  1277 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704312374.653  1253  1277 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704312374.653  1253  1277 I Unity   : 
+         1704312378.655  1253  1277 I Unity   : [showcase] gpu time — diag A6 at 2340x1080 over 240 frames — gpu mean 3.00 p50 3.00 p95 3.03 max 3.05 ms, unread 0 | arm p, renderer painter, materials 1:::SOLID=1
+         1704312378.655  1253  1277 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704312378.655  1253  1277 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704312378.655  1253  1277 I Unity   : 
+         1704312382.655  1253  1277 I Unity   : [showcase] gpu time — diag A6 at 2340x1080 over 240 frames — gpu mean 3.00 p50 3.00 p95 3.04 max 3.08 ms, unread 0 | arm p, renderer painter, materials 1:::SOLID=1
+         1704312382.655  1253  1277 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704312382.655  1253  1277 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704312382.655  1253  1277 I Unity   : 
+         1704312386.655  1253  1277 I Unity   : [showcase] gpu time — diag A6 at 2340x1080 over 240 frames — gpu mean 3.00 p50 3.00 p95 3.03 max 3.05 ms, unread 0 | arm p, renderer painter, materials 1:::SOLID=1
+         1704312386.655  1253  1277 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704312386.655  1253  1277 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704312386.655  1253  1277 I Unity   : 

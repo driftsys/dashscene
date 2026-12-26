@@ -249,6 +249,12 @@ float stroke_coverage(float d_1, float width_2, float align_1, float aa)
     return clamp((_e7 - _e10), 0.0, 1.0);
 }
 
+float stroke_hole_inset(float band_lo, float4 radii_2, float margin)
+{
+    float largest = max(max(radii_2.x, radii_2.y), max(radii_2.z, radii_2.w));
+    return ((max(-(band_lo), 0.0) + max(largest, 0.0)) + margin);
+}
+
 float erf_approx(float x_in)
 {
     float x = (clamp(x_in, -4.0, 4.0) * 1.1283792);
@@ -269,11 +275,11 @@ float half_extent_at(float y, float2 half_size_3, float radius)
     return ((half_size_3.x - radius) + sqrt(max(((radius * radius) - (over * over)), 0.0)));
 }
 
-float blur_row(float y_1, float px, float2 half_size_4, float4 radii_2, float inv)
+float blur_row(float y_1, float px, float2 half_size_4, float4 radii_3, float inv)
 {
     bool top_2 = (y_1 < 0.0);
-    float left_r = (top_2 ? radii_2.x : radii_2.w);
-    float right_r = (top_2 ? radii_2.y : radii_2.z);
+    float left_r = (top_2 ? radii_3.x : radii_3.w);
+    float right_r = (top_2 ? radii_3.y : radii_3.z);
     const float _e13 = half_extent_at(y_1, half_size_4, left_r);
     float left_2 = -(_e13);
     const float _e15 = half_extent_at(y_1, half_size_4, right_r);

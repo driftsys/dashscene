@@ -1,0 +1,154 @@
+launch                    entry          layer >17 / all      %  >=18, %  display >17 / all      %  missed  layer frames  composed gpu comp.  frame ms render ms
+r1-canvas-docs            G1                 1/1441        0.07     0.07        2/1505        0.13       2          1441      1507      1507     10.51      4.00
+r1-canvas-docs            A6                 1/1445        0.07     0.07        2/1510        0.13       2          1445      1512      1512     10.41      3.96
+r1-canvas-pulse           surfaces           6/1175        0.51     0.51       20/1487        1.34      19          1175      1489      1489     10.61      4.01
+r1-canvas-pulse           typography         4/1347        0.30     0.30        5/1502        0.33       4          1347      1504      1504     10.49      3.96
+r1-canvas-pulse           layout             5/1180        0.42     0.42        6/1504        0.40       6          1180      1506      1506     10.45      3.97
+r1-canvas-rest            surfaces           5/1175        0.43     0.43        6/1499        0.40       6          1175      1501      1501     10.69      4.03
+r1-canvas-rest            typography         5/1243        0.40     0.40        8/1500        0.53       7          1243      1502      1502     10.37      3.94
+r1-canvas-rest            layout             6/1151        0.52     0.52        7/1502        0.47       7          1151      1504      1504     10.48      3.98
+r1-every                  surfaces           4/1242        0.32     0.32        8/1498        0.53       8          1242      1500      1500     10.72      4.02
+r1-every                  typography         5/1239        0.40     0.40        7/1497        0.47       6          1239      1499      1499     10.51      3.96
+r1-every                  layout             3/1311        0.23     0.23        4/1505        0.27       5          1311      1507      1507     10.54      3.96
+r1-every                  rows33             5/1180        0.42     0.42        9/1501        0.60       9          1180      1503      1503     10.56      3.98
+r1-every                  K400               7/1176        0.60     0.51        8/1500        0.53       6          1176      1502      1502     10.50      3.96
+r1-none-rest              surfaces           2/1440        0.14     0.07        2/1506        0.13       1          1440      1508      1508     10.39      3.99
+r1-none-rest              typography         2/1379        0.15     0.15        2/1509        0.13       2          1379      1511      1511     10.31      3.97
+r1-none-rest              layout             0/1511        0.00     0.00        0/1511        0.00       0          1511      1513      1513     10.29      3.96
+r1-painter-docs           G1                 2/1374        0.15     0.15        2/1505        0.13       2          1374      1507      1507     10.61      4.00
+r1-painter-docs           A6                 9/1047        0.86     0.76       10/1501        0.67       8          1047      1503      1503     10.46      3.97
+r1-painter-pulse          surfaces           3/1309        0.23     0.23        4/1503        0.27       4          1309      1505      1505     10.53      4.01
+r1-painter-pulse          typography         5/1278        0.39     0.39        5/1503        0.33       4          1278      1505      1505     10.28      3.95
+r1-painter-pulse          layout             4/1266        0.32     0.32        4/1504        0.27       4          1266      1506      1506     10.24      3.96
+r1-painter-rest           surfaces           4/1308        0.31     0.23        6/1502        0.40       4          1308      1504      1504     10.56      4.00
+r1-painter-rest           typography         3/1375        0.22     0.22        3/1505        0.20       2          1375      1507      1507     10.28      3.96
+r1-painter-rest           layout             1/1442        0.07     0.07        1/1507        0.07       1          1442      1509      1509     10.37      3.96
+r1-rows-general           rows33             7/1044        0.67     0.67       14/1492        0.94      14          1044      1494      1494     10.83      4.04
+r1-rows-product           rows33             3/1310        0.23     0.23        3/1505        0.20       3          1310      1507      1507     10.66      4.02
+r1-strokes-full           thin               4/1311        0.31     0.23        5/1505        0.33       4          1311      1507      1507     10.74      4.02
+r1-strokes-full           thick              5/1179        0.42     0.42       10/1499        0.67      10          1179      1501      1501     10.57      3.98
+r1-strokes-hollow         thin               4/1242        0.32     0.32        8/1499        0.53       7          1242      1501      1501     10.75      4.02
+r1-strokes-hollow         thick              3/1313        0.23     0.23        3/1508        0.20       3          1313      1510      1510     10.55      3.99
+r2-canvas-docs            A6                 4/1243        0.32     0.32        9/1498        0.60       9          1243      1500      1500     10.73      4.00
+r2-canvas-docs            G1                 7/1113        0.63     0.63       12/1499        0.80      10          1113      1501      1501     10.69      3.96
+r2-canvas-pulse           layout             3/1307        0.23     0.23        3/1502        0.20       3          1307      1504      1504     10.84      4.01
+r2-canvas-pulse           typography         7/1178        0.59     0.51        7/1496        0.47       5          1178      1498      1498     10.77      4.00
+r2-canvas-pulse           surfaces           9/932         0.97     0.97       19/1489        1.28      18           932      1491      1491     10.63      3.98
+r2-canvas-rest            layout             7/1044        0.67     0.67       14/1492        0.94      14          1044      1494      1494     10.87      4.01
+r2-canvas-rest            typography         8/1039        0.77     0.77       13/1487        0.87      12          1039      1489      1489     10.84      4.01
+r2-canvas-rest            surfaces           9/714         1.26     1.26       56/1450        3.86      56           714      1452      1452     10.77      3.99
+r2-every                  K400               5/1311        0.38     0.23       11/1500        0.73       9          1311      1502      1502     10.84      4.01
+r2-every                  rows33             7/1175        0.60     0.51       17/1490        1.14      15          1175      1492      1492     10.68      3.99
+r2-every                  layout             9/977         0.92     0.92       24/1482        1.62      23           977      1484      1484     10.67      3.98
+r2-every                  typography         9/1015        0.89     0.89       13/1494        0.87      12          1015      1496      1496     10.71      3.98
+r2-every                  surfaces           8/1023        0.78     0.78       16/1482        1.08      16          1023      1484      1484     10.87      4.02
+r2-painter-docs           A6                11/800         1.38     1.38       30/1477        2.03      29           800      1479      1479     10.95      4.01
+r2-painter-docs           G1                 6/1180        0.51     0.51       11/1500        0.73      10          1180      1502      1502     10.75      3.96
+r2-painter-pulse          layout             3/1312        0.23     0.23        5/1505        0.33       5          1312      1507      1507     10.85      4.01
+r2-painter-pulse          typography        12/847         1.42     1.30       20/1489        1.34      18           847      1491      1491     10.73      4.00
+r2-painter-pulse          surfaces           9/841         1.07     1.07       16/1486        1.08      16           841      1488      1488     10.88      4.02
+r2-painter-rest           layout             0/1507        0.00     0.00        0/1507        0.00       0          1507      1509      1509     10.60      3.99
+r2-painter-rest           typography         5/1244        0.40     0.32        6/1503        0.40       4          1244      1505      1505     10.47      3.96
+r2-painter-rest           surfaces           3/1420        0.21     0.21        4/1496        0.27       4          1420      1498      1498     10.68      4.01
+r2-rows-general           rows33             6/1115        0.54     0.54       15/1496        1.00      15          1115      1498      1498     10.80      4.03
+r2-rows-product           rows33             9/912         0.99     0.99       16/1490        1.07      16           912      1492      1492     10.88      4.03
+r2-strokes-full           thick              4/1293        0.31     0.31        6/1501        0.40       6          1293      1503      1503     10.69      4.01
+r2-strokes-full           thin               3/1320        0.23     0.23        6/1512        0.40       6          1320      1514      1514     10.64      3.99
+r2-strokes-hollow         thick              6/1045        0.57     0.57        9/1497        0.60       9          1045      1499      1499     10.85      4.01
+r2-strokes-hollow         thin               6/1120        0.54     0.45        8/1503        0.53       8          1120      1505      1505     10.64      3.98
+r3-canvas-rest            surfaces          12/717         1.67     1.53       52/1459        3.56      50           717      1461      1461     11.00      4.02
+r3-canvas-rest            typography        10/667         1.50     1.50       26/1497        1.74      26           667      1499      1499     10.76      3.98
+r3-canvas-rest            layout             9/924         0.97     0.97       19/1496        1.27      19           924      1498      1498     10.67      3.97
+r3-painter-rest           surfaces           7/1044        0.67     0.67       36/1470        2.45      37          1044      1472      1472     10.87      4.00
+r3-painter-rest           typography        10/790         1.27     1.27       18/1498        1.20      17           790      1500      1500     10.77      3.97
+r3-painter-rest           layout             9/987         0.91     0.81       15/1495        1.00      14           987      1497      1497     10.74      3.97
+r4-canvas-rest            layout             9/976         0.92     0.82       26/1481        1.76      25           976      1483      1483     10.95      4.01
+r4-canvas-rest            typography        11/880         1.25     1.14       19/1483        1.28      18           880      1485      1485     10.98      4.02
+r4-canvas-rest            surfaces          13/712         1.83     1.83       42/1463        2.87      41           712      1465      1465     11.04      4.02
+r4-painter-rest           layout            10/846         1.18     1.18       18/1489        1.21      18           846      1491      1491     10.91      4.01
+r4-painter-rest           typography         9/911         0.99     0.88       13/1492        0.87      12           911      1494      1494     10.68      3.96
+r4-painter-rest           surfaces          12/707         1.70     1.70       21/1478        1.42      21           707      1480      1480     10.97      4.03
+r5-canvas-rest            surfaces           8/977         0.82     0.82       24/1481        1.62      25           977      1483      1483     10.88      4.02
+r5-canvas-rest            typography        12/846         1.42     1.42       20/1489        1.34      17           846      1491      1491     10.79      3.97
+r5-canvas-rest            layout            11/836         1.32     1.20       26/1484        1.75      25           836      1486      1486     10.79      3.98
+r5-painter-rest           surfaces          10/846         1.18     1.18       15/1491        1.01      15           846      1493      1493     10.92      4.02
+r5-painter-rest           typography         9/1024        0.88     0.88       17/1492        1.14      16          1024      1494      1494     10.79      3.98
+r5-painter-rest           layout            10/893         1.12     1.12       20/1491        1.34      21           893      1493      1493     10.79      4.00
+r6-canvas-rest            layout            10/844         1.18     1.18       26/1478        1.76      27           844      1480      1480     10.99      4.00
+r6-canvas-rest            typography         6/1105        0.54     0.54       17/1484        1.15      17          1105      1486      1486     10.86      4.00
+r6-canvas-rest            surfaces          10/963         1.04     1.04       16/1490        1.07      15           963      1492      1492     10.75      3.98
+r6-none-rest              layout            10/802         1.25     1.25       43/1463        2.94      43           802      1465      1465     10.99      4.01
+r6-none-rest              typography         8/916         0.87     0.87       34/1476        2.30      34           916      1478      1478     10.84      3.96
+r6-none-rest              surfaces          11/719         1.53     1.53       20/1491        1.34      20           719      1493      1493     10.68      3.96
+r6-painter-rest           layout            10/846         1.18     1.18       36/1470        2.45      36           846      1472      1472     11.03      4.01
+r6-painter-rest           typography        10/969         1.03     1.03       26/1481        1.76      25           969      1483      1483     10.69      3.96
+r6-painter-rest           surfaces          11/773         1.42     1.42       40/1460        2.74      40           773      1462      1462     11.06      4.02
+
+## of each arm: the largest share of a round, and the rounds above 1 %
+canvas-docs         G1          layer: largest  0.63 % in r2, above 1 %: none              display: largest  0.80 %, above 1 %: none
+canvas-docs         A6          layer: largest  0.32 % in r2, above 1 %: none              display: largest  0.60 %, above 1 %: none
+canvas-pulse        surfaces    layer: largest  0.97 % in r2, above 1 %: none              display: largest  1.34 %, above 1 %: r1 r2
+canvas-pulse        typography  layer: largest  0.59 % in r2, above 1 %: none              display: largest  0.47 %, above 1 %: none
+canvas-pulse        layout      layer: largest  0.42 % in r1, above 1 %: none              display: largest  0.40 %, above 1 %: none
+canvas-rest         surfaces    layer: largest  1.83 % in r4, above 1 %: r2 r3 r4 r6       display: largest  3.86 %, above 1 %: r2 r3 r4 r5 r6
+canvas-rest         typography  layer: largest  1.50 % in r3, above 1 %: r3 r4 r5          display: largest  1.74 %, above 1 %: r3 r4 r5 r6
+canvas-rest         layout      layer: largest  1.32 % in r5, above 1 %: r5 r6             display: largest  1.76 %, above 1 %: r3 r4 r5 r6
+every               surfaces    layer: largest  0.78 % in r2, above 1 %: none              display: largest  1.08 %, above 1 %: r2
+every               typography  layer: largest  0.89 % in r2, above 1 %: none              display: largest  0.87 %, above 1 %: none
+every               layout      layer: largest  0.92 % in r2, above 1 %: none              display: largest  1.62 %, above 1 %: r2
+every               rows33      layer: largest  0.60 % in r2, above 1 %: none              display: largest  1.14 %, above 1 %: r2
+every               K400        layer: largest  0.60 % in r1, above 1 %: none              display: largest  0.73 %, above 1 %: none
+none-rest           surfaces    layer: largest  1.53 % in r6, above 1 %: r6                display: largest  1.34 %, above 1 %: r6
+none-rest           typography  layer: largest  0.87 % in r6, above 1 %: none              display: largest  2.30 %, above 1 %: r6
+none-rest           layout      layer: largest  1.25 % in r6, above 1 %: r6                display: largest  2.94 %, above 1 %: r6
+painter-docs        G1          layer: largest  0.51 % in r2, above 1 %: none              display: largest  0.73 %, above 1 %: none
+painter-docs        A6          layer: largest  1.38 % in r2, above 1 %: r2                display: largest  2.03 %, above 1 %: r2
+painter-pulse       surfaces    layer: largest  1.07 % in r2, above 1 %: r2                display: largest  1.08 %, above 1 %: r2
+painter-pulse       typography  layer: largest  1.42 % in r2, above 1 %: r2                display: largest  1.34 %, above 1 %: r2
+painter-pulse       layout      layer: largest  0.32 % in r1, above 1 %: none              display: largest  0.33 %, above 1 %: none
+painter-rest        surfaces    layer: largest  1.70 % in r4, above 1 %: r4 r5 r6          display: largest  2.74 %, above 1 %: r3 r4 r5 r6
+painter-rest        typography  layer: largest  1.27 % in r3, above 1 %: r3 r6             display: largest  1.76 %, above 1 %: r3 r5 r6
+painter-rest        layout      layer: largest  1.18 % in r4, above 1 %: r4 r5 r6          display: largest  2.45 %, above 1 %: r3 r4 r5 r6
+rows-general        rows33      layer: largest  0.67 % in r1, above 1 %: none              display: largest  1.00 %, above 1 %: r2
+rows-product        rows33      layer: largest  0.99 % in r2, above 1 %: none              display: largest  1.07 %, above 1 %: r2
+strokes-full        thin        layer: largest  0.31 % in r1, above 1 %: none              display: largest  0.40 %, above 1 %: none
+strokes-full        thick       layer: largest  0.42 % in r1, above 1 %: none              display: largest  0.67 %, above 1 %: none
+strokes-hollow      thin        layer: largest  0.54 % in r2, above 1 %: none              display: largest  0.53 %, above 1 %: none
+strokes-hollow      thick       layer: largest  0.57 % in r2, above 1 %: none              display: largest  0.60 %, above 1 %: none
+
+## frames missing from the layer's count, and the lines "timeRecords is at its maximum size[64]" of the launch
+r1-canvas-docs               133 missing,   2 lines,   66.5 a line
+r1-canvas-pulse              797 missing,  12 lines,   66.4 a line
+r1-canvas-rest               938 missing,  14 lines,   67.0 a line
+r1-every                    1363 missing,  21 lines,   64.9 a line
+r1-none-rest                 202 missing,   3 lines,   67.3 a line
+r1-painter-docs              589 missing,   9 lines,   65.4 a line
+r1-painter-pulse             663 missing,   9 lines,   73.7 a line
+r1-painter-rest              395 missing,   6 lines,   65.8 a line
+r1-rows-general              450 missing,   7 lines,   64.3 a line
+r1-rows-product              197 missing,   3 lines,   65.7 a line
+r1-strokes-full              518 missing,   8 lines,   64.8 a line
+r1-strokes-hollow            456 missing,   7 lines,   65.1 a line
+r2-canvas-docs               645 missing,  10 lines,   64.5 a line
+r2-canvas-pulse             1076 missing,  15 lines,   71.7 a line
+r2-canvas-rest              1638 missing,  26 lines,   63.0 a line
+r2-every                    1957 missing,  30 lines,   65.2 a line
+r2-painter-docs             1001 missing,  15 lines,   66.7 a line
+r2-painter-pulse            1486 missing,  23 lines,   64.6 a line
+r2-painter-rest              341 missing,   5 lines,   68.2 a line
+r2-rows-general              383 missing,   6 lines,   63.8 a line
+r2-rows-product              580 missing,   9 lines,   64.4 a line
+r2-strokes-full              404 missing,   6 lines,   67.3 a line
+r2-strokes-hollow            839 missing,  13 lines,   64.5 a line
+r3-canvas-rest              2150 missing,  34 lines,   63.2 a line
+r3-painter-rest             1648 missing,  25 lines,   65.9 a line
+r4-canvas-rest              1865 missing,  29 lines,   64.3 a line
+r4-painter-rest             2001 missing,  31 lines,   64.5 a line
+r5-canvas-rest              1801 missing,  28 lines,   64.3 a line
+r5-painter-rest             1717 missing,  26 lines,   66.0 a line
+r6-canvas-rest              1546 missing,  24 lines,   64.4 a line
+r6-none-rest                1999 missing,  31 lines,   64.5 a line
+r6-painter-rest             1829 missing,  29 lines,   63.1 a line
+launches with a line: 33607 missing over 516 lines, 65.1 a line
+largest share of one entry: 17ms bucket counted 1.8258426966292134 and left out 1.8258426966292134
+the same on the three scenes, arms *-rest and *-pulse: 1.8258426966292134 and 1.8258426966292134

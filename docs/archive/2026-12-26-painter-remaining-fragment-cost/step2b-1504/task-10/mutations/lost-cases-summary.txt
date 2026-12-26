@@ -1,0 +1,10 @@
+=== lost-cases rc=1
+   1 unity-render: FAIL with 6 problem(s)
+   1 unity-render: FAILED (player exit 1).
+   1 unity-render: FAILURE: stroke-full: the packing of stroke.dsb has lost a case of the document: see the counts in the line above.
+   1 unity-render: FAILURE: stroke-loop: the packing of stroke.dsb has lost a case of the document: see the counts in the line above.
+   1 unity-render: FAILURE: stroke: the packing of stroke.dsb has lost a case of the document: see the counts in the line above.
+   1 unity-render: FAILURE: the stroke frame has [0, 0, 1, 0, 0, 0, 0, 4, 1, 1] ordered runs, and the fixture cut as None has [0, 0, 2, 0, 0, 0, 0, 4, 1, 1]: general, solid, square, linear, radial, angular, diamond, stroke, then with the code for one clip box and with the loop.
+   1 unity-render: FAILURE: the stroke-full frame has [4, 0, 1, 0, 0, 0, 0, 0, 0, 2] ordered runs, and the fixture cut as FullQuadStrokes has [4, 0, 2, 0, 0, 0, 0, 0, 0, 2]: general, solid, square, linear, radial, angular, diamond, stroke, then with the code for one clip box and with the loop.
+   1 unity-render: FAILURE: the stroke-loop frame has [0, 0, 1, 0, 0, 0, 0, 4, 0, 2] ordered runs, and the fixture cut as LoopForOneBox has [0, 0, 2, 0, 0, 0, 0, 4, 0, 2]: general, solid, square, linear, radial, angular, diamond, stroke, then with the code for one clip box and with the loop.
+   1 unity-render: stroke-loop against stroke-full: 4731 of 786432 pixels differ, the largest difference is 1 level(s) of 255 (limit 1)

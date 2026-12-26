@@ -1,0 +1,168 @@
+Mono path[0] = '<worktrees>/scratch-task10/target/unity-demo/Build/DashsceneShowcase.app/Contents/Resources/Data/Managed'
+Mono config path = '<worktrees>/scratch-task10/target/unity-demo/Build/DashsceneShowcase.app/Contents/MonoBleedingEdge/etc'
+Input System module state changed to: Initialized.
+[Physics::Module] Initialized fallback backend.
+[Physics::Module] Id: 0xdecafbad
+Initialize engine version: 6000.3.23f1 (09d2ecc7fb28)
+[Subsystems] Discovering subsystems at path <worktrees>/scratch-task10/target/unity-demo/Build/DashsceneShowcase.app/Contents/Resources/Data/UnitySubsystems
+GfxDevice: creating device client; kGfxThreadingModeNonThreaded
+ preferred device: Apple M3 (high power)
+Metal devices available: 1
+0: Apple M3 (high power)
+Using device Apple M3 (high power)
+Initializing Metal device caps: Apple M3
+Mac GPU Family: 2
+Apple GPU Family: 9
+MSL Version: 3.0
+Has Float MSAA: 1
+Has Float Filtering: 1
+ReadWrite Texture Tier: 2
+Begin MonoManager ReloadAssembly
+- Loaded All Assemblies, in  0.064 seconds
+- Finished resetting the current domain, in  0.001 seconds
+[Physics::Module] Selected backend.
+[Physics::Module] Name: PhysX
+[Physics::Module] Id: 0xf2b8ea05
+[Physics::Module] SDK Version: 4.1.2
+[Physics::Module] Integration Version: 1.0.0
+[Physics::Module] Threading Mode: Multi-Threaded
+UnloadTime: 0.329166 ms
+[showcase] thread cost counters this player cannot record: Render Thread, Canvas.SendWillRenderCanvases, GC Allocated In Frame
+[showcase] entries: 7 (3 scene(s), 4 document(s))
+[showcase] drawable: 640x480 px, document framing 400
+[showcase] graphics: Metal, Apple M3, Metal
+[showcase] thread cost counters this player cannot record: Render Thread, Canvas.SendWillRenderCanvases, GC Allocated In Frame
+[showcase] gpu time disarmed: frame timing stats are off in this player (PlayerSettings.enableFrameTimingStats)
+[showcase] pulse: every 2.5 s
+[showcase] entries: 7 (3 scene(s), 4 document(s))
+[showcase] renderer: painter
+[showcase] graphics: Metal, Apple M3
+[dashscene] shadows: not drawn — this painter emits no shadow instance.
+[dashscene] backdrop blurs: not drawn, and not fixable by adding a pass — a backdrop reads what the painter itself composited, and this painter's target also holds the engine's scene.
+[dashscene] image fills: not drawn — no texture is uploaded from the payload.
+[dashscene] baked vector nodes: not drawn — their outline is a coverage field rather than the parametric rounded box shaded here.
+[dashscene] render-target groups: not composited — a translucent group's overlapping children are drawn twice.
+[dashscene] 9 rect(s) affected, first at index 2. The document asked for these and this painter did not draw them.
+[showcase] drew scene surfaces: 58 instance(s), rung RawBuffer, refused shadows: not drawn — this painter emits no shadow instance. backdrop blurs: not drawn, and not fixable by adding a pass — a backdrop reads what the painter itself composited, and this painter's target also holds the engine's scene. image fills: not drawn — no texture is uploaded from the payload. baked vector nodes: not drawn — their outline is a coverage field rather than the parametric rounded box shaded here. render-target groups: not composited — a translucent group's overlapping children are drawn twice. 9 rect(s) affected, first at index 2. The document asked for these and this painter did not draw them.
+Local keyword DS_HAS_STROKES doesn't exist in the shader.
+Local keyword DS_ONLY_SOLID doesn't exist in the shader.
+Local keyword DS_ONLY_SQUARE doesn't exist in the shader.
+Local keyword DS_ONLY_LINEAR doesn't exist in the shader.
+Local keyword DS_ONLY_RADIAL doesn't exist in the shader.
+Local keyword DS_ONLY_ANGULAR doesn't exist in the shader.
+Local keyword DS_ONLY_DIAMOND doesn't exist in the shader.
+Local keyword DS_ONLY_STROKE doesn't exist in the shader.
+Local keyword DS_HAS_STROKES doesn't exist in the shader.
+Local keyword DS_ONLY_SOLID doesn't exist in the shader.
+Local keyword DS_ONLY_SQUARE doesn't exist in the shader.
+Local keyword DS_ONLY_LINEAR doesn't exist in the shader.
+Local keyword DS_ONLY_RADIAL doesn't exist in the shader.
+Local keyword DS_ONLY_ANGULAR doesn't exist in the shader.
+Local keyword DS_ONLY_DIAMOND doesn't exist in the shader.
+Local keyword DS_ONLY_STROKE doesn't exist in the shader.
+[showcase] gate cut — scene surfaces: cut None, 19 run(s): Angular/None 1, Angular/OneBox 1, Diamond/None 1, Glyph/None 2, Linear/None 2, Radial/None 1, Radial/OneBox 1, Solid/None 5, Stroke/None 5; stroke runs with one box 0; 0 with a wrong material
+[showcase] judged scene surfaces -> docs/archive/2026-12-26-painter-remaining-fragment-cost/step2b-1504/task-10/gate-cut/commit-None/painter/00.png
+[showcase] drew scene typography: 393 instance(s), rung RawBuffer
+Local keyword DS_HAS_STROKES doesn't exist in the shader.
+Local keyword DS_ONLY_SOLID doesn't exist in the shader.
+Local keyword DS_ONLY_SQUARE doesn't exist in the shader.
+Local keyword DS_ONLY_LINEAR doesn't exist in the shader.
+Local keyword DS_ONLY_RADIAL doesn't exist in the shader.
+Local keyword DS_ONLY_ANGULAR doesn't exist in the shader.
+Local keyword DS_ONLY_DIAMOND doesn't exist in the shader.
+Local keyword DS_ONLY_STROKE doesn't exist in the shader.
+Local keyword DS_HAS_STROKES doesn't exist in the shader.
+Local keyword DS_ONLY_SOLID doesn't exist in the shader.
+Local keyword DS_ONLY_SQUARE doesn't exist in the shader.
+Local keyword DS_ONLY_LINEAR doesn't exist in the shader.
+Local keyword DS_ONLY_RADIAL doesn't exist in the shader.
+Local keyword DS_ONLY_ANGULAR doesn't exist in the shader.
+Local keyword DS_ONLY_DIAMOND doesn't exist in the shader.
+Local keyword DS_ONLY_STROKE doesn't exist in the shader.
+Local keyword DS_HAS_STROKES doesn't exist in the shader.
+Local keyword DS_ONLY_SOLID doesn't exist in the shader.
+Local keyword DS_ONLY_SQUARE doesn't exist in the shader.
+Local keyword DS_ONLY_LINEAR doesn't exist in the shader.
+Local keyword DS_ONLY_RADIAL doesn't exist in the shader.
+Local keyword DS_ONLY_ANGULAR doesn't exist in the shader.
+Local keyword DS_ONLY_DIAMOND doesn't exist in the shader.
+Local keyword DS_ONLY_STROKE doesn't exist in the shader.
+Local keyword DS_HAS_STROKES doesn't exist in the shader.
+Local keyword DS_ONLY_SOLID doesn't exist in the shader.
+Local keyword DS_ONLY_SQUARE doesn't exist in the shader.
+Local keyword DS_ONLY_LINEAR doesn't exist in the shader.
+Local keyword DS_ONLY_RADIAL doesn't exist in the shader.
+Local keyword DS_ONLY_ANGULAR doesn't exist in the shader.
+Local keyword DS_ONLY_DIAMOND doesn't exist in the shader.
+Local keyword DS_ONLY_STROKE doesn't exist in the shader.
+Local keyword DS_HAS_STROKES doesn't exist in the shader.
+Local keyword DS_ONLY_SOLID doesn't exist in the shader.
+Local keyword DS_ONLY_SQUARE doesn't exist in the shader.
+Local keyword DS_ONLY_LINEAR doesn't exist in the shader.
+Local keyword DS_ONLY_RADIAL doesn't exist in the shader.
+Local keyword DS_ONLY_ANGULAR doesn't exist in the shader.
+Local keyword DS_ONLY_DIAMOND doesn't exist in the shader.
+Local keyword DS_ONLY_STROKE doesn't exist in the shader.
+Local keyword DS_HAS_STROKES doesn't exist in the shader.
+Local keyword DS_ONLY_SOLID doesn't exist in the shader.
+Local keyword DS_ONLY_SQUARE doesn't exist in the shader.
+Local keyword DS_ONLY_LINEAR doesn't exist in the shader.
+Local keyword DS_ONLY_RADIAL doesn't exist in the shader.
+Local keyword DS_ONLY_ANGULAR doesn't exist in the shader.
+Local keyword DS_ONLY_DIAMOND doesn't exist in the shader.
+Local keyword DS_ONLY_STROKE doesn't exist in the shader.
+Local keyword DS_HAS_STROKES doesn't exist in the shader.
+Local keyword DS_ONLY_SOLID doesn't exist in the shader.
+Local keyword DS_ONLY_SQUARE doesn't exist in the shader.
+Local keyword DS_ONLY_LINEAR doesn't exist in the shader.
+Local keyword DS_ONLY_RADIAL doesn't exist in the shader.
+Local keyword DS_ONLY_ANGULAR doesn't exist in the shader.
+Local keyword DS_ONLY_DIAMOND doesn't exist in the shader.
+Local keyword DS_ONLY_STROKE doesn't exist in the shader.
+Local keyword DS_HAS_STROKES doesn't exist in the shader.
+Local keyword DS_ONLY_SOLID doesn't exist in the shader.
+Local keyword DS_ONLY_SQUARE doesn't exist in the shader.
+Local keyword DS_ONLY_LINEAR doesn't exist in the shader.
+Local keyword DS_ONLY_RADIAL doesn't exist in the shader.
+Local keyword DS_ONLY_ANGULAR doesn't exist in the shader.
+Local keyword DS_ONLY_DIAMOND doesn't exist in the shader.
+Local keyword DS_ONLY_STROKE doesn't exist in the shader.
+[showcase] gate cut — scene typography: cut None, 13 run(s): Glyph/None 6, Glyph/OneBox 2, Solid/None 4, Square/None 1; stroke runs with one box 0; 0 with a wrong material
+[showcase] judged scene typography -> docs/archive/2026-12-26-painter-remaining-fragment-cost/step2b-1504/task-10/gate-cut/commit-None/painter/01.png
+[showcase] drew scene layout: 93 instance(s), rung RawBuffer
+[showcase] gate cut — scene layout: cut None, 4 run(s): Solid/None 2, Square/None 1, Stroke/None 1; stroke runs with one box 0; 0 with a wrong material
+[showcase] judged scene layout -> docs/archive/2026-12-26-painter-remaining-fragment-cost/step2b-1504/task-10/gate-cut/commit-None/painter/02.png
+[dashscene] image fills: not drawn — no texture is uploaded from the payload.
+[dashscene] 1 rect(s) affected, first at index 6. The document asked for these and this painter did not draw them.
+[showcase] drew paint: fills, strokes, corners, and one image fill the painter refuses: 42 instance(s), rung RawBuffer, refused image fills: not drawn — no texture is uploaded from the payload. 1 rect(s) affected, first at index 6. The document asked for these and this painter did not draw them.
+[showcase] gate cut — paint: fills, strokes, corners, and one image fill the painter refuses: cut None, 14 run(s): Angular/None 1, Diamond/None 1, Linear/None 1, Radial/None 1, Solid/None 1, Square/Loop 1, Square/None 5, Stroke/None 3; stroke runs with one box 0; 0 with a wrong material
+[showcase] judged paint: fills, strokes, corners, and one image fill the painter refuses -> docs/archive/2026-12-26-painter-remaining-fragment-cost/step2b-1504/task-10/gate-cut/commit-None/painter/03.png
+[showcase] drew layout: a variant set, at rest — nothing here can switch it: 4 instance(s), rung RawBuffer
+[showcase] gate cut — layout: a variant set, at rest — nothing here can switch it: cut None, 2 run(s): Solid/None 1, Square/None 1; stroke runs with one box 0; 0 with a wrong material
+[showcase] judged layout: a variant set, at rest — nothing here can switch it -> docs/archive/2026-12-26-painter-remaining-fragment-cost/step2b-1504/task-10/gate-cut/commit-None/painter/04.png
+[showcase] drew layout: the variant shelf: 3 instance(s), rung RawBuffer
+[showcase] gate cut — layout: the variant shelf: cut None, 1 run(s): Square/None 1; stroke runs with one box 0; 0 with a wrong material
+[showcase] judged layout: the variant shelf -> docs/archive/2026-12-26-painter-remaining-fragment-cost/step2b-1504/task-10/gate-cut/commit-None/painter/05.png
+[showcase] drew text: MSDF glyphs through the cascade: 22 instance(s), rung RawBuffer
+Local keyword DS_HAS_STROKES doesn't exist in the shader.
+Local keyword DS_ONLY_SOLID doesn't exist in the shader.
+Local keyword DS_ONLY_SQUARE doesn't exist in the shader.
+Local keyword DS_ONLY_LINEAR doesn't exist in the shader.
+Local keyword DS_ONLY_RADIAL doesn't exist in the shader.
+Local keyword DS_ONLY_ANGULAR doesn't exist in the shader.
+Local keyword DS_ONLY_DIAMOND doesn't exist in the shader.
+Local keyword DS_ONLY_STROKE doesn't exist in the shader.
+[showcase] gate cut — text: MSDF glyphs through the cascade: cut None, 3 run(s): Glyph/None 1, Solid/None 1, Square/None 1; stroke runs with one box 0; 0 with a wrong material
+[showcase] all 7 entries drew (3 scene(s), 4 document(s))
+[showcase] judged text: MSDF glyphs through the cascade -> docs/archive/2026-12-26-painter-remaining-fragment-cost/step2b-1504/task-10/gate-cut/commit-None/painter/06.png
+[showcase] judged 7 entries into docs/archive/2026-12-26-painter-remaining-fragment-cost/step2b-1504/task-10/gate-cut/commit-None/painter
+Thread 0x1708d7000 may have been prematurely finalized
+[Physics::Module] Cleanup current backend.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.
+Thread 0x16f70b000 may have been prematurely finalized
+Thread 0x16f823000 may have been prematurely finalized
+Thread 0x16f8af000 may have been prematurely finalized
+Thread 0x16f797000 may have been prematurely finalized

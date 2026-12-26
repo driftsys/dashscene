@@ -1,0 +1,4529 @@
+{
+  "document": {
+    "id": "0:0",
+    "name": "Document",
+    "type": "DOCUMENT",
+    "children": [
+      {
+        "id": "0:1",
+        "name": "Page 1",
+        "type": "CANVAS",
+        "children": [
+          {
+            "id": "1:143",
+            "name": "stroke",
+            "type": "FRAME",
+            "clipsContent": false,
+            "absoluteBoundingBox": {
+              "x": 0,
+              "y": 0,
+              "width": 960,
+              "height": 680
+            },
+            "fills": [
+              {
+                "type": "SOLID",
+                "color": {
+                  "r": 0.0,
+                  "g": 0.0,
+                  "b": 0.0,
+                  "a": 1.0
+                }
+              }
+            ],
+            "children": [
+              {
+                "id": "1:2",
+                "name": "turned-0",
+                "type": "FRAME",
+                "clipsContent": false,
+                "absoluteBoundingBox": {
+                  "x": 9.841975965502751,
+                  "y": 16.755548110376722,
+                  "width": 40.3160480689945,
+                  "height": 26.488903779246556
+                },
+                "strokes": [
+                  {
+                    "type": "SOLID",
+                    "color": {
+                      "r": 1.0,
+                      "g": 1.0,
+                      "b": 1.0,
+                      "a": 1.0
+                    }
+                  }
+                ],
+                "strokeWeight": 3,
+                "strokeAlign": "INSIDE",
+                "size": {
+                  "x": 40,
+                  "y": 26
+                },
+                "rotation": 0.01227184630308513
+              },
+              {
+                "id": "1:3",
+                "name": "turned-0-half",
+                "type": "FRAME",
+                "clipsContent": false,
+                "absoluteBoundingBox": {
+                  "x": 69.84197596550275,
+                  "y": 16.755548110376722,
+                  "width": 40.3160480689945,
+                  "height": 26.488903779246556
+                },
+                "strokes": [
+                  {
+                    "opacity": 0.5,
+                    "type": "SOLID",
+                    "color": {
+                      "r": 1.0,
+                      "g": 1.0,
+                      "b": 1.0,
+                      "a": 1.0
+                    }
+                  }
+                ],
+                "strokeWeight": 3,
+                "strokeAlign": "INSIDE",
+                "size": {
+                  "x": 40,
+                  "y": 26
+                },
+                "rotation": 0.01227184630308513
+              },
+              {
+                "id": "1:4",
+                "name": "turned-1",
+                "type": "FRAME",
+                "clipsContent": false,
+                "absoluteBoundingBox": {
+                  "x": 136.27266454152428,
+                  "y": 9.535058409995344,
+                  "width": 27.454670916951443,
+                  "height": 40.92988318000931
+                },
+                "strokes": [
+                  {
+                    "type": "SOLID",
+                    "color": {
+                      "r": 1.0,
+                      "g": 1.0,
+                      "b": 1.0,
+                      "a": 1.0
+                    }
+                  }
+                ],
+                "strokeWeight": 3,
+                "strokeAlign": "CENTER",
+                "size": {
+                  "x": 40,
+                  "y": 26
+                },
+                "rotation": 1.607611865704152
+              },
+              {
+                "id": "1:5",
+                "name": "turned-1-half",
+                "type": "FRAME",
+                "clipsContent": false,
+                "absoluteBoundingBox": {
+                  "x": 196.27266454152428,
+                  "y": 9.535058409995344,
+                  "width": 27.454670916951443,
+                  "height": 40.92988318000931
+                },
+                "strokes": [
+                  {
+                    "opacity": 0.5,
+                    "type": "SOLID",
+                    "color": {
+                      "r": 1.0,
+                      "g": 1.0,
+                      "b": 1.0,
+                      "a": 1.0
+                    }
+                  }
+                ],
+                "strokeWeight": 3,
+                "strokeAlign": "CENTER",
+                "size": {
+                  "x": 40,
+                  "y": 26
+                },
+                "rotation": 1.607611865704152
+              },
+              {
+                "id": "1:6",
+                "name": "turned-2",
+                "type": "FRAME",
+                "clipsContent": false,
+                "absoluteBoundingBox": {
+                  "x": 249.2404681700683,
+                  "y": 15.798049806253895,
+                  "width": 41.51906365986338,
+                  "height": 28.40390038749221
+                },
+                "strokes": [
+                  {
+                    "type": "SOLID",
+                    "color": {
+                      "r": 1.0,
+                      "g": 1.0,
+                      "b": 1.0,
+                      "a": 1.0
+                    }
+                  }
+                ],
+                "strokeWeight": 3,
+                "strokeAlign": "OUTSIDE",
+                "size": {
+                  "x": 40,
+                  "y": 26
+                },
+                "rotation": 3.2029518851052186
+              },
+              {
+                "id": "1:7",
+                "name": "turned-2-half",
+                "type": "FRAME",
+                "clipsContent": false,
+                "absoluteBoundingBox": {
+                  "x": 309.2404681700683,
+                  "y": 15.798049806253895,
+                  "width": 41.51906365986338,
+                  "height": 28.40390038749221
+                },
+                "strokes": [
+                  {
+                    "opacity": 0.5,
+                    "type": "SOLID",
+                    "color": {
+                      "r": 1.0,
+                      "g": 1.0,
+                      "b": 1.0,
+                      "a": 1.0
+                    }
+                  }
+                ],
+                "strokeWeight": 3,
+                "strokeAlign": "OUTSIDE",
+                "size": {
+                  "x": 40,
+                  "y": 26
+                },
+                "rotation": 3.2029518851052186
+              },
+              {
+                "id": "1:8",
+                "name": "turned-3",
+                "type": "FRAME",
+                "clipsContent": false,
+                "absoluteBoundingBox": {
+                  "x": 375.3319897947351,
+                  "y": 8.958382695866721,
+                  "width": 29.33602041052982,
+                  "height": 42.08323460826656
+                },
+                "strokes": [
+                  {
+                    "type": "SOLID",
+                    "color": {
+                      "r": 1.0,
+                      "g": 1.0,
+                      "b": 1.0,
+                      "a": 1.0
+                    }
+                  }
+                ],
+                "strokeWeight": 3,
+                "strokeAlign": "INSIDE",
+                "cornerRadius": 4,
+                "size": {
+                  "x": 40,
+                  "y": 26
+                },
+                "rotation": 4.798291904506286
+              },
+              {
+                "id": "1:9",
+                "name": "turned-3-half",
+                "type": "FRAME",
+                "clipsContent": false,
+                "absoluteBoundingBox": {
+                  "x": 435.3319897947351,
+                  "y": 8.958382695866721,
+                  "width": 29.33602041052982,
+                  "height": 42.08323460826656
+                },
+                "strokes": [
+                  {
+                    "opacity": 0.5,
+                    "type": "SOLID",
+                    "color": {
+                      "r": 1.0,
+                      "g": 1.0,
+                      "b": 1.0,
+                      "a": 1.0
+                    }
+                  }
+                ],
+                "strokeWeight": 3,
+                "strokeAlign": "INSIDE",
+                "cornerRadius": 4,
+                "size": {
+                  "x": 40,
+                  "y": 26
+                },
+                "rotation": 4.798291904506286
+              },
+              {
+                "id": "1:10",
+                "name": "turned-4",
+                "type": "FRAME",
+                "clipsContent": false,
+                "absoluteBoundingBox": {
+                  "x": 488.6889719051324,
+                  "y": 14.87476524409171,
+                  "width": 42.622056189735204,
+                  "height": 30.25046951181658
+                },
+                "strokes": [
+                  {
+                    "type": "SOLID",
+                    "color": {
+                      "r": 1.0,
+                      "g": 1.0,
+                      "b": 1.0,
+                      "a": 1.0
+                    }
+                  }
+                ],
+                "strokeWeight": 3,
+                "strokeAlign": "CENTER",
+                "cornerRadius": 4,
+                "size": {
+                  "x": 40,
+                  "y": 26
+                },
+                "rotation": 0.11044661672776616
+              },
+              {
+                "id": "1:11",
+                "name": "turned-4-half",
+                "type": "FRAME",
+                "clipsContent": false,
+                "absoluteBoundingBox": {
+                  "x": 548.6889719051323,
+                  "y": 14.87476524409171,
+                  "width": 42.622056189735204,
+                  "height": 30.25046951181658
+                },
+                "strokes": [
+                  {
+                    "opacity": 0.5,
+                    "type": "SOLID",
+                    "color": {
+                      "r": 1.0,
+                      "g": 1.0,
+                      "b": 1.0,
+                      "a": 1.0
+                    }
+                  }
+                ],
+                "strokeWeight": 3,
+                "strokeAlign": "CENTER",
+                "cornerRadius": 4,
+                "size": {
+                  "x": 40,
+                  "y": 26
+                },
+                "rotation": 0.11044661672776616
+              },
+              {
+                "id": "1:12",
+                "name": "turned-5",
+                "type": "FRAME",
+                "clipsContent": false,
+                "absoluteBoundingBox": {
+                  "x": 614.4266515692964,
+                  "y": 8.432398080851758,
+                  "width": 31.146696861407325,
+                  "height": 43.13520383829648
+                },
+                "strokes": [
+                  {
+                    "type": "SOLID",
+                    "color": {
+                      "r": 1.0,
+                      "g": 1.0,
+                      "b": 1.0,
+                      "a": 1.0
+                    }
+                  }
+                ],
+                "strokeWeight": 3,
+                "strokeAlign": "OUTSIDE",
+                "cornerRadius": 4,
+                "size": {
+                  "x": 40,
+                  "y": 26
+                },
+                "rotation": 1.705786636128833
+              },
+              {
+                "id": "1:13",
+                "name": "turned-5-half",
+                "type": "FRAME",
+                "clipsContent": false,
+                "absoluteBoundingBox": {
+                  "x": 674.4266515692964,
+                  "y": 8.432398080851758,
+                  "width": 31.146696861407325,
+                  "height": 43.13520383829648
+                },
+                "strokes": [
+                  {
+                    "opacity": 0.5,
+                    "type": "SOLID",
+                    "color": {
+                      "r": 1.0,
+                      "g": 1.0,
+                      "b": 1.0,
+                      "a": 1.0
+                    }
+                  }
+                ],
+                "strokeWeight": 3,
+                "strokeAlign": "OUTSIDE",
+                "cornerRadius": 4,
+                "size": {
+                  "x": 40,
+                  "y": 26
+                },
+                "rotation": 1.705786636128833
+              },
+              {
+                "id": "1:14",
+                "name": "turned-6",
+                "type": "FRAME",
+                "clipsContent": false,
+                "absoluteBoundingBox": {
+                  "x": 728.1888157735026,
+                  "y": 13.987918697270615,
+                  "width": 43.62236845299473,
+                  "height": 32.02416260545877
+                },
+                "strokes": [
+                  {
+                    "type": "SOLID",
+                    "color": {
+                      "r": 1.0,
+                      "g": 1.0,
+                      "b": 1.0,
+                      "a": 1.0
+                    }
+                  }
+                ],
+                "strokeWeight": 3,
+                "strokeAlign": "INSIDE",
+                "rectangleCornerRadii": [
+                  0,
+                  5,
+                  2,
+                  4
+                ],
+                "size": {
+                  "x": 40,
+                  "y": 26
+                },
+                "rotation": 3.3011266555298997
+              },
+              {
+                "id": "1:15",
+                "name": "turned-6-half",
+                "type": "FRAME",
+                "clipsContent": false,
+                "absoluteBoundingBox": {
+                  "x": 788.1888157735026,
+                  "y": 13.987918697270615,
+                  "width": 43.62236845299473,
+                  "height": 32.02416260545877
+                },
+                "strokes": [
+                  {
+                    "opacity": 0.5,
+                    "type": "SOLID",
+                    "color": {
+                      "r": 1.0,
+                      "g": 1.0,
+                      "b": 1.0,
+                      "a": 1.0
+                    }
+                  }
+                ],
+                "strokeWeight": 3,
+                "strokeAlign": "INSIDE",
+                "rectangleCornerRadii": [
+                  0,
+                  5,
+                  2,
+                  4
+                ],
+                "size": {
+                  "x": 40,
+                  "y": 26
+                },
+                "rotation": 3.3011266555298997
+              },
+              {
+                "id": "1:16",
+                "name": "turned-7",
+                "type": "FRAME",
+                "clipsContent": false,
+                "absoluteBoundingBox": {
+                  "x": 853.5588309042914,
+                  "y": 7.958371707958843,
+                  "width": 32.882338191417254,
+                  "height": 44.083256584082314
+                },
+                "strokes": [
+                  {
+                    "type": "SOLID",
+                    "color": {
+                      "r": 1.0,
+                      "g": 1.0,
+                      "b": 1.0,
+                      "a": 1.0
+                    }
+                  }
+                ],
+                "strokeWeight": 3,
+                "strokeAlign": "CENTER",
+                "rectangleCornerRadii": [
+                  0,
+                  5,
+                  2,
+                  4
+                ],
+                "size": {
+                  "x": 40,
+                  "y": 26
+                },
+                "rotation": 4.896466674930966
+              },
+              {
+                "id": "1:17",
+                "name": "turned-7-half",
+                "type": "FRAME",
+                "clipsContent": false,
+                "absoluteBoundingBox": {
+                  "x": 913.5588309042914,
+                  "y": 7.958371707958843,
+                  "width": 32.882338191417254,
+                  "height": 44.083256584082314
+                },
+                "strokes": [
+                  {
+                    "opacity": 0.5,
+                    "type": "SOLID",
+                    "color": {
+                      "r": 1.0,
+                      "g": 1.0,
+                      "b": 1.0,
+                      "a": 1.0
+                    }
+                  }
+                ],
+                "strokeWeight": 3,
+                "strokeAlign": "CENTER",
+                "rectangleCornerRadii": [
+                  0,
+                  5,
+                  2,
+                  4
+                ],
+                "size": {
+                  "x": 40,
+                  "y": 26
+                },
+                "rotation": 4.896466674930966
+              },
+              {
+                "id": "1:18",
+                "name": "turned-8",
+                "type": "FRAME",
+                "clipsContent": false,
+                "absoluteBoundingBox": {
+                  "x": 7.741204695108607,
+                  "y": 73.13964665680047,
+                  "width": 44.517590609782786,
+                  "height": 33.72070668639906
+                },
+                "strokes": [
+                  {
+                    "type": "SOLID",
+                    "color": {
+                      "r": 1.0,
+                      "g": 1.0,
+                      "b": 1.0,
+                      "a": 1.0
+                    }
+                  }
+                ],
+                "strokeWeight": 3,
+                "strokeAlign": "OUTSIDE",
+                "rectangleCornerRadii": [
+                  0,
+                  5,
+                  2,
+                  4
+                ],
+                "size": {
+                  "x": 40,
+                  "y": 26
+                },
+                "rotation": 0.2086213871524472
+              },
+              {
+                "id": "1:19",
+                "name": "turned-8-half",
+                "type": "FRAME",
+                "clipsContent": false,
+                "absoluteBoundingBox": {
+                  "x": 67.7412046951086,
+                  "y": 73.13964665680047,
+                  "width": 44.517590609782786,
+                  "height": 33.72070668639906
+                },
+                "strokes": [
+                  {
+                    "opacity": 0.5,
+                    "type": "SOLID",
+                    "color": {
+                      "r": 1.0,
+                      "g": 1.0,
+                      "b": 1.0,
+                      "a": 1.0
+                    }
+                  }
+                ],
+                "strokeWeight": 3,
+                "strokeAlign": "OUTSIDE",
+                "rectangleCornerRadii": [
+                  0,
+                  5,
+                  2,
+                  4
+                ],
+                "size": {
+                  "x": 40,
+                  "y": 26
+                },
+                "rotation": 0.2086213871524472
+              },
+              {
+                "id": "1:20",
+                "name": "turned-9",
+                "type": "FRAME",
+                "clipsContent": false,
+                "absoluteBoundingBox": {
+                  "x": 132.7306184557143,
+                  "y": 67.53744554824007,
+                  "width": 34.53876308857141,
+                  "height": 44.925108903519856
+                },
+                "strokes": [
+                  {
+                    "type": "SOLID",
+                    "color": {
+                      "r": 1.0,
+                      "g": 1.0,
+                      "b": 1.0,
+                      "a": 1.0
+                    }
+                  }
+                ],
+                "strokeWeight": 3,
+                "strokeAlign": "INSIDE",
+                "size": {
+                  "x": 40,
+                  "y": 26
+                },
+                "rotation": 1.8039614065535141
+              },
+              {
+                "id": "1:21",
+                "name": "turned-9-half",
+                "type": "FRAME",
+                "clipsContent": false,
+                "absoluteBoundingBox": {
+                  "x": 192.7306184557143,
+                  "y": 67.53744554824007,
+                  "width": 34.53876308857141,
+                  "height": 44.925108903519856
+                },
+                "strokes": [
+                  {
+                    "opacity": 0.5,
+                    "type": "SOLID",
+                    "color": {
+                      "r": 1.0,
+                      "g": 1.0,
+                      "b": 1.0,
+                      "a": 1.0
+                    }
+                  }
+                ],
+                "strokeWeight": 3,
+                "strokeAlign": "INSIDE",
+                "size": {
+                  "x": 40,
+                  "y": 26
+                },
+                "rotation": 1.8039614065535141
+              },
+              {
+                "id": "1:22",
+                "name": "turned-10",
+                "type": "FRAME",
+                "clipsContent": false,
+                "absoluteBoundingBox": {
+                  "x": 247.34721700424427,
+                  "y": 72.33199268432664,
+                  "width": 45.305565991511465,
+                  "height": 35.336014631346735
+                },
+                "strokes": [
+                  {
+                    "type": "SOLID",
+                    "color": {
+                      "r": 1.0,
+                      "g": 1.0,
+                      "b": 1.0,
+                      "a": 1.0
+                    }
+                  }
+                ],
+                "strokeWeight": 3,
+                "strokeAlign": "CENTER",
+                "size": {
+                  "x": 40,
+                  "y": 26
+                },
+                "rotation": 3.399301425954581
+              },
+              {
+                "id": "1:23",
+                "name": "turned-10-half",
+                "type": "FRAME",
+                "clipsContent": false,
+                "absoluteBoundingBox": {
+                  "x": 307.34721700424427,
+                  "y": 72.33199268432664,
+                  "width": 45.305565991511465,
+                  "height": 35.336014631346735
+                },
+                "strokes": [
+                  {
+                    "opacity": 0.5,
+                    "type": "SOLID",
+                    "color": {
+                      "r": 1.0,
+                      "g": 1.0,
+                      "b": 1.0,
+                      "a": 1.0
+                    }
+                  }
+                ],
+                "strokeWeight": 3,
+                "strokeAlign": "CENTER",
+                "size": {
+                  "x": 40,
+                  "y": 26
+                },
+                "rotation": 3.399301425954581
+              },
+              {
+                "id": "1:24",
+                "name": "turned-11",
+                "type": "FRAME",
+                "clipsContent": false,
+                "absoluteBoundingBox": {
+                  "x": 371.94400945989656,
+                  "y": 67.170633649683,
+                  "width": 36.11198108020684,
+                  "height": 45.65873270063401
+                },
+                "strokes": [
+                  {
+                    "type": "SOLID",
+                    "color": {
+                      "r": 1.0,
+                      "g": 1.0,
+                      "b": 1.0,
+                      "a": 1.0
+                    }
+                  }
+                ],
+                "strokeWeight": 3,
+                "strokeAlign": "OUTSIDE",
+                "size": {
+                  "x": 40,
+                  "y": 26
+                },
+                "rotation": 4.994641445355648
+              },
+              {
+                "id": "1:25",
+                "name": "turned-11-half",
+                "type": "FRAME",
+                "clipsContent": false,
+                "absoluteBoundingBox": {
+                  "x": 431.94400945989656,
+                  "y": 67.170633649683,
+                  "width": 36.11198108020684,
+                  "height": 45.65873270063401
+                },
+                "strokes": [
+                  {
+                    "opacity": 0.5,
+                    "type": "SOLID",
+                    "color": {
+                      "r": 1.0,
+                      "g": 1.0,
+                      "b": 1.0,
+                      "a": 1.0
+                    }
+                  }
+                ],
+                "strokeWeight": 3,
+                "strokeAlign": "OUTSIDE",
+                "size": {
+                  "x": 40,
+                  "y": 26
+                },
+                "rotation": 4.994641445355648
+              },
+              {
+                "id": "1:26",
+                "name": "turned-12",
+                "type": "FRAME",
+                "clipsContent": false,
+                "absoluteBoundingBox": {
+                  "x": 487.00780185176615,
+                  "y": 71.56690248901091,
+                  "width": 45.984396296467686,
+                  "height": 36.866195021978164
+                },
+                "strokes": [
+                  {
+                    "type": "SOLID",
+                    "color": {
+                      "r": 1.0,
+                      "g": 1.0,
+                      "b": 1.0,
+                      "a": 1.0
+                    }
+                  }
+                ],
+                "strokeWeight": 3,
+                "strokeAlign": "INSIDE",
+                "cornerRadius": 4,
+                "size": {
+                  "x": 40,
+                  "y": 26
+                },
+                "rotation": 0.30679615757712825
+              },
+              {
+                "id": "1:27",
+                "name": "turned-12-half",
+                "type": "FRAME",
+                "clipsContent": false,
+                "absoluteBoundingBox": {
+                  "x": 547.0078018517662,
+                  "y": 71.56690248901091,
+                  "width": 45.984396296467686,
+                  "height": 36.866195021978164
+                },
+                "strokes": [
+                  {
+                    "opacity": 0.5,
+                    "type": "SOLID",
+                    "color": {
+                      "r": 1.0,
+                      "g": 1.0,
+                      "b": 1.0,
+                      "a": 1.0
+                    }
+                  }
+                ],
+                "strokeWeight": 3,
+                "strokeAlign": "INSIDE",
+                "cornerRadius": 4,
+                "size": {
+                  "x": 40,
+                  "y": 26
+                },
+                "rotation": 0.30679615757712825
+              },
+              {
+                "id": "1:28",
+                "name": "turned-13",
+                "type": "FRAME",
+                "clipsContent": false,
+                "absoluteBoundingBox": {
+                  "x": 611.200898926808,
+                  "y": 66.85881969428016,
+                  "width": 37.59820214638407,
+                  "height": 46.282360611439685
+                },
+                "strokes": [
+                  {
+                    "type": "SOLID",
+                    "color": {
+                      "r": 1.0,
+                      "g": 1.0,
+                      "b": 1.0,
+                      "a": 1.0
+                    }
+                  }
+                ],
+                "strokeWeight": 3,
+                "strokeAlign": "CENTER",
+                "cornerRadius": 4,
+                "size": {
+                  "x": 40,
+                  "y": 26
+                },
+                "rotation": 1.902136176978195
+              },
+              {
+                "id": "1:29",
+                "name": "turned-13-half",
+                "type": "FRAME",
+                "clipsContent": false,
+                "absoluteBoundingBox": {
+                  "x": 671.200898926808,
+                  "y": 66.85881969428016,
+                  "width": 37.59820214638407,
+                  "height": 46.282360611439685
+                },
+                "strokes": [
+                  {
+                    "opacity": 0.5,
+                    "type": "SOLID",
+                    "color": {
+                      "r": 1.0,
+                      "g": 1.0,
+                      "b": 1.0,
+                      "a": 1.0
+                    }
+                  }
+                ],
+                "strokeWeight": 3,
+                "strokeAlign": "CENTER",
+                "cornerRadius": 4,
+                "size": {
+                  "x": 40,
+                  "y": 26
+                },
+                "rotation": 1.902136176978195
+              },
+              {
+                "id": "1:30",
+                "name": "turned-14",
+                "type": "FRAME",
+                "clipsContent": false,
+                "absoluteBoundingBox": {
+                  "x": 726.7237769185059,
+                  "y": 70.84621924014783,
+                  "width": 46.552446162988296,
+                  "height": 38.307561519704336
+                },
+                "strokes": [
+                  {
+                    "type": "SOLID",
+                    "color": {
+                      "r": 1.0,
+                      "g": 1.0,
+                      "b": 1.0,
+                      "a": 1.0
+                    }
+                  }
+                ],
+                "strokeWeight": 3,
+                "strokeAlign": "OUTSIDE",
+                "cornerRadius": 4,
+                "size": {
+                  "x": 40,
+                  "y": 26
+                },
+                "rotation": 3.497476196379262
+              },
+              {
+                "id": "1:31",
+                "name": "turned-14-half",
+                "type": "FRAME",
+                "clipsContent": false,
+                "absoluteBoundingBox": {
+                  "x": 786.7237769185059,
+                  "y": 70.84621924014783,
+                  "width": 46.552446162988296,
+                  "height": 38.307561519704336
+                },
+                "strokes": [
+                  {
+                    "opacity": 0.5,
+                    "type": "SOLID",
+                    "color": {
+                      "r": 1.0,
+                      "g": 1.0,
+                      "b": 1.0,
+                      "a": 1.0
+                    }
+                  }
+                ],
+                "strokeWeight": 3,
+                "strokeAlign": "OUTSIDE",
+                "cornerRadius": 4,
+                "size": {
+                  "x": 40,
+                  "y": 26
+                },
+                "rotation": 3.497476196379262
+              },
+              {
+                "id": "1:32",
+                "name": "turned-15",
+                "type": "FRAME",
+                "clipsContent": false,
+                "absoluteBoundingBox": {
+                  "x": 850.5030770748115,
+                  "y": 66.6027548691618,
+                  "width": 38.9938458503771,
+                  "height": 46.794490261676394
+                },
+                "strokes": [
+                  {
+                    "type": "SOLID",
+                    "color": {
+                      "r": 1.0,
+                      "g": 1.0,
+                      "b": 1.0,
+                      "a": 1.0
+                    }
+                  }
+                ],
+                "strokeWeight": 3,
+                "strokeAlign": "INSIDE",
+                "rectangleCornerRadii": [
+                  0,
+                  5,
+                  2,
+                  4
+                ],
+                "size": {
+                  "x": 40,
+                  "y": 26
+                },
+                "rotation": 5.092816215780329
+              },
+              {
+                "id": "1:33",
+                "name": "turned-15-half",
+                "type": "FRAME",
+                "clipsContent": false,
+                "absoluteBoundingBox": {
+                  "x": 910.5030770748115,
+                  "y": 66.6027548691618,
+                  "width": 38.9938458503771,
+                  "height": 46.794490261676394
+                },
+                "strokes": [
+                  {
+                    "opacity": 0.5,
+                    "type": "SOLID",
+                    "color": {
+                      "r": 1.0,
+                      "g": 1.0,
+                      "b": 1.0,
+                      "a": 1.0
+                    }
+                  }
+                ],
+                "strokeWeight": 3,
+                "strokeAlign": "INSIDE",
+                "rectangleCornerRadii": [
+                  0,
+                  5,
+                  2,
+                  4
+                ],
+                "size": {
+                  "x": 40,
+                  "y": 26
+                },
+                "rotation": 5.092816215780329
+              },
+              {
+                "id": "1:34",
+                "name": "turned-16",
+                "type": "FRAME",
+                "clipsContent": false,
+                "absoluteBoundingBox": {
+                  "x": 6.495826445405218,
+                  "y": 130.17167912680827,
+                  "width": 47.008347109189565,
+                  "height": 39.65664174638343
+                },
+                "strokes": [
+                  {
+                    "type": "SOLID",
+                    "color": {
+                      "r": 1.0,
+                      "g": 1.0,
+                      "b": 1.0,
+                      "a": 1.0
+                    }
+                  }
+                ],
+                "strokeWeight": 3,
+                "strokeAlign": "CENTER",
+                "rectangleCornerRadii": [
+                  0,
+                  5,
+                  2,
+                  4
+                ],
+                "size": {
+                  "x": 40,
+                  "y": 26
+                },
+                "rotation": 0.4049709280018093
+              },
+              {
+                "id": "1:35",
+                "name": "turned-16-half",
+                "type": "FRAME",
+                "clipsContent": false,
+                "absoluteBoundingBox": {
+                  "x": 66.49582644540521,
+                  "y": 130.17167912680827,
+                  "width": 47.008347109189565,
+                  "height": 39.65664174638343
+                },
+                "strokes": [
+                  {
+                    "opacity": 0.5,
+                    "type": "SOLID",
+                    "color": {
+                      "r": 1.0,
+                      "g": 1.0,
+                      "b": 1.0,
+                      "a": 1.0
+                    }
+                  }
+                ],
+                "strokeWeight": 3,
+                "strokeAlign": "CENTER",
+                "rectangleCornerRadii": [
+                  0,
+                  5,
+                  2,
+                  4
+                ],
+                "size": {
+                  "x": 40,
+                  "y": 26
+                },
+                "rotation": 0.4049709280018093
+              },
+              {
+                "id": "1:36",
+                "name": "turned-17",
+                "type": "FRAME",
+                "clipsContent": false,
+                "absoluteBoundingBox": {
+                  "x": 129.85222501787047,
+                  "y": 126.40305605692026,
+                  "width": 40.29554996425907,
+                  "height": 47.19388788615946
+                },
+                "strokes": [
+                  {
+                    "type": "SOLID",
+                    "color": {
+                      "r": 1.0,
+                      "g": 1.0,
+                      "b": 1.0,
+                      "a": 1.0
+                    }
+                  }
+                ],
+                "strokeWeight": 3,
+                "strokeAlign": "OUTSIDE",
+                "rectangleCornerRadii": [
+                  0,
+                  5,
+                  2,
+                  4
+                ],
+                "size": {
+                  "x": 40,
+                  "y": 26
+                },
+                "rotation": 2.000310947402876
+              },
+              {
+                "id": "1:37",
+                "name": "turned-17-half",
+                "type": "FRAME",
+                "clipsContent": false,
+                "absoluteBoundingBox": {
+                  "x": 189.85222501787047,
+                  "y": 126.40305605692026,
+                  "width": 40.29554996425907,
+                  "height": 47.19388788615946
+                },
+                "strokes": [
+                  {
+                    "opacity": 0.5,
+                    "type": "SOLID",
+                    "color": {
+                      "r": 1.0,
+                      "g": 1.0,
+                      "b": 1.0,
+                      "a": 1.0
+                    }
+                  }
+                ],
+                "strokeWeight": 3,
+                "strokeAlign": "OUTSIDE",
+                "rectangleCornerRadii": [
+                  0,
+                  5,
+                  2,
+                  4
+                ],
+                "size": {
+                  "x": 40,
+                  "y": 26
+                },
+                "rotation": 2.000310947402876
+              },
+              {
+                "id": "1:38",
+                "name": "turned-18",
+                "type": "FRAME",
+                "clipsContent": false,
+                "absoluteBoundingBox": {
+                  "x": 246.32449958512007,
+                  "y": 129.54490717520804,
+                  "width": 47.351000829759876,
+                  "height": 40.910185649583894
+                },
+                "strokes": [
+                  {
+                    "type": "SOLID",
+                    "color": {
+                      "r": 1.0,
+                      "g": 1.0,
+                      "b": 1.0,
+                      "a": 1.0
+                    }
+                  }
+                ],
+                "strokeWeight": 3,
+                "strokeAlign": "INSIDE",
+                "size": {
+                  "x": 40,
+                  "y": 26
+                },
+                "rotation": 3.5956509668039427
+              },
+              {
+                "id": "1:39",
+                "name": "turned-18-half",
+                "type": "FRAME",
+                "clipsContent": false,
+                "absoluteBoundingBox": {
+                  "x": 306.32449958512007,
+                  "y": 129.54490717520804,
+                  "width": 47.351000829759876,
+                  "height": 40.910185649583894
+                },
+                "strokes": [
+                  {
+                    "opacity": 0.5,
+                    "type": "SOLID",
+                    "color": {
+                      "r": 1.0,
+                      "g": 1.0,
+                      "b": 1.0,
+                      "a": 1.0
+                    }
+                  }
+                ],
+                "strokeWeight": 3,
+                "strokeAlign": "INSIDE",
+                "size": {
+                  "x": 40,
+                  "y": 26
+                },
+                "rotation": 3.5956509668039427
+              },
+              {
+                "id": "1:40",
+                "name": "turned-19",
+                "type": "FRAME",
+                "clipsContent": false,
+                "absoluteBoundingBox": {
+                  "x": 369.2499107155981,
+                  "y": 126.2602043494858,
+                  "width": 41.50017856880379,
+                  "height": 47.47959130102839
+                },
+                "strokes": [
+                  {
+                    "type": "SOLID",
+                    "color": {
+                      "r": 1.0,
+                      "g": 1.0,
+                      "b": 1.0,
+                      "a": 1.0
+                    }
+                  }
+                ],
+                "strokeWeight": 3,
+                "strokeAlign": "CENTER",
+                "size": {
+                  "x": 40,
+                  "y": 26
+                },
+                "rotation": 5.190990986205009
+              },
+              {
+                "id": "1:41",
+                "name": "turned-19-half",
+                "type": "FRAME",
+                "clipsContent": false,
+                "absoluteBoundingBox": {
+                  "x": 429.2499107155981,
+                  "y": 126.2602043494858,
+                  "width": 41.50017856880379,
+                  "height": 47.47959130102839
+                },
+                "strokes": [
+                  {
+                    "opacity": 0.5,
+                    "type": "SOLID",
+                    "color": {
+                      "r": 1.0,
+                      "g": 1.0,
+                      "b": 1.0,
+                      "a": 1.0
+                    }
+                  }
+                ],
+                "strokeWeight": 3,
+                "strokeAlign": "CENTER",
+                "size": {
+                  "x": 40,
+                  "y": 26
+                },
+                "rotation": 5.190990986205009
+              },
+              {
+                "id": "1:42",
+                "name": "turned-20",
+                "type": "FRAME",
+                "clipsContent": false,
+                "absoluteBoundingBox": {
+                  "x": 486.21020907906325,
+                  "y": 128.96741333387726,
+                  "width": 47.579581841873456,
+                  "height": 42.06517333224548
+                },
+                "strokes": [
+                  {
+                    "type": "SOLID",
+                    "color": {
+                      "r": 1.0,
+                      "g": 1.0,
+                      "b": 1.0,
+                      "a": 1.0
+                    }
+                  }
+                ],
+                "strokeWeight": 3,
+                "strokeAlign": "OUTSIDE",
+                "size": {
+                  "x": 40,
+                  "y": 26
+                },
+                "rotation": 0.5031456984264903
+              },
+              {
+                "id": "1:43",
+                "name": "turned-20-half",
+                "type": "FRAME",
+                "clipsContent": false,
+                "absoluteBoundingBox": {
+                  "x": 546.2102090790632,
+                  "y": 128.96741333387726,
+                  "width": 47.579581841873456,
+                  "height": 42.06517333224548
+                },
+                "strokes": [
+                  {
+                    "opacity": 0.5,
+                    "type": "SOLID",
+                    "color": {
+                      "r": 1.0,
+                      "g": 1.0,
+                      "b": 1.0,
+                      "a": 1.0
+                    }
+                  }
+                ],
+                "strokeWeight": 3,
+                "strokeAlign": "OUTSIDE",
+                "size": {
+                  "x": 40,
+                  "y": 26
+                },
+                "rotation": 0.5031456984264903
+              },
+              {
+                "id": "1:44",
+                "name": "turned-21",
+                "type": "FRAME",
+                "clipsContent": false,
+                "absoluteBoundingBox": {
+                  "x": 608.697585195905,
+                  "y": 126.17454388913393,
+                  "width": 42.60482960818996,
+                  "height": 47.65091222173213
+                },
+                "strokes": [
+                  {
+                    "type": "SOLID",
+                    "color": {
+                      "r": 1.0,
+                      "g": 1.0,
+                      "b": 1.0,
+                      "a": 1.0
+                    }
+                  }
+                ],
+                "strokeWeight": 3,
+                "strokeAlign": "INSIDE",
+                "cornerRadius": 4,
+                "size": {
+                  "x": 40,
+                  "y": 26
+                },
+                "rotation": 2.098485717827557
+              },
+              {
+                "id": "1:45",
+                "name": "turned-21-half",
+                "type": "FRAME",
+                "clipsContent": false,
+                "absoluteBoundingBox": {
+                  "x": 668.697585195905,
+                  "y": 126.17454388913393,
+                  "width": 42.60482960818996,
+                  "height": 47.65091222173213
+                },
+                "strokes": [
+                  {
+                    "opacity": 0.5,
+                    "type": "SOLID",
+                    "color": {
+                      "r": 1.0,
+                      "g": 1.0,
+                      "b": 1.0,
+                      "a": 1.0
+                    }
+                  }
+                ],
+                "strokeWeight": 3,
+                "strokeAlign": "INSIDE",
+                "cornerRadius": 4,
+                "size": {
+                  "x": 40,
+                  "y": 26
+                },
+                "rotation": 2.098485717827557
+              },
+              {
+                "id": "1:46",
+                "name": "turned-22",
+                "type": "FRAME",
+                "clipsContent": false,
+                "absoluteBoundingBox": {
+                  "x": 726.1532302630746,
+                  "y": 128.44058883606218,
+                  "width": 47.6935394738508,
+                  "height": 43.11882232787565
+                },
+                "strokes": [
+                  {
+                    "type": "SOLID",
+                    "color": {
+                      "r": 1.0,
+                      "g": 1.0,
+                      "b": 1.0,
+                      "a": 1.0
+                    }
+                  }
+                ],
+                "strokeWeight": 3,
+                "strokeAlign": "CENTER",
+                "cornerRadius": 4,
+                "size": {
+                  "x": 40,
+                  "y": 26
+                },
+                "rotation": 3.693825737228624
+              },
+              {
+                "id": "1:47",
+                "name": "turned-22-half",
+                "type": "FRAME",
+                "clipsContent": false,
+                "absoluteBoundingBox": {
+                  "x": 786.1532302630746,
+                  "y": 128.44058883606218,
+                  "width": 47.6935394738508,
+                  "height": 43.11882232787565
+                },
+                "strokes": [
+                  {
+                    "opacity": 0.5,
+                    "type": "SOLID",
+                    "color": {
+                      "r": 1.0,
+                      "g": 1.0,
+                      "b": 1.0,
+                      "a": 1.0
+                    }
+                  }
+                ],
+                "strokeWeight": 3,
+                "strokeAlign": "CENTER",
+                "cornerRadius": 4,
+                "size": {
+                  "x": 40,
+                  "y": 26
+                },
+                "rotation": 3.693825737228624
+              },
+              {
+                "id": "1:48",
+                "name": "turned-23",
+                "type": "FRAME",
+                "clipsContent": false,
+                "absoluteBoundingBox": {
+                  "x": 848.1965790593462,
+                  "y": 126.14628103941664,
+                  "width": 43.606841881307645,
+                  "height": 47.70743792116673
+                },
+                "strokes": [
+                  {
+                    "type": "SOLID",
+                    "color": {
+                      "r": 1.0,
+                      "g": 1.0,
+                      "b": 1.0,
+                      "a": 1.0
+                    }
+                  }
+                ],
+                "strokeWeight": 3,
+                "strokeAlign": "OUTSIDE",
+                "cornerRadius": 4,
+                "size": {
+                  "x": 40,
+                  "y": 26
+                },
+                "rotation": 5.289165756629691
+              },
+              {
+                "id": "1:49",
+                "name": "turned-23-half",
+                "type": "FRAME",
+                "clipsContent": false,
+                "absoluteBoundingBox": {
+                  "x": 908.1965790593462,
+                  "y": 126.14628103941664,
+                  "width": 43.606841881307645,
+                  "height": 47.70743792116673
+                },
+                "strokes": [
+                  {
+                    "opacity": 0.5,
+                    "type": "SOLID",
+                    "color": {
+                      "r": 1.0,
+                      "g": 1.0,
+                      "b": 1.0,
+                      "a": 1.0
+                    }
+                  }
+                ],
+                "strokeWeight": 3,
+                "strokeAlign": "OUTSIDE",
+                "cornerRadius": 4,
+                "size": {
+                  "x": 40,
+                  "y": 26
+                },
+                "rotation": 5.289165756629691
+              },
+              {
+                "id": "1:50",
+                "name": "turned-24",
+                "type": "FRAME",
+                "clipsContent": false,
+                "absoluteBoundingBox": {
+                  "x": 6.153700404112524,
+                  "y": 187.96570284812242,
+                  "width": 47.69259919177495,
+                  "height": 44.068594303755184
+                },
+                "strokes": [
+                  {
+                    "type": "SOLID",
+                    "color": {
+                      "r": 1.0,
+                      "g": 1.0,
+                      "b": 1.0,
+                      "a": 1.0
+                    }
+                  }
+                ],
+                "strokeWeight": 3,
+                "strokeAlign": "INSIDE",
+                "rectangleCornerRadii": [
+                  0,
+                  5,
+                  2,
+                  4
+                ],
+                "size": {
+                  "x": 40,
+                  "y": 26
+                },
+                "rotation": 0.6013204688511713
+              },
+              {
+                "id": "1:51",
+                "name": "turned-24-half",
+                "type": "FRAME",
+                "clipsContent": false,
+                "absoluteBoundingBox": {
+                  "x": 66.15370040411253,
+                  "y": 187.96570284812242,
+                  "width": 47.69259919177495,
+                  "height": 44.068594303755184
+                },
+                "strokes": [
+                  {
+                    "opacity": 0.5,
+                    "type": "SOLID",
+                    "color": {
+                      "r": 1.0,
+                      "g": 1.0,
+                      "b": 1.0,
+                      "a": 1.0
+                    }
+                  }
+                ],
+                "strokeWeight": 3,
+                "strokeAlign": "INSIDE",
+                "rectangleCornerRadii": [
+                  0,
+                  5,
+                  2,
+                  4
+                ],
+                "size": {
+                  "x": 40,
+                  "y": 26
+                },
+                "rotation": 0.6013204688511713
+              },
+              {
+                "id": "1:52",
+                "name": "turned-25",
+                "type": "FRAME",
+                "clipsContent": false,
+                "absoluteBoundingBox": {
+                  "x": 127.74809927358748,
+                  "y": 186.1754838880144,
+                  "width": 44.503801452825016,
+                  "height": 47.6490322239712
+                },
+                "strokes": [
+                  {
+                    "type": "SOLID",
+                    "color": {
+                      "r": 1.0,
+                      "g": 1.0,
+                      "b": 1.0,
+                      "a": 1.0
+                    }
+                  }
+                ],
+                "strokeWeight": 3,
+                "strokeAlign": "CENTER",
+                "rectangleCornerRadii": [
+                  0,
+                  5,
+                  2,
+                  4
+                ],
+                "size": {
+                  "x": 40,
+                  "y": 26
+                },
+                "rotation": 2.1966604882522383
+              },
+              {
+                "id": "1:53",
+                "name": "turned-25-half",
+                "type": "FRAME",
+                "clipsContent": false,
+                "absoluteBoundingBox": {
+                  "x": 187.74809927358748,
+                  "y": 186.1754838880144,
+                  "width": 44.503801452825016,
+                  "height": 47.6490322239712
+                },
+                "strokes": [
+                  {
+                    "opacity": 0.5,
+                    "type": "SOLID",
+                    "color": {
+                      "r": 1.0,
+                      "g": 1.0,
+                      "b": 1.0,
+                      "a": 1.0
+                    }
+                  }
+                ],
+                "strokeWeight": 3,
+                "strokeAlign": "CENTER",
+                "rectangleCornerRadii": [
+                  0,
+                  5,
+                  2,
+                  4
+                ],
+                "size": {
+                  "x": 40,
+                  "y": 26
+                },
+                "rotation": 2.1966604882522383
+              },
+              {
+                "id": "1:54",
+                "name": "turned-26",
+                "type": "FRAME",
+                "clipsContent": false,
+                "absoluteBoundingBox": {
+                  "x": 246.2116183695661,
+                  "y": 187.543899411998,
+                  "width": 47.57676326086781,
+                  "height": 44.91220117600399
+                },
+                "strokes": [
+                  {
+                    "type": "SOLID",
+                    "color": {
+                      "r": 1.0,
+                      "g": 1.0,
+                      "b": 1.0,
+                      "a": 1.0
+                    }
+                  }
+                ],
+                "strokeWeight": 3,
+                "strokeAlign": "OUTSIDE",
+                "rectangleCornerRadii": [
+                  0,
+                  5,
+                  2,
+                  4
+                ],
+                "size": {
+                  "x": 40,
+                  "y": 26
+                },
+                "rotation": 3.792000507653305
+              },
+              {
+                "id": "1:55",
+                "name": "turned-26-half",
+                "type": "FRAME",
+                "clipsContent": false,
+                "absoluteBoundingBox": {
+                  "x": 306.2116183695661,
+                  "y": 187.543899411998,
+                  "width": 47.57676326086781,
+                  "height": 44.91220117600399
+                },
+                "strokes": [
+                  {
+                    "opacity": 0.5,
+                    "type": "SOLID",
+                    "color": {
+                      "r": 1.0,
+                      "g": 1.0,
+                      "b": 1.0,
+                      "a": 1.0
+                    }
+                  }
+                ],
+                "strokeWeight": 3,
+                "strokeAlign": "OUTSIDE",
+                "rectangleCornerRadii": [
+                  0,
+                  5,
+                  2,
+                  4
+                ],
+                "size": {
+                  "x": 40,
+                  "y": 26
+                },
+                "rotation": 3.792000507653305
+              },
+              {
+                "id": "1:56",
+                "name": "turned-27",
+                "type": "FRAME",
+                "clipsContent": false,
+                "absoluteBoundingBox": {
+                  "x": 367.353226265715,
+                  "y": 186.26208208270708,
+                  "width": 45.293547468569905,
+                  "height": 47.47583583458583
+                },
+                "strokes": [
+                  {
+                    "type": "SOLID",
+                    "color": {
+                      "r": 1.0,
+                      "g": 1.0,
+                      "b": 1.0,
+                      "a": 1.0
+                    }
+                  }
+                ],
+                "strokeWeight": 3,
+                "strokeAlign": "INSIDE",
+                "size": {
+                  "x": 40,
+                  "y": 26
+                },
+                "rotation": 5.387340527054372
+              },
+              {
+                "id": "1:57",
+                "name": "turned-27-half",
+                "type": "FRAME",
+                "clipsContent": false,
+                "absoluteBoundingBox": {
+                  "x": 427.353226265715,
+                  "y": 186.26208208270708,
+                  "width": 45.293547468569905,
+                  "height": 47.47583583458583
+                },
+                "strokes": [
+                  {
+                    "opacity": 0.5,
+                    "type": "SOLID",
+                    "color": {
+                      "r": 1.0,
+                      "g": 1.0,
+                      "b": 1.0,
+                      "a": 1.0
+                    }
+                  }
+                ],
+                "strokeWeight": 3,
+                "strokeAlign": "INSIDE",
+                "size": {
+                  "x": 40,
+                  "y": 26
+                },
+                "rotation": 5.387340527054372
+              },
+              {
+                "id": "1:58",
+                "name": "turned-28",
+                "type": "FRAME",
+                "clipsContent": false,
+                "absoluteBoundingBox": {
+                  "x": 486.32684462998355,
+                  "y": 187.1761946891122,
+                  "width": 47.34631074003293,
+                  "height": 45.647610621775584
+                },
+                "strokes": [
+                  {
+                    "type": "SOLID",
+                    "color": {
+                      "r": 1.0,
+                      "g": 1.0,
+                      "b": 1.0,
+                      "a": 1.0
+                    }
+                  }
+                ],
+                "strokeWeight": 3,
+                "strokeAlign": "CENTER",
+                "size": {
+                  "x": 40,
+                  "y": 26
+                },
+                "rotation": 0.6994952392758523
+              },
+              {
+                "id": "1:59",
+                "name": "turned-28-half",
+                "type": "FRAME",
+                "clipsContent": false,
+                "absoluteBoundingBox": {
+                  "x": 546.3268446299835,
+                  "y": 187.1761946891122,
+                  "width": 47.34631074003293,
+                  "height": 45.647610621775584
+                },
+                "strokes": [
+                  {
+                    "opacity": 0.5,
+                    "type": "SOLID",
+                    "color": {
+                      "r": 1.0,
+                      "g": 1.0,
+                      "b": 1.0,
+                      "a": 1.0
+                    }
+                  }
+                ],
+                "strokeWeight": 3,
+                "strokeAlign": "CENTER",
+                "size": {
+                  "x": 40,
+                  "y": 26
+                },
+                "rotation": 0.6994952392758523
+              },
+              {
+                "id": "1:60",
+                "name": "turned-29",
+                "type": "FRAME",
+                "clipsContent": false,
+                "absoluteBoundingBox": {
+                  "x": 607.0129113193916,
+                  "y": 186.4058670008586,
+                  "width": 45.97417736121681,
+                  "height": 47.18826599828284
+                },
+                "strokes": [
+                  {
+                    "type": "SOLID",
+                    "color": {
+                      "r": 1.0,
+                      "g": 1.0,
+                      "b": 1.0,
+                      "a": 1.0
+                    }
+                  }
+                ],
+                "strokeWeight": 3,
+                "strokeAlign": "OUTSIDE",
+                "size": {
+                  "x": 40,
+                  "y": 26
+                },
+                "rotation": 2.294835258676919
+              },
+              {
+                "id": "1:61",
+                "name": "turned-29-half",
+                "type": "FRAME",
+                "clipsContent": false,
+                "absoluteBoundingBox": {
+                  "x": 667.0129113193916,
+                  "y": 186.4058670008586,
+                  "width": 45.97417736121681,
+                  "height": 47.18826599828284
+                },
+                "strokes": [
+                  {
+                    "opacity": 0.5,
+                    "type": "SOLID",
+                    "color": {
+                      "r": 1.0,
+                      "g": 1.0,
+                      "b": 1.0,
+                      "a": 1.0
+                    }
+                  }
+                ],
+                "strokeWeight": 3,
+                "strokeAlign": "OUTSIDE",
+                "size": {
+                  "x": 40,
+                  "y": 26
+                },
+                "rotation": 2.294835258676919
+              },
+              {
+                "id": "1:62",
+                "name": "turned-30",
+                "type": "FRAME",
+                "clipsContent": false,
+                "absoluteBoundingBox": {
+                  "x": 726.4991015952108,
+                  "y": 186.86347451234957,
+                  "width": 47.001796809578295,
+                  "height": 46.27305097530086
+                },
+                "strokes": [
+                  {
+                    "type": "SOLID",
+                    "color": {
+                      "r": 1.0,
+                      "g": 1.0,
+                      "b": 1.0,
+                      "a": 1.0
+                    }
+                  }
+                ],
+                "strokeWeight": 3,
+                "strokeAlign": "INSIDE",
+                "cornerRadius": 4,
+                "size": {
+                  "x": 40,
+                  "y": 26
+                },
+                "rotation": 3.890175278077986
+              },
+              {
+                "id": "1:63",
+                "name": "turned-30-half",
+                "type": "FRAME",
+                "clipsContent": false,
+                "absoluteBoundingBox": {
+                  "x": 786.4991015952108,
+                  "y": 186.86347451234957,
+                  "width": 47.001796809578295,
+                  "height": 46.27305097530086
+                },
+                "strokes": [
+                  {
+                    "opacity": 0.5,
+                    "type": "SOLID",
+                    "color": {
+                      "r": 1.0,
+                      "g": 1.0,
+                      "b": 1.0,
+                      "a": 1.0
+                    }
+                  }
+                ],
+                "strokeWeight": 3,
+                "strokeAlign": "INSIDE",
+                "cornerRadius": 4,
+                "size": {
+                  "x": 40,
+                  "y": 26
+                },
+                "rotation": 3.890175278077986
+              },
+              {
+                "id": "1:64",
+                "name": "turned-31",
+                "type": "FRAME",
+                "clipsContent": false,
+                "absoluteBoundingBox": {
+                  "x": 846.727974283131,
+                  "y": 186.60649225200697,
+                  "width": 46.54405143373819,
+                  "height": 46.787015495986054
+                },
+                "strokes": [
+                  {
+                    "type": "SOLID",
+                    "color": {
+                      "r": 1.0,
+                      "g": 1.0,
+                      "b": 1.0,
+                      "a": 1.0
+                    }
+                  }
+                ],
+                "strokeWeight": 3,
+                "strokeAlign": "CENTER",
+                "cornerRadius": 4,
+                "size": {
+                  "x": 40,
+                  "y": 26
+                },
+                "rotation": 5.485515297479052
+              },
+              {
+                "id": "1:65",
+                "name": "turned-31-half",
+                "type": "FRAME",
+                "clipsContent": false,
+                "absoluteBoundingBox": {
+                  "x": 906.727974283131,
+                  "y": 186.60649225200697,
+                  "width": 46.54405143373819,
+                  "height": 46.787015495986054
+                },
+                "strokes": [
+                  {
+                    "opacity": 0.5,
+                    "type": "SOLID",
+                    "color": {
+                      "r": 1.0,
+                      "g": 1.0,
+                      "b": 1.0,
+                      "a": 1.0
+                    }
+                  }
+                ],
+                "strokeWeight": 3,
+                "strokeAlign": "CENTER",
+                "cornerRadius": 4,
+                "size": {
+                  "x": 40,
+                  "y": 26
+                },
+                "rotation": 5.485515297479052
+              },
+              {
+                "id": "1:66",
+                "name": "turned-32",
+                "type": "FRAME",
+                "clipsContent": false,
+                "absoluteBoundingBox": {
+                  "x": 6.727974283130898,
+                  "y": 246.60649225200697,
+                  "width": 46.544051433738204,
+                  "height": 46.78701549598604
+                },
+                "strokes": [
+                  {
+                    "type": "SOLID",
+                    "color": {
+                      "r": 1.0,
+                      "g": 1.0,
+                      "b": 1.0,
+                      "a": 1.0
+                    }
+                  }
+                ],
+                "strokeWeight": 3,
+                "strokeAlign": "OUTSIDE",
+                "cornerRadius": 4,
+                "size": {
+                  "x": 40,
+                  "y": 26
+                },
+                "rotation": 0.7976700097005334
+              },
+              {
+                "id": "1:67",
+                "name": "turned-32-half",
+                "type": "FRAME",
+                "clipsContent": false,
+                "absoluteBoundingBox": {
+                  "x": 66.72797428313089,
+                  "y": 246.60649225200697,
+                  "width": 46.544051433738204,
+                  "height": 46.78701549598604
+                },
+                "strokes": [
+                  {
+                    "opacity": 0.5,
+                    "type": "SOLID",
+                    "color": {
+                      "r": 1.0,
+                      "g": 1.0,
+                      "b": 1.0,
+                      "a": 1.0
+                    }
+                  }
+                ],
+                "strokeWeight": 3,
+                "strokeAlign": "OUTSIDE",
+                "cornerRadius": 4,
+                "size": {
+                  "x": 40,
+                  "y": 26
+                },
+                "rotation": 0.7976700097005334
+              },
+              {
+                "id": "1:68",
+                "name": "turned-33",
+                "type": "FRAME",
+                "clipsContent": false,
+                "absoluteBoundingBox": {
+                  "x": 126.49910159521085,
+                  "y": 246.86347451234957,
+                  "width": 47.001796809578295,
+                  "height": 46.27305097530086
+                },
+                "strokes": [
+                  {
+                    "type": "SOLID",
+                    "color": {
+                      "r": 1.0,
+                      "g": 1.0,
+                      "b": 1.0,
+                      "a": 1.0
+                    }
+                  }
+                ],
+                "strokeWeight": 3,
+                "strokeAlign": "INSIDE",
+                "rectangleCornerRadii": [
+                  0,
+                  5,
+                  2,
+                  4
+                ],
+                "size": {
+                  "x": 40,
+                  "y": 26
+                },
+                "rotation": 2.3930100291016
+              },
+              {
+                "id": "1:69",
+                "name": "turned-33-half",
+                "type": "FRAME",
+                "clipsContent": false,
+                "absoluteBoundingBox": {
+                  "x": 186.49910159521085,
+                  "y": 246.86347451234957,
+                  "width": 47.001796809578295,
+                  "height": 46.27305097530086
+                },
+                "strokes": [
+                  {
+                    "opacity": 0.5,
+                    "type": "SOLID",
+                    "color": {
+                      "r": 1.0,
+                      "g": 1.0,
+                      "b": 1.0,
+                      "a": 1.0
+                    }
+                  }
+                ],
+                "strokeWeight": 3,
+                "strokeAlign": "INSIDE",
+                "rectangleCornerRadii": [
+                  0,
+                  5,
+                  2,
+                  4
+                ],
+                "size": {
+                  "x": 40,
+                  "y": 26
+                },
+                "rotation": 2.3930100291016
+              },
+              {
+                "id": "1:70",
+                "name": "turned-34",
+                "type": "FRAME",
+                "clipsContent": false,
+                "absoluteBoundingBox": {
+                  "x": 247.0129113193916,
+                  "y": 246.4058670008586,
+                  "width": 45.97417736121681,
+                  "height": 47.18826599828284
+                },
+                "strokes": [
+                  {
+                    "type": "SOLID",
+                    "color": {
+                      "r": 1.0,
+                      "g": 1.0,
+                      "b": 1.0,
+                      "a": 1.0
+                    }
+                  }
+                ],
+                "strokeWeight": 3,
+                "strokeAlign": "CENTER",
+                "rectangleCornerRadii": [
+                  0,
+                  5,
+                  2,
+                  4
+                ],
+                "size": {
+                  "x": 40,
+                  "y": 26
+                },
+                "rotation": 3.9883500485026673
+              },
+              {
+                "id": "1:71",
+                "name": "turned-34-half",
+                "type": "FRAME",
+                "clipsContent": false,
+                "absoluteBoundingBox": {
+                  "x": 307.0129113193916,
+                  "y": 246.4058670008586,
+                  "width": 45.97417736121681,
+                  "height": 47.18826599828284
+                },
+                "strokes": [
+                  {
+                    "opacity": 0.5,
+                    "type": "SOLID",
+                    "color": {
+                      "r": 1.0,
+                      "g": 1.0,
+                      "b": 1.0,
+                      "a": 1.0
+                    }
+                  }
+                ],
+                "strokeWeight": 3,
+                "strokeAlign": "CENTER",
+                "rectangleCornerRadii": [
+                  0,
+                  5,
+                  2,
+                  4
+                ],
+                "size": {
+                  "x": 40,
+                  "y": 26
+                },
+                "rotation": 3.9883500485026673
+              },
+              {
+                "id": "1:72",
+                "name": "turned-35",
+                "type": "FRAME",
+                "clipsContent": false,
+                "absoluteBoundingBox": {
+                  "x": 366.32684462998355,
+                  "y": 247.1761946891122,
+                  "width": 47.34631074003293,
+                  "height": 45.647610621775584
+                },
+                "strokes": [
+                  {
+                    "type": "SOLID",
+                    "color": {
+                      "r": 1.0,
+                      "g": 1.0,
+                      "b": 1.0,
+                      "a": 1.0
+                    }
+                  }
+                ],
+                "strokeWeight": 3,
+                "strokeAlign": "OUTSIDE",
+                "rectangleCornerRadii": [
+                  0,
+                  5,
+                  2,
+                  4
+                ],
+                "size": {
+                  "x": 40,
+                  "y": 26
+                },
+                "rotation": 5.583690067903734
+              },
+              {
+                "id": "1:73",
+                "name": "turned-35-half",
+                "type": "FRAME",
+                "clipsContent": false,
+                "absoluteBoundingBox": {
+                  "x": 426.32684462998355,
+                  "y": 247.1761946891122,
+                  "width": 47.34631074003293,
+                  "height": 45.647610621775584
+                },
+                "strokes": [
+                  {
+                    "opacity": 0.5,
+                    "type": "SOLID",
+                    "color": {
+                      "r": 1.0,
+                      "g": 1.0,
+                      "b": 1.0,
+                      "a": 1.0
+                    }
+                  }
+                ],
+                "strokeWeight": 3,
+                "strokeAlign": "OUTSIDE",
+                "rectangleCornerRadii": [
+                  0,
+                  5,
+                  2,
+                  4
+                ],
+                "size": {
+                  "x": 40,
+                  "y": 26
+                },
+                "rotation": 5.583690067903734
+              },
+              {
+                "id": "1:74",
+                "name": "turned-36",
+                "type": "FRAME",
+                "clipsContent": false,
+                "absoluteBoundingBox": {
+                  "x": 487.353226265715,
+                  "y": 246.26208208270708,
+                  "width": 45.29354746856991,
+                  "height": 47.47583583458582
+                },
+                "strokes": [
+                  {
+                    "type": "SOLID",
+                    "color": {
+                      "r": 1.0,
+                      "g": 1.0,
+                      "b": 1.0,
+                      "a": 1.0
+                    }
+                  }
+                ],
+                "strokeWeight": 3,
+                "strokeAlign": "INSIDE",
+                "size": {
+                  "x": 40,
+                  "y": 26
+                },
+                "rotation": 0.8958447801252144
+              },
+              {
+                "id": "1:75",
+                "name": "turned-36-half",
+                "type": "FRAME",
+                "clipsContent": false,
+                "absoluteBoundingBox": {
+                  "x": 547.3532262657151,
+                  "y": 246.26208208270708,
+                  "width": 45.29354746856991,
+                  "height": 47.47583583458582
+                },
+                "strokes": [
+                  {
+                    "opacity": 0.5,
+                    "type": "SOLID",
+                    "color": {
+                      "r": 1.0,
+                      "g": 1.0,
+                      "b": 1.0,
+                      "a": 1.0
+                    }
+                  }
+                ],
+                "strokeWeight": 3,
+                "strokeAlign": "INSIDE",
+                "size": {
+                  "x": 40,
+                  "y": 26
+                },
+                "rotation": 0.8958447801252144
+              },
+              {
+                "id": "1:76",
+                "name": "turned-37",
+                "type": "FRAME",
+                "clipsContent": false,
+                "absoluteBoundingBox": {
+                  "x": 606.211618369566,
+                  "y": 247.543899411998,
+                  "width": 47.57676326086781,
+                  "height": 44.912201176004
+                },
+                "strokes": [
+                  {
+                    "type": "SOLID",
+                    "color": {
+                      "r": 1.0,
+                      "g": 1.0,
+                      "b": 1.0,
+                      "a": 1.0
+                    }
+                  }
+                ],
+                "strokeWeight": 3,
+                "strokeAlign": "CENTER",
+                "size": {
+                  "x": 40,
+                  "y": 26
+                },
+                "rotation": 2.4911847995262812
+              },
+              {
+                "id": "1:77",
+                "name": "turned-37-half",
+                "type": "FRAME",
+                "clipsContent": false,
+                "absoluteBoundingBox": {
+                  "x": 666.211618369566,
+                  "y": 247.543899411998,
+                  "width": 47.57676326086781,
+                  "height": 44.912201176004
+                },
+                "strokes": [
+                  {
+                    "opacity": 0.5,
+                    "type": "SOLID",
+                    "color": {
+                      "r": 1.0,
+                      "g": 1.0,
+                      "b": 1.0,
+                      "a": 1.0
+                    }
+                  }
+                ],
+                "strokeWeight": 3,
+                "strokeAlign": "CENTER",
+                "size": {
+                  "x": 40,
+                  "y": 26
+                },
+                "rotation": 2.4911847995262812
+              },
+              {
+                "id": "1:78",
+                "name": "turned-38",
+                "type": "FRAME",
+                "clipsContent": false,
+                "absoluteBoundingBox": {
+                  "x": 727.7480992735875,
+                  "y": 246.1754838880144,
+                  "width": 44.50380145282502,
+                  "height": 47.649032223971204
+                },
+                "strokes": [
+                  {
+                    "type": "SOLID",
+                    "color": {
+                      "r": 1.0,
+                      "g": 1.0,
+                      "b": 1.0,
+                      "a": 1.0
+                    }
+                  }
+                ],
+                "strokeWeight": 3,
+                "strokeAlign": "OUTSIDE",
+                "size": {
+                  "x": 40,
+                  "y": 26
+                },
+                "rotation": 4.086524818927348
+              },
+              {
+                "id": "1:79",
+                "name": "turned-38-half",
+                "type": "FRAME",
+                "clipsContent": false,
+                "absoluteBoundingBox": {
+                  "x": 787.7480992735875,
+                  "y": 246.1754838880144,
+                  "width": 44.50380145282502,
+                  "height": 47.649032223971204
+                },
+                "strokes": [
+                  {
+                    "opacity": 0.5,
+                    "type": "SOLID",
+                    "color": {
+                      "r": 1.0,
+                      "g": 1.0,
+                      "b": 1.0,
+                      "a": 1.0
+                    }
+                  }
+                ],
+                "strokeWeight": 3,
+                "strokeAlign": "OUTSIDE",
+                "size": {
+                  "x": 40,
+                  "y": 26
+                },
+                "rotation": 4.086524818927348
+              },
+              {
+                "id": "1:80",
+                "name": "turned-39",
+                "type": "FRAME",
+                "clipsContent": false,
+                "absoluteBoundingBox": {
+                  "x": 846.1537004041126,
+                  "y": 247.96570284812242,
+                  "width": 47.69259919177496,
+                  "height": 44.06859430375519
+                },
+                "strokes": [
+                  {
+                    "type": "SOLID",
+                    "color": {
+                      "r": 1.0,
+                      "g": 1.0,
+                      "b": 1.0,
+                      "a": 1.0
+                    }
+                  }
+                ],
+                "strokeWeight": 3,
+                "strokeAlign": "INSIDE",
+                "cornerRadius": 4,
+                "size": {
+                  "x": 40,
+                  "y": 26
+                },
+                "rotation": 5.681864838328415
+              },
+              {
+                "id": "1:81",
+                "name": "turned-39-half",
+                "type": "FRAME",
+                "clipsContent": false,
+                "absoluteBoundingBox": {
+                  "x": 906.1537004041126,
+                  "y": 247.96570284812242,
+                  "width": 47.69259919177496,
+                  "height": 44.06859430375519
+                },
+                "strokes": [
+                  {
+                    "opacity": 0.5,
+                    "type": "SOLID",
+                    "color": {
+                      "r": 1.0,
+                      "g": 1.0,
+                      "b": 1.0,
+                      "a": 1.0
+                    }
+                  }
+                ],
+                "strokeWeight": 3,
+                "strokeAlign": "INSIDE",
+                "cornerRadius": 4,
+                "size": {
+                  "x": 40,
+                  "y": 26
+                },
+                "rotation": 5.681864838328415
+              },
+              {
+                "id": "1:82",
+                "name": "turned-40",
+                "type": "FRAME",
+                "clipsContent": false,
+                "absoluteBoundingBox": {
+                  "x": 8.196579059346178,
+                  "y": 306.14628103941664,
+                  "width": 43.606841881307645,
+                  "height": 47.70743792116673
+                },
+                "strokes": [
+                  {
+                    "type": "SOLID",
+                    "color": {
+                      "r": 1.0,
+                      "g": 1.0,
+                      "b": 1.0,
+                      "a": 1.0
+                    }
+                  }
+                ],
+                "strokeWeight": 3,
+                "strokeAlign": "CENTER",
+                "cornerRadius": 4,
+                "size": {
+                  "x": 40,
+                  "y": 26
+                },
+                "rotation": 0.9940195505498954
+              },
+              {
+                "id": "1:83",
+                "name": "turned-40-half",
+                "type": "FRAME",
+                "clipsContent": false,
+                "absoluteBoundingBox": {
+                  "x": 68.19657905934618,
+                  "y": 306.14628103941664,
+                  "width": 43.606841881307645,
+                  "height": 47.70743792116673
+                },
+                "strokes": [
+                  {
+                    "opacity": 0.5,
+                    "type": "SOLID",
+                    "color": {
+                      "r": 1.0,
+                      "g": 1.0,
+                      "b": 1.0,
+                      "a": 1.0
+                    }
+                  }
+                ],
+                "strokeWeight": 3,
+                "strokeAlign": "CENTER",
+                "cornerRadius": 4,
+                "size": {
+                  "x": 40,
+                  "y": 26
+                },
+                "rotation": 0.9940195505498954
+              },
+              {
+                "id": "1:84",
+                "name": "turned-41",
+                "type": "FRAME",
+                "clipsContent": false,
+                "absoluteBoundingBox": {
+                  "x": 126.1532302630746,
+                  "y": 308.44058883606215,
+                  "width": 47.6935394738508,
+                  "height": 43.11882232787565
+                },
+                "strokes": [
+                  {
+                    "type": "SOLID",
+                    "color": {
+                      "r": 1.0,
+                      "g": 1.0,
+                      "b": 1.0,
+                      "a": 1.0
+                    }
+                  }
+                ],
+                "strokeWeight": 3,
+                "strokeAlign": "OUTSIDE",
+                "cornerRadius": 4,
+                "size": {
+                  "x": 40,
+                  "y": 26
+                },
+                "rotation": 2.5893595699509624
+              },
+              {
+                "id": "1:85",
+                "name": "turned-41-half",
+                "type": "FRAME",
+                "clipsContent": false,
+                "absoluteBoundingBox": {
+                  "x": 186.1532302630746,
+                  "y": 308.44058883606215,
+                  "width": 47.6935394738508,
+                  "height": 43.11882232787565
+                },
+                "strokes": [
+                  {
+                    "opacity": 0.5,
+                    "type": "SOLID",
+                    "color": {
+                      "r": 1.0,
+                      "g": 1.0,
+                      "b": 1.0,
+                      "a": 1.0
+                    }
+                  }
+                ],
+                "strokeWeight": 3,
+                "strokeAlign": "OUTSIDE",
+                "cornerRadius": 4,
+                "size": {
+                  "x": 40,
+                  "y": 26
+                },
+                "rotation": 2.5893595699509624
+              },
+              {
+                "id": "1:86",
+                "name": "turned-42",
+                "type": "FRAME",
+                "clipsContent": false,
+                "absoluteBoundingBox": {
+                  "x": 248.69758519590502,
+                  "y": 306.17454388913393,
+                  "width": 42.604829608189974,
+                  "height": 47.65091222173213
+                },
+                "strokes": [
+                  {
+                    "type": "SOLID",
+                    "color": {
+                      "r": 1.0,
+                      "g": 1.0,
+                      "b": 1.0,
+                      "a": 1.0
+                    }
+                  }
+                ],
+                "strokeWeight": 3,
+                "strokeAlign": "INSIDE",
+                "rectangleCornerRadii": [
+                  0,
+                  5,
+                  2,
+                  4
+                ],
+                "size": {
+                  "x": 40,
+                  "y": 26
+                },
+                "rotation": 4.184699589352029
+              },
+              {
+                "id": "1:87",
+                "name": "turned-42-half",
+                "type": "FRAME",
+                "clipsContent": false,
+                "absoluteBoundingBox": {
+                  "x": 308.697585195905,
+                  "y": 306.17454388913393,
+                  "width": 42.604829608189974,
+                  "height": 47.65091222173213
+                },
+                "strokes": [
+                  {
+                    "opacity": 0.5,
+                    "type": "SOLID",
+                    "color": {
+                      "r": 1.0,
+                      "g": 1.0,
+                      "b": 1.0,
+                      "a": 1.0
+                    }
+                  }
+                ],
+                "strokeWeight": 3,
+                "strokeAlign": "INSIDE",
+                "rectangleCornerRadii": [
+                  0,
+                  5,
+                  2,
+                  4
+                ],
+                "size": {
+                  "x": 40,
+                  "y": 26
+                },
+                "rotation": 4.184699589352029
+              },
+              {
+                "id": "1:88",
+                "name": "turned-43",
+                "type": "FRAME",
+                "clipsContent": false,
+                "absoluteBoundingBox": {
+                  "x": 366.21020907906325,
+                  "y": 308.9674133338773,
+                  "width": 47.579581841873456,
+                  "height": 42.06517333224548
+                },
+                "strokes": [
+                  {
+                    "type": "SOLID",
+                    "color": {
+                      "r": 1.0,
+                      "g": 1.0,
+                      "b": 1.0,
+                      "a": 1.0
+                    }
+                  }
+                ],
+                "strokeWeight": 3,
+                "strokeAlign": "CENTER",
+                "rectangleCornerRadii": [
+                  0,
+                  5,
+                  2,
+                  4
+                ],
+                "size": {
+                  "x": 40,
+                  "y": 26
+                },
+                "rotation": 5.780039608753096
+              },
+              {
+                "id": "1:89",
+                "name": "turned-43-half",
+                "type": "FRAME",
+                "clipsContent": false,
+                "absoluteBoundingBox": {
+                  "x": 426.21020907906325,
+                  "y": 308.9674133338773,
+                  "width": 47.579581841873456,
+                  "height": 42.06517333224548
+                },
+                "strokes": [
+                  {
+                    "opacity": 0.5,
+                    "type": "SOLID",
+                    "color": {
+                      "r": 1.0,
+                      "g": 1.0,
+                      "b": 1.0,
+                      "a": 1.0
+                    }
+                  }
+                ],
+                "strokeWeight": 3,
+                "strokeAlign": "CENTER",
+                "rectangleCornerRadii": [
+                  0,
+                  5,
+                  2,
+                  4
+                ],
+                "size": {
+                  "x": 40,
+                  "y": 26
+                },
+                "rotation": 5.780039608753096
+              },
+              {
+                "id": "1:90",
+                "name": "turned-44",
+                "type": "FRAME",
+                "clipsContent": false,
+                "absoluteBoundingBox": {
+                  "x": 489.2499107155981,
+                  "y": 306.2602043494858,
+                  "width": 41.500178568803804,
+                  "height": 47.4795913010284
+                },
+                "strokes": [
+                  {
+                    "type": "SOLID",
+                    "color": {
+                      "r": 1.0,
+                      "g": 1.0,
+                      "b": 1.0,
+                      "a": 1.0
+                    }
+                  }
+                ],
+                "strokeWeight": 3,
+                "strokeAlign": "OUTSIDE",
+                "rectangleCornerRadii": [
+                  0,
+                  5,
+                  2,
+                  4
+                ],
+                "size": {
+                  "x": 40,
+                  "y": 26
+                },
+                "rotation": 1.0921943209745766
+              },
+              {
+                "id": "1:91",
+                "name": "turned-44-half",
+                "type": "FRAME",
+                "clipsContent": false,
+                "absoluteBoundingBox": {
+                  "x": 549.249910715598,
+                  "y": 306.2602043494858,
+                  "width": 41.500178568803804,
+                  "height": 47.4795913010284
+                },
+                "strokes": [
+                  {
+                    "opacity": 0.5,
+                    "type": "SOLID",
+                    "color": {
+                      "r": 1.0,
+                      "g": 1.0,
+                      "b": 1.0,
+                      "a": 1.0
+                    }
+                  }
+                ],
+                "strokeWeight": 3,
+                "strokeAlign": "OUTSIDE",
+                "rectangleCornerRadii": [
+                  0,
+                  5,
+                  2,
+                  4
+                ],
+                "size": {
+                  "x": 40,
+                  "y": 26
+                },
+                "rotation": 1.0921943209745766
+              },
+              {
+                "id": "1:92",
+                "name": "turned-45",
+                "type": "FRAME",
+                "clipsContent": false,
+                "absoluteBoundingBox": {
+                  "x": 606.3244995851201,
+                  "y": 309.54490717520804,
+                  "width": 47.35100082975987,
+                  "height": 40.91018564958391
+                },
+                "strokes": [
+                  {
+                    "type": "SOLID",
+                    "color": {
+                      "r": 1.0,
+                      "g": 1.0,
+                      "b": 1.0,
+                      "a": 1.0
+                    }
+                  }
+                ],
+                "strokeWeight": 3,
+                "strokeAlign": "INSIDE",
+                "size": {
+                  "x": 40,
+                  "y": 26
+                },
+                "rotation": 2.6875343403756435
+              },
+              {
+                "id": "1:93",
+                "name": "turned-45-half",
+                "type": "FRAME",
+                "clipsContent": false,
+                "absoluteBoundingBox": {
+                  "x": 666.3244995851201,
+                  "y": 309.54490717520804,
+                  "width": 47.35100082975987,
+                  "height": 40.91018564958391
+                },
+                "strokes": [
+                  {
+                    "opacity": 0.5,
+                    "type": "SOLID",
+                    "color": {
+                      "r": 1.0,
+                      "g": 1.0,
+                      "b": 1.0,
+                      "a": 1.0
+                    }
+                  }
+                ],
+                "strokeWeight": 3,
+                "strokeAlign": "INSIDE",
+                "size": {
+                  "x": 40,
+                  "y": 26
+                },
+                "rotation": 2.6875343403756435
+              },
+              {
+                "id": "1:94",
+                "name": "turned-46",
+                "type": "FRAME",
+                "clipsContent": false,
+                "absoluteBoundingBox": {
+                  "x": 729.8522250178705,
+                  "y": 306.40305605692026,
+                  "width": 40.29554996425907,
+                  "height": 47.193887886159466
+                },
+                "strokes": [
+                  {
+                    "type": "SOLID",
+                    "color": {
+                      "r": 1.0,
+                      "g": 1.0,
+                      "b": 1.0,
+                      "a": 1.0
+                    }
+                  }
+                ],
+                "strokeWeight": 3,
+                "strokeAlign": "CENTER",
+                "size": {
+                  "x": 40,
+                  "y": 26
+                },
+                "rotation": 4.28287435977671
+              },
+              {
+                "id": "1:95",
+                "name": "turned-46-half",
+                "type": "FRAME",
+                "clipsContent": false,
+                "absoluteBoundingBox": {
+                  "x": 789.8522250178705,
+                  "y": 306.40305605692026,
+                  "width": 40.29554996425907,
+                  "height": 47.193887886159466
+                },
+                "strokes": [
+                  {
+                    "opacity": 0.5,
+                    "type": "SOLID",
+                    "color": {
+                      "r": 1.0,
+                      "g": 1.0,
+                      "b": 1.0,
+                      "a": 1.0
+                    }
+                  }
+                ],
+                "strokeWeight": 3,
+                "strokeAlign": "CENTER",
+                "size": {
+                  "x": 40,
+                  "y": 26
+                },
+                "rotation": 4.28287435977671
+              },
+              {
+                "id": "1:96",
+                "name": "turned-47",
+                "type": "FRAME",
+                "clipsContent": false,
+                "absoluteBoundingBox": {
+                  "x": 846.4958264454052,
+                  "y": 310.17167912680827,
+                  "width": 47.00834710918956,
+                  "height": 39.65664174638343
+                },
+                "strokes": [
+                  {
+                    "type": "SOLID",
+                    "color": {
+                      "r": 1.0,
+                      "g": 1.0,
+                      "b": 1.0,
+                      "a": 1.0
+                    }
+                  }
+                ],
+                "strokeWeight": 3,
+                "strokeAlign": "OUTSIDE",
+                "size": {
+                  "x": 40,
+                  "y": 26
+                },
+                "rotation": 5.878214379177777
+              },
+              {
+                "id": "1:97",
+                "name": "turned-47-half",
+                "type": "FRAME",
+                "clipsContent": false,
+                "absoluteBoundingBox": {
+                  "x": 906.4958264454052,
+                  "y": 310.17167912680827,
+                  "width": 47.00834710918956,
+                  "height": 39.65664174638343
+                },
+                "strokes": [
+                  {
+                    "opacity": 0.5,
+                    "type": "SOLID",
+                    "color": {
+                      "r": 1.0,
+                      "g": 1.0,
+                      "b": 1.0,
+                      "a": 1.0
+                    }
+                  }
+                ],
+                "strokeWeight": 3,
+                "strokeAlign": "OUTSIDE",
+                "size": {
+                  "x": 40,
+                  "y": 26
+                },
+                "rotation": 5.878214379177777
+              },
+              {
+                "id": "1:98",
+                "name": "turned-48",
+                "type": "FRAME",
+                "clipsContent": false,
+                "absoluteBoundingBox": {
+                  "x": 10.503077074811443,
+                  "y": 366.6027548691618,
+                  "width": 38.99384585037711,
+                  "height": 46.7944902616764
+                },
+                "strokes": [
+                  {
+                    "type": "SOLID",
+                    "color": {
+                      "r": 1.0,
+                      "g": 1.0,
+                      "b": 1.0,
+                      "a": 1.0
+                    }
+                  }
+                ],
+                "strokeWeight": 3,
+                "strokeAlign": "INSIDE",
+                "cornerRadius": 4,
+                "size": {
+                  "x": 40,
+                  "y": 26
+                },
+                "rotation": 1.1903690913992575
+              },
+              {
+                "id": "1:99",
+                "name": "turned-48-half",
+                "type": "FRAME",
+                "clipsContent": false,
+                "absoluteBoundingBox": {
+                  "x": 70.50307707481144,
+                  "y": 366.6027548691618,
+                  "width": 38.99384585037711,
+                  "height": 46.7944902616764
+                },
+                "strokes": [
+                  {
+                    "opacity": 0.5,
+                    "type": "SOLID",
+                    "color": {
+                      "r": 1.0,
+                      "g": 1.0,
+                      "b": 1.0,
+                      "a": 1.0
+                    }
+                  }
+                ],
+                "strokeWeight": 3,
+                "strokeAlign": "INSIDE",
+                "cornerRadius": 4,
+                "size": {
+                  "x": 40,
+                  "y": 26
+                },
+                "rotation": 1.1903690913992575
+              },
+              {
+                "id": "1:100",
+                "name": "turned-49",
+                "type": "FRAME",
+                "clipsContent": false,
+                "absoluteBoundingBox": {
+                  "x": 126.72377691850585,
+                  "y": 370.84621924014783,
+                  "width": 46.552446162988296,
+                  "height": 38.307561519704336
+                },
+                "strokes": [
+                  {
+                    "type": "SOLID",
+                    "color": {
+                      "r": 1.0,
+                      "g": 1.0,
+                      "b": 1.0,
+                      "a": 1.0
+                    }
+                  }
+                ],
+                "strokeWeight": 3,
+                "strokeAlign": "CENTER",
+                "cornerRadius": 4,
+                "size": {
+                  "x": 40,
+                  "y": 26
+                },
+                "rotation": 2.7857091108003242
+              },
+              {
+                "id": "1:101",
+                "name": "turned-49-half",
+                "type": "FRAME",
+                "clipsContent": false,
+                "absoluteBoundingBox": {
+                  "x": 186.72377691850585,
+                  "y": 370.84621924014783,
+                  "width": 46.552446162988296,
+                  "height": 38.307561519704336
+                },
+                "strokes": [
+                  {
+                    "opacity": 0.5,
+                    "type": "SOLID",
+                    "color": {
+                      "r": 1.0,
+                      "g": 1.0,
+                      "b": 1.0,
+                      "a": 1.0
+                    }
+                  }
+                ],
+                "strokeWeight": 3,
+                "strokeAlign": "CENTER",
+                "cornerRadius": 4,
+                "size": {
+                  "x": 40,
+                  "y": 26
+                },
+                "rotation": 2.7857091108003242
+              },
+              {
+                "id": "1:102",
+                "name": "turned-50",
+                "type": "FRAME",
+                "clipsContent": false,
+                "absoluteBoundingBox": {
+                  "x": 251.20089892680795,
+                  "y": 366.85881969428016,
+                  "width": 37.59820214638408,
+                  "height": 46.28236061143969
+                },
+                "strokes": [
+                  {
+                    "type": "SOLID",
+                    "color": {
+                      "r": 1.0,
+                      "g": 1.0,
+                      "b": 1.0,
+                      "a": 1.0
+                    }
+                  }
+                ],
+                "strokeWeight": 3,
+                "strokeAlign": "OUTSIDE",
+                "cornerRadius": 4,
+                "size": {
+                  "x": 40,
+                  "y": 26
+                },
+                "rotation": 4.381049130201391
+              },
+              {
+                "id": "1:103",
+                "name": "turned-50-half",
+                "type": "FRAME",
+                "clipsContent": false,
+                "absoluteBoundingBox": {
+                  "x": 311.20089892680795,
+                  "y": 366.85881969428016,
+                  "width": 37.59820214638408,
+                  "height": 46.28236061143969
+                },
+                "strokes": [
+                  {
+                    "opacity": 0.5,
+                    "type": "SOLID",
+                    "color": {
+                      "r": 1.0,
+                      "g": 1.0,
+                      "b": 1.0,
+                      "a": 1.0
+                    }
+                  }
+                ],
+                "strokeWeight": 3,
+                "strokeAlign": "OUTSIDE",
+                "cornerRadius": 4,
+                "size": {
+                  "x": 40,
+                  "y": 26
+                },
+                "rotation": 4.381049130201391
+              },
+              {
+                "id": "1:104",
+                "name": "turned-51",
+                "type": "FRAME",
+                "clipsContent": false,
+                "absoluteBoundingBox": {
+                  "x": 367.00780185176615,
+                  "y": 371.5669024890109,
+                  "width": 45.98439629646769,
+                  "height": 36.86619502197818
+                },
+                "strokes": [
+                  {
+                    "type": "SOLID",
+                    "color": {
+                      "r": 1.0,
+                      "g": 1.0,
+                      "b": 1.0,
+                      "a": 1.0
+                    }
+                  }
+                ],
+                "strokeWeight": 3,
+                "strokeAlign": "INSIDE",
+                "rectangleCornerRadii": [
+                  0,
+                  5,
+                  2,
+                  4
+                ],
+                "size": {
+                  "x": 40,
+                  "y": 26
+                },
+                "rotation": 5.976389149602458
+              },
+              {
+                "id": "1:105",
+                "name": "turned-51-half",
+                "type": "FRAME",
+                "clipsContent": false,
+                "absoluteBoundingBox": {
+                  "x": 427.00780185176615,
+                  "y": 371.5669024890109,
+                  "width": 45.98439629646769,
+                  "height": 36.86619502197818
+                },
+                "strokes": [
+                  {
+                    "opacity": 0.5,
+                    "type": "SOLID",
+                    "color": {
+                      "r": 1.0,
+                      "g": 1.0,
+                      "b": 1.0,
+                      "a": 1.0
+                    }
+                  }
+                ],
+                "strokeWeight": 3,
+                "strokeAlign": "INSIDE",
+                "rectangleCornerRadii": [
+                  0,
+                  5,
+                  2,
+                  4
+                ],
+                "size": {
+                  "x": 40,
+                  "y": 26
+                },
+                "rotation": 5.976389149602458
+              },
+              {
+                "id": "1:106",
+                "name": "turned-52",
+                "type": "FRAME",
+                "clipsContent": false,
+                "absoluteBoundingBox": {
+                  "x": 491.94400945989656,
+                  "y": 367.170633649683,
+                  "width": 36.11198108020683,
+                  "height": 45.658732700634005
+                },
+                "strokes": [
+                  {
+                    "type": "SOLID",
+                    "color": {
+                      "r": 1.0,
+                      "g": 1.0,
+                      "b": 1.0,
+                      "a": 1.0
+                    }
+                  }
+                ],
+                "strokeWeight": 3,
+                "strokeAlign": "CENTER",
+                "rectangleCornerRadii": [
+                  0,
+                  5,
+                  2,
+                  4
+                ],
+                "size": {
+                  "x": 40,
+                  "y": 26
+                },
+                "rotation": 1.2885438618239387
+              },
+              {
+                "id": "1:107",
+                "name": "turned-52-half",
+                "type": "FRAME",
+                "clipsContent": false,
+                "absoluteBoundingBox": {
+                  "x": 551.9440094598966,
+                  "y": 367.170633649683,
+                  "width": 36.11198108020683,
+                  "height": 45.658732700634005
+                },
+                "strokes": [
+                  {
+                    "opacity": 0.5,
+                    "type": "SOLID",
+                    "color": {
+                      "r": 1.0,
+                      "g": 1.0,
+                      "b": 1.0,
+                      "a": 1.0
+                    }
+                  }
+                ],
+                "strokeWeight": 3,
+                "strokeAlign": "CENTER",
+                "rectangleCornerRadii": [
+                  0,
+                  5,
+                  2,
+                  4
+                ],
+                "size": {
+                  "x": 40,
+                  "y": 26
+                },
+                "rotation": 1.2885438618239387
+              },
+              {
+                "id": "1:108",
+                "name": "turned-53",
+                "type": "FRAME",
+                "clipsContent": false,
+                "absoluteBoundingBox": {
+                  "x": 607.3472170042443,
+                  "y": 372.3319926843266,
+                  "width": 45.305565991511465,
+                  "height": 35.33601463134674
+                },
+                "strokes": [
+                  {
+                    "type": "SOLID",
+                    "color": {
+                      "r": 1.0,
+                      "g": 1.0,
+                      "b": 1.0,
+                      "a": 1.0
+                    }
+                  }
+                ],
+                "strokeWeight": 3,
+                "strokeAlign": "OUTSIDE",
+                "rectangleCornerRadii": [
+                  0,
+                  5,
+                  2,
+                  4
+                ],
+                "size": {
+                  "x": 40,
+                  "y": 26
+                },
+                "rotation": 2.8838838812250054
+              },
+              {
+                "id": "1:109",
+                "name": "turned-53-half",
+                "type": "FRAME",
+                "clipsContent": false,
+                "absoluteBoundingBox": {
+                  "x": 667.3472170042443,
+                  "y": 372.3319926843266,
+                  "width": 45.305565991511465,
+                  "height": 35.33601463134674
+                },
+                "strokes": [
+                  {
+                    "opacity": 0.5,
+                    "type": "SOLID",
+                    "color": {
+                      "r": 1.0,
+                      "g": 1.0,
+                      "b": 1.0,
+                      "a": 1.0
+                    }
+                  }
+                ],
+                "strokeWeight": 3,
+                "strokeAlign": "OUTSIDE",
+                "rectangleCornerRadii": [
+                  0,
+                  5,
+                  2,
+                  4
+                ],
+                "size": {
+                  "x": 40,
+                  "y": 26
+                },
+                "rotation": 2.8838838812250054
+              },
+              {
+                "id": "1:110",
+                "name": "turned-54",
+                "type": "FRAME",
+                "clipsContent": false,
+                "absoluteBoundingBox": {
+                  "x": 732.7306184557143,
+                  "y": 367.5374455482401,
+                  "width": 34.5387630885714,
+                  "height": 44.92510890351985
+                },
+                "strokes": [
+                  {
+                    "type": "SOLID",
+                    "color": {
+                      "r": 1.0,
+                      "g": 1.0,
+                      "b": 1.0,
+                      "a": 1.0
+                    }
+                  }
+                ],
+                "strokeWeight": 3,
+                "strokeAlign": "INSIDE",
+                "size": {
+                  "x": 40,
+                  "y": 26
+                },
+                "rotation": 4.479223900626073
+              },
+              {
+                "id": "1:111",
+                "name": "turned-54-half",
+                "type": "FRAME",
+                "clipsContent": false,
+                "absoluteBoundingBox": {
+                  "x": 792.7306184557143,
+                  "y": 367.5374455482401,
+                  "width": 34.5387630885714,
+                  "height": 44.92510890351985
+                },
+                "strokes": [
+                  {
+                    "opacity": 0.5,
+                    "type": "SOLID",
+                    "color": {
+                      "r": 1.0,
+                      "g": 1.0,
+                      "b": 1.0,
+                      "a": 1.0
+                    }
+                  }
+                ],
+                "strokeWeight": 3,
+                "strokeAlign": "INSIDE",
+                "size": {
+                  "x": 40,
+                  "y": 26
+                },
+                "rotation": 4.479223900626073
+              },
+              {
+                "id": "1:112",
+                "name": "turned-55",
+                "type": "FRAME",
+                "clipsContent": false,
+                "absoluteBoundingBox": {
+                  "x": 847.7412046951086,
+                  "y": 373.1396466568005,
+                  "width": 44.517590609782786,
+                  "height": 33.72070668639906
+                },
+                "strokes": [
+                  {
+                    "type": "SOLID",
+                    "color": {
+                      "r": 1.0,
+                      "g": 1.0,
+                      "b": 1.0,
+                      "a": 1.0
+                    }
+                  }
+                ],
+                "strokeWeight": 3,
+                "strokeAlign": "CENTER",
+                "size": {
+                  "x": 40,
+                  "y": 26
+                },
+                "rotation": 6.074563920027139
+              },
+              {
+                "id": "1:113",
+                "name": "turned-55-half",
+                "type": "FRAME",
+                "clipsContent": false,
+                "absoluteBoundingBox": {
+                  "x": 907.7412046951086,
+                  "y": 373.1396466568005,
+                  "width": 44.517590609782786,
+                  "height": 33.72070668639906
+                },
+                "strokes": [
+                  {
+                    "opacity": 0.5,
+                    "type": "SOLID",
+                    "color": {
+                      "r": 1.0,
+                      "g": 1.0,
+                      "b": 1.0,
+                      "a": 1.0
+                    }
+                  }
+                ],
+                "strokeWeight": 3,
+                "strokeAlign": "CENTER",
+                "size": {
+                  "x": 40,
+                  "y": 26
+                },
+                "rotation": 6.074563920027139
+              },
+              {
+                "id": "1:114",
+                "name": "turned-56",
+                "type": "FRAME",
+                "clipsContent": false,
+                "absoluteBoundingBox": {
+                  "x": 13.558830904291366,
+                  "y": 427.95837170795886,
+                  "width": 32.88233819141727,
+                  "height": 44.083256584082314
+                },
+                "strokes": [
+                  {
+                    "type": "SOLID",
+                    "color": {
+                      "r": 1.0,
+                      "g": 1.0,
+                      "b": 1.0,
+                      "a": 1.0
+                    }
+                  }
+                ],
+                "strokeWeight": 3,
+                "strokeAlign": "OUTSIDE",
+                "size": {
+                  "x": 40,
+                  "y": 26
+                },
+                "rotation": 1.3867186322486196
+              },
+              {
+                "id": "1:115",
+                "name": "turned-56-half",
+                "type": "FRAME",
+                "clipsContent": false,
+                "absoluteBoundingBox": {
+                  "x": 73.55883090429137,
+                  "y": 427.95837170795886,
+                  "width": 32.88233819141727,
+                  "height": 44.083256584082314
+                },
+                "strokes": [
+                  {
+                    "opacity": 0.5,
+                    "type": "SOLID",
+                    "color": {
+                      "r": 1.0,
+                      "g": 1.0,
+                      "b": 1.0,
+                      "a": 1.0
+                    }
+                  }
+                ],
+                "strokeWeight": 3,
+                "strokeAlign": "OUTSIDE",
+                "size": {
+                  "x": 40,
+                  "y": 26
+                },
+                "rotation": 1.3867186322486196
+              },
+              {
+                "id": "1:116",
+                "name": "turned-57",
+                "type": "FRAME",
+                "clipsContent": false,
+                "absoluteBoundingBox": {
+                  "x": 128.18881577350263,
+                  "y": 433.98791869727063,
+                  "width": 43.622368452994735,
+                  "height": 32.02416260545878
+                },
+                "strokes": [
+                  {
+                    "type": "SOLID",
+                    "color": {
+                      "r": 1.0,
+                      "g": 1.0,
+                      "b": 1.0,
+                      "a": 1.0
+                    }
+                  }
+                ],
+                "strokeWeight": 3,
+                "strokeAlign": "INSIDE",
+                "cornerRadius": 4,
+                "size": {
+                  "x": 40,
+                  "y": 26
+                },
+                "rotation": 2.9820586516496865
+              },
+              {
+                "id": "1:117",
+                "name": "turned-57-half",
+                "type": "FRAME",
+                "clipsContent": false,
+                "absoluteBoundingBox": {
+                  "x": 188.18881577350263,
+                  "y": 433.98791869727063,
+                  "width": 43.622368452994735,
+                  "height": 32.02416260545878
+                },
+                "strokes": [
+                  {
+                    "opacity": 0.5,
+                    "type": "SOLID",
+                    "color": {
+                      "r": 1.0,
+                      "g": 1.0,
+                      "b": 1.0,
+                      "a": 1.0
+                    }
+                  }
+                ],
+                "strokeWeight": 3,
+                "strokeAlign": "INSIDE",
+                "cornerRadius": 4,
+                "size": {
+                  "x": 40,
+                  "y": 26
+                },
+                "rotation": 2.9820586516496865
+              },
+              {
+                "id": "1:118",
+                "name": "turned-58",
+                "type": "FRAME",
+                "clipsContent": false,
+                "absoluteBoundingBox": {
+                  "x": 254.42665156929633,
+                  "y": 428.4323980808517,
+                  "width": 31.146696861407335,
+                  "height": 43.13520383829649
+                },
+                "strokes": [
+                  {
+                    "type": "SOLID",
+                    "color": {
+                      "r": 1.0,
+                      "g": 1.0,
+                      "b": 1.0,
+                      "a": 1.0
+                    }
+                  }
+                ],
+                "strokeWeight": 3,
+                "strokeAlign": "CENTER",
+                "cornerRadius": 4,
+                "size": {
+                  "x": 40,
+                  "y": 26
+                },
+                "rotation": 4.577398671050753
+              },
+              {
+                "id": "1:119",
+                "name": "turned-58-half",
+                "type": "FRAME",
+                "clipsContent": false,
+                "absoluteBoundingBox": {
+                  "x": 314.4266515692963,
+                  "y": 428.4323980808517,
+                  "width": 31.146696861407335,
+                  "height": 43.13520383829649
+                },
+                "strokes": [
+                  {
+                    "opacity": 0.5,
+                    "type": "SOLID",
+                    "color": {
+                      "r": 1.0,
+                      "g": 1.0,
+                      "b": 1.0,
+                      "a": 1.0
+                    }
+                  }
+                ],
+                "strokeWeight": 3,
+                "strokeAlign": "CENTER",
+                "cornerRadius": 4,
+                "size": {
+                  "x": 40,
+                  "y": 26
+                },
+                "rotation": 4.577398671050753
+              },
+              {
+                "id": "1:120",
+                "name": "turned-59",
+                "type": "FRAME",
+                "clipsContent": false,
+                "absoluteBoundingBox": {
+                  "x": 368.6889719051324,
+                  "y": 434.8747652440917,
+                  "width": 42.62205618973521,
+                  "height": 30.250469511816593
+                },
+                "strokes": [
+                  {
+                    "type": "SOLID",
+                    "color": {
+                      "r": 1.0,
+                      "g": 1.0,
+                      "b": 1.0,
+                      "a": 1.0
+                    }
+                  }
+                ],
+                "strokeWeight": 3,
+                "strokeAlign": "OUTSIDE",
+                "cornerRadius": 4,
+                "size": {
+                  "x": 40,
+                  "y": 26
+                },
+                "rotation": 6.17273869045182
+              },
+              {
+                "id": "1:121",
+                "name": "turned-59-half",
+                "type": "FRAME",
+                "clipsContent": false,
+                "absoluteBoundingBox": {
+                  "x": 428.6889719051324,
+                  "y": 434.8747652440917,
+                  "width": 42.62205618973521,
+                  "height": 30.250469511816593
+                },
+                "strokes": [
+                  {
+                    "opacity": 0.5,
+                    "type": "SOLID",
+                    "color": {
+                      "r": 1.0,
+                      "g": 1.0,
+                      "b": 1.0,
+                      "a": 1.0
+                    }
+                  }
+                ],
+                "strokeWeight": 3,
+                "strokeAlign": "OUTSIDE",
+                "cornerRadius": 4,
+                "size": {
+                  "x": 40,
+                  "y": 26
+                },
+                "rotation": 6.17273869045182
+              },
+              {
+                "id": "1:122",
+                "name": "turned-60",
+                "type": "FRAME",
+                "clipsContent": false,
+                "absoluteBoundingBox": {
+                  "x": 495.3319897947351,
+                  "y": 428.9583826958667,
+                  "width": 29.336020410529823,
+                  "height": 42.08323460826656
+                },
+                "strokes": [
+                  {
+                    "type": "SOLID",
+                    "color": {
+                      "r": 1.0,
+                      "g": 1.0,
+                      "b": 1.0,
+                      "a": 1.0
+                    }
+                  }
+                ],
+                "strokeWeight": 3,
+                "strokeAlign": "INSIDE",
+                "rectangleCornerRadii": [
+                  0,
+                  5,
+                  2,
+                  4
+                ],
+                "size": {
+                  "x": 40,
+                  "y": 26
+                },
+                "rotation": 1.4848934026733007
+              },
+              {
+                "id": "1:123",
+                "name": "turned-60-half",
+                "type": "FRAME",
+                "clipsContent": false,
+                "absoluteBoundingBox": {
+                  "x": 555.3319897947351,
+                  "y": 428.9583826958667,
+                  "width": 29.336020410529823,
+                  "height": 42.08323460826656
+                },
+                "strokes": [
+                  {
+                    "opacity": 0.5,
+                    "type": "SOLID",
+                    "color": {
+                      "r": 1.0,
+                      "g": 1.0,
+                      "b": 1.0,
+                      "a": 1.0
+                    }
+                  }
+                ],
+                "strokeWeight": 3,
+                "strokeAlign": "INSIDE",
+                "rectangleCornerRadii": [
+                  0,
+                  5,
+                  2,
+                  4
+                ],
+                "size": {
+                  "x": 40,
+                  "y": 26
+                },
+                "rotation": 1.4848934026733007
+              },
+              {
+                "id": "1:124",
+                "name": "turned-61",
+                "type": "FRAME",
+                "clipsContent": false,
+                "absoluteBoundingBox": {
+                  "x": 609.2404681700683,
+                  "y": 435.79804980625386,
+                  "width": 41.5190636598634,
+                  "height": 28.403900387492236
+                },
+                "strokes": [
+                  {
+                    "type": "SOLID",
+                    "color": {
+                      "r": 1.0,
+                      "g": 1.0,
+                      "b": 1.0,
+                      "a": 1.0
+                    }
+                  }
+                ],
+                "strokeWeight": 3,
+                "strokeAlign": "CENTER",
+                "rectangleCornerRadii": [
+                  0,
+                  5,
+                  2,
+                  4
+                ],
+                "size": {
+                  "x": 40,
+                  "y": 26
+                },
+                "rotation": 3.0802334220743672
+              },
+              {
+                "id": "1:125",
+                "name": "turned-61-half",
+                "type": "FRAME",
+                "clipsContent": false,
+                "absoluteBoundingBox": {
+                  "x": 669.2404681700683,
+                  "y": 435.79804980625386,
+                  "width": 41.5190636598634,
+                  "height": 28.403900387492236
+                },
+                "strokes": [
+                  {
+                    "opacity": 0.5,
+                    "type": "SOLID",
+                    "color": {
+                      "r": 1.0,
+                      "g": 1.0,
+                      "b": 1.0,
+                      "a": 1.0
+                    }
+                  }
+                ],
+                "strokeWeight": 3,
+                "strokeAlign": "CENTER",
+                "rectangleCornerRadii": [
+                  0,
+                  5,
+                  2,
+                  4
+                ],
+                "size": {
+                  "x": 40,
+                  "y": 26
+                },
+                "rotation": 3.0802334220743672
+              },
+              {
+                "id": "1:126",
+                "name": "turned-62",
+                "type": "FRAME",
+                "clipsContent": false,
+                "absoluteBoundingBox": {
+                  "x": 736.2726645415243,
+                  "y": 429.5350584099953,
+                  "width": 27.45467091695146,
+                  "height": 40.92988318000933
+                },
+                "strokes": [
+                  {
+                    "type": "SOLID",
+                    "color": {
+                      "r": 1.0,
+                      "g": 1.0,
+                      "b": 1.0,
+                      "a": 1.0
+                    }
+                  }
+                ],
+                "strokeWeight": 3,
+                "strokeAlign": "OUTSIDE",
+                "rectangleCornerRadii": [
+                  0,
+                  5,
+                  2,
+                  4
+                ],
+                "size": {
+                  "x": 40,
+                  "y": 26
+                },
+                "rotation": 4.675573441475434
+              },
+              {
+                "id": "1:127",
+                "name": "turned-62-half",
+                "type": "FRAME",
+                "clipsContent": false,
+                "absoluteBoundingBox": {
+                  "x": 796.2726645415243,
+                  "y": 429.5350584099953,
+                  "width": 27.45467091695146,
+                  "height": 40.92988318000933
+                },
+                "strokes": [
+                  {
+                    "opacity": 0.5,
+                    "type": "SOLID",
+                    "color": {
+                      "r": 1.0,
+                      "g": 1.0,
+                      "b": 1.0,
+                      "a": 1.0
+                    }
+                  }
+                ],
+                "strokeWeight": 3,
+                "strokeAlign": "OUTSIDE",
+                "rectangleCornerRadii": [
+                  0,
+                  5,
+                  2,
+                  4
+                ],
+                "size": {
+                  "x": 40,
+                  "y": 26
+                },
+                "rotation": 4.675573441475434
+              },
+              {
+                "id": "1:128",
+                "name": "turned-63",
+                "type": "FRAME",
+                "clipsContent": false,
+                "absoluteBoundingBox": {
+                  "x": 849.8419759655028,
+                  "y": 436.7555481103767,
+                  "width": 40.31604806899449,
+                  "height": 26.488903779246545
+                },
+                "strokes": [
+                  {
+                    "type": "SOLID",
+                    "color": {
+                      "r": 1.0,
+                      "g": 1.0,
+                      "b": 1.0,
+                      "a": 1.0
+                    }
+                  }
+                ],
+                "strokeWeight": 3,
+                "strokeAlign": "INSIDE",
+                "size": {
+                  "x": 40,
+                  "y": 26
+                },
+                "rotation": 6.270913460876502
+              },
+              {
+                "id": "1:129",
+                "name": "turned-63-half",
+                "type": "FRAME",
+                "clipsContent": false,
+                "absoluteBoundingBox": {
+                  "x": 909.8419759655028,
+                  "y": 436.7555481103767,
+                  "width": 40.31604806899449,
+                  "height": 26.488903779246545
+                },
+                "strokes": [
+                  {
+                    "opacity": 0.5,
+                    "type": "SOLID",
+                    "color": {
+                      "r": 1.0,
+                      "g": 1.0,
+                      "b": 1.0,
+                      "a": 1.0
+                    }
+                  }
+                ],
+                "strokeWeight": 3,
+                "strokeAlign": "INSIDE",
+                "size": {
+                  "x": 40,
+                  "y": 26
+                },
+                "rotation": 6.270913460876502
+              },
+              {
+                "id": "1:130",
+                "name": "thick",
+                "type": "FRAME",
+                "clipsContent": false,
+                "absoluteBoundingBox": {
+                  "x": 20,
+                  "y": 500,
+                  "width": 60,
+                  "height": 40
+                },
+                "strokes": [
+                  {
+                    "type": "SOLID",
+                    "color": {
+                      "r": 1.0,
+                      "g": 1.0,
+                      "b": 1.0,
+                      "a": 1.0
+                    }
+                  }
+                ],
+                "strokeWeight": 30,
+                "strokeAlign": "INSIDE"
+              },
+              {
+                "id": "1:131",
+                "name": "zero-width",
+                "type": "FRAME",
+                "clipsContent": false,
+                "absoluteBoundingBox": {
+                  "x": 110,
+                  "y": 500,
+                  "width": 60,
+                  "height": 40
+                },
+                "strokes": [
+                  {
+                    "type": "SOLID",
+                    "color": {
+                      "r": 1.0,
+                      "g": 1.0,
+                      "b": 1.0,
+                      "a": 1.0
+                    }
+                  }
+                ],
+                "strokeWeight": 0,
+                "strokeAlign": "INSIDE"
+              },
+              {
+                "id": "1:132",
+                "name": "pill",
+                "type": "FRAME",
+                "clipsContent": false,
+                "absoluteBoundingBox": {
+                  "x": 200,
+                  "y": 500,
+                  "width": 120,
+                  "height": 50
+                },
+                "strokes": [
+                  {
+                    "type": "SOLID",
+                    "color": {
+                      "r": 1.0,
+                      "g": 1.0,
+                      "b": 1.0,
+                      "a": 1.0
+                    }
+                  }
+                ],
+                "strokeWeight": 6,
+                "strokeAlign": "INSIDE",
+                "cornerRadius": 130
+              },
+              {
+                "id": "1:133",
+                "name": "zero-size",
+                "type": "FRAME",
+                "clipsContent": false,
+                "absoluteBoundingBox": {
+                  "x": 370,
+                  "y": 525,
+                  "width": 0,
+                  "height": 0
+                },
+                "strokes": [
+                  {
+                    "type": "SOLID",
+                    "color": {
+                      "r": 1.0,
+                      "g": 1.0,
+                      "b": 1.0,
+                      "a": 1.0
+                    }
+                  }
+                ],
+                "strokeWeight": 12,
+                "strokeAlign": "OUTSIDE"
+              },
+              {
+                "id": "1:135",
+                "name": "one-clip",
+                "type": "FRAME",
+                "clipsContent": true,
+                "absoluteBoundingBox": {
+                  "x": 420,
+                  "y": 495,
+                  "width": 80,
+                  "height": 70
+                },
+                "children": [
+                  {
+                    "id": "1:134",
+                    "name": "in-one-box",
+                    "type": "FRAME",
+                    "clipsContent": false,
+                    "absoluteBoundingBox": {
+                      "x": 430,
+                      "y": 505,
+                      "width": 110,
+                      "height": 50
+                    },
+                    "strokes": [
+                      {
+                        "type": "SOLID",
+                        "color": {
+                          "r": 1.0,
+                          "g": 1.0,
+                          "b": 1.0,
+                          "a": 1.0
+                        }
+                      }
+                    ],
+                    "strokeWeight": 10,
+                    "strokeAlign": "INSIDE"
+                  }
+                ]
+              },
+              {
+                "id": "1:138",
+                "name": "outer-clip",
+                "type": "FRAME",
+                "clipsContent": true,
+                "absoluteBoundingBox": {
+                  "x": 570,
+                  "y": 495,
+                  "width": 100,
+                  "height": 70
+                },
+                "children": [
+                  {
+                    "id": "1:137",
+                    "name": "inner-clip",
+                    "type": "FRAME",
+                    "clipsContent": true,
+                    "absoluteBoundingBox": {
+                      "x": 590,
+                      "y": 505,
+                      "width": 120,
+                      "height": 80
+                    },
+                    "children": [
+                      {
+                        "id": "1:136",
+                        "name": "in-two-boxes",
+                        "type": "FRAME",
+                        "clipsContent": false,
+                        "absoluteBoundingBox": {
+                          "x": 580,
+                          "y": 498,
+                          "width": 110,
+                          "height": 60
+                        },
+                        "strokes": [
+                          {
+                            "type": "SOLID",
+                            "color": {
+                              "r": 1.0,
+                              "g": 1.0,
+                              "b": 1.0,
+                              "a": 1.0
+                            }
+                          }
+                        ],
+                        "strokeWeight": 16,
+                        "strokeAlign": "INSIDE"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "1:139",
+                "name": "cut",
+                "type": "FRAME",
+                "clipsContent": false,
+                "absoluteBoundingBox": {
+                  "x": 20,
+                  "y": 590,
+                  "width": 160,
+                  "height": 70
+                },
+                "strokes": [
+                  {
+                    "type": "SOLID",
+                    "color": {
+                      "r": 1.0,
+                      "g": 1.0,
+                      "b": 1.0,
+                      "a": 1.0
+                    }
+                  }
+                ],
+                "strokeWeight": 12,
+                "strokeAlign": "INSIDE"
+              },
+              {
+                "id": "1:140",
+                "name": "cut-half",
+                "type": "FRAME",
+                "clipsContent": false,
+                "absoluteBoundingBox": {
+                  "x": 240,
+                  "y": 590,
+                  "width": 160,
+                  "height": 70
+                },
+                "strokes": [
+                  {
+                    "opacity": 0.5,
+                    "type": "SOLID",
+                    "color": {
+                      "r": 1.0,
+                      "g": 1.0,
+                      "b": 1.0,
+                      "a": 1.0
+                    }
+                  }
+                ],
+                "strokeWeight": 12,
+                "strokeAlign": "INSIDE"
+              },
+              {
+                "id": "1:141",
+                "name": "cover",
+                "type": "FRAME",
+                "clipsContent": false,
+                "absoluteBoundingBox": {
+                  "x": 80,
+                  "y": 580,
+                  "width": 40,
+                  "height": 50
+                },
+                "fills": [
+                  {
+                    "type": "SOLID",
+                    "color": {
+                      "r": 0.0,
+                      "g": 0.0,
+                      "b": 0.0,
+                      "a": 1.0
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "1:142",
+                "name": "cover-half",
+                "type": "FRAME",
+                "clipsContent": false,
+                "absoluteBoundingBox": {
+                  "x": 300,
+                  "y": 580,
+                  "width": 40,
+                  "height": 50
+                },
+                "fills": [
+                  {
+                    "type": "SOLID",
+                    "color": {
+                      "r": 0.0,
+                      "g": 0.0,
+                      "b": 0.0,
+                      "a": 1.0
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

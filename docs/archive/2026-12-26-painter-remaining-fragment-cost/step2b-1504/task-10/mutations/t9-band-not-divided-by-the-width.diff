@@ -1,0 +1,13 @@
+diff --git a/unity/com.driftsys.dashscene/Runtime/Shaders/DashsceneInstance.hlsl b/unity/com.driftsys.dashscene/Runtime/Shaders/DashsceneInstance.hlsl
+index c4ba8404..b59d52ac 100644
+--- a/unity/com.driftsys.dashscene/Runtime/Shaders/DashsceneInstance.hlsl
++++ b/unity/com.driftsys.dashscene/Runtime/Shaders/DashsceneInstance.hlsl
+@@ -1159,7 +1159,7 @@ DsVaryings DsVertex(DsAttributes input)
+ #if DS_DRAWS_STROKES
+         if (kind == DS_KIND_STROKE)
+         {
+-            box.zw = band / width;
++            box.zw = band;
+         }
+ #endif
+         if (kind == DS_KIND_FILL_GRADIENT)

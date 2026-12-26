@@ -1,0 +1,1271 @@
+--------- beginning of main
+         1704309920.905 30042 30042 V Unity   : Context Type: ActivityOrService
+         1704309920.935 30042 30060 I Unity   : MemoryManager: Using 'Dynamic Heap' Allocator.
+         1704309920.960 30042 30060 I Unity   : SystemInfo CPU = ARM64 FP ASIMD AES, Cores = 8, Memory = 7461mb
+         1704309920.960 30042 30060 I Unity   : SystemInfo ARM big.LITTLE configuration: 2 big (mask: 0xc0), 6 little (mask: 0x3f)
+         1704309920.961 30042 30060 I Unity   : ApplicationInfo 'com.driftsys.dashscene.showcase', Version '1.0', Min API Level '33', Target API Level '36'
+         1704309920.961 30042 30060 I Unity   : Built from '6000.3/staging' branch, Version '6000.3.23f1 (09d2ecc7fb28)', Build type 'Release', Scripting Backend 'il2cpp', CPU 'arm64-v8a', Stripping 'Enabled'
+         1704309920.961 30042 30060 I Unity   : Device Model 'Google Pixel 5', OS 'Android OS 14 (API 34)'
+         1704309921.103 30042 30060 I Unity   : Company Name: driftsys
+         1704309921.103 30042 30060 I Unity   : Product Name: DashsceneShowcase
+         1704309923.435 30042 30060 W Unity   : [showcase] thread cost counters this player cannot record: Render Thread, Canvas.SendWillRenderCanvases, Canvas.BuildBatch, GC Allocated In Frame
+         1704309923.435 30042 30060 W Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309923.435 30042 30060 W Unity   : Driftsys.Dashscene.Samples.DashsceneShowcase:Awake()
+         1704309923.435 30042 30060 W Unity   : 
+         1704309923.519 30042 30060 I Unity   : [showcase] entries: 7 (3 scene(s), 4 document(s))
+         1704309923.519 30042 30060 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309923.519 30042 30060 I Unity   : Driftsys.Dashscene.Samples.DashsceneShowcase:Awake()
+         1704309923.519 30042 30060 I Unity   : 
+         1704309923.519 30042 30060 I Unity   : [showcase] drawable: 2340x1080 px, document framing 400
+         1704309923.519 30042 30060 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309923.519 30042 30060 I Unity   : Driftsys.Dashscene.Samples.DashsceneShowcase:Awake()
+         1704309923.519 30042 30060 I Unity   : 
+         1704309923.520 30042 30060 I Unity   : [showcase] graphics: Vulkan, Adreno (TM) 620, Vulkan 1.1.0 [512.490.0 (0x801ea000)]
+         1704309923.520 30042 30060 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309923.520 30042 30060 I Unity   : Driftsys.Dashscene.Samples.DashsceneShowcase:Awake()
+         1704309923.520 30042 30060 I Unity   : 
+         1704309923.551 30042 30060 W Unity   : [showcase] thread cost counters this player cannot record: Render Thread, Canvas.SendWillRenderCanvases, Canvas.BuildBatch, GC Allocated In Frame
+         1704309923.551 30042 30060 W Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309923.551 30042 30060 W Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Awake()
+         1704309923.551 30042 30060 W Unity   : UnityEngine.GameObject:Internal_AddComponentWithType(Type)
+         1704309923.551 30042 30060 W Unity   : UnityEngine.GameObject:AddComponent()
+         1704309923.551 30042 30060 W Unity   : 
+         1704309923.551 30042 30060 I Unity   : [showcase] pulse: off
+         1704309923.551 30042 30060 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309923.551 30042 30060 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Awake()
+         1704309923.551 30042 30060 I Unity   : UnityEngine.GameObject:Internal_AddComponentWithType(Type)
+         1704309923.551 30042 30060 I Unity   : UnityEngine.GameObject:AddComponent()
+         1704309923.551 30042 30060 I Unity   : 
+         1704309923.552 30042 30060 I Unity   : [showcase] entries: 7 (3 scene(s), 4 document(s))
+         1704309923.552 30042 30060 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309923.552 30042 30060 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Awake()
+         1704309923.552 30042 30060 I Unity   : UnityEngine.GameObject:Internal_AddComponentWithType(Type)
+         1704309923.552 30042 30060 I Unity   : UnityEngine.GameObject:AddComponent()
+         1704309923.552 30042 30060 I Unity   : 
+         1704309923.553 30042 30060 I Unity   : [showcase] renderer: painter
+         1704309923.553 30042 30060 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309923.553 30042 30060 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Awake()
+         1704309923.553 30042 30060 I Unity   : UnityEngine.GameObject:Internal_AddComponentWithType(Type)
+         1704309923.553 30042 30060 I Unity   : UnityEngine.GameObject:AddComponent()
+         1704309923.553 30042 30060 I Unity   : 
+         1704309923.553 30042 30060 I Unity   : [showcase] graphics: Vulkan, Adreno (TM) 620
+         1704309923.553 30042 30060 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309923.553 30042 30060 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Awake()
+         1704309923.553 30042 30060 I Unity   : UnityEngine.GameObject:Internal_AddComponentWithType(Type)
+         1704309923.553 30042 30060 I Unity   : UnityEngine.GameObject:AddComponent()
+         1704309923.553 30042 30060 I Unity   : 
+         1704309923.553 30042 30060 I Unity   : [probe] launch argument xc, document camera size 540 at (1170.00, -540.00, -10.00)
+         1704309923.553 30042 30060 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309923.553 30042 30060 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Awake()
+         1704309923.553 30042 30060 I Unity   : UnityEngine.GameObject:Internal_AddComponentWithType(Type)
+         1704309923.553 30042 30060 I Unity   : UnityEngine.GameObject:AddComponent()
+         1704309923.553 30042 30060 I Unity   : 
+         1704309923.554 30042 30060 I Unity   : [showcase] renderer: painter
+         1704309923.554 30042 30060 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309923.554 30042 30060 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:SetArm(Int32)
+         1704309923.554 30042 30060 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Awake()
+         1704309923.554 30042 30060 I Unity   : UnityEngine.GameObject:Internal_AddComponentWithType(Type)
+         1704309923.554 30042 30060 I Unity   : UnityEngine.GameObject:AddComponent()
+         1704309923.554 30042 30060 I Unity   : 
+         1704309923.554 30042 30060 I Unity   : [probe] arm: xc
+         1704309923.554 30042 30060 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309923.554 30042 30060 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:SetArm(Int32)
+         1704309923.554 30042 30060 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Awake()
+         1704309923.554 30042 30060 I Unity   : UnityEngine.GameObject:Internal_AddComponentWithType(Type)
+         1704309923.554 30042 30060 I Unity   : UnityEngine.GameObject:AddComponent()
+         1704309923.554 30042 30060 I Unity   : 
+         1704309923.591 30042 30060 W Unity   : [dashscene] shadows: not drawn — this painter emits no shadow instance.
+         1704309923.591 30042 30060 W Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309923.591 30042 30060 W Unity   : Driftsys.Dashscene.BrgPainter:Draw(FrameLease)
+         1704309923.591 30042 30060 W Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704309923.591 30042 30060 W Unity   : 
+         1704309923.592 30042 30060 W Unity   : [dashscene] backdrop blurs: not drawn, and not fixable by adding a pass — a backdrop reads what the painter itself composited, and this painter's target also holds the engine's scene.
+         1704309923.592 30042 30060 W Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309923.592 30042 30060 W Unity   : Driftsys.Dashscene.BrgPainter:Draw(FrameLease)
+         1704309923.592 30042 30060 W Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704309923.592 30042 30060 W Unity   : 
+         1704309923.592 30042 30060 W Unity   : [dashscene] image fills: not drawn — no texture is uploaded from the payload.
+         1704309923.592 30042 30060 W Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309923.592 30042 30060 W Unity   : Driftsys.Dashscene.BrgPainter:Draw(FrameLease)
+         1704309923.592 30042 30060 W Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704309923.592 30042 30060 W Unity   : 
+         1704309923.592 30042 30060 W Unity   : [dashscene] baked vector nodes: not drawn — their outline is a coverage field rather than the parametric rounded box shaded here.
+         1704309923.592 30042 30060 W Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309923.592 30042 30060 W Unity   : Driftsys.Dashscene.BrgPainter:Draw(FrameLease)
+         1704309923.592 30042 30060 W Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704309923.592 30042 30060 W Unity   : 
+         1704309923.592 30042 30060 W Unity   : [dashscene] render-target groups: not composited — a translucent group's overlapping children are drawn twice.
+         1704309923.592 30042 30060 W Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309923.592 30042 30060 W Unity   : Driftsys.Dashscene.BrgPainter:Draw(FrameLease)
+         1704309923.592 30042 30060 W Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704309923.592 30042 30060 W Unity   : 
+         1704309923.592 30042 30060 W Unity   : [dashscene] 9 rect(s) affected, first at index 2. The document asked for these and this painter did not draw them.
+         1704309923.592 30042 30060 W Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309923.592 30042 30060 W Unity   : Driftsys.Dashscene.BrgPainter:Draw(FrameLease)
+         1704309923.592 30042 30060 W Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704309923.592 30042 30060 W Unity   : 
+         1704309923.594 30042 30060 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704309923.594 30042 30060 E Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309923.594 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:Declares(Material, String, LocalKeyword&)
+         1704309923.594 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:SetKeywords(Material, String[], String[])
+         1704309923.594 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:ApplyKindSet(UInt32)
+         1704309923.594 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:Draw(FrameLease)
+         1704309923.594 30042 30060 E Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704309923.594 30042 30060 E Unity   : 
+         1704309923.595 30042 30060 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704309923.595 30042 30060 E Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309923.595 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:Declares(Material, String, LocalKeyword&)
+         1704309923.595 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:SetKeywords(Material, String[], String[])
+         1704309923.595 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:ApplyKindSet(UInt32)
+         1704309923.595 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:Draw(FrameLease)
+         1704309923.595 30042 30060 E Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704309923.595 30042 30060 E Unity   : 
+         1704309923.595 30042 30060 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704309923.595 30042 30060 E Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309923.595 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:Declares(Material, String, LocalKeyword&)
+         1704309923.595 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:SetKeywords(Material, String[], String[])
+         1704309923.595 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:ApplyKindSet(UInt32)
+         1704309923.595 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:Draw(FrameLease)
+         1704309923.595 30042 30060 E Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704309923.595 30042 30060 E Unity   : 
+         1704309923.597 30042 30060 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704309923.597 30042 30060 E Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309923.597 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:Declares(Material, String, LocalKeyword&)
+         1704309923.597 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:ProbeMaterial(Material, Int32, Int32)
+         1704309923.597 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:ProbeCut()
+         1704309923.597 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:CutRuns()
+         1704309923.597 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:Draw(FrameLease)
+         1704309923.597 30042 30060 E Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704309923.597 30042 30060 E Unity   : 
+         1704309923.597 30042 30060 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704309923.597 30042 30060 E Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309923.597 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:Declares(Material, String, LocalKeyword&)
+         1704309923.597 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:ProbeSet(Material, String, Boolean, Boolean)
+         1704309923.597 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:ProbeMaterial(Material, Int32, Int32)
+         1704309923.597 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:ProbeCut()
+         1704309923.597 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:CutRuns()
+         1704309923.597 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:Draw(FrameLease)
+         1704309923.597 30042 30060 E Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704309923.597 30042 30060 E Unity   : 
+         1704309923.598 30042 30060 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704309923.598 30042 30060 E Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309923.598 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:Declares(Material, String, LocalKeyword&)
+         1704309923.598 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:ProbeMaterial(Material, Int32, Int32)
+         1704309923.598 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:ProbeCut()
+         1704309923.598 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:CutRuns()
+         1704309923.598 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:Draw(FrameLease)
+         1704309923.598 30042 30060 E Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704309923.598 30042 30060 E Unity   : 
+         1704309923.598 30042 30060 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704309923.598 30042 30060 E Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309923.598 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:Declares(Material, String, LocalKeyword&)
+         1704309923.598 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:ProbeSet(Material, String, Boolean, Boolean)
+         1704309923.598 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:ProbeMaterial(Material, Int32, Int32)
+         1704309923.598 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:ProbeCut()
+         1704309923.598 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:CutRuns()
+         1704309923.598 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:Draw(FrameLease)
+         1704309923.598 30042 30060 E Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704309923.598 30042 30060 E Unity   : 
+         1704309923.600 30042 30060 I Unity   : [showcase] drew scene surfaces: 88 instance(s), rung RawBuffer, refused shadows: not drawn — this painter emits no shadow instance. backdrop blurs: not drawn, and not fixable by adding a pass — a backdrop reads what the painter itself composited, and this painter's target also holds the engine's scene. image fills: not drawn — no texture is uploaded from the payload. baked vector nodes: not drawn — their outline is a coverage field rather than the parametric rounded box shaded here. render-target groups: not composited — a translucent group's overlapping children are drawn twice. 9 rect(s) affected, first at index 2. The document asked for these and this painter did not draw them.
+         1704309923.600 30042 30060 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309923.600 30042 30060 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:ReportDrew()
+         1704309923.600 30042 30060 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704309923.600 30042 30060 I Unity   : 
+         1704309923.608 30042 30060 I Unity   : [probe] drawn scene surfaces arm xc: 18:KIND+LEAN:CLIP1+GRADIENT+SOLID+STROKE+TEXT
+         1704309923.608 30042 30060 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309923.608 30042 30060 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704309923.608 30042 30060 I Unity   : 
+         1704309927.863 30042 30060 I Unity   : [showcase] gpu time — scene surfaces at 2340x1080 over 235 frames — gpu mean 3.22 p50 3.13 p95 3.19 max 8.15 ms, unread 5 | arm xc, renderer painter, materials 18:KIND+LEAN:CLIP1+GRADIENT+SOLID+STROKE+TEXT
+         1704309927.863 30042 30060 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309927.863 30042 30060 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704309927.863 30042 30060 I Unity   : 
+         1704309930.013 30042 30060 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704309930.013 30042 30060 E Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309930.013 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:Declares(Material, String, LocalKeyword&)
+         1704309930.013 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:SetKeywords(Material, String[], String[])
+         1704309930.013 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:ApplyKindSet(UInt32)
+         1704309930.013 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:Draw(FrameLease)
+         1704309930.013 30042 30060 E Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704309930.013 30042 30060 E Unity   : 
+         1704309930.013 30042 30060 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704309930.013 30042 30060 E Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309930.013 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:Declares(Material, String, LocalKeyword&)
+         1704309930.013 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:SetKeywords(Material, String[], String[])
+         1704309930.013 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:ApplyKindSet(UInt32)
+         1704309930.013 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:Draw(FrameLease)
+         1704309930.013 30042 30060 E Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704309930.013 30042 30060 E Unity   : 
+         1704309930.014 30042 30060 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704309930.014 30042 30060 E Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309930.014 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:Declares(Material, String, LocalKeyword&)
+         1704309930.014 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:SetKeywords(Material, String[], String[])
+         1704309930.014 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:ApplyKindSet(UInt32)
+         1704309930.014 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:Draw(FrameLease)
+         1704309930.014 30042 30060 E Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704309930.014 30042 30060 E Unity   : 
+         1704309930.014 30042 30060 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704309930.014 30042 30060 E Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309930.014 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:Declares(Material, String, LocalKeyword&)
+         1704309930.014 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:ProbeMaterial(Material, Int32, Int32)
+         1704309930.014 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:ProbeCut()
+         1704309930.014 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:CutRuns()
+         1704309930.014 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:Draw(FrameLease)
+         1704309930.014 30042 30060 E Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704309930.014 30042 30060 E Unity   : 
+         1704309930.014 30042 30060 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704309930.014 30042 30060 E Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309930.014 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:Declares(Material, String, LocalKeyword&)
+         1704309930.014 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:ProbeSet(Material, String, Boolean, Boolean)
+         1704309930.014 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:ProbeMaterial(Material, Int32, Int32)
+         1704309930.014 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:ProbeCut()
+         1704309930.014 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:CutRuns()
+         1704309930.014 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:Draw(FrameLease)
+         1704309930.014 30042 30060 E Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704309930.014 30042 30060 E Unity   : 
+         1704309930.015 30042 30060 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704309930.015 30042 30060 E Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309930.015 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:Declares(Material, String, LocalKeyword&)
+         1704309930.015 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:ProbeMaterial(Material, Int32, Int32)
+         1704309930.015 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:ProbeCut()
+         1704309930.015 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:CutRuns()
+         1704309930.015 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:Draw(FrameLease)
+         1704309930.015 30042 30060 E Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704309930.015 30042 30060 E Unity   : 
+         1704309930.015 30042 30060 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704309930.015 30042 30060 E Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309930.015 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:Declares(Material, String, LocalKeyword&)
+         1704309930.015 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:ProbeSet(Material, String, Boolean, Boolean)
+         1704309930.015 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:ProbeMaterial(Material, Int32, Int32)
+         1704309930.015 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:ProbeCut()
+         1704309930.015 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:CutRuns()
+         1704309930.015 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:Draw(FrameLease)
+         1704309930.015 30042 30060 E Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704309930.015 30042 30060 E Unity   : 
+         1704309930.015 30042 30060 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704309930.015 30042 30060 E Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309930.015 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:Declares(Material, String, LocalKeyword&)
+         1704309930.015 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:ProbeMaterial(Material, Int32, Int32)
+         1704309930.015 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:ProbeCut()
+         1704309930.015 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:CutRuns()
+         1704309930.015 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:Draw(FrameLease)
+         1704309930.015 30042 30060 E Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704309930.015 30042 30060 E Unity   : 
+         1704309930.015 30042 30060 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704309930.015 30042 30060 E Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309930.015 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:Declares(Material, String, LocalKeyword&)
+         1704309930.015 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:ProbeSet(Material, String, Boolean, Boolean)
+         1704309930.015 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:ProbeMaterial(Material, Int32, Int32)
+         1704309930.015 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:ProbeCut()
+         1704309930.015 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:CutRuns()
+         1704309930.015 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:Draw(FrameLease)
+         1704309930.015 30042 30060 E Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704309930.015 30042 30060 E Unity   : 
+         1704309930.016 30042 30060 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704309930.016 30042 30060 E Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309930.016 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:Declares(Material, String, LocalKeyword&)
+         1704309930.016 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:ProbeMaterial(Material, Int32, Int32)
+         1704309930.016 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:ProbeCut()
+         1704309930.016 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:CutRuns()
+         1704309930.016 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:Draw(FrameLease)
+         1704309930.016 30042 30060 E Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704309930.016 30042 30060 E Unity   : 
+         1704309930.016 30042 30060 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704309930.016 30042 30060 E Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309930.016 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:Declares(Material, String, LocalKeyword&)
+         1704309930.016 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:ProbeSet(Material, String, Boolean, Boolean)
+         1704309930.016 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:ProbeMaterial(Material, Int32, Int32)
+         1704309930.016 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:ProbeCut()
+         1704309930.016 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:CutRuns()
+         1704309930.016 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:Draw(FrameLease)
+         1704309930.016 30042 30060 E Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704309930.016 30042 30060 E Unity   : 
+         1704309930.016 30042 30060 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704309930.016 30042 30060 E Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309930.016 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:Declares(Material, String, LocalKeyword&)
+         1704309930.016 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:ProbeMaterial(Material, Int32, Int32)
+         1704309930.016 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:ProbeCut()
+         1704309930.016 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:CutRuns()
+         1704309930.016 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:Draw(FrameLease)
+         1704309930.016 30042 30060 E Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704309930.016 30042 30060 E Unity   : 
+         1704309930.016 30042 30060 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704309930.016 30042 30060 E Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309930.016 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:Declares(Material, String, LocalKeyword&)
+         1704309930.016 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:ProbeSet(Material, String, Boolean, Boolean)
+         1704309930.016 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:ProbeMaterial(Material, Int32, Int32)
+         1704309930.016 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:ProbeCut()
+         1704309930.016 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:CutRuns()
+         1704309930.016 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:Draw(FrameLease)
+         1704309930.016 30042 30060 E Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704309930.016 30042 30060 E Unity   : 
+         1704309930.017 30042 30060 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704309930.017 30042 30060 E Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309930.017 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:Declares(Material, String, LocalKeyword&)
+         1704309930.017 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:ProbeMaterial(Material, Int32, Int32)
+         1704309930.017 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:ProbeCut()
+         1704309930.017 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:CutRuns()
+         1704309930.017 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:Draw(FrameLease)
+         1704309930.017 30042 30060 E Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704309930.017 30042 30060 E Unity   : 
+         1704309930.017 30042 30060 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704309930.017 30042 30060 E Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309930.017 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:Declares(Material, String, LocalKeyword&)
+         1704309930.017 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:ProbeSet(Material, String, Boolean, Boolean)
+         1704309930.017 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:ProbeMaterial(Material, Int32, Int32)
+         1704309930.017 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:ProbeCut()
+         1704309930.017 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:CutRuns()
+         1704309930.017 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:Draw(FrameLease)
+         1704309930.017 30042 30060 E Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704309930.017 30042 30060 E Unity   : 
+         1704309930.017 30042 30060 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704309930.017 30042 30060 E Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309930.017 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:Declares(Material, String, LocalKeyword&)
+         1704309930.017 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:ProbeMaterial(Material, Int32, Int32)
+         1704309930.017 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:ProbeCut()
+         1704309930.017 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:CutRuns()
+         1704309930.017 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:Draw(FrameLease)
+         1704309930.017 30042 30060 E Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704309930.017 30042 30060 E Unity   : 
+         1704309930.018 30042 30060 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704309930.018 30042 30060 E Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309930.018 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:Declares(Material, String, LocalKeyword&)
+         1704309930.018 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:ProbeSet(Material, String, Boolean, Boolean)
+         1704309930.018 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:ProbeMaterial(Material, Int32, Int32)
+         1704309930.018 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:ProbeCut()
+         1704309930.018 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:CutRuns()
+         1704309930.018 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:Draw(FrameLease)
+         1704309930.018 30042 30060 E Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704309930.018 30042 30060 E Unity   : 
+         1704309930.019 30042 30060 I Unity   : [showcase] drew scene typography: 393 instance(s), rung RawBuffer
+         1704309930.019 30042 30060 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309930.019 30042 30060 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:ReportDrew()
+         1704309930.019 30042 30060 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704309930.019 30042 30060 I Unity   : 
+         1704309930.020 30042 30060 I Unity   : [probe] drawn scene typography arm xc: 12:KIND+LEAN:CLIP1+SOLID+TEXT
+         1704309930.020 30042 30060 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309930.020 30042 30060 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704309930.020 30042 30060 I Unity   : 
+         1704309934.012 30042 30060 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 240 frames — gpu mean 1.56 p50 1.56 p95 1.61 max 3.03 ms, unread 0 | arm xc, renderer painter, materials 12:KIND+LEAN:CLIP1+SOLID+TEXT
+         1704309934.012 30042 30060 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309934.012 30042 30060 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704309934.012 30042 30060 I Unity   : 
+         1704309938.013 30042 30060 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 240 frames — gpu mean 1.57 p50 1.57 p95 1.60 max 1.63 ms, unread 0 | arm xc, renderer painter, materials 12:KIND+LEAN:CLIP1+SOLID+TEXT
+         1704309938.013 30042 30060 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309938.013 30042 30060 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704309938.013 30042 30060 I Unity   : 
+         1704309942.013 30042 30060 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 240 frames — gpu mean 1.57 p50 1.57 p95 1.61 max 1.63 ms, unread 0 | arm xc, renderer painter, materials 12:KIND+LEAN:CLIP1+SOLID+TEXT
+         1704309942.013 30042 30060 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309942.013 30042 30060 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704309942.013 30042 30060 I Unity   : 
+         1704309946.013 30042 30060 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 240 frames — gpu mean 1.56 p50 1.57 p95 1.61 max 1.73 ms, unread 0 | arm xc, renderer painter, materials 12:KIND+LEAN:CLIP1+SOLID+TEXT
+         1704309946.013 30042 30060 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309946.013 30042 30060 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704309946.013 30042 30060 I Unity   : 
+         1704309950.014 30042 30060 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 240 frames — gpu mean 1.57 p50 1.57 p95 1.60 max 1.61 ms, unread 0 | arm xc, renderer painter, materials 12:KIND+LEAN:CLIP1+SOLID+TEXT
+         1704309950.014 30042 30060 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309950.014 30042 30060 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704309950.014 30042 30060 I Unity   : 
+         1704309954.015 30042 30060 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 240 frames — gpu mean 1.57 p50 1.57 p95 1.61 max 1.62 ms, unread 0 | arm xc, renderer painter, materials 12:KIND+LEAN:CLIP1+SOLID+TEXT
+         1704309954.015 30042 30060 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309954.015 30042 30060 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704309954.015 30042 30060 I Unity   : 
+         1704309954.328 30042 30060 I Unity   : [showcase] renderer: painter
+         1704309954.328 30042 30060 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309954.328 30042 30060 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:SetArm(Int32)
+         1704309954.328 30042 30060 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704309954.328 30042 30060 I Unity   : 
+         1704309954.328 30042 30060 I Unity   : [probe] arm: xf
+         1704309954.328 30042 30060 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309954.328 30042 30060 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:SetArm(Int32)
+         1704309954.328 30042 30060 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704309954.328 30042 30060 I Unity   : 
+         1704309954.364 30042 30060 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704309954.364 30042 30060 E Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309954.364 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:Declares(Material, String, LocalKeyword&)
+         1704309954.364 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:SetKeywords(Material, String[], String[])
+         1704309954.364 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:ApplyKindSet(UInt32)
+         1704309954.364 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:Draw(FrameLease)
+         1704309954.364 30042 30060 E Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704309954.364 30042 30060 E Unity   : 
+         1704309954.364 30042 30060 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704309954.364 30042 30060 E Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309954.364 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:Declares(Material, String, LocalKeyword&)
+         1704309954.364 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:SetKeywords(Material, String[], String[])
+         1704309954.364 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:ApplyKindSet(UInt32)
+         1704309954.364 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:Draw(FrameLease)
+         1704309954.364 30042 30060 E Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704309954.364 30042 30060 E Unity   : 
+         1704309954.365 30042 30060 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704309954.365 30042 30060 E Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309954.365 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:Declares(Material, String, LocalKeyword&)
+         1704309954.365 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:SetKeywords(Material, String[], String[])
+         1704309954.365 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:ApplyKindSet(UInt32)
+         1704309954.365 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:Draw(FrameLease)
+         1704309954.365 30042 30060 E Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704309954.365 30042 30060 E Unity   : 
+         1704309954.365 30042 30060 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704309954.365 30042 30060 E Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309954.365 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:Declares(Material, String, LocalKeyword&)
+         1704309954.365 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:ProbeMaterial(Material, Int32, Int32)
+         1704309954.365 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:ProbeCut()
+         1704309954.365 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:CutRuns()
+         1704309954.365 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:Draw(FrameLease)
+         1704309954.365 30042 30060 E Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704309954.365 30042 30060 E Unity   : 
+         1704309954.365 30042 30060 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704309954.365 30042 30060 E Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309954.365 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:Declares(Material, String, LocalKeyword&)
+         1704309954.365 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:ProbeSet(Material, String, Boolean, Boolean)
+         1704309954.365 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:ProbeMaterial(Material, Int32, Int32)
+         1704309954.365 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:ProbeCut()
+         1704309954.365 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:CutRuns()
+         1704309954.365 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:Draw(FrameLease)
+         1704309954.365 30042 30060 E Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704309954.365 30042 30060 E Unity   : 
+         1704309954.366 30042 30060 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704309954.366 30042 30060 E Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309954.366 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:Declares(Material, String, LocalKeyword&)
+         1704309954.366 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:ProbeMaterial(Material, Int32, Int32)
+         1704309954.366 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:ProbeCut()
+         1704309954.366 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:CutRuns()
+         1704309954.366 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:Draw(FrameLease)
+         1704309954.366 30042 30060 E Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704309954.366 30042 30060 E Unity   : 
+         1704309954.366 30042 30060 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704309954.366 30042 30060 E Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309954.366 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:Declares(Material, String, LocalKeyword&)
+         1704309954.366 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:ProbeSet(Material, String, Boolean, Boolean)
+         1704309954.366 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:ProbeMaterial(Material, Int32, Int32)
+         1704309954.366 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:ProbeCut()
+         1704309954.366 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:CutRuns()
+         1704309954.366 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:Draw(FrameLease)
+         1704309954.366 30042 30060 E Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704309954.366 30042 30060 E Unity   : 
+         1704309954.367 30042 30060 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704309954.367 30042 30060 E Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309954.367 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:Declares(Material, String, LocalKeyword&)
+         1704309954.367 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:ProbeMaterial(Material, Int32, Int32)
+         1704309954.367 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:ProbeCut()
+         1704309954.367 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:CutRuns()
+         1704309954.367 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:Draw(FrameLease)
+         1704309954.367 30042 30060 E Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704309954.367 30042 30060 E Unity   : 
+         1704309954.367 30042 30060 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704309954.367 30042 30060 E Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309954.367 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:Declares(Material, String, LocalKeyword&)
+         1704309954.367 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:ProbeSet(Material, String, Boolean, Boolean)
+         1704309954.367 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:ProbeMaterial(Material, Int32, Int32)
+         1704309954.367 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:ProbeCut()
+         1704309954.367 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:CutRuns()
+         1704309954.367 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:Draw(FrameLease)
+         1704309954.367 30042 30060 E Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704309954.367 30042 30060 E Unity   : 
+         1704309954.367 30042 30060 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704309954.367 30042 30060 E Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309954.367 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:Declares(Material, String, LocalKeyword&)
+         1704309954.367 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:ProbeMaterial(Material, Int32, Int32)
+         1704309954.367 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:ProbeCut()
+         1704309954.367 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:CutRuns()
+         1704309954.367 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:Draw(FrameLease)
+         1704309954.367 30042 30060 E Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704309954.367 30042 30060 E Unity   : 
+         1704309954.367 30042 30060 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704309954.367 30042 30060 E Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309954.367 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:Declares(Material, String, LocalKeyword&)
+         1704309954.367 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:ProbeSet(Material, String, Boolean, Boolean)
+         1704309954.367 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:ProbeMaterial(Material, Int32, Int32)
+         1704309954.367 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:ProbeCut()
+         1704309954.367 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:CutRuns()
+         1704309954.367 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:Draw(FrameLease)
+         1704309954.367 30042 30060 E Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704309954.367 30042 30060 E Unity   : 
+         1704309954.368 30042 30060 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704309954.368 30042 30060 E Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309954.368 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:Declares(Material, String, LocalKeyword&)
+         1704309954.368 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:ProbeMaterial(Material, Int32, Int32)
+         1704309954.368 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:ProbeCut()
+         1704309954.368 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:CutRuns()
+         1704309954.368 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:Draw(FrameLease)
+         1704309954.368 30042 30060 E Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704309954.368 30042 30060 E Unity   : 
+         1704309954.368 30042 30060 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704309954.368 30042 30060 E Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309954.368 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:Declares(Material, String, LocalKeyword&)
+         1704309954.368 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:ProbeSet(Material, String, Boolean, Boolean)
+         1704309954.368 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:ProbeMaterial(Material, Int32, Int32)
+         1704309954.368 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:ProbeCut()
+         1704309954.368 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:CutRuns()
+         1704309954.368 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:Draw(FrameLease)
+         1704309954.368 30042 30060 E Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704309954.368 30042 30060 E Unity   : 
+         1704309954.368 30042 30060 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704309954.368 30042 30060 E Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309954.368 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:Declares(Material, String, LocalKeyword&)
+         1704309954.368 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:ProbeMaterial(Material, Int32, Int32)
+         1704309954.368 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:ProbeCut()
+         1704309954.368 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:CutRuns()
+         1704309954.368 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:Draw(FrameLease)
+         1704309954.368 30042 30060 E Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704309954.368 30042 30060 E Unity   : 
+         1704309954.369 30042 30060 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704309954.369 30042 30060 E Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309954.369 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:Declares(Material, String, LocalKeyword&)
+         1704309954.369 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:ProbeSet(Material, String, Boolean, Boolean)
+         1704309954.369 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:ProbeMaterial(Material, Int32, Int32)
+         1704309954.369 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:ProbeCut()
+         1704309954.369 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:CutRuns()
+         1704309954.369 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:Draw(FrameLease)
+         1704309954.369 30042 30060 E Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704309954.369 30042 30060 E Unity   : 
+         1704309954.369 30042 30060 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704309954.369 30042 30060 E Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309954.369 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:Declares(Material, String, LocalKeyword&)
+         1704309954.369 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:ProbeMaterial(Material, Int32, Int32)
+         1704309954.369 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:ProbeCut()
+         1704309954.369 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:CutRuns()
+         1704309954.369 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:Draw(FrameLease)
+         1704309954.369 30042 30060 E Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704309954.369 30042 30060 E Unity   : 
+         1704309954.369 30042 30060 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704309954.369 30042 30060 E Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309954.369 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:Declares(Material, String, LocalKeyword&)
+         1704309954.369 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:ProbeSet(Material, String, Boolean, Boolean)
+         1704309954.369 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:ProbeMaterial(Material, Int32, Int32)
+         1704309954.369 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:ProbeCut()
+         1704309954.369 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:CutRuns()
+         1704309954.369 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:Draw(FrameLease)
+         1704309954.369 30042 30060 E Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704309954.369 30042 30060 E Unity   : 
+         1704309954.370 30042 30060 I Unity   : [showcase] drew scene typography: 393 instance(s), rung RawBuffer
+         1704309954.370 30042 30060 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309954.370 30042 30060 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:ReportDrew()
+         1704309954.370 30042 30060 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704309954.370 30042 30060 I Unity   : 
+         1704309954.370 30042 30060 I Unity   : [probe] drawn scene typography arm xf: 12:KIND+LEAN:CLIP1+SOLID+SQUARE+TEXT
+         1704309954.370 30042 30060 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309954.370 30042 30060 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704309954.370 30042 30060 I Unity   : 
+         1704309955.707 30042 30060 I Unity   : [showcase] renderer: painter
+         1704309955.707 30042 30060 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309955.707 30042 30060 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:SetArm(Int32)
+         1704309955.707 30042 30060 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704309955.707 30042 30060 I Unity   : 
+         1704309955.707 30042 30060 I Unity   : [probe] arm: xg
+         1704309955.707 30042 30060 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309955.707 30042 30060 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:SetArm(Int32)
+         1704309955.707 30042 30060 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704309955.707 30042 30060 I Unity   : 
+         1704309955.730 30042 30060 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704309955.730 30042 30060 E Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309955.730 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:Declares(Material, String, LocalKeyword&)
+         1704309955.730 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:SetKeywords(Material, String[], String[])
+         1704309955.730 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:ApplyKindSet(UInt32)
+         1704309955.730 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:Draw(FrameLease)
+         1704309955.730 30042 30060 E Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704309955.730 30042 30060 E Unity   : 
+         1704309955.730 30042 30060 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704309955.730 30042 30060 E Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309955.730 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:Declares(Material, String, LocalKeyword&)
+         1704309955.730 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:SetKeywords(Material, String[], String[])
+         1704309955.730 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:ApplyKindSet(UInt32)
+         1704309955.730 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:Draw(FrameLease)
+         1704309955.730 30042 30060 E Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704309955.730 30042 30060 E Unity   : 
+         1704309955.731 30042 30060 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704309955.731 30042 30060 E Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309955.731 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:Declares(Material, String, LocalKeyword&)
+         1704309955.731 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:SetKeywords(Material, String[], String[])
+         1704309955.731 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:ApplyKindSet(UInt32)
+         1704309955.731 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:Draw(FrameLease)
+         1704309955.731 30042 30060 E Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704309955.731 30042 30060 E Unity   : 
+         1704309955.731 30042 30060 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704309955.731 30042 30060 E Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309955.731 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:Declares(Material, String, LocalKeyword&)
+         1704309955.731 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:ProbeMaterial(Material, Int32, Int32)
+         1704309955.731 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:ProbeCut()
+         1704309955.731 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:CutRuns()
+         1704309955.731 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:Draw(FrameLease)
+         1704309955.731 30042 30060 E Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704309955.731 30042 30060 E Unity   : 
+         1704309955.731 30042 30060 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704309955.731 30042 30060 E Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309955.731 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:Declares(Material, String, LocalKeyword&)
+         1704309955.731 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:ProbeSet(Material, String, Boolean, Boolean)
+         1704309955.731 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:ProbeMaterial(Material, Int32, Int32)
+         1704309955.731 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:ProbeCut()
+         1704309955.731 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:CutRuns()
+         1704309955.731 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:Draw(FrameLease)
+         1704309955.731 30042 30060 E Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704309955.731 30042 30060 E Unity   : 
+         1704309955.732 30042 30060 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704309955.732 30042 30060 E Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309955.732 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:Declares(Material, String, LocalKeyword&)
+         1704309955.732 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:ProbeMaterial(Material, Int32, Int32)
+         1704309955.732 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:ProbeCut()
+         1704309955.732 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:CutRuns()
+         1704309955.732 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:Draw(FrameLease)
+         1704309955.732 30042 30060 E Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704309955.732 30042 30060 E Unity   : 
+         1704309955.732 30042 30060 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704309955.732 30042 30060 E Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309955.732 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:Declares(Material, String, LocalKeyword&)
+         1704309955.732 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:ProbeSet(Material, String, Boolean, Boolean)
+         1704309955.732 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:ProbeMaterial(Material, Int32, Int32)
+         1704309955.732 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:ProbeCut()
+         1704309955.732 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:CutRuns()
+         1704309955.732 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:Draw(FrameLease)
+         1704309955.732 30042 30060 E Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704309955.732 30042 30060 E Unity   : 
+         1704309955.732 30042 30060 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704309955.732 30042 30060 E Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309955.732 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:Declares(Material, String, LocalKeyword&)
+         1704309955.732 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:ProbeMaterial(Material, Int32, Int32)
+         1704309955.732 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:ProbeCut()
+         1704309955.732 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:CutRuns()
+         1704309955.732 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:Draw(FrameLease)
+         1704309955.732 30042 30060 E Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704309955.732 30042 30060 E Unity   : 
+         1704309955.733 30042 30060 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704309955.733 30042 30060 E Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309955.733 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:Declares(Material, String, LocalKeyword&)
+         1704309955.733 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:ProbeSet(Material, String, Boolean, Boolean)
+         1704309955.733 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:ProbeMaterial(Material, Int32, Int32)
+         1704309955.733 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:ProbeCut()
+         1704309955.733 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:CutRuns()
+         1704309955.733 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:Draw(FrameLease)
+         1704309955.733 30042 30060 E Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704309955.733 30042 30060 E Unity   : 
+         1704309955.733 30042 30060 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704309955.733 30042 30060 E Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309955.733 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:Declares(Material, String, LocalKeyword&)
+         1704309955.733 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:ProbeMaterial(Material, Int32, Int32)
+         1704309955.733 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:ProbeCut()
+         1704309955.733 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:CutRuns()
+         1704309955.733 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:Draw(FrameLease)
+         1704309955.733 30042 30060 E Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704309955.733 30042 30060 E Unity   : 
+         1704309955.733 30042 30060 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704309955.733 30042 30060 E Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309955.733 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:Declares(Material, String, LocalKeyword&)
+         1704309955.733 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:ProbeSet(Material, String, Boolean, Boolean)
+         1704309955.733 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:ProbeMaterial(Material, Int32, Int32)
+         1704309955.733 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:ProbeCut()
+         1704309955.733 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:CutRuns()
+         1704309955.733 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:Draw(FrameLease)
+         1704309955.733 30042 30060 E Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704309955.733 30042 30060 E Unity   : 
+         1704309955.734 30042 30060 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704309955.734 30042 30060 E Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309955.734 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:Declares(Material, String, LocalKeyword&)
+         1704309955.734 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:ProbeMaterial(Material, Int32, Int32)
+         1704309955.734 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:ProbeCut()
+         1704309955.734 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:CutRuns()
+         1704309955.734 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:Draw(FrameLease)
+         1704309955.734 30042 30060 E Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704309955.734 30042 30060 E Unity   : 
+         1704309955.734 30042 30060 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704309955.734 30042 30060 E Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309955.734 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:Declares(Material, String, LocalKeyword&)
+         1704309955.734 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:ProbeSet(Material, String, Boolean, Boolean)
+         1704309955.734 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:ProbeMaterial(Material, Int32, Int32)
+         1704309955.734 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:ProbeCut()
+         1704309955.734 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:CutRuns()
+         1704309955.734 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:Draw(FrameLease)
+         1704309955.734 30042 30060 E Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704309955.734 30042 30060 E Unity   : 
+         1704309955.734 30042 30060 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704309955.734 30042 30060 E Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309955.734 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:Declares(Material, String, LocalKeyword&)
+         1704309955.734 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:ProbeMaterial(Material, Int32, Int32)
+         1704309955.734 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:ProbeCut()
+         1704309955.734 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:CutRuns()
+         1704309955.734 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:Draw(FrameLease)
+         1704309955.734 30042 30060 E Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704309955.734 30042 30060 E Unity   : 
+         1704309955.735 30042 30060 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704309955.735 30042 30060 E Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309955.735 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:Declares(Material, String, LocalKeyword&)
+         1704309955.735 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:ProbeSet(Material, String, Boolean, Boolean)
+         1704309955.735 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:ProbeMaterial(Material, Int32, Int32)
+         1704309955.735 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:ProbeCut()
+         1704309955.735 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:CutRuns()
+         1704309955.735 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:Draw(FrameLease)
+         1704309955.735 30042 30060 E Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704309955.735 30042 30060 E Unity   : 
+         1704309955.735 30042 30060 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704309955.735 30042 30060 E Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309955.735 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:Declares(Material, String, LocalKeyword&)
+         1704309955.735 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:ProbeMaterial(Material, Int32, Int32)
+         1704309955.735 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:ProbeCut()
+         1704309955.735 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:CutRuns()
+         1704309955.735 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:Draw(FrameLease)
+         1704309955.735 30042 30060 E Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704309955.735 30042 30060 E Unity   : 
+         1704309955.735 30042 30060 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704309955.735 30042 30060 E Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309955.735 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:Declares(Material, String, LocalKeyword&)
+         1704309955.735 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:ProbeSet(Material, String, Boolean, Boolean)
+         1704309955.735 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:ProbeMaterial(Material, Int32, Int32)
+         1704309955.735 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:ProbeCut()
+         1704309955.735 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:CutRuns()
+         1704309955.735 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:Draw(FrameLease)
+         1704309955.735 30042 30060 E Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704309955.735 30042 30060 E Unity   : 
+         1704309955.736 30042 30060 I Unity   : [showcase] drew scene typography: 393 instance(s), rung RawBuffer
+         1704309955.736 30042 30060 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309955.736 30042 30060 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:ReportDrew()
+         1704309955.736 30042 30060 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704309955.736 30042 30060 I Unity   : 
+         1704309955.736 30042 30060 I Unity   : [probe] drawn scene typography arm xg: 12:KIND+LEAN:CLIP1+SOLID+SQUARE+TEXT
+         1704309955.736 30042 30060 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309955.736 30042 30060 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704309955.736 30042 30060 I Unity   : 
+         1704309957.157 30042 30060 I Unity   : [showcase] renderer: painter
+         1704309957.157 30042 30060 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309957.157 30042 30060 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:SetArm(Int32)
+         1704309957.157 30042 30060 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704309957.157 30042 30060 I Unity   : 
+         1704309957.157 30042 30060 I Unity   : [probe] arm: k
+         1704309957.157 30042 30060 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309957.157 30042 30060 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:SetArm(Int32)
+         1704309957.157 30042 30060 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704309957.157 30042 30060 I Unity   : 
+         1704309957.181 30042 30060 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704309957.181 30042 30060 E Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309957.181 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:Declares(Material, String, LocalKeyword&)
+         1704309957.181 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:SetKeywords(Material, String[], String[])
+         1704309957.181 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:ApplyKindSet(UInt32)
+         1704309957.181 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:Draw(FrameLease)
+         1704309957.181 30042 30060 E Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704309957.181 30042 30060 E Unity   : 
+         1704309957.181 30042 30060 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704309957.181 30042 30060 E Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309957.181 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:Declares(Material, String, LocalKeyword&)
+         1704309957.181 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:SetKeywords(Material, String[], String[])
+         1704309957.181 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:ApplyKindSet(UInt32)
+         1704309957.181 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:Draw(FrameLease)
+         1704309957.181 30042 30060 E Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704309957.181 30042 30060 E Unity   : 
+         1704309957.182 30042 30060 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704309957.182 30042 30060 E Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309957.182 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:Declares(Material, String, LocalKeyword&)
+         1704309957.182 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:SetKeywords(Material, String[], String[])
+         1704309957.182 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:ApplyKindSet(UInt32)
+         1704309957.182 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:Draw(FrameLease)
+         1704309957.182 30042 30060 E Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704309957.182 30042 30060 E Unity   : 
+         1704309957.182 30042 30060 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704309957.182 30042 30060 E Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309957.182 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:Declares(Material, String, LocalKeyword&)
+         1704309957.182 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:ProbeMaterial(Material, Int32, Int32)
+         1704309957.182 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:ProbeCut()
+         1704309957.182 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:CutRuns()
+         1704309957.182 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:Draw(FrameLease)
+         1704309957.182 30042 30060 E Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704309957.182 30042 30060 E Unity   : 
+         1704309957.183 30042 30060 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704309957.183 30042 30060 E Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309957.183 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:Declares(Material, String, LocalKeyword&)
+         1704309957.183 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:ProbeSet(Material, String, Boolean, Boolean)
+         1704309957.183 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:ProbeMaterial(Material, Int32, Int32)
+         1704309957.183 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:ProbeCut()
+         1704309957.183 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:CutRuns()
+         1704309957.183 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:Draw(FrameLease)
+         1704309957.183 30042 30060 E Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704309957.183 30042 30060 E Unity   : 
+         1704309957.183 30042 30060 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704309957.183 30042 30060 E Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309957.183 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:Declares(Material, String, LocalKeyword&)
+         1704309957.183 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:ProbeMaterial(Material, Int32, Int32)
+         1704309957.183 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:ProbeCut()
+         1704309957.183 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:CutRuns()
+         1704309957.183 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:Draw(FrameLease)
+         1704309957.183 30042 30060 E Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704309957.183 30042 30060 E Unity   : 
+         1704309957.183 30042 30060 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704309957.183 30042 30060 E Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309957.183 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:Declares(Material, String, LocalKeyword&)
+         1704309957.183 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:ProbeSet(Material, String, Boolean, Boolean)
+         1704309957.183 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:ProbeMaterial(Material, Int32, Int32)
+         1704309957.183 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:ProbeCut()
+         1704309957.183 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:CutRuns()
+         1704309957.183 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:Draw(FrameLease)
+         1704309957.183 30042 30060 E Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704309957.183 30042 30060 E Unity   : 
+         1704309957.183 30042 30060 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704309957.183 30042 30060 E Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309957.183 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:Declares(Material, String, LocalKeyword&)
+         1704309957.183 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:ProbeMaterial(Material, Int32, Int32)
+         1704309957.183 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:ProbeCut()
+         1704309957.183 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:CutRuns()
+         1704309957.183 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:Draw(FrameLease)
+         1704309957.183 30042 30060 E Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704309957.183 30042 30060 E Unity   : 
+         1704309957.184 30042 30060 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704309957.184 30042 30060 E Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309957.184 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:Declares(Material, String, LocalKeyword&)
+         1704309957.184 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:ProbeSet(Material, String, Boolean, Boolean)
+         1704309957.184 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:ProbeMaterial(Material, Int32, Int32)
+         1704309957.184 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:ProbeCut()
+         1704309957.184 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:CutRuns()
+         1704309957.184 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:Draw(FrameLease)
+         1704309957.184 30042 30060 E Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704309957.184 30042 30060 E Unity   : 
+         1704309957.186 30042 30060 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704309957.186 30042 30060 E Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309957.186 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:Declares(Material, String, LocalKeyword&)
+         1704309957.186 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:ProbeMaterial(Material, Int32, Int32)
+         1704309957.186 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:ProbeCut()
+         1704309957.186 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:CutRuns()
+         1704309957.186 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:Draw(FrameLease)
+         1704309957.186 30042 30060 E Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704309957.186 30042 30060 E Unity   : 
+         1704309957.187 30042 30060 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704309957.187 30042 30060 E Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309957.187 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:Declares(Material, String, LocalKeyword&)
+         1704309957.187 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:ProbeSet(Material, String, Boolean, Boolean)
+         1704309957.187 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:ProbeMaterial(Material, Int32, Int32)
+         1704309957.187 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:ProbeCut()
+         1704309957.187 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:CutRuns()
+         1704309957.187 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:Draw(FrameLease)
+         1704309957.187 30042 30060 E Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704309957.187 30042 30060 E Unity   : 
+         1704309957.187 30042 30060 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704309957.187 30042 30060 E Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309957.187 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:Declares(Material, String, LocalKeyword&)
+         1704309957.187 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:ProbeMaterial(Material, Int32, Int32)
+         1704309957.187 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:ProbeCut()
+         1704309957.187 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:CutRuns()
+         1704309957.187 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:Draw(FrameLease)
+         1704309957.187 30042 30060 E Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704309957.187 30042 30060 E Unity   : 
+         1704309957.187 30042 30060 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704309957.187 30042 30060 E Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309957.187 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:Declares(Material, String, LocalKeyword&)
+         1704309957.187 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:ProbeSet(Material, String, Boolean, Boolean)
+         1704309957.187 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:ProbeMaterial(Material, Int32, Int32)
+         1704309957.187 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:ProbeCut()
+         1704309957.187 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:CutRuns()
+         1704309957.187 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:Draw(FrameLease)
+         1704309957.187 30042 30060 E Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704309957.187 30042 30060 E Unity   : 
+         1704309957.188 30042 30060 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704309957.188 30042 30060 E Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309957.188 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:Declares(Material, String, LocalKeyword&)
+         1704309957.188 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:ProbeMaterial(Material, Int32, Int32)
+         1704309957.188 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:ProbeCut()
+         1704309957.188 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:CutRuns()
+         1704309957.188 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:Draw(FrameLease)
+         1704309957.188 30042 30060 E Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704309957.188 30042 30060 E Unity   : 
+         1704309957.188 30042 30060 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704309957.188 30042 30060 E Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309957.188 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:Declares(Material, String, LocalKeyword&)
+         1704309957.188 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:ProbeSet(Material, String, Boolean, Boolean)
+         1704309957.188 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:ProbeMaterial(Material, Int32, Int32)
+         1704309957.188 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:ProbeCut()
+         1704309957.188 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:CutRuns()
+         1704309957.188 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:Draw(FrameLease)
+         1704309957.188 30042 30060 E Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704309957.188 30042 30060 E Unity   : 
+         1704309957.188 30042 30060 I Unity   : [showcase] drew scene typography: 393 instance(s), rung RawBuffer
+         1704309957.188 30042 30060 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309957.188 30042 30060 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:ReportDrew()
+         1704309957.188 30042 30060 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704309957.188 30042 30060 I Unity   : 
+         1704309957.189 30042 30060 I Unity   : [probe] drawn scene typography arm k: 11:CONST:
+         1704309957.189 30042 30060 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309957.189 30042 30060 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704309957.189 30042 30060 I Unity   : 
+         1704309958.612 30042 30060 I Unity   : [showcase] renderer: painter
+         1704309958.612 30042 30060 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309958.612 30042 30060 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:SetArm(Int32)
+         1704309958.612 30042 30060 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704309958.612 30042 30060 I Unity   : 
+         1704309958.612 30042 30060 I Unity   : [probe] arm: kx
+         1704309958.612 30042 30060 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309958.612 30042 30060 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:SetArm(Int32)
+         1704309958.612 30042 30060 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704309958.612 30042 30060 I Unity   : 
+         1704309958.647 30042 30060 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704309958.647 30042 30060 E Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309958.647 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:Declares(Material, String, LocalKeyword&)
+         1704309958.647 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:SetKeywords(Material, String[], String[])
+         1704309958.647 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:ApplyKindSet(UInt32)
+         1704309958.647 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:Draw(FrameLease)
+         1704309958.647 30042 30060 E Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704309958.647 30042 30060 E Unity   : 
+         1704309958.647 30042 30060 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704309958.647 30042 30060 E Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309958.647 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:Declares(Material, String, LocalKeyword&)
+         1704309958.647 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:SetKeywords(Material, String[], String[])
+         1704309958.647 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:ApplyKindSet(UInt32)
+         1704309958.647 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:Draw(FrameLease)
+         1704309958.647 30042 30060 E Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704309958.647 30042 30060 E Unity   : 
+         1704309958.648 30042 30060 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704309958.648 30042 30060 E Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309958.648 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:Declares(Material, String, LocalKeyword&)
+         1704309958.648 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:SetKeywords(Material, String[], String[])
+         1704309958.648 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:ApplyKindSet(UInt32)
+         1704309958.648 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:Draw(FrameLease)
+         1704309958.648 30042 30060 E Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704309958.648 30042 30060 E Unity   : 
+         1704309958.648 30042 30060 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704309958.648 30042 30060 E Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309958.648 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:Declares(Material, String, LocalKeyword&)
+         1704309958.648 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:ProbeMaterial(Material, Int32, Int32)
+         1704309958.648 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:ProbeCut()
+         1704309958.648 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:CutRuns()
+         1704309958.648 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:Draw(FrameLease)
+         1704309958.648 30042 30060 E Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704309958.648 30042 30060 E Unity   : 
+         1704309958.649 30042 30060 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704309958.649 30042 30060 E Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309958.649 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:Declares(Material, String, LocalKeyword&)
+         1704309958.649 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:ProbeSet(Material, String, Boolean, Boolean)
+         1704309958.649 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:ProbeMaterial(Material, Int32, Int32)
+         1704309958.649 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:ProbeCut()
+         1704309958.649 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:CutRuns()
+         1704309958.649 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:Draw(FrameLease)
+         1704309958.649 30042 30060 E Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704309958.649 30042 30060 E Unity   : 
+         1704309958.649 30042 30060 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704309958.649 30042 30060 E Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309958.649 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:Declares(Material, String, LocalKeyword&)
+         1704309958.649 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:ProbeMaterial(Material, Int32, Int32)
+         1704309958.649 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:ProbeCut()
+         1704309958.649 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:CutRuns()
+         1704309958.649 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:Draw(FrameLease)
+         1704309958.649 30042 30060 E Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704309958.649 30042 30060 E Unity   : 
+         1704309958.649 30042 30060 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704309958.649 30042 30060 E Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309958.649 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:Declares(Material, String, LocalKeyword&)
+         1704309958.649 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:ProbeSet(Material, String, Boolean, Boolean)
+         1704309958.649 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:ProbeMaterial(Material, Int32, Int32)
+         1704309958.649 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:ProbeCut()
+         1704309958.649 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:CutRuns()
+         1704309958.649 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:Draw(FrameLease)
+         1704309958.649 30042 30060 E Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704309958.649 30042 30060 E Unity   : 
+         1704309958.650 30042 30060 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704309958.650 30042 30060 E Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309958.650 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:Declares(Material, String, LocalKeyword&)
+         1704309958.650 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:ProbeMaterial(Material, Int32, Int32)
+         1704309958.650 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:ProbeCut()
+         1704309958.650 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:CutRuns()
+         1704309958.650 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:Draw(FrameLease)
+         1704309958.650 30042 30060 E Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704309958.650 30042 30060 E Unity   : 
+         1704309958.650 30042 30060 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704309958.650 30042 30060 E Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309958.650 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:Declares(Material, String, LocalKeyword&)
+         1704309958.650 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:ProbeSet(Material, String, Boolean, Boolean)
+         1704309958.650 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:ProbeMaterial(Material, Int32, Int32)
+         1704309958.650 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:ProbeCut()
+         1704309958.650 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:CutRuns()
+         1704309958.650 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:Draw(FrameLease)
+         1704309958.650 30042 30060 E Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704309958.650 30042 30060 E Unity   : 
+         1704309958.650 30042 30060 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704309958.650 30042 30060 E Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309958.650 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:Declares(Material, String, LocalKeyword&)
+         1704309958.650 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:ProbeMaterial(Material, Int32, Int32)
+         1704309958.650 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:ProbeCut()
+         1704309958.650 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:CutRuns()
+         1704309958.650 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:Draw(FrameLease)
+         1704309958.650 30042 30060 E Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704309958.650 30042 30060 E Unity   : 
+         1704309958.650 30042 30060 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704309958.650 30042 30060 E Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309958.650 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:Declares(Material, String, LocalKeyword&)
+         1704309958.650 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:ProbeSet(Material, String, Boolean, Boolean)
+         1704309958.650 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:ProbeMaterial(Material, Int32, Int32)
+         1704309958.650 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:ProbeCut()
+         1704309958.650 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:CutRuns()
+         1704309958.650 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:Draw(FrameLease)
+         1704309958.650 30042 30060 E Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704309958.650 30042 30060 E Unity   : 
+         1704309958.651 30042 30060 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704309958.651 30042 30060 E Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309958.651 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:Declares(Material, String, LocalKeyword&)
+         1704309958.651 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:ProbeMaterial(Material, Int32, Int32)
+         1704309958.651 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:ProbeCut()
+         1704309958.651 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:CutRuns()
+         1704309958.651 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:Draw(FrameLease)
+         1704309958.651 30042 30060 E Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704309958.651 30042 30060 E Unity   : 
+         1704309958.651 30042 30060 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704309958.651 30042 30060 E Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309958.651 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:Declares(Material, String, LocalKeyword&)
+         1704309958.651 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:ProbeSet(Material, String, Boolean, Boolean)
+         1704309958.651 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:ProbeMaterial(Material, Int32, Int32)
+         1704309958.651 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:ProbeCut()
+         1704309958.651 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:CutRuns()
+         1704309958.651 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:Draw(FrameLease)
+         1704309958.651 30042 30060 E Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704309958.651 30042 30060 E Unity   : 
+         1704309958.651 30042 30060 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704309958.651 30042 30060 E Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309958.651 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:Declares(Material, String, LocalKeyword&)
+         1704309958.651 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:ProbeMaterial(Material, Int32, Int32)
+         1704309958.651 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:ProbeCut()
+         1704309958.651 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:CutRuns()
+         1704309958.651 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:Draw(FrameLease)
+         1704309958.651 30042 30060 E Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704309958.651 30042 30060 E Unity   : 
+         1704309958.651 30042 30060 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704309958.651 30042 30060 E Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309958.651 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:Declares(Material, String, LocalKeyword&)
+         1704309958.651 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:ProbeSet(Material, String, Boolean, Boolean)
+         1704309958.651 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:ProbeMaterial(Material, Int32, Int32)
+         1704309958.651 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:ProbeCut()
+         1704309958.651 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:CutRuns()
+         1704309958.651 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:Draw(FrameLease)
+         1704309958.651 30042 30060 E Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704309958.651 30042 30060 E Unity   : 
+         1704309958.652 30042 30060 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704309958.652 30042 30060 E Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309958.652 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:Declares(Material, String, LocalKeyword&)
+         1704309958.652 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:ProbeMaterial(Material, Int32, Int32)
+         1704309958.652 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:ProbeCut()
+         1704309958.652 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:CutRuns()
+         1704309958.652 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:Draw(FrameLease)
+         1704309958.652 30042 30060 E Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704309958.652 30042 30060 E Unity   : 
+         1704309958.652 30042 30060 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704309958.652 30042 30060 E Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309958.652 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:Declares(Material, String, LocalKeyword&)
+         1704309958.652 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:ProbeSet(Material, String, Boolean, Boolean)
+         1704309958.652 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:ProbeMaterial(Material, Int32, Int32)
+         1704309958.652 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:ProbeCut()
+         1704309958.652 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:CutRuns()
+         1704309958.652 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:Draw(FrameLease)
+         1704309958.652 30042 30060 E Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704309958.652 30042 30060 E Unity   : 
+         1704309958.652 30042 30060 I Unity   : [showcase] drew scene typography: 393 instance(s), rung RawBuffer
+         1704309958.652 30042 30060 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309958.652 30042 30060 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:ReportDrew()
+         1704309958.652 30042 30060 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704309958.652 30042 30060 I Unity   : 
+         1704309958.653 30042 30060 I Unity   : [probe] drawn scene typography arm kx: 12:CONST+KIND+LEAN:CLIP1+SOLID+SQUARE+TEXT
+         1704309958.653 30042 30060 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309958.653 30042 30060 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704309958.653 30042 30060 I Unity   : 
+         1704309959.779 30042 30060 I Unity   : [showcase] renderer: painter
+         1704309959.779 30042 30060 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309959.779 30042 30060 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:SetArm(Int32)
+         1704309959.779 30042 30060 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704309959.779 30042 30060 I Unity   : 
+         1704309959.779 30042 30060 I Unity   : [probe] arm: kg
+         1704309959.779 30042 30060 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309959.779 30042 30060 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:SetArm(Int32)
+         1704309959.779 30042 30060 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704309959.779 30042 30060 I Unity   : 
+         1704309959.813 30042 30060 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704309959.813 30042 30060 E Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309959.813 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:Declares(Material, String, LocalKeyword&)
+         1704309959.813 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:SetKeywords(Material, String[], String[])
+         1704309959.813 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:ApplyKindSet(UInt32)
+         1704309959.813 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:Draw(FrameLease)
+         1704309959.813 30042 30060 E Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704309959.813 30042 30060 E Unity   : 
+         1704309959.813 30042 30060 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704309959.813 30042 30060 E Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309959.813 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:Declares(Material, String, LocalKeyword&)
+         1704309959.813 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:SetKeywords(Material, String[], String[])
+         1704309959.813 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:ApplyKindSet(UInt32)
+         1704309959.813 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:Draw(FrameLease)
+         1704309959.813 30042 30060 E Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704309959.813 30042 30060 E Unity   : 
+         1704309959.813 30042 30060 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704309959.813 30042 30060 E Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309959.813 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:Declares(Material, String, LocalKeyword&)
+         1704309959.813 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:SetKeywords(Material, String[], String[])
+         1704309959.813 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:ApplyKindSet(UInt32)
+         1704309959.813 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:Draw(FrameLease)
+         1704309959.813 30042 30060 E Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704309959.813 30042 30060 E Unity   : 
+         1704309959.814 30042 30060 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704309959.814 30042 30060 E Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309959.814 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:Declares(Material, String, LocalKeyword&)
+         1704309959.814 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:ProbeMaterial(Material, Int32, Int32)
+         1704309959.814 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:ProbeCut()
+         1704309959.814 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:CutRuns()
+         1704309959.814 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:Draw(FrameLease)
+         1704309959.814 30042 30060 E Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704309959.814 30042 30060 E Unity   : 
+         1704309959.814 30042 30060 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704309959.814 30042 30060 E Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309959.814 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:Declares(Material, String, LocalKeyword&)
+         1704309959.814 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:ProbeSet(Material, String, Boolean, Boolean)
+         1704309959.814 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:ProbeMaterial(Material, Int32, Int32)
+         1704309959.814 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:ProbeCut()
+         1704309959.814 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:CutRuns()
+         1704309959.814 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:Draw(FrameLease)
+         1704309959.814 30042 30060 E Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704309959.814 30042 30060 E Unity   : 
+         1704309959.814 30042 30060 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704309959.814 30042 30060 E Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309959.814 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:Declares(Material, String, LocalKeyword&)
+         1704309959.814 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:ProbeMaterial(Material, Int32, Int32)
+         1704309959.814 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:ProbeCut()
+         1704309959.814 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:CutRuns()
+         1704309959.814 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:Draw(FrameLease)
+         1704309959.814 30042 30060 E Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704309959.814 30042 30060 E Unity   : 
+         1704309959.815 30042 30060 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704309959.815 30042 30060 E Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309959.815 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:Declares(Material, String, LocalKeyword&)
+         1704309959.815 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:ProbeSet(Material, String, Boolean, Boolean)
+         1704309959.815 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:ProbeMaterial(Material, Int32, Int32)
+         1704309959.815 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:ProbeCut()
+         1704309959.815 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:CutRuns()
+         1704309959.815 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:Draw(FrameLease)
+         1704309959.815 30042 30060 E Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704309959.815 30042 30060 E Unity   : 
+         1704309959.815 30042 30060 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704309959.815 30042 30060 E Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309959.815 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:Declares(Material, String, LocalKeyword&)
+         1704309959.815 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:ProbeMaterial(Material, Int32, Int32)
+         1704309959.815 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:ProbeCut()
+         1704309959.815 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:CutRuns()
+         1704309959.815 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:Draw(FrameLease)
+         1704309959.815 30042 30060 E Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704309959.815 30042 30060 E Unity   : 
+         1704309959.815 30042 30060 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704309959.815 30042 30060 E Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309959.815 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:Declares(Material, String, LocalKeyword&)
+         1704309959.815 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:ProbeSet(Material, String, Boolean, Boolean)
+         1704309959.815 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:ProbeMaterial(Material, Int32, Int32)
+         1704309959.815 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:ProbeCut()
+         1704309959.815 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:CutRuns()
+         1704309959.815 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:Draw(FrameLease)
+         1704309959.815 30042 30060 E Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704309959.815 30042 30060 E Unity   : 
+         1704309959.816 30042 30060 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704309959.816 30042 30060 E Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309959.816 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:Declares(Material, String, LocalKeyword&)
+         1704309959.816 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:ProbeMaterial(Material, Int32, Int32)
+         1704309959.816 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:ProbeCut()
+         1704309959.816 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:CutRuns()
+         1704309959.816 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:Draw(FrameLease)
+         1704309959.816 30042 30060 E Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704309959.816 30042 30060 E Unity   : 
+         1704309959.816 30042 30060 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704309959.816 30042 30060 E Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309959.816 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:Declares(Material, String, LocalKeyword&)
+         1704309959.816 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:ProbeSet(Material, String, Boolean, Boolean)
+         1704309959.816 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:ProbeMaterial(Material, Int32, Int32)
+         1704309959.816 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:ProbeCut()
+         1704309959.816 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:CutRuns()
+         1704309959.816 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:Draw(FrameLease)
+         1704309959.816 30042 30060 E Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704309959.816 30042 30060 E Unity   : 
+         1704309959.816 30042 30060 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704309959.816 30042 30060 E Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309959.816 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:Declares(Material, String, LocalKeyword&)
+         1704309959.816 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:ProbeMaterial(Material, Int32, Int32)
+         1704309959.816 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:ProbeCut()
+         1704309959.816 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:CutRuns()
+         1704309959.816 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:Draw(FrameLease)
+         1704309959.816 30042 30060 E Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704309959.816 30042 30060 E Unity   : 
+         1704309959.817 30042 30060 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704309959.817 30042 30060 E Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309959.817 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:Declares(Material, String, LocalKeyword&)
+         1704309959.817 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:ProbeSet(Material, String, Boolean, Boolean)
+         1704309959.817 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:ProbeMaterial(Material, Int32, Int32)
+         1704309959.817 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:ProbeCut()
+         1704309959.817 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:CutRuns()
+         1704309959.817 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:Draw(FrameLease)
+         1704309959.817 30042 30060 E Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704309959.817 30042 30060 E Unity   : 
+         1704309959.817 30042 30060 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704309959.817 30042 30060 E Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309959.817 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:Declares(Material, String, LocalKeyword&)
+         1704309959.817 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:ProbeMaterial(Material, Int32, Int32)
+         1704309959.817 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:ProbeCut()
+         1704309959.817 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:CutRuns()
+         1704309959.817 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:Draw(FrameLease)
+         1704309959.817 30042 30060 E Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704309959.817 30042 30060 E Unity   : 
+         1704309959.817 30042 30060 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704309959.817 30042 30060 E Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309959.817 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:Declares(Material, String, LocalKeyword&)
+         1704309959.817 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:ProbeSet(Material, String, Boolean, Boolean)
+         1704309959.817 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:ProbeMaterial(Material, Int32, Int32)
+         1704309959.817 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:ProbeCut()
+         1704309959.817 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:CutRuns()
+         1704309959.817 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:Draw(FrameLease)
+         1704309959.817 30042 30060 E Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704309959.817 30042 30060 E Unity   : 
+         1704309959.818 30042 30060 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704309959.818 30042 30060 E Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309959.818 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:Declares(Material, String, LocalKeyword&)
+         1704309959.818 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:ProbeMaterial(Material, Int32, Int32)
+         1704309959.818 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:ProbeCut()
+         1704309959.818 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:CutRuns()
+         1704309959.818 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:Draw(FrameLease)
+         1704309959.818 30042 30060 E Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704309959.818 30042 30060 E Unity   : 
+         1704309959.818 30042 30060 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1704309959.818 30042 30060 E Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309959.818 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:Declares(Material, String, LocalKeyword&)
+         1704309959.818 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:ProbeSet(Material, String, Boolean, Boolean)
+         1704309959.818 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:ProbeMaterial(Material, Int32, Int32)
+         1704309959.818 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:ProbeCut()
+         1704309959.818 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:CutRuns()
+         1704309959.818 30042 30060 E Unity   : Driftsys.Dashscene.BrgPainter:Draw(FrameLease)
+         1704309959.818 30042 30060 E Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704309959.818 30042 30060 E Unity   : 
+         1704309959.819 30042 30060 I Unity   : [showcase] drew scene typography: 393 instance(s), rung RawBuffer
+         1704309959.819 30042 30060 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309959.819 30042 30060 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:ReportDrew()
+         1704309959.819 30042 30060 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704309959.819 30042 30060 I Unity   : 
+         1704309959.819 30042 30060 I Unity   : [probe] drawn scene typography arm kg: 12:CONST+KIND+LEAN:CLIP1+SOLID+SQUARE+TEXT
+         1704309959.819 30042 30060 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309959.819 30042 30060 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704309959.819 30042 30060 I Unity   : 
+         1704309960.857 30042 30060 I Unity   : [showcase] renderer: canvas
+         1704309960.857 30042 30060 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309960.857 30042 30060 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:SetArm(Int32)
+         1704309960.857 30042 30060 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704309960.857 30042 30060 I Unity   : 
+         1704309960.857 30042 30060 I Unity   : [probe] arm: canvas
+         1704309960.857 30042 30060 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309960.857 30042 30060 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:SetArm(Int32)
+         1704309960.857 30042 30060 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704309960.857 30042 30060 I Unity   : 
+         1704309960.990 30042 30060 I Unity   : [showcase] drew scene typography: 16 element(s) through the canvas, 3 sprite(s), 0 isolated, 0 run(s) without text
+         1704309960.990 30042 30060 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309960.990 30042 30060 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:ReportDrew()
+         1704309960.990 30042 30060 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704309960.990 30042 30060 I Unity   : 
+         1704309965.099 30042 30060 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 239 frames — gpu mean 77183029443.83 p50 1.61 p95 1.65 max 18446744036691.90 ms, unread 1 | arm canvas, renderer canvas, materials -
+         1704309965.099 30042 30060 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309965.099 30042 30060 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704309965.099 30042 30060 I Unity   : 
+         1704309969.099 30042 30060 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 240 frames — gpu mean 1.61 p50 1.61 p95 1.65 max 1.66 ms, unread 0 | arm canvas, renderer canvas, materials -
+         1704309969.099 30042 30060 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309969.099 30042 30060 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704309969.099 30042 30060 I Unity   : 
+         1704309973.100 30042 30060 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 240 frames — gpu mean 1.61 p50 1.60 p95 1.64 max 1.69 ms, unread 0 | arm canvas, renderer canvas, materials -
+         1704309973.100 30042 30060 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309973.100 30042 30060 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704309973.100 30042 30060 I Unity   : 
+         1704309977.101 30042 30060 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 240 frames — gpu mean 1.62 p50 1.61 p95 1.64 max 1.67 ms, unread 0 | arm canvas, renderer canvas, materials -
+         1704309977.101 30042 30060 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309977.101 30042 30060 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704309977.101 30042 30060 I Unity   : 
+         1704309981.101 30042 30060 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 240 frames — gpu mean 1.61 p50 1.61 p95 1.64 max 1.68 ms, unread 0 | arm canvas, renderer canvas, materials -
+         1704309981.101 30042 30060 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309981.101 30042 30060 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704309981.101 30042 30060 I Unity   : 
+         1704309985.102 30042 30060 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 240 frames — gpu mean 1.61 p50 1.61 p95 1.64 max 1.66 ms, unread 0 | arm canvas, renderer canvas, materials -
+         1704309985.102 30042 30060 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309985.102 30042 30060 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704309985.102 30042 30060 I Unity   : 

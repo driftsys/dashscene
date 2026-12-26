@@ -1,0 +1,13 @@
+diff --git a/unity/com.driftsys.dashscene/Runtime/Shaders/DashsceneInstance.hlsl b/unity/com.driftsys.dashscene/Runtime/Shaders/DashsceneInstance.hlsl
+index c4ba8404..7cbec370 100644
+--- a/unity/com.driftsys.dashscene/Runtime/Shaders/DashsceneInstance.hlsl
++++ b/unity/com.driftsys.dashscene/Runtime/Shaders/DashsceneInstance.hlsl
+@@ -1087,7 +1087,7 @@ DsVaryings DsVertex(DsAttributes input)
+     // there. The two are exact while the sheet is axis-aligned, because a piece has
+     // no rotation of its own. Under a rotated `DocumentToWorld` a pixel on that edge
+     // can be missed or drawn twice.
+-    float depth = stroke_hole_inset(band.x, clamped, _DsGlobals.x);
++    float depth = stroke_hole_inset(0.0, clamped, _DsGlobals.x);
+     float2 centre = quad.xy + halfSize;
+     float2 holeLo = clamp(min(quad.xy + depth.xx, centre), lo, hi);
+     float2 holeHi = clamp(max(quad.xy + quad.zw - depth.xx, centre), lo, hi);

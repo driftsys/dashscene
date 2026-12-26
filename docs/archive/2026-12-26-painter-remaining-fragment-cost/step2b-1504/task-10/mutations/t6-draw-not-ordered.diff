@@ -1,0 +1,13 @@
+diff --git a/unity/com.driftsys.dashscene/Runtime/DrawRouting.cs b/unity/com.driftsys.dashscene/Runtime/DrawRouting.cs
+index 9b859d49..fc1e9503 100644
+--- a/unity/com.driftsys.dashscene/Runtime/DrawRouting.cs
++++ b/unity/com.driftsys.dashscene/Runtime/DrawRouting.cs
+@@ -817,7 +817,7 @@ namespace Driftsys.Dashscene
+                     runsByKey++;
+                 }
+                 before = key;
+-                if (key == NotOrdered)
++                if (key == NotOrdered && at < 0)
+                 {
+                     continue;
+                 }

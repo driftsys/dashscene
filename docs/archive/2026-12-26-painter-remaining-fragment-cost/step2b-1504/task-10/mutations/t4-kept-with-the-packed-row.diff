@@ -1,0 +1,22 @@
+diff --git a/unity/com.driftsys.dashscene/Runtime/DrawRouting.cs b/unity/com.driftsys.dashscene/Runtime/DrawRouting.cs
+index 9b859d49..638a4a20 100644
+--- a/unity/com.driftsys.dashscene/Runtime/DrawRouting.cs
++++ b/unity/com.driftsys.dashscene/Runtime/DrawRouting.cs
+@@ -211,6 +211,7 @@ namespace Driftsys.Dashscene
+ 
+         /// The key of an instance that the ordered path does not draw.
+         internal const int NotOrdered = -2;
++        private static readonly Dictionary<(uint[], int), OrderedProgram> Kept = new Dictionary<(uint[], int), OrderedProgram>();
+ 
+         /// The path a painter of class `c` draws its node instances on.
+         ///
+@@ -315,7 +316,8 @@ namespace Driftsys.Dashscene
+                 }
+             }
+ 
+-            return (ClassMaterial, ProgramFor(paint, inputs, at));
++            if (!Kept.TryGetValue((paint, at), out var kept)) { Kept[(paint, at)] = kept = ProgramFor(paint, inputs, at); }
++            return (ClassMaterial, kept);
+         }
+ 
+         /// The program that draws instance `at` with a class material. Its kind is

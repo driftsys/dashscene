@@ -206,7 +206,7 @@ public static class DashsceneHlslConformance
     /// </remarks>
     private static readonly Pin[] Pinned =
     {
-        new Pin("clamp_radii", "clamp_radii", "ProbeClampRadii", 5, 4, 0.00001,
+        new Pin("clamp_radii", "clamp_radii", "ProbeClampRadii", 8, 4, 0.00001,
             "half_size", "radii"),
         new Pin("rounded_box_sdf", "rounded_box_sdf", "ProbeRoundedBoxSdf", 56, 1, 0.02,
             "p", "half_size", "radii"),
@@ -258,6 +258,8 @@ public static class DashsceneHlslConformance
             "past_hi", "past_lo"),
         new Pin("stroke_coverage", "stroke_coverage", "ProbeStrokeCoverage", 243, 1, 0.00001,
             "d", "width", "align", "aa"),
+        new Pin("stroke_hole_inset", "stroke_hole_inset", "ProbeStrokeHoleInset", 56, 1, 0.00001,
+            "band_lo", "radii", "margin"),
         new Pin("erf_approx", "erf_approx", "ProbeErf", 801, 1, 0.001,
             "x"),
         new Pin("blurred_rounded_box", "blurred_rounded_box", "ProbeBlurredRoundedBox",
@@ -271,14 +273,14 @@ public static class DashsceneHlslConformance
     /// <see cref="Pinned"/>, so a typo in one row of that table is caught by
     /// the other statement rather than quietly moving the expectation.
     /// </remarks>
-    private const int PinnedProbes = 2579;
+    private const int PinnedProbes = 2638;
 
     /// <summary>How many float values those probes produce.</summary>
     /// <remarks>
-    /// 2516 single-component probes, plus `stroke_band`'s 9 two-component ones,
-    /// and `clamp_radii`'s 5 and `gradient_ramp`'s 49 four-component ones.
+    /// 2572 single-component probes, plus `stroke_band`'s 9 two-component ones,
+    /// and `clamp_radii`'s 8 and `gradient_ramp`'s 49 four-component ones.
     /// </remarks>
-    private const int PinnedValues = 2750;
+    private const int PinnedValues = 2818;
 
     /// <summary>One evaluation's arguments, matching the compute shader's `Probe`.</summary>
     /// <remarks>
@@ -1292,6 +1294,14 @@ public static class DashsceneHlslConformance
                             Scalar(args, 1),
                             Scalar(args, 2),
                             Scalar(args, 3)),
+                    });
+                    break;
+
+                case "stroke_hole_inset":
+                    probes.Add(new Probe
+                    {
+                        V0 = Vec4(args, 1),
+                        V1 = new Vector4(Scalar(args, 0), Scalar(args, 2), 0f, 0f),
                     });
                     break;
 

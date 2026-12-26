@@ -1,0 +1,13 @@
+diff --git a/unity/com.driftsys.dashscene/Runtime/Engine/BrgPainter.cs b/unity/com.driftsys.dashscene/Runtime/Engine/BrgPainter.cs
+index f0b236c9..32bbc221 100644
+--- a/unity/com.driftsys.dashscene/Runtime/Engine/BrgPainter.cs
++++ b/unity/com.driftsys.dashscene/Runtime/Engine/BrgPainter.cs
+@@ -1905,7 +1905,7 @@ namespace Driftsys.Dashscene
+         /// the cut by key alone, and with the [`EdgeWidth`] of this draw.
+         private void CutRuns()
+         {
+-            var general = false;
++            var general = true;
+             var documentClip = KindSetKeywords.ClipStateOf(_kindSet);
+ #if DASHSCENE_RENDER_GATE
+             if (CutForGate == GateCut.General || CutForGate == GateCut.GeneralWithoutClips)

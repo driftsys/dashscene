@@ -1,0 +1,578 @@
+--------- beginning of main
+         1704309022.349 28708 28708 V Unity   : Context Type: ActivityOrService
+         1704309022.378 28708 28726 I Unity   : MemoryManager: Using 'Dynamic Heap' Allocator.
+         1704309022.412 28708 28726 I Unity   : SystemInfo CPU = ARM64 FP ASIMD AES, Cores = 8, Memory = 7461mb
+         1704309022.412 28708 28726 I Unity   : SystemInfo ARM big.LITTLE configuration: 2 big (mask: 0xc0), 6 little (mask: 0x3f)
+         1704309022.412 28708 28726 I Unity   : ApplicationInfo 'com.driftsys.dashscene.showcase', Version '1.0', Min API Level '33', Target API Level '36'
+         1704309022.412 28708 28726 I Unity   : Built from '6000.3/staging' branch, Version '6000.3.23f1 (09d2ecc7fb28)', Build type 'Release', Scripting Backend 'il2cpp', CPU 'arm64-v8a', Stripping 'Enabled'
+         1704309022.413 28708 28726 I Unity   : Device Model 'Google Pixel 5', OS 'Android OS 14 (API 34)'
+         1704309022.515 28708 28726 I Unity   : Company Name: driftsys
+         1704309022.515 28708 28726 I Unity   : Product Name: DashsceneShowcase
+         1704309024.862 28708 28726 W Unity   : [showcase] thread cost counters this player cannot record: Render Thread, Canvas.SendWillRenderCanvases, Canvas.BuildBatch, GC Allocated In Frame
+         1704309024.862 28708 28726 W Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309024.862 28708 28726 W Unity   : Driftsys.Dashscene.Samples.DashsceneShowcase:Awake()
+         1704309024.862 28708 28726 W Unity   : 
+         1704309024.944 28708 28726 I Unity   : [showcase] entries: 7 (3 scene(s), 4 document(s))
+         1704309024.944 28708 28726 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309024.944 28708 28726 I Unity   : Driftsys.Dashscene.Samples.DashsceneShowcase:Awake()
+         1704309024.944 28708 28726 I Unity   : 
+         1704309024.944 28708 28726 I Unity   : [showcase] drawable: 2340x1080 px, document framing 400
+         1704309024.944 28708 28726 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309024.944 28708 28726 I Unity   : Driftsys.Dashscene.Samples.DashsceneShowcase:Awake()
+         1704309024.944 28708 28726 I Unity   : 
+         1704309024.945 28708 28726 I Unity   : [showcase] graphics: Vulkan, Adreno (TM) 620, Vulkan 1.1.0 [512.490.0 (0x801ea000)]
+         1704309024.945 28708 28726 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309024.945 28708 28726 I Unity   : Driftsys.Dashscene.Samples.DashsceneShowcase:Awake()
+         1704309024.945 28708 28726 I Unity   : 
+         1704309024.976 28708 28726 W Unity   : [showcase] thread cost counters this player cannot record: Render Thread, Canvas.SendWillRenderCanvases, Canvas.BuildBatch, GC Allocated In Frame
+         1704309024.976 28708 28726 W Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309024.976 28708 28726 W Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Awake()
+         1704309024.976 28708 28726 W Unity   : UnityEngine.GameObject:Internal_AddComponentWithType(Type)
+         1704309024.976 28708 28726 W Unity   : UnityEngine.GameObject:AddComponent()
+         1704309024.976 28708 28726 W Unity   : 
+         1704309024.977 28708 28726 I Unity   : [showcase] pulse: off
+         1704309024.977 28708 28726 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309024.977 28708 28726 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Awake()
+         1704309024.977 28708 28726 I Unity   : UnityEngine.GameObject:Internal_AddComponentWithType(Type)
+         1704309024.977 28708 28726 I Unity   : UnityEngine.GameObject:AddComponent()
+         1704309024.977 28708 28726 I Unity   : 
+         1704309024.978 28708 28726 I Unity   : [showcase] entries: 7 (3 scene(s), 4 document(s))
+         1704309024.978 28708 28726 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309024.978 28708 28726 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Awake()
+         1704309024.978 28708 28726 I Unity   : UnityEngine.GameObject:Internal_AddComponentWithType(Type)
+         1704309024.978 28708 28726 I Unity   : UnityEngine.GameObject:AddComponent()
+         1704309024.978 28708 28726 I Unity   : 
+         1704309024.978 28708 28726 I Unity   : [showcase] renderer: painter
+         1704309024.978 28708 28726 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309024.978 28708 28726 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Awake()
+         1704309024.978 28708 28726 I Unity   : UnityEngine.GameObject:Internal_AddComponentWithType(Type)
+         1704309024.978 28708 28726 I Unity   : UnityEngine.GameObject:AddComponent()
+         1704309024.978 28708 28726 I Unity   : 
+         1704309024.978 28708 28726 I Unity   : [showcase] graphics: Vulkan, Adreno (TM) 620
+         1704309024.978 28708 28726 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309024.978 28708 28726 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Awake()
+         1704309024.978 28708 28726 I Unity   : UnityEngine.GameObject:Internal_AddComponentWithType(Type)
+         1704309024.978 28708 28726 I Unity   : UnityEngine.GameObject:AddComponent()
+         1704309024.978 28708 28726 I Unity   : 
+         1704309024.978 28708 28726 I Unity   : [probe] launch arms p,k,sq,sg,w,wq,wqa,canvas,none
+         1704309024.978 28708 28726 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309024.978 28708 28726 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Awake()
+         1704309024.978 28708 28726 I Unity   : UnityEngine.GameObject:Internal_AddComponentWithType(Type)
+         1704309024.978 28708 28726 I Unity   : UnityEngine.GameObject:AddComponent()
+         1704309024.978 28708 28726 I Unity   : 
+         1704309024.979 28708 28726 I Unity   : [probe] arm: p
+         1704309024.979 28708 28726 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309024.979 28708 28726 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:SetArm(Int32)
+         1704309024.979 28708 28726 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Awake()
+         1704309024.979 28708 28726 I Unity   : UnityEngine.GameObject:Internal_AddComponentWithType(Type)
+         1704309024.979 28708 28726 I Unity   : UnityEngine.GameObject:AddComponent()
+         1704309024.979 28708 28726 I Unity   : 
+         1704309025.020 28708 28726 W Unity   : [dashscene] shadows: not drawn — this painter emits no shadow instance.
+         1704309025.020 28708 28726 W Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309025.020 28708 28726 W Unity   : Driftsys.Dashscene.BrgPainter:Draw(FrameLease)
+         1704309025.020 28708 28726 W Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704309025.020 28708 28726 W Unity   : 
+         1704309025.020 28708 28726 W Unity   : [dashscene] backdrop blurs: not drawn, and not fixable by adding a pass — a backdrop reads what the painter itself composited, and this painter's target also holds the engine's scene.
+         1704309025.020 28708 28726 W Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309025.020 28708 28726 W Unity   : Driftsys.Dashscene.BrgPainter:Draw(FrameLease)
+         1704309025.020 28708 28726 W Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704309025.020 28708 28726 W Unity   : 
+         1704309025.020 28708 28726 W Unity   : [dashscene] image fills: not drawn — no texture is uploaded from the payload.
+         1704309025.020 28708 28726 W Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309025.020 28708 28726 W Unity   : Driftsys.Dashscene.BrgPainter:Draw(FrameLease)
+         1704309025.020 28708 28726 W Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704309025.020 28708 28726 W Unity   : 
+         1704309025.020 28708 28726 W Unity   : [dashscene] baked vector nodes: not drawn — their outline is a coverage field rather than the parametric rounded box shaded here.
+         1704309025.020 28708 28726 W Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309025.020 28708 28726 W Unity   : Driftsys.Dashscene.BrgPainter:Draw(FrameLease)
+         1704309025.020 28708 28726 W Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704309025.020 28708 28726 W Unity   : 
+         1704309025.021 28708 28726 W Unity   : [dashscene] render-target groups: not composited — a translucent group's overlapping children are drawn twice.
+         1704309025.021 28708 28726 W Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309025.021 28708 28726 W Unity   : Driftsys.Dashscene.BrgPainter:Draw(FrameLease)
+         1704309025.021 28708 28726 W Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704309025.021 28708 28726 W Unity   : 
+         1704309025.021 28708 28726 W Unity   : [dashscene] 9 rect(s) affected, first at index 2. The document asked for these and this painter did not draw them.
+         1704309025.021 28708 28726 W Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309025.021 28708 28726 W Unity   : Driftsys.Dashscene.BrgPainter:Draw(FrameLease)
+         1704309025.021 28708 28726 W Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704309025.021 28708 28726 W Unity   : 
+         1704309025.025 28708 28726 I Unity   : [showcase] drew scene surfaces: 88 instance(s), rung RawBuffer, refused shadows: not drawn — this painter emits no shadow instance. backdrop blurs: not drawn, and not fixable by adding a pass — a backdrop reads what the painter itself composited, and this painter's target also holds the engine's scene. image fills: not drawn — no texture is uploaded from the payload. baked vector nodes: not drawn — their outline is a coverage field rather than the parametric rounded box shaded here. render-target groups: not composited — a translucent group's overlapping children are drawn twice. 9 rect(s) affected, first at index 2. The document asked for these and this painter did not draw them.
+         1704309025.025 28708 28726 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309025.025 28708 28726 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:ReportDrew()
+         1704309025.025 28708 28726 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704309025.025 28708 28726 I Unity   : 
+         1704309025.037 28708 28726 I Unity   : [probe] drawn scene surfaces arm p: 18:::GRADIENT=4,GRADIENT/box=2,SOLID=5,STROKE=5,TEXT=2; 5 stroke(s), 0 rotated, edge width 1
+         1704309025.037 28708 28726 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309025.037 28708 28726 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704309025.037 28708 28726 I Unity   : 
+         1704309029.117 28708 28726 I Unity   : [showcase] gpu time — scene surfaces at 2340x1080 over 196 frames — gpu mean 2.90 p50 2.72 p95 4.73 max 4.78 ms, unread 44 | arm p, renderer painter, materials 18:::GRADIENT=4,GRADIENT/box=2,SOLID=5,STROKE=5,TEXT=2
+         1704309029.117 28708 28726 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309029.117 28708 28726 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704309029.117 28708 28726 I Unity   : 
+         1704309033.117 28708 28726 I Unity   : [showcase] gpu time — scene surfaces at 2340x1080 over 206 frames — gpu mean 2.72 p50 2.72 p95 2.75 max 2.89 ms, unread 34 | arm p, renderer painter, materials 18:::GRADIENT=4,GRADIENT/box=2,SOLID=5,STROKE=5,TEXT=2
+         1704309033.117 28708 28726 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309033.117 28708 28726 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704309033.117 28708 28726 I Unity   : 
+         1704309037.123 28708 28726 I Unity   : [showcase] gpu time — scene surfaces at 2340x1080 over 202 frames — gpu mean 2.72 p50 2.72 p95 2.75 max 2.79 ms, unread 38 | arm p, renderer painter, materials 18:::GRADIENT=4,GRADIENT/box=2,SOLID=5,STROKE=5,TEXT=2
+         1704309037.123 28708 28726 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309037.123 28708 28726 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704309037.123 28708 28726 I Unity   : 
+         1704309041.120 28708 28726 I Unity   : [showcase] gpu time — scene surfaces at 2340x1080 over 205 frames — gpu mean 2.72 p50 2.72 p95 2.75 max 2.78 ms, unread 35 | arm p, renderer painter, materials 18:::GRADIENT=4,GRADIENT/box=2,SOLID=5,STROKE=5,TEXT=2
+         1704309041.120 28708 28726 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309041.120 28708 28726 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704309041.120 28708 28726 I Unity   : 
+         1704309045.120 28708 28726 I Unity   : [showcase] gpu time — scene surfaces at 2340x1080 over 217 frames — gpu mean 2.72 p50 2.72 p95 2.75 max 2.84 ms, unread 23 | arm p, renderer painter, materials 18:::GRADIENT=4,GRADIENT/box=2,SOLID=5,STROKE=5,TEXT=2
+         1704309045.120 28708 28726 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309045.120 28708 28726 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704309045.120 28708 28726 I Unity   : 
+         1704309049.121 28708 28726 I Unity   : [showcase] gpu time — scene surfaces at 2340x1080 over 205 frames — gpu mean 2.72 p50 2.72 p95 2.75 max 2.81 ms, unread 35 | arm p, renderer painter, materials 18:::GRADIENT=4,GRADIENT/box=2,SOLID=5,STROKE=5,TEXT=2
+         1704309049.121 28708 28726 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309049.121 28708 28726 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704309049.121 28708 28726 I Unity   : 
+         1704309053.122 28708 28726 I Unity   : [showcase] gpu time — scene surfaces at 2340x1080 over 212 frames — gpu mean 2.72 p50 2.72 p95 2.76 max 2.80 ms, unread 28 | arm p, renderer painter, materials 18:::GRADIENT=4,GRADIENT/box=2,SOLID=5,STROKE=5,TEXT=2
+         1704309053.122 28708 28726 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309053.122 28708 28726 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704309053.122 28708 28726 I Unity   : 
+         1704309053.503 28708 28726 I Unity   : [probe] arm: k
+         1704309053.503 28708 28726 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309053.503 28708 28726 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:SetArm(Int32)
+         1704309053.503 28708 28726 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704309053.503 28708 28726 I Unity   : 
+         1704309053.523 28708 28726 W Unity   : [dashscene] shadows: not drawn — this painter emits no shadow instance.
+         1704309053.523 28708 28726 W Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309053.523 28708 28726 W Unity   : Driftsys.Dashscene.BrgPainter:Draw(FrameLease)
+         1704309053.523 28708 28726 W Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704309053.523 28708 28726 W Unity   : 
+         1704309053.523 28708 28726 W Unity   : [dashscene] backdrop blurs: not drawn, and not fixable by adding a pass — a backdrop reads what the painter itself composited, and this painter's target also holds the engine's scene.
+         1704309053.523 28708 28726 W Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309053.523 28708 28726 W Unity   : Driftsys.Dashscene.BrgPainter:Draw(FrameLease)
+         1704309053.523 28708 28726 W Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704309053.523 28708 28726 W Unity   : 
+         1704309053.523 28708 28726 W Unity   : [dashscene] image fills: not drawn — no texture is uploaded from the payload.
+         1704309053.523 28708 28726 W Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309053.523 28708 28726 W Unity   : Driftsys.Dashscene.BrgPainter:Draw(FrameLease)
+         1704309053.523 28708 28726 W Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704309053.523 28708 28726 W Unity   : 
+         1704309053.523 28708 28726 W Unity   : [dashscene] baked vector nodes: not drawn — their outline is a coverage field rather than the parametric rounded box shaded here.
+         1704309053.523 28708 28726 W Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309053.523 28708 28726 W Unity   : Driftsys.Dashscene.BrgPainter:Draw(FrameLease)
+         1704309053.523 28708 28726 W Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704309053.523 28708 28726 W Unity   : 
+         1704309053.524 28708 28726 W Unity   : [dashscene] render-target groups: not composited — a translucent group's overlapping children are drawn twice.
+         1704309053.524 28708 28726 W Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309053.524 28708 28726 W Unity   : Driftsys.Dashscene.BrgPainter:Draw(FrameLease)
+         1704309053.524 28708 28726 W Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704309053.524 28708 28726 W Unity   : 
+         1704309053.524 28708 28726 W Unity   : [dashscene] 9 rect(s) affected, first at index 2. The document asked for these and this painter did not draw them.
+         1704309053.524 28708 28726 W Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309053.524 28708 28726 W Unity   : Driftsys.Dashscene.BrgPainter:Draw(FrameLease)
+         1704309053.524 28708 28726 W Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704309053.524 28708 28726 W Unity   : 
+         1704309053.525 28708 28726 I Unity   : [showcase] drew scene surfaces: 88 instance(s), rung RawBuffer, refused shadows: not drawn — this painter emits no shadow instance. backdrop blurs: not drawn, and not fixable by adding a pass — a backdrop reads what the painter itself composited, and this painter's target also holds the engine's scene. image fills: not drawn — no texture is uploaded from the payload. baked vector nodes: not drawn — their outline is a coverage field rather than the parametric rounded box shaded here. render-target groups: not composited — a translucent group's overlapping children are drawn twice. 9 rect(s) affected, first at index 2. The document asked for these and this painter did not draw them.
+         1704309053.525 28708 28726 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309053.525 28708 28726 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:ReportDrew()
+         1704309053.525 28708 28726 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704309053.525 28708 28726 I Unity   : 
+         1704309053.526 28708 28726 I Unity   : [probe] drawn scene surfaces arm k: 18:CONST::GRADIENT=4,GRADIENT/box=2,SOLID=5,STROKE=5,TEXT=2; 5 stroke(s), 0 rotated, edge width 1
+         1704309053.526 28708 28726 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309053.526 28708 28726 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704309053.526 28708 28726 I Unity   : 
+         1704309057.580 28708 28726 I Unity   : [showcase] gpu time — scene surfaces at 2340x1080 over 239 frames — gpu mean 1.80 p50 1.78 p95 1.81 max 2.96 ms, unread 1 | arm k, renderer painter, materials 18:CONST::GRADIENT=4,GRADIENT/box=2,SOLID=5,STROKE=5,TEXT=2
+         1704309057.580 28708 28726 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309057.580 28708 28726 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704309057.580 28708 28726 I Unity   : 
+         1704309061.580 28708 28726 I Unity   : [showcase] gpu time — scene surfaces at 2340x1080 over 240 frames — gpu mean 1.78 p50 1.78 p95 1.81 max 1.86 ms, unread 0 | arm k, renderer painter, materials 18:CONST::GRADIENT=4,GRADIENT/box=2,SOLID=5,STROKE=5,TEXT=2
+         1704309061.580 28708 28726 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309061.580 28708 28726 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704309061.580 28708 28726 I Unity   : 
+         1704309065.581 28708 28726 I Unity   : [showcase] gpu time — scene surfaces at 2340x1080 over 240 frames — gpu mean 1.72 p50 1.69 p95 1.80 max 1.82 ms, unread 0 | arm k, renderer painter, materials 18:CONST::GRADIENT=4,GRADIENT/box=2,SOLID=5,STROKE=5,TEXT=2
+         1704309065.581 28708 28726 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309065.581 28708 28726 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704309065.581 28708 28726 I Unity   : 
+         1704309069.581 28708 28726 I Unity   : [showcase] gpu time — scene surfaces at 2340x1080 over 240 frames — gpu mean 1.75 p50 1.77 p95 1.80 max 1.83 ms, unread 0 | arm k, renderer painter, materials 18:CONST::GRADIENT=4,GRADIENT/box=2,SOLID=5,STROKE=5,TEXT=2
+         1704309069.581 28708 28726 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309069.581 28708 28726 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704309069.581 28708 28726 I Unity   : 
+         1704309073.582 28708 28726 I Unity   : [showcase] gpu time — scene surfaces at 2340x1080 over 240 frames — gpu mean 1.78 p50 1.78 p95 1.80 max 1.82 ms, unread 0 | arm k, renderer painter, materials 18:CONST::GRADIENT=4,GRADIENT/box=2,SOLID=5,STROKE=5,TEXT=2
+         1704309073.582 28708 28726 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309073.582 28708 28726 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704309073.582 28708 28726 I Unity   : 
+         1704309077.583 28708 28726 I Unity   : [showcase] gpu time — scene surfaces at 2340x1080 over 240 frames — gpu mean 1.78 p50 1.78 p95 1.81 max 1.87 ms, unread 0 | arm k, renderer painter, materials 18:CONST::GRADIENT=4,GRADIENT/box=2,SOLID=5,STROKE=5,TEXT=2
+         1704309077.583 28708 28726 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309077.583 28708 28726 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704309077.583 28708 28726 I Unity   : 
+         1704309077.913 28708 28726 I Unity   : [probe] arm: sq
+         1704309077.913 28708 28726 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309077.913 28708 28726 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:SetArm(Int32)
+         1704309077.913 28708 28726 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704309077.913 28708 28726 I Unity   : 
+         1704309077.947 28708 28726 W Unity   : [dashscene] shadows: not drawn — this painter emits no shadow instance.
+         1704309077.947 28708 28726 W Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309077.947 28708 28726 W Unity   : Driftsys.Dashscene.BrgPainter:Draw(FrameLease)
+         1704309077.947 28708 28726 W Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704309077.947 28708 28726 W Unity   : 
+         1704309077.948 28708 28726 W Unity   : [dashscene] backdrop blurs: not drawn, and not fixable by adding a pass — a backdrop reads what the painter itself composited, and this painter's target also holds the engine's scene.
+         1704309077.948 28708 28726 W Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309077.948 28708 28726 W Unity   : Driftsys.Dashscene.BrgPainter:Draw(FrameLease)
+         1704309077.948 28708 28726 W Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704309077.948 28708 28726 W Unity   : 
+         1704309077.948 28708 28726 W Unity   : [dashscene] image fills: not drawn — no texture is uploaded from the payload.
+         1704309077.948 28708 28726 W Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309077.948 28708 28726 W Unity   : Driftsys.Dashscene.BrgPainter:Draw(FrameLease)
+         1704309077.948 28708 28726 W Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704309077.948 28708 28726 W Unity   : 
+         1704309077.948 28708 28726 W Unity   : [dashscene] baked vector nodes: not drawn — their outline is a coverage field rather than the parametric rounded box shaded here.
+         1704309077.948 28708 28726 W Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309077.948 28708 28726 W Unity   : Driftsys.Dashscene.BrgPainter:Draw(FrameLease)
+         1704309077.948 28708 28726 W Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704309077.948 28708 28726 W Unity   : 
+         1704309077.948 28708 28726 W Unity   : [dashscene] render-target groups: not composited — a translucent group's overlapping children are drawn twice.
+         1704309077.948 28708 28726 W Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309077.948 28708 28726 W Unity   : Driftsys.Dashscene.BrgPainter:Draw(FrameLease)
+         1704309077.948 28708 28726 W Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704309077.948 28708 28726 W Unity   : 
+         1704309077.948 28708 28726 W Unity   : [dashscene] 9 rect(s) affected, first at index 2. The document asked for these and this painter did not draw them.
+         1704309077.948 28708 28726 W Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309077.948 28708 28726 W Unity   : Driftsys.Dashscene.BrgPainter:Draw(FrameLease)
+         1704309077.948 28708 28726 W Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704309077.948 28708 28726 W Unity   : 
+         1704309077.949 28708 28726 I Unity   : [showcase] drew scene surfaces: 88 instance(s), rung RawBuffer, refused shadows: not drawn — this painter emits no shadow instance. backdrop blurs: not drawn, and not fixable by adding a pass — a backdrop reads what the painter itself composited, and this painter's target also holds the engine's scene. image fills: not drawn — no texture is uploaded from the payload. baked vector nodes: not drawn — their outline is a coverage field rather than the parametric rounded box shaded here. render-target groups: not composited — a translucent group's overlapping children are drawn twice. 9 rect(s) affected, first at index 2. The document asked for these and this painter did not draw them.
+         1704309077.949 28708 28726 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309077.949 28708 28726 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:ReportDrew()
+         1704309077.949 28708 28726 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704309077.949 28708 28726 I Unity   : 
+         1704309077.950 28708 28726 I Unity   : [probe] drawn scene surfaces arm sq: 18:::GRADIENT=4,GRADIENT/box=2,SOLID=5,STROKE=5,TEXT=2; 5 stroke(s), 0 rotated, edge width 1
+         1704309077.950 28708 28726 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309077.950 28708 28726 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704309077.950 28708 28726 I Unity   : 
+         1704309081.911 28708 28726 I Unity   : [showcase] gpu time — scene surfaces at 2340x1080 over 214 frames — gpu mean 2.70 p50 2.71 p95 2.74 max 2.76 ms, unread 26 | arm sq, renderer painter, materials 18:::GRADIENT=4,GRADIENT/box=2,SOLID=5,STROKE=5,TEXT=2
+         1704309081.911 28708 28726 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309081.911 28708 28726 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704309081.911 28708 28726 I Unity   : 
+         1704309085.915 28708 28726 I Unity   : [showcase] gpu time — scene surfaces at 2340x1080 over 202 frames — gpu mean 2.72 p50 2.72 p95 2.76 max 2.80 ms, unread 38 | arm sq, renderer painter, materials 18:::GRADIENT=4,GRADIENT/box=2,SOLID=5,STROKE=5,TEXT=2
+         1704309085.915 28708 28726 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309085.915 28708 28726 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704309085.915 28708 28726 I Unity   : 
+         1704309089.913 28708 28726 I Unity   : [showcase] gpu time — scene surfaces at 2340x1080 over 209 frames — gpu mean 2.72 p50 2.72 p95 2.75 max 2.81 ms, unread 31 | arm sq, renderer painter, materials 18:::GRADIENT=4,GRADIENT/box=2,SOLID=5,STROKE=5,TEXT=2
+         1704309089.913 28708 28726 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309089.913 28708 28726 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704309089.913 28708 28726 I Unity   : 
+         1704309093.915 28708 28726 I Unity   : [showcase] gpu time — scene surfaces at 2340x1080 over 201 frames — gpu mean 2.72 p50 2.72 p95 2.75 max 2.77 ms, unread 39 | arm sq, renderer painter, materials 18:::GRADIENT=4,GRADIENT/box=2,SOLID=5,STROKE=5,TEXT=2
+         1704309093.915 28708 28726 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309093.915 28708 28726 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704309093.915 28708 28726 I Unity   : 
+         1704309097.916 28708 28726 I Unity   : [showcase] gpu time — scene surfaces at 2340x1080 over 192 frames — gpu mean 2.72 p50 2.72 p95 2.75 max 2.80 ms, unread 48 | arm sq, renderer painter, materials 18:::GRADIENT=4,GRADIENT/box=2,SOLID=5,STROKE=5,TEXT=2
+         1704309097.916 28708 28726 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309097.916 28708 28726 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704309097.916 28708 28726 I Unity   : 
+         1704309101.916 28708 28726 I Unity   : [showcase] gpu time — scene surfaces at 2340x1080 over 205 frames — gpu mean 2.72 p50 2.72 p95 2.75 max 2.77 ms, unread 35 | arm sq, renderer painter, materials 18:::GRADIENT=4,GRADIENT/box=2,SOLID=5,STROKE=5,TEXT=2
+         1704309101.916 28708 28726 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309101.916 28708 28726 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704309101.916 28708 28726 I Unity   : 
+         1704309102.232 28708 28726 I Unity   : [probe] arm: sg
+         1704309102.232 28708 28726 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309102.232 28708 28726 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:SetArm(Int32)
+         1704309102.232 28708 28726 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704309102.232 28708 28726 I Unity   : 
+         1704309102.251 28708 28726 W Unity   : [dashscene] shadows: not drawn — this painter emits no shadow instance.
+         1704309102.251 28708 28726 W Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309102.251 28708 28726 W Unity   : Driftsys.Dashscene.BrgPainter:Draw(FrameLease)
+         1704309102.251 28708 28726 W Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704309102.251 28708 28726 W Unity   : 
+         1704309102.251 28708 28726 W Unity   : [dashscene] backdrop blurs: not drawn, and not fixable by adding a pass — a backdrop reads what the painter itself composited, and this painter's target also holds the engine's scene.
+         1704309102.251 28708 28726 W Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309102.251 28708 28726 W Unity   : Driftsys.Dashscene.BrgPainter:Draw(FrameLease)
+         1704309102.251 28708 28726 W Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704309102.251 28708 28726 W Unity   : 
+         1704309102.251 28708 28726 W Unity   : [dashscene] image fills: not drawn — no texture is uploaded from the payload.
+         1704309102.251 28708 28726 W Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309102.251 28708 28726 W Unity   : Driftsys.Dashscene.BrgPainter:Draw(FrameLease)
+         1704309102.251 28708 28726 W Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704309102.251 28708 28726 W Unity   : 
+         1704309102.251 28708 28726 W Unity   : [dashscene] baked vector nodes: not drawn — their outline is a coverage field rather than the parametric rounded box shaded here.
+         1704309102.251 28708 28726 W Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309102.251 28708 28726 W Unity   : Driftsys.Dashscene.BrgPainter:Draw(FrameLease)
+         1704309102.251 28708 28726 W Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704309102.251 28708 28726 W Unity   : 
+         1704309102.251 28708 28726 W Unity   : [dashscene] render-target groups: not composited — a translucent group's overlapping children are drawn twice.
+         1704309102.251 28708 28726 W Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309102.251 28708 28726 W Unity   : Driftsys.Dashscene.BrgPainter:Draw(FrameLease)
+         1704309102.251 28708 28726 W Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704309102.251 28708 28726 W Unity   : 
+         1704309102.252 28708 28726 W Unity   : [dashscene] 9 rect(s) affected, first at index 2. The document asked for these and this painter did not draw them.
+         1704309102.252 28708 28726 W Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309102.252 28708 28726 W Unity   : Driftsys.Dashscene.BrgPainter:Draw(FrameLease)
+         1704309102.252 28708 28726 W Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704309102.252 28708 28726 W Unity   : 
+         1704309102.253 28708 28726 I Unity   : [showcase] drew scene surfaces: 88 instance(s), rung RawBuffer, refused shadows: not drawn — this painter emits no shadow instance. backdrop blurs: not drawn, and not fixable by adding a pass — a backdrop reads what the painter itself composited, and this painter's target also holds the engine's scene. image fills: not drawn — no texture is uploaded from the payload. baked vector nodes: not drawn — their outline is a coverage field rather than the parametric rounded box shaded here. render-target groups: not composited — a translucent group's overlapping children are drawn twice. 9 rect(s) affected, first at index 2. The document asked for these and this painter did not draw them.
+         1704309102.253 28708 28726 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309102.253 28708 28726 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:ReportDrew()
+         1704309102.253 28708 28726 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704309102.253 28708 28726 I Unity   : 
+         1704309102.254 28708 28726 I Unity   : [probe] drawn scene surfaces arm sg: 19:::ANGULAR=1,ANGULAR/box=1,DIAMOND=1,LINEAR=2,RADIAL=1,RADIAL/box=1,SOLID=5,STROKE=5,TEXT=2; 5 stroke(s), 0 rotated, edge width 1
+         1704309102.254 28708 28726 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309102.254 28708 28726 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704309102.254 28708 28726 I Unity   : 
+         1704309106.374 28708 28726 I Unity   : [showcase] gpu time — scene surfaces at 2340x1080 over 239 frames — gpu mean 2.51 p50 2.50 p95 2.53 max 4.18 ms, unread 1 | arm sg, renderer painter, materials 19:::ANGULAR=1,ANGULAR/box=1,DIAMOND=1,LINEAR=2,RADIAL=1,RADIAL/box=1,SOLID=5,STROKE=5,TEXT=2
+         1704309106.374 28708 28726 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309106.374 28708 28726 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704309106.374 28708 28726 I Unity   : 
+         1704309110.376 28708 28726 I Unity   : [showcase] gpu time — scene surfaces at 2340x1080 over 240 frames — gpu mean 2.50 p50 2.50 p95 2.53 max 2.56 ms, unread 0 | arm sg, renderer painter, materials 19:::ANGULAR=1,ANGULAR/box=1,DIAMOND=1,LINEAR=2,RADIAL=1,RADIAL/box=1,SOLID=5,STROKE=5,TEXT=2
+         1704309110.376 28708 28726 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309110.376 28708 28726 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704309110.376 28708 28726 I Unity   : 
+         1704309114.378 28708 28726 I Unity   : [showcase] gpu time — scene surfaces at 2340x1080 over 240 frames — gpu mean 2.50 p50 2.50 p95 2.52 max 2.54 ms, unread 0 | arm sg, renderer painter, materials 19:::ANGULAR=1,ANGULAR/box=1,DIAMOND=1,LINEAR=2,RADIAL=1,RADIAL/box=1,SOLID=5,STROKE=5,TEXT=2
+         1704309114.378 28708 28726 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309114.378 28708 28726 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704309114.378 28708 28726 I Unity   : 
+         1704309118.379 28708 28726 I Unity   : [showcase] gpu time — scene surfaces at 2340x1080 over 240 frames — gpu mean 2.50 p50 2.50 p95 2.53 max 2.57 ms, unread 0 | arm sg, renderer painter, materials 19:::ANGULAR=1,ANGULAR/box=1,DIAMOND=1,LINEAR=2,RADIAL=1,RADIAL/box=1,SOLID=5,STROKE=5,TEXT=2
+         1704309118.379 28708 28726 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309118.379 28708 28726 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704309118.379 28708 28726 I Unity   : 
+         1704309122.380 28708 28726 I Unity   : [showcase] gpu time — scene surfaces at 2340x1080 over 240 frames — gpu mean 2.50 p50 2.50 p95 2.53 max 2.56 ms, unread 0 | arm sg, renderer painter, materials 19:::ANGULAR=1,ANGULAR/box=1,DIAMOND=1,LINEAR=2,RADIAL=1,RADIAL/box=1,SOLID=5,STROKE=5,TEXT=2
+         1704309122.380 28708 28726 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309122.380 28708 28726 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704309122.380 28708 28726 I Unity   : 
+         1704309126.381 28708 28726 I Unity   : [showcase] gpu time — scene surfaces at 2340x1080 over 240 frames — gpu mean 2.50 p50 2.50 p95 2.53 max 2.58 ms, unread 0 | arm sg, renderer painter, materials 19:::ANGULAR=1,ANGULAR/box=1,DIAMOND=1,LINEAR=2,RADIAL=1,RADIAL/box=1,SOLID=5,STROKE=5,TEXT=2
+         1704309126.381 28708 28726 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309126.381 28708 28726 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704309126.381 28708 28726 I Unity   : 
+         1704309126.610 28708 28726 I Unity   : [probe] arm: w
+         1704309126.610 28708 28726 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309126.610 28708 28726 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:SetArm(Int32)
+         1704309126.610 28708 28726 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704309126.610 28708 28726 I Unity   : 
+         1704309126.646 28708 28726 W Unity   : [dashscene] shadows: not drawn — this painter emits no shadow instance.
+         1704309126.646 28708 28726 W Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309126.646 28708 28726 W Unity   : Driftsys.Dashscene.BrgPainter:Draw(FrameLease)
+         1704309126.646 28708 28726 W Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704309126.646 28708 28726 W Unity   : 
+         1704309126.646 28708 28726 W Unity   : [dashscene] backdrop blurs: not drawn, and not fixable by adding a pass — a backdrop reads what the painter itself composited, and this painter's target also holds the engine's scene.
+         1704309126.646 28708 28726 W Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309126.646 28708 28726 W Unity   : Driftsys.Dashscene.BrgPainter:Draw(FrameLease)
+         1704309126.646 28708 28726 W Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704309126.646 28708 28726 W Unity   : 
+         1704309126.647 28708 28726 W Unity   : [dashscene] image fills: not drawn — no texture is uploaded from the payload.
+         1704309126.647 28708 28726 W Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309126.647 28708 28726 W Unity   : Driftsys.Dashscene.BrgPainter:Draw(FrameLease)
+         1704309126.647 28708 28726 W Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704309126.647 28708 28726 W Unity   : 
+         1704309126.647 28708 28726 W Unity   : [dashscene] baked vector nodes: not drawn — their outline is a coverage field rather than the parametric rounded box shaded here.
+         1704309126.647 28708 28726 W Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309126.647 28708 28726 W Unity   : Driftsys.Dashscene.BrgPainter:Draw(FrameLease)
+         1704309126.647 28708 28726 W Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704309126.647 28708 28726 W Unity   : 
+         1704309126.647 28708 28726 W Unity   : [dashscene] render-target groups: not composited — a translucent group's overlapping children are drawn twice.
+         1704309126.647 28708 28726 W Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309126.647 28708 28726 W Unity   : Driftsys.Dashscene.BrgPainter:Draw(FrameLease)
+         1704309126.647 28708 28726 W Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704309126.647 28708 28726 W Unity   : 
+         1704309126.647 28708 28726 W Unity   : [dashscene] 9 rect(s) affected, first at index 2. The document asked for these and this painter did not draw them.
+         1704309126.647 28708 28726 W Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309126.647 28708 28726 W Unity   : Driftsys.Dashscene.BrgPainter:Draw(FrameLease)
+         1704309126.647 28708 28726 W Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704309126.647 28708 28726 W Unity   : 
+         1704309126.648 28708 28726 I Unity   : [showcase] drew scene surfaces: 88 instance(s), rung RawBuffer, refused shadows: not drawn — this painter emits no shadow instance. backdrop blurs: not drawn, and not fixable by adding a pass — a backdrop reads what the painter itself composited, and this painter's target also holds the engine's scene. image fills: not drawn — no texture is uploaded from the payload. baked vector nodes: not drawn — their outline is a coverage field rather than the parametric rounded box shaded here. render-target groups: not composited — a translucent group's overlapping children are drawn twice. 9 rect(s) affected, first at index 2. The document asked for these and this painter did not draw them.
+         1704309126.648 28708 28726 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309126.648 28708 28726 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:ReportDrew()
+         1704309126.648 28708 28726 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704309126.648 28708 28726 I Unity   : 
+         1704309126.649 28708 28726 I Unity   : [probe] drawn scene surfaces arm w: 19:::ANGULAR=1,ANGULAR/box=1,DIAMOND=1,LINEAR=2,RADIAL=1,RADIAL/box=1,RING/v24=5,SOLID=5,TEXT=2; 5 stroke(s), 0 rotated, edge width 1
+         1704309126.649 28708 28726 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309126.649 28708 28726 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704309126.649 28708 28726 I Unity   : 
+         1704309130.649 28708 28726 I Unity   : [showcase] gpu time — scene surfaces at 2340x1080 over 240 frames — gpu mean 2.28 p50 2.28 p95 2.32 max 2.60 ms, unread 0 | arm w, renderer painter, materials 19:::ANGULAR=1,ANGULAR/box=1,DIAMOND=1,LINEAR=2,RADIAL=1,RADIAL/box=1,RING/v24=5,SOLID=5,TEXT=2
+         1704309130.649 28708 28726 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309130.649 28708 28726 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704309130.649 28708 28726 I Unity   : 
+         1704309134.649 28708 28726 I Unity   : [showcase] gpu time — scene surfaces at 2340x1080 over 240 frames — gpu mean 2.29 p50 2.29 p95 2.32 max 2.36 ms, unread 0 | arm w, renderer painter, materials 19:::ANGULAR=1,ANGULAR/box=1,DIAMOND=1,LINEAR=2,RADIAL=1,RADIAL/box=1,RING/v24=5,SOLID=5,TEXT=2
+         1704309134.649 28708 28726 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309134.649 28708 28726 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704309134.649 28708 28726 I Unity   : 
+         1704309138.652 28708 28726 I Unity   : [showcase] gpu time — scene surfaces at 2340x1080 over 240 frames — gpu mean 2.28 p50 2.28 p95 2.31 max 2.34 ms, unread 0 | arm w, renderer painter, materials 19:::ANGULAR=1,ANGULAR/box=1,DIAMOND=1,LINEAR=2,RADIAL=1,RADIAL/box=1,RING/v24=5,SOLID=5,TEXT=2
+         1704309138.652 28708 28726 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309138.652 28708 28726 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704309138.652 28708 28726 I Unity   : 
+         1704309142.653 28708 28726 I Unity   : [showcase] gpu time — scene surfaces at 2340x1080 over 240 frames — gpu mean 2.29 p50 2.29 p95 2.32 max 2.35 ms, unread 0 | arm w, renderer painter, materials 19:::ANGULAR=1,ANGULAR/box=1,DIAMOND=1,LINEAR=2,RADIAL=1,RADIAL/box=1,RING/v24=5,SOLID=5,TEXT=2
+         1704309142.653 28708 28726 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309142.653 28708 28726 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704309142.653 28708 28726 I Unity   : 
+         1704309146.654 28708 28726 I Unity   : [showcase] gpu time — scene surfaces at 2340x1080 over 240 frames — gpu mean 2.29 p50 2.29 p95 2.32 max 2.34 ms, unread 0 | arm w, renderer painter, materials 19:::ANGULAR=1,ANGULAR/box=1,DIAMOND=1,LINEAR=2,RADIAL=1,RADIAL/box=1,RING/v24=5,SOLID=5,TEXT=2
+         1704309146.654 28708 28726 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309146.654 28708 28726 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704309146.654 28708 28726 I Unity   : 
+         1704309150.656 28708 28726 I Unity   : [showcase] gpu time — scene surfaces at 2340x1080 over 240 frames — gpu mean 2.29 p50 2.29 p95 2.32 max 3.07 ms, unread 0 | arm w, renderer painter, materials 19:::ANGULAR=1,ANGULAR/box=1,DIAMOND=1,LINEAR=2,RADIAL=1,RADIAL/box=1,RING/v24=5,SOLID=5,TEXT=2
+         1704309150.656 28708 28726 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309150.656 28708 28726 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704309150.656 28708 28726 I Unity   : 
+         1704309150.752 28708 28726 I Unity   : [probe] arm: wq
+         1704309150.752 28708 28726 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309150.752 28708 28726 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:SetArm(Int32)
+         1704309150.752 28708 28726 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704309150.752 28708 28726 I Unity   : 
+         1704309150.788 28708 28726 W Unity   : [dashscene] shadows: not drawn — this painter emits no shadow instance.
+         1704309150.788 28708 28726 W Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309150.788 28708 28726 W Unity   : Driftsys.Dashscene.BrgPainter:Draw(FrameLease)
+         1704309150.788 28708 28726 W Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704309150.788 28708 28726 W Unity   : 
+         1704309150.788 28708 28726 W Unity   : [dashscene] backdrop blurs: not drawn, and not fixable by adding a pass — a backdrop reads what the painter itself composited, and this painter's target also holds the engine's scene.
+         1704309150.788 28708 28726 W Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309150.788 28708 28726 W Unity   : Driftsys.Dashscene.BrgPainter:Draw(FrameLease)
+         1704309150.788 28708 28726 W Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704309150.788 28708 28726 W Unity   : 
+         1704309150.789 28708 28726 W Unity   : [dashscene] image fills: not drawn — no texture is uploaded from the payload.
+         1704309150.789 28708 28726 W Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309150.789 28708 28726 W Unity   : Driftsys.Dashscene.BrgPainter:Draw(FrameLease)
+         1704309150.789 28708 28726 W Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704309150.789 28708 28726 W Unity   : 
+         1704309150.789 28708 28726 W Unity   : [dashscene] baked vector nodes: not drawn — their outline is a coverage field rather than the parametric rounded box shaded here.
+         1704309150.789 28708 28726 W Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309150.789 28708 28726 W Unity   : Driftsys.Dashscene.BrgPainter:Draw(FrameLease)
+         1704309150.789 28708 28726 W Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704309150.789 28708 28726 W Unity   : 
+         1704309150.789 28708 28726 W Unity   : [dashscene] render-target groups: not composited — a translucent group's overlapping children are drawn twice.
+         1704309150.789 28708 28726 W Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309150.789 28708 28726 W Unity   : Driftsys.Dashscene.BrgPainter:Draw(FrameLease)
+         1704309150.789 28708 28726 W Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704309150.789 28708 28726 W Unity   : 
+         1704309150.789 28708 28726 W Unity   : [dashscene] 9 rect(s) affected, first at index 2. The document asked for these and this painter did not draw them.
+         1704309150.789 28708 28726 W Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309150.789 28708 28726 W Unity   : Driftsys.Dashscene.BrgPainter:Draw(FrameLease)
+         1704309150.789 28708 28726 W Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704309150.789 28708 28726 W Unity   : 
+         1704309150.790 28708 28726 I Unity   : [showcase] drew scene surfaces: 88 instance(s), rung RawBuffer, refused shadows: not drawn — this painter emits no shadow instance. backdrop blurs: not drawn, and not fixable by adding a pass — a backdrop reads what the painter itself composited, and this painter's target also holds the engine's scene. image fills: not drawn — no texture is uploaded from the payload. baked vector nodes: not drawn — their outline is a coverage field rather than the parametric rounded box shaded here. render-target groups: not composited — a translucent group's overlapping children are drawn twice. 9 rect(s) affected, first at index 2. The document asked for these and this painter did not draw them.
+         1704309150.790 28708 28726 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309150.790 28708 28726 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:ReportDrew()
+         1704309150.790 28708 28726 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704309150.790 28708 28726 I Unity   : 
+         1704309150.792 28708 28726 I Unity   : [probe] drawn scene surfaces arm wq: 19:RAMP:TEXTONLY:ANGULAR=1,ANGULAR/box=1,DIAMOND=1,LINEAR=2,RADIAL=1,RADIAL/box=1,RING/v24=5,SOLID=5,TEXT=2; 5 stroke(s), 0 rotated, edge width 1
+         1704309150.792 28708 28726 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309150.792 28708 28726 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704309150.792 28708 28726 I Unity   : 
+         1704309155.007 28708 28726 I Unity   : [showcase] gpu time — scene surfaces at 2340x1080 over 239 frames — gpu mean 2.10 p50 2.08 p95 2.11 max 3.43 ms, unread 1 | arm wq, renderer painter, materials 19:RAMP:TEXTONLY:ANGULAR=1,ANGULAR/box=1,DIAMOND=1,LINEAR=2,RADIAL=1,RADIAL/box=1,RING/v24=5,SOLID=5,TEXT=2
+         1704309155.007 28708 28726 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309155.007 28708 28726 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704309155.007 28708 28726 I Unity   : 
+         1704309159.008 28708 28726 I Unity   : [showcase] gpu time — scene surfaces at 2340x1080 over 240 frames — gpu mean 2.08 p50 2.08 p95 2.11 max 2.12 ms, unread 0 | arm wq, renderer painter, materials 19:RAMP:TEXTONLY:ANGULAR=1,ANGULAR/box=1,DIAMOND=1,LINEAR=2,RADIAL=1,RADIAL/box=1,RING/v24=5,SOLID=5,TEXT=2
+         1704309159.008 28708 28726 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309159.008 28708 28726 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704309159.008 28708 28726 I Unity   : 
+         1704309163.009 28708 28726 I Unity   : [showcase] gpu time — scene surfaces at 2340x1080 over 240 frames — gpu mean 2.08 p50 2.08 p95 2.11 max 2.14 ms, unread 0 | arm wq, renderer painter, materials 19:RAMP:TEXTONLY:ANGULAR=1,ANGULAR/box=1,DIAMOND=1,LINEAR=2,RADIAL=1,RADIAL/box=1,RING/v24=5,SOLID=5,TEXT=2
+         1704309163.009 28708 28726 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309163.009 28708 28726 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704309163.009 28708 28726 I Unity   : 
+         1704309167.011 28708 28726 I Unity   : [showcase] gpu time — scene surfaces at 2340x1080 over 240 frames — gpu mean 2.08 p50 2.08 p95 2.12 max 2.14 ms, unread 0 | arm wq, renderer painter, materials 19:RAMP:TEXTONLY:ANGULAR=1,ANGULAR/box=1,DIAMOND=1,LINEAR=2,RADIAL=1,RADIAL/box=1,RING/v24=5,SOLID=5,TEXT=2
+         1704309167.011 28708 28726 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309167.011 28708 28726 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704309167.011 28708 28726 I Unity   : 
+         1704309171.012 28708 28726 I Unity   : [showcase] gpu time — scene surfaces at 2340x1080 over 240 frames — gpu mean 2.08 p50 2.08 p95 2.11 max 2.15 ms, unread 0 | arm wq, renderer painter, materials 19:RAMP:TEXTONLY:ANGULAR=1,ANGULAR/box=1,DIAMOND=1,LINEAR=2,RADIAL=1,RADIAL/box=1,RING/v24=5,SOLID=5,TEXT=2
+         1704309171.012 28708 28726 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309171.012 28708 28726 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704309171.012 28708 28726 I Unity   : 
+         1704309175.013 28708 28726 I Unity   : [showcase] gpu time — scene surfaces at 2340x1080 over 240 frames — gpu mean 2.08 p50 2.08 p95 2.11 max 2.15 ms, unread 0 | arm wq, renderer painter, materials 19:RAMP:TEXTONLY:ANGULAR=1,ANGULAR/box=1,DIAMOND=1,LINEAR=2,RADIAL=1,RADIAL/box=1,RING/v24=5,SOLID=5,TEXT=2
+         1704309175.013 28708 28726 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309175.013 28708 28726 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704309175.013 28708 28726 I Unity   : 
+         1704309175.127 28708 28726 I Unity   : [probe] arm: wqa
+         1704309175.127 28708 28726 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309175.127 28708 28726 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:SetArm(Int32)
+         1704309175.127 28708 28726 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704309175.127 28708 28726 I Unity   : 
+         1704309175.161 28708 28726 W Unity   : [dashscene] shadows: not drawn — this painter emits no shadow instance.
+         1704309175.161 28708 28726 W Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309175.161 28708 28726 W Unity   : Driftsys.Dashscene.BrgPainter:Draw(FrameLease)
+         1704309175.161 28708 28726 W Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704309175.161 28708 28726 W Unity   : 
+         1704309175.161 28708 28726 W Unity   : [dashscene] backdrop blurs: not drawn, and not fixable by adding a pass — a backdrop reads what the painter itself composited, and this painter's target also holds the engine's scene.
+         1704309175.161 28708 28726 W Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309175.161 28708 28726 W Unity   : Driftsys.Dashscene.BrgPainter:Draw(FrameLease)
+         1704309175.161 28708 28726 W Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704309175.161 28708 28726 W Unity   : 
+         1704309175.162 28708 28726 W Unity   : [dashscene] image fills: not drawn — no texture is uploaded from the payload.
+         1704309175.162 28708 28726 W Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309175.162 28708 28726 W Unity   : Driftsys.Dashscene.BrgPainter:Draw(FrameLease)
+         1704309175.162 28708 28726 W Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704309175.162 28708 28726 W Unity   : 
+         1704309175.162 28708 28726 W Unity   : [dashscene] baked vector nodes: not drawn — their outline is a coverage field rather than the parametric rounded box shaded here.
+         1704309175.162 28708 28726 W Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309175.162 28708 28726 W Unity   : Driftsys.Dashscene.BrgPainter:Draw(FrameLease)
+         1704309175.162 28708 28726 W Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704309175.162 28708 28726 W Unity   : 
+         1704309175.162 28708 28726 W Unity   : [dashscene] render-target groups: not composited — a translucent group's overlapping children are drawn twice.
+         1704309175.162 28708 28726 W Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309175.162 28708 28726 W Unity   : Driftsys.Dashscene.BrgPainter:Draw(FrameLease)
+         1704309175.162 28708 28726 W Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704309175.162 28708 28726 W Unity   : 
+         1704309175.162 28708 28726 W Unity   : [dashscene] 9 rect(s) affected, first at index 2. The document asked for these and this painter did not draw them.
+         1704309175.162 28708 28726 W Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309175.162 28708 28726 W Unity   : Driftsys.Dashscene.BrgPainter:Draw(FrameLease)
+         1704309175.162 28708 28726 W Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704309175.162 28708 28726 W Unity   : 
+         1704309175.163 28708 28726 I Unity   : [showcase] drew scene surfaces: 88 instance(s), rung RawBuffer, refused shadows: not drawn — this painter emits no shadow instance. backdrop blurs: not drawn, and not fixable by adding a pass — a backdrop reads what the painter itself composited, and this painter's target also holds the engine's scene. image fills: not drawn — no texture is uploaded from the payload. baked vector nodes: not drawn — their outline is a coverage field rather than the parametric rounded box shaded here. render-target groups: not composited — a translucent group's overlapping children are drawn twice. 9 rect(s) affected, first at index 2. The document asked for these and this painter did not draw them.
+         1704309175.163 28708 28726 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309175.163 28708 28726 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:ReportDrew()
+         1704309175.163 28708 28726 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704309175.163 28708 28726 I Unity   : 
+         1704309175.164 28708 28726 I Unity   : [probe] drawn scene surfaces arm wqa: 19:ALL:TEXTONLY:ANGULAR=1,ANGULAR/box=1,DIAMOND=1,LINEAR=2,RADIAL=1,RADIAL/box=1,RING/v24=5,SOLID=5,TEXT=2; 5 stroke(s), 0 rotated, edge width 1
+         1704309175.164 28708 28726 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309175.164 28708 28726 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704309175.164 28708 28726 I Unity   : 
+         1704309179.398 28708 28726 I Unity   : [showcase] gpu time — scene surfaces at 2340x1080 over 240 frames — gpu mean 2.09 p50 2.08 p95 2.11 max 3.41 ms, unread 0 | arm wqa, renderer painter, materials 19:ALL:TEXTONLY:ANGULAR=1,ANGULAR/box=1,DIAMOND=1,LINEAR=2,RADIAL=1,RADIAL/box=1,RING/v24=5,SOLID=5,TEXT=2
+         1704309179.398 28708 28726 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309179.398 28708 28726 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704309179.398 28708 28726 I Unity   : 
+         1704309183.398 28708 28726 I Unity   : [showcase] gpu time — scene surfaces at 2340x1080 over 240 frames — gpu mean 2.08 p50 2.08 p95 2.11 max 2.15 ms, unread 0 | arm wqa, renderer painter, materials 19:ALL:TEXTONLY:ANGULAR=1,ANGULAR/box=1,DIAMOND=1,LINEAR=2,RADIAL=1,RADIAL/box=1,RING/v24=5,SOLID=5,TEXT=2
+         1704309183.398 28708 28726 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309183.398 28708 28726 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704309183.398 28708 28726 I Unity   : 
+         1704309187.399 28708 28726 I Unity   : [showcase] gpu time — scene surfaces at 2340x1080 over 240 frames — gpu mean 2.08 p50 2.08 p95 2.11 max 2.13 ms, unread 0 | arm wqa, renderer painter, materials 19:ALL:TEXTONLY:ANGULAR=1,ANGULAR/box=1,DIAMOND=1,LINEAR=2,RADIAL=1,RADIAL/box=1,RING/v24=5,SOLID=5,TEXT=2
+         1704309187.399 28708 28726 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309187.399 28708 28726 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704309187.399 28708 28726 I Unity   : 
+         1704309191.405 28708 28726 I Unity   : [showcase] gpu time — scene surfaces at 2340x1080 over 240 frames — gpu mean 2.08 p50 2.08 p95 2.11 max 2.18 ms, unread 0 | arm wqa, renderer painter, materials 19:ALL:TEXTONLY:ANGULAR=1,ANGULAR/box=1,DIAMOND=1,LINEAR=2,RADIAL=1,RADIAL/box=1,RING/v24=5,SOLID=5,TEXT=2
+         1704309191.405 28708 28726 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309191.405 28708 28726 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704309191.405 28708 28726 I Unity   : 
+         1704309195.402 28708 28726 I Unity   : [showcase] gpu time — scene surfaces at 2340x1080 over 240 frames — gpu mean 2.08 p50 2.08 p95 2.12 max 2.14 ms, unread 0 | arm wqa, renderer painter, materials 19:ALL:TEXTONLY:ANGULAR=1,ANGULAR/box=1,DIAMOND=1,LINEAR=2,RADIAL=1,RADIAL/box=1,RING/v24=5,SOLID=5,TEXT=2
+         1704309195.402 28708 28726 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309195.402 28708 28726 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704309195.402 28708 28726 I Unity   : 
+         1704309199.402 28708 28726 I Unity   : [showcase] gpu time — scene surfaces at 2340x1080 over 240 frames — gpu mean 2.08 p50 2.08 p95 2.11 max 2.14 ms, unread 0 | arm wqa, renderer painter, materials 19:ALL:TEXTONLY:ANGULAR=1,ANGULAR/box=1,DIAMOND=1,LINEAR=2,RADIAL=1,RADIAL/box=1,RING/v24=5,SOLID=5,TEXT=2
+         1704309199.402 28708 28726 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309199.402 28708 28726 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704309199.402 28708 28726 I Unity   : 
+         1704309199.615 28708 28726 I Unity   : [probe] arm: canvas
+         1704309199.615 28708 28726 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309199.615 28708 28726 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:SetArm(Int32)
+         1704309199.615 28708 28726 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704309199.615 28708 28726 I Unity   : 
+         1704309199.865 28708 28726 I Unity   : [showcase] drew scene surfaces: 33 element(s) through the canvas, 12 sprite(s), 0 isolated, 0 run(s) without text, refused shadows: not drawn — this painter emits no shadow instance. backdrop blurs: not drawn, and not fixable by adding a pass — a backdrop reads what the painter itself composited, and this painter's target also holds the engine's scene. image fills: not drawn — no texture is uploaded from the payload. baked vector nodes: not drawn — their outline is a coverage field rather than the parametric rounded box shaded here. render-target groups: not composited — a translucent group's overlapping children are drawn twice. 9 rect(s) affected, first at index 2. The document asked for these and this painter did not draw them.
+         1704309199.865 28708 28726 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309199.865 28708 28726 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:ReportDrew()
+         1704309199.865 28708 28726 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704309199.865 28708 28726 I Unity   : 
+         1704309203.935 28708 28726 I Unity   : [showcase] gpu time — scene surfaces at 2340x1080 over 240 frames — gpu mean 76861433541.46 p50 2.18 p95 2.23 max 18446744049429.20 ms, unread 0 | arm canvas, renderer canvas, materials -
+         1704309203.935 28708 28726 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309203.935 28708 28726 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704309203.935 28708 28726 I Unity   : 
+         1704309207.937 28708 28726 I Unity   : [showcase] gpu time — scene surfaces at 2340x1080 over 240 frames — gpu mean 2.19 p50 2.18 p95 2.22 max 2.30 ms, unread 0 | arm canvas, renderer canvas, materials -
+         1704309207.937 28708 28726 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309207.937 28708 28726 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704309207.937 28708 28726 I Unity   : 
+         1704309211.937 28708 28726 I Unity   : [showcase] gpu time — scene surfaces at 2340x1080 over 240 frames — gpu mean 2.19 p50 2.18 p95 2.22 max 2.27 ms, unread 0 | arm canvas, renderer canvas, materials -
+         1704309211.937 28708 28726 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309211.937 28708 28726 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704309211.937 28708 28726 I Unity   : 
+         1704309215.939 28708 28726 I Unity   : [showcase] gpu time — scene surfaces at 2340x1080 over 240 frames — gpu mean 2.19 p50 2.19 p95 2.22 max 2.26 ms, unread 0 | arm canvas, renderer canvas, materials -
+         1704309215.939 28708 28726 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309215.939 28708 28726 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704309215.939 28708 28726 I Unity   : 
+         1704309219.940 28708 28726 I Unity   : [showcase] gpu time — scene surfaces at 2340x1080 over 240 frames — gpu mean 2.18 p50 2.18 p95 2.21 max 2.24 ms, unread 0 | arm canvas, renderer canvas, materials -
+         1704309219.940 28708 28726 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309219.940 28708 28726 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704309219.940 28708 28726 I Unity   : 
+         1704309223.941 28708 28726 I Unity   : [showcase] gpu time — scene surfaces at 2340x1080 over 240 frames — gpu mean 2.16 p50 2.18 p95 2.22 max 2.25 ms, unread 0 | arm canvas, renderer canvas, materials -
+         1704309223.941 28708 28726 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1704309223.941 28708 28726 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1704309223.941 28708 28726 I Unity   : 

@@ -1,0 +1,144 @@
+diff --git a/unity/com.driftsys.dashscene/Runtime/Engine/BrgPainter.cs b/unity/com.driftsys.dashscene/Runtime/Engine/BrgPainter.cs
+index e6f48f2b..17c5228e 100644
+--- a/unity/com.driftsys.dashscene/Runtime/Engine/BrgPainter.cs
++++ b/unity/com.driftsys.dashscene/Runtime/Engine/BrgPainter.cs
+@@ -761,6 +761,30 @@ namespace Driftsys.Dashscene
+ 
+         /// The cut that the next [`Draw`] makes.
+         public GateCut CutForGate { get; set; }
++
++        /// Scratch, step 2b of #1504: the cut of the last [`Draw`], as its runs were
++        /// handed to the ordered pass. Allocates.
++        public string GateCutReadback()
++        {
++            var counts = new SortedDictionary<string, int>();
++            var oneBoxStrokes = 0;
++            foreach (var run in _keyedRuns)
++            {
++                var name = (run.Key == DrawRouting.ClassMaterial ? run.Program.ToString() : "Glyph")
++                    + "/" + run.Clip;
++                counts[name] = counts.TryGetValue(name, out var known) ? known + 1 : 1;
++                oneBoxStrokes +=
++                    run.Program == OrderedProgram.Stroke && run.Clip == OrderedClip.OneBox ? 1 : 0;
++            }
++            var parts = new List<string>();
++            foreach (var count in counts)
++            {
++                parts.Add(count.Key + " " + count.Value);
++            }
++            var disagreeing = OrderedRunAgreement(_kindSet).Disagreeing;
++            return $"cut {CutForGate}, {_keyedRuns.Count} run(s): {string.Join(", ", parts)}; "
++                + $"stroke runs with one box {oneBoxStrokes}; {disagreeing} with a wrong material";
++        }
+ #endif
+ 
+         /// Whether `material` has on exactly the keywords that `program`, `clip`
+diff --git a/unity/com.driftsys.dashscene/Samples~/Showcase/DashsceneCanvasBaseline.cs b/unity/com.driftsys.dashscene/Samples~/Showcase/DashsceneCanvasBaseline.cs
+index 624614b1..f0870b0a 100644
+--- a/unity/com.driftsys.dashscene/Samples~/Showcase/DashsceneCanvasBaseline.cs
++++ b/unity/com.driftsys.dashscene/Samples~/Showcase/DashsceneCanvasBaseline.cs
+@@ -618,6 +618,7 @@ namespace Driftsys.Dashscene.Samples
+             {
+                 Debug.Log($"[showcase] drew {Label(_index)}: {_painter.InstanceCount} "
+                           + $"instance(s), rung {_painter.Rung}{tail}");
++                Debug.Log($"[showcase] gate cut — {Label(_index)}: {GateCutArgument.Line(_painter)}");
+             }
+         }
+ 
+@@ -751,6 +752,11 @@ namespace Driftsys.Dashscene.Samples
+                     Fail($"the painter could not be created: {e.Message}");
+                     return;
+                 }
++                if (!GateCutArgument.Apply(_painter, out var refusal))
++                {
++                    Fail(refusal);
++                    return;
++                }
+                 _painter.DocumentToWorld = Matrix4x4.Scale(new Vector3(1, -1, 1));
+             }
+ 
+diff --git a/unity/com.driftsys.dashscene/Samples~/Showcase/DashsceneShowcase.cs b/unity/com.driftsys.dashscene/Samples~/Showcase/DashsceneShowcase.cs
+index 19ba47bd..a820fa55 100644
+--- a/unity/com.driftsys.dashscene/Samples~/Showcase/DashsceneShowcase.cs
++++ b/unity/com.driftsys.dashscene/Samples~/Showcase/DashsceneShowcase.cs
+@@ -407,6 +407,12 @@ namespace Driftsys.Dashscene.Samples
+                 return;
+             }
+ 
++            if (!GateCutArgument.Apply(_painter, out var refusal))
++            {
++                Fail(refusal);
++                return;
++            }
++
+             // The document's y runs down, so scaling y by -1 is the identity
+             // placement.
+             _painter.DocumentToWorld = Matrix4x4.Scale(new Vector3(1, -1, 1));
+@@ -630,6 +636,7 @@ namespace Driftsys.Dashscene.Samples
+                               + (_painter.Diagnostics.IsClean
+                                   ? string.Empty
+                                   : $", refused {_painter.Diagnostics}"));
++                    Debug.Log($"[showcase] gate cut — {Label(_index)}: {GateCutArgument.Line(_painter)}");
+                     AnnounceIfEveryEntryHasDrawn();
+                 }
+ 
+diff --git a/unity/com.driftsys.dashscene/Samples~/Showcase/GateCutArgument.cs b/unity/com.driftsys.dashscene/Samples~/Showcase/GateCutArgument.cs
+new file mode 100644
+index 00000000..9b7a5d44
+--- /dev/null
++++ b/unity/com.driftsys.dashscene/Samples~/Showcase/GateCutArgument.cs
+@@ -0,0 +1,41 @@
++// Scratch, step 2b of #1504, never committed: `-gate-cut <name>`.
++using System;
++
++namespace Driftsys.Dashscene.Samples
++{
++    internal static class GateCutArgument
++    {
++        /// Sets the cut that `-gate-cut` names. False for a name that is no cut and
++        /// for the argument without a name. No argument is the painter's own cut.
++        internal static bool Apply(BrgPainter painter, out string refusal)
++        {
++            refusal = null;
++#if DASHSCENE_RENDER_GATE
++            var args = Environment.GetCommandLineArgs();
++            var at = Array.IndexOf(args, "-gate-cut");
++            if (at < 0)
++            {
++                return true;
++            }
++            var name = at + 1 < args.Length ? args[at + 1] : string.Empty;
++            var names = Enum.GetNames(typeof(BrgPainter.GateCut));
++            if (Array.IndexOf(names, name) < 0)
++            {
++                refusal = $"-gate-cut takes one of {string.Join(", ", names)}, and got '{name}'.";
++                return false;
++            }
++            painter.CutForGate = (BrgPainter.GateCut)Enum.Parse(typeof(BrgPainter.GateCut), name);
++#endif
++            return true;
++        }
++
++        internal static string Line(BrgPainter painter)
++        {
++#if DASHSCENE_RENDER_GATE
++            return painter.GateCutReadback();
++#else
++            return "no gate cut in this build";
++#endif
++        }
++    }
++}
+diff --git a/unity/demo/DemoBuild.cs b/unity/demo/DemoBuild.cs
+index 10577c18..20bb810e 100644
+--- a/unity/demo/DemoBuild.cs
++++ b/unity/demo/DemoBuild.cs
+@@ -576,7 +576,7 @@ public static class DemoBuild
+             // were, so nothing recompiles underneath a batch-mode build. Nothing
+             // on the editor side here names the demo API — this method only adds
+             // the component to a scene, and the component type exists either way.
+-            extraScriptingDefines = new[] { "DASHSCENE_DEMO_PRODUCER" },
++            extraScriptingDefines = new[] { "DASHSCENE_DEMO_PRODUCER", "DASHSCENE_RENDER_GATE" },
+         };
+ 
+         // **Logged BEFORE the build, not after it.** These are an input, and

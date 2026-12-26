@@ -1,0 +1,1 @@
+-renderer canvas -pulse 0 -entries G1,A6

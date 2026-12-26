@@ -1,0 +1,8 @@
+== launch player1.apk typography canvas,wq,port,textk,ramp,p hash 3662cc5a6c09 01:40:59 battery 25.1 C, Thermal Status: 0, rotation 1, Physical size: 1080x2340
+4|typography|canvas|1.6360|1.630|1.640|5|unread 4|-|scene typography: 16 element(s) through the canvas, 3 sprite
+4|typography|wq|1.5680|1.560|1.570|5|unread 0|12:RAMP:TEXTONLY:SOLID=4,SQUARE=1,TEXT=6,TEXT/box=1|scene typography: 393 instance(s), rung RawBuffer
+4|typography|port|1.5900|1.590|1.590|5|unread 14|12:PORT::SOLID=5,TEXT=6,TEXT/box=1|scene typography: 393 instance(s), rung RawBuffer
+4|typography|textk|1.7300|1.730|1.730|5|unread 18|12::TEXTONLY:SOLID=5,TEXT=6,TEXT/box=1|scene typography: 393 instance(s), rung RawBuffer
+4|typography|ramp|1.6140|1.570|1.640|5|unread 19|12:RAMP::SOLID=5,TEXT=6,TEXT/box=1|scene typography: 393 instance(s), rung RawBuffer
+4|typography|p|1.7700|1.770|1.770|5|unread 6|12:::SOLID=5,TEXT=6,TEXT/box=1|scene typography: 393 instance(s), rung RawBuffer
+== done typography 01:43:25 battery 25.0 C

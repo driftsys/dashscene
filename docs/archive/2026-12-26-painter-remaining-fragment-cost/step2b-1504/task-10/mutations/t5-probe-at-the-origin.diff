@@ -1,0 +1,13 @@
+diff --git a/unity/render-gate/DashsceneRenderGate.cs b/unity/render-gate/DashsceneRenderGate.cs
+index 277e3d90..32d1a9f4 100644
+--- a/unity/render-gate/DashsceneRenderGate.cs
++++ b/unity/render-gate/DashsceneRenderGate.cs
+@@ -432,7 +432,7 @@ public sealed class DashsceneRenderGate : MonoBehaviour
+     private static readonly GradientPoint[] GradientPoints =
+     {
+         new GradientPoint(GradientKind.Linear, 306, 137, 0.25f),
+-        new GradientPoint(GradientKind.Radial, 605, 137, 0.559017f),
++        new GradientPoint(GradientKind.Radial, 580, 102, 0f),
+         new GradientPoint(GradientKind.Angular, 829, 137, 0.176208f),
+         new GradientPoint(GradientKind.Diamond, 157, 301, 0.75f),
+     };

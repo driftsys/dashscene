@@ -1,0 +1,20 @@
+diff --git a/unity/render-gate/clip.json b/unity/render-gate/clip.json
+index 058522d6..7a218ffa 100644
+--- a/unity/render-gate/clip.json
++++ b/unity/render-gate/clip.json
+@@ -772,7 +772,7 @@
+                     "fills": [
+                       {
+                         "blendMode": "NORMAL",
+-                        "type": "GRADIENT_DIAMOND",
++                        "type": "GRADIENT_RADIAL",
+                         "gradientHandlePositions": [
+                           {
+                             "x": 0.5,
+@@ -831,4 +831,4 @@
+       }
+     ]
+   }
+-}
++}
+\ No newline at end of file

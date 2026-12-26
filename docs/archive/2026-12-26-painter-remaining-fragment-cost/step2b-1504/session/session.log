@@ -1,0 +1,185 @@
+18:48:03 install Success; installed hash 2bc03db9234913b12117866c4c4b725387cf34a93a14bc7776b42f0bae20146d; battery 20.0 C, thermal 0, cores 0-7, governor schedutil
+18:48:06 install Success; installed hash 2bc03db9234913b12117866c4c4b725387cf34a93a14bc7776b42f0bae20146d; battery 20.0 C, thermal 0, cores 0-7, governor schedutil
+18:48:15 pm clear: Success
+18:48:15 first first-painter-1 start: -renderer painter -pulse 0.5 -entries surfaces,typography,layout,S1,RR1,G1,A6,K400,rows33,thin,thick,stroke; hash ok; battery 20.0 C, thermal 0, cores 0-7, governor schedutil
+18:49:13 first first-painter-1 end: hash ok; battery 20.0 C, thermal 0, cores 0-7, governor schedutil
+18:49:21 second first-painter-1-again start: -renderer painter -pulse 0.5 -entries surfaces,typography,layout,S1,RR1,G1,A6,K400,rows33,thin,thick,stroke; hash ok; battery 20.0 C, thermal 0, cores 0-7, governor schedutil
+18:50:18 second first-painter-1-again end: hash ok; battery 20.2 C, thermal 0, cores 0-7, governor schedutil
+18:50:26 pm clear: Success
+18:50:26 first first-canvas-1 start: -renderer canvas -pulse 0.5 -entries surfaces,typography,layout,S1,RR1,G1,A6,K400,rows33,thin,thick,stroke; hash ok; battery 20.2 C, thermal 0, cores 0-7, governor schedutil
+18:51:22 first first-canvas-1 end: hash ok; battery 20.3 C, thermal 0, cores 0-7, governor schedutil
+18:51:30 second first-canvas-1-again start: -renderer canvas -pulse 0.5 -entries surfaces,typography,layout,S1,RR1,G1,A6,K400,rows33,thin,thick,stroke; hash ok; battery 20.3 C, thermal 0, cores 0-7, governor schedutil
+18:52:26 second first-canvas-1-again end: hash ok; battery 20.4 C, thermal 0, cores 0-7, governor schedutil
+18:52:34 pm clear: Success
+18:52:35 first first-none-1 start: -renderer none -pulse 0.5 -entries surfaces,typography,layout,S1,RR1,G1,A6,K400,rows33,thin,thick,stroke; hash ok; battery 20.4 C, thermal 0, cores 0-7, governor schedutil
+18:53:32 first first-none-1 end: hash ok; battery 20.6 C, thermal 0, cores 0-7, governor schedutil
+18:53:40 pm clear: Success
+18:53:40 first first-canvas-2 start: -renderer canvas -pulse 0.5 -entries surfaces,typography,layout,S1,RR1,G1,A6,K400,rows33,thin,thick,stroke; hash ok; battery 20.6 C, thermal 0, cores 0-7, governor schedutil
+18:54:37 first first-canvas-2 end: hash ok; battery 20.6 C, thermal 0, cores 0-7, governor schedutil
+18:54:45 pm clear: Success
+18:54:45 first first-painter-2 start: -renderer painter -pulse 0.5 -entries surfaces,typography,layout,S1,RR1,G1,A6,K400,rows33,thin,thick,stroke; hash ok; battery 20.6 C, thermal 0, cores 0-7, governor schedutil
+18:55:42 first first-painter-2 end: hash ok; battery 20.8 C, thermal 0, cores 0-7, governor schedutil
+18:55:50 refuse refuse-cut start: -renderer painter -pulse 0 -gate-cut Foo -entries surfaces,typography,layout; hash ok; battery 20.8 C, thermal 0, cores 0-7, governor schedutil
+18:55:59 refuse refuse-cut: [dashscene] -gate-cut takes one of None, General, GeneralWithoutClips, LoopForOneBox, FullQuadStrokes, and got 'Foo'.; 0 drew line(s)
+18:55:59 refuse refuse-cut end: hash ok; battery 20.9 C, thermal 0, cores 0-7, governor schedutil
+18:56:07 refuse refuse-entries start: -renderer painter -pulse 0 -entries surfaces,foo; hash ok; battery 20.9 C, thermal 0, cores 0-7, governor schedutil
+18:56:15 refuse refuse-entries: [dashscene] -entries takes the last words of different labels, and got 'foo'.; 0 drew line(s)
+18:56:16 refuse refuse-entries end: hash ok; battery 20.9 C, thermal 0, cores 0-7, governor schedutil
+18:56:24 shots product start: -renderer painter -pulse 0 -entries surfaces,typography,layout,S1,RR1,G1,A6,K400,rows33,thin,thick,stroke; hash ok; battery 20.9 C, thermal 0, cores 0-7, governor schedutil
+18:56:37 shot product scene surfaces: renderer painter, draw every frame no, pulse 0; cut None, draws 19, materials 10, edge 1: Angular/None[DASHSCENE_PROCEDURAL+DS_ONLY_ANGULAR] runs 1 instances 1 vertices 6, Angular/OneBox[DASHSCENE_PROCEDURAL+DS_ONE_CLIP_BOX+DS_ONLY_ANGULAR] runs 1 instances 1 vertices 6, Diamond/None[DASHSCENE_PROCEDURAL+DS_ONLY_DIAMOND] runs 1 instances 1 vertices 6, Linear/None[DASHSCENE_PROCEDURAL+DS_ONLY_LINEA
+18:56:47 shot product scene typography: renderer painter, draw every frame no, pulse 0; cut None, draws 12, materials 6, edge 1: Solid/None[DASHSCENE_PROCEDURAL+DS_ONLY_SOLID] runs 4 instances 8 vertices 48, Square/None[DASHSCENE_PROCEDURAL+DS_ONLY_SQUARE] runs 1 instances 10 vertices 60, Text/None[DASHSCENE_PROCEDURAL] runs 6 instances 374 vertices 2244, Text/OneBox[DASHSCENE_PROCEDURAL+DS_ONE_CLIP_BOX] runs 1 instances 1 vertices 6
+18:56:57 shot product scene layout: renderer painter, draw every frame no, pulse 0; cut None, draws 4, materials 3, edge 1: Solid/None[DASHSCENE_PROCEDURAL+DS_ONLY_SOLID] runs 2 instances 75 vertices 450, Square/None[DASHSCENE_PROCEDURAL+DS_ONLY_SQUARE] runs 1 instances 15 vertices 90, Stroke/None[DASHSCENE_PROCEDURAL+DS_ONLY_STROKE] runs 1 instances 1 vertices 24
+18:57:06 shot product diag S1: renderer painter, draw every frame no, pulse 0; cut None, draws 1, materials 1, edge 1: Square/None[DASHSCENE_PROCEDURAL+DS_ONLY_SQUARE] runs 1 instances 1 vertices 6
+18:57:16 shot product diag RR1: renderer painter, draw every frame no, pulse 0; cut None, draws 1, materials 1, edge 1: Solid/None[DASHSCENE_PROCEDURAL+DS_ONLY_SOLID] runs 1 instances 1 vertices 6
+18:57:26 shot product diag G1: renderer painter, draw every frame no, pulse 0; cut None, draws 1, materials 1, edge 1: Linear/None[DASHSCENE_PROCEDURAL+DS_ONLY_LINEAR] runs 1 instances 1 vertices 6
+18:57:36 shot product diag A6: renderer painter, draw every frame no, pulse 0; cut None, draws 1, materials 1, edge 1: Square/None[DASHSCENE_PROCEDURAL+DS_ONLY_SQUARE] runs 1 instances 6 vertices 36
+18:57:45 shot product diag K400: renderer painter, draw every frame no, pulse 0; cut None, draws 1, materials 1, edge 1: General/None[DASHSCENE_PROCEDURAL+DS_HAS_STROKES] runs 1 instances 400 vertices 2400
+18:57:55 shot product diag rows33: renderer painter, draw every frame no, pulse 0; cut None, draws 66, materials 2, edge 1: Square/None[DASHSCENE_PROCEDURAL+DS_ONLY_SQUARE] runs 33 instances 33 vertices 198, Text/None[DASHSCENE_PROCEDURAL] runs 33 instances 726 vertices 4356
+18:58:05 shot product diag thin: renderer painter, draw every frame no, pulse 0; cut None, draws 1, materials 1, edge 1: Stroke/None[DASHSCENE_PROCEDURAL+DS_ONLY_STROKE] runs 1 instances 16 vertices 384
+18:58:15 shot product diag thick: renderer painter, draw every frame no, pulse 0; cut None, draws 1, materials 1, edge 1: Stroke/None[DASHSCENE_PROCEDURAL+DS_ONLY_STROKE] runs 1 instances 16 vertices 384
+18:58:25 shot product diag stroke: renderer painter, draw every frame no, pulse 0; cut None, draws 6, materials 4, edge 1: Square/None[DASHSCENE_PROCEDURAL+DS_ONLY_SQUARE] runs 2 instances 7 vertices 42, Stroke/Loop[DASHSCENE_PROCEDURAL+DS_HAS_CLIPS+DS_ONLY_STROKE] runs 1 instances 1 vertices 24, Stroke/None[DASHSCENE_PROCEDURAL+DS_ONLY_STROKE] runs 2 instances 138 vertices 3312, Stroke/OneBox[DASHSCENE_PROCEDURAL+DS_ONE_CLIP_BOX+D
+18:58:25 shots product end: hash ok; battery 21.0 C, thermal 0, cores 0-7, governor schedutil
+18:58:33 shots loop start: -renderer painter -pulse 0 -gate-cut LoopForOneBox -entries surfaces,typography,layout,S1,RR1,G1,A6,K400,rows33,thin,thick,stroke; hash ok; battery 21.0 C, thermal 0, cores 0-7, governor schedutil
+18:58:46 shot loop scene surfaces: renderer painter, draw every frame no, pulse 0; cut LoopForOneBox, draws 19, materials 10, edge 1: Angular/Loop[DASHSCENE_PROCEDURAL+DS_HAS_CLIPS+DS_ONLY_ANGULAR] runs 1 instances 1 vertices 6, Angular/None[DASHSCENE_PROCEDURAL+DS_ONLY_ANGULAR] runs 1 instances 1 vertices 6, Diamond/None[DASHSCENE_PROCEDURAL+DS_ONLY_DIAMOND] runs 1 instances 1 vertices 6, Linear/None[DASHSCENE_PROCEDURAL+DS_ONLY_L
+18:58:56 shot loop scene typography: renderer painter, draw every frame no, pulse 0; cut LoopForOneBox, draws 12, materials 6, edge 1: Solid/None[DASHSCENE_PROCEDURAL+DS_ONLY_SOLID] runs 4 instances 8 vertices 48, Square/None[DASHSCENE_PROCEDURAL+DS_ONLY_SQUARE] runs 1 instances 10 vertices 60, Text/Loop[DASHSCENE_PROCEDURAL+DS_HAS_CLIPS] runs 1 instances 1 vertices 6, Text/None[DASHSCENE_PROCEDURAL] runs 6 instances 374 vertices 224
+18:59:05 shot loop scene layout: renderer painter, draw every frame no, pulse 0; cut LoopForOneBox, draws 4, materials 3, edge 1: Solid/None[DASHSCENE_PROCEDURAL+DS_ONLY_SOLID] runs 2 instances 75 vertices 450, Square/None[DASHSCENE_PROCEDURAL+DS_ONLY_SQUARE] runs 1 instances 15 vertices 90, Stroke/None[DASHSCENE_PROCEDURAL+DS_ONLY_STROKE] runs 1 instances 1 vertices 24
+18:59:15 shot loop diag S1: renderer painter, draw every frame no, pulse 0; cut LoopForOneBox, draws 1, materials 1, edge 1: Square/None[DASHSCENE_PROCEDURAL+DS_ONLY_SQUARE] runs 1 instances 1 vertices 6
+18:59:25 shot loop diag RR1: renderer painter, draw every frame no, pulse 0; cut LoopForOneBox, draws 1, materials 1, edge 1: Solid/None[DASHSCENE_PROCEDURAL+DS_ONLY_SOLID] runs 1 instances 1 vertices 6
+18:59:34 shot loop diag G1: renderer painter, draw every frame no, pulse 0; cut LoopForOneBox, draws 1, materials 1, edge 1: Linear/None[DASHSCENE_PROCEDURAL+DS_ONLY_LINEAR] runs 1 instances 1 vertices 6
+18:59:44 shot loop diag A6: renderer painter, draw every frame no, pulse 0; cut LoopForOneBox, draws 1, materials 1, edge 1: Square/None[DASHSCENE_PROCEDURAL+DS_ONLY_SQUARE] runs 1 instances 6 vertices 36
+18:59:54 shot loop diag K400: renderer painter, draw every frame no, pulse 0; cut LoopForOneBox, draws 1, materials 1, edge 1: General/None[DASHSCENE_PROCEDURAL+DS_HAS_STROKES] runs 1 instances 400 vertices 2400
+19:00:04 shot loop diag rows33: renderer painter, draw every frame no, pulse 0; cut LoopForOneBox, draws 66, materials 2, edge 1: Square/None[DASHSCENE_PROCEDURAL+DS_ONLY_SQUARE] runs 33 instances 33 vertices 198, Text/None[DASHSCENE_PROCEDURAL] runs 33 instances 726 vertices 4356
+19:00:14 shot loop diag thin: renderer painter, draw every frame no, pulse 0; cut LoopForOneBox, draws 1, materials 1, edge 1: Stroke/None[DASHSCENE_PROCEDURAL+DS_ONLY_STROKE] runs 1 instances 16 vertices 384
+19:00:24 shot loop diag thick: renderer painter, draw every frame no, pulse 0; cut LoopForOneBox, draws 1, materials 1, edge 1: Stroke/None[DASHSCENE_PROCEDURAL+DS_ONLY_STROKE] runs 1 instances 16 vertices 384
+19:00:34 shot loop diag stroke: renderer painter, draw every frame no, pulse 0; cut LoopForOneBox, draws 6, materials 3, edge 1: Square/None[DASHSCENE_PROCEDURAL+DS_ONLY_SQUARE] runs 2 instances 7 vertices 42, Stroke/Loop[DASHSCENE_PROCEDURAL+DS_HAS_CLIPS+DS_ONLY_STROKE] runs 2 instances 2 vertices 48, Stroke/None[DASHSCENE_PROCEDURAL+DS_ONLY_STROKE] runs 2 instances 138 vertices 3312
+19:00:34 shots loop end: hash ok; battery 21.1 C, thermal 0, cores 0-7, governor schedutil
+19:00:42 shots full start: -renderer painter -pulse 0 -gate-cut FullQuadStrokes -entries surfaces,typography,layout,S1,RR1,G1,A6,K400,rows33,thin,thick,stroke; hash ok; battery 21.1 C, thermal 0, cores 0-7, governor schedutil
+19:00:55 shot full scene surfaces: renderer painter, draw every frame no, pulse 0; cut FullQuadStrokes, draws 19, materials 10, edge 1: Angular/None[DASHSCENE_PROCEDURAL+DS_ONLY_ANGULAR] runs 1 instances 1 vertices 6, Angular/OneBox[DASHSCENE_PROCEDURAL+DS_ONE_CLIP_BOX+DS_ONLY_ANGULAR] runs 1 instances 1 vertices 6, Diamond/None[DASHSCENE_PROCEDURAL+DS_ONLY_DIAMOND] runs 1 instances 1 vertices 6, General/None[DASHSCENE_PROCEDURAL+D
+19:01:04 shot full scene typography: renderer painter, draw every frame no, pulse 0; cut FullQuadStrokes, draws 12, materials 6, edge 1: Solid/None[DASHSCENE_PROCEDURAL+DS_ONLY_SOLID] runs 4 instances 8 vertices 48, Square/None[DASHSCENE_PROCEDURAL+DS_ONLY_SQUARE] runs 1 instances 10 vertices 60, Text/None[DASHSCENE_PROCEDURAL] runs 6 instances 374 vertices 2244, Text/OneBox[DASHSCENE_PROCEDURAL+DS_ONE_CLIP_BOX] runs 1 instances 1 ve
+19:01:14 shot full scene layout: renderer painter, draw every frame no, pulse 0; cut FullQuadStrokes, draws 4, materials 3, edge 1: General/None[DASHSCENE_PROCEDURAL+DS_HAS_STROKES] runs 1 instances 1 vertices 6, Solid/None[DASHSCENE_PROCEDURAL+DS_ONLY_SOLID] runs 2 instances 75 vertices 450, Square/None[DASHSCENE_PROCEDURAL+DS_ONLY_SQUARE] runs 1 instances 15 vertices 90
+19:01:24 shot full diag S1: renderer painter, draw every frame no, pulse 0; cut FullQuadStrokes, draws 1, materials 1, edge 1: Square/None[DASHSCENE_PROCEDURAL+DS_ONLY_SQUARE] runs 1 instances 1 vertices 6
+19:01:33 shot full diag RR1: renderer painter, draw every frame no, pulse 0; cut FullQuadStrokes, draws 1, materials 1, edge 1: Solid/None[DASHSCENE_PROCEDURAL+DS_ONLY_SOLID] runs 1 instances 1 vertices 6
+19:01:43 shot full diag G1: renderer painter, draw every frame no, pulse 0; cut FullQuadStrokes, draws 1, materials 1, edge 1: Linear/None[DASHSCENE_PROCEDURAL+DS_ONLY_LINEAR] runs 1 instances 1 vertices 6
+19:01:53 shot full diag A6: renderer painter, draw every frame no, pulse 0; cut FullQuadStrokes, draws 1, materials 1, edge 1: Square/None[DASHSCENE_PROCEDURAL+DS_ONLY_SQUARE] runs 1 instances 6 vertices 36
+19:02:03 shot full diag K400: renderer painter, draw every frame no, pulse 0; cut FullQuadStrokes, draws 1, materials 1, edge 1: General/None[DASHSCENE_PROCEDURAL+DS_HAS_STROKES] runs 1 instances 400 vertices 2400
+19:02:13 shot full diag rows33: renderer painter, draw every frame no, pulse 0; cut FullQuadStrokes, draws 66, materials 2, edge 1: Square/None[DASHSCENE_PROCEDURAL+DS_ONLY_SQUARE] runs 33 instances 33 vertices 198, Text/None[DASHSCENE_PROCEDURAL] runs 33 instances 726 vertices 4356
+19:02:23 shot full diag thin: renderer painter, draw every frame no, pulse 0; cut FullQuadStrokes, draws 1, materials 1, edge 1: General/None[DASHSCENE_PROCEDURAL+DS_HAS_STROKES] runs 1 instances 16 vertices 96
+19:02:33 shot full diag thick: renderer painter, draw every frame no, pulse 0; cut FullQuadStrokes, draws 1, materials 1, edge 1: General/None[DASHSCENE_PROCEDURAL+DS_HAS_STROKES] runs 1 instances 16 vertices 96
+19:02:43 shot full diag stroke: renderer painter, draw every frame no, pulse 0; cut FullQuadStrokes, draws 6, materials 3, edge 1: General/Loop[DASHSCENE_PROCEDURAL+DS_HAS_CLIPS+DS_HAS_STROKES] runs 2 instances 2 vertices 12, General/None[DASHSCENE_PROCEDURAL+DS_HAS_STROKES] runs 2 instances 138 vertices 828, Square/None[DASHSCENE_PROCEDURAL+DS_ONLY_SQUARE] runs 2 instances 7 vertices 42
+19:02:43 shots full end: hash ok; battery 21.3 C, thermal 0, cores 0-7, governor schedutil
+19:02:51 shots product-2 start: -renderer painter -pulse 0 -entries surfaces,typography,layout,S1,RR1,G1,A6,K400,rows33,thin,thick,stroke; hash ok; battery 21.3 C, thermal 0, cores 0-7, governor schedutil
+19:03:04 shot product-2 scene surfaces: renderer painter, draw every frame no, pulse 0; cut None, draws 19, materials 10, edge 1: Angular/None[DASHSCENE_PROCEDURAL+DS_ONLY_ANGULAR] runs 1 instances 1 vertices 6, Angular/OneBox[DASHSCENE_PROCEDURAL+DS_ONE_CLIP_BOX+DS_ONLY_ANGULAR] runs 1 instances 1 vertices 6, Diamond/None[DASHSCENE_PROCEDURAL+DS_ONLY_DIAMOND] runs 1 instances 1 vertices 6, Linear/None[DASHSCENE_PROCEDURAL+DS_ONLY_LINEA
+19:03:14 shot product-2 scene typography: renderer painter, draw every frame no, pulse 0; cut None, draws 12, materials 6, edge 1: Solid/None[DASHSCENE_PROCEDURAL+DS_ONLY_SOLID] runs 4 instances 8 vertices 48, Square/None[DASHSCENE_PROCEDURAL+DS_ONLY_SQUARE] runs 1 instances 10 vertices 60, Text/None[DASHSCENE_PROCEDURAL] runs 6 instances 374 vertices 2244, Text/OneBox[DASHSCENE_PROCEDURAL+DS_ONE_CLIP_BOX] runs 1 instances 1 vertices 6
+19:03:24 shot product-2 scene layout: renderer painter, draw every frame no, pulse 0; cut None, draws 4, materials 3, edge 1: Solid/None[DASHSCENE_PROCEDURAL+DS_ONLY_SOLID] runs 2 instances 75 vertices 450, Square/None[DASHSCENE_PROCEDURAL+DS_ONLY_SQUARE] runs 1 instances 15 vertices 90, Stroke/None[DASHSCENE_PROCEDURAL+DS_ONLY_STROKE] runs 1 instances 1 vertices 24
+19:03:33 shot product-2 diag S1: renderer painter, draw every frame no, pulse 0; cut None, draws 1, materials 1, edge 1: Square/None[DASHSCENE_PROCEDURAL+DS_ONLY_SQUARE] runs 1 instances 1 vertices 6
+19:03:43 shot product-2 diag RR1: renderer painter, draw every frame no, pulse 0; cut None, draws 1, materials 1, edge 1: Solid/None[DASHSCENE_PROCEDURAL+DS_ONLY_SOLID] runs 1 instances 1 vertices 6
+19:03:53 shot product-2 diag G1: renderer painter, draw every frame no, pulse 0; cut None, draws 1, materials 1, edge 1: Linear/None[DASHSCENE_PROCEDURAL+DS_ONLY_LINEAR] runs 1 instances 1 vertices 6
+19:04:02 shot product-2 diag A6: renderer painter, draw every frame no, pulse 0; cut None, draws 1, materials 1, edge 1: Square/None[DASHSCENE_PROCEDURAL+DS_ONLY_SQUARE] runs 1 instances 6 vertices 36
+19:04:12 shot product-2 diag K400: renderer painter, draw every frame no, pulse 0; cut None, draws 1, materials 1, edge 1: General/None[DASHSCENE_PROCEDURAL+DS_HAS_STROKES] runs 1 instances 400 vertices 2400
+19:04:22 shot product-2 diag rows33: renderer painter, draw every frame no, pulse 0; cut None, draws 66, materials 2, edge 1: Square/None[DASHSCENE_PROCEDURAL+DS_ONLY_SQUARE] runs 33 instances 33 vertices 198, Text/None[DASHSCENE_PROCEDURAL] runs 33 instances 726 vertices 4356
+19:04:32 shot product-2 diag thin: renderer painter, draw every frame no, pulse 0; cut None, draws 1, materials 1, edge 1: Stroke/None[DASHSCENE_PROCEDURAL+DS_ONLY_STROKE] runs 1 instances 16 vertices 384
+19:04:42 shot product-2 diag thick: renderer painter, draw every frame no, pulse 0; cut None, draws 1, materials 1, edge 1: Stroke/None[DASHSCENE_PROCEDURAL+DS_ONLY_STROKE] runs 1 instances 16 vertices 384
+19:04:52 shot product-2 diag stroke: renderer painter, draw every frame no, pulse 0; cut None, draws 6, materials 4, edge 1: Square/None[DASHSCENE_PROCEDURAL+DS_ONLY_SQUARE] runs 2 instances 7 vertices 42, Stroke/Loop[DASHSCENE_PROCEDURAL+DS_HAS_CLIPS+DS_ONLY_STROKE] runs 1 instances 1 vertices 24, Stroke/None[DASHSCENE_PROCEDURAL+DS_ONLY_STROKE] runs 2 instances 138 vertices 3312, Stroke/OneBox[DASHSCENE_PROCEDURAL+DS_ONE_CLIP_BOX+D
+19:04:52 shots product-2 end: hash ok; battery 21.4 C, thermal 0, cores 0-7, governor schedutil
+19:05:00 shots canvas start: -renderer canvas -pulse 0 -entries surfaces,typography,layout,S1,RR1,G1,A6,K400,rows33,thin,thick,stroke; hash ok; battery 21.4 C, thermal 0, cores 0-7, governor schedutil
+19:05:13 shot canvas scene surfaces: renderer canvas, draw every frame no, pulse 0; no painter
+19:05:23 shot canvas scene typography: renderer canvas, draw every frame no, pulse 0; no painter
+19:05:33 shot canvas scene layout: renderer canvas, draw every frame no, pulse 0; no painter
+19:05:42 shot canvas diag S1: renderer canvas, draw every frame no, pulse 0; no painter
+19:05:52 shot canvas diag RR1: renderer canvas, draw every frame no, pulse 0; no painter
+19:06:02 shot canvas diag G1: renderer canvas, draw every frame no, pulse 0; no painter
+19:06:12 shot canvas diag A6: renderer canvas, draw every frame no, pulse 0; no painter
+19:06:21 shot canvas diag K400: renderer canvas, draw every frame no, pulse 0; no painter
+19:06:31 shot canvas diag rows33: renderer canvas, draw every frame no, pulse 0; no painter
+19:06:41 shot canvas diag thin: renderer canvas, draw every frame no, pulse 0; no painter
+19:06:51 shot canvas diag thick: renderer canvas, draw every frame no, pulse 0; no painter
+19:07:01 shot canvas diag stroke: renderer canvas, draw every frame no, pulse 0; no painter
+19:07:01 shots canvas end: hash ok; battery 21.5 C, thermal 0, cores 0-7, governor schedutil
+19:07:21 cost r1-painter-rest start: -renderer painter -pulse 0 -entries surfaces,typography,layout; hash ok; battery 21.5 C, thermal 0, cores 0-7, governor schedutil
+19:08:48 cost r1-painter-rest end: hash ok; battery 21.6 C, thermal 0, cores 0-7, governor schedutil; surfaces gpu 2.028 cpu 7.96 draws [19]; typography gpu 1.498 cpu 9.55 draws [12]; layout gpu 1.458 cpu 7.09 draws [4]
+19:08:48 REFUSED r1-painter-rest, kept as refused/r1-painter-rest-1: graphics is not Vulkan | surfaces: cpu 7.96: 1373 presented frames of 1505 composed | typography: cpu 9.55: 1108 presented frames of 1500 composed | layout: cpu 7.09: 1443 presented frames of 1510 composed
+19:08:56 cost r1-painter-rest start: -renderer painter -pulse 0 -entries surfaces,typography,layout; hash ok; battery 21.6 C, thermal 0, cores 0-7, governor schedutil
+19:09:42 round 1 stopped and started again: the check of the graphics line refused a correct launch
+19:09:55 cost r1-painter-rest start: -renderer painter -pulse 0 -entries surfaces,typography,layout; hash ok; battery 21.6 C, thermal 0, cores 0-7, governor schedutil
+19:11:22 cost r1-painter-rest end: hash ok; battery 21.7 C, thermal 0, cores 0-7, governor schedutil; surfaces gpu 2.030 cpu 7.97 draws [19]; typography gpu 1.498 cpu 7.95 draws [12]; layout gpu 1.460 cpu 7.79 draws [4]
+19:11:22 REFUSED r1-painter-rest, kept as refused/r1-painter-rest-2: surfaces: cpu 7.97: 1372 presented frames of 1503 composed | typography: cpu 7.95: 1309 presented frames of 1505 composed | layout: window readback:  1798308657.094 28791 28809 I Unity   : [showcase] gpu time — scene layout at 2340x1080 over 210 frames — gpu mean 1.46 p50 1.46 p95 1.52 max 1.60 ms, unread 30 | layout: cpu 7.79: 1313 presented frames of 1510 composed
+19:11:30 cost r1-painter-rest start: -renderer painter -pulse 0 -entries surfaces,typography,layout; hash ok; battery 21.7 C, thermal 0, cores 0-7, governor schedutil
+19:12:56 cost r1-painter-rest end: hash ok; battery 21.7 C, thermal 0, cores 0-7, governor schedutil; surfaces gpu 2.018 cpu 7.82 draws [19]; typography gpu 1.500 cpu 7.92 draws [12]; layout gpu 1.458 cpu 7.66 draws [4]
+19:12:56 REFUSED r1-painter-rest, kept as refused/r1-painter-rest-3: surfaces: cpu 7.82: 1375 presented frames of 1506 composed | typography: cpu 7.92: 1310 presented frames of 1507 composed | layout: cpu 7.66: 1325 presented frames of 1510 composed
+19:13:05 cost r1-painter-rest start: -renderer painter -pulse 0 -entries surfaces,typography,layout; hash ok; battery 21.7 C, thermal 0, cores 0-7, governor schedutil
+19:13:30 round 1 stopped and started again: CPU is now taken over the display's count of frames, because each missed frame removes a batch from the layer's count. No launch had been accepted
+19:13:38 cost r1-painter-rest start: -renderer painter -pulse 0 -entries surfaces,typography,layout; hash ok; battery 21.7 C, thermal 0, cores 0-7, governor schedutil
+19:15:04 cost r1-painter-rest end: hash ok; battery 21.8 C, thermal 0, cores 0-7, governor schedutil; surfaces gpu 2.026 cpu 7.25 draws [19]; typography gpu 1.484 cpu 6.86 draws [12]; layout gpu 1.460 cpu 6.78 draws [4]
+19:15:12 cost r1-canvas-rest start: -renderer canvas -pulse 0 -entries surfaces,typography,layout; hash ok; battery 21.8 C, thermal 0, cores 0-7, governor schedutil
+19:16:38 cost r1-canvas-rest end: hash ok; battery 21.9 C, thermal 0, cores 0-7, governor schedutil; surfaces gpu 2.116 cpu 7.24 draws []; typography gpu 1.562 cpu 6.93 draws []; layout gpu 2.128 cpu 6.83 draws []
+19:16:47 cost r1-none-rest start: -renderer none -pulse 0 -entries surfaces,typography,layout; hash ok; battery 21.9 C, thermal 0, cores 0-7, governor schedutil
+19:18:13 cost r1-none-rest end: hash ok; battery 21.9 C, thermal 0, cores 0-7, governor schedutil; surfaces gpu 0.690 cpu 6.30 draws []; typography gpu 0.690 cpu 6.22 draws []; layout gpu 0.690 cpu 6.21 draws []
+19:18:21 cost r1-painter-docs start: -renderer painter -pulse 0 -entries G1,A6; hash ok; battery 21.9 C, thermal 0, cores 0-7, governor schedutil
+19:19:23 cost r1-painter-docs end: hash ok; battery 21.9 C, thermal 0, cores 0-7, governor schedutil; G1 gpu 1.020 cpu 6.66 draws [1]; A6 gpu 2.508 cpu 6.74 draws [1]
+19:19:31 cost r1-canvas-docs start: -renderer canvas -pulse 0 -entries G1,A6; hash ok; battery 21.9 C, thermal 0, cores 0-7, governor schedutil
+19:20:33 cost r1-canvas-docs end: hash ok; battery 21.9 C, thermal 0, cores 0-7, governor schedutil; G1 gpu 0.994 cpu 6.68 draws []; A6 gpu 2.548 cpu 6.74 draws []
+19:20:41 cost r1-painter-pulse start: -renderer painter -pulse 0.5 -entries surfaces,typography,layout; hash ok; battery 21.9 C, thermal 0, cores 0-7, governor schedutil
+19:22:08 cost r1-painter-pulse end: hash ok; battery 22.0 C, thermal 0, cores 0-7, governor schedutil; surfaces gpu 1.978 cpu 7.97 draws [19]; typography gpu 1.520 cpu 7.76 draws [12]; layout gpu 1.452 cpu 7.35 draws [2]
+19:22:16 cost r1-canvas-pulse start: -renderer canvas -pulse 0.5 -entries surfaces,typography,layout; hash ok; battery 22.0 C, thermal 0, cores 0-7, governor schedutil
+19:23:45 cost r1-canvas-pulse end: hash ok; battery 22.0 C, thermal 0, cores 0-7, governor schedutil; surfaces gpu 2.086 cpu 8.54 draws []; typography gpu 1.608 cpu 7.91 draws []; layout gpu 2.140 cpu 7.64 draws []
+19:23:54 cost r1-strokes-hollow start: -renderer painter -pulse 0 -entries thin,thick; hash ok; battery 22.0 C, thermal 0, cores 0-7, governor schedutil
+19:24:56 cost r1-strokes-hollow end: hash ok; battery 22.0 C, thermal 0, cores 0-7, governor schedutil; thin gpu 0.890 cpu 6.69 draws [1]; thick gpu 1.958 cpu 6.70 draws [1]
+19:25:05 cost r1-strokes-full start: -renderer painter -pulse 0 -gate-cut FullQuadStrokes -entries thin,thick; hash ok; battery 22.0 C, thermal 0, cores 0-7, governor schedutil
+19:26:07 cost r1-strokes-full end: hash ok; battery 22.0 C, thermal 0, cores 0-7, governor schedutil; thin gpu 2.774 cpu 6.91 draws [1]; thick gpu 2.766 cpu 6.76 draws [1]
+19:26:15 cost r1-rows-product start: -renderer painter -pulse 0 -entries rows33; hash ok; battery 22.0 C, thermal 0, cores 0-7, governor schedutil
+19:26:53 cost r1-rows-product end: hash ok; battery 22.0 C, thermal 0, cores 0-7, governor schedutil; rows33 gpu 1.636 cpu 7.81 draws [66]
+19:27:01 cost r1-rows-general start: -renderer painter -pulse 0 -gate-cut General -entries rows33; hash ok; battery 22.0 C, thermal 0, cores 0-7, governor schedutil
+19:27:39 cost r1-rows-general end: hash ok; battery 22.0 C, thermal 0, cores 0-7, governor schedutil; rows33 gpu 1.786 cpu 14.52 draws [66]
+19:27:39 REFUSED r1-rows-general, kept as refused/r1-rows-general-1: rows33: 812 composed frames in 25 s
+19:27:48 cost r1-rows-general start: -renderer painter -pulse 0 -gate-cut General -entries rows33; hash ok; battery 22.0 C, thermal 0, cores 0-7, governor schedutil
+19:28:24 cost r1-rows-general end: hash ok; battery 22.0 C, thermal 0, cores 0-7, governor schedutil; rows33 gpu 1.752 cpu 7.81 draws [66]
+19:28:32 cost r1-every start: -renderer painter -pulse 0 -draw-every-frame -entries surfaces,typography,layout,rows33,K400; hash ok; battery 22.0 C, thermal 0, cores 0-7, governor schedutil
+19:30:50 cost r1-every end: hash ok; battery 22.0 C, thermal 0, cores 0-7, governor schedutil; surfaces gpu 2.110 cpu 14.18 draws [19]; typography gpu 1.580 cpu 13.82 draws [12]; layout gpu 1.516 cpu 13.14 draws [4]; rows33 gpu 1.642 cpu 15.13 draws [66]; K400 gpu 0.774 cpu 11.56 draws [1]
+19:30:50 REFUSED r1-every, kept as refused/r1-every-1: surfaces: 814 composed frames in 25 s | typography: 840 composed frames in 25 s | layout: 840 composed frames in 25 s | rows33: 848 composed frames in 25 s | K400: 933 composed frames in 25 s
+19:30:58 cost r1-every start: -renderer painter -pulse 0 -draw-every-frame -entries surfaces,typography,layout,rows33,K400; hash ok; battery 22.0 C, thermal 0, cores 0-7, governor schedutil
+19:32:23 CPU is from now on taken over composed plus missed frames, for every launch, those before included; see scripts/framecount.py
+19:33:16 cost r1-every end: hash ok; battery 22.1 C, thermal 0, cores 0-7, governor schedutil; surfaces gpu 2.008 cpu 7.69 draws [19]; typography gpu 1.486 cpu 7.49 draws [12]; layout gpu 1.448 cpu 7.09 draws [4]; rows33 gpu 1.612 cpu 8.36 draws [66]; K400 gpu 0.692 cpu 7.16 draws [1]
+19:33:24 cost r2-every start: -renderer painter -pulse 0 -draw-every-frame -entries K400,rows33,layout,typography,surfaces; hash ok; battery 22.1 C, thermal 0, cores 0-7, governor schedutil
+19:35:41 cost r2-every end: hash ok; battery 22.1 C, thermal 0, cores 0-7, governor schedutil; K400 gpu 0.700 cpu 7.18 draws [1]; rows33 gpu 1.598 cpu 8.22 draws [66]; layout gpu 1.446 cpu 7.08 draws [4]; typography gpu 1.474 cpu 7.36 draws [12]; surfaces gpu 2.010 cpu 7.69 draws [19]
+19:35:50 cost r2-rows-general start: -renderer painter -pulse 0 -gate-cut General -entries rows33; hash ok; battery 22.1 C, thermal 0, cores 0-7, governor schedutil
+19:36:26 cost r2-rows-general end: hash ok; battery 22.1 C, thermal 0, cores 0-7, governor schedutil; rows33 gpu 1.778 cpu 7.78 draws [66]
+19:36:26 REFUSED r2-rows-general, kept as refused/r2-rows-general-1: rows33: the compositor missed 710 frames in 25 s
+19:36:34 cost r2-rows-general start: -renderer painter -pulse 0 -gate-cut General -entries rows33; hash ok; battery 22.1 C, thermal 0, cores 0-7, governor schedutil
+19:37:10 cost r2-rows-general end: hash ok; battery 22.1 C, thermal 0, cores 0-7, governor schedutil; rows33 gpu 1.740 cpu 7.71 draws [66]
+19:37:18 cost r2-rows-product start: -renderer painter -pulse 0 -entries rows33; hash ok; battery 22.1 C, thermal 0, cores 0-7, governor schedutil
+19:37:54 cost r2-rows-product end: hash ok; battery 22.1 C, thermal 0, cores 0-7, governor schedutil; rows33 gpu 1.628 cpu 7.68 draws [66]
+19:38:02 cost r2-strokes-full start: -renderer painter -pulse 0 -gate-cut FullQuadStrokes -entries thick,thin; hash ok; battery 22.1 C, thermal 0, cores 0-7, governor schedutil
+19:39:04 cost r2-strokes-full end: hash ok; battery 22.1 C, thermal 0, cores 0-7, governor schedutil; thick gpu 2.760 cpu 6.79 draws [1]; thin gpu 2.774 cpu 6.65 draws [1]
+19:39:12 cost r2-strokes-hollow start: -renderer painter -pulse 0 -entries thick,thin; hash ok; battery 22.1 C, thermal 0, cores 0-7, governor schedutil
+19:40:14 cost r2-strokes-hollow end: hash ok; battery 22.2 C, thermal 0, cores 0-7, governor schedutil; thick gpu 1.966 cpu 6.79 draws [1]; thin gpu 0.892 cpu 6.48 draws [1]
+19:40:22 cost r2-canvas-pulse start: -renderer canvas -pulse 0.5 -entries layout,typography,surfaces; hash ok; battery 22.2 C, thermal 0, cores 0-7, governor schedutil
+19:41:49 cost r2-canvas-pulse end: hash ok; battery 22.2 C, thermal 0, cores 0-7, governor schedutil; layout gpu 2.104 cpu 7.97 draws []; typography gpu 1.532 cpu 8.07 draws []; surfaces gpu 2.176 cpu 8.39 draws []
+19:41:57 cost r2-painter-pulse start: -renderer painter -pulse 0.5 -entries layout,typography,surfaces; hash ok; battery 22.3 C, thermal 0, cores 0-7, governor schedutil
+19:43:24 cost r2-painter-pulse end: hash ok; battery 22.3 C, thermal 0, cores 0-7, governor schedutil; layout gpu 1.414 cpu 7.26 draws [2, 4]; typography gpu 1.480 cpu 7.55 draws [12]; surfaces gpu 1.990 cpu 7.91 draws [19]
+19:43:32 cost r2-canvas-docs start: -renderer canvas -pulse 0 -entries A6,G1; hash ok; battery 22.3 C, thermal 0, cores 0-7, governor schedutil
+19:44:34 cost r2-canvas-docs end: hash ok; battery 22.3 C, thermal 0, cores 0-7, governor schedutil; A6 gpu 2.530 cpu 6.82 draws []; G1 gpu 1.030 cpu 6.58 draws []
+19:44:42 cost r2-painter-docs start: -renderer painter -pulse 0 -entries A6,G1; hash ok; battery 22.3 C, thermal 0, cores 0-7, governor schedutil
+19:45:43 cost r2-painter-docs end: hash ok; battery 22.4 C, thermal 0, cores 0-7, governor schedutil; A6 gpu 2.508 cpu 6.82 draws [1]; G1 gpu 1.020 cpu 6.42 draws [1]
+19:45:51 cost r2-canvas-rest start: -renderer canvas -pulse 0 -entries layout,typography,surfaces; hash ok; battery 22.4 C, thermal 0, cores 0-7, governor schedutil
+19:47:17 cost r2-canvas-rest end: hash ok; battery 22.4 C, thermal 0, cores 0-7, governor schedutil; layout gpu 2.118 cpu 6.93 draws []; typography gpu 1.550 cpu 7.05 draws []; surfaces gpu 2.152 cpu 7.19 draws []
+19:47:26 cost r2-painter-rest start: -renderer painter -pulse 0 -entries layout,typography,surfaces; hash ok; battery 22.4 C, thermal 0, cores 0-7, governor schedutil
+19:48:52 cost r2-painter-rest end: hash ok; battery 22.4 C, thermal 0, cores 0-7, governor schedutil; layout gpu 1.448 cpu 7.01 draws [4]; typography gpu 1.510 cpu 7.08 draws [12]; surfaces gpu 2.034 cpu 7.39 draws [19]
+19:49:01 cost r3-painter-rest start: -renderer painter -pulse 0 -entries surfaces,typography,layout; hash ok; battery 22.4 C, thermal 0, cores 0-7, governor schedutil
+19:50:27 cost r3-painter-rest end: hash ok; battery 22.4 C, thermal 0, cores 0-7, governor schedutil; surfaces gpu 2.040 cpu 7.25 draws [19]; typography gpu 1.520 cpu 6.88 draws [12]; layout gpu 1.462 cpu 6.64 draws [4]
+19:50:35 cost r3-canvas-rest start: -renderer canvas -pulse 0 -entries surfaces,typography,layout; hash ok; battery 22.4 C, thermal 0, cores 0-7, governor schedutil
+19:52:03 cost r3-canvas-rest end: hash ok; battery 22.5 C, thermal 0, cores 0-7, governor schedutil; surfaces gpu 2.130 cpu 7.16 draws []; typography gpu 1.570 cpu 6.83 draws []; layout gpu 2.120 cpu 6.65 draws []
+19:52:11 cost r4-canvas-rest start: -renderer canvas -pulse 0 -entries layout,typography,surfaces; hash ok; battery 22.5 C, thermal 0, cores 0-7, governor schedutil
+19:53:37 cost r4-canvas-rest end: hash ok; battery 22.5 C, thermal 0, cores 0-7, governor schedutil; layout gpu 2.120 cpu 6.93 draws []; typography gpu 1.570 cpu 7.03 draws []; surfaces gpu 2.156 cpu 7.24 draws []
+19:53:45 cost r4-painter-rest start: -renderer painter -pulse 0 -entries layout,typography,surfaces; hash ok; battery 22.5 C, thermal 0, cores 0-7, governor schedutil
+19:55:12 cost r4-painter-rest end: hash ok; battery 22.5 C, thermal 0, cores 0-7, governor schedutil; layout gpu 1.450 cpu 6.78 draws [4]; typography gpu 1.498 cpu 6.80 draws [12]; surfaces gpu 2.042 cpu 7.31 draws [19]
+19:55:20 cost r5-painter-rest start: -renderer painter -pulse 0 -entries surfaces,typography,layout; hash ok; battery 22.5 C, thermal 0, cores 0-7, governor schedutil
+19:56:46 cost r5-painter-rest end: hash ok; battery 22.6 C, thermal 0, cores 0-7, governor schedutil; surfaces gpu 2.040 cpu 7.21 draws [19]; typography gpu 1.520 cpu 6.89 draws [12]; layout gpu 1.464 cpu 6.64 draws [4]
+19:56:54 cost r5-canvas-rest start: -renderer canvas -pulse 0 -entries surfaces,typography,layout; hash ok; battery 22.6 C, thermal 0, cores 0-7, governor schedutil
+19:58:21 cost r5-canvas-rest end: hash ok; battery 22.6 C, thermal 0, cores 0-7, governor schedutil; surfaces gpu 2.112 cpu 6.99 draws []; typography gpu 1.572 cpu 6.91 draws []; layout gpu 2.134 cpu 6.80 draws []
+19:58:29 cost r6-none-rest start: -renderer none -pulse 0 -entries layout,typography,surfaces; hash ok; battery 22.6 C, thermal 0, cores 0-7, governor schedutil
+19:59:56 cost r6-none-rest end: hash ok; battery 22.5 C, thermal 0, cores 0-7, governor schedutil; layout gpu 0.698 cpu 6.20 draws []; typography gpu 0.694 cpu 6.05 draws []; surfaces gpu 0.696 cpu 6.04 draws []
+20:00:04 cost r6-canvas-rest start: -renderer canvas -pulse 0 -entries layout,typography,surfaces; hash ok; battery 22.5 C, thermal 0, cores 0-7, governor schedutil
+20:01:30 cost r6-canvas-rest end: hash ok; battery 22.5 C, thermal 0, cores 0-7, governor schedutil; layout gpu 2.118 cpu 6.93 draws []; typography gpu 1.550 cpu 7.09 draws []; surfaces gpu 2.148 cpu 7.12 draws []
+20:01:39 cost r6-painter-rest start: -renderer painter -pulse 0 -entries layout,typography,surfaces; hash ok; battery 22.5 C, thermal 0, cores 0-7, governor schedutil
+20:03:05 cost r6-painter-rest end: hash ok; battery 22.6 C, thermal 0, cores 0-7, governor schedutil; layout gpu 1.456 cpu 6.75 draws [4]; typography gpu 1.506 cpu 6.82 draws [12]; surfaces gpu 2.044 cpu 7.34 draws [19]
+20:03:43 phone restored; step 2a's APK installed again

@@ -109,17 +109,53 @@
 #define DS_DRAWS_STROKES 0
 #endif
 
+// 1 in the ordered path's program for strokes. It draws 24 vertices per instance, a
+// ring round the empty middle of the stroke, where every other program draws the
+// six of a quad. `DrawRouting.VerticesOf` gives a run the number for its program.
+#if DS_ORDERED && DS_ONLY_STROKE
+#define DS_DRAWS_A_RING 1
+#else
+#define DS_DRAWS_A_RING 0
+#endif
+
+// 1 in the ordered path's program for one gradient type. There is one for each of
+// the four types, and `DsGradientT` evaluates that type's part alone.
+//
+// **The name does not start with `DS_ONLY_`**, because `unity/package-gate` takes
+// each name with that prefix for a keyword that the shader must declare.
+#if DS_ORDERED && (DS_ONLY_LINEAR || DS_ONLY_RADIAL || DS_ONLY_ANGULAR || DS_ONLY_DIAMOND)
+#define DS_ONE_GRADIENT 1
+#else
+#define DS_ONE_GRADIENT 0
+#endif
+
+// 1 in the general program of the ordered path: the overlay class with no
+// `DS_ONLY_*` keyword, which draws every kind of paint.
+//
+// **It alone tests for an edge width of zero or less**, in `DsScaledDistance`.
+// `DrawRouting.CutRuns` gives every node of a frame whose edge width is below
+// `DrawRouting.LeastEdgeWidth` to this program, so no program for one kind draws
+// such a frame.
+#if DS_ORDERED && defined(DASHSCENE_CLASS_UNLIT_OVERLAY) && !(DS_ONLY_SOLID || DS_ONLY_SQUARE || DS_ONE_GRADIENT || DS_ONLY_STROKE)
+#define DS_GENERAL 1
+#else
+#define DS_GENERAL 0
+#endif
+
 // The clip code of the program: the code for one clip box, or the loop, or
 // neither.
 //
-// **A program that draws every kind of paint takes the loop for one clip box
-// too.** With `DS_HAS_STROKES` its vertex stage reads four storage buffers, and
-// four is the most that Vulkan guarantees, so it cannot read the clip boxes as
-// well. `BrgPainter` never draws with that program and `DS_ONE_CLIP_BOX`, but a
-// player ships it, because R-E6 keeps every variant.
+// **The general program takes the loop for one clip box too.** With
+// `DS_HAS_STROKES` its vertex stage reads four storage buffers, and four is the
+// most that Vulkan guarantees, so it cannot read the clip boxes as well.
+// `BrgPainter` never draws with that program and `DS_ONE_CLIP_BOX`, but a player
+// ships it, because R-E6 keeps every variant.
+//
+// No program with `DS_CLIP_BOX` draws a frame whose edge width is zero or less:
+// `DrawRouting.CutRuns` gives every run of such a frame the loop or no clip code.
 //
 // `DS_ONE_CLIP_BOX` has no effect on the BatchRendererGroup path.
-#if DS_ORDERED && DS_ONE_CLIP_BOX && (defined(DASHSCENE_CLASS_TEXT) || DS_ONLY_SOLID || DS_ONLY_GRADIENT || DS_ONLY_STROKE)
+#if DS_ORDERED && DS_ONE_CLIP_BOX && !DS_GENERAL
 #define DS_CLIP_BOX 1
 #else
 #define DS_CLIP_BOX 0
@@ -190,11 +226,12 @@ StructuredBuffer<float4> _DsExtents;
 // clamp at both ends is what makes the two ends the clamped colours, which is
 // the ramp's own `TileMode::Clamp` rule.
 //
-// **Declared by every class, including text.** It costs the text class one `t`
-// register for a texture no glyph fragment samples — a run's fill is a solid
-// colour in `_DsGlyphs` and never a gradient — and it is declared there anyway
-// because `BindHeapTo` is the one path every material goes through, and a
-// material whose shader declares a sampler nothing bound reads an unbound one.
+// **Declared by every class, including text.** On the BatchRendererGroup path it
+// costs the text class one `t` register for a texture no glyph fragment samples
+// — a run's fill is a solid colour in `_DsGlyphs` and never a gradient — and it
+// is declared there anyway because `BindHeapTo` is the one path every material
+// goes through, and a material whose shader declares a sampler nothing bound
+// reads an unbound one.
 //
 // **At full precision, which plain `TEXTURE2D` is not on GLES.** There it
 // declares a `mediump` sampler, and the compiled GLES text then held a document
@@ -234,9 +271,10 @@ SAMPLER(sampler_DsAtlas);
 #endif
 
 // **Under `DASHSCENE_PROCEDURAL` no mesh is bound.** The ordered pass draws
-// with `DrawProcedural`, six vertices per instance, so the corner comes from the
-// vertex id and the instance from the instance id, and `DsProceduralCorner`
-// below rebuilds the unit quad `BrgPainter.UnitQuad` would have supplied.
+// with `DrawProcedural`, so the corner comes from the vertex id and the instance
+// from the instance id. An instance has six vertices, and `DsProceduralCorner`
+// below rebuilds the unit quad `BrgPainter.UnitQuad` would have supplied. In the
+// program for strokes it has 24, and `DsRingCorner` gives each its place in a ring.
 // `UNITY_VERTEX_INPUT_INSTANCE_ID` is left out on that variant: it declares its
 // own `SV_InstanceID` input when `DOTS_INSTANCING_ON` is also set, and two
 // inputs with one semantic do not compile.
@@ -261,7 +299,8 @@ struct DsVaryings
     // `DsClipCoverage` reads each clip box and clamps its radii for every pixel.
     //
     // **Lengths are in units of the edge width**, or in document units where
-    // that width is zero or less; `DsScaledDistance` answers that case.
+    // that width is zero or less. The general program alone shades a node then,
+    // and its `DsScaledDistance` answers that case.
     //
     // Interpolated, because it is linear in the position. A node: the point
     // from the box's centre, then the point in the gradient's handle frame. A
@@ -494,11 +533,38 @@ void DsLoad(uint instanceId)
 // The unit-quad corner for vertex `vertexId` of six. The two triangles are
 // `BrgPainter.UnitQuad`'s index list `0, 1, 2, 0, 2, 3` over its vertices
 // (0, 0), (1, 0), (1, 1), (0, 1), so the winding and the [0, 1] range match the
-// mesh the BatchRendererGroup variant draws.
+// mesh the BatchRendererGroup variant draws. `DsRingCorner` calls this for each of
+// its trapezoids.
 float2 DsProceduralCorner(uint vertexId)
 {
     uint q = vertexId < 3u ? vertexId : (vertexId == 3u ? 0u : vertexId - 2u);
     return float2((q == 1u || q == 2u) ? 1.0 : 0.0, q >= 2u ? 1.0 : 0.0);
+}
+#endif
+
+#if DS_DRAWS_A_RING
+// The corner for vertex `vertexId` of the 24 of a stroke's ring. `xy` says which
+// corner of a rectangle it is, as `DsProceduralCorner` does, and `z` is 1 for the
+// hole and 0 for the outer rectangle.
+//
+// The ring is four trapezoids of six vertices. Trapezoid `k` has the corners `k`
+// and `k + 1` of the outer rectangle, then the corners `k + 1` and `k` of the hole:
+//
+//     outer 0 ------------------- outer 1
+//           | \               / |
+//           |  hole 0 --- hole 1|
+//           |   |            |  |
+//           |  hole 3 --- hole 2|
+//           | /               \ |
+//     outer 3 ------------------- outer 2
+//
+// So two trapezoids that meet have the same two corners on the edge between them,
+// and the eight triangles have the winding of the quad's two.
+float3 DsRingCorner(uint vertexId)
+{
+    float2 at = DsProceduralCorner(vertexId % 6u);
+    uint q = (vertexId / 6u + (at.x > 0.5 ? 1u : 0u)) % 4u;
+    return float3((q == 1u || q == 2u) ? 1.0 : 0.0, q >= 2u ? 1.0 : 0.0, at.y);
 }
 #endif
 
@@ -577,25 +643,33 @@ float DsClipCoverage(uint offset, uint count, float2 p)
 // **A `DS_ONLY_*` keyword makes it a constant** (story #1504). `DsVertex` and
 // `DsShadeOrdered` both take the kind from here, so the compiler removes the
 // arms of the other kinds from both stages, and the program holds one kind's
-// code. `UnlitOverlay.shader` declares the three keywords as one group. With none
-// of them this is the instance's own kind, and the program draws every kind.
+// code. `UnlitOverlay.shader` declares the keywords as one group. With none of
+// them the overlay's kind is the instance's own, and that program draws every
+// kind.
+//
+// **Two of them are for solids.** `DS_ONLY_SQUARE` also makes the corner radii
+// zero, in `DsShadeOrdered`. **Four are for gradients**, one per type, and
+// `DsGradientT` does not read the type under them.
 //
 // **The tag is not read under such a keyword**, so an instance of another kind
-// draws with the wrong table. Whoever enables one draws only that kind with it.
+// draws with the wrong table. Whoever enables one draws only that kind with it,
+// with `DS_ONLY_SQUARE` only solids whose radii are all 0, and with the keyword
+// of a gradient type only gradients of that type.
 //
-// **With `DS_ONE_CLIP_BOX` the text class has one kind too.** Its vertex stage
-// reads four storage buffers when it can draw every kind, which is all that
-// Vulkan guarantees, and the clip boxes would be a fifth. Only the ordered path
-// sets that keyword, and it draws glyph runs alone with a text material.
+// **The text class has one kind too, in each of its clip states.** The ordered
+// path draws glyph runs alone with a text material: `DrawRouting.OrderedKeyOf`
+// names one for a glyph and for no other kind. A program that holds every kind
+// can draw a pixel on a glyph's edge 1 level of 255 differently, as measured on
+// Metal.
 uint DsKind(uint tag)
 {
-#if DS_ORDERED && DS_ONLY_SOLID
+#if DS_ORDERED && (DS_ONLY_SOLID || DS_ONLY_SQUARE)
     return DS_KIND_FILL_SOLID;
-#elif DS_ORDERED && DS_ONLY_GRADIENT
+#elif DS_ONE_GRADIENT
     return DS_KIND_FILL_GRADIENT;
 #elif DS_ORDERED && DS_ONLY_STROKE
     return DS_KIND_STROKE;
-#elif DS_ORDERED && DS_ONE_CLIP_BOX && defined(DASHSCENE_CLASS_TEXT)
+#elif DS_ORDERED && defined(DASHSCENE_CLASS_TEXT)
     return DS_KIND_TEXT;
 #else
     return tag;
@@ -789,13 +863,26 @@ float2 DsAngularTolerance(DsHandles handles)
 
 // Where a pixel is on a gradient's ramp, on the ordered path: `at` is
 // `gradient_local`'s result, interpolated, and `tolerance` is
-// `DsAngularTolerance`'s, which only the angular part takes. Linear is the
-// fall-through, as in `DsGradientColour`.
+// `DsAngularTolerance`'s, which only the angular part takes.
 //
+// **In the program of one gradient type the preprocessor chooses the part**, and
+// `shape` is not read. `DrawRouting.ProgramFor` gives that program only gradients
+// of its type.
+//
+// In the general program linear is the fall-through, as in `DsGradientColour`.
 // `[branch]` keeps the arctangent out of the other three. Without it the
 // compiled code evaluates several arms for every pixel, and selects.
 float DsGradientT(uint shape, float2 at, float2 tolerance)
 {
+#if DS_ONLY_LINEAR
+    return gradient_linear_from_local(at);
+#elif DS_ONLY_RADIAL
+    return gradient_radial_from_local(at);
+#elif DS_ONLY_ANGULAR
+    return gradient_angular_snapped_from_local(at, tolerance);
+#elif DS_ONLY_DIAMOND
+    return gradient_diamond_from_local(at);
+#else
     float t;
     [branch]
     if (shape == DS_GRADIENT_ANGULAR)
@@ -815,6 +902,7 @@ float DsGradientT(uint shape, float2 at, float2 tolerance)
         t = gradient_linear_from_local(at);
     }
     return t;
+#endif
 }
 
 #ifdef DASHSCENE_CLASS_TEXT
@@ -948,6 +1036,26 @@ DsVaryings DsVertex(DsAttributes input)
             (grow & DS_GROW_BOTTOM) != 0u ? edges.w + margin : edges.w);
     }
 
+#if DS_ORDERED
+    // The instance's two table rows, and the two results that both the ring below
+    // and the shading take. A glyph's corner words are no radii, and its arm reads
+    // neither result.
+    uint4 paint = _DsPaint;
+    uint kind = DsKind(paint.x);
+    float4 corners = _DsCorners;
+    DsRows rows = DsFixedRows(kind, paint.y);
+    float2 halfSize = quad.zw * 0.5;
+    float4 clamped = clamp_radii(halfSize, corners);
+    float2 band = float2(0.0, 0.0);
+#if DS_DRAWS_STROKES
+    if (kind == DS_KIND_STROKE)
+    {
+        // The stroke's second row is `(width, align, 0, 0)`.
+        band = stroke_band(rows.row1.x, rows.row1.y);
+    }
+#endif
+#endif
+
     // **Selected, not interpolated.** The mesh is the unit quad, so a corner
     // is 0 or 1 on each axis, and `lo + corner * (hi - lo)` at 1 is `hi` only up
     // to rounding. Two pieces of one rect meet where one's `hi` is the other's
@@ -956,13 +1064,46 @@ DsVaryings DsVertex(DsAttributes input)
     //
     // The corner comes from the mesh on the BatchRendererGroup path and from
     // `DsProceduralCorner` on the `DASHSCENE_PROCEDURAL` path; both are exactly
-    // 0 or 1 on each axis, so the selection below is the same on both.
+    // 0 or 1 on each axis, so the selection below is the same on both. The program
+    // for strokes chooses among eight corners, by `DsRingCorner`.
+#if DS_DRAWS_A_RING
+    // A stroke is a ring between `[lo, hi]` and a hole in which it covers nothing.
+    // `stroke_hole_inset` says how deep inside the box that hole begins.
+    //
+    // **The depth is sufficient and not the least**, so some strokes with an empty
+    // middle get no hole. One is a pill, whose radius is half its short side.
+    //
+    // Each edge of the hole stops at the centre of the box, so a box too small for
+    // a hole has an empty one, and the four trapezoids then cover the whole quad.
+    // The hole is then clamped to `[lo, hi]`, so an occlusion piece draws its own
+    // part of the ring.
+    //
+    // **The GPU gives a pixel on an edge between two triangles to one of them only
+    // where both have the same two end points.** Inside one instance they do: a
+    // corner has one expression, whichever trapezoid it is in, and no vertex lies in
+    // the middle of another edge. This needs a GPU that computes equal positions for
+    // equal expressions. Between two pieces it does not hold: a hole corner clamped
+    // to a cut edge lies on an edge of the next piece, which may have no vertex
+    // there. A piece has no rotation of its own, so the two are exact while the cut
+    // edge is horizontal or vertical on the render target. Where it is neither, a
+    // pixel on it can be missed or drawn twice: under a rotated `DocumentToWorld`, a
+    // camera that is rolled, or a perspective view of a tilted sheet.
+    float depth = stroke_hole_inset(band.x, clamped, _DsGlobals.x);
+    float2 centre = quad.xy + halfSize;
+    float2 holeLo = clamp(min(quad.xy + depth.xx, centre), lo, hi);
+    float2 holeHi = clamp(max(quad.xy + quad.zw - depth.xx, centre), lo, hi);
+    float3 corner = DsRingCorner(input.vertexID);
+    float2 low = corner.z > 0.5 ? holeLo : lo;
+    float2 high = corner.z > 0.5 ? holeHi : hi;
+    float2 local = float2(corner.x > 0.5 ? high.x : low.x, corner.y > 0.5 ? high.y : low.y);
+#else
 #ifdef DASHSCENE_PROCEDURAL
     float2 corner = DsProceduralCorner(input.vertexID);
 #else
     float2 corner = input.positionOS.xy;
 #endif
     float2 local = float2(corner.x > 0.5 ? hi.x : lo.x, corner.y > 0.5 ? hi.y : lo.y);
+#endif
 
     // Rotation about the document-space pivot. `local` keeps the UNROTATED
     // point, so every SDF below evaluates in the node's own frame; only the
@@ -982,13 +1123,9 @@ DsVaryings DsVertex(DsAttributes input)
     // **The divisor is never zero or negative.** `BrgPainter.EdgeWidth` is a
     // public float, and a division by zero gives an infinity or a NaN that the
     // interpolation spreads over the quad. Lengths stay in document units then,
-    // and `DsScaledDistance` gives the hard edge.
+    // and the general program, which draws such a frame, gives the hard edge in
+    // `DsScaledDistance`.
     float width = _DsGlobals.x > 0.0 ? _DsGlobals.x : 1.0;
-    uint4 paint = _DsPaint;
-    uint kind = DsKind(paint.x);
-    float4 corners = _DsCorners;
-    DsRows rows = DsFixedRows(kind, paint.y);
-
     float4 position = float4(0.0, 0.0, 0.0, 0.0);
     float4 box = float4(0.0, 0.0, 0.0, 0.0);
     float4 radii;
@@ -1017,15 +1154,13 @@ DsVaryings DsVertex(DsAttributes input)
     else
 #endif
     {
-        float2 halfSize = quad.zw * 0.5;
         position.xy = (local - (quad.xy + halfSize)) / width;
         box.xy = halfSize / width;
-        radii = clamp_radii(halfSize, corners) / width;
+        radii = clamped / width;
 #if DS_DRAWS_STROKES
         if (kind == DS_KIND_STROKE)
         {
-            // The stroke's second row is `(width, align, 0, 0)`.
-            box.zw = stroke_band(rows.row1.x, rows.row1.y) / width;
+            box.zw = band / width;
         }
 #endif
         if (kind == DS_KIND_FILL_GRADIENT)
@@ -1075,9 +1210,18 @@ DsVaryings DsVertex(DsAttributes input)
 // inside. `0.5 - c` is the distance at which the ramp is exactly `c`, for a `c`
 // of 0 or 1, so the two functions then give the hard edge that `coverage` and
 // `stroke_coverage` give.
+//
+// **The general program alone tests the width.** `DrawRouting.CutRuns` gives it
+// the nodes of every frame whose edge width is below `DrawRouting.LeastEdgeWidth`,
+// so in another program the test would have one answer for every pixel. The clip
+// loop has no need of this function: it calls `coverage` with the width itself.
 float DsScaledDistance(float d)
 {
+#if DS_GENERAL
     return _DsGlobals.x > 0.0 ? d : 0.5 - coverage(d, 0.0);
+#else
+    return d;
+#endif
 }
 
 // The shaded colour on the ordered path. It evaluates what changes from pixel
@@ -1100,7 +1244,14 @@ float4 DsShadeOrdered(DsVaryings input)
     else
 #endif
     {
+        // A constant in place of `input.radii`, so the compiler removes the choice
+        // of a corner. `DrawRouting.ProgramFor` gives this program a solid only
+        // where its four radii are 0.
+#if DS_ONLY_SQUARE
+        float d = rounded_box_sdf_clamped(input.position.xy, input.box.xy, float4(0.0, 0.0, 0.0, 0.0));
+#else
         float d = rounded_box_sdf_clamped(input.position.xy, input.box.xy, input.radii);
+#endif
 #if DS_DRAWS_STROKES
         if (kind == DS_KIND_STROKE)
         {

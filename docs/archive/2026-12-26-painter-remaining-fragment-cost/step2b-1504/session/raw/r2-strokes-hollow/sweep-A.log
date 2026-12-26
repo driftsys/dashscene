@@ -1,0 +1,421 @@
+         1798310355.422 14886 14886 I GameService: (REDACTED) onGameStarted; requesting createGameSession: %s
+         1798310355.426  1840  6976 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.driftsys.dashscene.showcase/com.unity3d.player.UnityPlayerActivity (has extras)} with LAUNCH_SINGLE_TASK from uid 2000 (BAL_ALLOW_PERMISSION) result code=0
+         1798310355.439 13585 13585 I hscene.showcase: Using CollectorTypeCC GC.
+         1798310355.443 13585 13585 E hscene.showcase: Not starting debugger since process cannot load the jdwp agent.
+         1798310355.456 13585 13585 D CompatibilityChangeReporter: Compat change id reported: 171979766; UID 10273; state: ENABLED
+         1798310355.456 13585 13585 D CompatibilityChangeReporter: Compat change id reported: 242716250; UID 10273; state: ENABLED
+         1798310355.465 13585 13585 D nativeloader: Configuring clns-4 for other apk /data/app/~~5UYnNJuoGpOXV4QUZ06opQ==/com.driftsys.dashscene.showcase-8LfrMz_VfRqYi3WKTWIEYw==/base.apk. target_sdk_version=36, uses_libraries=, library_path=/data/app/~~5UYnNJuoGpOXV4QUZ06opQ==/com.driftsys.dashscene.showcase-8LfrMz_VfRqYi3WKTWIEYw==/lib/arm64:/data/app/~~5UYnNJuoGpOXV4QUZ06opQ==/com.driftsys.dashscene.showcase-8LfrMz_VfRqYi3WKTWIEYw==/base.apk!/lib/arm64-v8a, permitted_path=/data:/mnt/expand:/data/user/0/com.driftsys.dashscene.showcase
+         1798310355.468 20350 20350 I GameSessionOverlayHost: (REDACTED) Delaying orientation stability; initial config orientation %d does not match preferred orientation %s
+         1798310355.472 13585 13585 V GraphicsEnvironment: Currently set values for:
+         1798310355.472 13585 13585 V GraphicsEnvironment:   angle_gl_driver_selection_pkgs=[]
+         1798310355.472 13585 13585 V GraphicsEnvironment:   angle_gl_driver_selection_values=[]
+         1798310355.472 13585 13585 V GraphicsEnvironment: ANGLE GameManagerService for com.driftsys.dashscene.showcase: false
+         1798310355.472 13585 13585 V GraphicsEnvironment: com.driftsys.dashscene.showcase is not listed in per-application setting
+         1798310355.472 13585 13585 V GraphicsEnvironment: Updatable production driver is not supported on the device.
+         1798310355.498 13585 13585 I IL2CPP  : JNI_OnLoad
+         1798310355.498 13585 13585 V Unity   : Context Type: ActivityOrService
+         1798310355.507 13585 13585 D CompatibilityChangeReporter: Compat change id reported: 237531167; UID 10273; state: DISABLED
+         1798310355.530 13585 13604 I Unity   : MemoryManager: Using 'Dynamic Heap' Allocator.
+         1798310355.531 13585 13585 W AdrenoUtils: <ReadGpuID_from_sysfs:197>: Failed to open /sys/class/kgsl/kgsl-3d0/gpu_model
+         1798310355.531 13585 13585 W AdrenoUtils: <ReadGpuID:221>: Failed to read chip ID from gpu_model. Fallback to use the GSL path
+         1798310355.557 13585 13604 I Unity   : SystemInfo CPU = ARM64 FP ASIMD AES, Cores = 8, Memory = 7461mb
+         1798310355.557 13585 13604 I Unity   : SystemInfo ARM big.LITTLE configuration: 2 big (mask: 0xc0), 6 little (mask: 0x3f)
+         1798310355.557 13585 13604 I Unity   : ApplicationInfo 'com.driftsys.dashscene.showcase', Version '1.0', Min API Level '33', Target API Level '36'
+         1798310355.557 13585 13604 I Unity   : Built from '6000.3/staging' branch, Version '6000.3.23f1 (09d2ecc7fb28)', Build type 'Release', Scripting Backend 'il2cpp', CPU 'arm64-v8a', Stripping 'Enabled'
+         1798310355.557 13585 13604 I Unity   : Device Model 'Google Pixel 5', OS 'Android OS 14 (API 34)'
+         1798310355.655 13585 13604 I Unity   : Company Name: driftsys
+         1798310355.655 13585 13604 I Unity   : Product Name: DashsceneShowcase
+         1798310355.659 13585 13604 D vulkan  : searching for layers in '/data/app/~~5UYnNJuoGpOXV4QUZ06opQ==/com.driftsys.dashscene.showcase-8LfrMz_VfRqYi3WKTWIEYw==/lib/arm64'
+         1798310355.659 13585 13604 D vulkan  : searching for layers in '/data/app/~~5UYnNJuoGpOXV4QUZ06opQ==/com.driftsys.dashscene.showcase-8LfrMz_VfRqYi3WKTWIEYw==/base.apk!/lib/arm64-v8a'
+         1798310355.662 13585 13604 I AdrenoVK-0: ===== BEGIN DUMP OF OVERRIDDEN SETTINGS =====
+         1798310355.662 13585 13604 I AdrenoVK-0: ===== END DUMP OF OVERRIDDEN SETTINGS =====
+         1798310355.662 13585 13604 I AdrenoVK-0: QUALCOMM build          : 4783c89, I46ff5fc46f
+         1798310355.662 13585 13604 I AdrenoVK-0: Build Date              : 11/30/20
+         1798310355.662 13585 13604 I AdrenoVK-0: Shader Compiler Version : EV031.31.04.01
+         1798310355.662 13585 13604 I AdrenoVK-0: Local Branch            : QPR2
+         1798310355.662 13585 13604 I AdrenoVK-0: Remote Branch           : 
+         1798310355.662 13585 13604 I AdrenoVK-0: Remote Branch           : 
+         1798310355.662 13585 13604 I AdrenoVK-0: Reconstruct Branch      : 
+         1798310355.662 13585 13604 I AdrenoVK-0: Build Config            : S P 10.0.4 AArch64
+         1798310355.662 13585 13604 I AdrenoVK-0: Driver Path             : /vendor/lib64/hw/vulkan.adreno.so
+         1798310355.666 13585 13604 I AdrenoVK-0: QUALCOMM build          : 4783c89, I46ff5fc46f
+         1798310355.666 13585 13604 I AdrenoVK-0: Build Date              : 11/30/20
+         1798310355.666 13585 13604 I AdrenoVK-0: Shader Compiler Version : EV031.31.04.01
+         1798310355.666 13585 13604 I AdrenoVK-0: Local Branch            : QPR2
+         1798310355.666 13585 13604 I AdrenoVK-0: Remote Branch           : 
+         1798310355.666 13585 13604 I AdrenoVK-0: Remote Branch           : 
+         1798310355.666 13585 13604 I AdrenoVK-0: Reconstruct Branch      : 
+         1798310355.666 13585 13604 I AdrenoVK-0: Build Config            : S P 10.0.4 AArch64
+         1798310355.666 13585 13604 I AdrenoVK-0: Driver Path             : /vendor/lib64/hw/vulkan.adreno.so
+         1798310355.670 13585 13604 I SwappyWrapper: SwappyWrapperInit() succeeded. Build: Sat Dec 26 18:45:10 2026
+         1798310355.683 13585 13604 E qdgralloc: GetGpuPixelFormat: No map for format: 0x38
+         1798310355.683 13585 13604 E AdrenoUtils: <validate_memory_layout_input_parmas:1923>: Unknown Format 0
+         1798310355.683 13585 13604 E AdrenoUtils: <adreno_init_memory_layout:4634>: Memory Layout input parameter validation failed!
+         1798310355.683 13585 13604 E qdgralloc: GetGpuResourceSizeAndDimensions Graphics metadata init failed
+         1798310355.683 13585 13604 E Gralloc4: isSupported(1, 1, 56, 1, ...) failed with 1
+         1798310355.683 13585 13604 E GraphicBufferAllocator: Failed to allocate (4 x 4) layerCount 1 format 56 usage b00: 1
+         1798310355.683 13585 13604 E AHardwareBuffer: GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -1), handle=0x0
+         1798310355.683 13585 13604 E qdgralloc: GetGpuPixelFormat: No map for format: 0x3b
+         1798310355.683 13585 13604 E AdrenoUtils: <validate_memory_layout_input_parmas:1923>: Unknown Format 0
+         1798310355.683 13585 13604 E AdrenoUtils: <adreno_init_memory_layout:4634>: Memory Layout input parameter validation failed!
+         1798310355.683 13585 13604 E qdgralloc: GetGpuResourceSizeAndDimensions Graphics metadata init failed
+         1798310355.683 13585 13604 E Gralloc4: isSupported(1, 1, 59, 1, ...) failed with 1
+         1798310355.684 13585 13604 E GraphicBufferAllocator: Failed to allocate (4 x 4) layerCount 1 format 59 usage b00: 1
+         1798310355.684 13585 13604 E AHardwareBuffer: GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -1), handle=0x0
+         1798310355.684 13585 13604 E qdgralloc: GetGpuPixelFormat: No map for format: 0x38
+         1798310355.684 13585 13604 E AdrenoUtils: <validate_memory_layout_input_parmas:1923>: Unknown Format 0
+         1798310355.684 13585 13604 E AdrenoUtils: <adreno_init_memory_layout:4634>: Memory Layout input parameter validation failed!
+         1798310355.684 13585 13604 E qdgralloc: GetGpuResourceSizeAndDimensions Graphics metadata init failed
+         1798310355.684 13585 13604 E Gralloc4: isSupported(1, 1, 56, 1, ...) failed with 1
+         1798310355.684 13585 13604 E GraphicBufferAllocator: Failed to allocate (4 x 4) layerCount 1 format 56 usage b00: 1
+         1798310355.684 13585 13604 E AHardwareBuffer: GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -1), handle=0x0
+         1798310355.684 13585 13604 E qdgralloc: GetGpuPixelFormat: No map for format: 0x3b
+         1798310355.684 13585 13604 E AdrenoUtils: <validate_memory_layout_input_parmas:1923>: Unknown Format 0
+         1798310355.684 13585 13604 E AdrenoUtils: <adreno_init_memory_layout:4634>: Memory Layout input parameter validation failed!
+         1798310355.684 13585 13604 E qdgralloc: GetGpuResourceSizeAndDimensions Graphics metadata init failed
+         1798310355.684 13585 13604 E Gralloc4: isSupported(1, 1, 59, 1, ...) failed with 1
+         1798310355.684 13585 13604 E GraphicBufferAllocator: Failed to allocate (4 x 4) layerCount 1 format 59 usage b00: 1
+         1798310355.684 13585 13604 E AHardwareBuffer: GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -1), handle=0x0
+         1798310355.690 13585 13639 D AChoreographer: Attaching thread to JVM for AChoreographer
+         1798310355.697 13585 13640 I SwappyDisplayManager: Starting looper thread
+         1798310355.704 13585 13604 V MediaRouter: Selecting route: RouteInfo{ name=Phone, description=null, status=null, category=RouteCategory{ name=System types=ROUTE_TYPE_LIVE_AUDIO ROUTE_TYPE_LIVE_VIDEO  groupable=false }, supportedTypes=ROUTE_TYPE_LIVE_AUDIO ROUTE_TYPE_LIVE_VIDEO , presentationDisplay=null }
+         1798310355.704 13585 13604 I MediaRouter: Skip setBluetoothA2dpOn(): types=8388615, isPlaybackActive()=false, BT route=null
+         1798310355.867 13585 13640 I SwappyDisplayManager: Terminating looper thread
+         1798310355.868 13585 13604 E qdgralloc: GetGpuPixelFormat: No map for format: 0x38
+         1798310355.868 13585 13604 E AdrenoUtils: <validate_memory_layout_input_parmas:1923>: Unknown Format 0
+         1798310355.868 13585 13604 E AdrenoUtils: <adreno_init_memory_layout:4634>: Memory Layout input parameter validation failed!
+         1798310355.868 13585 13604 E qdgralloc: GetGpuResourceSizeAndDimensions Graphics metadata init failed
+         1798310355.868 13585 13604 E Gralloc4: isSupported(1, 1, 56, 1, ...) failed with 1
+         1798310355.868 13585 13604 E GraphicBufferAllocator: Failed to allocate (4 x 4) layerCount 1 format 56 usage b00: 1
+         1798310355.868 13585 13604 E AHardwareBuffer: GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -1), handle=0x0
+         1798310355.868 13585 13604 E qdgralloc: GetGpuPixelFormat: No map for format: 0x3b
+         1798310355.868 13585 13604 E AdrenoUtils: <validate_memory_layout_input_parmas:1923>: Unknown Format 0
+         1798310355.868 13585 13604 E AdrenoUtils: <adreno_init_memory_layout:4634>: Memory Layout input parameter validation failed!
+         1798310355.868 13585 13604 E qdgralloc: GetGpuResourceSizeAndDimensions Graphics metadata init failed
+         1798310355.868 13585 13604 E Gralloc4: isSupported(1, 1, 59, 1, ...) failed with 1
+         1798310355.868 13585 13604 E GraphicBufferAllocator: Failed to allocate (4 x 4) layerCount 1 format 59 usage b00: 1
+         1798310355.868 13585 13604 E AHardwareBuffer: GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -1), handle=0x0
+         1798310355.868 13585 13604 E qdgralloc: GetGpuPixelFormat: No map for format: 0x38
+         1798310355.868 13585 13604 E AdrenoUtils: <validate_memory_layout_input_parmas:1923>: Unknown Format 0
+         1798310355.868 13585 13604 E AdrenoUtils: <adreno_init_memory_layout:4634>: Memory Layout input parameter validation failed!
+         1798310355.868 13585 13604 E qdgralloc: GetGpuResourceSizeAndDimensions Graphics metadata init failed
+         1798310355.868 13585 13604 E Gralloc4: isSupported(1, 1, 56, 1, ...) failed with 1
+         1798310355.868 13585 13604 E GraphicBufferAllocator: Failed to allocate (4 x 4) layerCount 1 format 56 usage b00: 1
+         1798310355.868 13585 13604 E AHardwareBuffer: GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -1), handle=0x0
+         1798310355.868 13585 13604 E qdgralloc: GetGpuPixelFormat: No map for format: 0x3b
+         1798310355.868 13585 13604 E AdrenoUtils: <validate_memory_layout_input_parmas:1923>: Unknown Format 0
+         1798310355.868 13585 13604 E AdrenoUtils: <adreno_init_memory_layout:4634>: Memory Layout input parameter validation failed!
+         1798310355.868 13585 13604 E qdgralloc: GetGpuResourceSizeAndDimensions Graphics metadata init failed
+         1798310355.868 13585 13604 E Gralloc4: isSupported(1, 1, 59, 1, ...) failed with 1
+         1798310355.868 13585 13604 E GraphicBufferAllocator: Failed to allocate (4 x 4) layerCount 1 format 59 usage b00: 1
+         1798310355.868 13585 13604 E AHardwareBuffer: GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -1), handle=0x0
+         1798310355.876 13585 13645 I SwappyDisplayManager: Starting looper thread
+         1798310357.975 13585 13604 W Unity   : [showcase] thread cost counters this player cannot record: Render Thread, Canvas.SendWillRenderCanvases, Canvas.BuildBatch, GC Allocated In Frame
+         1798310357.975 13585 13604 W Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1798310357.975 13585 13604 W Unity   : Driftsys.Dashscene.Samples.DashsceneShowcase:Awake()
+         1798310357.975 13585 13604 W Unity   : 
+         1798310358.006 13585 13604 I Unity   : [showcase] entries: 12 (3 scene(s), 9 document(s))
+         1798310358.006 13585 13604 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1798310358.006 13585 13604 I Unity   : Driftsys.Dashscene.Samples.DashsceneShowcase:Awake()
+         1798310358.006 13585 13604 I Unity   : 
+         1798310358.006 13585 13604 I IL2CPP  : Locale en-US
+         1798310358.007 13585 13604 I Unity   : [showcase] drawable: 2340x1080 px, document framing 400
+         1798310358.007 13585 13604 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1798310358.007 13585 13604 I Unity   : Driftsys.Dashscene.Samples.DashsceneShowcase:Awake()
+         1798310358.007 13585 13604 I Unity   : 
+         1798310358.008 13585 13604 I Unity   : [showcase] graphics: Vulkan, Adreno (TM) 620, Vulkan 1.1.0 [512.490.0 (0x801ea000)]
+         1798310358.008 13585 13604 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1798310358.008 13585 13604 I Unity   : Driftsys.Dashscene.Samples.DashsceneShowcase:Awake()
+         1798310358.008 13585 13604 I Unity   : 
+         1798310358.038 13585 13604 W Unity   : [showcase] thread cost counters this player cannot record: Render Thread, Canvas.SendWillRenderCanvases, Canvas.BuildBatch, GC Allocated In Frame
+         1798310358.038 13585 13604 W Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1798310358.038 13585 13604 W Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Awake()
+         1798310358.038 13585 13604 W Unity   : UnityEngine.GameObject:Internal_AddComponentWithType(Type)
+         1798310358.038 13585 13604 W Unity   : UnityEngine.GameObject:AddComponent()
+         1798310358.038 13585 13604 W Unity   : 
+         1798310358.039 13585 13604 I Unity   : [showcase] pulse: off
+         1798310358.039 13585 13604 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1798310358.039 13585 13604 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Awake()
+         1798310358.039 13585 13604 I Unity   : UnityEngine.GameObject:Internal_AddComponentWithType(Type)
+         1798310358.039 13585 13604 I Unity   : UnityEngine.GameObject:AddComponent()
+         1798310358.039 13585 13604 I Unity   : 
+         1798310358.040 13585 13604 I Unity   : [showcase] entries: 2 (3 scene(s), 9 document(s))
+         1798310358.040 13585 13604 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1798310358.040 13585 13604 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Awake()
+         1798310358.040 13585 13604 I Unity   : UnityEngine.GameObject:Internal_AddComponentWithType(Type)
+         1798310358.040 13585 13604 I Unity   : UnityEngine.GameObject:AddComponent()
+         1798310358.040 13585 13604 I Unity   : 
+         1798310358.040 13585 13604 I Unity   : [showcase] renderer: painter
+         1798310358.040 13585 13604 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1798310358.040 13585 13604 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Awake()
+         1798310358.040 13585 13604 I Unity   : UnityEngine.GameObject:Internal_AddComponentWithType(Type)
+         1798310358.040 13585 13604 I Unity   : UnityEngine.GameObject:AddComponent()
+         1798310358.040 13585 13604 I Unity   : 
+         1798310358.040 13585 13604 I Unity   : [showcase] graphics: Vulkan, Adreno (TM) 620
+         1798310358.040 13585 13604 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1798310358.040 13585 13604 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Awake()
+         1798310358.040 13585 13604 I Unity   : UnityEngine.GameObject:Internal_AddComponentWithType(Type)
+         1798310358.040 13585 13604 I Unity   : UnityEngine.GameObject:AddComponent()
+         1798310358.040 13585 13604 I Unity   : 
+         1798310358.040 13585 13604 I Unity   : [session] entry diag thick: renderer painter, draw every frame no
+         1798310358.040 13585 13604 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1798310358.040 13585 13604 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Show(Int32)
+         1798310358.040 13585 13604 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Awake()
+         1798310358.040 13585 13604 I Unity   : UnityEngine.GameObject:Internal_AddComponentWithType(Type)
+         1798310358.040 13585 13604 I Unity   : UnityEngine.GameObject:AddComponent()
+         1798310358.040 13585 13604 I Unity   : 
+         1798310358.072 13585 13604 I Unity   : [showcase] drew diag thick: 16 instance(s), rung RawBuffer
+         1798310358.072 13585 13604 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1798310358.072 13585 13604 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:ReportDrew()
+         1798310358.072 13585 13604 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1798310358.072 13585 13604 I Unity   : 
+         1798310359.617 13680 13680 I dashscene-cpu: 13585 (hscene.showcase) S 1037 1037 0 0 -1 1077936448 31208 0 0 0 113 52 0 0 10 -10 50 0 55028673 19757191168 69260 18446744073709551615 1 1 0 0 0 0 4612 1 1619039480 0 0 0 17 7 0 0 0 0 0 0 0 0 0 0 0 0 0
+         1798310359.675 13690 13690 I dashscene-window: entry 1 start pid=13585
+         1798310360.142 13692 13692 I dashscene-cpu: 13585 (hscene.showcase) S 1037 1037 0 0 -1 1077936448 31402 0 0 0 128 57 0 0 10 -10 50 0 55028673 19757191168 69397 18446744073709551615 1 1 0 0 0 0 4612 1 1619039480 0 0 0 17 7 0 0 0 0 0 0 0 0 0 0 0 0 0
+         1798310360.668 13695 13695 I dashscene-cpu: 13585 (hscene.showcase) S 1037 1037 0 0 -1 1077936448 31503 0 0 0 144 63 0 0 10 -10 50 0 55028673 19757191168 69467 18446744073709551615 1 1 0 0 0 0 4612 1 1619039480 0 0 0 17 7 0 0 0 0 0 0 0 0 0 0 0 0 0
+         1798310361.195 13698 13698 I dashscene-cpu: 13585 (hscene.showcase) S 1037 1037 0 0 -1 1077936448 31591 0 0 0 161 68 0 0 10 -10 50 0 55028673 19757191168 69520 18446744073709551615 1 1 0 0 0 0 4612 1 1619039480 0 0 0 17 7 0 0 0 0 0 0 0 0 0 0 0 0 0
+         1798310361.216   658   658 E TimeStats: [11608]-[SurfaceView[com.driftsys.dashscene.showcase/com.unity3d.player.UnityPlayerActivity](BLAST)#11608]-timeRecords is at its maximum size[64]. Ignore this when unittesting.
+         1798310361.725 13701 13701 I dashscene-cpu: 13585 (hscene.showcase) S 1037 1037 0 0 -1 1077936448 31650 0 0 0 175 75 0 0 10 -10 50 0 55028673 19757191168 69577 18446744073709551615 1 1 0 0 0 0 4612 1 1619039480 0 0 0 17 7 0 0 0 0 0 0 0 0 0 0 0 0 0
+         1798310362.187 13585 13604 I Unity   : [showcase] gpu time — diag thick at 2340x1080 over 235 frames — gpu mean 2.07 p50 1.95 p95 3.39 max 5.78 ms, unread 5
+         1798310362.187 13585 13604 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1798310362.187 13585 13604 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1798310362.187 13585 13604 I Unity   : 
+         1798310362.195 13585 13604 I Unity   : [session] window — diag thick at 2340x1080: renderer painter, draw every frame no, pulse 0; cut None, draws 1, materials 1, edge 1: Stroke/None[DASHSCENE_PROCEDURAL+DS_ONLY_STROKE] runs 1 instances 16 vertices 384
+         1798310362.195 13585 13604 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1798310362.195 13585 13604 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1798310362.195 13585 13604 I Unity   : 
+         1798310362.203 13585 13604 I Unity   : [session] first window — diag thick: load frame 109.50 ms, longest after it 52.09 ms at 1, above 20 ms: 0:109.5 1:52.1 2:26.0 117:20.6; renderer painter, draw every frame no, pulse 0; cut None, draws 1, materials 1, edge 1: Stroke/None[DASHSCENE_PROCEDURAL+DS_ONLY_STROKE] runs 1 instances 16 vertices 384
+         1798310362.203 13585 13604 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1798310362.203 13585 13604 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:NoteInterval()
+         1798310362.203 13585 13604 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1798310362.203 13585 13604 I Unity   : 
+         1798310362.256 13704 13704 I dashscene-cpu: 13585 (hscene.showcase) S 1037 1037 0 0 -1 1077936448 31772 0 0 0 190 81 0 0 10 -10 50 0 55028673 19757191168 69753 18446744073709551615 1 1 0 0 0 0 4612 1 1619039480 0 0 0 17 7 0 0 0 0 0 0 0 0 0 0 0 0 0
+         1798310362.784 13708 13708 I dashscene-cpu: 13585 (hscene.showcase) S 1037 1037 0 0 -1 1077936448 31828 0 0 0 204 88 0 0 10 -10 50 0 55028673 19757191168 69822 18446744073709551615 1 1 0 0 0 0 4612 1 1619039480 0 0 0 17 7 0 0 0 0 0 0 0 0 0 0 0 0 0
+         1798310363.313 13711 13711 I dashscene-cpu: 13585 (hscene.showcase) S 1037 1037 0 0 -1 1077936448 31876 0 0 0 218 94 0 0 10 -10 50 0 55028673 19757191168 69880 18446744073709551615 1 1 0 0 0 0 4612 1 1619039480 0 0 0 17 7 0 0 0 0 0 0 0 0 0 0 0 0 0
+         1798310363.845 13714 13714 I dashscene-cpu: 13585 (hscene.showcase) S 1037 1037 0 0 -1 1077936448 31923 0 0 0 237 97 0 0 10 -10 50 0 55028673 19757191168 69880 18446744073709551615 1 1 0 0 0 0 4612 1 1619039480 0 0 0 17 7 0 0 0 0 0 0 0 0 0 0 0 0 0
+         1798310364.375 13717 13717 I dashscene-cpu: 13585 (hscene.showcase) S 1037 1037 0 0 -1 1077936448 31984 0 0 0 255 100 0 0 10 -10 50 0 55028673 19757191168 69942 18446744073709551615 1 1 0 0 0 0 4612 1 1619039480 0 0 0 17 7 0 0 0 0 0 0 0 0 0 0 0 0 0
+         1798310364.382   658   658 E TimeStats: [11608]-[SurfaceView[com.driftsys.dashscene.showcase/com.unity3d.player.UnityPlayerActivity](BLAST)#11608]-timeRecords is at its maximum size[64]. Ignore this when unittesting.
+         1798310364.912 13720 13720 I dashscene-cpu: 13585 (hscene.showcase) S 1037 1037 0 0 -1 1077936448 32043 0 0 0 273 103 0 0 10 -10 50 0 55028673 19757191168 70008 18446744073709551615 1 1 0 0 0 0 4612 1 1619039480 0 0 0 17 7 0 0 0 0 0 0 0 0 0 0 0 0 0
+         1798310365.448 13723 13723 I dashscene-cpu: 13585 (hscene.showcase) S 1037 1037 0 0 -1 1077936448 32105 0 0 0 290 109 0 0 10 -10 50 0 55028673 19757191168 70070 18446744073709551615 1 1 0 0 0 0 4612 1 1619039480 0 0 0 17 7 0 0 0 0 0 0 0 0 0 0 0 0 0
+         1798310365.976 13726 13726 I dashscene-cpu: 13585 (hscene.showcase) S 1037 1037 0 0 -1 1077936448 32155 0 0 0 309 112 0 0 10 -10 50 0 55028673 19757191168 70126 18446744073709551615 1 1 0 0 0 0 4612 1 1619039480 0 0 0 17 7 0 0 0 0 0 0 0 0 0 0 0 0 0
+         1798310366.189 13585 13604 I Unity   : [showcase] gpu time — diag thick at 2340x1080 over 240 frames — gpu mean 1.97 p50 1.96 p95 2.02 max 2.21 ms, unread 0
+         1798310366.189 13585 13604 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1798310366.189 13585 13604 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1798310366.189 13585 13604 I Unity   : 
+         1798310366.189 13585 13604 I Unity   : [session] window — diag thick at 2340x1080: renderer painter, draw every frame no, pulse 0; cut None, draws 1, materials 1, edge 1: Stroke/None[DASHSCENE_PROCEDURAL+DS_ONLY_STROKE] runs 1 instances 16 vertices 384
+         1798310366.189 13585 13604 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1798310366.189 13585 13604 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1798310366.189 13585 13604 I Unity   : 
+         1798310366.511 13729 13729 I dashscene-cpu: 13585 (hscene.showcase) S 1037 1037 0 0 -1 1077936448 32228 0 0 0 324 118 0 0 10 -10 50 0 55028673 19757191168 70126 18446744073709551615 1 1 0 0 0 0 4612 1 1619039480 0 0 0 17 7 0 0 0 0 0 0 0 0 0 0 0 0 0
+         1798310367.042 13732 13732 I dashscene-cpu: 13585 (hscene.showcase) S 1037 1037 0 0 -1 1077936448 32275 0 0 0 343 122 0 0 10 -10 50 0 55028673 19757191168 70249 18446744073709551615 1 1 0 0 0 0 4612 1 1619039480 0 0 0 17 7 0 0 0 0 0 0 0 0 0 0 0 0 0
+         1798310367.572 13735 13735 I dashscene-cpu: 13585 (hscene.showcase) S 1037 1037 0 0 -1 1077936448 32324 0 0 0 361 126 0 0 10 -10 50 0 55028673 19757191168 70249 18446744073709551615 1 1 0 0 0 0 4612 1 1619039480 0 0 0 17 7 0 0 0 0 0 0 0 0 0 0 0 0 0
+         1798310368.098 13738 13738 I dashscene-cpu: 13585 (hscene.showcase) S 1037 1037 0 0 -1 1077936448 32371 0 0 0 374 134 0 0 10 -10 50 0 55028673 19757191168 70312 18446744073709551615 1 1 0 0 0 0 4612 1 1619039480 0 0 0 17 7 0 0 0 0 0 0 0 0 0 0 0 0 0
+         1798310368.115   658   658 E TimeStats: [11608]-[SurfaceView[com.driftsys.dashscene.showcase/com.unity3d.player.UnityPlayerActivity](BLAST)#11608]-timeRecords is at its maximum size[64]. Ignore this when unittesting.
+         1798310368.628 13741 13741 I dashscene-cpu: 13585 (hscene.showcase) S 1037 1037 0 0 -1 1077936448 32432 0 0 0 389 141 0 0 10 -10 50 0 55028673 19757191168 70312 18446744073709551615 1 1 0 0 0 0 4612 1 1619039480 0 0 0 17 7 0 0 0 0 0 0 0 0 0 0 0 0 0
+         1798310369.159 13744 13744 I dashscene-cpu: 13585 (hscene.showcase) S 1037 1037 0 0 -1 1077936448 32490 0 0 0 404 147 0 0 10 -10 50 0 55028673 19757191168 70440 18446744073709551615 1 1 0 0 0 0 4612 1 1619039480 0 0 0 17 7 0 0 0 0 0 0 0 0 0 0 0 0 0
+         1798310369.197   658   658 E TimeStats: [11608]-[SurfaceView[com.driftsys.dashscene.showcase/com.unity3d.player.UnityPlayerActivity](BLAST)#11608]-timeRecords is at its maximum size[64]. Ignore this when unittesting.
+         1798310369.694 13747 13747 I dashscene-cpu: 13585 (hscene.showcase) S 1037 1037 0 0 -1 1077936448 32537 0 0 0 418 155 0 0 10 -10 50 0 55028673 19757191168 70503 18446744073709551615 1 1 0 0 0 0 4612 1 1619039480 0 0 0 17 7 0 0 0 0 0 0 0 0 0 0 0 0 0
+         1798310370.184 13585 13604 I Unity   : [showcase] gpu time — diag thick at 2340x1080 over 240 frames — gpu mean 1.97 p50 1.96 p95 2.01 max 2.07 ms, unread 0
+         1798310370.184 13585 13604 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1798310370.184 13585 13604 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1798310370.184 13585 13604 I Unity   : 
+         1798310370.185 13585 13604 I Unity   : [session] window — diag thick at 2340x1080: renderer painter, draw every frame no, pulse 0; cut None, draws 1, materials 1, edge 1: Stroke/None[DASHSCENE_PROCEDURAL+DS_ONLY_STROKE] runs 1 instances 16 vertices 384
+         1798310370.185 13585 13604 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1798310370.185 13585 13604 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1798310370.185 13585 13604 I Unity   : 
+         1798310370.228 13750 13750 I dashscene-cpu: 13585 (hscene.showcase) S 1037 1037 0 0 -1 1077936448 32585 0 0 0 434 162 0 0 10 -10 50 0 55028673 19757191168 70503 18446744073709551615 1 1 0 0 0 0 4612 1 1619039480 0 0 0 17 7 0 0 0 0 0 0 0 0 0 0 0 0 0
+         1798310370.761 13753 13753 I dashscene-cpu: 13585 (hscene.showcase) S 1037 1037 0 0 -1 1077936448 32633 0 0 0 451 166 0 0 10 -10 50 0 55028673 19757191168 70503 18446744073709551615 1 1 0 0 0 0 4612 1 1619039480 0 0 0 17 7 0 0 0 0 0 0 0 0 0 0 0 0 0
+         1798310371.295 13756 13756 I dashscene-cpu: 13585 (hscene.showcase) S 1037 1037 0 0 -1 1077936448 32679 0 0 0 466 173 0 0 10 -10 50 0 55028673 19757191168 70631 18446744073709551615 1 1 0 0 0 0 4612 1 1619039480 0 0 0 17 7 0 0 0 0 0 0 0 0 0 0 0 0 0
+         1798310371.823 13759 13759 I dashscene-cpu: 13585 (hscene.showcase) S 1037 1037 0 0 -1 1077936448 32728 0 0 0 481 181 0 0 10 -10 50 0 55028673 19757191168 70631 18446744073709551615 1 1 0 0 0 0 4612 1 1619039480 0 0 0 17 7 0 0 0 0 0 0 0 0 0 0 0 0 0
+         1798310372.355 13762 13762 I dashscene-cpu: 13585 (hscene.showcase) S 1037 1037 0 0 -1 1077936448 32774 0 0 0 497 186 0 0 10 -10 50 0 55028673 19757191168 70694 18446744073709551615 1 1 0 0 0 0 4612 1 1619039480 0 0 0 17 7 0 0 0 0 0 0 0 0 0 0 0 0 0
+         1798310372.889 13765 13765 I dashscene-cpu: 13585 (hscene.showcase) S 1037 1037 0 0 -1 1077936448 32823 0 0 0 512 193 0 0 10 -10 50 0 55028673 19757191168 70694 18446744073709551615 1 1 0 0 0 0 4612 1 1619039480 0 0 0 17 7 0 0 0 0 0 0 0 0 0 0 0 0 0
+         1798310373.418 13768 13768 I dashscene-cpu: 13585 (hscene.showcase) S 1037 1037 0 0 -1 1077936448 32871 0 0 0 526 200 0 0 10 -10 50 0 55028673 19757191168 70823 18446744073709551615 1 1 0 0 0 0 4612 1 1619039480 0 0 0 17 7 0 0 0 0 0 0 0 0 0 0 0 0 0
+         1798310373.947 13771 13771 I dashscene-cpu: 13585 (hscene.showcase) S 1037 1037 0 0 -1 1077936448 32917 0 0 0 542 207 0 0 10 -10 50 0 55028673 19757191168 70823 18446744073709551615 1 1 0 0 0 0 4612 1 1619039480 0 0 0 17 7 0 0 0 0 0 0 0 0 0 0 0 0 0
+         1798310374.183 13585 13604 I Unity   : [showcase] gpu time — diag thick at 2340x1080 over 240 frames — gpu mean 1.97 p50 1.96 p95 2.01 max 3.00 ms, unread 0
+         1798310374.183 13585 13604 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1798310374.183 13585 13604 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1798310374.183 13585 13604 I Unity   : 
+         1798310374.184 13585 13604 I Unity   : [session] window — diag thick at 2340x1080: renderer painter, draw every frame no, pulse 0; cut None, draws 1, materials 1, edge 1: Stroke/None[DASHSCENE_PROCEDURAL+DS_ONLY_STROKE] runs 1 instances 16 vertices 384
+         1798310374.184 13585 13604 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1798310374.184 13585 13604 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1798310374.184 13585 13604 I Unity   : 
+         1798310374.479 13774 13774 I dashscene-cpu: 13585 (hscene.showcase) S 1037 1037 0 0 -1 1077936448 32968 0 0 0 557 212 0 0 10 -10 50 0 55028673 19757191168 70887 18446744073709551615 1 1 0 0 0 0 4612 1 1619039480 0 0 0 17 7 0 0 0 0 0 0 0 0 0 0 0 0 0
+         1798310375.007 13777 13777 I dashscene-cpu: 13585 (hscene.showcase) S 1037 1037 0 0 -1 1077936448 33017 0 0 0 574 217 0 0 10 -10 50 0 55028673 19757191168 70887 18446744073709551615 1 1 0 0 0 0 4612 1 1619039480 0 0 0 17 7 0 0 0 0 0 0 0 0 0 0 0 0 0
+         1798310375.538 13780 13780 I dashscene-cpu: 13585 (hscene.showcase) S 1037 1037 0 0 -1 1077936448 33065 0 0 0 592 221 0 0 10 -10 50 0 55028673 19757191168 71015 18446744073709551615 1 1 0 0 0 0 4612 1 1619039480 0 0 0 17 7 0 0 0 0 0 0 0 0 0 0 0 0 0
+         1798310376.072 13783 13783 I dashscene-cpu: 13585 (hscene.showcase) S 1037 1037 0 0 -1 1077936448 33111 0 0 0 609 224 0 0 10 -10 50 0 55028673 19757191168 71015 18446744073709551615 1 1 0 0 0 0 4612 1 1619039480 0 0 0 17 7 0 0 0 0 0 0 0 0 0 0 0 0 0
+         1798310376.601 13786 13786 I dashscene-cpu: 13585 (hscene.showcase) S 1037 1037 0 0 -1 1077936448 33160 0 0 0 627 228 0 0 10 -10 50 0 55028673 19757191168 71078 18446744073709551615 1 1 0 0 0 0 4612 1 1619039480 0 0 0 17 7 0 0 0 0 0 0 0 0 0 0 0 0 0
+         1798310377.132 13789 13789 I dashscene-cpu: 13585 (hscene.showcase) S 1037 1037 0 0 -1 1077936448 33207 0 0 0 644 232 0 0 10 -10 50 0 55028673 19757191168 71128 18446744073709551615 1 1 0 0 0 0 4612 1 1619039480 0 0 0 17 7 0 0 0 0 0 0 0 0 0 0 0 0 0
+         1798310377.662 13792 13792 I dashscene-cpu: 13585 (hscene.showcase) S 1037 1037 0 0 -1 1077936448 33253 0 0 0 664 234 0 0 10 -10 50 0 55028673 19757191168 71193 18446744073709551615 1 1 0 0 0 0 4612 1 1619039480 0 0 0 17 7 0 0 0 0 0 0 0 0 0 0 0 0 0
+         1798310378.180 13585 13604 I Unity   : [showcase] gpu time — diag thick at 2340x1080 over 240 frames — gpu mean 1.96 p50 1.96 p95 2.00 max 2.11 ms, unread 0
+         1798310378.180 13585 13604 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1798310378.180 13585 13604 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1798310378.180 13585 13604 I Unity   : 
+         1798310378.181 13585 13604 I Unity   : [session] window — diag thick at 2340x1080: renderer painter, draw every frame no, pulse 0; cut None, draws 1, materials 1, edge 1: Stroke/None[DASHSCENE_PROCEDURAL+DS_ONLY_STROKE] runs 1 instances 16 vertices 384
+         1798310378.181 13585 13604 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1798310378.181 13585 13604 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1798310378.181 13585 13604 I Unity   : 
+         1798310378.192 13795 13795 I dashscene-cpu: 13585 (hscene.showcase) S 1037 1037 0 0 -1 1077936448 33305 0 0 0 681 238 0 0 10 -10 50 0 55028673 19757191168 71193 18446744073709551615 1 1 0 0 0 0 4612 1 1619039480 0 0 0 17 7 0 0 0 0 0 0 0 0 0 0 0 0 0
+         1798310378.194   658   658 E TimeStats: [11608]-[SurfaceView[com.driftsys.dashscene.showcase/com.unity3d.player.UnityPlayerActivity](BLAST)#11608]-timeRecords is at its maximum size[64]. Ignore this when unittesting.
+         1798310378.724 13798 13798 I dashscene-cpu: 13585 (hscene.showcase) S 1037 1037 0 0 -1 1077936448 33354 0 0 0 696 245 0 0 10 -10 50 0 55028673 19757191168 71256 18446744073709551615 1 1 0 0 0 0 4612 1 1619039480 0 0 0 17 7 0 0 0 0 0 0 0 0 0 0 0 0 0
+         1798310379.253 13801 13801 I dashscene-cpu: 13585 (hscene.showcase) S 1037 1037 0 0 -1 1077936448 33404 0 0 0 711 252 0 0 10 -10 50 0 55028673 19757191168 71321 18446744073709551615 1 1 0 0 0 0 4612 1 1619039480 0 0 0 17 7 0 0 0 0 0 0 0 0 0 0 0 0 0
+         1798310379.785 13804 13804 I dashscene-cpu: 13585 (hscene.showcase) S 1037 1037 0 0 -1 1077936448 33451 0 0 0 724 260 0 0 10 -10 50 0 55028673 19757191168 71383 18446744073709551615 1 1 0 0 0 0 4612 1 1619039480 0 0 0 17 7 0 0 0 0 0 0 0 0 0 0 0 0 0
+         1798310380.077   658   658 E TimeStats: [11608]-[SurfaceView[com.driftsys.dashscene.showcase/com.unity3d.player.UnityPlayerActivity](BLAST)#11608]-timeRecords is at its maximum size[64]. Ignore this when unittesting.
+         1798310380.316 13807 13807 I dashscene-cpu: 13585 (hscene.showcase) S 1037 1037 0 0 -1 1077936448 33498 0 0 0 741 267 0 0 10 -10 50 0 55028673 19757191168 71383 18446744073709551615 1 1 0 0 0 0 4612 1 1619039480 0 0 0 17 7 0 0 0 0 0 0 0 0 0 0 0 0 0
+         1798310380.845 13810 13810 I dashscene-cpu: 13585 (hscene.showcase) S 1037 1037 0 0 -1 1077936448 33545 0 0 0 755 273 0 0 10 -10 50 0 55028673 19757191168 71448 18446744073709551615 1 1 0 0 0 0 4612 1 1619039480 0 0 0 17 7 0 0 0 0 0 0 0 0 0 0 0 0 0
+         1798310381.371 13813 13813 I dashscene-cpu: 13585 (hscene.showcase) S 1037 1037 0 0 -1 1077936448 33594 0 0 0 771 280 0 0 10 -10 50 0 55028673 19757191168 71448 18446744073709551615 1 1 0 0 0 0 4612 1 1619039480 0 0 0 17 7 0 0 0 0 0 0 0 0 0 0 0 0 0
+         1798310381.902 13816 13816 I dashscene-cpu: 13585 (hscene.showcase) S 1037 1037 0 0 -1 1077936448 33640 0 0 0 790 283 0 0 10 -10 50 0 55028673 19757191168 71514 18446744073709551615 1 1 0 0 0 0 4612 1 1619039480 0 0 0 17 7 0 0 0 0 0 0 0 0 0 0 0 0 0
+         1798310381.910   658   658 E TimeStats: [11608]-[SurfaceView[com.driftsys.dashscene.showcase/com.unity3d.player.UnityPlayerActivity](BLAST)#11608]-timeRecords is at its maximum size[64]. Ignore this when unittesting.
+         1798310382.180 13585 13604 I Unity   : [showcase] gpu time — diag thick at 2340x1080 over 240 frames — gpu mean 1.96 p50 1.96 p95 2.01 max 2.08 ms, unread 0
+         1798310382.180 13585 13604 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1798310382.180 13585 13604 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1798310382.180 13585 13604 I Unity   : 
+         1798310382.181 13585 13604 I Unity   : [session] window — diag thick at 2340x1080: renderer painter, draw every frame no, pulse 0; cut None, draws 1, materials 1, edge 1: Stroke/None[DASHSCENE_PROCEDURAL+DS_ONLY_STROKE] runs 1 instances 16 vertices 384
+         1798310382.181 13585 13604 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1798310382.181 13585 13604 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1798310382.181 13585 13604 I Unity   : 
+         1798310382.434 13819 13819 I dashscene-cpu: 13585 (hscene.showcase) S 1037 1037 0 0 -1 1077936448 33690 0 0 0 806 289 0 0 10 -10 50 0 55028673 19757191168 71576 18446744073709551615 1 1 0 0 0 0 4612 1 1619039480 0 0 0 17 7 0 0 0 0 0 0 0 0 0 0 0 0 0
+         1798310382.970 13822 13822 I dashscene-cpu: 13585 (hscene.showcase) S 1037 1037 0 0 -1 1077936448 33737 0 0 0 819 297 0 0 10 -10 50 0 55028673 19757191168 71576 18446744073709551615 1 1 0 0 0 0 4612 1 1619039480 0 0 0 17 7 0 0 0 0 0 0 0 0 0 0 0 0 0
+         1798310383.501 13825 13825 I dashscene-cpu: 13585 (hscene.showcase) S 1037 1037 0 0 -1 1077936448 34111 0 0 0 839 305 0 0 10 -10 50 0 55028673 19757170688 71639 18446744073709551615 1 1 0 0 0 0 4612 1 1619039480 0 0 0 17 7 0 0 0 0 0 0 0 0 0 0 0 0 0
+         1798310384.031 13828 13828 I dashscene-cpu: 13585 (hscene.showcase) S 1037 1037 0 0 -1 1077936448 34159 0 0 0 854 310 0 0 10 -10 50 0 55028673 19757170688 71705 18446744073709551615 1 1 0 0 0 0 4612 1 1619039480 0 0 0 17 7 0 0 0 0 0 0 0 0 0 0 0 0 0
+         1798310384.561 13831 13831 I dashscene-cpu: 13585 (hscene.showcase) S 1037 1037 0 0 -1 1077936448 34206 0 0 0 871 314 0 0 10 -10 50 0 55028673 19757170688 71791 18446744073709551615 1 1 0 0 0 0 4612 1 1619039480 0 0 0 17 7 0 0 0 0 0 0 0 0 0 0 0 0 0
+         1798310384.729 13835 13835 I dashscene-window: entry 1 end pid=13585
+         1798310384.895 13585 13604 I Unity   : [session] entry diag thin: renderer painter, draw every frame no
+         1798310384.895 13585 13604 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1798310384.895 13585 13604 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Show(Int32)
+         1798310384.895 13585 13604 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1798310384.895 13585 13604 I Unity   : 
+         1798310384.912 13585 13604 I Unity   : [showcase] drew diag thin: 16 instance(s), rung RawBuffer
+         1798310384.912 13585 13604 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1798310384.912 13585 13604 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:ReportDrew()
+         1798310384.912 13585 13604 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1798310384.912 13585 13604 I Unity   : 
+         1798310384.912 13585 13604 I Unity   : [showcase] all 2 entries drew (3 scene(s), 9 document(s))
+         1798310384.912 13585 13604 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1798310384.912 13585 13604 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:AnnounceIfEveryEntryHasDrawn()
+         1798310384.912 13585 13604 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1798310384.912 13585 13604 I Unity   : 
+         1798310384.915 13849 13849 I dashscene-window: entry 2 start pid=13585
+         1798310385.092 13851 13851 I dashscene-cpu: 13585 (hscene.showcase) S 1037 1037 0 0 -1 1077936448 34277 0 0 0 884 320 0 0 10 -10 50 0 55028673 19757166592 71884 18446744073709551615 1 1 0 0 0 0 4612 1 1619039480 0 0 0 17 6 0 0 0 0 0 0 0 0 0 0 0 0 0
+         1798310385.618 13854 13854 I dashscene-cpu: 13585 (hscene.showcase) S 1037 1037 0 0 -1 1077936448 34327 0 0 0 897 324 0 0 10 -10 50 0 55028673 19757166592 71884 18446744073709551615 1 1 0 0 0 0 4612 1 1619039480 0 0 0 17 6 0 0 0 0 0 0 0 0 0 0 0 0 0
+         1798310385.892   658   658 E TimeStats: [11608]-[SurfaceView[com.driftsys.dashscene.showcase/com.unity3d.player.UnityPlayerActivity](BLAST)#11608]-timeRecords is at its maximum size[64]. Ignore this when unittesting.
+         1798310386.143 13857 13857 I dashscene-cpu: 13585 (hscene.showcase) S 1037 1037 0 0 -1 1077936448 34373 0 0 0 912 327 0 0 10 -10 50 0 55028673 19757166592 71946 18446744073709551615 1 1 0 0 0 0 4612 1 1619039480 0 0 0 17 6 0 0 0 0 0 0 0 0 0 0 0 0 0
+         1798310386.671 13860 13860 I dashscene-cpu: 13585 (hscene.showcase) S 1037 1037 0 0 -1 1077936448 34422 0 0 0 929 330 0 0 10 -10 50 0 55028673 19757166592 71946 18446744073709551615 1 1 0 0 0 0 4612 1 1619039480 0 0 0 17 6 0 0 0 0 0 0 0 0 0 0 0 0 0
+         1798310387.201 13863 13863 I dashscene-cpu: 13585 (hscene.showcase) S 1037 1037 0 0 -1 1077936448 34470 0 0 0 947 333 0 0 10 -10 50 0 55028673 19757166592 72074 18446744073709551615 1 1 0 0 0 0 4612 1 1619039480 0 0 0 17 6 0 0 0 0 0 0 0 0 0 0 0 0 0
+         1798310387.732 13866 13866 I dashscene-cpu: 13585 (hscene.showcase) S 1037 1037 0 0 -1 1077936448 34516 0 0 0 965 336 0 0 10 -10 50 0 55028673 19757166592 72074 18446744073709551615 1 1 0 0 0 0 4612 1 1619039480 0 0 0 17 6 0 0 0 0 0 0 0 0 0 0 0 0 0
+         1798310388.262 13869 13869 I dashscene-cpu: 13585 (hscene.showcase) S 1037 1037 0 0 -1 1077936448 34564 0 0 0 979 342 0 0 10 -10 50 0 55028673 19757166592 72138 18446744073709551615 1 1 0 0 0 0 4612 1 1619039480 0 0 0 17 6 0 0 0 0 0 0 0 0 0 0 0 0 0
+         1798310388.793 13872 13872 I dashscene-cpu: 13585 (hscene.showcase) S 1037 1037 0 0 -1 1077936448 34612 0 0 0 995 348 0 0 10 -10 50 0 55028673 19757166592 72131 18446744073709551615 1 1 0 0 0 0 4612 1 1619039480 0 0 0 17 6 0 0 0 0 0 0 0 0 0 0 0 0 0
+         1798310388.878 13585 13604 I Unity   : [showcase] gpu time — diag thin at 2340x1080 over 240 frames — gpu mean 0.91 p50 0.89 p95 0.94 max 2.04 ms, unread 0
+         1798310388.878 13585 13604 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1798310388.878 13585 13604 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1798310388.878 13585 13604 I Unity   : 
+         1798310388.878 13585 13604 I Unity   : [session] window — diag thin at 2340x1080: renderer painter, draw every frame no, pulse 0; cut None, draws 1, materials 1, edge 1: Stroke/None[DASHSCENE_PROCEDURAL+DS_ONLY_STROKE] runs 1 instances 16 vertices 384
+         1798310388.878 13585 13604 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1798310388.878 13585 13604 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1798310388.878 13585 13604 I Unity   : 
+         1798310388.894 13585 13604 I Unity   : [session] first window — diag thin: load frame 19.23 ms, longest after it 18.59 ms at 16, above 20 ms: none; renderer painter, draw every frame no, pulse 0; cut None, draws 1, materials 1, edge 1: Stroke/None[DASHSCENE_PROCEDURAL+DS_ONLY_STROKE] runs 1 instances 16 vertices 384
+         1798310388.894 13585 13604 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1798310388.894 13585 13604 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:NoteInterval()
+         1798310388.894 13585 13604 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1798310388.894 13585 13604 I Unity   : 
+         1798310389.328 13875 13875 I dashscene-cpu: 13585 (hscene.showcase) S 1037 1037 0 0 -1 1077936448 34669 0 0 0 1012 352 0 0 10 -10 50 0 55028673 19757166592 72260 18446744073709551615 1 1 0 0 0 0 4612 1 1619039480 0 0 0 17 6 0 0 0 0 0 0 0 0 0 0 0 0 0
+         1798310389.859 13878 13878 I dashscene-cpu: 13585 (hscene.showcase) S 1037 1037 0 0 -1 1077936448 34715 0 0 0 1030 357 0 0 10 -10 50 0 55028673 19757166592 72260 18446744073709551615 1 1 0 0 0 0 4612 1 1619039480 0 0 0 17 6 0 0 0 0 0 0 0 0 0 0 0 0 0
+         1798310390.393 13881 13881 I dashscene-cpu: 13585 (hscene.showcase) S 1037 1037 0 0 -1 1077936448 34763 0 0 0 1043 366 0 0 10 -10 50 0 55028673 19757166592 72323 18446744073709551615 1 1 0 0 0 0 4612 1 1619039480 0 0 0 17 6 0 0 0 0 0 0 0 0 0 0 0 0 0
+         1798310390.929 13887 13887 I dashscene-cpu: 13585 (hscene.showcase) S 1037 1037 0 0 -1 1077936448 34816 0 0 0 1056 375 0 0 10 -10 50 0 55028673 19757166592 72323 18446744073709551615 1 1 0 0 0 0 4612 1 1619039480 0 0 0 17 6 0 0 0 0 0 0 0 0 0 0 0 0 0
+         1798310391.463 13890 13890 I dashscene-cpu: 13585 (hscene.showcase) S 1037 1037 0 0 -1 1077936448 34869 0 0 0 1070 382 0 0 10 -10 50 0 55028673 19757166592 72386 18446744073709551615 1 1 0 0 0 0 4612 1 1619039480 0 0 0 17 6 0 0 0 0 0 0 0 0 0 0 0 0 0
+         1798310391.991 13894 13894 I dashscene-cpu: 13585 (hscene.showcase) S 1037 1037 0 0 -1 1077936448 34919 0 0 0 1084 389 0 0 10 -10 50 0 55028673 19759263744 72451 18446744073709551615 1 1 0 0 0 0 4612 1 1619039480 0 0 0 17 6 0 0 0 0 0 0 0 0 0 0 0 0 0
+         1798310392.522 13906 13906 I dashscene-cpu: 13585 (hscene.showcase) S 1037 1037 0 0 -1 1077936448 34966 0 0 0 1099 395 0 0 10 -10 50 0 55028673 19759263744 72513 18446744073709551615 1 1 0 0 0 0 4612 1 1619039480 0 0 0 17 6 0 0 0 0 0 0 0 0 0 0 0 0 0
+         1798310392.523   658   658 E TimeStats: [11608]-[SurfaceView[com.driftsys.dashscene.showcase/com.unity3d.player.UnityPlayerActivity](BLAST)#11608]-timeRecords is at its maximum size[64]. Ignore this when unittesting.
+         1798310392.877 13585 13604 I Unity   : [showcase] gpu time — diag thin at 2340x1080 over 240 frames — gpu mean 0.89 p50 0.89 p95 0.94 max 1.00 ms, unread 0
+         1798310392.877 13585 13604 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1798310392.877 13585 13604 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1798310392.877 13585 13604 I Unity   : 
+         1798310392.878 13585 13604 I Unity   : [session] window — diag thin at 2340x1080: renderer painter, draw every frame no, pulse 0; cut None, draws 1, materials 1, edge 1: Stroke/None[DASHSCENE_PROCEDURAL+DS_ONLY_STROKE] runs 1 instances 16 vertices 384
+         1798310392.878 13585 13604 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1798310392.878 13585 13604 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1798310392.878 13585 13604 I Unity   : 
+         1798310393.053 13909 13909 I dashscene-cpu: 13585 (hscene.showcase) S 1037 1037 0 0 -1 1077936448 35020 0 0 0 1113 403 0 0 10 -10 50 0 55028673 19759263744 72513 18446744073709551615 1 1 0 0 0 0 4612 1 1619039480 0 0 0 17 6 0 0 0 0 0 0 0 0 0 0 0 0 0
+         1798310393.582 13912 13912 I dashscene-cpu: 13585 (hscene.showcase) S 1037 1037 0 0 -1 1077936448 35068 0 0 0 1126 410 0 0 10 -10 50 0 55028673 19759263744 72575 18446744073709551615 1 1 0 0 0 0 4612 1 1619039480 0 0 0 17 6 0 0 0 0 0 0 0 0 0 0 0 0 0
+         1798310394.116 13919 13919 I dashscene-cpu: 13585 (hscene.showcase) S 1037 1037 0 0 -1 1077936448 35115 0 0 0 1138 418 0 0 10 -10 50 0 55028673 19759263744 72641 18446744073709551615 1 1 0 0 0 0 4612 1 1619039480 0 0 0 17 6 0 0 0 0 0 0 0 0 0 0 0 0 0
+         1798310394.648 13928 13928 I dashscene-cpu: 13585 (hscene.showcase) S 1037 1037 0 0 -1 1077936448 35163 0 0 0 1155 422 0 0 10 -10 50 0 55028673 19759263744 72641 18446744073709551615 1 1 0 0 0 0 4612 1 1619039480 0 0 0 17 6 0 0 0 0 0 0 0 0 0 0 0 0 0
+         1798310395.177 13932 13932 I dashscene-cpu: 13585 (hscene.showcase) S 1037 1037 0 0 -1 1077936448 35210 0 0 0 1172 426 0 0 10 -10 50 0 55028673 19759263744 72705 18446744073709551615 1 1 0 0 0 0 4612 1 1619039480 0 0 0 17 6 0 0 0 0 0 0 0 0 0 0 0 0 0
+         1798310395.711 13935 13935 I dashscene-cpu: 13585 (hscene.showcase) S 1037 1037 0 0 -1 1077936448 35256 0 0 0 1188 430 0 0 10 -10 50 0 55028673 19759263744 72705 18446744073709551615 1 1 0 0 0 0 4612 1 1619039480 0 0 0 17 6 0 0 0 0 0 0 0 0 0 0 0 0 0
+         1798310396.238   658   658 E TimeStats: [11608]-[SurfaceView[com.driftsys.dashscene.showcase/com.unity3d.player.UnityPlayerActivity](BLAST)#11608]-timeRecords is at its maximum size[64]. Ignore this when unittesting.
+         1798310396.243 13938 13938 I dashscene-cpu: 13585 (hscene.showcase) S 1037 1037 0 0 -1 1077936448 35304 0 0 0 1205 434 0 0 10 -10 50 0 55028673 19759263744 72834 18446744073709551615 1 1 0 0 0 0 4612 1 1619039480 0 0 0 17 6 0 0 0 0 0 0 0 0 0 0 0 0 0
+         1798310396.773 13941 13941 I dashscene-cpu: 13585 (hscene.showcase) S 1037 1037 0 0 -1 1077936448 35353 0 0 0 1223 437 0 0 10 -10 50 0 55028673 19759263744 72834 18446744073709551615 1 1 0 0 0 0 4612 1 1619039480 0 0 0 17 6 0 0 0 0 0 0 0 0 0 0 0 0 0
+         1798310396.876 13585 13604 I Unity   : [showcase] gpu time — diag thin at 2340x1080 over 240 frames — gpu mean 0.89 p50 0.89 p95 0.95 max 1.09 ms, unread 0
+         1798310396.876 13585 13604 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1798310396.876 13585 13604 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1798310396.876 13585 13604 I Unity   : 
+         1798310396.876 13585 13604 I Unity   : [session] window — diag thin at 2340x1080: renderer painter, draw every frame no, pulse 0; cut None, draws 1, materials 1, edge 1: Stroke/None[DASHSCENE_PROCEDURAL+DS_ONLY_STROKE] runs 1 instances 16 vertices 384
+         1798310396.876 13585 13604 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1798310396.876 13585 13604 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1798310396.876 13585 13604 I Unity   : 
+         1798310397.302 13945 13945 I dashscene-cpu: 13585 (hscene.showcase) S 1037 1037 0 0 -1 1077936448 35402 0 0 0 1241 441 0 0 10 -10 50 0 55028673 19759263744 72897 18446744073709551615 1 1 0 0 0 0 4612 1 1619039480 0 0 0 17 6 0 0 0 0 0 0 0 0 0 0 0 0 0
+         1798310397.833 13954 13954 I dashscene-cpu: 13585 (hscene.showcase) S 1037 1037 0 0 -1 1077936448 35450 0 0 0 1256 446 0 0 10 -10 50 0 55028673 19759263744 72897 18446744073709551615 1 1 0 0 0 0 4612 1 1619039480 0 0 0 17 6 0 0 0 0 0 0 0 0 0 0 0 0 0
+         1798310398.362 13958 13958 I dashscene-cpu: 13585 (hscene.showcase) S 1037 1037 0 0 -1 1077936448 35498 0 0 0 1272 451 0 0 10 -10 50 0 55028673 19759263744 73025 18446744073709551615 1 1 0 0 0 0 4612 1 1619039480 0 0 0 17 6 0 0 0 0 0 0 0 0 0 0 0 0 0
+         1798310398.896 13961 13961 I dashscene-cpu: 13585 (hscene.showcase) S 1037 1037 0 0 -1 1077936448 35544 0 0 0 1287 457 0 0 10 -10 50 0 55028673 19759263744 73025 18446744073709551615 1 1 0 0 0 0 4612 1 1619039480 0 0 0 17 6 0 0 0 0 0 0 0 0 0 0 0 0 0
+         1798310399.426 13964 13964 I dashscene-cpu: 13585 (hscene.showcase) S 1037 1037 0 0 -1 1077936448 35591 0 0 0 1304 461 0 0 10 -10 50 0 55028673 19759263744 73090 18446744073709551615 1 1 0 0 0 0 4612 1 1619039480 0 0 0 17 6 0 0 0 0 0 0 0 0 0 0 0 0 0
+         1798310399.956 13967 13967 I dashscene-cpu: 13585 (hscene.showcase) S 1037 1037 0 0 -1 1077936448 35639 0 0 0 1318 469 0 0 10 -10 50 0 55028673 19759263744 73090 18446744073709551615 1 1 0 0 0 0 4612 1 1619039480 0 0 0 17 6 0 0 0 0 0 0 0 0 0 0 0 0 0
+         1798310400.491 13970 13970 I dashscene-cpu: 13585 (hscene.showcase) S 1037 1037 0 0 -1 1077936448 35687 0 0 0 1333 475 0 0 10 -10 50 0 55028673 19759263744 73220 18446744073709551615 1 1 0 0 0 0 4612 1 1619039480 0 0 0 17 6 0 0 0 0 0 0 0 0 0 0 0 0 0
+         1798310400.874 13585 13604 I Unity   : [showcase] gpu time — diag thin at 2340x1080 over 240 frames — gpu mean 0.89 p50 0.89 p95 0.94 max 1.09 ms, unread 0
+         1798310400.874 13585 13604 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1798310400.874 13585 13604 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1798310400.874 13585 13604 I Unity   : 
+         1798310400.875 13585 13604 I Unity   : [session] window — diag thin at 2340x1080: renderer painter, draw every frame no, pulse 0; cut None, draws 1, materials 1, edge 1: Stroke/None[DASHSCENE_PROCEDURAL+DS_ONLY_STROKE] runs 1 instances 16 vertices 384
+         1798310400.875 13585 13604 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1798310400.875 13585 13604 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1798310400.875 13585 13604 I Unity   : 
+         1798310401.021 13973 13973 I dashscene-cpu: 13585 (hscene.showcase) S 1037 1037 0 0 -1 1077936448 35735 0 0 0 1348 482 0 0 10 -10 50 0 55028673 19759263744 73220 18446744073709551615 1 1 0 0 0 0 4612 1 1619039480 0 0 0 17 6 0 0 0 0 0 0 0 0 0 0 0 0 0
+         1798310401.549 13976 13976 I dashscene-cpu: 13585 (hscene.showcase) S 1037 1037 0 0 -1 1077936448 35783 0 0 0 1368 484 0 0 10 -10 50 0 55028673 19759263744 73283 18446744073709551615 1 1 0 0 0 0 4612 1 1619039480 0 0 0 17 6 0 0 0 0 0 0 0 0 0 0 0 0 0
+         1798310402.078 13979 13979 I dashscene-cpu: 13585 (hscene.showcase) S 1037 1037 0 0 -1 1077936448 35829 0 0 0 1383 489 0 0 10 -10 50 0 55028673 19759263744 73283 18446744073709551615 1 1 0 0 0 0 4612 1 1619039480 0 0 0 17 6 0 0 0 0 0 0 0 0 0 0 0 0 0
+         1798310402.609 13982 13982 I dashscene-cpu: 13585 (hscene.showcase) S 1037 1037 0 0 -1 1077936448 35876 0 0 0 1400 493 0 0 10 -10 50 0 55028673 19759263744 73504 18446744073709551615 1 1 0 0 0 0 4612 1 1619039480 0 0 0 17 6 0 0 0 0 0 0 0 0 0 0 0 0 0
+         1798310403.139 13985 13985 I dashscene-cpu: 13585 (hscene.showcase) S 1037 1037 0 0 -1 1077936448 35900 0 0 0 1413 501 0 0 10 -10 50 0 55028673 19759263744 73504 18446744073709551615 1 1 0 0 0 0 4612 1 1619039480 0 0 0 17 6 0 0 0 0 0 0 0 0 0 0 0 0 0
+         1798310403.672 13988 13988 I dashscene-cpu: 13585 (hscene.showcase) S 1037 1037 0 0 -1 1077936448 35924 0 0 0 1428 506 0 0 10 -10 50 0 55028673 19759263744 73504 18446744073709551615 1 1 0 0 0 0 4612 1 1619039480 0 0 0 17 6 0 0 0 0 0 0 0 0 0 0 0 0 0
+         1798310404.212 13991 13991 I dashscene-cpu: 13585 (hscene.showcase) S 1037 1037 0 0 -1 1077936448 35947 0 0 0 1440 514 0 0 10 -10 50 0 55028673 19759263744 73504 18446744073709551615 1 1 0 0 0 0 4612 1 1619039480 0 0 0 17 6 0 0 0 0 0 0 0 0 0 0 0 0 0
+         1798310404.736   658   658 E TimeStats: [11608]-[SurfaceView[com.driftsys.dashscene.showcase/com.unity3d.player.UnityPlayerActivity](BLAST)#11608]-timeRecords is at its maximum size[64]. Ignore this when unittesting.
+         1798310404.744 13994 13994 I dashscene-cpu: 13585 (hscene.showcase) S 1037 1037 0 0 -1 1077936448 35970 0 0 0 1456 519 0 0 10 -10 50 0 55028673 19759263744 73570 18446744073709551615 1 1 0 0 0 0 4612 1 1619039480 0 0 0 17 6 0 0 0 0 0 0 0 0 0 0 0 0 0
+         1798310404.873 13585 13604 I Unity   : [showcase] gpu time — diag thin at 2340x1080 over 240 frames — gpu mean 0.89 p50 0.89 p95 0.95 max 0.97 ms, unread 0
+         1798310404.873 13585 13604 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1798310404.873 13585 13604 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1798310404.873 13585 13604 I Unity   : 
+         1798310404.874 13585 13604 I Unity   : [session] window — diag thin at 2340x1080: renderer painter, draw every frame no, pulse 0; cut None, draws 1, materials 1, edge 1: Stroke/None[DASHSCENE_PROCEDURAL+DS_ONLY_STROKE] runs 1 instances 16 vertices 384
+         1798310404.874 13585 13604 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1798310404.874 13585 13604 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1798310404.874 13585 13604 I Unity   : 
+         1798310405.274 13997 13997 I dashscene-cpu: 13585 (hscene.showcase) S 1037 1037 0 0 -1 1077936448 36001 0 0 0 1474 522 0 0 10 -10 50 0 55028673 19759263744 73570 18446744073709551615 1 1 0 0 0 0 4612 1 1619039480 0 0 0 17 6 0 0 0 0 0 0 0 0 0 0 0 0 0
+         1798310405.806 14000 14000 I dashscene-cpu: 13585 (hscene.showcase) S 1037 1037 0 0 -1 1077936448 36025 0 0 0 1491 526 0 0 10 -10 50 0 55028673 19759263744 73570 18446744073709551615 1 1 0 0 0 0 4612 1 1619039480 0 0 0 17 6 0 0 0 0 0 0 0 0 0 0 0 0 0
+         1798310406.337 14003 14003 I dashscene-cpu: 13585 (hscene.showcase) S 1037 1037 0 0 -1 1077936448 36048 0 0 0 1508 529 0 0 10 -10 50 0 55028673 19759263744 73570 18446744073709551615 1 1 0 0 0 0 4612 1 1619039480 0 0 0 17 6 0 0 0 0 0 0 0 0 0 0 0 0 0
+         1798310406.865 14006 14006 I dashscene-cpu: 13585 (hscene.showcase) S 1037 1037 0 0 -1 1077936448 36071 0 0 0 1525 532 0 0 10 -10 50 0 55028673 19759263744 73628 18446744073709551615 1 1 0 0 0 0 4612 1 1619039480 0 0 0 17 6 0 0 0 0 0 0 0 0 0 0 0 0 0
+         1798310406.868   658   658 E TimeStats: [11608]-[SurfaceView[com.driftsys.dashscene.showcase/com.unity3d.player.UnityPlayerActivity](BLAST)#11608]-timeRecords is at its maximum size[64]. Ignore this when unittesting.
+         1798310407.395 14009 14009 I dashscene-cpu: 13585 (hscene.showcase) S 1037 1037 0 0 -1 1077936448 36096 0 0 0 1542 536 0 0 10 -10 50 0 55028673 19759263744 73694 18446744073709551615 1 1 0 0 0 0 4612 1 1619039480 0 0 0 17 6 0 0 0 0 0 0 0 0 0 0 0 0 0
+         1798310407.926 14012 14012 I dashscene-cpu: 13585 (hscene.showcase) S 1037 1037 0 0 -1 1077936448 36117 0 0 0 1558 540 0 0 10 -10 50 0 55028673 19759263744 73694 18446744073709551615 1 1 0 0 0 0 4612 1 1619039480 0 0 0 17 6 0 0 0 0 0 0 0 0 0 0 0 0 0
+         1798310408.459 14015 14015 I dashscene-cpu: 13585 (hscene.showcase) S 1037 1037 0 0 -1 1077936448 36141 0 0 0 1574 546 0 0 10 -10 50 0 55028673 19759263744 73694 18446744073709551615 1 1 0 0 0 0 4612 1 1619039480 0 0 0 17 6 0 0 0 0 0 0 0 0 0 0 0 0 0
+         1798310408.871 13585 13604 I Unity   : [showcase] gpu time — diag thin at 2340x1080 over 240 frames — gpu mean 0.90 p50 0.89 p95 0.94 max 1.04 ms, unread 0
+         1798310408.871 13585 13604 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1798310408.871 13585 13604 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1798310408.871 13585 13604 I Unity   : 
+         1798310408.872 13585 13604 I Unity   : [session] window — diag thin at 2340x1080: renderer painter, draw every frame no, pulse 0; cut None, draws 1, materials 1, edge 1: Stroke/None[DASHSCENE_PROCEDURAL+DS_ONLY_STROKE] runs 1 instances 16 vertices 384
+         1798310408.872 13585 13604 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1798310408.872 13585 13604 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1798310408.872 13585 13604 I Unity   : 
+         1798310408.989 14018 14018 I dashscene-cpu: 13585 (hscene.showcase) S 1037 1037 0 0 -1 1077936448 36172 0 0 0 1588 552 0 0 10 -10 50 0 55028673 19759263744 73694 18446744073709551615 1 1 0 0 0 0 4612 1 1619039480 0 0 0 17 6 0 0 0 0 0 0 0 0 0 0 0 0 0
+         1798310409.520 14021 14021 I dashscene-cpu: 13585 (hscene.showcase) S 1037 1037 0 0 -1 1077936448 36194 0 0 0 1600 562 0 0 10 -10 50 0 55028673 19759263744 73760 18446744073709551615 1 1 0 0 0 0 4612 1 1619039480 0 0 0 17 6 0 0 0 0 0 0 0 0 0 0 0 0 0
+         1798310409.975 14025 14025 I dashscene-window: entry 2 end pid=13585
+         1798310410.051   658   658 E TimeStats: [11608]-[SurfaceView[com.driftsys.dashscene.showcase/com.unity3d.player.UnityPlayerActivity](BLAST)#11608]-timeRecords is at its maximum size[64]. Ignore this when unittesting.
+         1798310410.051 14030 14030 I dashscene-cpu: 13585 (hscene.showcase) S 1037 1037 0 0 -1 1077936448 36217 0 0 0 1612 571 0 0 10 -10 50 0 55028673 19759263744 73760 18446744073709551615 1 1 0 0 0 0 4612 1 1619039480 0 0 0 17 6 0 0 0 0 0 0 0 0 0 0 0 0 0
+         1798310410.136 13585 13604 I Unity   : [session] entry diag thick: renderer painter, draw every frame no
+         1798310410.136 13585 13604 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1798310410.136 13585 13604 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Show(Int32)
+         1798310410.136 13585 13604 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1798310410.136 13585 13604 I Unity   : 
+         1798310410.154 13585 13604 I Unity   : [showcase] drew diag thick: 16 instance(s), rung RawBuffer
+         1798310410.154 13585 13604 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1798310410.154 13585 13604 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:ReportDrew()
+         1798310410.154 13585 13604 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1798310410.154 13585 13604 I Unity   : 
+         1798310410.580 14044 14044 I dashscene-cpu: 13585 (hscene.showcase) S 1037 1037 0 0 -1 1077936448 36260 0 0 0 1625 576 0 0 10 -10 50 0 55028673 19759943680 73809 18446744073709551615 1 1 0 0 0 0 4612 1 1619039480 0 0 0 17 6 0 0 0 0 0 0 0 0 0 0 0 0 0
+         1798310411.108 14047 14047 I dashscene-cpu: 13585 (hscene.showcase) S 1037 1037 0 0 -1 1077936448 36284 0 0 0 1639 581 0 0 10 -10 50 0 55028673 19759943680 73809 18446744073709551615 1 1 0 0 0 0 4612 1 1619039480 0 0 0 17 6 0 0 0 0 0 0 0 0 0 0 0 0 0
+         1798310411.635 14050 14050 I dashscene-cpu: 13585 (hscene.showcase) S 1037 1037 0 0 -1 1077936448 36305 0 0 0 1652 586 0 0 10 -10 50 0 55028673 19759943680 73875 18446744073709551615 1 1 0 0 0 0 4612 1 1619039480 0 0 0 17 6 0 0 0 0 0 0 0 0 0 0 0 0 0
+         1798310412.165 14053 14053 I dashscene-cpu: 13585 (hscene.showcase) S 1037 1037 0 0 -1 1077936448 36330 0 0 0 1668 592 0 0 10 -10 50 0 55028673 19759943680 73887 18446744073709551615 1 1 0 0 0 0 4612 1 1619039480 0 0 0 17 6 0 0 0 0 0 0 0 0 0 0 0 0 0
+         1798310412.696 14056 14056 I dashscene-cpu: 13585 (hscene.showcase) S 1037 1037 0 0 -1 1077936448 36353 0 0 0 1683 599 0 0 10 -10 50 0 55028673 19759943680 73887 18446744073709551615 1 1 0 0 0 0 4612 1 1619039480 0 0 0 17 6 0 0 0 0 0 0 0 0 0 0 0 0 0
+         1798310413.228 14059 14059 I dashscene-cpu: 13585 (hscene.showcase) S 1037 1037 0 0 -1 1077936448 36378 0 0 0 1700 603 0 0 10 -10 50 0 55028673 19759943680 73887 18446744073709551615 1 1 0 0 0 0 4612 1 1619039480 0 0 0 17 6 0 0 0 0 0 0 0 0 0 0 0 0 0

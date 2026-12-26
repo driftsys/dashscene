@@ -1,0 +1,12 @@
+diff --git a/unity/com.driftsys.dashscene/Runtime/Shaders/DashsceneInstance.hlsl b/unity/com.driftsys.dashscene/Runtime/Shaders/DashsceneInstance.hlsl
+index c4ba8404..13ac7f29 100644
+--- a/unity/com.driftsys.dashscene/Runtime/Shaders/DashsceneInstance.hlsl
++++ b/unity/com.driftsys.dashscene/Runtime/Shaders/DashsceneInstance.hlsl
+@@ -1095,6 +1095,7 @@ DsVaryings DsVertex(DsAttributes input)
+     float2 low = corner.z > 0.5 ? holeLo : lo;
+     float2 high = corner.z > 0.5 ? holeHi : hi;
+     float2 local = float2(corner.x > 0.5 ? high.x : low.x, corner.y > 0.5 ? high.y : low.y);
++    if (input.vertexID / 6u == 0u) { local.x += (corner.x > 0.5 ? -0.02 : 0.02) * _DsGlobals.x; }
+ #else
+ #ifdef DASHSCENE_PROCEDURAL
+     float2 corner = DsProceduralCorner(input.vertexID);

@@ -1,0 +1,27 @@
+== compare
+00.png               640x480 RGBA  0 pixels differ, largest 0 levels
+01.png               640x480 RGBA  0 pixels differ, largest 0 levels
+02.png               640x480 RGBA  0 pixels differ, largest 0 levels
+03.png               640x480 RGBA  0 pixels differ, largest 0 levels
+04.png               640x480 RGBA  0 pixels differ, largest 0 levels
+05.png               640x480 RGBA  0 pixels differ, largest 0 levels
+06.png               640x480 RGBA  0 pixels differ, largest 0 levels
+7 pictures compared, 0 failed, limits 0 pixels and 0 levels
+compare rc=0
+== render
+clip-general-unclipped.png 1024x768 RGBA  0 pixels differ, largest 0 levels
+clip-general.png     1024x768 RGBA  0 pixels differ, largest 0 levels
+clip-loop.png        1024x768 RGBA  0 pixels differ, largest 0 levels
+clip.png             1024x768 RGBA  0 pixels differ, largest 0 levels
+control.png          1024x768 RGBA  0 pixels differ, largest 0 levels
+cutout-high.png      1024x768 RGBA  0 pixels differ, largest 0 levels
+cutout-low.png       1024x768 RGBA  0 pixels differ, largest 0 levels
+order.png            1024x768 RGBA  0 pixels differ, largest 0 levels
+overlay.png          1024x768 RGBA  0 pixels differ, largest 0 levels
+settle-1.png         1024x768 RGBA  0 pixels differ, largest 0 levels
+settle-60.png        1024x768 RGBA  0 pixels differ, largest 0 levels
+settle.png           1024x768 RGBA  0 pixels differ, largest 0 levels
+thread-cost.png      1024x768 RGBA  0 pixels differ, largest 0 levels
+13 pictures compared, 0 failed, limits 0 pixels and 0 levels
+render rc=0
+gles: 30 of       30 equal; base-2 holds       30

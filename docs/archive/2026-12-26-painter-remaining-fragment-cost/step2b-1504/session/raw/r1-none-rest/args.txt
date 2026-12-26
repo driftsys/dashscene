@@ -1,0 +1,1 @@
+-renderer none -pulse 0 -entries surfaces,typography,layout

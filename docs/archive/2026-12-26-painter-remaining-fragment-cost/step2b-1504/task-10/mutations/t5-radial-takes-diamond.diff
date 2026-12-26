@@ -1,0 +1,13 @@
+diff --git a/unity/com.driftsys.dashscene/Runtime/DrawRouting.cs b/unity/com.driftsys.dashscene/Runtime/DrawRouting.cs
+index 9b859d49..f8ce6f4d 100644
+--- a/unity/com.driftsys.dashscene/Runtime/DrawRouting.cs
++++ b/unity/com.driftsys.dashscene/Runtime/DrawRouting.cs
+@@ -388,7 +388,7 @@ namespace Driftsys.Dashscene
+             var type = inputs.Paints[
+                 ((inputs.GradientBase + (row * PaintHeap.GradientWords) + 1) * 4) + 2];
+             return type == (float)GradientKind.Linear ? OrderedProgram.Linear
+-                : type == (float)GradientKind.Radial ? OrderedProgram.Radial
++                : type == (float)GradientKind.Radial ? OrderedProgram.Diamond
+                 : type == (float)GradientKind.Angular ? OrderedProgram.Angular
+                 : type == (float)GradientKind.Diamond ? OrderedProgram.Diamond
+                 : OrderedProgram.General;

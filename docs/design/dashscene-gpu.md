@@ -879,6 +879,17 @@ that made the compiled Unity shaders larger.
 `the_per_pixel_stroke_part_agrees_with_stroke_coverage` checks that the two give
 the same coverage. This painter calls the whole functions only.
 
+**`stroke_hole_inset` is a part of no whole function.** It gives a depth inside
+a box from which its stroke covers nothing, for a painter that does not draw the
+stroke's empty middle. The depth is sufficient and not the least: at a round
+corner the empty middle begins nearer the edge, and a pill, whose radius is half
+its short side, gets no hole although its middle can be empty. A radius below
+zero counts as none: the load gate refuses one, and a producer that stages
+properties meets no check. The function is in the library because it states
+where `stroke_coverage` is zero. This painter does not call it. The Unity
+painter does, on its ordered path ([unity-csharp-host.md](unity-csharp-host.md),
+"Two draw paths").
+
 **Four of `sdf.wgsl`'s functions have no probe of their own**, and the
 _membership_ is asserted even though the count here is not.
 `every_function_in_the_shader_library_is_probed_or_named_as_a_helper` reads the
@@ -930,7 +941,10 @@ under the name of the claim it makes:
   The same test also asserts a relation _between_ probes — an Inside and an
   Outside stroke of one width cover disjoint sides — which is not a row either.
   `the_per_pixel_stroke_part_agrees_with_stroke_coverage` is a relation of the
-  same kind, between two functions.
+  same kind, between two functions. `a_stroke_covers_nothing_inside_its_hole` is
+  one between five: at every sampled point of the middle that
+  `stroke_hole_inset` reports, `stroke_coverage` is exactly zero, with the
+  clamped radii, the band and the distance that the library itself gives.
 - **It is a fixture-validity guard**, asserting that the probes could fail.
   `the_gradient_frames_in_the_file_can_fail_a_wrong_painter` and
   `the_stop_ramps_in_the_file_can_fail_a_wrong_painter` read the committed file

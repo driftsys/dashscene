@@ -1,0 +1,1 @@
+-renderer painter -pulse 0 -gate-cut FullQuadStrokes -entries surfaces,typography,layout,S1,RR1,G1,A6,K400,rows33,thin,thick,stroke

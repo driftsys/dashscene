@@ -1,0 +1,74 @@
+19:13:38 cost r1-painter-rest start: -renderer painter -pulse 0 -entries surfaces,typography,layout; hash ok; battery 21.7 C, thermal 0, cores 0-7, governor schedutil
+19:15:04 cost r1-painter-rest end: hash ok; battery 21.8 C, thermal 0, cores 0-7, governor schedutil; surfaces gpu 2.026 cpu 7.25 draws [19]; typography gpu 1.484 cpu 6.86 draws [12]; layout gpu 1.460 cpu 6.78 draws [4]
+19:15:12 cost r1-canvas-rest start: -renderer canvas -pulse 0 -entries surfaces,typography,layout; hash ok; battery 21.8 C, thermal 0, cores 0-7, governor schedutil
+19:16:38 cost r1-canvas-rest end: hash ok; battery 21.9 C, thermal 0, cores 0-7, governor schedutil; surfaces gpu 2.116 cpu 7.24 draws []; typography gpu 1.562 cpu 6.93 draws []; layout gpu 2.128 cpu 6.83 draws []
+19:16:47 cost r1-none-rest start: -renderer none -pulse 0 -entries surfaces,typography,layout; hash ok; battery 21.9 C, thermal 0, cores 0-7, governor schedutil
+19:18:13 cost r1-none-rest end: hash ok; battery 21.9 C, thermal 0, cores 0-7, governor schedutil; surfaces gpu 0.690 cpu 6.30 draws []; typography gpu 0.690 cpu 6.22 draws []; layout gpu 0.690 cpu 6.21 draws []
+19:18:21 cost r1-painter-docs start: -renderer painter -pulse 0 -entries G1,A6; hash ok; battery 21.9 C, thermal 0, cores 0-7, governor schedutil
+19:19:23 cost r1-painter-docs end: hash ok; battery 21.9 C, thermal 0, cores 0-7, governor schedutil; G1 gpu 1.020 cpu 6.66 draws [1]; A6 gpu 2.508 cpu 6.74 draws [1]
+19:19:31 cost r1-canvas-docs start: -renderer canvas -pulse 0 -entries G1,A6; hash ok; battery 21.9 C, thermal 0, cores 0-7, governor schedutil
+19:20:33 cost r1-canvas-docs end: hash ok; battery 21.9 C, thermal 0, cores 0-7, governor schedutil; G1 gpu 0.994 cpu 6.68 draws []; A6 gpu 2.548 cpu 6.74 draws []
+19:20:41 cost r1-painter-pulse start: -renderer painter -pulse 0.5 -entries surfaces,typography,layout; hash ok; battery 21.9 C, thermal 0, cores 0-7, governor schedutil
+19:22:08 cost r1-painter-pulse end: hash ok; battery 22.0 C, thermal 0, cores 0-7, governor schedutil; surfaces gpu 1.978 cpu 7.97 draws [19]; typography gpu 1.520 cpu 7.76 draws [12]; layout gpu 1.452 cpu 7.35 draws [2]
+19:22:16 cost r1-canvas-pulse start: -renderer canvas -pulse 0.5 -entries surfaces,typography,layout; hash ok; battery 22.0 C, thermal 0, cores 0-7, governor schedutil
+19:23:45 cost r1-canvas-pulse end: hash ok; battery 22.0 C, thermal 0, cores 0-7, governor schedutil; surfaces gpu 2.086 cpu 8.54 draws []; typography gpu 1.608 cpu 7.91 draws []; layout gpu 2.140 cpu 7.64 draws []
+19:23:54 cost r1-strokes-hollow start: -renderer painter -pulse 0 -entries thin,thick; hash ok; battery 22.0 C, thermal 0, cores 0-7, governor schedutil
+19:24:56 cost r1-strokes-hollow end: hash ok; battery 22.0 C, thermal 0, cores 0-7, governor schedutil; thin gpu 0.890 cpu 6.69 draws [1]; thick gpu 1.958 cpu 6.70 draws [1]
+19:25:05 cost r1-strokes-full start: -renderer painter -pulse 0 -gate-cut FullQuadStrokes -entries thin,thick; hash ok; battery 22.0 C, thermal 0, cores 0-7, governor schedutil
+19:26:07 cost r1-strokes-full end: hash ok; battery 22.0 C, thermal 0, cores 0-7, governor schedutil; thin gpu 2.774 cpu 6.91 draws [1]; thick gpu 2.766 cpu 6.76 draws [1]
+19:26:15 cost r1-rows-product start: -renderer painter -pulse 0 -entries rows33; hash ok; battery 22.0 C, thermal 0, cores 0-7, governor schedutil
+19:26:53 cost r1-rows-product end: hash ok; battery 22.0 C, thermal 0, cores 0-7, governor schedutil; rows33 gpu 1.636 cpu 7.81 draws [66]
+19:27:01 cost r1-rows-general start: -renderer painter -pulse 0 -gate-cut General -entries rows33; hash ok; battery 22.0 C, thermal 0, cores 0-7, governor schedutil
+19:27:39 cost r1-rows-general end: hash ok; battery 22.0 C, thermal 0, cores 0-7, governor schedutil; rows33 gpu 1.786 cpu 14.52 draws [66]
+19:27:39 REFUSED r1-rows-general, kept as refused/r1-rows-general-1: rows33: 812 composed frames in 25 s
+19:27:48 cost r1-rows-general start: -renderer painter -pulse 0 -gate-cut General -entries rows33; hash ok; battery 22.0 C, thermal 0, cores 0-7, governor schedutil
+19:28:24 cost r1-rows-general end: hash ok; battery 22.0 C, thermal 0, cores 0-7, governor schedutil; rows33 gpu 1.752 cpu 7.81 draws [66]
+19:28:32 cost r1-every start: -renderer painter -pulse 0 -draw-every-frame -entries surfaces,typography,layout,rows33,K400; hash ok; battery 22.0 C, thermal 0, cores 0-7, governor schedutil
+19:30:50 cost r1-every end: hash ok; battery 22.0 C, thermal 0, cores 0-7, governor schedutil; surfaces gpu 2.110 cpu 14.18 draws [19]; typography gpu 1.580 cpu 13.82 draws [12]; layout gpu 1.516 cpu 13.14 draws [4]; rows33 gpu 1.642 cpu 15.13 draws [66]; K400 gpu 0.774 cpu 11.56 draws [1]
+19:30:50 REFUSED r1-every, kept as refused/r1-every-1: surfaces: 814 composed frames in 25 s | typography: 840 composed frames in 25 s | layout: 840 composed frames in 25 s | rows33: 848 composed frames in 25 s | K400: 933 composed frames in 25 s
+19:30:58 cost r1-every start: -renderer painter -pulse 0 -draw-every-frame -entries surfaces,typography,layout,rows33,K400; hash ok; battery 22.0 C, thermal 0, cores 0-7, governor schedutil
+19:33:16 cost r1-every end: hash ok; battery 22.1 C, thermal 0, cores 0-7, governor schedutil; surfaces gpu 2.008 cpu 7.69 draws [19]; typography gpu 1.486 cpu 7.49 draws [12]; layout gpu 1.448 cpu 7.09 draws [4]; rows33 gpu 1.612 cpu 8.36 draws [66]; K400 gpu 0.692 cpu 7.16 draws [1]
+19:33:24 cost r2-every start: -renderer painter -pulse 0 -draw-every-frame -entries K400,rows33,layout,typography,surfaces; hash ok; battery 22.1 C, thermal 0, cores 0-7, governor schedutil
+19:35:41 cost r2-every end: hash ok; battery 22.1 C, thermal 0, cores 0-7, governor schedutil; K400 gpu 0.700 cpu 7.18 draws [1]; rows33 gpu 1.598 cpu 8.22 draws [66]; layout gpu 1.446 cpu 7.08 draws [4]; typography gpu 1.474 cpu 7.36 draws [12]; surfaces gpu 2.010 cpu 7.69 draws [19]
+19:35:50 cost r2-rows-general start: -renderer painter -pulse 0 -gate-cut General -entries rows33; hash ok; battery 22.1 C, thermal 0, cores 0-7, governor schedutil
+19:36:26 cost r2-rows-general end: hash ok; battery 22.1 C, thermal 0, cores 0-7, governor schedutil; rows33 gpu 1.778 cpu 7.78 draws [66]
+19:36:26 REFUSED r2-rows-general, kept as refused/r2-rows-general-1: rows33: the compositor missed 710 frames in 25 s
+19:36:34 cost r2-rows-general start: -renderer painter -pulse 0 -gate-cut General -entries rows33; hash ok; battery 22.1 C, thermal 0, cores 0-7, governor schedutil
+19:37:10 cost r2-rows-general end: hash ok; battery 22.1 C, thermal 0, cores 0-7, governor schedutil; rows33 gpu 1.740 cpu 7.71 draws [66]
+19:37:18 cost r2-rows-product start: -renderer painter -pulse 0 -entries rows33; hash ok; battery 22.1 C, thermal 0, cores 0-7, governor schedutil
+19:37:54 cost r2-rows-product end: hash ok; battery 22.1 C, thermal 0, cores 0-7, governor schedutil; rows33 gpu 1.628 cpu 7.68 draws [66]
+19:38:02 cost r2-strokes-full start: -renderer painter -pulse 0 -gate-cut FullQuadStrokes -entries thick,thin; hash ok; battery 22.1 C, thermal 0, cores 0-7, governor schedutil
+19:39:04 cost r2-strokes-full end: hash ok; battery 22.1 C, thermal 0, cores 0-7, governor schedutil; thick gpu 2.760 cpu 6.79 draws [1]; thin gpu 2.774 cpu 6.65 draws [1]
+19:39:12 cost r2-strokes-hollow start: -renderer painter -pulse 0 -entries thick,thin; hash ok; battery 22.1 C, thermal 0, cores 0-7, governor schedutil
+19:40:14 cost r2-strokes-hollow end: hash ok; battery 22.2 C, thermal 0, cores 0-7, governor schedutil; thick gpu 1.966 cpu 6.79 draws [1]; thin gpu 0.892 cpu 6.48 draws [1]
+19:40:22 cost r2-canvas-pulse start: -renderer canvas -pulse 0.5 -entries layout,typography,surfaces; hash ok; battery 22.2 C, thermal 0, cores 0-7, governor schedutil
+19:41:49 cost r2-canvas-pulse end: hash ok; battery 22.2 C, thermal 0, cores 0-7, governor schedutil; layout gpu 2.104 cpu 7.97 draws []; typography gpu 1.532 cpu 8.07 draws []; surfaces gpu 2.176 cpu 8.39 draws []
+19:41:57 cost r2-painter-pulse start: -renderer painter -pulse 0.5 -entries layout,typography,surfaces; hash ok; battery 22.3 C, thermal 0, cores 0-7, governor schedutil
+19:43:24 cost r2-painter-pulse end: hash ok; battery 22.3 C, thermal 0, cores 0-7, governor schedutil; layout gpu 1.414 cpu 7.26 draws [2, 4]; typography gpu 1.480 cpu 7.55 draws [12]; surfaces gpu 1.990 cpu 7.91 draws [19]
+19:43:32 cost r2-canvas-docs start: -renderer canvas -pulse 0 -entries A6,G1; hash ok; battery 22.3 C, thermal 0, cores 0-7, governor schedutil
+19:44:34 cost r2-canvas-docs end: hash ok; battery 22.3 C, thermal 0, cores 0-7, governor schedutil; A6 gpu 2.530 cpu 6.82 draws []; G1 gpu 1.030 cpu 6.58 draws []
+19:44:42 cost r2-painter-docs start: -renderer painter -pulse 0 -entries A6,G1; hash ok; battery 22.3 C, thermal 0, cores 0-7, governor schedutil
+19:45:43 cost r2-painter-docs end: hash ok; battery 22.4 C, thermal 0, cores 0-7, governor schedutil; A6 gpu 2.508 cpu 6.82 draws [1]; G1 gpu 1.020 cpu 6.42 draws [1]
+19:45:51 cost r2-canvas-rest start: -renderer canvas -pulse 0 -entries layout,typography,surfaces; hash ok; battery 22.4 C, thermal 0, cores 0-7, governor schedutil
+19:47:17 cost r2-canvas-rest end: hash ok; battery 22.4 C, thermal 0, cores 0-7, governor schedutil; layout gpu 2.118 cpu 6.93 draws []; typography gpu 1.550 cpu 7.05 draws []; surfaces gpu 2.152 cpu 7.19 draws []
+19:47:26 cost r2-painter-rest start: -renderer painter -pulse 0 -entries layout,typography,surfaces; hash ok; battery 22.4 C, thermal 0, cores 0-7, governor schedutil
+19:48:52 cost r2-painter-rest end: hash ok; battery 22.4 C, thermal 0, cores 0-7, governor schedutil; layout gpu 1.448 cpu 7.01 draws [4]; typography gpu 1.510 cpu 7.08 draws [12]; surfaces gpu 2.034 cpu 7.39 draws [19]
+19:49:01 cost r3-painter-rest start: -renderer painter -pulse 0 -entries surfaces,typography,layout; hash ok; battery 22.4 C, thermal 0, cores 0-7, governor schedutil
+19:50:27 cost r3-painter-rest end: hash ok; battery 22.4 C, thermal 0, cores 0-7, governor schedutil; surfaces gpu 2.040 cpu 7.25 draws [19]; typography gpu 1.520 cpu 6.88 draws [12]; layout gpu 1.462 cpu 6.64 draws [4]
+19:50:35 cost r3-canvas-rest start: -renderer canvas -pulse 0 -entries surfaces,typography,layout; hash ok; battery 22.4 C, thermal 0, cores 0-7, governor schedutil
+19:52:03 cost r3-canvas-rest end: hash ok; battery 22.5 C, thermal 0, cores 0-7, governor schedutil; surfaces gpu 2.130 cpu 7.16 draws []; typography gpu 1.570 cpu 6.83 draws []; layout gpu 2.120 cpu 6.65 draws []
+19:52:11 cost r4-canvas-rest start: -renderer canvas -pulse 0 -entries layout,typography,surfaces; hash ok; battery 22.5 C, thermal 0, cores 0-7, governor schedutil
+19:53:37 cost r4-canvas-rest end: hash ok; battery 22.5 C, thermal 0, cores 0-7, governor schedutil; layout gpu 2.120 cpu 6.93 draws []; typography gpu 1.570 cpu 7.03 draws []; surfaces gpu 2.156 cpu 7.24 draws []
+19:53:45 cost r4-painter-rest start: -renderer painter -pulse 0 -entries layout,typography,surfaces; hash ok; battery 22.5 C, thermal 0, cores 0-7, governor schedutil
+19:55:12 cost r4-painter-rest end: hash ok; battery 22.5 C, thermal 0, cores 0-7, governor schedutil; layout gpu 1.450 cpu 6.78 draws [4]; typography gpu 1.498 cpu 6.80 draws [12]; surfaces gpu 2.042 cpu 7.31 draws [19]
+19:55:20 cost r5-painter-rest start: -renderer painter -pulse 0 -entries surfaces,typography,layout; hash ok; battery 22.5 C, thermal 0, cores 0-7, governor schedutil
+19:56:46 cost r5-painter-rest end: hash ok; battery 22.6 C, thermal 0, cores 0-7, governor schedutil; surfaces gpu 2.040 cpu 7.21 draws [19]; typography gpu 1.520 cpu 6.89 draws [12]; layout gpu 1.464 cpu 6.64 draws [4]
+19:56:54 cost r5-canvas-rest start: -renderer canvas -pulse 0 -entries surfaces,typography,layout; hash ok; battery 22.6 C, thermal 0, cores 0-7, governor schedutil
+19:58:21 cost r5-canvas-rest end: hash ok; battery 22.6 C, thermal 0, cores 0-7, governor schedutil; surfaces gpu 2.112 cpu 6.99 draws []; typography gpu 1.572 cpu 6.91 draws []; layout gpu 2.134 cpu 6.80 draws []
+19:58:29 cost r6-none-rest start: -renderer none -pulse 0 -entries layout,typography,surfaces; hash ok; battery 22.6 C, thermal 0, cores 0-7, governor schedutil
+19:59:56 cost r6-none-rest end: hash ok; battery 22.5 C, thermal 0, cores 0-7, governor schedutil; layout gpu 0.698 cpu 6.20 draws []; typography gpu 0.694 cpu 6.05 draws []; surfaces gpu 0.696 cpu 6.04 draws []
+20:00:04 cost r6-canvas-rest start: -renderer canvas -pulse 0 -entries layout,typography,surfaces; hash ok; battery 22.5 C, thermal 0, cores 0-7, governor schedutil
+20:01:30 cost r6-canvas-rest end: hash ok; battery 22.5 C, thermal 0, cores 0-7, governor schedutil; layout gpu 2.118 cpu 6.93 draws []; typography gpu 1.550 cpu 7.09 draws []; surfaces gpu 2.148 cpu 7.12 draws []
+20:01:39 cost r6-painter-rest start: -renderer painter -pulse 0 -entries layout,typography,surfaces; hash ok; battery 22.5 C, thermal 0, cores 0-7, governor schedutil
+20:03:05 cost r6-painter-rest end: hash ok; battery 22.6 C, thermal 0, cores 0-7, governor schedutil; layout gpu 1.456 cpu 6.75 draws [4]; typography gpu 1.506 cpu 6.82 draws [12]; surfaces gpu 2.044 cpu 7.34 draws [19]
+rounds complete

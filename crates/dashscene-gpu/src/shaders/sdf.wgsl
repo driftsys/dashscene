@@ -380,6 +380,40 @@ fn stroke_coverage(d: f32, width: f32, align: f32, aa: f32) -> f32 {
     return clamp(coverage(d - band.y, aa) - coverage(d - band.x, aa), 0.0, 1.0);
 }
 
+// A depth inside a box at which its stroke is certain to have ended. A point at
+// least this far from all four edges has a `stroke_coverage` of exactly zero,
+// so a painter need not draw it.
+//
+// The depth is sufficient and not the least. Inside a round corner the stroke
+// ends nearer the edges than the corner's radius, so the empty middle can begin
+// before this depth.
+//
+// `band_lo` is `stroke_band`'s `lo`. `radii` must be `clamp_radii`'s result for
+// the box, and `margin` the edge width that the coverage is evaluated with, in
+// the units of the box. Nothing here checks either.
+//
+// Deeper than the largest corner radius, `rounded_box_sdf` is minus the depth
+// under the nearest edge. Deeper than the band and half an edge width as well,
+// both ramps of `stroke_coverage` are one and their difference is zero. The
+// margin is a whole edge width, so half of one is left against rounding.
+//
+// A radius below zero counts as none. The load gate refuses one, but a producer
+// that stages properties through the arena meets no check, and `clamp_radii`
+// keeps the sign. Inside the box `rounded_box_sdf` then gives the distance to a
+// sharp corner, so the depth must not be less than for one.
+//
+// The result does not depend on the size of the box. Where it is half the
+// width or half the height or more, this depth leaves no hole, and the caller
+// must stop the inset at the centre. That does not mean that the stroke covers
+// the middle: a pill gets no hole here, and its middle can be empty. A box of
+// zero size gets none while `margin` is above zero.
+//
+// No function of this file calls it.
+fn stroke_hole_inset(band_lo: f32, radii: vec4f, margin: f32) -> f32 {
+    let largest = max(max(radii.x, radii.y), max(radii.z, radii.w));
+    return max(-band_lo, 0.0) + max(largest, 0.0) + margin;
+}
+
 // ---------------------------------------------------------------------------
 // The blurred rounded rectangle — a drop shadow's coverage
 // ---------------------------------------------------------------------------

@@ -1,0 +1,25 @@
+pulse layout     composed  n=2/2 painter 7.317 Canvas 7.812 difference -0.495 band 0.347 below; rounds -0.292 -0.699
+pulse layout     layer     n=2/2 painter 8.555 Canvas 9.470 difference -0.915 band 0.560 below; rounds -1.010 -0.820
+pulse layout     player    n=2/2 painter 7.295 Canvas 7.788 difference -0.494 band 0.360 below; rounds -0.280 -0.707
+pulse layout     sum       n=2/2 painter 7.296 Canvas 7.790 difference -0.494 band 0.361 below; rounds -0.281 -0.707
+pulse surfaces   composed  n=2/2 painter 7.982 Canvas 8.514 difference -0.532 band 0.049 below; rounds -0.571 -0.492
+pulse surfaces   layer     n=2/2 painter 11.655 Canvas 12.200 difference -0.545 band 4.990 no result; rounds -1.660 +0.570
+pulse surfaces   player    n=2/2 painter 7.905 Canvas 8.395 difference -0.490 band 0.089 below; rounds -0.481 -0.500
+pulse surfaces   sum       n=2/2 painter 7.929 Canvas 8.409 difference -0.480 band 0.044 below; rounds -0.485 -0.475
+pulse typography composed  n=2/2 painter 7.701 Canvas 8.004 difference -0.303 band 0.192 below; rounds -0.147 -0.459
+pulse typography layer     n=2/2 painter 11.295 Canvas 9.565 difference +1.730 band 4.310 no result; rounds +0.310 +3.150
+pulse typography player    n=2/2 painter 7.628 Canvas 7.953 difference -0.325 band 0.198 below; rounds -0.149 -0.501
+pulse typography sum       n=2/2 painter 7.645 Canvas 7.980 difference -0.335 band 0.192 below; rounds -0.146 -0.524
+rest  layout     composed  n=6/6 painter 6.834 Canvas 6.928 difference -0.094 band 0.318 no result; rounds -0.041 +0.016 -0.037 -0.182 -0.179 -0.140
+rest  layout     layer     n=6/6 painter 9.943 Canvas 10.868 difference -0.925 band 5.070 no result; rounds -1.820 -2.990 -0.760 +1.390 -1.030 -0.340
+rest  layout     player    n=6/6 painter 6.766 Canvas 6.838 difference -0.072 band 0.373 no result; rounds -0.015 +0.079 -0.015 -0.145 -0.156 -0.181
+rest  layout     sum       n=6/6 painter 6.766 Canvas 6.838 difference -0.072 band 0.374 no result; rounds -0.015 +0.081 -0.014 -0.147 -0.159 -0.179
+rest  surfaces   composed  n=6/6 painter 7.390 Canvas 7.309 difference +0.081 band 0.361 no result; rounds +0.012 -0.056 +0.032 -0.032 +0.179 +0.350
+rest  surfaces   layer     n=6/6 painter 11.547 Canvas 12.795 difference -1.248 band 7.700 no result; rounds -0.910 -7.370 -4.600 +0.200 +2.070 +3.120
+rest  surfaces   player    n=6/6 painter 7.266 Canvas 7.141 difference +0.125 band 0.223 no result; rounds +0.022 +0.175 +0.094 +0.044 +0.224 +0.192
+rest  surfaces   sum       n=6/6 painter 7.290 Canvas 7.152 difference +0.138 band 0.252 no result; rounds +0.022 +0.201 +0.095 +0.067 +0.224 +0.220
+rest  typography composed  n=6/6 painter 6.946 Canvas 7.044 difference -0.099 band 0.249 no result; rounds -0.066 -0.010 +0.011 -0.263 -0.026 -0.237
+rest  typography layer     n=6/6 painter 10.223 Canvas 11.358 difference -1.135 band 7.240 no result; rounds -0.850 -1.600 -2.400 -0.770 -2.160 +0.970
+rest  typography player    n=6/6 painter 6.873 Canvas 6.944 difference -0.071 band 0.282 no result; rounds -0.048 +0.056 +0.042 -0.205 -0.026 -0.243
+rest  typography sum       n=6/6 painter 6.888 Canvas 6.969 difference -0.082 band 0.282 no result; rounds -0.043 +0.027 +0.052 -0.233 -0.022 -0.271
+frames in the layer's count: 667 to 1507

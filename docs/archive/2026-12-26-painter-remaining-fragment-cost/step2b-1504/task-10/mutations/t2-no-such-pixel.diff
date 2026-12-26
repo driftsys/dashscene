@@ -1,0 +1,13 @@
+diff --git a/unity/render-gate/DashsceneRenderGate.cs b/unity/render-gate/DashsceneRenderGate.cs
+index 277e3d90..b0a040fc 100644
+--- a/unity/render-gate/DashsceneRenderGate.cs
++++ b/unity/render-gate/DashsceneRenderGate.cs
+@@ -3135,7 +3135,7 @@ public sealed class DashsceneRenderGate : MonoBehaviour
+     /// How far inside an edge, in document units, a pixel centre may lie for
+     /// [`JudgeHardEdges`]. With lengths divided by one, as `DsVertex` does for a
+     /// width of zero, a ramp has nine tenths of full coverage there.
+-    private const float MostInsideAHardEdge = 0.4f;
++    private const float MostInsideAHardEdge = 0.3f;
+ 
+     /// At an edge width of zero a pixel just inside an edge has the node's own
+     /// colour, for an edge of a solid, of a stroke and of a clip box.

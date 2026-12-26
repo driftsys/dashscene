@@ -1,0 +1,12 @@
+00.png               640x480 RGBA  1 pixels differ, largest 3 levels  FAIL
+1 pictures compared, 1 failed, limits 0 pixels and 0 levels
+rc=1 wanted 1: --names 00.png against <scratch>/pixel
+01.png               640x480 RGBA  0 pixels differ, largest 0 levels
+02.png               640x480 RGBA  0 pixels differ, largest 0 levels
+2 pictures compared, 0 failed, limits 0 pixels and 0 levels
+rc=0 wanted 0: --names 01.png,02.png against <scratch>/pixel
+'00.png' is not in <scratch>/missing
+rc=2 wanted 2: --names 00.png against <scratch>/missing
+01.png               640x480 RGBA  0 pixels differ, largest 0 levels
+1 pictures compared, 0 failed, limits 0 pixels and 0 levels
+rc=0 wanted 0: --names 01.png against <scratch>/missing

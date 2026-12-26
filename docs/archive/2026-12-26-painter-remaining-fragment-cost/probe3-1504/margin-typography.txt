@@ -1,0 +1,11 @@
+p       1.768 1.770 1.776 1.770 1.770 1.770  mean 1.771 range 0.008; all windows: n 39 median 1.770 min 1.60 max 2.91
+ramp    1.616 1.640 1.614 1.614 1.620 1.614  mean 1.620 range 0.026; all windows: n 36 median 1.620 min 1.51 max 1.64
+textk   1.730 1.730 1.730 1.730 1.732 1.730  mean 1.730 range 0.002; all windows: n 36 median 1.730 min 1.71 max 1.74
+port    1.544 1.564 1.570 1.590 1.566 1.570  mean 1.567 range 0.046; all windows: n 36 median 1.570 min 1.45 max 1.60
+wq      1.586 1.536 1.562 1.568 1.560 1.570  mean 1.564 range 0.050; all windows: n 36 median 1.570 min 1.46 max 1.59
+canvas  1.598 1.600 1.610 1.636 1.608 1.636  mean 1.615 range 0.038; all windows: n 34 median 1.610 min 1.57 max 2.33
+p minus canvas +0.170 +0.170 +0.166 +0.134 +0.162 +0.134 mean +0.156
+ramp minus canvas +0.018 +0.040 +0.004 -0.022 +0.012 -0.022 mean +0.005
+textk minus canvas +0.132 +0.130 +0.120 +0.094 +0.124 +0.094 mean +0.116
+port minus canvas -0.054 -0.036 -0.040 -0.046 -0.042 -0.066 mean -0.047
+wq minus canvas -0.012 -0.064 -0.048 -0.068 -0.048 -0.066 mean -0.051

@@ -1,0 +1,425 @@
+   Compiling proc-macro2 v1.0.107
+   Compiling quote v1.0.47
+   Compiling unicode-ident v1.0.24
+   Compiling bitflags v2.13.1
+   Compiling cfg-if v1.0.4
+   Compiling libc v0.2.189
+   Compiling libm v0.2.16
+   Compiling thiserror v2.0.19
+   Compiling cfg_aliases v0.2.2
+   Compiling arrayvec v0.7.8
+   Compiling equivalent v1.0.2
+   Compiling objc2 v0.6.4
+   Compiling semver v1.0.28
+   Compiling allocator-api2 v0.2.21
+   Compiling foldhash v0.2.0
+   Compiling rustc_version v0.4.1
+   Compiling hashbrown v0.17.1
+   Compiling objc2-encode v4.1.0
+   Compiling autocfg v1.5.1
+   Compiling num-traits v0.2.19
+   Compiling log v0.4.33
+   Compiling zerocopy v0.8.55
+   Compiling once_cell v1.21.4
+   Compiling smallvec v1.15.2
+   Compiling indexmap v2.14.0
+   Compiling find-msvc-tools v0.1.9
+   Compiling shlex v2.0.1
+   Compiling rustc-hash v1.1.0
+   Compiling naga v30.0.0
+   Compiling cc v1.4.0
+   Compiling bit-vec v0.9.1
+   Compiling serde_core v1.0.229
+   Compiling parking_lot_core v0.9.12
+   Compiling unicode-width v0.2.2
+   Compiling bit-set v0.10.0
+   Compiling codespan-reporting v0.13.1
+   Compiling flatbuffers v25.12.19
+   Compiling static_assertions v1.1.0
+   Compiling scopeguard v1.2.0
+   Compiling raw-window-handle v0.6.2
+   Compiling lock_api v0.4.14
+   Compiling syn v3.0.3
+   Compiling syn v2.0.119
+   Compiling wgpu-hal v30.0.0
+   Compiling constant_time_eq v0.4.2
+   Compiling arrayref v0.3.9
+   Compiling dashbuf v0.0.0 (<worktrees>/scratch-task10/crates/dashbuf)
+   Compiling serde v1.0.229
+   Compiling parking_lot v0.12.5
+   Compiling blake3 v1.8.5
+   Compiling memmap2 v0.9.11
+   Compiling heapless v0.7.17
+   Compiling byteorder v1.5.0
+   Compiling version_check v0.9.5
+   Compiling profiling v1.0.18
+   Compiling dashpaint v0.0.0 (<worktrees>/scratch-task10/crates/dashpaint)
+   Compiling zmij v1.0.23
+   Compiling rustix v1.1.4
+   Compiling crc32fast v1.5.0
+   Compiling getrandom v0.4.3
+   Compiling simd-adler32 v0.3.10
+   Compiling objc2-core-foundation v0.3.2
+   Compiling block2 v0.6.2
+   Compiling slotmap v1.1.1
+   Compiling hash32 v0.2.1
+   Compiling errno v0.3.14
+   Compiling core_maths v0.1.1
+   Compiling wgpu-core v30.0.0
+   Compiling stable_deref_trait v1.2.1
+   Compiling serde_json v1.0.157
+   Compiling litrs v1.0.0
+   Compiling adler2 v2.0.1
+   Compiling miniz_oxide v0.8.9
+   Compiling thiserror-impl v2.0.19
+   Compiling serde_derive v1.0.229
+   Compiling document-features v0.2.12
+   Compiling objc2-foundation v0.3.2
+   Compiling objc2-core-graphics v0.3.2
+   Compiling ttf-parser v0.25.1
+   Compiling lru v0.18.2
+   Compiling naga-types v30.0.0
+   Compiling cobs v0.3.0
+   Compiling wgpu v30.0.0
+   Compiling fastrand v2.5.0
+   Compiling unicode-script v0.5.8
+   Compiling bytemuck_derive v1.11.0
+   Compiling zerocopy-derive v0.8.55
+   Compiling memchr v2.8.3
+   Compiling unicode-properties v0.1.4
+   Compiling unicode-ccc v0.4.0
+   Compiling rustc-hash v2.1.3
+   Compiling itoa v1.0.18
+   Compiling unicode-bidi-mirroring v0.4.0
+   Compiling dashscene-core v0.0.0 (<worktrees>/scratch-task10/crates/dashscene-core)
+   Compiling tempfile v3.27.0
+   Compiling flate2 v1.1.9
+   Compiling fdeflate v0.3.7
+   Compiling bytemuck v1.25.2
+   Compiling euclid v0.22.14
+   Compiling unicode-bidi v0.3.18
+   Compiling grid v1.0.1
+   Compiling wgpu-types v30.0.0
+   Compiling rustybuzz v0.20.1
+   Compiling dashcue v0.0.0 (<worktrees>/scratch-task10/crates/dashcue)
+   Compiling etagere v0.3.0
+   Compiling taffy v0.12.2
+   Compiling png v0.18.1
+   Compiling pollster v1.0.1
+   Compiling dashlang v0.0.0 (<worktrees>/scratch-task10/crates/dashlang)
+   Compiling dashscene-validator v0.0.0 (<worktrees>/scratch-task10/crates/dashscene-validator)
+   Compiling postcard v1.1.3
+   Compiling objc2-metal v0.3.2
+   Compiling dashscene-typeset v0.0.0 (<worktrees>/scratch-task10/crates/dashscene-typeset)
+   Compiling dashscene-engine v0.0.0 (<worktrees>/scratch-task10/crates/dashscene-engine)
+   Compiling half v2.7.1
+   Compiling objc2-quartz-core v0.3.2
+   Compiling raw-window-metal v1.1.0
+   Compiling wgpu-naga-bridge v30.0.0
+   Compiling wgpu-core-deps-apple v30.0.0
+   Compiling dashscene-gpu v0.0.0 (<worktrees>/scratch-task10/crates/dashscene-gpu)
+   Compiling dashscene-ffi v0.0.0 (<worktrees>/scratch-task10/crates/dashscene-ffi)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 42.23s
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.37s
+ffi-check: library <worktrees>/scratch-task10/target/debug/libdashscene_ffi.dylib
+ffi-check: fixture goldens/dsb/v03-paint.dsb
+ffi-check: text fixture goldens/dsb/v07-text-hug-in-fill.dsb
+  ok    every declared entry point resolves in the library
+  ok    every import is private, and reached through a forwarder that catches a missing symbol
+  ok    no [DllImport] hides in package sources this project does not compile
+  ok    ds_abi_version resolves and matches the package's DS_ABI_VERSION
+  ok    the handshake accepts a matching library (R-E16)
+  ok    a MISMATCHED version is refused, reporting both numbers (R-E16)
+  ok    the CONSTRUCTOR performs the handshake, not just the seam (R-E16)
+  ok    a runtime is created and freed, and says so on both properties
+  ok    a tick with no document is NoDocument, and carries a message
+  ok    bytes that are not a .dsb are Open
+  ok    a mapped load of a missing path is Map
+  ok    a document at an OFFSET inside a container loads (story #1124)
+  ok    DocumentRange refuses a range that cannot name bytes, before any call
+  ok    a missing entry point is reported as an ABI mismatch with equal numbers
+  ok    EVERY forwarder turns a missing symbol into the R-E16 type, named for itself
+  ok    the reported version is READ from the library, not assumed equal (#1308)
+  ok    a library exporting NEITHER the symbol nor the handshake is handed back unchanged
+  ok    a package newer than its library passes the handshake and constructs (#1308)
+  ok    every managed entry point a host can call reports the missing symbol
+  ok    Dispose reports a free that never reached the library, and does not throw
+  ok    Dispose records a LEASE release that never reached the library, and does not throw
+  ok    a free that ANSWERS, with no channel to describe it, still does not throw
+  ok    a runtime CAN be freed while LastDisposeStatus reports a failure
+  ok    the ranged loader over a whole file equals the path loader, and so does WholeFile
+  ok    a retired handle is BadHandle
+  ok    a real document loads, and its frame's strides all match (R-E17)
+  ok    a MUTATED row size makes the host refuse EVERY array (R-E17)
+  ok    the pieces slice names its rects and lies inside them, and the band reaches it (story #1450)
+  ok    a second acquire is refused with FrameLeased
+  ok    a tick under an outstanding lease is FrameLeased
+  ok    releasing ends the lease, and ticking works again
+  ok    disposing a runtime with a lease outstanding still frees it
+  ok    a released lease refuses to hand out its frame
+  ok    a reduced commit rate averages the rate that was asked for
+  ok    a reduced commit rate conserves scene time
+  ok    a commit rate of 0 commits every frame and reports the frame delta
+  ok    the wrapper refuses a second acquire before the library has to
+  ok    NearestDivisor advises a rate that divides, or leaves it alone
+  ok    the settle loop skips only when nothing advanced and nothing is pending
+  ok    an unchanged heap table is not uploaded again, and a changed one is
+  ok    a fresh runtime's first tick advances, so a load needs no forced redraw
+  ok    the kind set is the document's, and a lease does not change it
+  ok    the gradient strip is one baked row per gradient, and row 0 is the ramp
+  ok    the strip is copied again when the bake moves, and not otherwise
+  ok    KeywordsFor maps each bit to its own keyword, in bit order
+  ok    the thread-cost arithmetic is the frame-cost line's
+  ok    the accumulator's window is 240 frames after 60 warmed up, and is not re-warmed
+  ok    a key change discards the partial window rather than carrying it
+  ok    a steady frame allocates no managed bytes in the accumulator
+  ok    a counter this player cannot record is an em dash on the line, never a zero
+  ok    240 known GPU times close one window, and its line is the published text
+  ok    239 GPU times leave the window open
+  ok    an unread GPU time is counted and excluded from the statistics
+  ok    a window with no GPU time read reports em dashes, never zeros
+  ok    Reset discards the open GPU-time window
+  ok    an extent change discards the open GPU-time window
+  ok    an entry change discards the open GPU-time window, though both carry one label
+  ok    a new label for the same entry leaves the GPU-time window open
+
+  ok    the packer turns a real frame into instances (D5)
+  ok    the packer's growth preserves the instances already written
+  ok    the opaque material class refuses each thing it cannot express (P4)
+  ok    a solid, gradient or stroke row past its table is refused, and the last row of each is drawn
+  ok    a cut rect packs its ink once per piece, on its box, with the lean painter's extent word (story #1450)
+  ok    a dirty rect that gains a cut piece renumbers the extents behind it, and is packed whole (story #1450)
+  ok    on the opaque class a refused core does not leave a hole: the frame packs whole (story #1450)
+  ok    a piece past the rect table is refused, and a change between whole and cut packs whole (story #1450)
+  ok    a covered rect's glyph run still packs (story #1450)
+  ok    a document loaded with faces reports its atlas, and one without reports none
+  ok    an atlas index is a font slot, and the C# loop reads each one (#1123 D2)
+  ok    an index past the set is NoSuchAtlas, and the package's enum names it
+  ok    reading atlases with no document is refused rather than answered as none
+  ok    the copied glyph table is sorted, and TryGlyph finds every row in it
+  ok    the packer turns glyph runs into instances, and says so when it cannot
+  ok    a run naming an atlas the installed set does not hold is a corrupt row
+  ok    the glyph geometry is the reference painter's, rule by rule (#851)
+  ok    a run the packer could not resolve gets a ZEROED heap row
+  ok    StreamLayout is FillStaging's layout: a batch head, then five streams
+  ok    a ranged upload needs all five of its conditions, and each one alone refuses
+  ok    a run table a dirty walk cannot follow is refused, both shapes
+  ok    coalescing follows dashscene-gpu's dirty_ranges, all four cases
+  ok    each class takes the path its record names, and a glyph takes the ordered one
+  ok    the BRG-path count is the culling callback's predicate over the range
+  ok    the ordered runs follow instance order and are cut at every material change
+  ok    the ordered runs are cut at every change of kind, and each names its program
+  ok    a glyph with no text material draws with the solid program, an unknown kind with the general one
+  ok    a solid whose four corner radii are zero draws with the square program
+  ok    the square program is chosen from the instance's own radii, and a run ends where it changes
+  ok    a radius that leaves zero and comes back changes the program in the same cut
+  ok    each gradient type draws with its own program, and an unknown one with the general program
+  ok    the gradient type is read from the instance's own row, past the solid colours
+  ok    a gradient type that changes between two cuts changes the program
+  ok    the most runs of a frame cut by kind is the recorded 64
+  ok    nineteen runs of alternating kinds keep the program of each kind
+  ok    an instance that lies inside every clip box needs no clip code
+  ok    the clip test keeps an instance clear of the squares of all four rounded corners
+  ok    a clipped instance takes the clip code when the edge width is not above zero
+  ok    a clipped instance takes the clip code when the edge width is small against its coordinates
+  ok    a glyph whose text node turns about a distant pivot takes the clip code
+  ok    an instance that a clip box may cut takes the one-box state with one box, and the loop with two
+  ok    a NaN in any input of the clip test selects the clip code
+  ok    the ordered runs are cut where the clip state changes, for nodes and for glyphs
+  ok    the general program takes the loop for an instance with one clip box
+  ok    the same frame cut again with a larger edge width takes the clip code
+  ok    a frame whose cut by material key has as many runs keeps its programs above the bound
+  ok    sixty-four runs keep their programs, whatever the cut by material key has
+  ok    past the bound, square solids join the rounded ones before the kinds are given up
+  ok    past the bound, alternating gradient types take the general program and the document's clip state
+  ok    a frame that loses the full cut can lose the one with merged solids later
+  ok    a lit painter's node ends a glyph run in every cut
+  ok    no instance, and nodes of a lit painter alone, give no run in any cut
+  ok    a cut that is asked for by material key alone names the general program
+  ok    the walk equals three separate cuts and the rule
+  ok    a second cut of a frame allocates nothing, whichever cut it takes
+  ok    at an edge width below the least one, the frame is cut by material key alone
+  ok    a frame after one with an edge width of zero has its kind programs again
+  ok    at an edge width of zero a lit painter's cut glyph takes the document's clip state
+  ok    a stroke is drawn with the 24 vertices of its ring, and every other program draws a quad
+  ok    an overlay painter has a class material per program and clip state it draws with, and a lit one has one
+  ok    a lit painter's glyph runs are cut around its nodes, and its nodes cut none
+  ok    a lit painter's node never takes a text material, whatever atlas it carries
+  ok    an atlas exactly at the material count is the class material, not an index
+  ok    the ordered buffer grows only when it is short, by doubling from the larger of its capacity and 64
+  ok    an ordered row is the five streams' bits in DsInstance order, for the rows asked for
+  ok    the painter registry subscribes on the first painter and unsubscribes on the last
+ffi-check: 124 checks passed
+   Compiling num-traits v0.2.19
+   Compiling serde_json v1.0.157
+   Compiling paste v1.0.15
+   Compiling safe_arch v0.7.4
+   Compiling matrixmultiply v0.3.11
+   Compiling pxfm v0.1.30
+   Compiling rawpointer v0.2.1
+   Compiling nalgebra-macros v0.3.0
+   Compiling wide v0.7.33
+   Compiling typenum v1.20.1
+   Compiling byteorder-lite v0.1.0
+   Compiling dashscene-typeset v0.0.0 (<worktrees>/scratch-task10/crates/dashscene-typeset)
+   Compiling half v2.7.1
+   Compiling approx v0.5.1
+   Compiling num-complex v0.4.6
+   Compiling num-integer v0.1.46
+   Compiling euclid v0.22.14
+   Compiling num-rational v0.4.2
+   Compiling naga v30.0.0
+   Compiling simba v0.9.1
+   Compiling etagere v0.3.0
+   Compiling dashscene-engine v0.0.0 (<worktrees>/scratch-task10/crates/dashscene-engine)
+   Compiling moxcms v0.8.1
+   Compiling nalgebra v0.34.2
+   Compiling image v0.25.10
+   Compiling wgpu-naga-bridge v30.0.0
+   Compiling wgpu-hal v30.0.0
+   Compiling fdsm v0.8.0
+   Compiling dashc v0.0.0 (<worktrees>/scratch-task10/crates/dashc)
+   Compiling wgpu-core-deps-apple v30.0.0
+   Compiling wgpu-core v30.0.0
+   Compiling showcase v0.0.0 (<worktrees>/scratch-task10/corpus/showcase)
+   Compiling wgpu v30.0.0
+   Compiling dashscene-gpu v0.0.0 (<worktrees>/scratch-task10/crates/dashscene-gpu)
+   Compiling dashscene-ffi v0.0.0 (<worktrees>/scratch-task10/crates/dashscene-ffi)
+   Compiling demo-producer v0.0.0 (<worktrees>/scratch-task10/unity/demo-producer)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 46.17s
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.43s
+ffi-check: library <worktrees>/scratch-task10/target/debug/libdemo_producer.dylib
+ffi-check: fixture goldens/dsb/v03-paint.dsb
+ffi-check: text fixture goldens/dsb/v07-text-hug-in-fill.dsb
+  ok    every declared entry point resolves in the library
+  ok    every import is private, and reached through a forwarder that catches a missing symbol
+  ok    no [DllImport] hides in package sources this project does not compile
+  ok    ds_abi_version resolves and matches the package's DS_ABI_VERSION
+  ok    the handshake accepts a matching library (R-E16)
+  ok    a MISMATCHED version is refused, reporting both numbers (R-E16)
+  ok    the CONSTRUCTOR performs the handshake, not just the seam (R-E16)
+  ok    a runtime is created and freed, and says so on both properties
+  ok    a tick with no document is NoDocument, and carries a message
+  ok    bytes that are not a .dsb are Open
+  ok    a mapped load of a missing path is Map
+  ok    a document at an OFFSET inside a container loads (story #1124)
+  ok    DocumentRange refuses a range that cannot name bytes, before any call
+  ok    a missing entry point is reported as an ABI mismatch with equal numbers
+  ok    EVERY forwarder turns a missing symbol into the R-E16 type, named for itself
+  ok    the reported version is READ from the library, not assumed equal (#1308)
+  ok    a library exporting NEITHER the symbol nor the handshake is handed back unchanged
+  ok    a package newer than its library passes the handshake and constructs (#1308)
+  ok    every managed entry point a host can call reports the missing symbol
+  ok    Dispose reports a free that never reached the library, and does not throw
+  ok    Dispose records a LEASE release that never reached the library, and does not throw
+  ok    a free that ANSWERS, with no channel to describe it, still does not throw
+  ok    a runtime CAN be freed while LastDisposeStatus reports a failure
+  ok    the ranged loader over a whole file equals the path loader, and so does WholeFile
+  ok    a retired handle is BadHandle
+  ok    a real document loads, and its frame's strides all match (R-E17)
+  ok    a MUTATED row size makes the host refuse EVERY array (R-E17)
+  ok    the pieces slice names its rects and lies inside them, and the band reaches it (story #1450)
+  ok    a second acquire is refused with FrameLeased
+  ok    a tick under an outstanding lease is FrameLeased
+  ok    releasing ends the lease, and ticking works again
+  ok    disposing a runtime with a lease outstanding still frees it
+  ok    a released lease refuses to hand out its frame
+  ok    a reduced commit rate averages the rate that was asked for
+  ok    a reduced commit rate conserves scene time
+  ok    a commit rate of 0 commits every frame and reports the frame delta
+  ok    the wrapper refuses a second acquire before the library has to
+  ok    NearestDivisor advises a rate that divides, or leaves it alone
+  ok    the settle loop skips only when nothing advanced and nothing is pending
+  ok    an unchanged heap table is not uploaded again, and a changed one is
+  ok    a fresh runtime's first tick advances, so a load needs no forced redraw
+  ok    the kind set is the document's, and a lease does not change it
+  ok    the gradient strip is one baked row per gradient, and row 0 is the ramp
+  ok    the strip is copied again when the bake moves, and not otherwise
+  ok    KeywordsFor maps each bit to its own keyword, in bit order
+  ok    the thread-cost arithmetic is the frame-cost line's
+  ok    the accumulator's window is 240 frames after 60 warmed up, and is not re-warmed
+  ok    a key change discards the partial window rather than carrying it
+  ok    a steady frame allocates no managed bytes in the accumulator
+  ok    a counter this player cannot record is an em dash on the line, never a zero
+  ok    240 known GPU times close one window, and its line is the published text
+  ok    239 GPU times leave the window open
+  ok    an unread GPU time is counted and excluded from the statistics
+  ok    a window with no GPU time read reports em dashes, never zeros
+  ok    Reset discards the open GPU-time window
+  ok    an extent change discards the open GPU-time window
+  ok    an entry change discards the open GPU-time window, though both carry one label
+  ok    a new label for the same entry leaves the GPU-time window open
+
+  ok    the packer turns a real frame into instances (D5)
+  ok    the packer's growth preserves the instances already written
+  ok    the opaque material class refuses each thing it cannot express (P4)
+  ok    a solid, gradient or stroke row past its table is refused, and the last row of each is drawn
+  ok    a cut rect packs its ink once per piece, on its box, with the lean painter's extent word (story #1450)
+  ok    a dirty rect that gains a cut piece renumbers the extents behind it, and is packed whole (story #1450)
+  ok    on the opaque class a refused core does not leave a hole: the frame packs whole (story #1450)
+  ok    a piece past the rect table is refused, and a change between whole and cut packs whole (story #1450)
+  ok    a covered rect's glyph run still packs (story #1450)
+  ok    a document loaded with faces reports its atlas, and one without reports none
+  ok    an atlas index is a font slot, and the C# loop reads each one (#1123 D2)
+  ok    an index past the set is NoSuchAtlas, and the package's enum names it
+  ok    reading atlases with no document is refused rather than answered as none
+  ok    the copied glyph table is sorted, and TryGlyph finds every row in it
+  ok    the packer turns glyph runs into instances, and says so when it cannot
+  ok    a run naming an atlas the installed set does not hold is a corrupt row
+  ok    the glyph geometry is the reference painter's, rule by rule (#851)
+  ok    a run the packer could not resolve gets a ZEROED heap row
+  ok    StreamLayout is FillStaging's layout: a batch head, then five streams
+  ok    a ranged upload needs all five of its conditions, and each one alone refuses
+  ok    a run table a dirty walk cannot follow is refused, both shapes
+  ok    coalescing follows dashscene-gpu's dirty_ranges, all four cases
+  ok    each class takes the path its record names, and a glyph takes the ordered one
+  ok    the BRG-path count is the culling callback's predicate over the range
+  ok    the ordered runs follow instance order and are cut at every material change
+  ok    the ordered runs are cut at every change of kind, and each names its program
+  ok    a glyph with no text material draws with the solid program, an unknown kind with the general one
+  ok    a solid whose four corner radii are zero draws with the square program
+  ok    the square program is chosen from the instance's own radii, and a run ends where it changes
+  ok    a radius that leaves zero and comes back changes the program in the same cut
+  ok    each gradient type draws with its own program, and an unknown one with the general program
+  ok    the gradient type is read from the instance's own row, past the solid colours
+  ok    a gradient type that changes between two cuts changes the program
+  ok    the most runs of a frame cut by kind is the recorded 64
+  ok    nineteen runs of alternating kinds keep the program of each kind
+  ok    an instance that lies inside every clip box needs no clip code
+  ok    the clip test keeps an instance clear of the squares of all four rounded corners
+  ok    a clipped instance takes the clip code when the edge width is not above zero
+  ok    a clipped instance takes the clip code when the edge width is small against its coordinates
+  ok    a glyph whose text node turns about a distant pivot takes the clip code
+  ok    an instance that a clip box may cut takes the one-box state with one box, and the loop with two
+  ok    a NaN in any input of the clip test selects the clip code
+  ok    the ordered runs are cut where the clip state changes, for nodes and for glyphs
+  ok    the general program takes the loop for an instance with one clip box
+  ok    the same frame cut again with a larger edge width takes the clip code
+  ok    a frame whose cut by material key has as many runs keeps its programs above the bound
+  ok    sixty-four runs keep their programs, whatever the cut by material key has
+  ok    past the bound, square solids join the rounded ones before the kinds are given up
+  ok    past the bound, alternating gradient types take the general program and the document's clip state
+  ok    a frame that loses the full cut can lose the one with merged solids later
+  ok    a lit painter's node ends a glyph run in every cut
+  ok    no instance, and nodes of a lit painter alone, give no run in any cut
+  ok    a cut that is asked for by material key alone names the general program
+  ok    the walk equals three separate cuts and the rule
+  ok    a second cut of a frame allocates nothing, whichever cut it takes
+  ok    at an edge width below the least one, the frame is cut by material key alone
+  ok    a frame after one with an edge width of zero has its kind programs again
+  ok    at an edge width of zero a lit painter's cut glyph takes the document's clip state
+  ok    a stroke is drawn with the 24 vertices of its ring, and every other program draws a quad
+  ok    an overlay painter has a class material per program and clip state it draws with, and a lit one has one
+  ok    a lit painter's glyph runs are cut around its nodes, and its nodes cut none
+  ok    a lit painter's node never takes a text material, whatever atlas it carries
+  ok    an atlas exactly at the material count is the class material, not an index
+  ok    the ordered buffer grows only when it is short, by doubling from the larger of its capacity and 64
+  ok    an ordered row is the five streams' bits in DsInstance order, for the rows asked for
+  ok    the painter registry subscribes on the first painter and unsubscribes on the last
+  ok    every showcase scene names itself, and an index past the end names nothing
+  ok    the producer builds a scene, and the shipped calls then work over it
+  ok    the pulse and the variant switch reach the scene through the seam
+  ok    a commit's dirty rects repack into their spans, and every row that moved is in a range
+  ok    a replaced document and a skipped generation are both packed whole
+  ok    a commit that changes what the instance buffer holds is packed whole
+ffi-check: 130 checks passed

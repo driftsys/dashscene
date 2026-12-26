@@ -39,7 +39,9 @@ Notes:
   state), and what stands, the fragment shader's own work; then two probes of
   2026-12-24: the first separates the per-pixel buffer reads from the
   arithmetic, and the second reads per-corner arithmetic, a program per kind of
-  paint and clip code chosen per run.
+  paint and clip code chosen per run; and a third in the night of 2026-12-25 to
+  26, which reads the test for an edge width of zero, programs for square solids
+  and per gradient type, and strokes with a hole.
 - [rendering-and-painters.md](rendering-and-painters.md) — the SDF-quad-atlas
   model and why it is fast, the tiered backends (Unity / trimmed-Skia / lean),
   the Skia trim profile, and the Unity painter internals (BRG, Burst, lit/unlit,

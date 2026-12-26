@@ -307,10 +307,11 @@ fn the_blended_shaders_alone_declare_the_one_box_clip_state() {
     }
     assert_eq!(declaring, BLENDED.map(str::to_string).into());
 
+    // `DS_ONE_GRADIENT` is a macro that the shading defines, and no keyword.
     assert_eq!(
         tested("DS_ONE_"),
-        BTreeSet::from(["DS_ONE_CLIP_BOX".to_string()]),
-        "{SHADING} does not test exactly the name the pragma declares."
+        BTreeSet::from(["DS_ONE_CLIP_BOX", "DS_ONE_GRADIENT"].map(str::to_string)),
+        "{SHADING} does not test exactly the name the pragma declares and its own macro."
     );
     let raw = package_gate::package_cs_files();
     let source = &raw
@@ -332,14 +333,24 @@ fn the_blended_shaders_alone_declare_the_one_box_clip_state() {
 }
 
 /// The keywords of the overlay programs that draw one kind of paint each, in the
-/// order the pragma declares them.
-const ONLY: [&str; 3] = ["DS_ONLY_SOLID", "DS_ONLY_GRADIENT", "DS_ONLY_STROKE"];
+/// order the pragma declares them. Two are for solids: `DS_ONLY_SQUARE` for those
+/// whose corner radii are all 0, and `DS_ONLY_SOLID` for every solid. Four are for
+/// gradients, one per type.
+const ONLY: [&str; 7] = [
+    "DS_ONLY_SOLID",
+    "DS_ONLY_SQUARE",
+    "DS_ONLY_LINEAR",
+    "DS_ONLY_RADIAL",
+    "DS_ONLY_ANGULAR",
+    "DS_ONLY_DIAMOND",
+    "DS_ONLY_STROKE",
+];
 
 /// The overlay shader alone declares the `DS_ONLY_*` group, on one line with the
 /// empty choice first. The shading tests each name, and the C# spells each.
 ///
-/// **One line, because the names exclude each other.** On three lines Unity
-/// builds eight combinations in place of four, and a material can carry two. The
+/// **One line, because the names exclude each other.** On seven lines Unity
+/// builds 128 combinations in place of eight, and a material can carry two. The
 /// empty choice is first because Unity selects the first one for a material that
 /// enables none, and that is the program that draws every kind.
 ///
@@ -391,9 +402,17 @@ fn the_overlay_shader_alone_declares_one_program_per_kind() {
     let source = package_gate::cs_scan::blank_comments_only(source);
     // Each constant with its own value: exchanged values draw one kind of paint
     // with the program of another.
-    for (constant, name) in ["OnlySolid", "OnlyGradient", "OnlyStroke"]
-        .into_iter()
-        .zip(ONLY)
+    for (constant, name) in [
+        "OnlySolid",
+        "OnlySquare",
+        "OnlyLinear",
+        "OnlyRadial",
+        "OnlyAngular",
+        "OnlyDiamond",
+        "OnlyStroke",
+    ]
+    .into_iter()
+    .zip(ONLY)
     {
         let declared = format!("public const string {constant} = \"{name}\";");
         assert!(
@@ -477,10 +496,10 @@ fn keywords_for_is_a_pure_static_outside_the_engine_half() {
         apply.contains(walked),
         "{PAINTER}'s `ApplyKindSet` does not contain `{walked}`."
     );
-    // **The painter keeps the bits it applied.** Past `MostOrderedRuns` every
-    // run takes its clip state from `_kindSet`, so a painter that does not store
-    // them draws a clipped document with no clip code. A return that does not
-    // compare them keeps the first document's set.
+    // **The painter keeps the bits it applied.** In a frame that is cut by material
+    // key alone, every run takes its clip state from `_kindSet`, so a painter that
+    // does not store them draws a clipped document with no clip code. A return that
+    // does not compare them keeps the first document's set.
     let kept = "{ bits &= KindSetKeywords.Known; \
                 if (_kindSetApplied && bits == _kindSet) { return; }";
     assert!(
@@ -582,6 +601,9 @@ fn the_run_readback_compares_each_run_and_no_frame_calls_it() {
             let walk = package_gate::cs_scan::squeeze(&code[start..=end]);
             let needle = "for (var r = 0; r < _runs.Count; r++) { var run = _keyedRuns[r]; \
                           runs[(int)run.Program]++; clips[(int)run.Clip]++; \
+                          if (run.Program == OrderedProgram.Stroke) { \
+                          strokeVertices += _runs[r].Vertices; } else { \
+                          otherVertices += _runs[r].Vertices; } \
                           if (!CarriesKeywordsOf( _runs[r].Material, bits, \
                           DrawPath.Ordered, run.Program, run.Clip)) { disagreeing++; } }";
             assert!(
@@ -611,10 +633,14 @@ fn the_render_gate_judges_the_kinds_the_runs_and_the_class_materials() {
             "void Update(",
             &[
                 "_overlayRuns = _painter.OrderedRunAgreement(_runtime.KindSet());",
-                "_clipRuns = _painter.OrderedRunAgreement(_runtime.KindSet());",
-                "JudgeClip(ClipTakes[_clipTake]);",
-                "if (_clipTake + 1 == ClipTakes.Length || !BeginClipTake(_clipTake + 1))",
+                "_takeRuns = _painter.OrderedRunAgreement(_runtime.KindSet());",
+                "JudgeClip(ClipTakes[_take]);",
+                "if (_take + 1 == ClipTakes.Length ? !BeginStroke() \
+                 : !BeginTake(ClipTakes, _take + 1, ClipDocumentFile))",
                 "if (!BeginClip())",
+                "JudgeStroke(StrokeTakes[_take]); if (_take + 1 == StrokeTakes.Length) { \
+                 JudgeStrokePictures(",
+                "if (!BeginTake(StrokeTakes, _take + 1, StrokeDocumentFile))",
             ][..],
         ),
         ("void BuildSamples(", &["BuildKindProbes(probe);"][..]),
@@ -628,24 +654,106 @@ fn the_render_gate_judges_the_kinds_the_runs_and_the_class_materials() {
         ),
         (
             "bool BeginClip(",
-            &["_clipPhase = true;", "return BeginClipTake(0);"][..],
+            &[
+                "_clipPhase = true;",
+                "return BeginTake(ClipTakes, 0, ClipDocumentFile);",
+            ][..],
         ),
         (
-            "bool BeginClipTake(",
+            "bool BeginStroke(",
             &[
+                "_strokePhase = true;",
+                "return BeginTake(StrokeTakes, 0, StrokeDocumentFile);",
+            ][..],
+        ),
+        (
+            "bool BeginTake(",
+            &[
+                "_painter.EdgeWidth = take.EdgeWidth;",
                 "_painter.CutForGate = (BrgPainter.GateCut)Enum.Parse(typeof(BrgPainter.GateCut), take.Cut);",
+            ][..],
+        ),
+        (
+            "void JudgeTakeRuns(",
+            &[
+                "_strokeProgramRuns[take.Label] = r.Stroke;",
+                "if (r.Disagreeing != 0)",
+                "var counts = new[] { r.General, r.Solid, r.Square, r.Linear, r.Radial, r.Angular, \
+                 r.Diamond, r.Stroke, r.OneBox, r.Loop, };",
+                "if (!counts.SequenceEqual(take.Runs))",
+                "var others = counts.Take(7).Sum();",
+                "if (r.StrokeVertices != RingVertices * r.Stroke \
+                 || r.OtherVertices != QuadVertices * others)",
             ][..],
         ),
         (
             "void JudgeClip(",
             &[
-                "if (r.Disagreeing != 0)",
-                "var counts = new[] { r.General, r.Solid, r.Gradient, r.Stroke, r.OneBox, r.Loop };",
-                "if (!counts.SequenceEqual(take.Runs))",
-                "var expected = probe.Kept || !take.Clips ? probe.Own : ClipBackdrop;",
-                "if (boxes != probe.Boxes || !Reaches(packer, probe.Instance, probe.Document))",
+                "JudgeTakeRuns(take);",
+                "foreach (var probe in points) { \
+                 JudgeClipPoint(take, packer, clip, control, probe, ClipBackdrop); }",
+                "if (take.EdgeWidth == 0.0f) { JudgeHardEdges(take, clip, control, packer, solid, stroke); }",
+            ][..],
+        ),
+        (
+            "void JudgeClipPoint(",
+            &[
+                "var expected = probe.OutsideArc ? Read(control, point) \
+                 : probe.Kept || !take.Clips ? probe.Own : backdrop;",
+                "var pixel = Read(frame, point);",
+                "if (boxes != probe.Boxes || !Reaches(packer, probe.Instance, probe.Document) \
+                 || (probe.OutsideArc && !ClipContains(packer, probe.Instance, probe.Document)))",
+                "var undrawn = Distance(Read(control, point), probe.OutsideArc ? probe.Own : expected);",
                 "if (undrawn <= ColourEpsilon)",
                 "if (distance > ColourEpsilon)",
+            ][..],
+        ),
+        (
+            "void JudgeStroke(",
+            &[
+                "JudgeTakeRuns(take);",
+                "if (width == 0.0f) { noWidth++; \
+                 JudgeNoInk(take, packer, frame, control, i, origin, size); continue; } drawn++; \
+                 var own = new Color(alpha, alpha, alpha);",
+                "var band = sides.Where(side => PieceContains(packer, word, origin + side)) \
+                 .Select(side => Placed(packer, i, origin + side)) \
+                 .Where(point => ClipContains(packer, i, point))",
+                "continue; } inked++; }",
+                "if (inked != drawn)",
+                "if (Distance(seen, own) > ColourEpsilon || Distance(undrawn, own) <= ColourEpsilon)",
+                "if (word != 0) { pieces += alpha == 1.0f ? 1 : 0; \
+                 piecesHalf += alpha == 0.5f ? 1 : 0; }",
+                "if (pieces != StrokePieces || piecesHalf != StrokePieces || rotated < 64 \
+                 || rotatedHalf < 64 || aboveSize == 0 || noWidth == 0 || noSize == 0)",
+                "foreach (var probe in points) { \
+                 JudgeClipPoint(take, packer, frame, control, probe, Color.black); }",
+            ][..],
+        ),
+        (
+            "bool PieceContains(",
+            &["{ if (word == 0) { return true; } \
+                 var at = ((word / PaintHeap.ExtentIndexScale) - 1) * 4; \
+                 return point.x > packer.Extents[at] && point.x < packer.Extents[at + 2] \
+                 && point.y > packer.Extents[at + 1] && point.y < packer.Extents[at + 3]; }"][..],
+        ),
+        (
+            "void JudgeNoInk(",
+            &["if (read == 0 || ink > 0 || undrawnBlack > 0)"][..],
+        ),
+        (
+            "void JudgeHardEdges(",
+            &[
+                "if (inside <= 0.0f || inside >= MostInsideAHardEdge)",
+                "if (undrawn <= ColourEpsilon)",
+                "if (distance > ColourEpsilon)",
+            ][..],
+        ),
+        (
+            "void BuildKindProbes(",
+            &[
+                "var known = Array.Find( GradientPoints, p => (float)p.Type == packer.Paints[at + 6]);",
+                "own = known.Document;",
+                "colour = RampColour(packer.Paints, at, known.Position);",
             ][..],
         ),
         (
@@ -653,7 +761,7 @@ fn the_render_gate_judges_the_kinds_the_runs_and_the_class_materials() {
             &[
                 "if (distance > ColourEpsilon)",
                 "if (undrawn <= ColourEpsilon)",
-                "if (gradients == 0)",
+                "if (gradients.Count != GradientPoints.Length)",
                 "if (_strokeRows == 0 || strokes.Count != _strokeRows)",
             ][..],
         ),
@@ -685,7 +793,8 @@ fn the_render_gate_judges_the_kinds_the_runs_and_the_class_materials() {
 }
 
 /// The render gate draws the clip fixture with the general program, with it and no
-/// clip code, and with every clip loop, and expects each cut's own runs.
+/// clip code, with every clip loop, and with the painter's own cut at an edge width
+/// of zero, and expects each cut's own runs.
 ///
 /// R-E22 names those programs as held by that gate. Without one of the takes, no
 /// picture of any gate shows its program.
@@ -695,19 +804,105 @@ fn the_render_gate_draws_the_programs_that_no_document_selects() {
     let raw = std::fs::read_to_string(package_gate::root().join(GATE))
         .unwrap_or_else(|e| panic!("cannot read {GATE}: {e}"));
     let code = package_gate::cs_scan::squeeze(&package_gate::cs_scan::blank_comments_only(&raw));
-    let takes = "ClipTake[] ClipTakes = { \
-                 new ClipTake(\"clip\", \"None\", true, 1, 3, 1, 1, 4, 1), \
-                 new ClipTake(\"clip-general\", \"General\", true, 3, 0, 0, 0, 0, 3), \
-                 new ClipTake(\"clip-general-unclipped\", \"GeneralWithoutClips\", false, 3, 0, 0, 0, 0, 0), \
-                 new ClipTake(\"clip-loop\", \"LoopForOneBox\", true, 1, 3, 1, 1, 0, 5), };";
+    let takes = "Take[] ClipTakes = { \
+                 new Take(\"clip\", \"None\", true, PixelWidth, 1, 3, 3, 1, 1, 1, 1, 1, 8, 2), \
+                 new Take(\"clip-general\", \"General\", true, PixelWidth, 3, 0, 0, 0, 0, 0, 0, 0, 0, 3), \
+                 new Take( \"clip-general-unclipped\", \"GeneralWithoutClips\", false, PixelWidth, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0), \
+                 new Take(\"clip-loop\", \"LoopForOneBox\", true, PixelWidth, 1, 3, 3, 1, 1, 1, 1, 1, 0, 10), \
+                 new Take(\"clip-hard\", \"None\", true, 0.0f, 3, 0, 0, 0, 0, 0, 0, 0, 0, 3), };";
     assert!(code.contains(takes), "{GATE} does not contain `{takes}`.");
+    let width = "const float PixelWidth = OrthographicSize * 2.0f / Height;";
+    assert!(code.contains(width), "{GATE} does not contain `{width}`.");
+}
+
+/// The render gate compares the stroke program with the general program on the stroke
+/// fixture, both with the clip loop, and allows one level of 255 on any pixel.
+///
+/// The comparison refuses a picture that it would compare with itself, which agrees
+/// at any limit.
+#[test]
+fn the_render_gate_compares_the_stroke_program_with_the_general_one() {
+    const GATE: &str = "unity/render-gate/DashsceneRenderGate.cs";
+    let raw = std::fs::read_to_string(package_gate::root().join(GATE))
+        .unwrap_or_else(|e| panic!("cannot read {GATE}: {e}"));
+    let kept = package_gate::cs_scan::blank_comments_only(&raw);
+    let code = package_gate::cs_scan::squeeze(&kept);
+    for needle in [
+        "Take[] StrokeTakes = { \
+         new Take(\"stroke\", \"None\", true, PixelWidth, 0, 0, 2, 0, 0, 0, 0, 4, 1, 1), \
+         new Take(\"stroke-loop\", \"LoopForOneBox\", true, PixelWidth, 0, 0, 2, 0, 0, 0, 0, 4, 0, 2), \
+         new Take(\"stroke-full\", \"FullQuadStrokes\", true, PixelWidth, 4, 0, 2, 0, 0, 0, 0, 0, 0, 2), };",
+        "JudgeStrokePictures(\"stroke-loop\", \"stroke-full\");",
+        "private const int MostStrokeLevels = 1;",
+        "private const int RingVertices = 24;",
+        "private const int StrokePieces = 3;",
+        "private const int QuadVertices = 6;",
+    ] {
+        assert!(code.contains(needle), "{GATE} does not contain `{needle}`.");
+    }
+    let (start, end) = member_body(&kept, "void JudgeStroke(");
+    let body = package_gate::cs_scan::squeeze(&kept[start..=end]);
+    let points = "var points = new[] { \
+                  ClipAt(\"one-box stroke\", oneBox, 1, 435, 530, true, Color.white), \
+                  ClipAt(\"one-box stroke\", oneBox, 1, 535, 530, false, Color.white), };";
+    assert!(
+        body.contains(points),
+        "{GATE}: `JudgeStroke` does not read exactly the points `{points}`."
+    );
+    let (start, end) = member_body(&kept, "void JudgeStrokePictures(");
+    let body = package_gate::cs_scan::squeeze(&kept[start..=end]);
+    for needle in [
+        "var own = Shot(strokeProgram); var full = Shot(generalProgram);",
+        "if (own == full || _strokeProgramRuns[strokeProgram] == 0 \
+         || _strokeProgramRuns[generalProgram] != 0)",
+        "var a = own.GetPixels32(); var b = full.GetPixels32();",
+        "for (var i = 0; i < a.Length; i++) { var levels = Mathf.Max( \
+         Mathf.Max(Mathf.Abs(a[i].r - b[i].r), Mathf.Abs(a[i].g - b[i].g)), \
+         Mathf.Max(Mathf.Abs(a[i].b - b[i].b), Mathf.Abs(a[i].a - b[i].a)));",
+        "over += levels > MostStrokeLevels ? 1 : 0;",
+        "if (over > 0)",
+    ] {
+        assert!(
+            body.contains(needle),
+            "{GATE}: `JudgeStrokePictures` does not contain `{needle}`."
+        );
+    }
+}
+
+/// The frame with an edge width of zero is read just inside an edge of a solid, of
+/// a stroke and of a clip box.
+///
+/// A point in the middle of a node has the node's colour with a ramp too. Only a
+/// pixel nearer to the edge than the ramp's inner half shows that the edge is hard.
+#[test]
+fn the_render_gate_reads_a_pixel_just_inside_three_hard_edges() {
+    const GATE: &str = "unity/render-gate/DashsceneRenderGate.cs";
+    let raw = std::fs::read_to_string(package_gate::root().join(GATE))
+        .unwrap_or_else(|e| panic!("cannot read {GATE}: {e}"));
+    let code = package_gate::cs_scan::blank_comments_only(&raw);
+    let limit = "private const float MostInsideAHardEdge = 0.4f;";
+    assert!(code.contains(limit), "{GATE} does not contain `{limit}`.");
+    let (start, end) = member_body(&code, "void JudgeHardEdges(");
+    let body = package_gate::cs_scan::squeeze(&code[start..=end]);
+    let edges = "var box = (int)packer.Paint[(solid * 4) + 2] * PaintHeap.ClipWords * 4; \
+                 var edges = new[] { \
+                 (\"solid\", packer.Quad[solid * 4], 1.0f, red), \
+                 (\"stroke\", packer.Quad[stroke * 4], 1.0f, Color.white), \
+                 (\"clip box\", packer.ClipBoxes[box] + packer.ClipBoxes[box + 2], -1.0f, red), \
+                 }; foreach (var (name, edge, inward, own) in edges)";
+    assert!(
+        body.contains(edges),
+        "{GATE}: `JudgeHardEdges` does not read exactly the edges `{edges}`."
+    );
 }
 
 /// Every frame of the clip fixture is read at a point that a box keeps and at one
 /// that it cuts, on a node of each kind and on a glyph.
 ///
-/// Without the points of the gradient, the stroke and the glyph, the clip loops of
-/// their programs are in no picture that a gate judges.
+/// Without the points of the gradients, the stroke and the glyph, the clip loops of
+/// their programs are in no picture that a gate judges. **Each rounded solid is
+/// also read outside the arc of a corner**: the square program in the place of the
+/// solid one draws there, and every other point looks the same.
 #[test]
 fn the_render_gate_reads_each_kind_inside_and_outside_its_clip_box() {
     const GATE: &str = "unity/render-gate/DashsceneRenderGate.cs";
@@ -719,8 +914,6 @@ fn the_render_gate_reads_each_kind_inside_and_outside_its_clip_box() {
     let points = "var points = new[] { \
                   ClipAt(\"solid\", solid, 1, 180, 160, true, red), \
                   ClipAt(\"solid\", solid, 1, 300, 160, false, red), \
-                  ClipAt(\"gradient\", gradient, 1, 180, 400, true, green), \
-                  ClipAt(\"gradient\", gradient, 1, 300, 400, false, green), \
                   ClipAt(\"stroke\", stroke, 1, 410, 160, true, Color.white), \
                   ClipAt(\"stroke\", stroke, 1, 630, 160, false, Color.white), \
                   ClipAt(\"glyph\", glyph, 1, stem, 415, true, Color.black), \
@@ -728,9 +921,34 @@ fn the_render_gate_reads_each_kind_inside_and_outside_its_clip_box() {
                   ClipAt(\"nested\", nested, 2, 780, 160, true, cyan), \
                   ClipAt(\"nested inner box\", nested, 2, 875, 160, false, cyan), \
                   ClipAt(\"nested outer box\", nested, 2, 780, 330, false, cyan), \
+                  ClipAt(\"backdrop\", backdrop, 0, 30, 30, true, ClipBackdrop), \
+                  ClipAt(\"rounded\", rounded, 0, 160, 640, true, yellow), \
+                  ArcAt(\"rounded\", rounded, 0, 64, 716, yellow), \
+                  ClipAt(\"rounded in one box\", roundedOne, 1, 450, 640, true, magenta), \
+                  ClipAt(\"rounded in one box\", roundedOne, 1, 550, 640, false, magenta), \
+                  ArcAt(\"rounded in one box\", roundedOne, 1, 384, 716, magenta), \
+                  ClipAt(\"rounded in two boxes\", roundedTwo, 2, 780, 660, true, green), \
+                  ClipAt(\"rounded in two boxes, inner box\", roundedTwo, 2, 780, 610, false, green), \
+                  ClipAt(\"rounded in two boxes, outer box\", roundedTwo, 2, 870, 660, false, green), \
+                  ArcAt(\"rounded in two boxes\", roundedTwo, 2, 684, 716, green), \
                   }; foreach (var probe in points)";
     assert!(
         body.contains(points),
         "{GATE}: `JudgeClip` does not read exactly the points `{points}`."
     );
+    // `order_fixture` holds the points themselves.
+    for needle in [
+        "[GradientKind.Linear] = gradient, [GradientKind.Radial] = radial, \
+         [GradientKind.Angular] = angular, [GradientKind.Diamond] = diamond, };",
+        "foreach (var (known, kept) in new[] { (KeptGradientPoints, true), \
+         (CutGradientPoints, false) }) { foreach (var point in known)",
+        "var own = RampColour(packer.Paints, at, point.Position);",
+        "JudgeClipPoint(take, packer, clip, control, probe, ClipBackdrop); } }",
+    ] {
+        assert!(
+            body.contains(needle),
+            "{GATE}: `JudgeClip` does not contain `{needle}`, so a gradient program \
+             that evaluates another type is seen by nothing."
+        );
+    }
 }

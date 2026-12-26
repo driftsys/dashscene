@@ -1,0 +1,1 @@
+-renderer painter -pulse 0 -draw-every-frame -entries surfaces,typography,layout,rows33,K400

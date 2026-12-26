@@ -1,0 +1,39 @@
+00.png               640x480 RGBA  0 pixels differ, largest 0 levels
+01.png               640x480 RGBA  0 pixels differ, largest 0 levels
+02.png               640x480 RGBA  0 pixels differ, largest 0 levels
+03.png               640x480 RGBA  0 pixels differ, largest 0 levels
+04.png               640x480 RGBA  0 pixels differ, largest 0 levels
+05.png               640x480 RGBA  0 pixels differ, largest 0 levels
+06.png               640x480 RGBA  0 pixels differ, largest 0 levels
+7 pictures compared, 0 failed, limits 0 pixels and 0 levels
+compare rc=0
+same LitCutout-DOTS_INSTANCING_ON-DS_HAS_CLIPS-DS_HAS_STROKES.glsl
+same LitCutout-DOTS_INSTANCING_ON-DS_HAS_CLIPS.glsl
+same LitCutout-DOTS_INSTANCING_ON-DS_HAS_STROKES.glsl
+same LitCutout-DOTS_INSTANCING_ON.glsl
+same LitOpaque-DOTS_INSTANCING_ON-DS_HAS_CLIPS-DS_HAS_STROKES.glsl
+same LitOpaque-DOTS_INSTANCING_ON-DS_HAS_CLIPS.glsl
+same LitOpaque-DOTS_INSTANCING_ON-DS_HAS_STROKES.glsl
+same LitOpaque-DOTS_INSTANCING_ON.glsl
+same Text-DASHSCENE_PROCEDURAL-DS_HAS_CLIPS.glsl
+same Text-DASHSCENE_PROCEDURAL-DS_ONE_CLIP_BOX.glsl
+same Text-DASHSCENE_PROCEDURAL.glsl
+same Text-DOTS_INSTANCING_ON-DS_HAS_CLIPS.glsl
+same Text-DOTS_INSTANCING_ON.glsl
+same UnlitOverlay-DASHSCENE_PROCEDURAL-DS_HAS_CLIPS-DS_HAS_STROKES.glsl
+same UnlitOverlay-DASHSCENE_PROCEDURAL-DS_HAS_CLIPS-DS_ONLY_GRADIENT.glsl
+same UnlitOverlay-DASHSCENE_PROCEDURAL-DS_HAS_CLIPS-DS_ONLY_SOLID.glsl
+same UnlitOverlay-DASHSCENE_PROCEDURAL-DS_HAS_CLIPS-DS_ONLY_STROKE.glsl
+same UnlitOverlay-DASHSCENE_PROCEDURAL-DS_HAS_CLIPS.glsl
+same UnlitOverlay-DASHSCENE_PROCEDURAL-DS_HAS_STROKES.glsl
+same UnlitOverlay-DASHSCENE_PROCEDURAL-DS_ONE_CLIP_BOX-DS_ONLY_GRADIENT.glsl
+same UnlitOverlay-DASHSCENE_PROCEDURAL-DS_ONE_CLIP_BOX-DS_ONLY_SOLID.glsl
+same UnlitOverlay-DASHSCENE_PROCEDURAL-DS_ONE_CLIP_BOX-DS_ONLY_STROKE.glsl
+same UnlitOverlay-DASHSCENE_PROCEDURAL-DS_ONLY_GRADIENT.glsl
+same UnlitOverlay-DASHSCENE_PROCEDURAL-DS_ONLY_SOLID.glsl
+same UnlitOverlay-DASHSCENE_PROCEDURAL-DS_ONLY_STROKE.glsl
+same UnlitOverlay-DASHSCENE_PROCEDURAL.glsl
+same UnlitOverlay-DOTS_INSTANCING_ON-DS_HAS_CLIPS-DS_HAS_STROKES.glsl
+same UnlitOverlay-DOTS_INSTANCING_ON-DS_HAS_CLIPS.glsl
+same UnlitOverlay-DOTS_INSTANCING_ON-DS_HAS_STROKES.glsl
+same UnlitOverlay-DOTS_INSTANCING_ON.glsl

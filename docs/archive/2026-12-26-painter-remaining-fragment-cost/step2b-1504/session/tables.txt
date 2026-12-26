@@ -1,0 +1,297 @@
+
+## gpu, rest, ms
+surfaces
+  painter 2.038  spread 0.018  rounds r1=2.026 r2=2.034 r3=2.040 r4=2.042 r5=2.040 r6=2.044
+  canvas  2.136  spread 0.044  rounds r1=2.116 r2=2.152 r3=2.130 r4=2.156 r5=2.112 r6=2.148
+  none    0.693  spread 0.006  rounds r1=0.690 r6=0.696
+    painter minus Canvas: -0.098, band 0.044, below by more than the band; of each round r1=-0.090 r2=-0.118 r3=-0.090 r4=-0.114 r5=-0.072 r6=-0.104
+      paired: mean -0.098, smallest -0.118, largest -0.072, range 0.046
+typography
+  painter 1.506  spread 0.036  rounds r1=1.484 r2=1.510 r3=1.520 r4=1.498 r5=1.520 r6=1.506
+  canvas  1.562  spread 0.022  rounds r1=1.562 r2=1.550 r3=1.570 r4=1.570 r5=1.572 r6=1.550
+  none    0.692  spread 0.004  rounds r1=0.690 r6=0.694
+    painter minus Canvas: -0.056, band 0.036, below by more than the band; of each round r1=-0.078 r2=-0.040 r3=-0.050 r4=-0.072 r5=-0.052 r6=-0.044
+      paired: mean -0.056, smallest -0.078, largest -0.040, range 0.038
+layout
+  painter 1.457  spread 0.016  rounds r1=1.460 r2=1.448 r3=1.462 r4=1.450 r5=1.464 r6=1.456
+  canvas  2.123  spread 0.016  rounds r1=2.128 r2=2.118 r3=2.120 r4=2.120 r5=2.134 r6=2.118
+  none    0.694  spread 0.008  rounds r1=0.690 r6=0.698
+    painter minus Canvas: -0.666, band 0.016, below by more than the band; of each round r1=-0.668 r2=-0.670 r3=-0.658 r4=-0.670 r5=-0.670 r6=-0.662
+      paired: mean -0.666, smallest -0.670, largest -0.658, range 0.012
+
+## cpu, rest, ms
+surfaces
+  painter 7.29  spread 0.18  rounds r1=7.23 r2=7.39 r3=7.25 r4=7.31 r5=7.21 r6=7.34
+  canvas  7.15  spread 0.25  rounds r1=7.21 r2=7.19 r3=7.16 r4=7.24 r5=6.99 r6=7.12
+  none    6.17  spread 0.25  rounds r1=6.30 r6=6.04
+    painter minus Canvas: +0.14, band 0.25, no result; of each round r1=+0.02 r2=+0.20 r3=+0.09 r4=+0.07 r5=+0.22 r6=+0.22
+      paired: mean +0.14, smallest +0.02, largest +0.22, range 0.20
+typography
+  painter 6.89  spread 0.28  rounds r1=6.85 r2=7.08 r3=6.88 r4=6.80 r5=6.89 r6=6.82
+  canvas  6.97  spread 0.27  rounds r1=6.89 r2=7.05 r3=6.83 r4=7.03 r5=6.91 r6=7.09
+  none    6.13  spread 0.15  rounds r1=6.21 r6=6.05
+    painter minus Canvas: -0.08, band 0.28, no result; of each round r1=-0.04 r2=+0.03 r3=+0.05 r4=-0.23 r5=-0.02 r6=-0.27
+      paired: mean -0.08, smallest -0.27, largest +0.05, range 0.32
+layout
+  painter 6.77  spread 0.37  rounds r1=6.78 r2=7.01 r3=6.64 r4=6.78 r5=6.64 r6=6.75
+  canvas  6.84  spread 0.28  rounds r1=6.79 r2=6.93 r3=6.65 r4=6.93 r5=6.80 r6=6.93
+  none    6.21  spread 0.01  rounds r1=6.21 r6=6.20
+    painter minus Canvas: -0.07, band 0.37, no result; of each round r1=-0.01 r2=+0.08 r3=-0.01 r4=-0.15 r5=-0.16 r6=-0.18
+      paired: mean -0.07, smallest -0.18, largest +0.08, range 0.26
+
+## gpu, pulse, ms
+surfaces
+  painter 1.984  spread 0.012  rounds r1=1.978 r2=1.990
+  canvas  2.131  spread 0.090  rounds r1=2.086 r2=2.176
+    painter minus Canvas: -0.147, band 0.090, below by more than the band; of each round r1=-0.108 r2=-0.186
+      paired: mean -0.147, smallest -0.186, largest -0.108, range 0.078
+typography
+  painter 1.500  spread 0.040  rounds r1=1.520 r2=1.480
+  canvas  1.570  spread 0.076  rounds r1=1.608 r2=1.532
+    painter minus Canvas: -0.070, band 0.076, below, inside the band; of each round r1=-0.088 r2=-0.052
+      paired: mean -0.070, smallest -0.088, largest -0.052, range 0.036
+layout
+  painter 1.433  spread 0.038  rounds r1=1.452 r2=1.414
+  canvas  2.122  spread 0.036  rounds r1=2.140 r2=2.104
+    painter minus Canvas: -0.689, band 0.038, below by more than the band; of each round r1=-0.688 r2=-0.690
+      paired: mean -0.689, smallest -0.690, largest -0.688, range 0.002
+
+## cpu, pulse, ms
+surfaces
+  painter 7.93  spread 0.03  rounds r1=7.95 r2=7.91
+  canvas  8.41  spread 0.04  rounds r1=8.43 r2=8.39
+    painter minus Canvas: -0.48, band 0.04, below by more than the band; of each round r1=-0.48 r2=-0.48
+      paired: mean -0.48, smallest -0.48, largest -0.48, range 0.01
+typography
+  painter 7.65  spread 0.19  rounds r1=7.74 r2=7.55
+  canvas  7.98  spread 0.19  rounds r1=7.89 r2=8.07
+    painter minus Canvas: -0.33, band 0.19, below by more than the band; of each round r1=-0.15 r2=-0.52
+      paired: mean -0.33, smallest -0.52, largest -0.15, range 0.38
+layout
+  painter 7.30  spread 0.06  rounds r1=7.33 r2=7.26
+  canvas  7.79  spread 0.36  rounds r1=7.61 r2=7.97
+    painter minus Canvas: -0.49, band 0.36, below by more than the band; of each round r1=-0.28 r2=-0.71
+      paired: mean -0.49, smallest -0.71, largest -0.28, range 0.43
+
+## CPU over the layer's own count (unity-cpu.md), only the readings whose count is not short; ms
+  rest  surfaces   painter none
+  rest  surfaces   canvas  none
+  rest  surfaces   none    none
+  rest  typography painter none
+  rest  typography canvas  none
+  rest  typography none    none
+  rest  layout     painter 7.02  spread 0.00  rounds r2=7.02
+  rest  layout     canvas  none
+  rest  layout     none    6.22  spread 0.00  rounds r1=6.22
+  pulse surfaces   painter none
+  pulse surfaces   canvas  none
+  pulse typography painter none
+  pulse typography canvas  none
+  pulse layout     painter none
+  pulse layout     canvas  none
+
+## CPU over the composed frames only; ms
+  rest  surfaces   painter 7.390  spread 0.287  rounds r1=7.253 r2=7.413 r3=7.433 r4=7.414 r5=7.287 r6=7.540
+  rest  surfaces   canvas  7.309  spread 0.361  rounds r1=7.241 r2=7.469 r3=7.401 r4=7.446 r5=7.108 r6=7.190
+  rest  surfaces   none    6.214  spread 0.177  rounds r1=6.302 r6=6.126
+  rest  typography painter 6.946  spread 0.246  rounds r1=6.861 r2=7.100 r3=6.957 r4=6.854 r5=6.964 r6=6.939
+  rest  typography canvas  7.044  spread 0.249  rounds r1=6.927 r2=7.110 r3=6.946 r4=7.117 r5=6.990 r6=7.176
+  rest  typography none    6.203  spread 0.024  rounds r1=6.215 r6=6.191
+  rest  layout     painter 6.834  spread 0.312  rounds r1=6.785 r2=7.011 r3=6.699 r4=6.860 r5=6.735 r6=6.914
+  rest  layout     canvas  6.928  spread 0.319  rounds r1=6.826 r2=6.995 r3=6.736 r4=7.042 r5=6.914 r6=7.054
+  rest  layout     none    6.297  spread 0.171  rounds r1=6.212 r6=6.383
+  pulse surfaces   painter 7.982  spread 0.030  rounds r1=7.967 r2=7.997
+  pulse surfaces   canvas  8.513  spread 0.050  rounds r1=8.538 r2=8.489
+  pulse typography painter 7.701  spread 0.121  rounds r1=7.761 r2=7.641
+  pulse typography canvas  8.004  spread 0.191  rounds r1=7.908 r2=8.100
+  pulse layout     painter 7.317  spread 0.060  rounds r1=7.347 r2=7.287
+  pulse layout     canvas  7.813  spread 0.347  rounds r1=7.639 r2=7.986
+
+## frames the compositor missed in the 25 s of an entry, each round
+  canvas-docs    G1 2 10; A6 2 9
+  canvas-pulse   surfaces 19 18; typography 4 5; layout 6 3
+  canvas-rest    surfaces 6 56 50 41 25 15; typography 7 12 26 18 17 17; layout 7 14 19 25 25 27
+  every          surfaces 8 16; typography 6 12; layout 5 23; rows33 9 15; K400 6 9
+  none-rest      surfaces 1 20; typography 2 34; layout 0 43
+  painter-docs   G1 2 10; A6 8 29
+  painter-pulse  surfaces 4 16; typography 4 18; layout 4 5
+  painter-rest   surfaces 4 4 37 21 15 40; typography 2 4 17 12 16 25; layout 1 0 14 18 21 36
+  rows-general   rows33 14 15
+  rows-product   rows33 3 16
+  strokes-full   thin 4 6; thick 10 6
+  strokes-hollow thin 7 8; thick 3 9
+
+## G1 and A6 at rest
+  gpu G1 painter 1.020  spread 0.000  rounds r1=1.020 r2=1.020
+  gpu G1 canvas  1.012  spread 0.036  rounds r1=0.994 r2=1.030
+    painter minus Canvas: +0.008, band 0.036, no result; of each round r1=+0.026 r2=-0.010
+      paired: mean +0.008, smallest -0.010, largest +0.026, range 0.036
+  gpu A6 painter 2.508  spread 0.000  rounds r1=2.508 r2=2.508
+  gpu A6 canvas  2.539  spread 0.018  rounds r1=2.548 r2=2.530
+    painter minus Canvas: -0.031, band 0.018, below by more than the band; of each round r1=-0.040 r2=-0.022
+      paired: mean -0.031, smallest -0.040, largest -0.022, range 0.018
+  cpu G1 painter 6.53  spread 0.23  rounds r1=6.65 r2=6.42
+  cpu G1 canvas  6.63  spread 0.10  rounds r1=6.68 r2=6.58
+    painter minus Canvas: -0.10, band 0.23, no result; of each round r1=-0.03 r2=-0.16
+      paired: mean -0.10, smallest -0.16, largest -0.03, range 0.13
+  cpu A6 painter 6.76  spread 0.12  rounds r1=6.70 r2=6.82
+  cpu A6 canvas  6.77  spread 0.09  rounds r1=6.73 r2=6.82
+    painter minus Canvas: -0.01, band 0.12, no result; of each round r1=-0.03 r2=+0.00
+      paired: mean -0.01, smallest -0.03, largest +0.00, range 0.03
+
+## the two documents of large strokes, GPU ms
+  thin  hollow 0.891  spread 0.002  rounds r1=0.890 r2=0.892
+  thick hollow 1.962  spread 0.008  rounds r1=1.958 r2=1.966
+  thin  full   2.774  spread 0.000  rounds r1=2.774 r2=2.774
+  thick full   2.763  spread 0.006  rounds r1=2.766 r2=2.760
+    thin: hollow minus full-quad: -1.883, band 0.002, below by more than the band; of each round r1=-1.884 r2=-1.882
+      paired: mean -1.883, smallest -1.884, largest -1.882, range 0.002
+    hollow: thin minus thick: -1.071, band 0.008, below by more than the band; of each round r1=-1.068 r2=-1.074
+      paired: mean -1.071, smallest -1.074, largest -1.068, range 0.006
+    thick: hollow minus full-quad: -0.801, band 0.008, below by more than the band; of each round r1=-0.808 r2=-0.794
+      paired: mean -0.801, smallest -0.808, largest -0.794, range 0.014
+    full-quad: thin minus thick: +0.011, band 0.006, ABOVE by more than the band; of each round r1=+0.008 r2=+0.014
+      paired: mean +0.011, smallest +0.008, largest +0.014, range 0.006
+
+## 33 rows, product and General
+  gpu product  1.632  spread 0.008  rounds r1=1.636 r2=1.628
+  gpu general  1.746  spread 0.012  rounds r1=1.752 r2=1.740
+    product minus General: -0.114, band 0.012, below by more than the band; of each round r1=-0.116 r2=-0.112
+      paired: mean -0.114, smallest -0.116, largest -0.112, range 0.004
+  cpu product  7.74  spread 0.11  rounds r1=7.79 r2=7.68
+  cpu general  7.72  spread 0.02  rounds r1=7.73 r2=7.71
+    product minus General: +0.01, band 0.11, no result; of each round r1=+0.06 r2=-0.03
+      paired: mean +0.01, smallest -0.03, largest +0.06, range 0.09
+
+## time of the cut per call, us; the mean of the windows of 240 drawn frames after the first
+  every         surfaces   DrawRouting.CutRuns  mean 20.5  spread 0.4  rounds r1=20.3 r2=20.6; largest call r1=95.0 r2=107.2; windows [5, 5]
+  every         surfaces   BrgPainter.CutRuns   mean 25.5  spread 0.4  rounds r1=25.3 r2=25.7; largest call r1=109.3 r2=128.2; windows [5, 5]
+  every         surfaces   BrgPainter.Draw, ms  0.259  spread 0.010  rounds r1=0.254 r2=0.264
+  every         typography DrawRouting.CutRuns  mean 62.4  spread 6.4  rounds r1=59.2 r2=65.5; largest call r1=143.3 r2=158.7; windows [5, 5]
+  every         typography BrgPainter.CutRuns   mean 66.8  spread 6.3  rounds r1=63.7 r2=70.0; largest call r1=148.6 r2=163.8; windows [5, 5]
+  every         typography BrgPainter.Draw, ms  0.422  spread 0.004  rounds r1=0.424 r2=0.420
+  every         layout     DrawRouting.CutRuns  mean 18.8  spread 1.2  rounds r1=18.2 r2=19.3; largest call r1=115.8 r2=113.5; windows [5, 5]
+  every         layout     BrgPainter.CutRuns   mean 22.8  spread 1.3  rounds r1=22.1 r2=23.4; largest call r1=121.1 r2=118.4; windows [5, 5]
+  every         layout     BrgPainter.Draw, ms  0.246  spread 0.008  rounds r1=0.242 r2=0.250
+  every         rows33     DrawRouting.CutRuns  mean 87.3  spread 7.1  rounds r1=83.8 r2=90.9; largest call r1=184.0 r2=293.0; windows [5, 5]
+  every         rows33     BrgPainter.CutRuns   mean 96.0  spread 6.7  rounds r1=92.6 r2=99.3; largest call r1=202.4 r2=303.0; windows [5, 5]
+  every         rows33     BrgPainter.Draw, ms  0.590  spread 0.004  rounds r1=0.592 r2=0.588
+  every         K400       DrawRouting.CutRuns  mean 59.4  spread 2.5  rounds r1=58.2 r2=60.6; largest call r1=153.7 r2=151.2; windows [5, 5]
+  every         K400       BrgPainter.CutRuns   mean 62.6  spread 3.3  rounds r1=60.9 r2=64.2; largest call r1=157.4 r2=154.5; windows [5, 5]
+  every         K400       BrgPainter.Draw, ms  0.388  spread 0.004  rounds r1=0.386 r2=0.390
+  painter-pulse surfaces   DrawRouting.CutRuns  mean 22.5  spread 0.1  rounds r1=22.6 r2=22.5; largest call r1=111.2 r2=110.5; windows [5, 5]
+  painter-pulse surfaces   BrgPainter.CutRuns   mean 27.5  spread 0.1  rounds r1=27.5 r2=27.5; largest call r1=117.9 r2=117.4; windows [5, 5]
+  painter-pulse surfaces   BrgPainter.Draw, ms  0.246  spread 0.004  rounds r1=0.248 r2=0.244
+  painter-pulse typography DrawRouting.CutRuns  mean 74.3  spread 1.0  rounds r1=73.8 r2=74.8; largest call r1=721.8 r2=190.2; windows [5, 5]
+  painter-pulse typography BrgPainter.CutRuns   mean 78.6  spread 0.5  rounds r1=78.3 r2=78.8; largest call r1=727.7 r2=195.2; windows [5, 5]
+  painter-pulse typography BrgPainter.Draw, ms  0.280  spread 0.020  rounds r1=0.290 r2=0.270
+  painter-pulse layout     DrawRouting.CutRuns  mean 20.5  spread 0.0  rounds r1=20.5 r2=20.5; largest call r1=119.6 r2=95.6; windows [5, 5]
+  painter-pulse layout     BrgPainter.CutRuns   mean 23.6  spread 0.6  rounds r1=23.9 r2=23.3; largest call r1=124.8 r2=99.5; windows [5, 5]
+  painter-pulse layout     BrgPainter.Draw, ms  0.235  spread 0.018  rounds r1=0.244 r2=0.226
+
+## draws and runs read back, every launch
+A6 draws [1] edge ('1',): Square/None[DASHSCENE_PROCEDURAL+DS_ONLY_SQUARE] runs 1 instances 6 vertices 36
+      in 2: r1-painter-docs r2-painter-docs
+G1 draws [1] edge ('1',): Linear/None[DASHSCENE_PROCEDURAL+DS_ONLY_LINEAR] runs 1 instances 1 vertices 6
+      in 2: r1-painter-docs r2-painter-docs
+K400 draws [1] edge ('1',): General/None[DASHSCENE_PROCEDURAL+DS_HAS_STROKES] runs 1 instances 400 vertices 2400
+      in 2: r1-every r2-every
+layout draws [2] edge ('1',): Solid/None[DASHSCENE_PROCEDURAL+DS_ONLY_SOLID] runs 1 instances 73 vertices 438, Square/None[DASHSCENE_PROCEDURAL+DS_ONLY_SQUARE] runs 1 instances 15 vertices 90
+      in 1: r1-painter-pulse
+layout draws [2, 4] edge ('1',): Solid/None[DASHSCENE_PROCEDURAL+DS_ONLY_SOLID] runs 1 instances 73 vertices 438, Square/None[DASHSCENE_PROCEDURAL+DS_ONLY_SQUARE] runs 1 instances 15 vertices 90
+      in 1: r2-painter-pulse
+layout draws [2, 4] edge ('1',): Solid/None[DASHSCENE_PROCEDURAL+DS_ONLY_SOLID] runs 2 instances 75 vertices 450, Square/None[DASHSCENE_PROCEDURAL+DS_ONLY_SQUARE] runs 1 instances 15 vertices 90, Stroke/None[DASHSCENE_PROCEDURAL+DS_ONLY_STROKE] runs 1 instances 1 vertices 24
+      in 1: r2-painter-pulse
+layout draws [4] edge ('1',): Solid/None[DASHSCENE_PROCEDURAL+DS_ONLY_SOLID] runs 2 instances 75 vertices 450, Square/None[DASHSCENE_PROCEDURAL+DS_ONLY_SQUARE] runs 1 instances 15 vertices 90, Stroke/None[DASHSCENE_PROCEDURAL+DS_ONLY_STROKE] runs 1 instances 1 vertices 24
+      in 8: r1-every r2-every r1-painter-rest r2-painter-rest r3-painter-rest r4-painter-rest r5-painter-rest r6-painter-rest
+rows33 draws [66] edge ('1',): General/None[DASHSCENE_PROCEDURAL] runs 33 instances 33 vertices 198, Text/None[DASHSCENE_PROCEDURAL] runs 33 instances 726 vertices 4356
+      in 2: r1-rows-general r2-rows-general
+rows33 draws [66] edge ('1',): Square/None[DASHSCENE_PROCEDURAL+DS_ONLY_SQUARE] runs 33 instances 33 vertices 198, Text/None[DASHSCENE_PROCEDURAL] runs 33 instances 726 vertices 4356
+      in 4: r1-every r2-every r1-rows-product r2-rows-product
+surfaces draws [19] edge ('1',): Angular/None[DASHSCENE_PROCEDURAL+DS_ONLY_ANGULAR] runs 1 instances 1 vertices 6, Angular/OneBox[DASHSCENE_PROCEDURAL+DS_ONE_CLIP_BOX+DS_ONLY_ANGULAR] runs 1 instances 1 vertices 6, Diamond/None[DASHSCENE_PROCEDURAL+DS_ONLY_DIAMOND] runs 1 instances 1 vertices 6, Linear/None[DASHSCENE_PROCEDURAL+DS_ONLY_LINEAR] runs 2 instances 33 vertices 198, Radial/None[DASHSCENE_PROCEDURAL+DS_ONLY_RADIAL] runs 1 instances 1 vertices 6, Radial/OneBox[DASHSCENE_PROCEDURAL+DS_ONE_CLIP_BOX+DS_ONLY_RADIAL] runs 1 instances 3 vertices 18, Solid/None[DASHSCENE_PROCEDURAL+DS_ONLY_SOLID] runs 5 instances 14 vertices 84, Stroke/None[DASHSCENE_PROCEDURAL+DS_ONLY_STROKE] runs 5 instances 5 vertices 120, Text/None[DASHSCENE_PROCEDURAL] runs 2 instances 29 vertices 174
+      in 10: r1-every r2-every r1-painter-pulse r2-painter-pulse r1-painter-rest r2-painter-rest r3-painter-rest r4-painter-rest r5-painter-rest r6-painter-rest
+thick draws [1] edge ('1',): General/None[DASHSCENE_PROCEDURAL+DS_HAS_STROKES] runs 1 instances 16 vertices 96
+      in 2: r1-strokes-full r2-strokes-full
+thick draws [1] edge ('1',): Stroke/None[DASHSCENE_PROCEDURAL+DS_ONLY_STROKE] runs 1 instances 16 vertices 384
+      in 2: r1-strokes-hollow r2-strokes-hollow
+thin draws [1] edge ('1',): General/None[DASHSCENE_PROCEDURAL+DS_HAS_STROKES] runs 1 instances 16 vertices 96
+      in 2: r1-strokes-full r2-strokes-full
+thin draws [1] edge ('1',): Stroke/None[DASHSCENE_PROCEDURAL+DS_ONLY_STROKE] runs 1 instances 16 vertices 384
+      in 2: r1-strokes-hollow r2-strokes-hollow
+typography draws [12] edge ('1',): Solid/None[DASHSCENE_PROCEDURAL+DS_ONLY_SOLID] runs 4 instances 8 vertices 48, Square/None[DASHSCENE_PROCEDURAL+DS_ONLY_SQUARE] runs 1 instances 10 vertices 60, Text/None[DASHSCENE_PROCEDURAL] runs 6 instances 374 vertices 2244, Text/OneBox[DASHSCENE_PROCEDURAL+DS_ONE_CLIP_BOX] runs 1 instances 1 vertices 6
+      in 10: r1-every r2-every r1-painter-pulse r2-painter-pulse r1-painter-rest r2-painter-rest r3-painter-rest r4-painter-rest r5-painter-rest r6-painter-rest
+
+## windows
+420 counted windows in 32 launches, 5 to 5 a reading; means 0.67 to 2.78 ms, largest frame 3.0 ms, unread frames 8391; refused windows []
+
+## cores of the sampled thread
+r1-canvas-docs: G1 0:48; A6 6:48
+r2-canvas-docs: A6 7:48; G1 6:48
+r1-canvas-pulse: surfaces 6:48; typography 6:48; layout 6:47
+r2-canvas-pulse: layout 0:48; typography 6:48; surfaces 7:47
+r1-canvas-rest: surfaces 7:48; typography 6:48; layout 6:47
+r2-canvas-rest: layout 0:48; typography 6:48; surfaces 6:47
+r3-canvas-rest: surfaces 6:48; typography 6:48; layout 6:48
+r4-canvas-rest: layout 7:48; typography 6:48; surfaces 6:47
+r5-canvas-rest: surfaces 7:48; typography 6:48; layout 7:47
+r6-canvas-rest: layout 7:48; typography 6:48; surfaces 6:47
+r1-every: surfaces 0:48; typography 7:48; layout 6:47; rows33 6:48; K400 6:47
+r2-every: K400 0:48; rows33 6:48; layout 6:47; typography 0:48; surfaces 6:47
+r1-none-rest: surfaces 7:48; typography 6:48; layout 6:47
+r6-none-rest: layout 0:48; typography 6:48; surfaces 6:47
+r1-painter-docs: G1 7:48; A6 6:48
+r2-painter-docs: A6 7:48; G1 6:48
+r1-painter-pulse: surfaces 7:48; typography 6:48; layout 6:47
+r2-painter-pulse: layout 7:48; typography 6:48; surfaces 6:48
+r1-painter-rest: surfaces 7:48; typography 6:48; layout 6:47
+r2-painter-rest: layout 7:48; typography 0:48; surfaces 6:47
+r3-painter-rest: surfaces 7:48; typography 6:48; layout 6:48
+r4-painter-rest: layout 7:48; typography 6:48; surfaces 1:47
+r5-painter-rest: surfaces 7:48; typography 0:48; layout 6:48
+r6-painter-rest: layout 7:48; typography 6:48; surfaces 7:47
+r1-rows-general: rows33 6:48
+r2-rows-general: rows33 7:48
+r1-rows-product: rows33 7:48
+r2-rows-product: rows33 7:48
+r1-strokes-full: thin 0:48; thick 6:48
+r2-strokes-full: thick 7:48; thin 6:48
+r1-strokes-hollow: thin 7:48; thick 6:48
+r2-strokes-hollow: thick 7:48; thin 6:48
+
+## windows of each GPU reading on the scenes at rest
+surfaces   painter-rest  r1 [2.03, 2.02, 2.03, 2.02, 2.03]
+surfaces   painter-rest  r2 [2.04, 2.04, 2.03, 2.03, 2.03]
+surfaces   painter-rest  r3 [2.03, 2.04, 2.04, 2.04, 2.05]
+surfaces   painter-rest  r4 [2.05, 2.04, 2.04, 2.04, 2.04]
+surfaces   painter-rest  r5 [2.04, 2.04, 2.04, 2.04, 2.04]
+surfaces   painter-rest  r6 [2.05, 2.04, 2.04, 2.04, 2.05]
+typography painter-rest  r1 [1.5, 1.5, 1.45, 1.47, 1.5]
+typography painter-rest  r2 [1.51, 1.51, 1.51, 1.51, 1.51]
+typography painter-rest  r3 [1.52, 1.52, 1.52, 1.52, 1.52]
+typography painter-rest  r4 [1.48, 1.48, 1.51, 1.51, 1.51]
+typography painter-rest  r5 [1.52, 1.52, 1.52, 1.52, 1.52]
+typography painter-rest  r6 [1.52, 1.52, 1.45, 1.52, 1.52]
+layout     painter-rest  r1 [1.46, 1.46, 1.46, 1.46, 1.46]
+layout     painter-rest  r2 [1.44, 1.45, 1.45, 1.45, 1.45]
+layout     painter-rest  r3 [1.46, 1.47, 1.46, 1.46, 1.46]
+layout     painter-rest  r4 [1.45, 1.45, 1.45, 1.45, 1.45]
+layout     painter-rest  r5 [1.47, 1.46, 1.46, 1.46, 1.47]
+layout     painter-rest  r6 [1.45, 1.46, 1.46, 1.46, 1.45]
+surfaces   canvas-rest   r1 [2.11, 2.12, 2.12, 2.11, 2.12]
+surfaces   canvas-rest   r2 [2.15, 2.15, 2.15, 2.15, 2.16]
+surfaces   canvas-rest   r3 [2.14, 2.13, 2.12, 2.13, 2.13]
+surfaces   canvas-rest   r4 [2.16, 2.16, 2.15, 2.15, 2.16]
+surfaces   canvas-rest   r5 [2.04, 2.14, 2.12, 2.13, 2.13]
+surfaces   canvas-rest   r6 [2.15, 2.15, 2.14, 2.15, 2.15]
+typography canvas-rest   r1 [1.57, 1.56, 1.55, 1.57, 1.56]
+typography canvas-rest   r2 [1.55, 1.55, 1.55, 1.55, 1.55]
+typography canvas-rest   r3 [1.57, 1.57, 1.57, 1.57, 1.57]
+typography canvas-rest   r4 [1.57, 1.57, 1.57, 1.57, 1.57]
+typography canvas-rest   r5 [1.58, 1.57, 1.57, 1.57, 1.57]
+typography canvas-rest   r6 [1.56, 1.55, 1.54, 1.55, 1.55]
+layout     canvas-rest   r1 [2.13, 2.13, 2.13, 2.13, 2.12]
+layout     canvas-rest   r2 [2.12, 2.12, 2.12, 2.11, 2.12]
+layout     canvas-rest   r3 [2.13, 2.11, 2.1, 2.13, 2.13]
+layout     canvas-rest   r4 [2.12, 2.12, 2.12, 2.12, 2.12]
+layout     canvas-rest   r5 [2.13, 2.14, 2.14, 2.13, 2.13]
+layout     canvas-rest   r6 [2.11, 2.12, 2.12, 2.12, 2.12]

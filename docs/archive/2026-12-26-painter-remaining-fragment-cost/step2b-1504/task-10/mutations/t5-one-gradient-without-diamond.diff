@@ -1,0 +1,13 @@
+diff --git a/unity/com.driftsys.dashscene/Runtime/Shaders/DashsceneInstance.hlsl b/unity/com.driftsys.dashscene/Runtime/Shaders/DashsceneInstance.hlsl
+index c4ba8404..50670c65 100644
+--- a/unity/com.driftsys.dashscene/Runtime/Shaders/DashsceneInstance.hlsl
++++ b/unity/com.driftsys.dashscene/Runtime/Shaders/DashsceneInstance.hlsl
+@@ -123,7 +123,7 @@
+ //
+ // **The name does not start with `DS_ONLY_`**, because `unity/package-gate` takes
+ // each name with that prefix for a keyword that the shader must declare.
+-#if DS_ORDERED && (DS_ONLY_LINEAR || DS_ONLY_RADIAL || DS_ONLY_ANGULAR || DS_ONLY_DIAMOND)
++#if DS_ORDERED && (DS_ONLY_LINEAR || DS_ONLY_RADIAL || DS_ONLY_ANGULAR)
+ #define DS_ONE_GRADIENT 1
+ #else
+ #define DS_ONE_GRADIENT 0

@@ -1,0 +1,12 @@
+diff --git a/unity/editor-compat/DashsceneEditorCompat.cs b/unity/editor-compat/DashsceneEditorCompat.cs
+index 7eee8fe8..0e575762 100644
+--- a/unity/editor-compat/DashsceneEditorCompat.cs
++++ b/unity/editor-compat/DashsceneEditorCompat.cs
+@@ -211,7 +211,6 @@ public static class DashsceneEditorCompat
+         ("DS_ONLY_ANGULAR", new[] { "_DsGlyphs", "_DsStrokes" }),
+         ("DS_ONLY_DIAMOND", new[] { "_DsGlyphs", "_DsStrokes" }),
+         ("DS_ONLY_STROKE", new[] { "_DsGlyphs", "_DsPaints" }),
+-        ("glyph", new[] { "_DsPaints", "_DsStrokes" }),
+     };
+ 
+     /// The most storage buffers the ordered path's vertex stage may declare: the

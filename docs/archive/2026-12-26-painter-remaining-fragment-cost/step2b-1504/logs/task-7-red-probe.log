@@ -1,0 +1,34 @@
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.13s
+     Running tests/layer2_conformance.rs (target/debug/deps/layer2_conformance-d54a84919a2059d8)
+
+running 4 tests
+test a_nan_is_outside_every_tolerance ... ok
+test every_function_in_the_shader_library_is_probed_or_named_as_a_helper ... FAILED
+test every_probe_entry_point_is_reached_by_the_table ... FAILED
+test every_point_inside_a_pill_is_inside_the_shape ... ok
+
+failures:
+
+---- every_function_in_the_shader_library_is_probed_or_named_as_a_helper stdout ----
+
+thread 'every_function_in_the_shader_library_is_probed_or_named_as_a_helper' (222865027) panicked at crates/dashscene-gpu/tests/layer2_conformance.rs:1877:5:
+assertion `left == right` failed: sdf.wgsl and this suite disagree about which functions exist. A function here and not there needs either a probe entry point in shaders/conformance.wgsl with a case in conformance/layer2-probes.json, or a line in UNPROBED_HELPERS saying it is reached through its caller
+  left: {"blur_row", "blurred_rounded_box", "clamp_radii", "coverage", "coverage_ramp", "erf_approx", "gradient_angular_from_local", "gradient_angular_snapped_from_local", "gradient_angular_t", "gradient_diamond_from_local", "gradient_diamond_t", "gradient_linear_from_local", "gradient_linear_t", "gradient_local", "gradient_radial_from_local", "gradient_radial_t", "gradient_ramp", "gradient_segment_t", "half_extent_at", "median3", "msdf_coverage", "rounded_box_sdf", "rounded_box_sdf_clamped", "stroke_band", "stroke_band_coverage", "stroke_coverage", "stroke_hole_inset"}
+ right: {"blur_row", "blurred_rounded_box", "clamp_radii", "coverage", "coverage_ramp", "erf_approx", "gradient_angular_from_local", "gradient_angular_snapped_from_local", "gradient_angular_t", "gradient_diamond_from_local", "gradient_diamond_t", "gradient_linear_from_local", "gradient_linear_t", "gradient_local", "gradient_radial_from_local", "gradient_radial_t", "gradient_ramp", "gradient_segment_t", "half_extent_at", "median3", "msdf_coverage", "rounded_box_sdf", "rounded_box_sdf_clamped", "stroke_band", "stroke_band_coverage", "stroke_coverage"}
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- every_probe_entry_point_is_reached_by_the_table stdout ----
+
+thread 'every_probe_entry_point_is_reached_by_the_table' (222865029) panicked at crates/dashscene-gpu/tests/layer2_conformance.rs:1991:5:
+assertion `left == right` failed: the probe entry points in shaders/conformance.wgsl and the ones conformance/layer2-probes.json reaches are not the same set
+  left: {"probe_blurred_rounded_box", "probe_clamp_radii", "probe_coverage", "probe_coverage_ramp", "probe_erf", "probe_gradient_angular", "probe_gradient_angular_from_local", "probe_gradient_angular_snapped_from_local", "probe_gradient_diamond", "probe_gradient_diamond_from_local", "probe_gradient_linear", "probe_gradient_linear_from_local", "probe_gradient_radial", "probe_gradient_radial_from_local", "probe_gradient_ramp", "probe_median3", "probe_msdf_coverage", "probe_rounded_box_sdf", "probe_rounded_box_sdf_clamped", "probe_stroke_band", "probe_stroke_band_coverage", "probe_stroke_coverage", "probe_stroke_hole_inset"}
+ right: {"probe_blurred_rounded_box", "probe_clamp_radii", "probe_coverage", "probe_coverage_ramp", "probe_erf", "probe_gradient_angular", "probe_gradient_angular_from_local", "probe_gradient_angular_snapped_from_local", "probe_gradient_diamond", "probe_gradient_diamond_from_local", "probe_gradient_linear", "probe_gradient_linear_from_local", "probe_gradient_radial", "probe_gradient_radial_from_local", "probe_gradient_ramp", "probe_median3", "probe_msdf_coverage", "probe_rounded_box_sdf", "probe_rounded_box_sdf_clamped", "probe_stroke_band", "probe_stroke_band_coverage", "probe_stroke_coverage"}
+
+
+failures:
+    every_function_in_the_shader_library_is_probed_or_named_as_a_helper
+    every_probe_entry_point_is_reached_by_the_table
+
+test result: FAILED. 2 passed; 2 failed; 0 ignored; 0 measured; 36 filtered out; finished in 2.39s
+
+error: test failed, to rerun pass `-p dashscene-gpu --test layer2_conformance`

@@ -1,0 +1,13 @@
+diff --git a/unity/com.driftsys.dashscene/Runtime/Shaders/DashsceneInstance.hlsl b/unity/com.driftsys.dashscene/Runtime/Shaders/DashsceneInstance.hlsl
+index c4ba8404..fd72fceb 100644
+--- a/unity/com.driftsys.dashscene/Runtime/Shaders/DashsceneInstance.hlsl
++++ b/unity/com.driftsys.dashscene/Runtime/Shaders/DashsceneInstance.hlsl
+@@ -669,7 +669,7 @@ uint DsKind(uint tag)
+     return DS_KIND_FILL_GRADIENT;
+ #elif DS_ORDERED && DS_ONLY_STROKE
+     return DS_KIND_STROKE;
+-#elif DS_ORDERED && defined(DASHSCENE_CLASS_TEXT)
++#elif DS_ORDERED && DS_ONE_CLIP_BOX && defined(DASHSCENE_CLASS_TEXT)
+     return DS_KIND_TEXT;
+ #else
+     return tag;

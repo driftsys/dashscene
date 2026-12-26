@@ -1,0 +1,39 @@
+17:08:49    Compiling dashscene-ffi v0.0.0 (<worktrees>/v021-fragment-cost-3/crates/dashscene-ffi)
+17:08:52     Finished `demo-release` profile [optimized] target(s) in 2.72s
+17:08:52    Compiling dashscene-ffi v0.0.0 (<worktrees>/v021-fragment-cost-3/crates/dashscene-ffi)
+17:08:54    Compiling demo-producer v0.0.0 (<worktrees>/v021-fragment-cost-3/unity/demo-producer)
+17:09:12     Finished `demo-release` profile [optimized] target(s) in 20.49s
+17:09:12    Compiling dashscene-ffi v0.0.0 (<worktrees>/v021-fragment-cost-3/crates/dashscene-ffi)
+17:09:15     Finished `demo-release` profile [optimized] target(s) in 2.63s
+17:09:15 demo-exports: OK (demo-release) — 20 shipped entry points present unchanged, 9 ds_demo_ added:
+17:09:15   ds_demo_action
+17:09:15   ds_demo_build
+17:09:15   ds_demo_face_key
+17:09:15   ds_demo_pulse
+17:09:15   ds_demo_run_text
+17:09:15   ds_demo_scene_count
+17:09:15   ds_demo_scene_name
+17:09:15   ds_demo_scene_summary
+17:09:15   ds_demo_signal
+17:09:17    Compiling dashscene-gpu v0.0.0 (<worktrees>/v021-fragment-cost-3/crates/dashscene-gpu)
+17:09:19    Compiling dashscene-ffi v0.0.0 (<worktrees>/v021-fragment-cost-3/crates/dashscene-ffi)
+17:09:22    Compiling demo-producer v0.0.0 (<worktrees>/v021-fragment-cost-3/unity/demo-producer)
+17:09:56     Finished `demo-release` profile [optimized] target(s) in 39.81s
+17:09:56 unity-demo-android: staged libdemo_producer.so as libdashscene_ffi.so
+17:09:56 unity-demo-android: producer profile demo-release, commit 15daf8ad
+17:09:57 _tmp-essentials: 37 asset(s) into <worktrees>/v021-fragment-cost-3/target/unity-demo-android/Assets/TextMesh Pro
+17:09:57 unity-demo-android: building the TMP font assets (log: <worktrees>/v021-fragment-cost-3/target/unity-demo-android/fonts.log)
+17:11:20 [demo-fonts] Assets/Resources/DashsceneFont-Inter-400.asset from Assets/Fonts/Inter-400.otf
+17:11:20 [demo-fonts] Assets/Resources/DashsceneFont-Inter-600.asset from Assets/Fonts/Inter-600.otf
+17:11:20 [demo-fonts] Assets/Resources/DashsceneFont-NotoSansArabic-400.asset from Assets/Fonts/NotoSansArabic-400.ttf
+17:11:20 [demo-fonts] OK
+17:11:20 unity-demo-android: building the APK in 6000.3.23f1 (log: <worktrees>/v021-fragment-cost-3/target/unity-demo-android/editor.log)
+17:16:47 [demo-build] URP defaults before the floor: supportsHDR True, msaa 1, depthTexture False, opaqueTexture False, postProcessData null
+17:16:47 [demo-build] android: IL2CPP, ARM64 exactly, minSdk 33, autorotation on, optimized frame pacing on, frame timing stats on, graphics Vulkan, id com.driftsys.dashscene.showcase
+17:16:47 [demo-build] player options None
+17:16:47 [demo-build] build Succeeded, 0 error(s)
+17:16:47 [demo-build] player <worktrees>/v021-fragment-cost-3/target/unity-demo-android/Build/DashsceneShowcase.apk
+17:16:47 [demo-build] OK
+17:16:47 unity-demo-android: the APK holds the staged library
+17:16:47 unity-demo-android: built and not run, as asked
+17:16:47 unity-demo-android: <worktrees>/v021-fragment-cost-3/target/unity-demo-android/Build/DashsceneShowcase.apk

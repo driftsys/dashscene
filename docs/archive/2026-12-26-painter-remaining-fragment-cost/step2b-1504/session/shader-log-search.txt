@@ -1,0 +1,724 @@
+== first-canvas-1-again/logcat.log: player pid 22051, 439 lines; control: 12 entry lines
+   whole log, Vulkan validation names (VUID, VK_LAYER): 0
+      8 E qdgralloc: GetGpuResourceSizeAndDimensions Graphics metadata init failed
+      8 E qdgralloc: GetGpuPixelFormat: No map for format: 0x_
+      8 E AHardwareBuffer: GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -1), handle=0x_
+      8 E AdrenoUtils: <validate_memory_layout_input_parmas:N>: Unknown Format 0
+      8 E AdrenoUtils: <adreno_init_memory_layout:N>: Memory Layout input parameter validation failed!
+      4 E GraphicBufferAllocator: Failed to allocate (4 x 4) layerCount 1 format 59 usage b00: 1
+      4 E GraphicBufferAllocator: Failed to allocate (4 x 4) layerCount 1 format 56 usage b00: 1
+      4 E Gralloc4: isSupported(1, 1, 59, 1, ...) failed with 1
+      4 E Gralloc4: isSupported(1, 1, 56, 1, ...) failed with 1
+      2 I AdrenoVK-0: Shader Compiler Version : EV031.31.04.01
+      1 V GraphicsEnvironment: Updatable production driver is not supported on the device.
+      1 E hscene.showcase: Not starting debugger since process cannot load the jdwp agent.
+== first-canvas-1/logcat.log: player pid 21510, 439 lines; control: 12 entry lines
+   whole log, Vulkan validation names (VUID, VK_LAYER): 0
+      8 E qdgralloc: GetGpuResourceSizeAndDimensions Graphics metadata init failed
+      8 E qdgralloc: GetGpuPixelFormat: No map for format: 0x_
+      8 E AHardwareBuffer: GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -1), handle=0x_
+      8 E AdrenoUtils: <validate_memory_layout_input_parmas:N>: Unknown Format 0
+      8 E AdrenoUtils: <adreno_init_memory_layout:N>: Memory Layout input parameter validation failed!
+      4 E GraphicBufferAllocator: Failed to allocate (4 x 4) layerCount 1 format 59 usage b00: 1
+      4 E GraphicBufferAllocator: Failed to allocate (4 x 4) layerCount 1 format 56 usage b00: 1
+      4 E Gralloc4: isSupported(1, 1, 59, 1, ...) failed with 1
+      4 E Gralloc4: isSupported(1, 1, 56, 1, ...) failed with 1
+      2 I AdrenoVK-0: Shader Compiler Version : EV031.31.04.01
+      1 V GraphicsEnvironment: Updatable production driver is not supported on the device.
+      1 E hscene.showcase: Not starting debugger since process cannot load the jdwp agent.
+== first-canvas-2/logcat.log: player pid 23173, 439 lines; control: 12 entry lines
+   whole log, Vulkan validation names (VUID, VK_LAYER): 0
+      8 E qdgralloc: GetGpuResourceSizeAndDimensions Graphics metadata init failed
+      8 E qdgralloc: GetGpuPixelFormat: No map for format: 0x_
+      8 E AHardwareBuffer: GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -1), handle=0x_
+      8 E AdrenoUtils: <validate_memory_layout_input_parmas:N>: Unknown Format 0
+      8 E AdrenoUtils: <adreno_init_memory_layout:N>: Memory Layout input parameter validation failed!
+      4 E GraphicBufferAllocator: Failed to allocate (4 x 4) layerCount 1 format 59 usage b00: 1
+      4 E GraphicBufferAllocator: Failed to allocate (4 x 4) layerCount 1 format 56 usage b00: 1
+      4 E Gralloc4: isSupported(1, 1, 59, 1, ...) failed with 1
+      4 E Gralloc4: isSupported(1, 1, 56, 1, ...) failed with 1
+      2 I AdrenoVK-0: Shader Compiler Version : EV031.31.04.01
+      1 V GraphicsEnvironment: Updatable production driver is not supported on the device.
+      1 E hscene.showcase: Not starting debugger since process cannot load the jdwp agent.
+== first-none-1/logcat.log: player pid 22609, 427 lines; control: 12 entry lines
+   whole log, Vulkan validation names (VUID, VK_LAYER): 0
+      8 E qdgralloc: GetGpuResourceSizeAndDimensions Graphics metadata init failed
+      8 E qdgralloc: GetGpuPixelFormat: No map for format: 0x_
+      8 E AHardwareBuffer: GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -1), handle=0x_
+      8 E AdrenoUtils: <validate_memory_layout_input_parmas:N>: Unknown Format 0
+      8 E AdrenoUtils: <adreno_init_memory_layout:N>: Memory Layout input parameter validation failed!
+      4 E GraphicBufferAllocator: Failed to allocate (4 x 4) layerCount 1 format 59 usage b00: 1
+      4 E GraphicBufferAllocator: Failed to allocate (4 x 4) layerCount 1 format 56 usage b00: 1
+      4 E Gralloc4: isSupported(1, 1, 59, 1, ...) failed with 1
+      4 E Gralloc4: isSupported(1, 1, 56, 1, ...) failed with 1
+      2 I AdrenoVK-0: Shader Compiler Version : EV031.31.04.01
+      1 V GraphicsEnvironment: Updatable production driver is not supported on the device.
+      1 E hscene.showcase: Not starting debugger since process cannot load the jdwp agent.
+== first-painter-1-again/logcat.log: player pid 20942, 471 lines; control: 12 entry lines
+   whole log, Vulkan validation names (VUID, VK_LAYER): 0
+      8 E qdgralloc: GetGpuResourceSizeAndDimensions Graphics metadata init failed
+      8 E qdgralloc: GetGpuPixelFormat: No map for format: 0x_
+      8 E AHardwareBuffer: GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -1), handle=0x_
+      8 E AdrenoUtils: <validate_memory_layout_input_parmas:N>: Unknown Format 0
+      8 E AdrenoUtils: <adreno_init_memory_layout:N>: Memory Layout input parameter validation failed!
+      4 E GraphicBufferAllocator: Failed to allocate (4 x 4) layerCount 1 format 59 usage b00: 1
+      4 E GraphicBufferAllocator: Failed to allocate (4 x 4) layerCount 1 format 56 usage b00: 1
+      4 E Gralloc4: isSupported(1, 1, 59, 1, ...) failed with 1
+      4 E Gralloc4: isSupported(1, 1, 56, 1, ...) failed with 1
+      2 I AdrenoVK-0: Shader Compiler Version : EV031.31.04.01
+      1 V GraphicsEnvironment: Updatable production driver is not supported on the device.
+      1 E hscene.showcase: Not starting debugger since process cannot load the jdwp agent.
+== first-painter-1/logcat.log: player pid 20335, 471 lines; control: 12 entry lines
+   whole log, Vulkan validation names (VUID, VK_LAYER): 0
+      8 E qdgralloc: GetGpuResourceSizeAndDimensions Graphics metadata init failed
+      8 E qdgralloc: GetGpuPixelFormat: No map for format: 0x_
+      8 E AHardwareBuffer: GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -1), handle=0x_
+      8 E AdrenoUtils: <validate_memory_layout_input_parmas:N>: Unknown Format 0
+      8 E AdrenoUtils: <adreno_init_memory_layout:N>: Memory Layout input parameter validation failed!
+      4 E GraphicBufferAllocator: Failed to allocate (4 x 4) layerCount 1 format 59 usage b00: 1
+      4 E GraphicBufferAllocator: Failed to allocate (4 x 4) layerCount 1 format 56 usage b00: 1
+      4 E Gralloc4: isSupported(1, 1, 59, 1, ...) failed with 1
+      4 E Gralloc4: isSupported(1, 1, 56, 1, ...) failed with 1
+      2 I AdrenoVK-0: Shader Compiler Version : EV031.31.04.01
+      1 V GraphicsEnvironment: Updatable production driver is not supported on the device.
+      1 E hscene.showcase: Not starting debugger since process cannot load the jdwp agent.
+== first-painter-2/logcat.log: player pid 23735, 471 lines; control: 12 entry lines
+   whole log, Vulkan validation names (VUID, VK_LAYER): 0
+      8 E qdgralloc: GetGpuResourceSizeAndDimensions Graphics metadata init failed
+      8 E qdgralloc: GetGpuPixelFormat: No map for format: 0x_
+      8 E AHardwareBuffer: GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -1), handle=0x_
+      8 E AdrenoUtils: <validate_memory_layout_input_parmas:N>: Unknown Format 0
+      8 E AdrenoUtils: <adreno_init_memory_layout:N>: Memory Layout input parameter validation failed!
+      4 E GraphicBufferAllocator: Failed to allocate (4 x 4) layerCount 1 format 59 usage b00: 1
+      4 E GraphicBufferAllocator: Failed to allocate (4 x 4) layerCount 1 format 56 usage b00: 1
+      4 E Gralloc4: isSupported(1, 1, 59, 1, ...) failed with 1
+      4 E Gralloc4: isSupported(1, 1, 56, 1, ...) failed with 1
+      2 I AdrenoVK-0: Shader Compiler Version : EV031.31.04.01
+      1 V GraphicsEnvironment: Updatable production driver is not supported on the device.
+      1 E hscene.showcase: Not starting debugger since process cannot load the jdwp agent.
+== shots/canvas/logcat.log: player pid 26909, 535 lines; control: 12 entry lines
+   whole log, Vulkan validation names (VUID, VK_LAYER): 0
+      8 E qdgralloc: GetGpuResourceSizeAndDimensions Graphics metadata init failed
+      8 E qdgralloc: GetGpuPixelFormat: No map for format: 0x_
+      8 E AHardwareBuffer: GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -1), handle=0x_
+      8 E AdrenoUtils: <validate_memory_layout_input_parmas:N>: Unknown Format 0
+      8 E AdrenoUtils: <adreno_init_memory_layout:N>: Memory Layout input parameter validation failed!
+      4 E GraphicBufferAllocator: Failed to allocate (4 x 4) layerCount 1 format 59 usage b00: 1
+      4 E GraphicBufferAllocator: Failed to allocate (4 x 4) layerCount 1 format 56 usage b00: 1
+      4 E Gralloc4: isSupported(1, 1, 59, 1, ...) failed with 1
+      4 E Gralloc4: isSupported(1, 1, 56, 1, ...) failed with 1
+      2 I AdrenoVK-0: Shader Compiler Version : EV031.31.04.01
+      1 V GraphicsEnvironment: Updatable production driver is not supported on the device.
+      1 E hscene.showcase: Not starting debugger since process cannot load the jdwp agent.
+== shots/full/logcat.log: player pid 25804, 560 lines; control: 12 entry lines
+   whole log, Vulkan validation names (VUID, VK_LAYER): 0
+      8 E qdgralloc: GetGpuResourceSizeAndDimensions Graphics metadata init failed
+      8 E qdgralloc: GetGpuPixelFormat: No map for format: 0x_
+      8 E AHardwareBuffer: GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -1), handle=0x_
+      8 E AdrenoUtils: <validate_memory_layout_input_parmas:N>: Unknown Format 0
+      8 E AdrenoUtils: <adreno_init_memory_layout:N>: Memory Layout input parameter validation failed!
+      4 E GraphicBufferAllocator: Failed to allocate (4 x 4) layerCount 1 format 59 usage b00: 1
+      4 E GraphicBufferAllocator: Failed to allocate (4 x 4) layerCount 1 format 56 usage b00: 1
+      4 E Gralloc4: isSupported(1, 1, 59, 1, ...) failed with 1
+      4 E Gralloc4: isSupported(1, 1, 56, 1, ...) failed with 1
+      2 I AdrenoVK-0: Shader Compiler Version : EV031.31.04.01
+      1 V GraphicsEnvironment: Updatable production driver is not supported on the device.
+      1 E hscene.showcase: Not starting debugger since process cannot load the jdwp agent.
+== shots/loop/logcat.log: player pid 25250, 560 lines; control: 12 entry lines
+   whole log, Vulkan validation names (VUID, VK_LAYER): 0
+      8 E qdgralloc: GetGpuResourceSizeAndDimensions Graphics metadata init failed
+      8 E qdgralloc: GetGpuPixelFormat: No map for format: 0x_
+      8 E AHardwareBuffer: GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -1), handle=0x_
+      8 E AdrenoUtils: <validate_memory_layout_input_parmas:N>: Unknown Format 0
+      8 E AdrenoUtils: <adreno_init_memory_layout:N>: Memory Layout input parameter validation failed!
+      4 E GraphicBufferAllocator: Failed to allocate (4 x 4) layerCount 1 format 59 usage b00: 1
+      4 E GraphicBufferAllocator: Failed to allocate (4 x 4) layerCount 1 format 56 usage b00: 1
+      4 E Gralloc4: isSupported(1, 1, 59, 1, ...) failed with 1
+      4 E Gralloc4: isSupported(1, 1, 56, 1, ...) failed with 1
+      2 I AdrenoVK-0: Shader Compiler Version : EV031.31.04.01
+      1 V GraphicsEnvironment: Updatable production driver is not supported on the device.
+      1 E hscene.showcase: Not starting debugger since process cannot load the jdwp agent.
+== shots/product-2/logcat.log: player pid 26360, 560 lines; control: 12 entry lines
+   whole log, Vulkan validation names (VUID, VK_LAYER): 0
+      8 E qdgralloc: GetGpuResourceSizeAndDimensions Graphics metadata init failed
+      8 E qdgralloc: GetGpuPixelFormat: No map for format: 0x_
+      8 E AHardwareBuffer: GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -1), handle=0x_
+      8 E AdrenoUtils: <validate_memory_layout_input_parmas:N>: Unknown Format 0
+      8 E AdrenoUtils: <adreno_init_memory_layout:N>: Memory Layout input parameter validation failed!
+      4 E GraphicBufferAllocator: Failed to allocate (4 x 4) layerCount 1 format 59 usage b00: 1
+      4 E GraphicBufferAllocator: Failed to allocate (4 x 4) layerCount 1 format 56 usage b00: 1
+      4 E Gralloc4: isSupported(1, 1, 59, 1, ...) failed with 1
+      4 E Gralloc4: isSupported(1, 1, 56, 1, ...) failed with 1
+      2 I AdrenoVK-0: Shader Compiler Version : EV031.31.04.01
+      1 V GraphicsEnvironment: Updatable production driver is not supported on the device.
+      1 E hscene.showcase: Not starting debugger since process cannot load the jdwp agent.
+== shots/product/logcat.log: player pid 24697, 560 lines; control: 12 entry lines
+   whole log, Vulkan validation names (VUID, VK_LAYER): 0
+      8 E qdgralloc: GetGpuResourceSizeAndDimensions Graphics metadata init failed
+      8 E qdgralloc: GetGpuPixelFormat: No map for format: 0x_
+      8 E AHardwareBuffer: GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -1), handle=0x_
+      8 E AdrenoUtils: <validate_memory_layout_input_parmas:N>: Unknown Format 0
+      8 E AdrenoUtils: <adreno_init_memory_layout:N>: Memory Layout input parameter validation failed!
+      4 E GraphicBufferAllocator: Failed to allocate (4 x 4) layerCount 1 format 59 usage b00: 1
+      4 E GraphicBufferAllocator: Failed to allocate (4 x 4) layerCount 1 format 56 usage b00: 1
+      4 E Gralloc4: isSupported(1, 1, 59, 1, ...) failed with 1
+      4 E Gralloc4: isSupported(1, 1, 56, 1, ...) failed with 1
+      2 I AdrenoVK-0: Shader Compiler Version : EV031.31.04.01
+      1 V GraphicsEnvironment: Updatable production driver is not supported on the device.
+      1 E hscene.showcase: Not starting debugger since process cannot load the jdwp agent.
+== refuse-cut/logcat.log: player pid 24269, 171 lines; control: 1 entry lines
+   whole log, Vulkan validation names (VUID, VK_LAYER): 0
+      8 E qdgralloc: GetGpuResourceSizeAndDimensions Graphics metadata init failed
+      8 E qdgralloc: GetGpuPixelFormat: No map for format: 0x_
+      8 E AHardwareBuffer: GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -1), handle=0x_
+      8 E AdrenoUtils: <validate_memory_layout_input_parmas:N>: Unknown Format 0
+      8 E AdrenoUtils: <adreno_init_memory_layout:N>: Memory Layout input parameter validation failed!
+      4 E GraphicBufferAllocator: Failed to allocate (4 x 4) layerCount 1 format 59 usage b00: 1
+      4 E GraphicBufferAllocator: Failed to allocate (4 x 4) layerCount 1 format 56 usage b00: 1
+      4 E Gralloc4: isSupported(1, 1, 59, 1, ...) failed with 1
+      4 E Gralloc4: isSupported(1, 1, 56, 1, ...) failed with 1
+      2 I AdrenoVK-0: Shader Compiler Version : EV031.31.04.01
+      1 V GraphicsEnvironment: Updatable production driver is not supported on the device.
+      1 E Unity   : UnityEngine.GameObject:Internal_AddComponentWithType(Type)
+      1 E Unity   : UnityEngine.GameObject:AddComponent()
+      1 E Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+      1 E Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Show(Int32)
+      1 E Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Fail(String)
+      1 E Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Awake()
+      1 E Unity   : [dashscene] -gate-cut takes one of None, General, GeneralWithoutClips, LoopForOneBox, FullQuadStrokes, and got 'Foo'.
+      1 E Unity   : 
+      1 E hscene.showcase: Not starting debugger since process cannot load the jdwp agent.
+== refuse-entries/logcat.log: player pid , 1 lines; control: 0 entry lines
+   whole log, Vulkan validation names (VUID, VK_LAYER): 0
+== raw/r1-canvas-docs/sweep-A.log: player pid 2191, 299 lines; control: 3 entry lines
+   whole log, Vulkan validation names (VUID, VK_LAYER): 0
+      8 E qdgralloc: GetGpuResourceSizeAndDimensions Graphics metadata init failed
+      8 E qdgralloc: GetGpuPixelFormat: No map for format: 0x_
+      8 E AHardwareBuffer: GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -1), handle=0x_
+      8 E AdrenoUtils: <validate_memory_layout_input_parmas:N>: Unknown Format 0
+      8 E AdrenoUtils: <adreno_init_memory_layout:N>: Memory Layout input parameter validation failed!
+      4 E GraphicBufferAllocator: Failed to allocate (4 x 4) layerCount 1 format 59 usage b00: 1
+      4 E GraphicBufferAllocator: Failed to allocate (4 x 4) layerCount 1 format 56 usage b00: 1
+      4 E Gralloc4: isSupported(1, 1, 59, 1, ...) failed with 1
+      4 E Gralloc4: isSupported(1, 1, 56, 1, ...) failed with 1
+      2 I AdrenoVK-0: Shader Compiler Version : EV031.31.04.01
+      1 V GraphicsEnvironment: Updatable production driver is not supported on the device.
+      1 E hscene.showcase: Not starting debugger since process cannot load the jdwp agent.
+== raw/r1-canvas-pulse/sweep-A.log: player pid 4471, 498 lines; control: 4 entry lines
+   whole log, Vulkan validation names (VUID, VK_LAYER): 0
+      8 E qdgralloc: GetGpuResourceSizeAndDimensions Graphics metadata init failed
+      8 E qdgralloc: GetGpuPixelFormat: No map for format: 0x_
+      8 E AHardwareBuffer: GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -1), handle=0x_
+      8 E AdrenoUtils: <validate_memory_layout_input_parmas:N>: Unknown Format 0
+      8 E AdrenoUtils: <adreno_init_memory_layout:N>: Memory Layout input parameter validation failed!
+      4 E GraphicBufferAllocator: Failed to allocate (4 x 4) layerCount 1 format 59 usage b00: 1
+      4 E GraphicBufferAllocator: Failed to allocate (4 x 4) layerCount 1 format 56 usage b00: 1
+      4 E Gralloc4: isSupported(1, 1, 59, 1, ...) failed with 1
+      4 E Gralloc4: isSupported(1, 1, 56, 1, ...) failed with 1
+      2 I AdrenoVK-0: Shader Compiler Version : EV031.31.04.01
+      1 V GraphicsEnvironment: Updatable production driver is not supported on the device.
+      1 E hscene.showcase: Not starting debugger since process cannot load the jdwp agent.
+== raw/r1-canvas-rest/sweep-A.log: player pid 31527, 362 lines; control: 4 entry lines
+   whole log, Vulkan validation names (VUID, VK_LAYER): 0
+      8 E qdgralloc: GetGpuResourceSizeAndDimensions Graphics metadata init failed
+      8 E qdgralloc: GetGpuPixelFormat: No map for format: 0x_
+      8 E AHardwareBuffer: GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -1), handle=0x_
+      8 E AdrenoUtils: <validate_memory_layout_input_parmas:N>: Unknown Format 0
+      8 E AdrenoUtils: <adreno_init_memory_layout:N>: Memory Layout input parameter validation failed!
+      4 E GraphicBufferAllocator: Failed to allocate (4 x 4) layerCount 1 format 59 usage b00: 1
+      4 E GraphicBufferAllocator: Failed to allocate (4 x 4) layerCount 1 format 56 usage b00: 1
+      4 E Gralloc4: isSupported(1, 1, 59, 1, ...) failed with 1
+      4 E Gralloc4: isSupported(1, 1, 56, 1, ...) failed with 1
+      2 I AdrenoVK-0: Shader Compiler Version : EV031.31.04.01
+      1 V GraphicsEnvironment: Updatable production driver is not supported on the device.
+      1 E hscene.showcase: Not starting debugger since process cannot load the jdwp agent.
+== raw/r1-every/sweep-A.log: player pid 9263, 911 lines; control: 6 entry lines
+   whole log, Vulkan validation names (VUID, VK_LAYER): 0
+      8 E qdgralloc: GetGpuResourceSizeAndDimensions Graphics metadata init failed
+      8 E qdgralloc: GetGpuPixelFormat: No map for format: 0x_
+      8 E AHardwareBuffer: GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -1), handle=0x_
+      8 E AdrenoUtils: <validate_memory_layout_input_parmas:N>: Unknown Format 0
+      8 E AdrenoUtils: <adreno_init_memory_layout:N>: Memory Layout input parameter validation failed!
+      4 E GraphicBufferAllocator: Failed to allocate (4 x 4) layerCount 1 format 59 usage b00: 1
+      4 E GraphicBufferAllocator: Failed to allocate (4 x 4) layerCount 1 format 56 usage b00: 1
+      4 E Gralloc4: isSupported(1, 1, 59, 1, ...) failed with 1
+      4 E Gralloc4: isSupported(1, 1, 56, 1, ...) failed with 1
+      2 I AdrenoVK-0: Shader Compiler Version : EV031.31.04.01
+      1 V GraphicsEnvironment: Updatable production driver is not supported on the device.
+      1 E hscene.showcase: Not starting debugger since process cannot load the jdwp agent.
+== raw/r1-none-rest/sweep-A.log: player pid 32335, 358 lines; control: 4 entry lines
+   whole log, Vulkan validation names (VUID, VK_LAYER): 0
+      8 E qdgralloc: GetGpuResourceSizeAndDimensions Graphics metadata init failed
+      8 E qdgralloc: GetGpuPixelFormat: No map for format: 0x_
+      8 E AHardwareBuffer: GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -1), handle=0x_
+      8 E AdrenoUtils: <validate_memory_layout_input_parmas:N>: Unknown Format 0
+      8 E AdrenoUtils: <adreno_init_memory_layout:N>: Memory Layout input parameter validation failed!
+      4 E GraphicBufferAllocator: Failed to allocate (4 x 4) layerCount 1 format 59 usage b00: 1
+      4 E GraphicBufferAllocator: Failed to allocate (4 x 4) layerCount 1 format 56 usage b00: 1
+      4 E Gralloc4: isSupported(1, 1, 59, 1, ...) failed with 1
+      4 E Gralloc4: isSupported(1, 1, 56, 1, ...) failed with 1
+      2 I AdrenoVK-0: Shader Compiler Version : EV031.31.04.01
+      1 V GraphicsEnvironment: Updatable production driver is not supported on the device.
+      1 E hscene.showcase: Not starting debugger since process cannot load the jdwp agent.
+== raw/r1-painter-docs/sweep-A.log: player pid 1321, 299 lines; control: 3 entry lines
+   whole log, Vulkan validation names (VUID, VK_LAYER): 0
+      8 E qdgralloc: GetGpuResourceSizeAndDimensions Graphics metadata init failed
+      8 E qdgralloc: GetGpuPixelFormat: No map for format: 0x_
+      8 E AHardwareBuffer: GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -1), handle=0x_
+      8 E AdrenoUtils: <validate_memory_layout_input_parmas:N>: Unknown Format 0
+      8 E AdrenoUtils: <adreno_init_memory_layout:N>: Memory Layout input parameter validation failed!
+      4 E GraphicBufferAllocator: Failed to allocate (4 x 4) layerCount 1 format 59 usage b00: 1
+      4 E GraphicBufferAllocator: Failed to allocate (4 x 4) layerCount 1 format 56 usage b00: 1
+      4 E Gralloc4: isSupported(1, 1, 59, 1, ...) failed with 1
+      4 E Gralloc4: isSupported(1, 1, 56, 1, ...) failed with 1
+      2 I AdrenoVK-0: Shader Compiler Version : EV031.31.04.01
+      1 V GraphicsEnvironment: Updatable production driver is not supported on the device.
+      1 E hscene.showcase: Not starting debugger since process cannot load the jdwp agent.
+== raw/r1-painter-pulse/sweep-A.log: player pid 3364, 621 lines; control: 4 entry lines
+   whole log, Vulkan validation names (VUID, VK_LAYER): 0
+      8 E qdgralloc: GetGpuResourceSizeAndDimensions Graphics metadata init failed
+      8 E qdgralloc: GetGpuPixelFormat: No map for format: 0x_
+      8 E AHardwareBuffer: GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -1), handle=0x_
+      8 E AdrenoUtils: <validate_memory_layout_input_parmas:N>: Unknown Format 0
+      8 E AdrenoUtils: <adreno_init_memory_layout:N>: Memory Layout input parameter validation failed!
+      4 E GraphicBufferAllocator: Failed to allocate (4 x 4) layerCount 1 format 59 usage b00: 1
+      4 E GraphicBufferAllocator: Failed to allocate (4 x 4) layerCount 1 format 56 usage b00: 1
+      4 E Gralloc4: isSupported(1, 1, 59, 1, ...) failed with 1
+      4 E Gralloc4: isSupported(1, 1, 56, 1, ...) failed with 1
+      2 I AdrenoVK-0: Shader Compiler Version : EV031.31.04.01
+      1 V GraphicsEnvironment: Updatable production driver is not supported on the device.
+      1 E hscene.showcase: Not starting debugger since process cannot load the jdwp agent.
+== raw/r1-painter-rest/sweep-A.log: player pid 30741, 413 lines; control: 4 entry lines
+   whole log, Vulkan validation names (VUID, VK_LAYER): 0
+      8 E qdgralloc: GetGpuResourceSizeAndDimensions Graphics metadata init failed
+      8 E qdgralloc: GetGpuPixelFormat: No map for format: 0x_
+      8 E AHardwareBuffer: GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -1), handle=0x_
+      8 E AdrenoUtils: <validate_memory_layout_input_parmas:N>: Unknown Format 0
+      8 E AdrenoUtils: <adreno_init_memory_layout:N>: Memory Layout input parameter validation failed!
+      4 E GraphicBufferAllocator: Failed to allocate (4 x 4) layerCount 1 format 59 usage b00: 1
+      4 E GraphicBufferAllocator: Failed to allocate (4 x 4) layerCount 1 format 56 usage b00: 1
+      4 E Gralloc4: isSupported(1, 1, 59, 1, ...) failed with 1
+      4 E Gralloc4: isSupported(1, 1, 56, 1, ...) failed with 1
+      2 I AdrenoVK-0: Shader Compiler Version : EV031.31.04.01
+      1 V GraphicsEnvironment: Updatable production driver is not supported on the device.
+      1 E hscene.showcase: Not starting debugger since process cannot load the jdwp agent.
+== raw/r1-rows-general/sweep-A.log: player pid 7675, 244 lines; control: 2 entry lines
+   whole log, Vulkan validation names (VUID, VK_LAYER): 0
+      8 E qdgralloc: GetGpuResourceSizeAndDimensions Graphics metadata init failed
+      8 E qdgralloc: GetGpuPixelFormat: No map for format: 0x_
+      8 E AHardwareBuffer: GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -1), handle=0x_
+      8 E AdrenoUtils: <validate_memory_layout_input_parmas:N>: Unknown Format 0
+      8 E AdrenoUtils: <adreno_init_memory_layout:N>: Memory Layout input parameter validation failed!
+      4 E GraphicBufferAllocator: Failed to allocate (4 x 4) layerCount 1 format 59 usage b00: 1
+      4 E GraphicBufferAllocator: Failed to allocate (4 x 4) layerCount 1 format 56 usage b00: 1
+      4 E Gralloc4: isSupported(1, 1, 59, 1, ...) failed with 1
+      4 E Gralloc4: isSupported(1, 1, 56, 1, ...) failed with 1
+      2 I AdrenoVK-0: Shader Compiler Version : EV031.31.04.01
+      1 V GraphicsEnvironment: Updatable production driver is not supported on the device.
+      1 E hscene.showcase: Not starting debugger since process cannot load the jdwp agent.
+== raw/r1-rows-product/sweep-A.log: player pid 6679, 244 lines; control: 2 entry lines
+   whole log, Vulkan validation names (VUID, VK_LAYER): 0
+      8 E qdgralloc: GetGpuResourceSizeAndDimensions Graphics metadata init failed
+      8 E qdgralloc: GetGpuPixelFormat: No map for format: 0x_
+      8 E AHardwareBuffer: GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -1), handle=0x_
+      8 E AdrenoUtils: <validate_memory_layout_input_parmas:N>: Unknown Format 0
+      8 E AdrenoUtils: <adreno_init_memory_layout:N>: Memory Layout input parameter validation failed!
+      4 E GraphicBufferAllocator: Failed to allocate (4 x 4) layerCount 1 format 59 usage b00: 1
+      4 E GraphicBufferAllocator: Failed to allocate (4 x 4) layerCount 1 format 56 usage b00: 1
+      4 E Gralloc4: isSupported(1, 1, 59, 1, ...) failed with 1
+      4 E Gralloc4: isSupported(1, 1, 56, 1, ...) failed with 1
+      2 I AdrenoVK-0: Shader Compiler Version : EV031.31.04.01
+      1 V GraphicsEnvironment: Updatable production driver is not supported on the device.
+      1 E hscene.showcase: Not starting debugger since process cannot load the jdwp agent.
+== raw/r1-strokes-full/sweep-A.log: player pid 6014, 299 lines; control: 3 entry lines
+   whole log, Vulkan validation names (VUID, VK_LAYER): 0
+      8 E qdgralloc: GetGpuResourceSizeAndDimensions Graphics metadata init failed
+      8 E qdgralloc: GetGpuPixelFormat: No map for format: 0x_
+      8 E AHardwareBuffer: GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -1), handle=0x_
+      8 E AdrenoUtils: <validate_memory_layout_input_parmas:N>: Unknown Format 0
+      8 E AdrenoUtils: <adreno_init_memory_layout:N>: Memory Layout input parameter validation failed!
+      4 E GraphicBufferAllocator: Failed to allocate (4 x 4) layerCount 1 format 59 usage b00: 1
+      4 E GraphicBufferAllocator: Failed to allocate (4 x 4) layerCount 1 format 56 usage b00: 1
+      4 E Gralloc4: isSupported(1, 1, 59, 1, ...) failed with 1
+      4 E Gralloc4: isSupported(1, 1, 56, 1, ...) failed with 1
+      2 I AdrenoVK-0: Shader Compiler Version : EV031.31.04.01
+      1 V GraphicsEnvironment: Updatable production driver is not supported on the device.
+      1 E hscene.showcase: Not starting debugger since process cannot load the jdwp agent.
+== raw/r1-strokes-hollow/sweep-A.log: player pid 5342, 299 lines; control: 3 entry lines
+   whole log, Vulkan validation names (VUID, VK_LAYER): 0
+      8 E qdgralloc: GetGpuResourceSizeAndDimensions Graphics metadata init failed
+      8 E qdgralloc: GetGpuPixelFormat: No map for format: 0x_
+      8 E AHardwareBuffer: GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -1), handle=0x_
+      8 E AdrenoUtils: <validate_memory_layout_input_parmas:N>: Unknown Format 0
+      8 E AdrenoUtils: <adreno_init_memory_layout:N>: Memory Layout input parameter validation failed!
+      4 E GraphicBufferAllocator: Failed to allocate (4 x 4) layerCount 1 format 59 usage b00: 1
+      4 E GraphicBufferAllocator: Failed to allocate (4 x 4) layerCount 1 format 56 usage b00: 1
+      4 E Gralloc4: isSupported(1, 1, 59, 1, ...) failed with 1
+      4 E Gralloc4: isSupported(1, 1, 56, 1, ...) failed with 1
+      2 I AdrenoVK-0: Shader Compiler Version : EV031.31.04.01
+      1 V GraphicsEnvironment: Updatable production driver is not supported on the device.
+      1 E hscene.showcase: Not starting debugger since process cannot load the jdwp agent.
+== raw/r2-canvas-docs/sweep-A.log: player pid 16010, 299 lines; control: 3 entry lines
+   whole log, Vulkan validation names (VUID, VK_LAYER): 0
+      8 E qdgralloc: GetGpuResourceSizeAndDimensions Graphics metadata init failed
+      8 E qdgralloc: GetGpuPixelFormat: No map for format: 0x_
+      8 E AHardwareBuffer: GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -1), handle=0x_
+      8 E AdrenoUtils: <validate_memory_layout_input_parmas:N>: Unknown Format 0
+      8 E AdrenoUtils: <adreno_init_memory_layout:N>: Memory Layout input parameter validation failed!
+      4 E GraphicBufferAllocator: Failed to allocate (4 x 4) layerCount 1 format 59 usage b00: 1
+      4 E GraphicBufferAllocator: Failed to allocate (4 x 4) layerCount 1 format 56 usage b00: 1
+      4 E Gralloc4: isSupported(1, 1, 59, 1, ...) failed with 1
+      4 E Gralloc4: isSupported(1, 1, 56, 1, ...) failed with 1
+      2 I AdrenoVK-0: Shader Compiler Version : EV031.31.04.01
+      1 V GraphicsEnvironment: Updatable production driver is not supported on the device.
+      1 E hscene.showcase: Not starting debugger since process cannot load the jdwp agent.
+== raw/r2-canvas-pulse/sweep-A.log: player pid 14248, 498 lines; control: 4 entry lines
+   whole log, Vulkan validation names (VUID, VK_LAYER): 0
+      8 E qdgralloc: GetGpuResourceSizeAndDimensions Graphics metadata init failed
+      8 E qdgralloc: GetGpuPixelFormat: No map for format: 0x_
+      8 E AHardwareBuffer: GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -1), handle=0x_
+      8 E AdrenoUtils: <validate_memory_layout_input_parmas:N>: Unknown Format 0
+      8 E AdrenoUtils: <adreno_init_memory_layout:N>: Memory Layout input parameter validation failed!
+      4 E GraphicBufferAllocator: Failed to allocate (4 x 4) layerCount 1 format 59 usage b00: 1
+      4 E GraphicBufferAllocator: Failed to allocate (4 x 4) layerCount 1 format 56 usage b00: 1
+      4 E Gralloc4: isSupported(1, 1, 59, 1, ...) failed with 1
+      4 E Gralloc4: isSupported(1, 1, 56, 1, ...) failed with 1
+      2 I AdrenoVK-0: Shader Compiler Version : EV031.31.04.01
+      1 V GraphicsEnvironment: Updatable production driver is not supported on the device.
+      1 E hscene.showcase: Not starting debugger since process cannot load the jdwp agent.
+== raw/r2-canvas-rest/sweep-A.log: player pid 17481, 362 lines; control: 4 entry lines
+   whole log, Vulkan validation names (VUID, VK_LAYER): 0
+      8 E qdgralloc: GetGpuResourceSizeAndDimensions Graphics metadata init failed
+      8 E qdgralloc: GetGpuPixelFormat: No map for format: 0x_
+      8 E AHardwareBuffer: GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -1), handle=0x_
+      8 E AdrenoUtils: <validate_memory_layout_input_parmas:N>: Unknown Format 0
+      8 E AdrenoUtils: <adreno_init_memory_layout:N>: Memory Layout input parameter validation failed!
+      4 E GraphicBufferAllocator: Failed to allocate (4 x 4) layerCount 1 format 59 usage b00: 1
+      4 E GraphicBufferAllocator: Failed to allocate (4 x 4) layerCount 1 format 56 usage b00: 1
+      4 E Gralloc4: isSupported(1, 1, 59, 1, ...) failed with 1
+      4 E Gralloc4: isSupported(1, 1, 56, 1, ...) failed with 1
+      2 I AdrenoVK-0: Shader Compiler Version : EV031.31.04.01
+      1 V GraphicsEnvironment: Updatable production driver is not supported on the device.
+      1 E hscene.showcase: Not starting debugger since process cannot load the jdwp agent.
+== raw/r2-every/sweep-A.log: player pid 10393, 881 lines; control: 6 entry lines
+   whole log, Vulkan validation names (VUID, VK_LAYER): 0
+      8 E qdgralloc: GetGpuResourceSizeAndDimensions Graphics metadata init failed
+      8 E qdgralloc: GetGpuPixelFormat: No map for format: 0x_
+      8 E AHardwareBuffer: GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -1), handle=0x_
+      8 E AdrenoUtils: <validate_memory_layout_input_parmas:N>: Unknown Format 0
+      8 E AdrenoUtils: <adreno_init_memory_layout:N>: Memory Layout input parameter validation failed!
+      4 E GraphicBufferAllocator: Failed to allocate (4 x 4) layerCount 1 format 59 usage b00: 1
+      4 E GraphicBufferAllocator: Failed to allocate (4 x 4) layerCount 1 format 56 usage b00: 1
+      4 E Gralloc4: isSupported(1, 1, 59, 1, ...) failed with 1
+      4 E Gralloc4: isSupported(1, 1, 56, 1, ...) failed with 1
+      2 I AdrenoVK-0: Shader Compiler Version : EV031.31.04.01
+      1 V GraphicsEnvironment: Updatable production driver is not supported on the device.
+      1 E hscene.showcase: Not starting debugger since process cannot load the jdwp agent.
+== raw/r2-painter-docs/sweep-A.log: player pid 16790, 299 lines; control: 3 entry lines
+   whole log, Vulkan validation names (VUID, VK_LAYER): 0
+      8 E qdgralloc: GetGpuResourceSizeAndDimensions Graphics metadata init failed
+      8 E qdgralloc: GetGpuPixelFormat: No map for format: 0x_
+      8 E AHardwareBuffer: GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -1), handle=0x_
+      8 E AdrenoUtils: <validate_memory_layout_input_parmas:N>: Unknown Format 0
+      8 E AdrenoUtils: <adreno_init_memory_layout:N>: Memory Layout input parameter validation failed!
+      4 E GraphicBufferAllocator: Failed to allocate (4 x 4) layerCount 1 format 59 usage b00: 1
+      4 E GraphicBufferAllocator: Failed to allocate (4 x 4) layerCount 1 format 56 usage b00: 1
+      4 E Gralloc4: isSupported(1, 1, 59, 1, ...) failed with 1
+      4 E Gralloc4: isSupported(1, 1, 56, 1, ...) failed with 1
+      2 I AdrenoVK-0: Shader Compiler Version : EV031.31.04.01
+      1 V GraphicsEnvironment: Updatable production driver is not supported on the device.
+      1 E hscene.showcase: Not starting debugger since process cannot load the jdwp agent.
+== raw/r2-painter-pulse/sweep-A.log: player pid 15174, 591 lines; control: 4 entry lines
+   whole log, Vulkan validation names (VUID, VK_LAYER): 0
+      8 E qdgralloc: GetGpuResourceSizeAndDimensions Graphics metadata init failed
+      8 E qdgralloc: GetGpuPixelFormat: No map for format: 0x_
+      8 E AHardwareBuffer: GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -1), handle=0x_
+      8 E AdrenoUtils: <validate_memory_layout_input_parmas:N>: Unknown Format 0
+      8 E AdrenoUtils: <adreno_init_memory_layout:N>: Memory Layout input parameter validation failed!
+      4 E GraphicBufferAllocator: Failed to allocate (4 x 4) layerCount 1 format 59 usage b00: 1
+      4 E GraphicBufferAllocator: Failed to allocate (4 x 4) layerCount 1 format 56 usage b00: 1
+      4 E Gralloc4: isSupported(1, 1, 59, 1, ...) failed with 1
+      4 E Gralloc4: isSupported(1, 1, 56, 1, ...) failed with 1
+      2 I AdrenoVK-0: Shader Compiler Version : EV031.31.04.01
+      1 V GraphicsEnvironment: Updatable production driver is not supported on the device.
+      1 E hscene.showcase: Not starting debugger since process cannot load the jdwp agent.
+== raw/r2-painter-rest/sweep-A.log: player pid 18356, 383 lines; control: 4 entry lines
+   whole log, Vulkan validation names (VUID, VK_LAYER): 0
+      8 E qdgralloc: GetGpuResourceSizeAndDimensions Graphics metadata init failed
+      8 E qdgralloc: GetGpuPixelFormat: No map for format: 0x_
+      8 E AHardwareBuffer: GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -1), handle=0x_
+      8 E AdrenoUtils: <validate_memory_layout_input_parmas:N>: Unknown Format 0
+      8 E AdrenoUtils: <adreno_init_memory_layout:N>: Memory Layout input parameter validation failed!
+      4 E GraphicBufferAllocator: Failed to allocate (4 x 4) layerCount 1 format 59 usage b00: 1
+      4 E GraphicBufferAllocator: Failed to allocate (4 x 4) layerCount 1 format 56 usage b00: 1
+      4 E Gralloc4: isSupported(1, 1, 59, 1, ...) failed with 1
+      4 E Gralloc4: isSupported(1, 1, 56, 1, ...) failed with 1
+      2 I AdrenoVK-0: Shader Compiler Version : EV031.31.04.01
+      1 V GraphicsEnvironment: Updatable production driver is not supported on the device.
+      1 E hscene.showcase: Not starting debugger since process cannot load the jdwp agent.
+== raw/r2-rows-general/sweep-A.log: player pid 11989, 244 lines; control: 2 entry lines
+   whole log, Vulkan validation names (VUID, VK_LAYER): 0
+      8 E qdgralloc: GetGpuResourceSizeAndDimensions Graphics metadata init failed
+      8 E qdgralloc: GetGpuPixelFormat: No map for format: 0x_
+      8 E AHardwareBuffer: GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -1), handle=0x_
+      8 E AdrenoUtils: <validate_memory_layout_input_parmas:N>: Unknown Format 0
+      8 E AdrenoUtils: <adreno_init_memory_layout:N>: Memory Layout input parameter validation failed!
+      4 E GraphicBufferAllocator: Failed to allocate (4 x 4) layerCount 1 format 59 usage b00: 1
+      4 E GraphicBufferAllocator: Failed to allocate (4 x 4) layerCount 1 format 56 usage b00: 1
+      4 E Gralloc4: isSupported(1, 1, 59, 1, ...) failed with 1
+      4 E Gralloc4: isSupported(1, 1, 56, 1, ...) failed with 1
+      2 I AdrenoVK-0: Shader Compiler Version : EV031.31.04.01
+      1 V GraphicsEnvironment: Updatable production driver is not supported on the device.
+      1 E hscene.showcase: Not starting debugger since process cannot load the jdwp agent.
+== raw/r2-rows-product/sweep-A.log: player pid 12471, 244 lines; control: 2 entry lines
+   whole log, Vulkan validation names (VUID, VK_LAYER): 0
+      8 E qdgralloc: GetGpuResourceSizeAndDimensions Graphics metadata init failed
+      8 E qdgralloc: GetGpuPixelFormat: No map for format: 0x_
+      8 E AHardwareBuffer: GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -1), handle=0x_
+      8 E AdrenoUtils: <validate_memory_layout_input_parmas:N>: Unknown Format 0
+      8 E AdrenoUtils: <adreno_init_memory_layout:N>: Memory Layout input parameter validation failed!
+      4 E GraphicBufferAllocator: Failed to allocate (4 x 4) layerCount 1 format 59 usage b00: 1
+      4 E GraphicBufferAllocator: Failed to allocate (4 x 4) layerCount 1 format 56 usage b00: 1
+      4 E Gralloc4: isSupported(1, 1, 59, 1, ...) failed with 1
+      4 E Gralloc4: isSupported(1, 1, 56, 1, ...) failed with 1
+      2 I AdrenoVK-0: Shader Compiler Version : EV031.31.04.01
+      1 V GraphicsEnvironment: Updatable production driver is not supported on the device.
+      1 E hscene.showcase: Not starting debugger since process cannot load the jdwp agent.
+== raw/r2-strokes-full/sweep-A.log: player pid 12940, 299 lines; control: 3 entry lines
+   whole log, Vulkan validation names (VUID, VK_LAYER): 0
+      8 E qdgralloc: GetGpuResourceSizeAndDimensions Graphics metadata init failed
+      8 E qdgralloc: GetGpuPixelFormat: No map for format: 0x_
+      8 E AHardwareBuffer: GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -1), handle=0x_
+      8 E AdrenoUtils: <validate_memory_layout_input_parmas:N>: Unknown Format 0
+      8 E AdrenoUtils: <adreno_init_memory_layout:N>: Memory Layout input parameter validation failed!
+      4 E GraphicBufferAllocator: Failed to allocate (4 x 4) layerCount 1 format 59 usage b00: 1
+      4 E GraphicBufferAllocator: Failed to allocate (4 x 4) layerCount 1 format 56 usage b00: 1
+      4 E Gralloc4: isSupported(1, 1, 59, 1, ...) failed with 1
+      4 E Gralloc4: isSupported(1, 1, 56, 1, ...) failed with 1
+      2 I AdrenoVK-0: Shader Compiler Version : EV031.31.04.01
+      1 V GraphicsEnvironment: Updatable production driver is not supported on the device.
+      1 E hscene.showcase: Not starting debugger since process cannot load the jdwp agent.
+== raw/r2-strokes-hollow/sweep-A.log: player pid 13585, 299 lines; control: 3 entry lines
+   whole log, Vulkan validation names (VUID, VK_LAYER): 0
+      8 E qdgralloc: GetGpuResourceSizeAndDimensions Graphics metadata init failed
+      8 E qdgralloc: GetGpuPixelFormat: No map for format: 0x_
+      8 E AHardwareBuffer: GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -1), handle=0x_
+      8 E AdrenoUtils: <validate_memory_layout_input_parmas:N>: Unknown Format 0
+      8 E AdrenoUtils: <adreno_init_memory_layout:N>: Memory Layout input parameter validation failed!
+      4 E GraphicBufferAllocator: Failed to allocate (4 x 4) layerCount 1 format 59 usage b00: 1
+      4 E GraphicBufferAllocator: Failed to allocate (4 x 4) layerCount 1 format 56 usage b00: 1
+      4 E Gralloc4: isSupported(1, 1, 59, 1, ...) failed with 1
+      4 E Gralloc4: isSupported(1, 1, 56, 1, ...) failed with 1
+      2 I AdrenoVK-0: Shader Compiler Version : EV031.31.04.01
+      1 V GraphicsEnvironment: Updatable production driver is not supported on the device.
+      1 E hscene.showcase: Not starting debugger since process cannot load the jdwp agent.
+== raw/r3-canvas-rest/sweep-A.log: player pid 20263, 362 lines; control: 4 entry lines
+   whole log, Vulkan validation names (VUID, VK_LAYER): 0
+      8 E qdgralloc: GetGpuResourceSizeAndDimensions Graphics metadata init failed
+      8 E qdgralloc: GetGpuPixelFormat: No map for format: 0x_
+      8 E AHardwareBuffer: GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -1), handle=0x_
+      8 E AdrenoUtils: <validate_memory_layout_input_parmas:N>: Unknown Format 0
+      8 E AdrenoUtils: <adreno_init_memory_layout:N>: Memory Layout input parameter validation failed!
+      4 E GraphicBufferAllocator: Failed to allocate (4 x 4) layerCount 1 format 59 usage b00: 1
+      4 E GraphicBufferAllocator: Failed to allocate (4 x 4) layerCount 1 format 56 usage b00: 1
+      4 E Gralloc4: isSupported(1, 1, 59, 1, ...) failed with 1
+      4 E Gralloc4: isSupported(1, 1, 56, 1, ...) failed with 1
+      2 I AdrenoVK-0: Shader Compiler Version : EV031.31.04.01
+      1 V GraphicsEnvironment: Updatable production driver is not supported on the device.
+      1 E hscene.showcase: Not starting debugger since process cannot load the jdwp agent.
+== raw/r3-painter-rest/sweep-A.log: player pid 19268, 413 lines; control: 4 entry lines
+   whole log, Vulkan validation names (VUID, VK_LAYER): 0
+      8 E qdgralloc: GetGpuResourceSizeAndDimensions Graphics metadata init failed
+      8 E qdgralloc: GetGpuPixelFormat: No map for format: 0x_
+      8 E AHardwareBuffer: GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -1), handle=0x_
+      8 E AdrenoUtils: <validate_memory_layout_input_parmas:N>: Unknown Format 0
+      8 E AdrenoUtils: <adreno_init_memory_layout:N>: Memory Layout input parameter validation failed!
+      4 E GraphicBufferAllocator: Failed to allocate (4 x 4) layerCount 1 format 59 usage b00: 1
+      4 E GraphicBufferAllocator: Failed to allocate (4 x 4) layerCount 1 format 56 usage b00: 1
+      4 E Gralloc4: isSupported(1, 1, 59, 1, ...) failed with 1
+      4 E Gralloc4: isSupported(1, 1, 56, 1, ...) failed with 1
+      2 I AdrenoVK-0: Shader Compiler Version : EV031.31.04.01
+      1 V GraphicsEnvironment: Updatable production driver is not supported on the device.
+      1 E hscene.showcase: Not starting debugger since process cannot load the jdwp agent.
+== raw/r4-canvas-rest/sweep-A.log: player pid 21109, 362 lines; control: 4 entry lines
+   whole log, Vulkan validation names (VUID, VK_LAYER): 0
+      8 E qdgralloc: GetGpuResourceSizeAndDimensions Graphics metadata init failed
+      8 E qdgralloc: GetGpuPixelFormat: No map for format: 0x_
+      8 E AHardwareBuffer: GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -1), handle=0x_
+      8 E AdrenoUtils: <validate_memory_layout_input_parmas:N>: Unknown Format 0
+      8 E AdrenoUtils: <adreno_init_memory_layout:N>: Memory Layout input parameter validation failed!
+      4 E GraphicBufferAllocator: Failed to allocate (4 x 4) layerCount 1 format 59 usage b00: 1
+      4 E GraphicBufferAllocator: Failed to allocate (4 x 4) layerCount 1 format 56 usage b00: 1
+      4 E Gralloc4: isSupported(1, 1, 59, 1, ...) failed with 1
+      4 E Gralloc4: isSupported(1, 1, 56, 1, ...) failed with 1
+      2 I AdrenoVK-0: Shader Compiler Version : EV031.31.04.01
+      1 V GraphicsEnvironment: Updatable production driver is not supported on the device.
+      1 E hscene.showcase: Not starting debugger since process cannot load the jdwp agent.
+== raw/r4-painter-rest/sweep-A.log: player pid 21913, 383 lines; control: 4 entry lines
+   whole log, Vulkan validation names (VUID, VK_LAYER): 0
+      8 E qdgralloc: GetGpuResourceSizeAndDimensions Graphics metadata init failed
+      8 E qdgralloc: GetGpuPixelFormat: No map for format: 0x_
+      8 E AHardwareBuffer: GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -1), handle=0x_
+      8 E AdrenoUtils: <validate_memory_layout_input_parmas:N>: Unknown Format 0
+      8 E AdrenoUtils: <adreno_init_memory_layout:N>: Memory Layout input parameter validation failed!
+      4 E GraphicBufferAllocator: Failed to allocate (4 x 4) layerCount 1 format 59 usage b00: 1
+      4 E GraphicBufferAllocator: Failed to allocate (4 x 4) layerCount 1 format 56 usage b00: 1
+      4 E Gralloc4: isSupported(1, 1, 59, 1, ...) failed with 1
+      4 E Gralloc4: isSupported(1, 1, 56, 1, ...) failed with 1
+      2 I AdrenoVK-0: Shader Compiler Version : EV031.31.04.01
+      1 V GraphicsEnvironment: Updatable production driver is not supported on the device.
+      1 E hscene.showcase: Not starting debugger since process cannot load the jdwp agent.
+== raw/r5-canvas-rest/sweep-A.log: player pid 23498, 362 lines; control: 4 entry lines
+   whole log, Vulkan validation names (VUID, VK_LAYER): 0
+      8 E qdgralloc: GetGpuResourceSizeAndDimensions Graphics metadata init failed
+      8 E qdgralloc: GetGpuPixelFormat: No map for format: 0x_
+      8 E AHardwareBuffer: GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -1), handle=0x_
+      8 E AdrenoUtils: <validate_memory_layout_input_parmas:N>: Unknown Format 0
+      8 E AdrenoUtils: <adreno_init_memory_layout:N>: Memory Layout input parameter validation failed!
+      4 E GraphicBufferAllocator: Failed to allocate (4 x 4) layerCount 1 format 59 usage b00: 1
+      4 E GraphicBufferAllocator: Failed to allocate (4 x 4) layerCount 1 format 56 usage b00: 1
+      4 E Gralloc4: isSupported(1, 1, 59, 1, ...) failed with 1
+      4 E Gralloc4: isSupported(1, 1, 56, 1, ...) failed with 1
+      2 I AdrenoVK-0: Shader Compiler Version : EV031.31.04.01
+      1 V GraphicsEnvironment: Updatable production driver is not supported on the device.
+      1 E hscene.showcase: Not starting debugger since process cannot load the jdwp agent.
+== raw/r5-painter-rest/sweep-A.log: player pid 22703, 413 lines; control: 4 entry lines
+   whole log, Vulkan validation names (VUID, VK_LAYER): 0
+      8 E qdgralloc: GetGpuResourceSizeAndDimensions Graphics metadata init failed
+      8 E qdgralloc: GetGpuPixelFormat: No map for format: 0x_
+      8 E AHardwareBuffer: GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -1), handle=0x_
+      8 E AdrenoUtils: <validate_memory_layout_input_parmas:N>: Unknown Format 0
+      8 E AdrenoUtils: <adreno_init_memory_layout:N>: Memory Layout input parameter validation failed!
+      4 E GraphicBufferAllocator: Failed to allocate (4 x 4) layerCount 1 format 59 usage b00: 1
+      4 E GraphicBufferAllocator: Failed to allocate (4 x 4) layerCount 1 format 56 usage b00: 1
+      4 E Gralloc4: isSupported(1, 1, 59, 1, ...) failed with 1
+      4 E Gralloc4: isSupported(1, 1, 56, 1, ...) failed with 1
+      2 I AdrenoVK-0: Shader Compiler Version : EV031.31.04.01
+      1 V GraphicsEnvironment: Updatable production driver is not supported on the device.
+      1 E hscene.showcase: Not starting debugger since process cannot load the jdwp agent.
+== raw/r6-canvas-rest/sweep-A.log: player pid 25093, 362 lines; control: 4 entry lines
+   whole log, Vulkan validation names (VUID, VK_LAYER): 0
+      8 E qdgralloc: GetGpuResourceSizeAndDimensions Graphics metadata init failed
+      8 E qdgralloc: GetGpuPixelFormat: No map for format: 0x_
+      8 E AHardwareBuffer: GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -1), handle=0x_
+      8 E AdrenoUtils: <validate_memory_layout_input_parmas:N>: Unknown Format 0
+      8 E AdrenoUtils: <adreno_init_memory_layout:N>: Memory Layout input parameter validation failed!
+      4 E GraphicBufferAllocator: Failed to allocate (4 x 4) layerCount 1 format 59 usage b00: 1
+      4 E GraphicBufferAllocator: Failed to allocate (4 x 4) layerCount 1 format 56 usage b00: 1
+      4 E Gralloc4: isSupported(1, 1, 59, 1, ...) failed with 1
+      4 E Gralloc4: isSupported(1, 1, 56, 1, ...) failed with 1
+      2 I AdrenoVK-0: Shader Compiler Version : EV031.31.04.01
+      1 V GraphicsEnvironment: Updatable production driver is not supported on the device.
+      1 E hscene.showcase: Not starting debugger since process cannot load the jdwp agent.
+== raw/r6-none-rest/sweep-A.log: player pid 24290, 358 lines; control: 4 entry lines
+   whole log, Vulkan validation names (VUID, VK_LAYER): 0
+      8 E qdgralloc: GetGpuResourceSizeAndDimensions Graphics metadata init failed
+      8 E qdgralloc: GetGpuPixelFormat: No map for format: 0x_
+      8 E AHardwareBuffer: GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -1), handle=0x_
+      8 E AdrenoUtils: <validate_memory_layout_input_parmas:N>: Unknown Format 0
+      8 E AdrenoUtils: <adreno_init_memory_layout:N>: Memory Layout input parameter validation failed!
+      4 E GraphicBufferAllocator: Failed to allocate (4 x 4) layerCount 1 format 59 usage b00: 1
+      4 E GraphicBufferAllocator: Failed to allocate (4 x 4) layerCount 1 format 56 usage b00: 1
+      4 E Gralloc4: isSupported(1, 1, 59, 1, ...) failed with 1
+      4 E Gralloc4: isSupported(1, 1, 56, 1, ...) failed with 1
+      2 I AdrenoVK-0: Shader Compiler Version : EV031.31.04.01
+      1 V GraphicsEnvironment: Updatable production driver is not supported on the device.
+      1 E hscene.showcase: Not starting debugger since process cannot load the jdwp agent.
+== raw/r6-painter-rest/sweep-A.log: player pid 25882, 383 lines; control: 4 entry lines
+   whole log, Vulkan validation names (VUID, VK_LAYER): 0
+      8 E qdgralloc: GetGpuResourceSizeAndDimensions Graphics metadata init failed
+      8 E qdgralloc: GetGpuPixelFormat: No map for format: 0x_
+      8 E AHardwareBuffer: GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -1), handle=0x_
+      8 E AdrenoUtils: <validate_memory_layout_input_parmas:N>: Unknown Format 0
+      8 E AdrenoUtils: <adreno_init_memory_layout:N>: Memory Layout input parameter validation failed!
+      4 E GraphicBufferAllocator: Failed to allocate (4 x 4) layerCount 1 format 59 usage b00: 1
+      4 E GraphicBufferAllocator: Failed to allocate (4 x 4) layerCount 1 format 56 usage b00: 1
+      4 E Gralloc4: isSupported(1, 1, 59, 1, ...) failed with 1
+      4 E Gralloc4: isSupported(1, 1, 56, 1, ...) failed with 1
+      2 I AdrenoVK-0: Shader Compiler Version : EV031.31.04.01
+      1 V GraphicsEnvironment: Updatable production driver is not supported on the device.
+      1 E hscene.showcase: Not starting debugger since process cannot load the jdwp agent.
+== refused/r1-every-1/sweep-A.log: player pid 8134, 911 lines; control: 6 entry lines
+   whole log, Vulkan validation names (VUID, VK_LAYER): 0
+      8 E qdgralloc: GetGpuResourceSizeAndDimensions Graphics metadata init failed
+      8 E qdgralloc: GetGpuPixelFormat: No map for format: 0x_
+      8 E AHardwareBuffer: GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -1), handle=0x_
+      8 E AdrenoUtils: <validate_memory_layout_input_parmas:N>: Unknown Format 0
+      8 E AdrenoUtils: <adreno_init_memory_layout:N>: Memory Layout input parameter validation failed!
+      4 E GraphicBufferAllocator: Failed to allocate (4 x 4) layerCount 1 format 59 usage b00: 1
+      4 E GraphicBufferAllocator: Failed to allocate (4 x 4) layerCount 1 format 56 usage b00: 1
+      4 E Gralloc4: isSupported(1, 1, 59, 1, ...) failed with 1
+      4 E Gralloc4: isSupported(1, 1, 56, 1, ...) failed with 1
+      2 I AdrenoVK-0: Shader Compiler Version : EV031.31.04.01
+      1 V GraphicsEnvironment: Updatable production driver is not supported on the device.
+      1 E hscene.showcase: Not starting debugger since process cannot load the jdwp agent.
+== refused/r1-painter-rest-1/sweep-A.log: player pid 27500, 413 lines; control: 4 entry lines
+   whole log, Vulkan validation names (VUID, VK_LAYER): 0
+      8 E qdgralloc: GetGpuResourceSizeAndDimensions Graphics metadata init failed
+      8 E qdgralloc: GetGpuPixelFormat: No map for format: 0x_
+      8 E AHardwareBuffer: GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -1), handle=0x_
+      8 E AdrenoUtils: <validate_memory_layout_input_parmas:N>: Unknown Format 0
+      8 E AdrenoUtils: <adreno_init_memory_layout:N>: Memory Layout input parameter validation failed!
+      4 E GraphicBufferAllocator: Failed to allocate (4 x 4) layerCount 1 format 59 usage b00: 1
+      4 E GraphicBufferAllocator: Failed to allocate (4 x 4) layerCount 1 format 56 usage b00: 1
+      4 E Gralloc4: isSupported(1, 1, 59, 1, ...) failed with 1
+      4 E Gralloc4: isSupported(1, 1, 56, 1, ...) failed with 1
+      2 I AdrenoVK-0: Shader Compiler Version : EV031.31.04.01
+      1 V GraphicsEnvironment: Updatable production driver is not supported on the device.
+      1 E hscene.showcase: Not starting debugger since process cannot load the jdwp agent.
+== refused/r1-painter-rest-2/sweep-A.log: player pid 28791, 413 lines; control: 4 entry lines
+   whole log, Vulkan validation names (VUID, VK_LAYER): 0
+      8 E qdgralloc: GetGpuResourceSizeAndDimensions Graphics metadata init failed
+      8 E qdgralloc: GetGpuPixelFormat: No map for format: 0x_
+      8 E AHardwareBuffer: GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -1), handle=0x_
+      8 E AdrenoUtils: <validate_memory_layout_input_parmas:N>: Unknown Format 0
+      8 E AdrenoUtils: <adreno_init_memory_layout:N>: Memory Layout input parameter validation failed!
+      4 E GraphicBufferAllocator: Failed to allocate (4 x 4) layerCount 1 format 59 usage b00: 1
+      4 E GraphicBufferAllocator: Failed to allocate (4 x 4) layerCount 1 format 56 usage b00: 1
+      4 E Gralloc4: isSupported(1, 1, 59, 1, ...) failed with 1
+      4 E Gralloc4: isSupported(1, 1, 56, 1, ...) failed with 1
+      2 I AdrenoVK-0: Shader Compiler Version : EV031.31.04.01
+      1 V GraphicsEnvironment: Updatable production driver is not supported on the device.
+      1 E hscene.showcase: Not starting debugger since process cannot load the jdwp agent.
+== refused/r1-painter-rest-3/sweep-A.log: player pid 29595, 413 lines; control: 4 entry lines
+   whole log, Vulkan validation names (VUID, VK_LAYER): 0
+      8 E qdgralloc: GetGpuResourceSizeAndDimensions Graphics metadata init failed
+      8 E qdgralloc: GetGpuPixelFormat: No map for format: 0x_
+      8 E AHardwareBuffer: GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -1), handle=0x_
+      8 E AdrenoUtils: <validate_memory_layout_input_parmas:N>: Unknown Format 0
+      8 E AdrenoUtils: <adreno_init_memory_layout:N>: Memory Layout input parameter validation failed!
+      4 E GraphicBufferAllocator: Failed to allocate (4 x 4) layerCount 1 format 59 usage b00: 1
+      4 E GraphicBufferAllocator: Failed to allocate (4 x 4) layerCount 1 format 56 usage b00: 1
+      4 E Gralloc4: isSupported(1, 1, 59, 1, ...) failed with 1
+      4 E Gralloc4: isSupported(1, 1, 56, 1, ...) failed with 1
+      2 I AdrenoVK-0: Shader Compiler Version : EV031.31.04.01
+      1 V GraphicsEnvironment: Updatable production driver is not supported on the device.
+      1 E hscene.showcase: Not starting debugger since process cannot load the jdwp agent.
+== refused/r1-rows-general-1/sweep-A.log: player pid 7157, 244 lines; control: 2 entry lines
+   whole log, Vulkan validation names (VUID, VK_LAYER): 0
+      8 E qdgralloc: GetGpuResourceSizeAndDimensions Graphics metadata init failed
+      8 E qdgralloc: GetGpuPixelFormat: No map for format: 0x_
+      8 E AHardwareBuffer: GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -1), handle=0x_
+      8 E AdrenoUtils: <validate_memory_layout_input_parmas:N>: Unknown Format 0
+      8 E AdrenoUtils: <adreno_init_memory_layout:N>: Memory Layout input parameter validation failed!
+      4 E GraphicBufferAllocator: Failed to allocate (4 x 4) layerCount 1 format 59 usage b00: 1
+      4 E GraphicBufferAllocator: Failed to allocate (4 x 4) layerCount 1 format 56 usage b00: 1
+      4 E Gralloc4: isSupported(1, 1, 59, 1, ...) failed with 1
+      4 E Gralloc4: isSupported(1, 1, 56, 1, ...) failed with 1
+      2 I AdrenoVK-0: Shader Compiler Version : EV031.31.04.01
+      1 V GraphicsEnvironment: Updatable production driver is not supported on the device.
+      1 E hscene.showcase: Not starting debugger since process cannot load the jdwp agent.
+== refused/r2-rows-general-1/sweep-A.log: player pid 11520, 244 lines; control: 2 entry lines
+   whole log, Vulkan validation names (VUID, VK_LAYER): 0
+      8 E qdgralloc: GetGpuResourceSizeAndDimensions Graphics metadata init failed
+      8 E qdgralloc: GetGpuPixelFormat: No map for format: 0x_
+      8 E AHardwareBuffer: GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -1), handle=0x_
+      8 E AdrenoUtils: <validate_memory_layout_input_parmas:N>: Unknown Format 0
+      8 E AdrenoUtils: <adreno_init_memory_layout:N>: Memory Layout input parameter validation failed!
+      4 E GraphicBufferAllocator: Failed to allocate (4 x 4) layerCount 1 format 59 usage b00: 1
+      4 E GraphicBufferAllocator: Failed to allocate (4 x 4) layerCount 1 format 56 usage b00: 1
+      4 E Gralloc4: isSupported(1, 1, 59, 1, ...) failed with 1
+      4 E Gralloc4: isSupported(1, 1, 56, 1, ...) failed with 1
+      2 I AdrenoVK-0: Shader Compiler Version : EV031.31.04.01
+      1 V GraphicsEnvironment: Updatable production driver is not supported on the device.
+      1 E hscene.showcase: Not starting debugger since process cannot load the jdwp agent.

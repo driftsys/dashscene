@@ -1,0 +1,24 @@
+Fri Dec 25 23:21:28 CET 2026
+$ wm size
+Physical size: 1080x2340
+$ settings get system accelerometer_rotation
+0
+$ settings get system user_rotation
+0
+$ settings get global stay_on_while_plugged_in
+15
+$ dumpsys battery | grep -E 'level|temperature|powered'
+  AC powered: true
+  USB powered: false
+  Wireless powered: false
+  Dock powered: false
+  level: 100
+  temperature: 225
+$ dumpsys window | grep mCurrentFocus
+  mCurrentFocus=Window{cac4cd0 u0 com.driftsys.dashscene.showcase/com.unity3d.player.UnityPlayerActivity}
+$ sha256sum $(pm path com.driftsys.dashscene.showcase | sed s/^package://)
+c9c187ba3fd33f1cf2eaf2fa94299c02338444872c0b1cc89ca3d8b2f41f99df  /data/app/~~zQZL2RRUTvf6gBBWhY_aoA==/com.driftsys.dashscene.showcase-C9hy_ufTlTR3jMCBVR9BIw==/base.apk
+$ uptime
+ 19:25:49 up 5 days, 12:33,  0 users,  load average: 1.47, 1.34, 0.90
+$ dumpsys window | grep -i mDreamingLockscreen
+    mShowingDream=false mDreamingLockscreen=false

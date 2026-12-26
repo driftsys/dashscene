@@ -14,7 +14,7 @@ absolute path into a developer's home directory has been replaced by
 `<worktrees>/`, so a `git worktree add` line reads `<worktrees>/wt-lane-h-gpu`
 rather than naming one machine. Nineteen files were affected when the edit was
 made, on 2026-08-17, three of them predating v0.20. Files archived later follow
-the same rule, except in the three directories named further down.
+the same rule, except in the four directories named further down.
 
 It is a departure from verbatim, recorded here because that is the contract.
 The substitution is mechanical.
@@ -23,10 +23,12 @@ Other placeholders exist, each where one name would have hidden a difference.
 `2026-09-05-unity-painter-beside-a-faithful-canvas-plan.md` names
 two directories in one command, so its primary checkout reads
 `<primary-checkout>` and only its worktree directory reads `<worktrees>/`. In
-`2026-12-23-v021-canvas-comparison/`, `2026-12-24-painter-fragment-reads/` and
-`2026-12-24-painter-run-programs/`, a path into the Android SDK reads
-`<android-sdk>/`, and in the last two a path into a session's temporary
-directory reads `<scratch>/`.
+`2026-12-23-v021-canvas-comparison/`, `2026-12-24-painter-fragment-reads/`,
+`2026-12-24-painter-run-programs/` and
+`2026-12-26-painter-remaining-fragment-cost/`, a path into the Android SDK reads
+`<android-sdk>/`, and in the last three a path into a session's temporary
+directory reads `<scratch>/`. In the last one the phone's serial number reads
+`<device-serial>`.
 
 **A second departure, 2026-08-18.** One sentence in
 `2026-08-15-v020-wave2-lane-G-android-ffi.md` read `does not obviously fix #960`,
@@ -52,8 +54,9 @@ git grep -nE '/Users/|/home/[a-z]' -- . ':!.github/workflows/ci.yml'
 Outside those, what it should find is the CI runner's own path and nothing else:
 `/home/runner/` quoted inside `2026-07-12-atlas-pipeline-plan.md`, matching the
 copy in `ci.yml` that the exclusion skips — plus the pattern itself, in this
-section and in the checks that `2026-12-24-painter-fragment-reads-plan.md` and
-`2026-12-24-painter-run-programs-plan.md` state. Anything beyond those is a
+section and in the checks that `2026-12-24-painter-fragment-reads-plan.md`,
+`2026-12-24-painter-run-programs-plan.md` and
+`2026-12-26-painter-remaining-fragment-cost-plan.md` state. Anything beyond those is a
 developer's machine leaking into a public repository, where it is noise to every
 other reader.
 

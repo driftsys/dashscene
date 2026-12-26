@@ -1,0 +1,815 @@
+diff --git a/crates/dashc/examples/diag2b.rs b/crates/dashc/examples/diag2b.rs
+new file mode 100644
+index 00000000..a69dcc0c
+--- /dev/null
++++ b/crates/dashc/examples/diag2b.rs
+@@ -0,0 +1,119 @@
++//! Story #1504 step 2b scratch generator (never committed): `diag-rows33.dsb`,
++//! `diag-thin.dsb` and `diag-thick.dsb`.
++//!
++//!     cargo run -p dashc --example diag2b -- <output dir>
++//!
++//! The grid is that of `k400.rs`: 1 document unit is 1.35 px at 2340x1080.
++//!
++//! `rows33`: 33 rows, each a solid with square corners and then a label over it.
++//! Neighbours never share a material, so the cut by material key alone has 66
++//! runs too, and the frame is over the bound of 64 and keeps its programs.
++//!
++//! `thin` and `thick`: the same 16 boxes, four large ones in four layers, with an
++//! inside stroke and nothing else. The stroke is 8 units wide in `thin`. In
++//! `thick` it is 200, more than half the box's short side of 380, so that no
++//! hole can open. The colour is half transparent, so that no layer hides another.
++use dashc_wasm::{Box2D, Document, Node, Paint, PaintEntry, TextStyle, compile};
++use dashpaint::{Color, CornerRadii, FillSpec, Stroke, StrokeAlign};
++
++fn root(doc: &mut Document, name: &str) -> u32 {
++    doc.push(Node {
++        name: Some(name.to_owned()),
++        box2d: Box2D { x: 0.0, y: 0.0, width: 1280.0, height: 800.0 },
++        ..Node::default()
++    })
++}
++
++fn rows() -> Document {
++    let mut doc = Document::new();
++    let root = root(&mut doc, "diag-rows33");
++    for i in 0..33 {
++        let y = 4.0 + 24.0 * i as f32;
++        let t = i as f32 / 32.0;
++        doc.push(Node {
++            parent: Some(root),
++            box2d: Box2D { x: 20.0, y, width: 1240.0, height: 22.0 },
++            paint: Some(Paint {
++                entry: PaintEntry {
++                    fill: Some(FillSpec::Solid {
++                        color: Color { r: 0.15 + 0.3 * t, g: 0.25, b: 0.5 - 0.2 * t, a: 1.0 },
++                    }),
++                    ..PaintEntry::default()
++                },
++                ..Paint::default()
++            }),
++            ..Node::default()
++        });
++        doc.push(Node {
++            parent: Some(root),
++            box2d: Box2D { x: 32.0, y: y + 1.0, width: 600.0, height: 20.0 },
++            text: Some(format!("Row {:02} of a list with a label", i + 1)),
++            text_style: Some(TextStyle {
++                family: "Inter".to_owned(),
++                size: 15.0,
++                weight: 400,
++                color: Color { r: 1.0, g: 1.0, b: 1.0, a: 1.0 },
++                line_height_px: None,
++                letter_spacing: 0.0,
++                text_align: Default::default(),
++                text_align_v: Default::default(),
++                ligatures_off: false,
++            }),
++            ..Node::default()
++        });
++    }
++    doc
++}
++
++fn strokes(name: &str, width: f32) -> Document {
++    let mut doc = Document::new();
++    let root = root(&mut doc, name);
++    for i in 0..16 {
++        doc.push(Node {
++            parent: Some(root),
++            box2d: Box2D {
++                x: 10.0 + 640.0 * (i % 2) as f32,
++                y: 10.0 + 400.0 * (i / 2 % 2) as f32,
++                width: 620.0,
++                height: 380.0,
++            },
++            paint: Some(Paint {
++                entry: PaintEntry {
++                    stroke: Some(Stroke {
++                        width,
++                        align: StrokeAlign::Inside,
++                        color: Color { r: 0.3, g: 0.6, b: 0.9, a: 0.5 },
++                    }),
++                    corners: CornerRadii {
++                        top_left: 12.0,
++                        top_right: 12.0,
++                        bottom_right: 12.0,
++                        bottom_left: 12.0,
++                    },
++                    ..PaintEntry::default()
++                },
++                ..Paint::default()
++            }),
++            ..Node::default()
++        });
++    }
++    doc
++}
++
++fn main() {
++    let dir = std::env::args().nth(1).expect("usage: diag2b <output dir>");
++    for (name, doc) in [
++        ("rows33", rows()),
++        ("thin", strokes("diag-thin", 8.0)),
++        ("thick", strokes("diag-thick", 200.0)),
++    ] {
++        let bytes = compile(&doc).unwrap_or_else(|r| panic!("{name}: {r:?}"));
++        std::fs::write(format!("{dir}/diag-{name}.dsb"), &bytes).unwrap();
++        let (document, payloads) = dashbuf::open_verified(&bytes).expect("a valid .dsb file");
++        let mut arena = dashscene_core::Arena::new();
++        dashscene_core::load_document(&document, &payloads, &mut arena);
++        let scene = arena.committed();
++        println!("{name}: {} nodes, {} rects, {} pieces, {} clips", doc.nodes.len(),
++            scene.rects().len(), scene.pieces().len(), scene.clips().all_boxes().len());
++    }
++}
+diff --git a/crates/dashc/examples/k400.rs b/crates/dashc/examples/k400.rs
+new file mode 100644
+index 00000000..53fa94ed
+--- /dev/null
++++ b/crates/dashc/examples/k400.rs
+@@ -0,0 +1,77 @@
++//! Story #1504 step 2a scratch generator (never committed): `diag-K400.dsb`.
++//!
++//!     cargo run -p dashc --example k400 -- <output dir>
++//!
++//! 400 small nodes in one tree, 20 by 20, whose kinds repeat solid, gradient,
++//! stroke, so that no two neighbours share a program. No node clips.
++//! From `diag.rs` of `probe-1488/patches/p1488-diag-on-c66c3a2.patch`, with its
++//! grid and mapping: 1 document unit is 1.35 px at 2340x1080.
++use dashc_wasm::{Box2D, Document, Node, Paint, PaintEntry, compile};
++use dashpaint::{Color, FillSpec, Gradient, GradientKind, GradientStop, StopRange, Stroke, StrokeAlign, Vec2};
++
++fn entry(i: usize) -> PaintEntry {
++    match i % 3 {
++        0 => PaintEntry {
++            fill: Some(FillSpec::Solid { color: Color { r: 0.8, g: 0.3, b: 0.4, a: 1.0 } }),
++            ..PaintEntry::default()
++        },
++        1 => PaintEntry {
++            fill: Some(FillSpec::Gradient {
++                gradient: Gradient {
++                    kind: GradientKind::Linear,
++                    handle_origin: Vec2 { x: 0.0, y: 0.0 },
++                    handle_primary: Vec2 { x: 1.0, y: 0.0 },
++                    handle_secondary: Vec2 { x: 0.0, y: 1.0 },
++                    stops: StopRange::NONE,
++                },
++                stops: (0..4)
++                    .map(|i| {
++                        let t = i as f32 / 3.0;
++                        GradientStop { offset: t, color: Color { r: t, g: 1.0 - t, b: 0.5, a: 1.0 } }
++                    })
++                    .collect(),
++            }),
++            ..PaintEntry::default()
++        },
++        _ => PaintEntry {
++            stroke: Some(Stroke {
++                width: 2.0,
++                align: StrokeAlign::Inside,
++                color: Color { r: 0.3, g: 0.6, b: 0.9, a: 1.0 },
++            }),
++            ..PaintEntry::default()
++        },
++    }
++}
++
++fn main() {
++    let dir = std::env::args().nth(1).expect("usage: k400 <output dir>");
++    let mut doc = Document::new();
++    let root = doc.push(Node {
++        name: Some("diag-K400".to_owned()),
++        box2d: Box2D { x: 0.0, y: 0.0, width: 1280.0, height: 800.0 },
++        ..Node::default()
++    });
++    for i in 0..400 {
++        doc.push(Node {
++            parent: Some(root),
++            box2d: Box2D {
++                x: 20.0 + 62.0 * (i % 20) as f32,
++                y: 10.0 + 39.0 * (i / 20) as f32,
++                width: 12.0,
++                height: 12.0,
++            },
++            paint: Some(Paint { entry: entry(i), ..Paint::default() }),
++            ..Node::default()
++        });
++    }
++    let bytes = compile(&doc).unwrap_or_else(|r| panic!("{r:?}"));
++    std::fs::write(format!("{dir}/diag-K400.dsb"), &bytes).unwrap();
++    let (document, payloads) = dashbuf::open_verified(&bytes).expect("a valid .dsb file");
++    let mut arena = dashscene_core::Arena::new();
++    dashscene_core::load_document(&document, &payloads, &mut arena);
++    let scene = arena.committed();
++    println!("K400: {} rects, {} pieces, {} clips", scene.rects().len(), scene.pieces().len(),
++        scene.clips().all_boxes().len());
++    for r in scene.rects().iter().take(4) { println!("   {r:?}"); }
++}
+diff --git a/goldens/dsb/diag-K400.dsb b/goldens/dsb/diag-K400.dsb
+new file mode 100644
+index 0000000000000000000000000000000000000000..14b063a2a0059cbd8462255dc049302f69904034
+GIT binary patch
+literal 13296
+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
+
+literal 0
+HcmV?d00001
+
+diff --git a/goldens/dsb/diag-rows33.dsb b/goldens/dsb/diag-rows33.dsb
+new file mode 100644
+index 0000000000000000000000000000000000000000..d5ac2fe63de9d4b05787adb4bfc48583059511a8
+GIT binary patch
+literal 5144
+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
+QMrYhqvWUl{%jccH0ieUtLI3~&
+
+literal 0
+HcmV?d00001
+
+diff --git a/goldens/dsb/diag-stroke.dsb b/goldens/dsb/diag-stroke.dsb
+new file mode 100644
+index 0000000000000000000000000000000000000000..3e759e8c580319c190c7fec1006ec32a70bd7b4c
+GIT binary patch
+literal 9716
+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
+
+literal 0
+HcmV?d00001
+
+diff --git a/goldens/dsb/diag-thick.dsb b/goldens/dsb/diag-thick.dsb
+new file mode 100644
+index 0000000000000000000000000000000000000000..950754d1b9b4d007c335d793c6f3443b0a49409e
+GIT binary patch
+literal 828
+zcmeBl33lS;lHy`yZ~#IE21XzT0jEZTpQmRiPPotXh|5U#$ZY8jpKZlY11HS?kZvTE
+zKDPm^2uLtOb-)DnFhOMI2<-W3Ic<Mt<BB;=e>jWs^H0u>lkJ>T`M-(%^_rUPIWYYK
+zU<MZh4+9I3#lgS@Btc>z9>^^TK=TBFv<i@B0pcq_!6iW40>mjm>;l9pK+FQfPk`!<
+z0PzwaZUN#HAa(&_6(D8-Vy}Py{{txoh6W{|@L6XD25BI@4@fgGq`~AE6dcjznqYEZ
+zeIR*+zIiY?us&3|T`)N;_FaR?VX^NMOb&~EeE*?-z+#^kOb&~EZZJ74_9emOu-I1z
+zlfz=)ESMY?`yRpMu-M1Iz{em5409G>d^0de0C`Y=#eR@l8Ek5?xMvg4P7#<{V0r;C
+zemz`3X(}Z%F<rMLBQrUh0hrdLz_K9wd4MbhFwX%PugI7S=rT~Mfuu>GInJ|Y&a|5~
+OQ_?;yEzKS%VGjUscbW(Q
+
+literal 0
+HcmV?d00001
+
+diff --git a/goldens/dsb/diag-thin.dsb b/goldens/dsb/diag-thin.dsb
+new file mode 100644
+index 0000000000000000000000000000000000000000..211a2c34f8b701b86036b40fe5fef81794892034
+GIT binary patch
+literal 828
+zcmeBl33lS;lHy`yZ~#IE21XzT0jIpV>!q$w(7$lk{Cq`Q|JR1*IL>80NrlOZ7k<pm
+z<T(aW1yT>u(Et_L!vtZ(p1xV}cCE)$zqwt@mi{!2lvH}X=&|h;L8ZOdwoMT4X@cn&
+z05iB4co<lKEDi=PAPEu!@jxag0L>Ew(keij1&FTz1(yJE3lOIOu?rBZ05J;?KLM&c
+z0>n#zxCMw)fY=3yRe+cUh`s*({|}@X7#fs-!e^Zs7^H#pJ|NA&kOq@uP;f+-Yl6vv
+z^?~FO`sTsp!1_?-cERMZ*mn&khsC~6FgYyt@%@MT0gHWFFgYytxxwVH*p~#8!(v|@
+zOb&~EvtV*q?0W>0!(tx;10RDNFw9wi@y);>0pvje7W+YJWw5Em;+{=FJ4Ik-f$0Un
+z`1Nq%1hP{y6Vr7|GBWdkY#s(Fuq?=a9w18r%yR(7D>CK+x(t+RAZZfFaGW)BrroTW
+NlJ;q7Y4$+AJpg|=nqdF{
+
+literal 0
+HcmV?d00001
+
+diff --git a/justfile b/justfile
+index a9c30041..fe496093 100644
+--- a/justfile
++++ b/justfile
+@@ -4285,6 +4285,11 @@ unity-demo-android unity_version="6000.3.23f1" action="cycle" profile="demo-rele
+       "diag-RR1.dsb|diag RR1|0|false"
+       "diag-G1.dsb|diag G1|0|false"
+       "diag-A6.dsb|diag A6|0|false"
++      "diag-K400.dsb|diag K400|0|false"
++      "diag-rows33.dsb|diag rows33|0|true"
++      "diag-thin.dsb|diag thin|0|false"
++      "diag-thick.dsb|diag thick|0|false"
++      "diag-stroke.dsb|diag stroke|0|false"
+     )
+     manifest="${project}/Assets/StreamingAssets/showcase.json"
+     printf '{ "documents": [' > "${manifest}"
+diff --git a/unity/com.driftsys.dashscene/Runtime/Engine/BrgPainter.cs b/unity/com.driftsys.dashscene/Runtime/Engine/BrgPainter.cs
+index f0b236c9..364bf857 100644
+--- a/unity/com.driftsys.dashscene/Runtime/Engine/BrgPainter.cs
++++ b/unity/com.driftsys.dashscene/Runtime/Engine/BrgPainter.cs
+@@ -780,6 +780,60 @@ namespace Driftsys.Dashscene
+         public GateCut CutForGate { get; set; }
+ #endif
+ 
++        // Scratch, #1504 step 2b phone session, never committed: what the cuts since
++        // [`ResetCutTimes`] took, in stopwatch ticks.
++        public int Cuts;
++        public long RoutingTicks;
++        public long RoutingMaxTicks;
++        public long CutTicks;
++        public long CutMaxTicks;
++
++        public void ResetCutTimes()
++        {
++            Cuts = 0;
++            RoutingTicks = 0;
++            RoutingMaxTicks = 0;
++            CutTicks = 0;
++            CutMaxTicks = 0;
++        }
++
++        /// The runs of the last [`Draw`] as they draw, read from the materials they
++        /// draw with. Allocates, so it is asked for outside the timed frames or once
++        /// in 240 frames. It uses no `LocalKeyword`, which logs an error for a keyword
++        /// that a shader does not declare.
++        public string SessionRuns()
++        {
++            var groups = new SortedDictionary<string, (int Runs, int Instances, int Vertices)>(
++                StringComparer.Ordinal);
++            var materials = new HashSet<Material>();
++            for (var r = 0; r < _runs.Count; r++)
++            {
++                var run = _keyedRuns[r];
++                var material = _runs[r].Material;
++                materials.Add(material);
++                var on = new List<string>();
++                foreach (var keyword in material.enabledKeywords) { on.Add(keyword.name); }
++                on.Sort(StringComparer.Ordinal);
++                var name = (run.Key == DrawRouting.ClassMaterial ? run.Program.ToString() : "Text")
++                    + "/" + run.Clip + "[" + string.Join("+", on) + "]";
++                groups.TryGetValue(name, out var had);
++                groups[name] = (had.Runs + 1, had.Instances + _runs[r].Count,
++                    had.Vertices + _runs[r].Vertices * _runs[r].Count);
++            }
++            var parts = new List<string>();
++            foreach (var g in groups)
++            {
++                parts.Add($"{g.Key} runs {g.Value.Runs} instances {g.Value.Instances} vertices {g.Value.Vertices}");
++            }
++            var cut = "no gate cut in this build";
++#if DASHSCENE_RENDER_GATE
++            cut = CutForGate.ToString();
++#endif
++            return $"cut {cut}, draws {_runs.Count}, materials {materials.Count}, edge "
++                + EdgeWidth.ToString("R", System.Globalization.CultureInfo.InvariantCulture)
++                + ": " + string.Join(", ", parts);
++        }
++
+         /// Whether `material` has on exactly the keywords that `program`, `clip`
+         /// and the kind set `bits` name on `path`, of the ones its shader
+         /// declares.
+@@ -1905,6 +1959,7 @@ namespace Driftsys.Dashscene
+         /// the cut by key alone, and with the [`EdgeWidth`] of this draw.
+         private void CutRuns()
+         {
++            var sessionStart = System.Diagnostics.Stopwatch.GetTimestamp();
+             var general = false;
+             var documentClip = KindSetKeywords.ClipStateOf(_kindSet);
+ #if DASHSCENE_RENDER_GATE
+@@ -1936,6 +1991,7 @@ namespace Driftsys.Dashscene
+                 _materialClass,
+                 _keyedRuns,
+                 general);
++            var sessionRouted = System.Diagnostics.Stopwatch.GetTimestamp();
+ #if DASHSCENE_RENDER_GATE
+             for (var r = 0; CutForGate == GateCut.LoopForOneBox && r < _keyedRuns.Count; r++)
+             {
+@@ -1971,6 +2027,12 @@ namespace Driftsys.Dashscene
+                 _runs.Add(new OrderedRun(
+                     material, run.Offset, run.Count, DrawRouting.VerticesOf(run.Program)));
+             }
++            var sessionEnd = System.Diagnostics.Stopwatch.GetTimestamp();
++            Cuts++;
++            RoutingTicks += sessionRouted - sessionStart;
++            RoutingMaxTicks = Math.Max(RoutingMaxTicks, sessionRouted - sessionStart);
++            CutTicks += sessionEnd - sessionStart;
++            CutMaxTicks = Math.Max(CutMaxTicks, sessionEnd - sessionStart);
+         }
+ 
+         /// Upload the interleaved rows the ordered path reads: the whole of
+diff --git a/unity/com.driftsys.dashscene/Samples~/Showcase/DashsceneCanvasBaseline.cs b/unity/com.driftsys.dashscene/Samples~/Showcase/DashsceneCanvasBaseline.cs
+index 624614b1..7d3a67e9 100644
+--- a/unity/com.driftsys.dashscene/Samples~/Showcase/DashsceneCanvasBaseline.cs
++++ b/unity/com.driftsys.dashscene/Samples~/Showcase/DashsceneCanvasBaseline.cs
+@@ -209,6 +209,96 @@ namespace Driftsys.Dashscene.Samples
+         private long _allocatedDelta;
+         private bool _noFrameCost;
+ 
++        // Scratch, #1504 step 2b phone session, never committed.
++        private const int FirstWindow = 240;
++        private readonly double[] _intervals = new double[FirstWindow];
++        private int _intervalCount;
++        private long _lastUpdate;
++        private bool _everyFrame;
++
++        /// The entries that this run walks, in order: `-entries <name>,<name>`, where
++        /// a name is the last word of a label. All of them without the argument.
++        private int[] _walk = Array.Empty<int>();
++        private int _walkAt;
++
++        private bool ReadWalk(string[] args)
++        {
++            _walk = new int[TotalCount];
++            for (var i = 0; i < TotalCount; i++) { _walk[i] = i; }
++            if (Array.IndexOf(args, "-entries") < 0) { return true; }
++            var walk = new List<int>();
++            foreach (var name in (ArgumentAfter(args, "-entries") ?? string.Empty).Split(','))
++            {
++                var at = Array.FindIndex(_walk, i => Label(i).EndsWith(" " + name, StringComparison.Ordinal));
++                if (name.Length == 0 || at < 0 || walk.Contains(at))
++                {
++                    Fail($"-entries takes the last words of different labels, and got '{name}'.");
++                    Application.Quit(1);
++                    return false;
++                }
++                walk.Add(at);
++            }
++            _walk = walk.ToArray();
++            return true;
++        }
++
++        private void Step(int by)
++        {
++            _walkAt = (_walkAt + by + _walk.Length) % _walk.Length;
++            Show(_walk[_walkAt]);
++        }
++
++        private string SessionState()
++        {
++            var state = $"renderer {Name(_renderer)}, draw every frame {(_everyFrame ? "yes" : "no")}, "
++                + "pulse " + _pulseSeconds.ToString("R", CultureInfo.InvariantCulture);
++            return state + "; " + (_painter != null ? _painter.SessionRuns() : "no painter");
++        }
++
++        private void LogSessionCut()
++        {
++            if (_painter == null || _painter.Cuts == 0) { return; }
++            var us = 1e6 / Stopwatch.Frequency;
++            Debug.Log(string.Format(CultureInfo.InvariantCulture,
++                "[session] cut cost — {0}: {1} cuts, routing mean {2:F3} max {3:F3} us, "
++                + "with materials mean {4:F3} max {5:F3} us; {6}",
++                Label(_index), _painter.Cuts,
++                _painter.RoutingTicks * us / _painter.Cuts, _painter.RoutingMaxTicks * us,
++                _painter.CutTicks * us / _painter.Cuts, _painter.CutMaxTicks * us, SessionState()));
++            _painter.ResetCutTimes();
++        }
++
++        /// The intervals between the first updates of an entry. The first one
++        /// holds the load of the entry itself.
++        private void NoteInterval()
++        {
++            var now = Stopwatch.GetTimestamp();
++            if (_lastUpdate != 0 && _intervalCount < FirstWindow)
++            {
++                _intervals[_intervalCount++] = (now - _lastUpdate) * 1000.0 / Stopwatch.Frequency;
++                if (_intervalCount == FirstWindow)
++                {
++                    var longest = 1;
++                    var late = string.Empty;
++                    for (var i = 0; i < FirstWindow; i++)
++                    {
++                        if (i > 0 && _intervals[i] > _intervals[longest]) { longest = i; }
++                        if (_intervals[i] > 20.0)
++                        {
++                            late += string.Format(
++                                CultureInfo.InvariantCulture, " {0}:{1:F1}", i, _intervals[i]);
++                        }
++                    }
++                    Debug.Log(string.Format(CultureInfo.InvariantCulture,
++                        "[session] first window — {0}: load frame {1:F2} ms, longest after it "
++                        + "{2:F2} ms at {3}, above 20 ms:{4}; {5}",
++                        Label(_index), _intervals[0], _intervals[longest], longest,
++                        late.Length == 0 ? " none" : late, SessionState()));
++                }
++            }
++            _lastUpdate = now;
++        }
++
+         private int SceneCount => _sceneNames.Length;
+ 
+         private int TotalCount => SceneCount + _entries.Count;
+@@ -335,17 +425,19 @@ namespace Driftsys.Dashscene.Samples
+                      + "carries no showcase scene either.");
+                 return;
+             }
++            _everyFrame = Array.IndexOf(args, "-draw-every-frame") >= 0;
++            if (!ReadWalk(args)) { return; }
+ 
+             // The census `just unity-demo`'s `cycle` action reads to learn how
+             // many entries to wait for. Written by whichever component is
+             // driving, which under `-renderer` is this one.
+-            Debug.Log($"[showcase] entries: {TotalCount} ({SceneCount} scene(s), "
++            Debug.Log($"[showcase] entries: {_walk.Length} ({SceneCount} scene(s), "
+                       + $"{_entries.Count} document(s))");
+             Debug.Log($"[showcase] renderer: {Name(_renderer)}");
+             Debug.Log($"[showcase] graphics: {SystemInfo.graphicsDeviceType}, "
+                       + $"{SystemInfo.graphicsDeviceName}");
+ 
+-            Show(0);
++            Step(0);
+         }
+ 
+         private void Update()
+@@ -355,6 +447,7 @@ namespace Driftsys.Dashscene.Samples
+                 return;
+             }
+ 
++            NoteInterval();
+             ReadInput();
+             AdvanceOnItsOwn();
+             PulseIfShowingAScene();
+@@ -365,6 +458,7 @@ namespace Driftsys.Dashscene.Samples
+             if (gpu != null)
+             {
+                 Debug.Log($"[showcase] gpu time — {gpu.Line()}");
++                Debug.Log($"[session] window — {_entryLabel} at {Screen.width}x{Screen.height}: {SessionState()}");
+             }
+ 
+             // **The floor reports a drawn entry, having drawn nothing.** The
+@@ -395,6 +489,7 @@ namespace Driftsys.Dashscene.Samples
+             // and for the same reason. Why it is polled at all is
+             // `SettleLoop.NoteExtent`'s own remark.
+             _settle.NoteExtent(Screen.width, Screen.height);
++            if (_everyFrame) { _settle.ForceRedraw(); }
+ 
+             try
+             {
+@@ -490,6 +585,7 @@ namespace Driftsys.Dashscene.Samples
+                 if (cost != null)
+                 {
+                     Debug.Log($"[showcase] frame cost — {cost.Line()}");
++                    LogSessionCut();
+                 }
+ 
+                 // **Directly after the frame-cost push, on drawn frames only.**
+@@ -638,11 +734,11 @@ namespace Driftsys.Dashscene.Samples
+             }
+             else if (Input.GetKeyDown(KeyCode.PageDown))
+             {
+-                Show((_index + 1) % TotalCount);
++                Step(1);
+             }
+             else if (Input.GetKeyDown(KeyCode.PageUp))
+             {
+-                Show((_index + TotalCount - 1) % TotalCount);
++                Step(-1);
+             }
+         }
+ 
+@@ -705,6 +801,9 @@ namespace Driftsys.Dashscene.Samples
+             _phase = 0;
+             _reported = false;
+             _framesOnEntry = 0;
++            _intervalCount = 0;
++            Debug.Log($"[session] entry {Label(index)}: renderer {Name(_renderer)}, draw every frame "
++                      + (_everyFrame ? "yes" : "no"));
+ 
+             // Per entry, because the verdict is per entry: without this the
+             // first entry that rebuilt at rest would fail every entry after it,
+@@ -751,6 +850,11 @@ namespace Driftsys.Dashscene.Samples
+                     Fail($"the painter could not be created: {e.Message}");
+                     return;
+                 }
++                if (!GateCutArgument.Apply(_painter, out var refusal))
++                {
++                    Fail(refusal);
++                    return;
++                }
+                 _painter.DocumentToWorld = Matrix4x4.Scale(new Vector3(1, -1, 1));
+             }
+ 
+@@ -1097,13 +1201,13 @@ namespace Driftsys.Dashscene.Samples
+ 
+         private void AnnounceIfEveryEntryHasDrawn()
+         {
+-            if (_announced || _drawnEntries.Count < TotalCount)
++            if (_announced || _drawnEntries.Count < _walk.Length)
+             {
+                 return;
+             }
+ 
+             _announced = true;
+-            Debug.Log($"[showcase] all {TotalCount} entries drew "
++            Debug.Log($"[showcase] all {_walk.Length} entries drew "
+                       + $"({SceneCount} scene(s), {_entries.Count} document(s))");
+ 
+             if (_quitWhenEveryEntryHasDrawn && _judgeDirectory == null)
+diff --git a/unity/com.driftsys.dashscene/Samples~/Showcase/GateCutArgument.cs b/unity/com.driftsys.dashscene/Samples~/Showcase/GateCutArgument.cs
+new file mode 100644
+index 00000000..0e227f90
+--- /dev/null
++++ b/unity/com.driftsys.dashscene/Samples~/Showcase/GateCutArgument.cs
+@@ -0,0 +1,32 @@
++// Scratch, step 2b of #1504, never committed: `-gate-cut <name>`.
++using System;
++
++namespace Driftsys.Dashscene.Samples
++{
++    internal static class GateCutArgument
++    {
++        /// Sets the cut that `-gate-cut` names. False for a name that is no cut and
++        /// for the argument without a name. No argument is the painter's own cut.
++        internal static bool Apply(BrgPainter painter, out string refusal)
++        {
++            refusal = null;
++#if DASHSCENE_RENDER_GATE
++            var args = Environment.GetCommandLineArgs();
++            var at = Array.IndexOf(args, "-gate-cut");
++            if (at < 0)
++            {
++                return true;
++            }
++            var name = at + 1 < args.Length ? args[at + 1] : string.Empty;
++            var names = Enum.GetNames(typeof(BrgPainter.GateCut));
++            if (Array.IndexOf(names, name) < 0)
++            {
++                refusal = $"-gate-cut takes one of {string.Join(", ", names)}, and got '{name}'.";
++                return false;
++            }
++            painter.CutForGate = (BrgPainter.GateCut)Enum.Parse(typeof(BrgPainter.GateCut), name);
++#endif
++            return true;
++        }
++    }
++}
+diff --git a/unity/demo/DemoBuild.cs b/unity/demo/DemoBuild.cs
+index f6575682..8349b4a4 100644
+--- a/unity/demo/DemoBuild.cs
++++ b/unity/demo/DemoBuild.cs
+@@ -579,7 +579,7 @@ public static class DemoBuild
+             // were, so nothing recompiles underneath a batch-mode build. Nothing
+             // on the editor side here names the demo API — this method only adds
+             // the component to a scene, and the component type exists either way.
+-            extraScriptingDefines = new[] { "DASHSCENE_DEMO_PRODUCER" },
++            extraScriptingDefines = new[] { "DASHSCENE_DEMO_PRODUCER", "DASHSCENE_RENDER_GATE" },
+         };
+ 
+         // **Logged BEFORE the build, not after it.** These are an input, and

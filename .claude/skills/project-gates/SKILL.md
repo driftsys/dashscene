@@ -301,13 +301,18 @@ documentation-only diff most jobs skip. Read the individual jobs.
                       the fragment stage but the clip boxes with the clip loop,
                       more than four in the vertex stage, and more interpolant
                       locations than nine in a program for one clip box or six
-                      in another. A `DS_ONLY_*` program may read no table
-                      of another kind, and only the gradient one may sample a
-                      texture, the strip. It requires a count of two table rows
-                      in nested blocks, and of one for the solid program, in the
-                      ordered path's vertex stage and in the
-                      fragment stage under `DOTS_INSTANCING_ON`. Fixed samples
-                      show that the five checks work. It cannot see
+                      in another. A `DS_ONLY_*` program or a glyph program may
+                      read no table of another kind. Of these the four gradient ones
+                      sample the strip alone, the glyph one the atlas alone,
+                      and the others no texture. The fragment stage must name the
+                      scalars, for the edge width, in the general program and
+                      with the clip loop, and in no other. The loop names them
+                      itself, so with it the check does not see the test for a
+                      width of zero or less. It requires a count
+                      of two table rows in nested blocks, and of one for the
+                      two programs for solids, in the ordered path's vertex
+                      stage and in the fragment stage under `DOTS_INSTANCING_ON`. Fixed samples
+                      show that the six checks work. It cannot see
                       the Vulkan binary, or a picture; the row count does not
                       add up blocks that follow each other, reads only the
                       maximum, and does not read an index. A picture taken on
@@ -369,22 +374,36 @@ documentation-only diff most jobs skip. Read the individual jobs.
                       (issue #1029 is this repository's own black-frame gate).
                       It also settles issue #1307 by drawing the cutout class
                       at two cutoffs and comparing. It measures ONE graphics API
-                      — Metal on macOS — over three documents: `v03-paint.dsb`,
+                      — Metal on macOS — over four documents: `v03-paint.dsb`,
                       where it asserts that ink landed where a node is, not that
                       the ink is right except at one point of each stroke and of
-                      the linear gradient (story #1504), and since issue #1402
+                      each of the four gradients (story #1504), and since issue #1402
                       `unity/render-gate/order.dsb`, where an order phase reads
                       seven composite pixels — three of them, one per material,
                       to R-E22's tolerance — each first refused on the undrawn
                       frame, and since story #1504 `unity/render-gate/clip.dsb`,
-                      where a clip phase reads one pixel of each of five nodes
+                      where a clip phase reads one pixel of each of twelve nodes
                       that the node's clip boxes keep and one that each box
-                      alone cuts. It draws that document four times: with the
-                      painter's own cut, with the general program for every
-                      node but the glyphs, which the glyph program draws, with
-                      that and no clip code, and with the clip loop for each
-                      one-box run.
-                      Since story #1448 that fixture draws through the
+                      alone cuts, at a gradient one where each other type has
+                      another colour, and one just outside a corner of each of
+                      the three solids with rounded corners. It draws that
+                      document five times: with the painter's own cut, with
+                      the general program for every node but the glyphs, which
+                      the glyph program draws, with that and no clip code,
+                      with the clip loop for each one-box run, and with the
+                      painter's own cut at an edge width of zero, where it
+                      also reads one pixel just inside an edge of a solid, of
+                      a stroke and of a clip box. A stroke phase then draws
+                      `unity/render-gate/stroke.dsb`, white strokes on black at
+                      64 angles and in the other cases that `order_fixture.rs`
+                      lists, once with the painter's own cut, and it compares
+                      two more pictures of it: the stroke program, which draws
+                      a ring round each stroke's empty middle, against the
+                      general program, which draws a quad, both with the clip
+                      loop, at most one level of 255 on any pixel. In each it
+                      reads a point in the band of every stroke. It cannot
+                      see a hole that never opens: the picture is the same.
+                      Since story #1448 these fixtures draw through the
                       ordered render-graph pass, not BatchRendererGroup; issue #828's suite is what judges the colour
                       elsewhere.
                       Needs a Unity editor, so it is outside `check` and

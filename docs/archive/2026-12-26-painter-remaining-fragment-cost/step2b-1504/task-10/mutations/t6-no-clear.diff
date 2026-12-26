@@ -1,0 +1,12 @@
+diff --git a/unity/com.driftsys.dashscene/Runtime/DrawRouting.cs b/unity/com.driftsys.dashscene/Runtime/DrawRouting.cs
+index 9b859d49..e14076ab 100644
+--- a/unity/com.driftsys.dashscene/Runtime/DrawRouting.cs
++++ b/unity/com.driftsys.dashscene/Runtime/DrawRouting.cs
+@@ -805,7 +805,6 @@ namespace Driftsys.Dashscene
+             bool general = false,
+             int most = MostOrderedRuns)
+         {
+-            into.Clear();
+             var cut = general || !(inputs.EdgeWidth >= LeastEdgeWidth) ? RunCut.ByKey : RunCut.ByProgram;
+             var runsByKey = 0;
+             var before = NotOrdered;

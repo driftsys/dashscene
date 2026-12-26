@@ -1,0 +1,297 @@
+The mutations of the second review of pull request 1516, and those of the
+`package-gate` checks that the first review's commit changed. Each was reverted after
+its run. <tree> is the root of the repository.
+
+----------------------------------------
+mutation: ffi-row-number-for-the-type
+- _paints[at++] = (float)g.Kind;
++ _paints[at++] = (float)i;
+gate: just unity-ffi, exit 1
+  FAIL  the cut of a packed document gives each gradient the program of its type: instance 0, Diamond, draws with Linear; instance 2, Linear, draws with Radial; instance 3, Diamond, draws with Angular; instance 4, Angular, draws with Diamond; instance 5, Radial, draws with General
+ffi-check: 1 of 125 checks failed
+
+----------------------------------------
+mutation: ffi-row-of-another-node
+- Emit(rect, entry, PaintKindTag.FillGradient, fill.Index,
++ Emit(rect, entry, PaintKindTag.FillGradient, bounds.Gradients > 2 ? (uint)bounds.Gradients - 1u - fill.Index : fill.Index,
+gate: just unity-ffi, exit 1
+  FAIL  the cut of a packed document gives each gradient the program of its type: instance 0 has kind 1 and row 4, not gradient row 0; instance 0, Diamond, draws with Radial; instance 2 has kind 1 and row 3, not gradient row 1; instance 2, Linear, draws with Angular; instance 4 has kind 1 and row 1, not gradient row 3; instance 4, Angular, draws with Linear; instance 5 has kind 1 and row 0, not gradient row 4; instance 5, Radial, draws with Diamond
+ffi-check: 1 of 125 checks failed
+
+----------------------------------------
+mutation: ffi-type-and-count-swapped
+- _paints[at++] = (float)g.Kind;
+-                 _paints[at++] = count;
++ _paints[at++] = count;
++                 _paints[at++] = (float)g.Kind;
+gate: just unity-ffi, exit 1
+  FAIL  the cut of a packed document gives each gradient the program of its type: instance 0, Diamond, draws with Angular; instance 2, Linear, draws with Angular; instance 3, Diamond, draws with Angular; instance 5, Radial, draws with Angular
+ffi-check: 1 of 125 checks failed
+
+----------------------------------------
+mutation: ffi-gradient-base-0
+- GradientBase = solidCount * PaintHeap.SolidWords;
++ GradientBase = 0;
+gate: just unity-ffi, exit 1
+  FAIL  the cut of a packed document gives each gradient the program of its type: instance 0, Diamond, draws with Radial; instance 2, Linear, draws with Radial; instance 3, Diamond, draws with Radial; instance 4, Angular, draws with Radial
+ffi-check: 1 of 125 checks failed
+
+----------------------------------------
+mutation: ffi-gradient-base-plus-1
+- GradientBase = solidCount * PaintHeap.SolidWords;
++ GradientBase = 1 + solidCount * PaintHeap.SolidWords;
+gate: just unity-ffi, exit 1
+  FAIL  the cut of a packed document gives each gradient the program of its type: instance 0, Diamond, draws with Linear; instance 3, Diamond, draws with Linear; instance 4, Angular, draws with Linear; instance 5, Radial, draws with Linear
+ffi-check: 1 of 125 checks failed
+
+----------------------------------------
+mutation: conformance-any-negative-radius-counts-all-as-none
+- return max(-band_lo, 0.0) + max(largest, 0.0) + margin;
++ let least = min(min(radii.x, radii.y), min(radii.z, radii.w));
++     return max(-band_lo, 0.0) + select(max(largest, 0.0), 0.0, least < 0.0) + margin;
+gate: cargo test -p dashscene-gpu --test layer2_conformance, exit 101
+test a_stroke_covers_nothing_inside_its_hole ... FAILED
+test the_shader_matches_the_committed_probe_table ... FAILED
+thread 'a_stroke_covers_nothing_inside_its_hole' panicked at crates/dashscene-gpu/tests/layer2_conformance.rs:3286:9:
+1 of 32825 sample(s) inside a hole have a stroke coverage other than 0. The first is 1 at [41.0, -21.0], a distance of -6.100505, in StrokedBox { half: [50.0, 30.0], radii: [-6.0, 16.0, 4.0, 8.0], width: 8.0, align: 0.0, aa: 1.0 }, whose hole begins 9 inside the box
+thread 'the_shader_matches_the_committed_probe_table' panicked at crates/dashscene-gpu/tests/layer2_conformance.rs:1643:5:
+8 of 2818 value(s) differ from conformance/layer2-probes.json:
+test result: FAILED. 38 passed; 2 failed; 1 ignored; 0 measured; 0 filtered out; finished in 4.98s
+
+----------------------------------------
+mutation: conformance-clamp-drops-the-sign
+- return radii * min(f, 1.0);
++ return max(radii, vec4f(0.0)) * min(f, 1.0);
+gate: cargo test -p dashscene-gpu --test layer2_conformance, exit 101
+test the_shader_matches_the_committed_probe_table ... FAILED
+thread 'the_shader_matches_the_committed_probe_table' panicked at crates/dashscene-gpu/tests/layer2_conformance.rs:1643:5:
+6 of 2818 value(s) differ from conformance/layer2-probes.json:
+test result: FAILED. 39 passed; 1 failed; 1 ignored; 0 measured; 0 filtered out; finished in 5.03s
+
+----------------------------------------
+mutation: fixture-clip-stop-half-transparent
+clip.json: the first stop of `radial` has an alpha of 0.5; clip.dsb regenerated
+gate: cargo test -p package-gate --test order_fixture, exit 101
+test the_clip_fixture_keeps_its_boxes_and_colours ... FAILED
+thread 'the_clip_fixture_keeps_its_boxes_and_colours' panicked at unity/package-gate/tests/order_fixture.rs:383:9:
+assertion `left == right` failed: a gradient stop is not opaque
+test result: FAILED. 8 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+----------------------------------------
+mutation: fixture-clip-gradient-of-one-colour
+clip.json: the two stops of `radial` have one colour; clip.dsb regenerated
+gate: cargo test -p package-gate --test order_fixture, exit 101
+test each_gradient_point_of_the_render_gate_tells_the_four_types_apart ... FAILED
+thread 'each_gradient_point_of_the_render_gate_tells_the_four_types_apart' panicked at unity/package-gate/tests/order_fixture.rs:896:17:
+unity/render-gate/DashsceneRenderGate.cs: at the radial point [100.0, 550.0] the linear parameterization gives a colour that differs by 0, within the tolerance of 0.015686275
+test result: FAILED. 8 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+----------------------------------------
+mutation: fixture-gradients-in-enum-order
+gradients.json: the types are linear, radial, angular, diamond, diamond; gradients.dsb regenerated
+gate: cargo test -p package-gate --test order_fixture, exit 101
+test the_gradient_fixture_has_its_types_out_of_order ... FAILED
+thread 'the_gradient_fixture_has_its_types_out_of_order' panicked at unity/package-gate/tests/order_fixture.rs:91:5:
+assertion `left == right` failed
+test result: FAILED. 8 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+----------------------------------------
+mutation: fixture-kept-point-with-another-position
+- GradientKind.Radial, 100, 550, 0.559017f
++ GradientKind.Radial, 100, 550, 0.75f
+gate: cargo test -p package-gate --test order_fixture, exit 101
+test each_gradient_point_of_the_render_gate_tells_the_four_types_apart ... FAILED
+thread 'each_gradient_point_of_the_render_gate_tells_the_four_types_apart' panicked at unity/package-gate/tests/order_fixture.rs:866:13:
+unity/render-gate/DashsceneRenderGate.cs: the radial point [100.0, 550.0] is at 0.55901700258255 on the ramp, not at 0.75
+test result: FAILED. 8 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+----------------------------------------
+mutation: fixture-cut-point-off-the-table
+- GradientKind.Diamond, 820, 550, 0.75f
++ GradientKind.Diamond, 810, 550, 0.75f
+gate: cargo test -p package-gate --test order_fixture, exit 101
+test each_gradient_point_of_the_render_gate_tells_the_four_types_apart ... FAILED
+thread 'each_gradient_point_of_the_render_gate_tells_the_four_types_apart' panicked at unity/package-gate/tests/order_fixture.rs:859:21:
+unity/render-gate/DashsceneRenderGate.cs: the diamond point [810.0, 550.0] is at no point of the probe table in the gradient of unity/render-gate/clip.json
+test result: FAILED. 8 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+----------------------------------------
+mutation: needle-alpha-skip-back
+- drawn++;
++ drawn++;
++             if (alpha != 1.0f) { continue; }
+gate: cargo test -p package-gate --test kind_set_keywords, exit 101
+test the_render_gate_judges_the_kinds_the_runs_and_the_class_materials ... FAILED
+thread 'the_render_gate_judges_the_kinds_the_runs_and_the_class_materials' panicked at unity/package-gate/tests/kind_set_keywords.rs:780:13:
+unity/render-gate/DashsceneRenderGate.cs: `void JudgeStroke(` does not contain `if (width == 0.0f) { noWidth++; JudgeNoInk(take, packer, frame, control, i, origin, size); continue; } drawn++; var own = new Color(alpha, alpha, alpha);`.
+test result: FAILED. 12 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+----------------------------------------
+mutation: needle-inked-not-compared
+- if (inked != drawn)
++ if (inked > drawn)
+gate: cargo test -p package-gate --test kind_set_keywords, exit 101
+test the_render_gate_judges_the_kinds_the_runs_and_the_class_materials ... FAILED
+thread 'the_render_gate_judges_the_kinds_the_runs_and_the_class_materials' panicked at unity/package-gate/tests/kind_set_keywords.rs:780:13:
+unity/render-gate/DashsceneRenderGate.cs: `void JudgeStroke(` does not contain `if (inked != drawn)`.
+test result: FAILED. 12 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+----------------------------------------
+mutation: needle-two-pieces-are-enough
+- if (pieces != StrokePieces || piecesHalf != StrokePieces
++ if (pieces < 2 || piecesHalf < 2
+gate: cargo test -p package-gate --test kind_set_keywords, exit 101
+test the_render_gate_judges_the_kinds_the_runs_and_the_class_materials ... FAILED
+thread 'the_render_gate_judges_the_kinds_the_runs_and_the_class_materials' panicked at unity/package-gate/tests/kind_set_keywords.rs:780:13:
+unity/render-gate/DashsceneRenderGate.cs: `void JudgeStroke(` does not contain `if (pieces != StrokePieces || piecesHalf != StrokePieces || rotated < 64 || rotatedHalf < 64 || aboveSize == 0 || noWidth == 0 || noSize == 0)`.
+test result: FAILED. 12 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+
+----------------------------------------
+mutation: needle-piece-not-asked
+- sides.Where(side => PieceContains(packer, word, origin + side))
++ sides
+gate: cargo test -p package-gate --test kind_set_keywords, exit 101
+test the_render_gate_judges_the_kinds_the_runs_and_the_class_materials ... FAILED
+thread 'the_render_gate_judges_the_kinds_the_runs_and_the_class_materials' panicked at unity/package-gate/tests/kind_set_keywords.rs:780:13:
+unity/render-gate/DashsceneRenderGate.cs: `void JudgeStroke(` does not contain `var band = sides.Where(side => PieceContains(packer, word, origin + side)) .Select(side => Placed(packer, i, origin + side)) .Where(point => ClipContains(packer, i, point))`.
+test result: FAILED. 12 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+----------------------------------------
+mutation: needle-half-pieces-counted-with-the-opaque
+- pieces += alpha == 1.0f ? 1 : 0;
+-                 piecesHalf
++ pieces++;
++                 piecesHalf
+gate: cargo test -p package-gate --test kind_set_keywords, exit 101
+test the_render_gate_judges_the_kinds_the_runs_and_the_class_materials ... FAILED
+thread 'the_render_gate_judges_the_kinds_the_runs_and_the_class_materials' panicked at unity/package-gate/tests/kind_set_keywords.rs:780:13:
+unity/render-gate/DashsceneRenderGate.cs: `void JudgeStroke(` does not contain `if (word != 0) { pieces += alpha == 1.0f ? 1 : 0; piecesHalf += alpha == 0.5f ? 1 : 0; }`.
+test result: FAILED. 12 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+----------------------------------------
+mutation: needle-white-for-every-opacity
+- var own = new Color(alpha, alpha, alpha);
++ var own = Color.white;
+gate: cargo test -p package-gate --test kind_set_keywords, exit 101
+test the_render_gate_judges_the_kinds_the_runs_and_the_class_materials ... FAILED
+thread 'the_render_gate_judges_the_kinds_the_runs_and_the_class_materials' panicked at unity/package-gate/tests/kind_set_keywords.rs:780:13:
+unity/render-gate/DashsceneRenderGate.cs: `void JudgeStroke(` does not contain `if (width == 0.0f) { noWidth++; JudgeNoInk(take, packer, frame, control, i, origin, size); continue; } drawn++; var own = new Color(alpha, alpha, alpha);`.
+test result: FAILED. 12 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+----------------------------------------
+mutation: needle-cut-points-not-read
+- new[] { (KeptGradientPoints, true), (CutGradientPoints, false) }
++ new[] { (KeptGradientPoints, true) }
+gate: cargo test -p package-gate --test kind_set_keywords, exit 101
+test the_render_gate_reads_each_kind_inside_and_outside_its_clip_box ... FAILED
+thread 'the_render_gate_reads_each_kind_inside_and_outside_its_clip_box' panicked at unity/package-gate/tests/kind_set_keywords.rs:941:9:
+unity/render-gate/DashsceneRenderGate.cs: `JudgeClip` does not contain `foreach (var (known, kept) in new[] { (KeptGradientPoints, true), (CutGradientPoints, false) }) { foreach (var point in known)`, so a gradient program that evaluates another type is seen by nothing.
+test result: FAILED. 12 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+----------------------------------------
+mutation: needle-two-gradients-exchanged
+- [GradientKind.Radial] = radial,
+-             [GradientKind.Angular] = angular,
++ [GradientKind.Radial] = angular,
++             [GradientKind.Angular] = radial,
+gate: cargo test -p package-gate --test kind_set_keywords, exit 101
+test the_render_gate_reads_each_kind_inside_and_outside_its_clip_box ... FAILED
+thread 'the_render_gate_reads_each_kind_inside_and_outside_its_clip_box' panicked at unity/package-gate/tests/kind_set_keywords.rs:941:9:
+unity/render-gate/DashsceneRenderGate.cs: `JudgeClip` does not contain `[GradientKind.Linear] = gradient, [GradientKind.Radial] = radial, [GradientKind.Angular] = angular, [GradientKind.Diamond] = diamond, };`, so a gradient program that evaluates another type is seen by nothing.
+test result: FAILED. 12 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+
+----------------------------------------
+mutation: needle-colour-of-the-ramps-start
+- var own = RampColour(packer.Paints, at, point.Position);
++ var own = RampColour(packer.Paints, at, 0.0f);
+gate: cargo test -p package-gate --test kind_set_keywords, exit 101
+test the_render_gate_reads_each_kind_inside_and_outside_its_clip_box ... FAILED
+thread 'the_render_gate_reads_each_kind_inside_and_outside_its_clip_box' panicked at unity/package-gate/tests/kind_set_keywords.rs:941:9:
+unity/render-gate/DashsceneRenderGate.cs: `JudgeClip` does not contain `var own = RampColour(packer.Paints, at, point.Position);`, so a gradient program that evaluates another type is seen by nothing.
+test result: FAILED. 12 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+----------------------------------------
+mutation: needle-band-colour-not-compared
+- if (Distance(seen, own) > ColourEpsilon || Distance(undrawn, own) <= ColourEpsilon)
++ if (Distance(undrawn, own) <= ColourEpsilon)
+gate: cargo test -p package-gate --test kind_set_keywords, exit 101
+test the_render_gate_judges_the_kinds_the_runs_and_the_class_materials ... FAILED
+thread 'the_render_gate_judges_the_kinds_the_runs_and_the_class_materials' panicked at unity/package-gate/tests/kind_set_keywords.rs:780:13:
+unity/render-gate/DashsceneRenderGate.cs: `void JudgeStroke(` does not contain `if (Distance(seen, own) > ColourEpsilon || Distance(undrawn, own) <= ColourEpsilon)`.
+test result: FAILED. 12 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
+
+----------------------------------------
+mutation: needle-width-0-not-judged
+- JudgeNoInk(take, packer, frame, control, i, origin, size);
++
+gate: cargo test -p package-gate --test kind_set_keywords, exit 101
+test the_render_gate_judges_the_kinds_the_runs_and_the_class_materials ... FAILED
+thread 'the_render_gate_judges_the_kinds_the_runs_and_the_class_materials' panicked at unity/package-gate/tests/kind_set_keywords.rs:780:13:
+unity/render-gate/DashsceneRenderGate.cs: `void JudgeStroke(` does not contain `if (width == 0.0f) { noWidth++; JudgeNoInk(take, packer, frame, control, i, origin, size); continue; } drawn++; var own = new Color(alpha, alpha, alpha);`.
+test result: FAILED. 12 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+
+----------------------------------------
+mutation: needle-gradient-points-not-judged
+- kept, own);
+-                 JudgeClipPoint(take, packer, clip, control, probe, ClipBackdrop);
++ kept, own);
+gate: cargo test -p package-gate --test kind_set_keywords, exit 101
+test the_render_gate_reads_each_kind_inside_and_outside_its_clip_box ... FAILED
+thread 'the_render_gate_reads_each_kind_inside_and_outside_its_clip_box' panicked at unity/package-gate/tests/kind_set_keywords.rs:941:9:
+unity/render-gate/DashsceneRenderGate.cs: `JudgeClip` does not contain `JudgeClipPoint(take, packer, clip, control, probe, ClipBackdrop); } }`, so a gradient program that evaluates another type is seen by nothing.
+test result: FAILED. 12 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s
+
+----------------------------------------
+mutation: render-alpha-skip-back
+- drawn++;
++ drawn++;
++             if (alpha != 1.0f) { continue; }
+gate: just unity-render, exit 1
+unity-render: stroke: ink in the band of 72 of 139 stroke instances; cut to an occlusion piece: 3 opaque, 3 at half opacity; rotated: 64 opaque, 64 at half opacity; 1 with radii above half the box, 1 of width 0, 1 on a box of no size
+unity-render: FAILURE: stroke: 67 of 139 stroke instances have no ink that was read.
+unity-render: stroke-loop: ink in the band of 72 of 139 stroke instances; cut to an occlusion piece: 3 opaque, 3 at half opacity; rotated: 64 opaque, 64 at half opacity; 1 with radii above half the box, 1 of width 0, 1 on a box of no size
+unity-render: FAILURE: stroke-loop: 67 of 139 stroke instances have no ink that was read.
+unity-render: stroke-full: ink in the band of 72 of 139 stroke instances; cut to an occlusion piece: 3 opaque, 3 at half opacity; rotated: 64 opaque, 64 at half opacity; 1 with radii above half the box, 1 of width 0, 1 on a box of no size
+unity-render: FAILURE: stroke-full: 67 of 139 stroke instances have no ink that was read.
+
+----------------------------------------
+mutation: render-third-piece-dropped-by-the-packer
+- count = _pieceStarts[rect + 1] - first;
++ count = _pieceStarts[rect + 1] - first == 3 ? 2 : _pieceStarts[rect + 1] - first;
+gate: just unity-render, exit 1
+unity-render: stroke: ink in the band of 137 of 137 stroke instances; cut to an occlusion piece: 2 opaque, 2 at half opacity; rotated: 64 opaque, 64 at half opacity; 1 with radii above half the box, 1 of width 0, 1 on a box of no size
+unity-render: FAILURE: stroke: the packing of stroke.dsb has lost a case of the document: see the counts in the line above.
+unity-render: stroke-loop: ink in the band of 137 of 137 stroke instances; cut to an occlusion piece: 2 opaque, 2 at half opacity; rotated: 64 opaque, 64 at half opacity; 1 with radii above half the box, 1 of width 0, 1 on a box of no size
+unity-render: FAILURE: stroke-loop: the packing of stroke.dsb has lost a case of the document: see the counts in the line above.
+unity-render: stroke-full: ink in the band of 137 of 137 stroke instances; cut to an occlusion piece: 2 opaque, 2 at half opacity; rotated: 64 opaque, 64 at half opacity; 1 with radii above half the box, 1 of width 0, 1 on a box of no size
+unity-render: FAILURE: stroke-full: the packing of stroke.dsb has lost a case of the document: see the counts in the line above.
+
+----------------------------------------
+mutation: render-right-piece-not-drawn
+- (grow & DS_GROW_BOTTOM) != 0u ? edges.w + margin : edges.w);
+-     }
++ (grow & DS_GROW_BOTTOM) != 0u ? edges.w + margin : edges.w);
++         if (grow == (DS_GROW_RIGHT | DS_GROW_TOP)) { hi = lo; }
++     }
+gate: just unity-render, exit 1
+unity-render: FAILURE: stroke: stroke instance 141 reads (0.000, 0.000, 0.000) in its band at (174.0, 625.0), not (1.000, 1.000, 1.000), or the undrawn frame has that colour there: (0.149, 0.149, 0.180).
+unity-render: FAILURE: stroke: stroke instance 144 reads (0.000, 0.000, 0.000) in its band at (394.0, 625.0), not (0.500, 0.500, 0.500), or the undrawn frame has that colour there: (0.149, 0.149, 0.180).
+unity-render: stroke: ink in the band of 137 of 139 stroke instances; cut to an occlusion piece: 3 opaque, 3 at half opacity; rotated: 64 opaque, 64 at half opacity; 1 with radii above half the box, 1 of width 0, 1 on a box of no size
+unity-render: FAILURE: stroke: 2 of 139 stroke instances have no ink that was read.
+unity-render: FAILURE: stroke-loop: stroke instance 141 reads (0.000, 0.000, 0.000) in its band at (174.0, 625.0), not (1.000, 1.000, 1.000), or the undrawn frame has that colour there: (0.149, 0.149, 0.180).
+unity-render: FAILURE: stroke-loop: stroke instance 144 reads (0.000, 0.000, 0.000) in its band at (394.0, 625.0), not (0.500, 0.500, 0.500), or the undrawn frame has that colour there: (0.149, 0.149, 0.180).
+unity-render: stroke-loop: ink in the band of 137 of 139 stroke instances; cut to an occlusion piece: 3 opaque, 3 at half opacity; rotated: 64 opaque, 64 at half opacity; 1 with radii above half the box, 1 of width 0, 1 on a box of no size
+unity-render: FAILURE: stroke-loop: 2 of 139 stroke instances have no ink that was read.
+unity-render: FAILURE: stroke-full: stroke instance 141 reads (0.000, 0.000, 0.000) in its band at (174.0, 625.0), not (1.000, 1.000, 1.000), or the undrawn frame has that colour there: (0.149, 0.149, 0.180).
+unity-render: FAILURE: stroke-full: stroke instance 144 reads (0.000, 0.000, 0.000) in its band at (394.0, 625.0), not (0.500, 0.500, 0.500), or the undrawn frame has that colour there: (0.149, 0.149, 0.180).
+[2 more lines of the same form]
+
+----------------------------------------
+mutation: needle-piece-contains-always-true
+- the whole body of `PieceContains`
++ return true;
+gate: cargo test -p package-gate --test kind_set_keywords, exit 101
+test the_render_gate_judges_the_kinds_the_runs_and_the_class_materials ... FAILED
+thread 'the_render_gate_judges_the_kinds_the_runs_and_the_class_materials' panicked at unity/package-gate/tests/kind_set_keywords.rs:789:13:
+unity/render-gate/DashsceneRenderGate.cs: `bool PieceContains(` does not contain `{ if (word == 0) { return true; } var at = ((word / PaintHeap.ExtentIndexScale) - 1) * 4; return point.x > packer.Extents[at] && point.x < packer.Extents[at + 2] && point.y > packer.Extents[at + 1] && point.y < packer.Extents[at + 3]; }`.
+test result: FAILED. 12 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s

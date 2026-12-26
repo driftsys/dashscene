@@ -1,0 +1,565 @@
+== t2-cut-ignores-width | ffi | rc=1 | 12s | 4 line(s)
+   FAIL  at an edge width below the least one, the frame is cut by material key alone: at an edge width of 0 a run does not name General: (-1, Solid, OneBox, 0, 1), (-1, Linear, OneBox, 1, 1), (-1, Stroke, OneBox, 2, 1), (0, General, OneBox, 3, 1), (-1, Solid, OneBox, 4, 1)
+   FAIL  a frame after one with an edge width of zero has its kind programs again: at a width of 0 a run names the program of one kind
+   FAIL  at an edge width of zero a lit painter's cut glyph takes the document's clip state: a lit painter's glyph runs at a width of 0: (0, OneBox, 1, 2), not None
+   ffi-check: 3 of 124 checks failed
+== t2-cut-tests-le-zero | ffi | rc=1 | 8s | 2 line(s)
+   FAIL  at an edge width below the least one, the frame is cut by material key alone: at an edge width of NaN a run does not name General: (-1, Solid, OneBox, 0, 1), (-1, Linear, OneBox, 1, 1), (-1, Stroke, OneBox, 2, 1), (0, General, OneBox, 3, 1), (-1, Solid, OneBox, 4, 1)
+   ffi-check: 1 of 124 checks failed
+== t2-cut-tests-not-above-zero | ffi | rc=1 | 8s | 2 line(s)
+   FAIL  at an edge width below the least one, the frame is cut by material key alone: at an edge width of 5E-06 a run does not name General: (-1, Solid, OneBox, 0, 1), (-1, Linear, OneBox, 1, 1), (-1, Stroke, OneBox, 2, 1), (0, General, OneBox, 3, 1), (-1, Solid, OneBox, 4, 1)
+   ffi-check: 1 of 124 checks failed
+== t2-test-in-every-program | cargo | rc=101 | 1s | 5 line(s)
+   test an_edge_width_of_zero_or_less_is_a_hard_edge_on_the_ordered_path ... FAILED
+   thread 'an_edge_width_of_zero_or_less_is_a_hard_edge_on_the_ordered_path' (249717652) panicked at unity/package-gate/tests/fragment_reads.rs:1053:5:
+   test result: FAILED. 28 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+   error: test failed, to rerun pass `-p package-gate --test fragment_reads`
+   error: 1 target failed:
+== t2-general-loses-test | cargo | rc=101 | 1s | 5 line(s)
+   test an_edge_width_of_zero_or_less_is_a_hard_edge_on_the_ordered_path ... FAILED
+   thread 'an_edge_width_of_zero_or_less_is_a_hard_edge_on_the_ordered_path' (249718319) panicked at unity/package-gate/tests/fragment_reads.rs:1053:5:
+   test result: FAILED. 28 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+   error: test failed, to rerun pass `-p package-gate --test fragment_reads`
+   error: 1 target failed:
+== t2-check-reads-vertex | cargo | rc=101 | 1s | 5 line(s)
+   test the_editor_gate_reads_the_compiled_gles_text ... FAILED
+   thread 'the_editor_gate_reads_the_compiled_gles_text' (249719276) panicked at unity/package-gate/tests/procedural_variant.rs:705:9:
+   test result: FAILED. 7 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
+   error: test failed, to rerun pass `-p package-gate --test procedural_variant`
+   error: 1 target failed:
+== t2-no-such-pixel | cargo | rc=101 | 1s | 5 line(s)
+   test the_render_gate_reads_a_pixel_just_inside_three_hard_edges ... FAILED
+   thread 'the_render_gate_reads_a_pixel_just_inside_three_hard_edges' (249719597) panicked at unity/package-gate/tests/kind_set_keywords.rs:868:5:
+   test result: FAILED. 12 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+   error: test failed, to rerun pass `-p package-gate --test kind_set_keywords`
+   error: 1 target failed:
+== t3-text-kind-with-one-box-alone | cargo | rc=101 | 1s | 7 line(s)
+   test a_kind_keyword_makes_the_kind_a_constant_on_the_ordered_path_alone ... FAILED
+   test one_function_reads_a_clip_box_for_the_loop_and_for_the_one_box_program ... FAILED
+   thread 'a_kind_keyword_makes_the_kind_a_constant_on_the_ordered_path_alone' (249720005) panicked at unity/package-gate/tests/fragment_reads.rs:889:5:
+   thread 'one_function_reads_a_clip_box_for_the_loop_and_for_the_one_box_program' (249720017) panicked at unity/package-gate/tests/fragment_reads.rs:987:5:
+   test result: FAILED. 27 passed; 2 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+   error: test failed, to rerun pass `-p package-gate --test fragment_reads`
+   error: 1 target failed:
+== t3-no-glyph-textures-row | cargo | rc=101 | 1s | 5 line(s)
+   test the_editor_gate_reads_the_compiled_gles_text ... FAILED
+   thread 'the_editor_gate_reads_the_compiled_gles_text' (249720841) panicked at unity/package-gate/tests/procedural_variant.rs:509:9:
+   test result: FAILED. 7 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+   error: test failed, to rerun pass `-p package-gate --test procedural_variant`
+   error: 1 target failed:
+== t3-no-glyph-foreign-row | cargo | rc=101 | 1s | 5 line(s)
+   test the_editor_gate_reads_the_compiled_gles_text ... FAILED
+   thread 'the_editor_gate_reads_the_compiled_gles_text' (249721297) panicked at unity/package-gate/tests/procedural_variant.rs:509:9:
+   test result: FAILED. 7 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+   error: test failed, to rerun pass `-p package-gate --test procedural_variant`
+   error: 1 target failed:
+== t4-three-radii | ffi | rc=1 | 9s | 2 line(s)
+   FAIL  a solid whose four corner radii are zero draws with the square program: a radius of 4 in place 3 gives Square, not Solid
+   ffi-check: 1 of 124 checks failed
+== t4-no-radius-above-zero | ffi | rc=1 | 8s | 3 line(s)
+   FAIL  a solid whose four corner radii are zero draws with the square program: a radius of -1 in place 0 gives Square, not Solid
+   FAIL  the walk equals three separate cuts and the rule: frame 21 of UnlitOverlay, bound 8, cut a, [CutCase { Kind = FillSolid, Radius = -1, Type = 4, Boxes = 2, Inside = True, Atlas = 1 }; CutCase { Kind = FillSolid, Radius = -1, Type = 4, Boxes = 2, Inside = True, Atlas = 1 }; CutCase { Kind = FillSolid, Radius = -1, Type = 4, Boxes = 2, Inside = True, Atlas = 1 }; CutCase { Kind = FillSolid, Radius = -1, Type = 4, 
+   ffi-check: 2 of 124 checks failed
+== t4-nan-is-square | ffi | rc=1 | 11s | 2 line(s)
+   FAIL  a solid whose four corner radii are zero draws with the square program: a radius of NaN in place 0 gives Square, not Solid
+   ffi-check: 1 of 124 checks failed
+== t4-radii-of-a-glyph | ffi | rc=1 | 14s | 4 line(s)
+   FAIL  a solid whose four corner radii are zero draws with the square program: a glyph with no atlas and four zero words gives Square, not Solid
+   FAIL  the square program is chosen from the instance's own radii, and a run ends where it changes: rounded, two square, rounded and a glyph: got (Solid, 0, 1), (Square, 1, 2), (Solid, 3, 1), (Square, 4, 1)
+   FAIL  the walk equals three separate cuts and the rule: frame 79 of UnlitOverlay, bound 8, cut a, [CutCase { Kind = Text, Radius = NaN, Type = 3, Boxes = 2, Inside = True, Atlas = 2 }; CutCase { Kind = Text, Radius = 0, Type = 2, Boxes = 0, Inside = False, Atlas = 2 }]: got 2 run(s) (-1, Solid, None, 0, 1), (-1, Square, None, 1, 1), expected 1: (-1, Solid, None, 0, 2)
+   ffi-check: 3 of 124 checks failed
+== t4-radii-of-instance-0 | ffi | rc=1 | 11s | 6 line(s)
+   FAIL  the square program is chosen from the instance's own radii, and a run ends where it changes: rounded, two square, rounded and a glyph: got (Solid, 0, 5)
+   FAIL  past the bound, square solids join the rounded ones before the kinds are given up: 65 alternating square and rounded solids: got 1 run(s) (-1, Square, None, 0, 65), expected 1: (-1, Solid, None, 0, 65)
+   FAIL  a frame that loses the full cut can lose the one with merged solids later: 64 runs of merged solids and strokes: got 64 run(s) (-1, Square, None, 0, 70), (-1, Stroke, None, 70, 1), (-1, Square, None, 71, 1), (-1, Stroke, None, 72, 1), (-1, Square, None, 73, 1), (-1, Stroke, None, 74, 1), (-1, Square, None, 75, 1), (-1, Stroke, None, 76, 1), (-1, Square, None, 77, 1), (-1, Stroke, None, 78, 1), (-1, Square, None
+   FAIL  the walk equals three separate cuts and the rule: frame 18 of UnlitOverlay, bound 4, cut a, [CutCase { Kind = FillGradient, Radius = 0, Type = 0, Boxes = 2, Inside = True, Atlas = 1 }; CutCase { Kind = FillGradient, Radius = 0, Type = 0, Boxes = 2, Inside = True, Atlas = 1 }; CutCase { Kind = FillGradient, Radius = 0, Type = 0, Boxes = 2, Inside = True, Atlas = 1 }; CutCase { Kind = FillSolid, Radius = NaN, Typ
+   FAIL  a second cut of a frame allocates nothing, whichever cut it takes: the frame for the cut with merged solids gives (-1, Square, None, 0, 80)
+   ffi-check: 5 of 124 checks failed
+== t4-kept-with-the-packed-row | ffi | rc=1 | 9s | 2 line(s)
+   FAIL  a radius that leaves zero and comes back changes the program in the same cut: a radius of 0, 4 and 0 gives Square, Square, Square
+   ffi-check: 1 of 124 checks failed
+== t4-exchange-the-two-distance-calls | cargo | rc=101 | 1s | 5 line(s)
+   test the_ordered_fragment_stage_only_evaluates ... FAILED
+   thread 'the_ordered_fragment_stage_only_evaluates' (249756729) panicked at unity/package-gate/tests/fragment_reads.rs:754:5:
+   test result: FAILED. 28 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+   error: test failed, to rerun pass `-p package-gate --test fragment_reads`
+   error: 1 target failed:
+== t4-pragma-without-square | cargo | rc=101 | 1s | 9 line(s)
+   test the_overlay_shader_alone_declares_one_program_per_kind ... FAILED
+   thread 'the_overlay_shader_alone_declares_one_program_per_kind' (249757816) panicked at unity/package-gate/tests/kind_set_keywords.rs:372:17:
+   test result: FAILED. 12 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+   error: test failed, to rerun pass `-p package-gate --test kind_set_keywords`
+   test the_blended_shaders_declare_the_procedural_variant_and_the_lit_shaders_do_not ... FAILED
+   thread 'the_blended_shaders_declare_the_procedural_variant_and_the_lit_shaders_do_not' (249757946) panicked at unity/package-gate/tests/procedural_variant.rs:108:17:
+   test result: FAILED. 7 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.13s
+   error: 2 targets failed:
+== t4-solid-with-square-material | cargo | rc=101 | 1s | 5 line(s)
+   test the_ordered_pass_issues_one_draw_per_material_run_in_run_order ... FAILED
+   thread 'the_ordered_pass_issues_one_draw_per_material_run_in_run_order' (249758829) panicked at unity/package-gate/tests/single_instance_commands.rs:420:9:
+   test result: FAILED. 6 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.15s
+   error: test failed, to rerun pass `-p package-gate --test single_instance_commands`
+   error: 1 target failed:
+== t4-kind-without-square | cargo | rc=101 | 1s | 5 line(s)
+   test a_kind_keyword_makes_the_kind_a_constant_on_the_ordered_path_alone ... FAILED
+   thread 'a_kind_keyword_makes_the_kind_a_constant_on_the_ordered_path_alone' (249759025) panicked at unity/package-gate/tests/fragment_reads.rs:889:5:
+   test result: FAILED. 28 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+   error: test failed, to rerun pass `-p package-gate --test fragment_reads`
+   error: 1 target failed:
+== t4-paints-foreign-to-square | cargo | rc=101 | 1s | 5 line(s)
+   test the_editor_gate_reads_the_compiled_gles_text ... FAILED
+   thread 'the_editor_gate_reads_the_compiled_gles_text' (249760249) panicked at unity/package-gate/tests/procedural_variant.rs:509:9:
+   test result: FAILED. 7 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+   error: test failed, to rerun pass `-p package-gate --test procedural_variant`
+   error: 1 target failed:
+== t4-fixture-radius-0 | cargo | rc=101 | 1s | 7 line(s)
+   test the_clip_fixture_is_what_its_source_compiles_to ... FAILED
+   test the_clip_fixture_keeps_its_boxes_and_colours ... FAILED
+   thread 'the_clip_fixture_is_what_its_source_compiles_to' (249760943) panicked at unity/package-gate/tests/order_fixture.rs:82:5:
+   thread 'the_clip_fixture_keeps_its_boxes_and_colours' (249760944) panicked at unity/package-gate/tests/order_fixture.rs:292:5:
+   test result: FAILED. 5 passed; 2 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+   error: test failed, to rerun pass `-p package-gate --test order_fixture`
+   error: 1 target failed:
+== t5-radial-takes-diamond | ffi | rc=1 | 10s | 5 line(s)
+   FAIL  each gradient type draws with its own program, and an unknown one with the general program: Radial gives Diamond
+   FAIL  the gradient type is read from the instance's own row, past the solid colours: gradients of rows 1, 1, 2, 0, 0 and 2: got Diamond, Angular, Diamond, Angular
+   FAIL  a gradient type that changes between two cuts changes the program: radial, diamond and radial give Diamond, Diamond, Diamond
+   FAIL  the walk equals three separate cuts and the rule: frame 26 of UnlitOverlay, bound 7, cut a, [CutCase { Kind = FillGradient, Radius = 0, Type = 1, Boxes = 2, Inside = False, Atlas = 1 }; CutCase { Kind = FillGradient, Radius = 0, Type = 1, Boxes = 2, Inside = False, Atlas = 1 }; CutCase { Kind = FillGradient, Radius = 0, Type = 1, Boxes = 2, Inside = False, Atlas = 1 }; CutCase { Kind = FillGradient, Radius = 0,
+   ffi-check: 4 of 124 checks failed
+== t5-row-zero | ffi | rc=1 | 9s | 5 line(s)
+   FAIL  the gradient type is read from the instance's own row, past the solid colours: gradients of rows 1, 1, 2, 0, 0 and 2: got Diamond
+   FAIL  past the bound, alternating gradient types take the general program and the document's clip state: 65 alternating linear and radial gradients: got 1 run(s) (-1, Linear, None, 0, 65), expected 1: (-1, General, None, 0, 65)
+   FAIL  the walk equals three separate cuts and the rule: frame 1 of UnlitOverlay, bound 2, cut a, [CutCase { Kind = FillGradient, Radius = -1, Type = 4, Boxes = 1, Inside = True, Atlas = 2 }; CutCase { Kind = FillGradient, Radius = -1, Type = 4, Boxes = 1, Inside = True, Atlas = 2 }; CutCase { Kind = FillGradient, Radius = -1, Type = 4, Boxes = 1, Inside = True, Atlas = 2 }; CutCase { Kind = FillGradient, Radius = -1,
+   FAIL  a second cut of a frame allocates nothing, whichever cut it takes: the frame for the cut by material key gives (-1, Linear, None, 0, 80)
+   ffi-check: 4 of 124 checks failed
+== t5-ignore-the-base | ffi | rc=1 | 8s | 3 line(s)
+   FAIL  the gradient type is read from the instance's own row, past the solid colours: gradients of rows 1, 1, 2, 0, 0 and 2: got General
+   FAIL  a gradient type that changes between two cuts changes the program: radial, diamond and radial give General, General, General
+   ffi-check: 2 of 124 checks failed
+== t5-unknown-is-linear | ffi | rc=1 | 8s | 3 line(s)
+   FAIL  each gradient type draws with its own program, and an unknown one with the general program: a type of 4 gives Linear, not General; a type of -1 gives Linear, not General; a type of 0.5 gives Linear, not General; a type of NaN gives Linear, not General
+   FAIL  the walk equals three separate cuts and the rule: frame 1 of UnlitOverlay, bound 2, cut a, [CutCase { Kind = FillGradient, Radius = -1, Type = 4, Boxes = 1, Inside = True, Atlas = 2 }; CutCase { Kind = FillGradient, Radius = -1, Type = 4, Boxes = 1, Inside = True, Atlas = 2 }; CutCase { Kind = FillGradient, Radius = -1, Type = 4, Boxes = 1, Inside = True, Atlas = 2 }; CutCase { Kind = FillGradient, Radius = -1,
+   ffi-check: 2 of 124 checks failed
+== t5-radial-arm-calls-diamond | cargo | rc=101 | 1s | 5 line(s)
+   test the_ordered_fragment_stage_only_evaluates ... FAILED
+   thread 'the_ordered_fragment_stage_only_evaluates' (249774197) panicked at unity/package-gate/tests/fragment_reads.rs:737:9:
+   test result: FAILED. 28 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+   error: test failed, to rerun pass `-p package-gate --test fragment_reads`
+   error: 1 target failed:
+== t5-angular-arm-calls-linear | cargo | rc=101 | 1s | 5 line(s)
+   test the_ordered_fragment_stage_only_evaluates ... FAILED
+   thread 'the_ordered_fragment_stage_only_evaluates' (249774596) panicked at unity/package-gate/tests/fragment_reads.rs:737:9:
+   test result: FAILED. 28 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+   error: test failed, to rerun pass `-p package-gate --test fragment_reads`
+   error: 1 target failed:
+== t5-one-gradient-without-diamond | cargo | rc=101 | 1s | 5 line(s)
+   test a_kind_keyword_makes_the_kind_a_constant_on_the_ordered_path_alone ... FAILED
+   thread 'a_kind_keyword_makes_the_kind_a_constant_on_the_ordered_path_alone' (249774938) panicked at unity/package-gate/tests/fragment_reads.rs:916:5:
+   test result: FAILED. 28 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+   error: test failed, to rerun pass `-p package-gate --test fragment_reads`
+   error: 1 target failed:
+== t5-pragma-without-diamond | cargo | rc=101 | 1s | 9 line(s)
+   test the_overlay_shader_alone_declares_one_program_per_kind ... FAILED
+   thread 'the_overlay_shader_alone_declares_one_program_per_kind' (249775822) panicked at unity/package-gate/tests/kind_set_keywords.rs:372:17:
+   test result: FAILED. 12 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+   error: test failed, to rerun pass `-p package-gate --test kind_set_keywords`
+   test the_blended_shaders_declare_the_procedural_variant_and_the_lit_shaders_do_not ... FAILED
+   thread 'the_blended_shaders_declare_the_procedural_variant_and_the_lit_shaders_do_not' (249776077) panicked at unity/package-gate/tests/procedural_variant.rs:108:17:
+   test result: FAILED. 7 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.19s
+   error: 2 targets failed:
+== t5-wrong-ramp-position | cargo | rc=101 | 1s | 5 line(s)
+   test each_gradient_point_of_the_overlay_frame_tells_the_four_types_apart ... FAILED
+   thread 'each_gradient_point_of_the_overlay_frame_tells_the_four_types_apart' (249776440) panicked at unity/package-gate/tests/order_fixture.rs:810:9:
+   test result: FAILED. 6 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+   error: test failed, to rerun pass `-p package-gate --test order_fixture`
+   error: 1 target failed:
+== t5-probe-moved | cargo | rc=101 | 1s | 5 line(s)
+   test each_gradient_point_of_the_overlay_frame_tells_the_four_types_apart ... FAILED
+   thread 'each_gradient_point_of_the_overlay_frame_tells_the_four_types_apart' (249776834) panicked at unity/package-gate/tests/order_fixture.rs:803:17:
+   test result: FAILED. 6 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+   error: test failed, to rerun pass `-p package-gate --test order_fixture`
+   error: 1 target failed:
+== t5-fixture-diamond-is-radial | cargo | rc=101 | 1s | 7 line(s)
+   test the_clip_fixture_keeps_its_boxes_and_colours ... FAILED
+   test the_clip_fixture_is_what_its_source_compiles_to ... FAILED
+   thread 'the_clip_fixture_keeps_its_boxes_and_colours' (249778164) panicked at unity/package-gate/tests/order_fixture.rs:301:5:
+   thread 'the_clip_fixture_is_what_its_source_compiles_to' (249778163) panicked at unity/package-gate/tests/order_fixture.rs:82:5:
+   test result: FAILED. 5 passed; 2 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+   error: test failed, to rerun pass `-p package-gate --test order_fixture`
+   error: 1 target failed:
+== t5-22-class-materials | cargo | rc=0 | 1s | 0 line(s)
+== t6-drop-test-against-key-runs | ffi | rc=1 | 10s | 3 line(s)
+   FAIL  a frame whose cut by material key has as many runs keeps its programs above the bound: 33 rows of a solid and a label: got 66 run(s) (-1, General, Loop, 0, 1), (0, General, Loop, 1, 1), (-1, General, Loop, 2, 1), (0, General, Loop, 3, 1), (-1, General, Loop, 4, 1), (0, General, Loop, 5, 1), (-1, General, Loop, 6, 1), (0, General, Loop, 7, 1), (-1, General, Loop, 8, 1), (0, General, Loop, 9, 1), (-1, General, Lo
+   FAIL  the walk equals three separate cuts and the rule: frame 16 of LitOpaque, bound 8, cut a, [CutCase { Kind = Text, Radius = NaN, Type = 3, Boxes = 1, Inside = True, Atlas = 2 }; CutCase { Kind = FillSolid, Radius = -1, Type = 0, Boxes = 2, Inside = True, Atlas = -1 }; CutCase { Kind = Text, Radius = 0, Type = 0, Boxes = 1, Inside = True, Atlas = 0 }; CutCase { Kind = Text, Radius = 0, Type = 0, Boxes = 1, Inside 
+   ffi-check: 2 of 124 checks failed
+== t6-drop-test-against-most | ffi | rc=1 | 7s | 16 line(s)
+   FAIL  the ordered runs are cut at every change of kind, and each names its program: runs by kind: got (-1, 0, 9), (0, 9, 1), (-1, 10, 1), expected (-1, 0, 2), (-1, 2, 1), (-1, 3, 1), (-1, 4, 1), (-1, 5, 1), (-1, 6, 2), (-1, 8, 1), (0, 9, 1), (-1, 10, 1)
+   FAIL  a glyph with no text material draws with the solid program, an unknown kind with the general one: an unknown kind between two solids: got General
+   FAIL  the square program is chosen from the instance's own radii, and a run ends where it changes: rounded, two square, rounded and a glyph: got (Solid, 0, 5)
+   FAIL  the gradient type is read from the instance's own row, past the solid colours: gradients of rows 1, 1, 2, 0, 0 and 2: got General
+   FAIL  nineteen runs of alternating kinds keep the program of each kind: 19 alternating instances: got General
+   FAIL  a glyph whose text node turns about a distant pivot takes the clip code: got (-1, Loop, 0, 1), (0, Loop, 1, 2), expected (-1, None, 0, 1), (0, OneBox, 1, 1), (0, None, 2, 1)
+   FAIL  the ordered runs are cut where the clip state changes, for nodes and for glyphs: runs by clip state: got (-1, Loop, 0, 6), (0, Loop, 6, 5), expected (-1, None, 0, 2), (-1, OneBox, 2, 1), (-1, Loop, 3, 1), (-1, None, 4, 1), (-1, OneBox, 5, 1), (0, None, 6, 1), (0, OneBox, 7, 2), (0, Loop, 9, 1), (0, None, 10, 1)
+   ffi-check: 15 of 124 checks failed
+== t6-no-merge-at-the-rejection | ffi | rc=1 | 15s | 8 line(s)
+   FAIL  a frame whose cut by material key has as many runs keeps its programs above the bound: the same with one clip state more: got 67 run(s) (-1, Solid, None, 0, 1), (0, General, None, 1, 1), (-1, Solid, None, 2, 1), (0, General, None, 3, 1), (-1, Solid, None, 4, 1), (0, General, None, 5, 1), (-1, Solid, None, 6, 1), (0, General, None, 7, 1), (-1, Solid, None, 8, 1), (0, General, None, 9, 1), (-1, Solid, None, 10, 1
+   FAIL  past the bound, square solids join the rounded ones before the kinds are given up: 65 alternating square and rounded solids: got 65 run(s) (-1, Square, None, 0, 1), (-1, Solid, None, 1, 1), (-1, Square, None, 2, 1), (-1, Solid, None, 3, 1), (-1, Square, None, 4, 1), (-1, Solid, None, 5, 1), (-1, Square, None, 6, 1), (-1, Solid, None, 7, 1), (-1, Square, None, 8, 1), (-1, Solid, None, 9, 1), (-1, Square, None, 1
+   FAIL  past the bound, alternating gradient types take the general program and the document's clip state: 65 alternating linear and radial gradients: got 65 run(s) (-1, Linear, None, 0, 1), (-1, Radial, None, 1, 1), (-1, Linear, None, 2, 1), (-1, Radial, None, 3, 1), (-1, Linear, None, 4, 1), (-1, Radial, None, 5, 1), (-1, Linear, None, 6, 1), (-1, Radial, None, 7, 1), (-1, Linear, None, 8, 1), (-1, Radial, None, 9, 1
+   FAIL  a frame that loses the full cut can lose the one with merged solids later: 64 runs of merged solids and strokes: got 66 run(s) (-1, Square, None, 0, 1), (-1, Solid, None, 1, 1), (-1, Square, None, 2, 1), (-1, Solid, None, 3, 1), (-1, Square, None, 4, 1), (-1, Solid, None, 5, 1), (-1, Square, None, 6, 1), (-1, Solid, None, 7, 1), (-1, Square, None, 8, 1), (-1, Solid, None, 9, 1), (-1, Square, None, 10, 1), (-1, 
+   FAIL  a lit painter's node ends a glyph run in every cut: 33 glyphs of alternating clip state, a node and 33 more: got 66 run(s) (0, General, None, 0, 1), (0, General, OneBox, 1, 1), (0, General, None, 2, 1), (0, General, OneBox, 3, 1), (0, General, None, 4, 1), (0, General, OneBox, 5, 1), (0, General, None, 6, 1), (0, General, OneBox, 7, 1), (0, General, None, 8, 1), (0, General, OneBox, 9, 1), (0, General, None, 10
+   FAIL  the walk equals three separate cuts and the rule: frame 2 of UnlitOverlay, bound 2, cut c, [CutCase { Kind = 9, Radius = 0, Type = 1, Boxes = 0, Inside = True, Atlas = 0 }; CutCase { Kind = FillSolid, Radius = 0, Type = 3, Boxes = 0, Inside = True, Atlas = 0 }; CutCase { Kind = FillSolid, Radius = 0, Type = 3, Boxes = 0, Inside = True, Atlas = 0 }; CutCase { Kind = Text, Radius = 4, Type = 0, Boxes = 0, Inside 
+   FAIL  a second cut of a frame allocates nothing, whichever cut it takes: the frame for the cut with merged solids gives (-1, Square, None, 0, 1), (-1, Solid, None, 1, 1), (-1, Square, None, 2, 1), (-1, Solid, None, 3, 1), (-1, Square, None, 4, 1), (-1, Solid, None, 5, 1), (-1, Square, None, 6, 1), (-1, Solid, None, 7, 1), (-1, Square, None, 8, 1), (-1, Solid, None, 9, 1), (-1, Square, None, 10, 1), (-1, Solid, None, 
+   ffi-check: 7 of 124 checks failed
+== t6-join-across-not-ordered | ffi | rc=1 | 14s | 5 line(s)
+   FAIL  a glyph with no text material draws with the solid program, an unknown kind with the general one: a lit painter's glyph runs: got General
+   FAIL  a lit painter's node ends a glyph run in every cut: a glyph, a node and a glyph: got 1 run(s) (0, General, None, 0, 2), expected 2: (0, General, None, 0, 1), (0, General, None, 2, 1)
+   FAIL  the walk equals three separate cuts and the rule: frame 16 of LitOpaque, bound 8, cut a, [CutCase { Kind = Text, Radius = NaN, Type = 3, Boxes = 1, Inside = True, Atlas = 2 }; CutCase { Kind = FillSolid, Radius = -1, Type = 0, Boxes = 2, Inside = True, Atlas = -1 }; CutCase { Kind = Text, Radius = 0, Type = 0, Boxes = 1, Inside = True, Atlas = 0 }; CutCase { Kind = Text, Radius = 0, Type = 0, Boxes = 1, Inside 
+   FAIL  a lit painter's glyph runs are cut around its nodes, and its nodes cut none: lit runs: got (0, 1, 3), (1, 6, 1), expected (0, 1, 2), (0, 5, 1), (1, 6, 1)
+   ffi-check: 4 of 124 checks failed
+== t6-count-key-runs-one-high | ffi | rc=1 | 18s | 3 line(s)
+   FAIL  a frame whose cut by material key has as many runs keeps its programs above the bound: the same with one clip state more: got 67 run(s) (-1, Solid, None, 0, 1), (0, General, None, 1, 1), (-1, Solid, None, 2, 1), (0, General, None, 3, 1), (-1, Solid, None, 4, 1), (0, General, None, 5, 1), (-1, Solid, None, 6, 1), (0, General, None, 7, 1), (-1, Solid, None, 8, 1), (0, General, None, 9, 1), (-1, Solid, None, 10, 1
+   FAIL  the walk equals three separate cuts and the rule: frame 8 of UnlitOverlay, bound 1, cut c, [CutCase { Kind = 9, Radius = NaN, Type = 1, Boxes = 1, Inside = False, Atlas = 1 }; CutCase { Kind = 9, Radius = NaN, Type = 1, Boxes = 1, Inside = False, Atlas = 1 }; CutCase { Kind = FillSolid, Radius = 0, Type = 0, Boxes = 0, Inside = True, Atlas = 2 }]: got 2 run(s) (-1, General, Loop, 0, 2), (-1, Square, None, 2, 1)
+   ffi-check: 2 of 124 checks failed
+== t6-new-list-in-the-merge | ffi | rc=1 | 14s | 2 line(s)
+   FAIL  a second cut of a frame allocates nothing, whichever cut it takes: the cut with merged solids: the second cut allocated 1360 bytes
+   ffi-check: 1 of 124 checks failed
+== t6-square-not-merged | ffi | rc=1 | 11s | 5 line(s)
+   FAIL  past the bound, square solids join the rounded ones before the kinds are given up: 65 alternating square and rounded solids: got 1 run(s) (-1, General, Loop, 0, 65), expected 1: (-1, Solid, None, 0, 65)
+   FAIL  a frame that loses the full cut can lose the one with merged solids later: 64 runs of merged solids and strokes: got 1 run(s) (-1, General, Loop, 0, 133), expected 64: (-1, Solid, None, 0, 70), (-1, Stroke, None, 70, 1), (-1, Solid, None, 71, 1), (-1, Stroke, None, 72, 1), (-1, Solid, None, 73, 1), (-1, Stroke, None, 74, 1), (-1, Solid, None, 75, 1), (-1, Stroke, None, 76, 1), (-1, Solid, None, 77, 1), (-1, Str
+   FAIL  the walk equals three separate cuts and the rule: frame 29 of UnlitOverlay, bound 5, cut b, [CutCase { Kind = Text, Radius = 0, Type = 1, Boxes = 1, Inside = True, Atlas = 0 }; CutCase { Kind = Text, Radius = 0, Type = 1, Boxes = 1, Inside = True, Atlas = 0 }; CutCase { Kind = FillSolid, Radius = 0, Type = 2, Boxes = 0, Inside = False, Atlas = -1 }; CutCase { Kind = FillSolid, Radius = 4, Type = 3, Boxes = 1, I
+   FAIL  a second cut of a frame allocates nothing, whichever cut it takes: the frame for the cut with merged solids gives (-1, General, Loop, 0, 80)
+   ffi-check: 4 of 124 checks failed
+== t6-general-ignored | ffi | rc=1 | 11s | 3 line(s)
+   FAIL  a lit painter's node ends a glyph run in every cut: the same, by material key: got 2 run(s) (0, General, None, 0, 1), (0, General, None, 2, 1), expected 2: (0, General, Loop, 0, 1), (0, General, Loop, 2, 1)
+   FAIL  a cut that is asked for by material key alone names the general program: one solid: got 1 run(s) (-1, Solid, None, 0, 1), expected 1: (-1, General, Loop, 0, 1)
+   ffi-check: 2 of 124 checks failed
+== t6-no-clear | ffi | rc=1 | 9s | 18 line(s)
+   FAIL  the ordered runs follow instance order and are cut at every material change: overlay runs: got (99, 99, 99), (-1, 0, 2), (0, 2, 2), (1, 4, 2), (-1, 6, 2), expected (-1, 0, 2), (0, 2, 2), (1, 4, 2), (-1, 6, 2)
+   FAIL  the ordered runs are cut at every change of kind, and each names its program: runs by kind: got (99, 99, 99), (-1, 0, 2), (-1, 2, 1), (-1, 3, 1), (-1, 4, 1), (-1, 5, 1), (-1, 6, 2), (-1, 8, 1), (0, 9, 1), (-1, 10, 1), expected (-1, 0, 2), (-1, 2, 1), (-1, 3, 1), (-1, 4, 1), (-1, 5, 1), (-1, 6, 2), (-1, 8, 1), (0, 9, 1), (-1, 10, 1)
+   FAIL  a radius that leaves zero and comes back changes the program in the same cut: Sequence contains more than one element
+   FAIL  a frame whose cut by material key has as many runs keeps its programs above the bound: 33 rows of a solid and a label: got 67 run(s) (99, General, Loop, 99, 99), (-1, General, Loop, 0, 1), (0, General, Loop, 1, 1), (-1, General, Loop, 2, 1), (0, General, Loop, 3, 1), (-1, General, Loop, 4, 1), (0, General, Loop, 5, 1), (-1, General, Loop, 6, 1), (0, General, Loop, 7, 1), (-1, General, Loop, 8, 1), (0, General, 
+   FAIL  sixty-four runs keep their programs, whatever the cut by material key has: 64 alternating solids and strokes: got 2 run(s) (99, General, Loop, 99, 99), (-1, General, Loop, 0, 64), expected 64: (-1, Solid, None, 0, 1), (-1, Stroke, None, 1, 1), (-1, Solid, None, 2, 1), (-1, Stroke, None, 3, 1), (-1, Solid, None, 4, 1), (-1, Stroke, None, 5, 1), (-1, Solid, None, 6, 1), (-1, Stroke, None, 7, 1), (-1, Solid, None,
+   FAIL  past the bound, square solids join the rounded ones before the kinds are given up: 65 alternating square and rounded solids: got 2 run(s) (99, Stroke, Loop, 99, 99), (-1, Solid, None, 0, 65), expected 1: (-1, Solid, None, 0, 65)
+   FAIL  past the bound, alternating gradient types take the general program and the document's clip state: 65 alternating linear and radial gradients: got 2 run(s) (99, General, None, 99, 99), (-1, General, None, 0, 65), expected 1: (-1, General, None, 0, 65)
+   ffi-check: 17 of 124 checks failed
+== t6-clip-kept-in-the-key-cut | ffi | rc=1 | 13s | 7 line(s)
+   FAIL  a frame whose cut by material key has as many runs keeps its programs above the bound: the same with one clip state more: got 67 run(s) (-1, General, None, 0, 1), (0, General, None, 1, 1), (-1, General, None, 2, 1), (0, General, None, 3, 1), (-1, General, None, 4, 1), (0, General, None, 5, 1), (-1, General, None, 6, 1), (0, General, None, 7, 1), (-1, General, None, 8, 1), (0, General, None, 9, 1), (-1, General,
+   FAIL  past the bound, alternating gradient types take the general program and the document's clip state: 65 alternating linear and radial gradients: got 1 run(s) (-1, General, None, 0, 65), expected 1: (-1, General, Loop, 0, 65)
+   FAIL  a frame that loses the full cut can lose the one with merged solids later: squares and rounded, then 64 strokes and solids: got 1 run(s) (-1, General, None, 0, 134), expected 1: (-1, General, Loop, 0, 134)
+   FAIL  a lit painter's node ends a glyph run in every cut: 33 glyphs of alternating clip state, a node and 33 more: got 66 run(s) (0, General, None, 0, 1), (0, General, OneBox, 1, 1), (0, General, None, 2, 1), (0, General, OneBox, 3, 1), (0, General, None, 4, 1), (0, General, OneBox, 5, 1), (0, General, None, 6, 1), (0, General, OneBox, 7, 1), (0, General, None, 8, 1), (0, General, OneBox, 9, 1), (0, General, None, 10
+   FAIL  the walk equals three separate cuts and the rule: frame 8 of UnlitOverlay, bound 1, cut c, [CutCase { Kind = 9, Radius = NaN, Type = 1, Boxes = 1, Inside = False, Atlas = 1 }; CutCase { Kind = 9, Radius = NaN, Type = 1, Boxes = 1, Inside = False, Atlas = 1 }; CutCase { Kind = FillSolid, Radius = 0, Type = 0, Boxes = 0, Inside = True, Atlas = 2 }]: got 2 run(s) (-1, General, Loop, 0, 2), (-1, General, None, 2, 1
+   FAIL  a second cut of a frame allocates nothing, whichever cut it takes: the frame for the cut by material key gives (-1, General, None, 0, 65), (-1, General, Loop, 65, 15)
+   ffi-check: 6 of 124 checks failed
+== t6-painter-starts-general | cargo | rc=101 | 2s | 5 line(s)
+   test the_ordered_pass_issues_one_draw_per_material_run_in_run_order ... FAILED
+   thread 'the_ordered_pass_issues_one_draw_per_material_run_in_run_order' (249812776) panicked at unity/package-gate/tests/single_instance_commands.rs:457:5:
+   test result: FAILED. 6 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.20s
+   error: test failed, to rerun pass `-p package-gate --test single_instance_commands`
+   error: 1 target failed:
+== t6-painter-names-most | cargo | rc=101 | 1s | 5 line(s)
+   test the_ordered_pass_issues_one_draw_per_material_run_in_run_order ... FAILED
+   thread 'the_ordered_pass_issues_one_draw_per_material_run_in_run_order' (249813212) panicked at unity/package-gate/tests/single_instance_commands.rs:414:9:
+   test result: FAILED. 6 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.13s
+   error: test failed, to rerun pass `-p package-gate --test single_instance_commands`
+   error: 1 target failed:
+== t6-gate-does-not-set-general | cargo | rc=0 | 1s | 0 line(s)
+== t6-default-bound-70 | ffi | rc=1 | 18s | 6 line(s)
+   FAIL  a frame whose cut by material key has as many runs keeps its programs above the bound: the same with one clip state more: got 67 run(s) (-1, Solid, None, 0, 1), (0, General, None, 1, 1), (-1, Solid, None, 2, 1), (0, General, None, 3, 1), (-1, Solid, None, 4, 1), (0, General, None, 5, 1), (-1, Solid, None, 6, 1), (0, General, None, 7, 1), (-1, Solid, None, 8, 1), (0, General, None, 9, 1), (-1, Solid, None, 10, 1
+   FAIL  past the bound, square solids join the rounded ones before the kinds are given up: 65 alternating square and rounded solids: got 65 run(s) (-1, Square, None, 0, 1), (-1, Solid, None, 1, 1), (-1, Square, None, 2, 1), (-1, Solid, None, 3, 1), (-1, Square, None, 4, 1), (-1, Solid, None, 5, 1), (-1, Square, None, 6, 1), (-1, Solid, None, 7, 1), (-1, Square, None, 8, 1), (-1, Solid, None, 9, 1), (-1, Square, None, 1
+   FAIL  past the bound, alternating gradient types take the general program and the document's clip state: 65 alternating linear and radial gradients: got 65 run(s) (-1, Linear, None, 0, 1), (-1, Radial, None, 1, 1), (-1, Linear, None, 2, 1), (-1, Radial, None, 3, 1), (-1, Linear, None, 4, 1), (-1, Radial, None, 5, 1), (-1, Linear, None, 6, 1), (-1, Radial, None, 7, 1), (-1, Linear, None, 8, 1), (-1, Radial, None, 9, 1
+   FAIL  a frame that loses the full cut can lose the one with merged solids later: squares and rounded, then 64 strokes and solids: got 65 run(s) (-1, Solid, None, 0, 70), (-1, Stroke, None, 70, 1), (-1, Solid, None, 71, 1), (-1, Stroke, None, 72, 1), (-1, Solid, None, 73, 1), (-1, Stroke, None, 74, 1), (-1, Solid, None, 75, 1), (-1, Stroke, None, 76, 1), (-1, Solid, None, 77, 1), (-1, Stroke, None, 78, 1), (-1, Solid,
+   FAIL  a lit painter's node ends a glyph run in every cut: 33 glyphs of alternating clip state, a node and 33 more: got 66 run(s) (0, General, None, 0, 1), (0, General, OneBox, 1, 1), (0, General, None, 2, 1), (0, General, OneBox, 3, 1), (0, General, None, 4, 1), (0, General, OneBox, 5, 1), (0, General, None, 6, 1), (0, General, OneBox, 7, 1), (0, General, None, 8, 1), (0, General, OneBox, 9, 1), (0, General, None, 10
+   ffi-check: 5 of 124 checks failed
+== t8-full-quad-strokes-no-effect | cargo | rc=101 | 2s | 5 line(s)
+   test a_forced_cut_is_compiled_for_the_render_gate_alone ... FAILED
+   thread 'a_forced_cut_is_compiled_for_the_render_gate_alone' (249821848) panicked at unity/package-gate/tests/single_instance_commands.rs:547:5:
+   test result: FAILED. 6 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+   error: test failed, to rerun pass `-p package-gate --test single_instance_commands`
+   error: 1 target failed:
+== t8-full-quad-keeps-one-box | cargo | rc=101 | 1s | 5 line(s)
+   test a_forced_cut_is_compiled_for_the_render_gate_alone ... FAILED
+   thread 'a_forced_cut_is_compiled_for_the_render_gate_alone' (249822304) panicked at unity/package-gate/tests/single_instance_commands.rs:547:5:
+   test result: FAILED. 6 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+   error: test failed, to rerun pass `-p package-gate --test single_instance_commands`
+   error: 1 target failed:
+== t8-same-picture-in-the-call | cargo | rc=101 | 1s | 5 line(s)
+   test the_render_gate_compares_the_stroke_program_with_the_general_one ... FAILED
+   thread 'the_render_gate_compares_the_stroke_program_with_the_general_one' (249822560) panicked at unity/package-gate/tests/kind_set_keywords.rs:825:9:
+   test result: FAILED. 12 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+   error: test failed, to rerun pass `-p package-gate --test kind_set_keywords`
+   error: 1 target failed:
+== t8-same-picture-in-the-body | cargo | rc=101 | 1s | 5 line(s)
+   test the_render_gate_compares_the_stroke_program_with_the_general_one ... FAILED
+   thread 'the_render_gate_compares_the_stroke_program_with_the_general_one' (249822978) panicked at unity/package-gate/tests/kind_set_keywords.rs:849:9:
+   test result: FAILED. 12 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+   error: test failed, to rerun pass `-p package-gate --test kind_set_keywords`
+   error: 1 target failed:
+== t8-ink-at-width-0 | cargo | rc=101 | 1s | 9 line(s)
+   test the_varyings_carry_what_the_vertex_stage_computes ... FAILED
+   thread 'the_varyings_carry_what_the_vertex_stage_computes' (249823343) panicked at unity/package-gate/tests/fragment_reads.rs:445:5:
+   test result: FAILED. 28 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+   error: test failed, to rerun pass `-p package-gate --test fragment_reads`
+   test the_heap_row_widths_agree_across_the_three_places_that_state_them ... FAILED
+   thread 'the_heap_row_widths_agree_across_the_three_places_that_state_them' (249823504) panicked at unity/package-gate/tests/sdf_hlsl_is_generated.rs:411:9:
+   test result: FAILED. 6 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+   error: 2 targets failed:
+== t9-stroke-6-vertices | cargo | rc=0 | 1s | 0 line(s)
+== t9-stroke-6-vertices | ffi | rc=1 | 16s | 2 line(s)
+   FAIL  a stroke is drawn with the 24 vertices of its ring, and every other program draws a quad: Stroke draws 6 vertices per instance, not 24
+   ffi-check: 1 of 124 checks failed
+== t9-solid-24-vertices | cargo | rc=0 | 3s | 0 line(s)
+== t9-solid-24-vertices | ffi | rc=1 | 18s | 2 line(s)
+   FAIL  a stroke is drawn with the 24 vertices of its ring, and every other program draws a quad: Solid draws 24 vertices per instance, not 6
+   ffi-check: 1 of 124 checks failed
+== t9-run-is-given-6 | cargo | rc=101 | 2s | 5 line(s)
+   test the_ordered_pass_issues_one_draw_per_material_run_in_run_order ... FAILED
+   thread 'the_ordered_pass_issues_one_draw_per_material_run_in_run_order' (249853390) panicked at unity/package-gate/tests/single_instance_commands.rs:420:9:
+   test result: FAILED. 6 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.13s
+   error: test failed, to rerun pass `-p package-gate --test single_instance_commands`
+   error: 1 target failed:
+== t9-readback-states-24 | cargo | rc=101 | 1s | 5 line(s)
+   test the_run_readback_compares_each_run_and_no_frame_calls_it ... FAILED
+   thread 'the_run_readback_compares_each_run_and_no_frame_calls_it' (249856577) panicked at unity/package-gate/tests/kind_set_keywords.rs:609:13:
+   test result: FAILED. 12 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+   error: test failed, to rerun pass `-p package-gate --test kind_set_keywords`
+   error: 1 target failed:
+== t9-gate-wants-6 | cargo | rc=101 | 1s | 5 line(s)
+   test the_render_gate_compares_the_stroke_program_with_the_general_one ... FAILED
+   thread 'the_render_gate_compares_the_stroke_program_with_the_general_one' (249860237) panicked at unity/package-gate/tests/kind_set_keywords.rs:825:9:
+   test result: FAILED. 12 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+   error: test failed, to rerun pass `-p package-gate --test kind_set_keywords`
+   error: 1 target failed:
+== t9-band-not-divided-by-the-width | cargo | rc=101 | 1s | 11 line(s)
+   test an_edge_width_of_zero_or_less_is_a_hard_edge_on_the_ordered_path ... FAILED
+   test the_varyings_carry_what_the_vertex_stage_computes ... FAILED
+   thread 'an_edge_width_of_zero_or_less_is_a_hard_edge_on_the_ordered_path' (249862143) panicked at unity/package-gate/tests/fragment_reads.rs:1077:5:
+   thread 'the_varyings_carry_what_the_vertex_stage_computes' (249862172) panicked at unity/package-gate/tests/fragment_reads.rs:459:5:
+   test result: FAILED. 27 passed; 2 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+   error: test failed, to rerun pass `-p package-gate --test fragment_reads`
+   test the_heap_row_widths_agree_across_the_three_places_that_state_them ... FAILED
+   error: 2 targets failed:
+== t6-draw-not-ordered | ffi | rc=1 | 12s | 9 line(s)
+   FAIL  a glyph with no text material draws with the solid program, an unknown kind with the general one: a lit painter's glyph runs: got General, General, General, General
+   FAIL  the ordered runs are cut where the clip state changes, for nodes and for glyphs: a lit painter's glyph runs: (-2, None, 0, 1), (0, None, 1, 1), (0, OneBox, 2, 1)
+   FAIL  a lit painter's node ends a glyph run in every cut: a glyph, a node and a glyph: got 3 run(s) (0, General, None, 0, 1), (-2, General, None, 1, 1), (0, General, None, 2, 1), expected 2: (0, General, None, 0, 1), (0, General, None, 2, 1)
+   FAIL  no instance, and nodes of a lit painter alone, give no run in any cut: 70 nodes of a lit painter: got 1 run(s) (-2, General, None, 0, 70), expected 0:
+   FAIL  the walk equals three separate cuts and the rule: frame 0 of LitOpaque, bound 1, cut a, [CutCase { Kind = 9, Radius = 0, Type = 4, Boxes = 1, Inside = True, Atlas = 1 }; CutCase { Kind = 9, Radius = -1, Type = 1, Boxes = 0, Inside = True, Atlas = 0 }; CutCase { Kind = FillSolid, Radius = 0, Type = 2, Boxes = 0, Inside = True, Atlas = 2 }; CutCase { Kind = 9, Radius = 0, Type = 4, Boxes = 1, Inside = True, Atlas
+   FAIL  at an edge width of zero a lit painter's cut glyph takes the document's clip state: a lit painter's glyph runs at a width of 0: (-2, None, 0, 1), (0, None, 1, 2), not None
+   FAIL  a lit painter's glyph runs are cut around its nodes, and its nodes cut none: lit runs: got (-2, 0, 1), (0, 1, 2), (-2, 3, 2), (0, 5, 1), (1, 6, 1), (-2, 7, 1), expected (0, 1, 2), (0, 5, 1), (1, 6, 1)
+   ffi-check: 8 of 124 checks failed
+== t2-cut-ignores-width | render | rc=1 | 123s | 6 line(s)
+   unity-render: FAILURE: the clip-hard frame has [1, 3, 3, 1, 1, 1, 1, 1, 8, 2] ordered runs, and the fixture cut as None has [3, 0, 0, 0, 0, 0, 0, 0, 0, 3]: general, solid, square, linear, radial, angular, diamond, stroke, then with the code for one clip box and with the loop.
+   unity-render: FAILURE: clip-hard: a pixel 0.312 document units inside the edge of the solid reads (0.812, 0.000, 0.188), not (1.000, 0.000, 0.000). An edge width of zero is a hard edge, and this one is a ramp: the frame was not cut to the general program, or that program does not test the width.
+   unity-render: FAILURE: clip-hard: a pixel 0.312 document units inside the edge of the stroke reads (0.812, 0.812, 1.000), not (1.000, 1.000, 1.000). An edge width of zero is a hard edge, and this one is a ramp: the frame was not cut to the general program, or that program does not test the width.
+   unity-render: FAILURE: clip-hard: a pixel 0.313 document units inside the edge of the clip box reads (0.812, 0.000, 0.188), not (1.000, 0.000, 0.000). An edge width of zero is a hard edge, and this one is a ramp: the frame was not cut to the general program, or that program does not test the width.
+   unity-render: FAIL with 4 problem(s)
+   unity-render: FAILED (player exit 1).
+== t2-test-in-every-program | editor | rc=1 | 111s | 66 line(s)
+   [unity-editor] control: URP/Unlit Fragment produces no shader data for Vulkan, so the emptiness check is skipped for that pair.
+   [unity-editor] control: URP/Unlit Fragment produces no shader data for GLES3x, so the emptiness check is skipped for that pair.
+   [unity-editor] Packages/com.driftsys.dashscene/Runtime/Resources/Dashscene/LitCutout.shader pass 0 GLES3x with DOTS_INSTANCING_ON: at most 2 table row(s) per pixel, 10 value(s) that can be held at 16 bits
+   [unity-editor] Packages/com.driftsys.dashscene/Runtime/Resources/Dashscene/LitCutout.shader pass 0 GLES3x with DOTS_INSTANCING_ON + DS_HAS_CLIPS: at most 2 table row(s) per pixel, 10 value(s) that can be held at 16 bits
+   [unity-editor] Packages/com.driftsys.dashscene/Runtime/Resources/Dashscene/LitCutout.shader pass 0 GLES3x with DOTS_INSTANCING_ON + DS_HAS_STROKES: at most 2 table row(s) per pixel, 10 value(s) that can be held at 16 bits
+   [unity-editor] Packages/com.driftsys.dashscene/Runtime/Resources/Dashscene/LitCutout.shader pass 0 GLES3x with DOTS_INSTANCING_ON + DS_HAS_CLIPS + DS_HAS_STROKES: at most 2 table row(s) per pixel, 10 value(s) that can be held at 16 bits
+   [unity-editor] Packages/com.driftsys.dashscene/Runtime/Resources/Dashscene/LitOpaque.shader pass 0 GLES3x with DOTS_INSTANCING_ON: at most 2 table row(s) per pixel, 9 value(s) that can be held at 16 bits
+   unity-editor: FAILED (exit 1). Full log: <worktrees>/scratch-task10/target/unity-editor-compat/editor.log
+== t2-general-loses-test | editor | rc=1 | 104s | 53 line(s)
+   [unity-editor] control: URP/Unlit Fragment produces no shader data for Vulkan, so the emptiness check is skipped for that pair.
+   [unity-editor] control: URP/Unlit Fragment produces no shader data for GLES3x, so the emptiness check is skipped for that pair.
+   [unity-editor] Packages/com.driftsys.dashscene/Runtime/Resources/Dashscene/LitCutout.shader pass 0 GLES3x with DOTS_INSTANCING_ON: at most 2 table row(s) per pixel, 10 value(s) that can be held at 16 bits
+   [unity-editor] Packages/com.driftsys.dashscene/Runtime/Resources/Dashscene/LitCutout.shader pass 0 GLES3x with DOTS_INSTANCING_ON + DS_HAS_CLIPS: at most 2 table row(s) per pixel, 10 value(s) that can be held at 16 bits
+   [unity-editor] Packages/com.driftsys.dashscene/Runtime/Resources/Dashscene/LitCutout.shader pass 0 GLES3x with DOTS_INSTANCING_ON + DS_HAS_STROKES: at most 2 table row(s) per pixel, 10 value(s) that can be held at 16 bits
+   [unity-editor] Packages/com.driftsys.dashscene/Runtime/Resources/Dashscene/LitCutout.shader pass 0 GLES3x with DOTS_INSTANCING_ON + DS_HAS_CLIPS + DS_HAS_STROKES: at most 2 table row(s) per pixel, 10 value(s) that can be held at 16 bits
+   [unity-editor] Packages/com.driftsys.dashscene/Runtime/Resources/Dashscene/LitOpaque.shader pass 0 GLES3x with DOTS_INSTANCING_ON: at most 2 table row(s) per pixel, 9 value(s) that can be held at 16 bits
+   unity-editor: FAILED (exit 1). Full log: <worktrees>/scratch-task10/target/unity-editor-compat/editor.log
+== t2-general-loses-test | render | rc=1 | 110s | 4 line(s)
+   unity-render: FAILURE: clip-hard: a pixel 0.312 document units inside the edge of the solid reads (0.812, 0.000, 0.188), not (1.000, 0.000, 0.000). An edge width of zero is a hard edge, and this one is a ramp: the frame was not cut to the general program, or that program does not test the width.
+   unity-render: FAILURE: clip-hard: a pixel 0.312 document units inside the edge of the stroke reads (0.812, 0.812, 1.000), not (1.000, 1.000, 1.000). An edge width of zero is a hard edge, and this one is a ramp: the frame was not cut to the general program, or that program does not test the width.
+   unity-render: FAIL with 2 problem(s)
+   unity-render: FAILED (player exit 1).
+== t2-check-reads-vertex | editor | rc=1 | 93s | 69 line(s)
+   [unity-editor] control: URP/Unlit Fragment produces no shader data for Vulkan, so the emptiness check is skipped for that pair.
+   [unity-editor] control: URP/Unlit Fragment produces no shader data for GLES3x, so the emptiness check is skipped for that pair.
+   [unity-editor] Packages/com.driftsys.dashscene/Runtime/Resources/Dashscene/LitCutout.shader pass 0 GLES3x with DOTS_INSTANCING_ON: at most 2 table row(s) per pixel, 10 value(s) that can be held at 16 bits
+   [unity-editor] Packages/com.driftsys.dashscene/Runtime/Resources/Dashscene/LitCutout.shader pass 0 GLES3x with DOTS_INSTANCING_ON + DS_HAS_CLIPS: at most 2 table row(s) per pixel, 10 value(s) that can be held at 16 bits
+   [unity-editor] Packages/com.driftsys.dashscene/Runtime/Resources/Dashscene/LitCutout.shader pass 0 GLES3x with DOTS_INSTANCING_ON + DS_HAS_STROKES: at most 2 table row(s) per pixel, 10 value(s) that can be held at 16 bits
+   [unity-editor] Packages/com.driftsys.dashscene/Runtime/Resources/Dashscene/LitCutout.shader pass 0 GLES3x with DOTS_INSTANCING_ON + DS_HAS_CLIPS + DS_HAS_STROKES: at most 2 table row(s) per pixel, 10 value(s) that can be held at 16 bits
+   [unity-editor] Packages/com.driftsys.dashscene/Runtime/Resources/Dashscene/LitOpaque.shader pass 0 GLES3x with DOTS_INSTANCING_ON: at most 2 table row(s) per pixel, 9 value(s) that can be held at 16 bits
+   unity-editor: FAILED (exit 1). Full log: <worktrees>/scratch-task10/target/unity-editor-compat/editor.log
+== t2-no-such-pixel | render | rc=1 | 115s | 5 line(s)
+   unity-render: FAILURE: clip-hard: the first pixel centre inside the edge of the solid at x = 100.0 lies 0.312 document units from it, not less than 0.300, so no pixel tells a hard edge from a ramp. The fixture and the camera no longer agree.
+   unity-render: FAILURE: clip-hard: the first pixel centre inside the edge of the stroke at x = 400.0 lies 0.312 document units from it, not less than 0.300, so no pixel tells a hard edge from a ramp. The fixture and the camera no longer agree.
+   unity-render: FAILURE: clip-hard: the first pixel centre inside the edge of the clip box at x = 260.0 lies 0.313 document units from it, not less than 0.300, so no pixel tells a hard edge from a ramp. The fixture and the camera no longer agree.
+   unity-render: FAIL with 3 problem(s)
+   unity-render: FAILED (player exit 1).
+== t3-text-kind-with-one-box-alone | editor | rc=1 | 110s | 55 line(s)
+   [unity-editor] control: URP/Unlit Fragment produces no shader data for Vulkan, so the emptiness check is skipped for that pair.
+   [unity-editor] control: URP/Unlit Fragment produces no shader data for GLES3x, so the emptiness check is skipped for that pair.
+   [unity-editor] Packages/com.driftsys.dashscene/Runtime/Resources/Dashscene/LitCutout.shader pass 0 GLES3x with DOTS_INSTANCING_ON: at most 2 table row(s) per pixel, 10 value(s) that can be held at 16 bits
+   [unity-editor] Packages/com.driftsys.dashscene/Runtime/Resources/Dashscene/LitCutout.shader pass 0 GLES3x with DOTS_INSTANCING_ON + DS_HAS_CLIPS: at most 2 table row(s) per pixel, 10 value(s) that can be held at 16 bits
+   [unity-editor] Packages/com.driftsys.dashscene/Runtime/Resources/Dashscene/LitCutout.shader pass 0 GLES3x with DOTS_INSTANCING_ON + DS_HAS_STROKES: at most 2 table row(s) per pixel, 10 value(s) that can be held at 16 bits
+   [unity-editor] Packages/com.driftsys.dashscene/Runtime/Resources/Dashscene/LitCutout.shader pass 0 GLES3x with DOTS_INSTANCING_ON + DS_HAS_CLIPS + DS_HAS_STROKES: at most 2 table row(s) per pixel, 10 value(s) that can be held at 16 bits
+   [unity-editor] Packages/com.driftsys.dashscene/Runtime/Resources/Dashscene/LitOpaque.shader pass 0 GLES3x with DOTS_INSTANCING_ON: at most 2 table row(s) per pixel, 9 value(s) that can be held at 16 bits
+   unity-editor: FAILED (exit 1). Full log: <worktrees>/scratch-task10/target/unity-editor-compat/editor.log
+== t4-exchange-the-two-distance-calls | render | rc=1 | 123s | 17 line(s)
+   unity-render: FAILURE: clip: rounded probe, outside a corner: the point reads (1.000, 1.000, 0.000), not (0.149, 0.149, 0.180). The node drew outside the arc of its rounded corner, as the square program draws it.
+   unity-render: FAILURE: clip: rounded in one box probe, outside a corner: the point reads (1.000, 0.000, 1.000), not (0.149, 0.149, 0.180). The node drew outside the arc of its rounded corner, as the square program draws it.
+   unity-render: FAILURE: clip: rounded in two boxes probe, outside a corner: the point reads (0.000, 1.000, 0.000), not (0.149, 0.149, 0.180). The node drew outside the arc of its rounded corner, as the square program draws it.
+   unity-render: FAILURE: clip-general: rounded probe, outside a corner: the point reads (1.000, 1.000, 0.000), not (0.149, 0.149, 0.180). The node drew outside the arc of its rounded corner, as the square program draws it.
+   unity-render: FAILURE: clip-general: rounded in one box probe, outside a corner: the point reads (1.000, 0.000, 1.000), not (0.149, 0.149, 0.180). The node drew outside the arc of its rounded corner, as the square program draws it.
+   unity-render: FAILURE: clip-general: rounded in two boxes probe, outside a corner: the point reads (0.000, 1.000, 0.000), not (0.149, 0.149, 0.180). The node drew outside the arc of its rounded corner, as the square program draws it.
+   unity-render: FAILURE: clip-general-unclipped: rounded probe, outside a corner: the point reads (1.000, 1.000, 0.000), not (0.149, 0.149, 0.180). The node drew outside the arc of its rounded corner, as the square program draws it.
+   unity-render: FAILED (player exit 1).
+== t4-pragma-without-square | editor | rc=1 | 101s | 53 line(s)
+   [unity-editor] control: URP/Unlit Fragment produces no shader data for Vulkan, so the emptiness check is skipped for that pair.
+   [unity-editor] control: URP/Unlit Fragment produces no shader data for GLES3x, so the emptiness check is skipped for that pair.
+   [unity-editor] Packages/com.driftsys.dashscene/Runtime/Resources/Dashscene/LitCutout.shader pass 0 GLES3x with DOTS_INSTANCING_ON: at most 2 table row(s) per pixel, 10 value(s) that can be held at 16 bits
+   [unity-editor] Packages/com.driftsys.dashscene/Runtime/Resources/Dashscene/LitCutout.shader pass 0 GLES3x with DOTS_INSTANCING_ON + DS_HAS_CLIPS: at most 2 table row(s) per pixel, 10 value(s) that can be held at 16 bits
+   [unity-editor] Packages/com.driftsys.dashscene/Runtime/Resources/Dashscene/LitCutout.shader pass 0 GLES3x with DOTS_INSTANCING_ON + DS_HAS_STROKES: at most 2 table row(s) per pixel, 10 value(s) that can be held at 16 bits
+   [unity-editor] Packages/com.driftsys.dashscene/Runtime/Resources/Dashscene/LitCutout.shader pass 0 GLES3x with DOTS_INSTANCING_ON + DS_HAS_CLIPS + DS_HAS_STROKES: at most 2 table row(s) per pixel, 10 value(s) that can be held at 16 bits
+   [unity-editor] Packages/com.driftsys.dashscene/Runtime/Resources/Dashscene/LitOpaque.shader pass 0 GLES3x with DOTS_INSTANCING_ON: at most 2 table row(s) per pixel, 9 value(s) that can be held at 16 bits
+   unity-editor: FAILED (exit 1). Full log: <worktrees>/scratch-task10/target/unity-editor-compat/editor.log
+== t4-solid-with-square-material | render | rc=1 | 95s | 3 line(s)
+   unity-render: FAILURE: 1 ordered run(s) of the UnlitOverlay frame name a material that does not carry the keywords of the run's program and clip state.
+   unity-render: FAIL with 1 problem(s)
+   unity-render: FAILED (player exit 1).
+== t4-kind-without-square | editor | rc=1 | 88s | 57 line(s)
+   [unity-editor] control: URP/Unlit Fragment produces no shader data for Vulkan, so the emptiness check is skipped for that pair.
+   [unity-editor] control: URP/Unlit Fragment produces no shader data for GLES3x, so the emptiness check is skipped for that pair.
+   [unity-editor] Packages/com.driftsys.dashscene/Runtime/Resources/Dashscene/LitCutout.shader pass 0 GLES3x with DOTS_INSTANCING_ON: at most 2 table row(s) per pixel, 10 value(s) that can be held at 16 bits
+   [unity-editor] Packages/com.driftsys.dashscene/Runtime/Resources/Dashscene/LitCutout.shader pass 0 GLES3x with DOTS_INSTANCING_ON + DS_HAS_CLIPS: at most 2 table row(s) per pixel, 10 value(s) that can be held at 16 bits
+   [unity-editor] Packages/com.driftsys.dashscene/Runtime/Resources/Dashscene/LitCutout.shader pass 0 GLES3x with DOTS_INSTANCING_ON + DS_HAS_STROKES: at most 2 table row(s) per pixel, 10 value(s) that can be held at 16 bits
+   [unity-editor] Packages/com.driftsys.dashscene/Runtime/Resources/Dashscene/LitCutout.shader pass 0 GLES3x with DOTS_INSTANCING_ON + DS_HAS_CLIPS + DS_HAS_STROKES: at most 2 table row(s) per pixel, 10 value(s) that can be held at 16 bits
+   [unity-editor] Packages/com.driftsys.dashscene/Runtime/Resources/Dashscene/LitOpaque.shader pass 0 GLES3x with DOTS_INSTANCING_ON: at most 2 table row(s) per pixel, 9 value(s) that can be held at 16 bits
+   unity-editor: FAILED (exit 1). Full log: <worktrees>/scratch-task10/target/unity-editor-compat/editor.log
+== t4-paints-foreign-to-square | editor | rc=1 | 99s | 54 line(s)
+   [unity-editor] control: URP/Unlit Fragment produces no shader data for Vulkan, so the emptiness check is skipped for that pair.
+   [unity-editor] control: URP/Unlit Fragment produces no shader data for GLES3x, so the emptiness check is skipped for that pair.
+   [unity-editor] Packages/com.driftsys.dashscene/Runtime/Resources/Dashscene/LitCutout.shader pass 0 GLES3x with DOTS_INSTANCING_ON: at most 2 table row(s) per pixel, 10 value(s) that can be held at 16 bits
+   [unity-editor] Packages/com.driftsys.dashscene/Runtime/Resources/Dashscene/LitCutout.shader pass 0 GLES3x with DOTS_INSTANCING_ON + DS_HAS_CLIPS: at most 2 table row(s) per pixel, 10 value(s) that can be held at 16 bits
+   [unity-editor] Packages/com.driftsys.dashscene/Runtime/Resources/Dashscene/LitCutout.shader pass 0 GLES3x with DOTS_INSTANCING_ON + DS_HAS_STROKES: at most 2 table row(s) per pixel, 10 value(s) that can be held at 16 bits
+   [unity-editor] Packages/com.driftsys.dashscene/Runtime/Resources/Dashscene/LitCutout.shader pass 0 GLES3x with DOTS_INSTANCING_ON + DS_HAS_CLIPS + DS_HAS_STROKES: at most 2 table row(s) per pixel, 10 value(s) that can be held at 16 bits
+   [unity-editor] Packages/com.driftsys.dashscene/Runtime/Resources/Dashscene/LitOpaque.shader pass 0 GLES3x with DOTS_INSTANCING_ON: at most 2 table row(s) per pixel, 9 value(s) that can be held at 16 bits
+   unity-editor: FAILED (exit 1). Full log: <worktrees>/scratch-task10/target/unity-editor-compat/editor.log
+== t5-radial-takes-diamond | render | rc=1 | 117s | 3 line(s)
+   unity-render: FAILURE: the Radial gradient at instance 26 reads (0.553, 0.275, 0.573) on the UnlitOverlay frame, and the document's tables give (0.817, 0.294, 0.480). The material that draws this kind drew nothing here, or drew it from the wrong table or with the wrong program.
+   unity-render: FAIL with 1 problem(s)
+   unity-render: FAILED (player exit 1).
+== t5-radial-arm-calls-diamond | render | rc=1 | 123s | 3 line(s)
+   unity-render: FAILURE: the Radial gradient at instance 26 reads (0.553, 0.275, 0.573) on the UnlitOverlay frame, and the document's tables give (0.817, 0.294, 0.480). The material that draws this kind drew nothing here, or drew it from the wrong table or with the wrong program.
+   unity-render: FAIL with 1 problem(s)
+   unity-render: FAILED (player exit 1).
+== t5-angular-arm-calls-linear | render | rc=1 | 115s | 3 line(s)
+   unity-render: FAILURE: the Angular gradient at instance 27 reads (0.949, 0.569, 0.329) on the UnlitOverlay frame, and the document's tables give (0.965, 0.656, 0.288). The material that draws this kind drew nothing here, or drew it from the wrong table or with the wrong program.
+   unity-render: FAIL with 1 problem(s)
+   unity-render: FAILED (player exit 1).
+== t5-one-gradient-without-diamond | editor | rc=1 | 94s | 55 line(s)
+   [unity-editor] control: URP/Unlit Fragment produces no shader data for Vulkan, so the emptiness check is skipped for that pair.
+   [unity-editor] control: URP/Unlit Fragment produces no shader data for GLES3x, so the emptiness check is skipped for that pair.
+   [unity-editor] Packages/com.driftsys.dashscene/Runtime/Resources/Dashscene/LitCutout.shader pass 0 GLES3x with DOTS_INSTANCING_ON: at most 2 table row(s) per pixel, 10 value(s) that can be held at 16 bits
+   [unity-editor] Packages/com.driftsys.dashscene/Runtime/Resources/Dashscene/LitCutout.shader pass 0 GLES3x with DOTS_INSTANCING_ON + DS_HAS_CLIPS: at most 2 table row(s) per pixel, 10 value(s) that can be held at 16 bits
+   [unity-editor] Packages/com.driftsys.dashscene/Runtime/Resources/Dashscene/LitCutout.shader pass 0 GLES3x with DOTS_INSTANCING_ON + DS_HAS_STROKES: at most 2 table row(s) per pixel, 10 value(s) that can be held at 16 bits
+   [unity-editor] Packages/com.driftsys.dashscene/Runtime/Resources/Dashscene/LitCutout.shader pass 0 GLES3x with DOTS_INSTANCING_ON + DS_HAS_CLIPS + DS_HAS_STROKES: at most 2 table row(s) per pixel, 10 value(s) that can be held at 16 bits
+   [unity-editor] Packages/com.driftsys.dashscene/Runtime/Resources/Dashscene/LitOpaque.shader pass 0 GLES3x with DOTS_INSTANCING_ON: at most 2 table row(s) per pixel, 9 value(s) that can be held at 16 bits
+   unity-editor: FAILED (exit 1). Full log: <worktrees>/scratch-task10/target/unity-editor-compat/editor.log
+== t5-pragma-without-diamond | editor | rc=1 | 83s | 53 line(s)
+   [unity-editor] control: URP/Unlit Fragment produces no shader data for Vulkan, so the emptiness check is skipped for that pair.
+   [unity-editor] control: URP/Unlit Fragment produces no shader data for GLES3x, so the emptiness check is skipped for that pair.
+   [unity-editor] Packages/com.driftsys.dashscene/Runtime/Resources/Dashscene/LitCutout.shader pass 0 GLES3x with DOTS_INSTANCING_ON: at most 2 table row(s) per pixel, 10 value(s) that can be held at 16 bits
+   [unity-editor] Packages/com.driftsys.dashscene/Runtime/Resources/Dashscene/LitCutout.shader pass 0 GLES3x with DOTS_INSTANCING_ON + DS_HAS_CLIPS: at most 2 table row(s) per pixel, 10 value(s) that can be held at 16 bits
+   [unity-editor] Packages/com.driftsys.dashscene/Runtime/Resources/Dashscene/LitCutout.shader pass 0 GLES3x with DOTS_INSTANCING_ON + DS_HAS_STROKES: at most 2 table row(s) per pixel, 10 value(s) that can be held at 16 bits
+   [unity-editor] Packages/com.driftsys.dashscene/Runtime/Resources/Dashscene/LitCutout.shader pass 0 GLES3x with DOTS_INSTANCING_ON + DS_HAS_CLIPS + DS_HAS_STROKES: at most 2 table row(s) per pixel, 10 value(s) that can be held at 16 bits
+   [unity-editor] Packages/com.driftsys.dashscene/Runtime/Resources/Dashscene/LitOpaque.shader pass 0 GLES3x with DOTS_INSTANCING_ON: at most 2 table row(s) per pixel, 9 value(s) that can be held at 16 bits
+   unity-editor: FAILED (exit 1). Full log: <worktrees>/scratch-task10/target/unity-editor-compat/editor.log
+== t5-22-class-materials | render | rc=1 | 105s | 3 line(s)
+   unity-render: FAILURE: 0 of 23 materials do not carry the keywords of their own program and clip state for this document, and an overlay painter with no atlas has 22 materials. DS_HAS_STROKES belongs on the two general ones alone, DS_HAS_CLIPS on the eight with the clip loop, and DS_ONE_CLIP_BOX on the seven for one clip box.
+   unity-render: FAIL with 1 problem(s)
+   unity-render: FAILED (player exit 1).
+== t6-gate-does-not-set-general | render | rc=1 | 99s | 16 line(s)
+   unity-render: FAILURE: the clip-general frame has [1, 3, 3, 1, 1, 1, 1, 1, 8, 2] ordered runs, and the fixture cut as General has [3, 0, 0, 0, 0, 0, 0, 0, 0, 3]: general, solid, square, linear, radial, angular, diamond, stroke, then with the code for one clip box and with the loop.
+   unity-render: FAILURE: the clip-general-unclipped frame has [1, 3, 3, 1, 1, 1, 1, 1, 8, 2] ordered runs, and the fixture cut as GeneralWithoutClips has [3, 0, 0, 0, 0, 0, 0, 0, 0, 0]: general, solid, square, linear, radial, angular, diamond, stroke, then with the code for one clip box and with the loop.
+   unity-render: FAILURE: clip-general-unclipped: solid probe, cut: the point reads (0.000, 0.000, 1.000), not (1.000, 0.000, 0.000). The clip removed a part of the node that it should keep, or the node drew nothing or another colour.
+   unity-render: FAILURE: clip-general-unclipped: gradient probe, cut: the point reads (0.000, 0.000, 1.000), not (0.000, 1.000, 0.000). The clip removed a part of the node that it should keep, or the node drew nothing or another colour.
+   unity-render: FAILURE: clip-general-unclipped: stroke probe, cut: the point reads (0.000, 0.000, 1.000), not (1.000, 1.000, 1.000). The clip removed a part of the node that it should keep, or the node drew nothing or another colour.
+   unity-render: FAILURE: clip-general-unclipped: glyph probe, cut: the point reads (0.000, 0.000, 1.000), not (0.000, 0.000, 0.000). The clip removed a part of the node that it should keep, or the node drew nothing or another colour.
+   unity-render: FAILURE: clip-general-unclipped: nested inner box probe, cut: the point reads (0.000, 0.000, 1.000), not (0.000, 1.000, 1.000). The clip removed a part of the node that it should keep, or the node drew nothing or another colour.
+   unity-render: FAILED (player exit 1).
+== t8-stroke-moved-a-quarter-pixel | render | rc=1 | 108s | 4 line(s)
+   unity-render: stroke-loop against stroke-full: 41511 of 786432 pixels differ, the largest difference is 91 level(s) of 255 (limit 1)
+   unity-render: FAILURE: stroke-loop against stroke-full: 40726 pixel(s) differ by more than 1 level of 255, the largest by 91. The stroke program misses a pixel of a stroke, draws one twice, or shades one differently.
+   unity-render: FAIL with 1 problem(s)
+   unity-render: FAILED (player exit 1).
+== t8-stroke-drawn-twice | render | rc=1 | 92s | 4 line(s)
+   unity-render: stroke-loop against stroke-full: 52286 of 786432 pixels differ, the largest difference is 65 level(s) of 255 (limit 1)
+   unity-render: FAILURE: stroke-loop against stroke-full: 52044 pixel(s) differ by more than 1 level of 255, the largest by 65. The stroke program misses a pixel of a stroke, draws one twice, or shades one differently.
+   unity-render: FAIL with 1 problem(s)
+   unity-render: FAILED (player exit 1).
+== t8-full-quad-strokes-no-effect | render | rc=1 | 97s | 4 line(s)
+   unity-render: FAILURE: the stroke-full frame has [0, 0, 2, 0, 0, 0, 0, 4, 1, 1] ordered runs, and the fixture cut as FullQuadStrokes has [4, 0, 2, 0, 0, 0, 0, 0, 0, 2]: general, solid, square, linear, radial, angular, diamond, stroke, then with the code for one clip box and with the loop.
+   unity-render: FAILURE: stroke-loop against stroke-full: the two are the same capture, or the stroke program drew 4 run(s) of the first and 4 of the second, not some and none. So they do not compare the two programs.
+   unity-render: FAIL with 2 problem(s)
+   unity-render: FAILED (player exit 1).
+== t8-full-quad-keeps-one-box | render | rc=1 | 105s | 5 line(s)
+   unity-render: FAILURE: 1 ordered run(s) of the stroke-full frame name a material that does not carry the keywords of the run's program and clip state.
+   unity-render: FAILURE: the stroke-full frame has [4, 0, 2, 0, 0, 0, 0, 0, 1, 1] ordered runs, and the fixture cut as FullQuadStrokes has [4, 0, 2, 0, 0, 0, 0, 0, 0, 2]: general, solid, square, linear, radial, angular, diamond, stroke, then with the code for one clip box and with the loop.
+   unity-render: stroke-loop against stroke-full: 3387 of 786432 pixels differ, the largest difference is 1 level(s) of 255 (limit 1)
+   unity-render: FAIL with 2 problem(s)
+   unity-render: FAILED (player exit 1).
+== t8-same-picture-in-the-call | render | rc=1 | 114s | 3 line(s)
+   unity-render: FAILURE: stroke-loop against stroke-loop: the two are the same capture, or the stroke program drew 4 run(s) of the first and 4 of the second, not some and none. So they do not compare the two programs.
+   unity-render: FAIL with 1 problem(s)
+   unity-render: FAILED (player exit 1).
+== t8-same-picture-in-the-body | render | rc=1 | 115s | 3 line(s)
+   unity-render: FAILURE: stroke-loop against stroke-full: the two are the same capture, or the stroke program drew 4 run(s) of the first and 0 of the second, not some and none. So they do not compare the two programs.
+   unity-render: FAIL with 1 problem(s)
+   unity-render: FAILED (player exit 1).
+== t8-ink-at-width-0 | render | rc=1 | 117s | 6 line(s)
+   unity-render: FAILURE: stroke: the stroke of width 0, instance 134, has ink on 499 of 2990 pixels, not on none, or the undrawn frame is black on 0 of them.
+   unity-render: FAILURE: stroke-loop: the stroke of width 0, instance 134, has ink on 499 of 2990 pixels, not on none, or the undrawn frame is black on 0 of them.
+   unity-render: FAILURE: stroke-full: the stroke of width 0, instance 134, has ink on 499 of 2990 pixels, not on none, or the undrawn frame is black on 0 of them.
+   unity-render: stroke-loop against stroke-full: 3423 of 786432 pixels differ, the largest difference is 1 level(s) of 255 (limit 1)
+   unity-render: FAIL with 3 problem(s)
+   unity-render: FAILED (player exit 1).
+== t8-probe-points-moved | render | rc=1 | 100s | 219 line(s)
+   unity-render: FAILURE: stroke: stroke instance 5 reads (0.000, 0.000, 0.000) in its band at (29.6, 61.5), not white, or the undrawn frame is white there: (0.149, 0.149, 0.180).
+   unity-render: FAILURE: stroke: stroke instance 7 reads (0.000, 0.000, 0.000) in its band at (117.0, 28.8), not white, or the undrawn frame is white there: (0.149, 0.149, 0.180).
+   unity-render: FAILURE: stroke: stroke instance 9 reads (0.149, 0.149, 0.180) in its band at (272.1, -4.4), not white, or the undrawn frame is white there: (0.149, 0.149, 0.180).
+   unity-render: FAILURE: stroke: stroke instance 11 reads (0.000, 0.000, 0.000) in its band at (421.4, 32.7), not white, or the undrawn frame is white there: (0.149, 0.149, 0.180).
+   unity-render: FAILURE: stroke: stroke instance 13 reads (0.000, 0.000, 0.000) in its band at (506.4, 62.8), not white, or the undrawn frame is white there: (0.149, 0.149, 0.180).
+   unity-render: FAILURE: stroke: stroke instance 15 reads (0.000, 0.000, 0.000) in its band at (595.8, 25.4), not white, or the undrawn frame is white there: (0.149, 0.149, 0.180).
+   unity-render: FAILURE: stroke: stroke instance 17 reads (0.149, 0.149, 0.180) in its band at (755.0, -1.1), not white, or the undrawn frame is white there: (0.149, 0.149, 0.180).
+   unity-render: FAILED (player exit 1).
+== t9-stroke-6-vertices | render | rc=1 | 96s | 5 line(s)
+   unity-render: FAILURE: the stroke at instance 30 reads (0.929, 0.929, 0.929) on the UnlitOverlay frame, and the document's tables give (0.850, 0.250, 0.350). The material that draws this kind drew nothing here, or drew it from the wrong table or with the wrong program.
+   unity-render: FAILURE: the stroke at instance 32 reads (0.933, 0.933, 0.933) on the UnlitOverlay frame, and the document's tables give (0.850, 0.250, 0.350). The material that draws this kind drew nothing here, or drew it from the wrong table or with the wrong program.
+   unity-render: FAILURE: the stroke at instance 34 reads (0.980, 0.980, 0.980) on the UnlitOverlay frame, and the document's tables give (0.850, 0.250, 0.350). The material that draws this kind drew nothing here, or drew it from the wrong table or with the wrong program.
+   unity-render: FAIL with 3 problem(s)
+   unity-render: FAILED (player exit 1).
+== t9-solid-24-vertices | render | rc=1 | 130s | 4 line(s)
+   unity-render: FAILURE: the clip frame has 24 vertices per instance over its 1 stroke run(s) and 120 over its 11 other(s), not 24 and 6 for each.
+   unity-render: FAILURE: the clip-loop frame has 24 vertices per instance over its 1 stroke run(s) and 120 over its 11 other(s), not 24 and 6 for each.
+   unity-render: FAIL with 2 problem(s)
+   unity-render: FAILED (player exit 1).
+== t9-gate-wants-6 | render | rc=1 | 101s | 4 line(s)
+   unity-render: FAILURE: the clip frame has 24 vertices per instance over its 1 stroke run(s) and 66 over its 11 other(s), not 6 and 6 for each.
+   unity-render: FAILURE: the clip-loop frame has 24 vertices per instance over its 1 stroke run(s) and 66 over its 11 other(s), not 6 and 6 for each.
+   unity-render: FAIL with 2 problem(s)
+   unity-render: FAILED (player exit 1).
+== t5-recorded-bound-18 | ffi | rc=1 | 91s | 6 line(s)
+   FAIL  the most runs of a frame cut by kind is the recorded 64: MostOrderedRuns is 18, not the recorded 64
+   FAIL  nineteen runs of alternating kinds keep the program of each kind: 19 alternating instances: got General
+   FAIL  sixty-four runs keep their programs, whatever the cut by material key has: 64 alternating solids and strokes: got 1 run(s) (-1, General, Loop, 0, 64), expected 64: (-1, Solid, None, 0, 1), (-1, Stroke, None, 1, 1), (-1, Solid, None, 2, 1), (-1, Stroke, None, 3, 1), (-1, Solid, None, 4, 1), (-1, Stroke, None, 5, 1), (-1, Solid, None, 6, 1), (-1, Stroke, None, 7, 1), (-1, Solid, None, 8, 1), (-1, Stroke, None, 9,
+   FAIL  a frame that loses the full cut can lose the one with merged solids later: 64 runs of merged solids and strokes: got 1 run(s) (-1, General, Loop, 0, 133), expected 64: (-1, Solid, None, 0, 70), (-1, Stroke, None, 70, 1), (-1, Solid, None, 71, 1), (-1, Stroke, None, 72, 1), (-1, Solid, None, 73, 1), (-1, Stroke, None, 74, 1), (-1, Solid, None, 75, 1), (-1, Stroke, None, 76, 1), (-1, Solid, None, 77, 1), (-1, Str
+   FAIL  a second cut of a frame allocates nothing, whichever cut it takes: the frame for the full cut gives (-1, General, Loop, 0, 40)
+   ffi-check: 5 of 124 checks failed
+== t5-probe-point-not-from-the-table | cargo | rc=101 | 1s | 5 line(s)
+   test the_render_gate_judges_the_kinds_the_runs_and_the_class_materials ... FAILED
+   thread 'the_render_gate_judges_the_kinds_the_runs_and_the_class_materials' (257012495) panicked at unity/package-gate/tests/kind_set_keywords.rs:772:13:
+   test result: FAILED. 12 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+   error: test failed, to rerun pass `-p package-gate --test kind_set_keywords`
+   error: 1 target failed:
+== t5-probe-at-the-origin | cargo | rc=101 | 19s | 5 line(s)
+   test each_gradient_point_of_the_overlay_frame_tells_the_four_types_apart ... FAILED
+   thread 'each_gradient_point_of_the_overlay_frame_tells_the_four_types_apart' (257125727) panicked at unity/package-gate/tests/order_fixture.rs:840:13:
+   test result: FAILED. 6 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+   error: test failed, to rerun pass `-p package-gate --test order_fixture`
+   error: 1 target failed:

@@ -21,11 +21,14 @@ publish = false
 naga = { version = "30", features = ["wgsl-in", "hlsl-out"] }
 
 [dev-dependencies]
-# `tests/order_fixture.rs` compiles `unity/render-gate/order.json` and
-# `clip.json` to the committed `order.dsb` and `clip.dsb` the render gate draws,
-# the way `crates/dashc`'s own
+# `tests/order_fixture.rs` compiles `unity/render-gate/order.json`, `clip.json`
+# and `stroke.json` to the committed `.dsb` files beside them that the render gate
+# draws, the way `crates/dashc`'s own
 # tests pin `goldens/dsb/`. Dev-only: nothing the gate ships depends on the
 # compiler, and the sanity tier already builds `dashc` for its own tests.
+# `dashpaint` gives the colour of a gradient's ramp at a position, which the same
+# test compares the render gate's gradient points by.
 dashc.workspace = true
+dashpaint.workspace = true
 dashscene-validator.workspace = true
 serde_json.workspace = true

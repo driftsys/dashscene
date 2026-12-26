@@ -1,0 +1,13 @@
+diff --git a/unity/render-gate/DashsceneRenderGate.cs b/unity/render-gate/DashsceneRenderGate.cs
+index 277e3d90..b6228080 100644
+--- a/unity/render-gate/DashsceneRenderGate.cs
++++ b/unity/render-gate/DashsceneRenderGate.cs
+@@ -918,7 +918,7 @@ public sealed class DashsceneRenderGate : MonoBehaviour
+                 JudgeStroke(StrokeTakes[_take]);
+                 if (_take + 1 == StrokeTakes.Length)
+                 {
+-                    JudgeStrokePictures("stroke-loop", "stroke-full");
++                    JudgeStrokePictures("stroke-loop", "stroke-loop");
+                     Finish();
+                     return;
+                 }

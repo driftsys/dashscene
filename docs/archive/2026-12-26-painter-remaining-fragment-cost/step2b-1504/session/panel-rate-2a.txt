@@ -1,0 +1,346 @@
+launch                    entry          layer >17 / all      %  >=18, %  display >17 / all      %  missed  layer frames  composed gpu comp.  frame ms render ms
+r1-canvas-pulse           surfaces           0/1507        0.00     0.00        0/1507        0.00       0          1507      1509      1509      9.74      4.00
+r1-canvas-pulse           typography         2/1508        0.13     0.07        2/1508        0.13       0          1508      1510      1510      9.48      3.95
+r1-canvas-pulse           layout             1/1509        0.07     0.00        1/1509        0.07       0          1509      1511      1511      9.62      3.98
+r1-canvas-pulse           S1                 0/1509        0.00     0.00        0/1509        0.00       0          1509      1511      1511      9.64      3.98
+r1-canvas-pulse           RR1                2/1509        0.13     0.00        2/1509        0.13       0          1509      1511      1511      9.65      3.98
+r1-canvas-pulse           G1                 0/1511        0.00     0.00        0/1511        0.00       0          1511      1513      1513      9.63      3.98
+r1-canvas-pulse           A6                 1/1508        0.07     0.00        1/1508        0.07       0          1508      1510      1510      9.64      3.99
+r1-canvas-pulse           K400               1/1434        0.07     0.07        1/1500        0.07       1          1434      1502      1502      9.70      3.99
+r1-canvas-rest            surfaces           0/1506        0.00     0.00        0/1506        0.00       0          1506      1508      1508      9.74      4.00
+r1-canvas-rest            typography         2/1507        0.13     0.07        2/1507        0.13       0          1507      1509      1509      9.61      3.97
+r1-canvas-rest            layout             2/1509        0.13     0.00        2/1509        0.13       0          1509      1511      1511      9.53      3.95
+r1-canvas-rest            S1                 2/1509        0.13     0.00        2/1509        0.13       0          1509      1511      1511      9.49      3.95
+r1-canvas-rest            RR1                2/1443        0.14     0.07        2/1508        0.13       1          1443      1510      1510      9.62      3.97
+r1-canvas-rest            G1                 0/1509        0.00     0.00        0/1509        0.00       0          1509      1511      1511      9.58      3.97
+r1-canvas-rest            A6                 1/1508        0.07     0.00        1/1508        0.07       0          1508      1510      1510      9.59      3.96
+r1-canvas-rest            K400               1/1500        0.07     0.07        1/1500        0.07       0          1500      1502      1502      9.56      4.00
+r1-clip-noneloop          surfaces           0/1503        0.00     0.00        0/1503        0.00       0          1503      1505      1505      9.84      4.01
+r1-clip-noneloop          typography         1/1506        0.07     0.00        1/1506        0.07       0          1506      1508      1508      9.69      3.96
+r1-clip-noneloop          layout             0/1505        0.00     0.00        0/1505        0.00       0          1505      1507      1507      9.65      3.96
+r1-clip-noneloop          S1                 0/1504        0.00     0.00        0/1504        0.00       0          1504      1506      1506      9.55      3.95
+r1-clip-noneloop          RR1                0/1507        0.00     0.00        0/1507        0.00       0          1507      1509      1509      9.70      3.97
+r1-clip-noneloop          G1                 2/1507        0.13     0.00        2/1507        0.13       0          1507      1509      1509      9.71      3.95
+r1-clip-noneloop          A6                 1/1442        0.07     0.00        1/1506        0.07       1          1442      1508      1508      9.62      3.97
+r1-clip-noneloop          K400               3/1506        0.20     0.07        3/1506        0.20       0          1506      1508      1508      9.57      3.96
+r1-clip-oneloop           surfaces           0/1503        0.00     0.00        0/1503        0.00       0          1503      1505      1505      9.80      4.00
+r1-clip-oneloop           typography         3/1504        0.20     0.07        3/1504        0.20       0          1504      1506      1506      9.57      3.96
+r1-clip-oneloop           layout             1/1506        0.07     0.00        1/1506        0.07       0          1506      1508      1508      9.69      3.98
+r1-clip-oneloop           S1                 0/1505        0.00     0.00        0/1505        0.00       0          1505      1507      1507      9.74      3.98
+r1-clip-oneloop           RR1                2/1506        0.13     0.00        2/1506        0.13       0          1506      1508      1508      9.74      3.97
+r1-clip-oneloop           G1                 3/1506        0.20     0.00        3/1506        0.20       0          1506      1508      1508      9.68      3.96
+r1-clip-oneloop           A6                 0/1507        0.00     0.00        0/1507        0.00       0          1507      1509      1509      9.69      3.97
+r1-clip-oneloop           K400               1/1505        0.07     0.07        1/1505        0.07       0          1505      1507      1507      9.59      3.95
+r1-clip-product           surfaces           2/1371        0.15     0.15        2/1501        0.13       2          1371      1503      1503      9.94      4.03
+r1-clip-product           typography         1/1507        0.07     0.00        1/1507        0.07       0          1507      1509      1509      9.71      3.97
+r1-clip-product           layout             1/1506        0.07     0.00        1/1506        0.07       0          1506      1508      1508      9.72      3.96
+r1-clip-product           S1                 3/1439        0.21     0.07        3/1504        0.20       1          1439      1506      1506      9.75      3.97
+r1-clip-product           RR1                0/1508        0.00     0.00        0/1508        0.00       0          1508      1510      1510      9.75      3.98
+r1-clip-product           G1                 0/1505        0.00     0.00        0/1505        0.00       0          1505      1507      1507      9.73      3.97
+r1-clip-product           A6                 2/1506        0.13     0.00        2/1506        0.13       0          1506      1508      1508      9.63      3.96
+r1-clip-product           K400               2/1504        0.13     0.07        2/1504        0.13       0          1504      1506      1506      9.73      3.98
+r1-every-bound0           surfaces           2/1503        0.13     0.00        2/1503        0.13       0          1503      1505      1505     10.01      4.03
+r1-every-bound0           typography         1/1504        0.07     0.07        1/1504        0.07       0          1504      1506      1506      9.81      3.99
+r1-every-bound0           layout             1/1505        0.07     0.07        1/1505        0.07       0          1505      1507      1507      9.78      3.97
+r1-every-bound0           S1                 3/1505        0.20     0.07        4/1506        0.27       0          1505      1508      1508      9.79      3.98
+r1-every-bound0           RR1                1/1438        0.07     0.07        1/1504        0.07       1          1438      1506      1506      9.80      3.98
+r1-every-bound0           G1                 0/1506        0.00     0.00        0/1506        0.00       0          1506      1508      1508      9.63      3.96
+r1-every-bound0           A6                 0/1506        0.00     0.00        0/1506        0.00       0          1506      1508      1508      9.80      3.99
+r1-every-bound0           K400               0/1506        0.00     0.00        0/1506        0.00       0          1506      1508      1508      9.82      3.98
+r1-every-product          surfaces           0/1505        0.00     0.00        0/1505        0.00       0          1505      1507      1507      9.89      4.00
+r1-every-product          typography         1/1509        0.07     0.00        1/1509        0.07       0          1509      1511      1511      9.65      3.95
+r1-every-product          layout             1/1442        0.07     0.07        1/1507        0.07       1          1442      1509      1509      9.78      3.98
+r1-every-product          S1                 1/1508        0.07     0.00        1/1508        0.07       0          1508      1510      1510      9.81      3.97
+r1-every-product          RR1                2/1508        0.13     0.00        2/1508        0.13       0          1508      1510      1510      9.78      3.97
+r1-every-product          G1                 0/1508        0.00     0.00        0/1508        0.00       0          1508      1510      1510      9.79      3.97
+r1-every-product          A6                 1/1508        0.07     0.00        1/1508        0.07       0          1508      1510      1510      9.76      3.97
+r1-every-product          K400               1/1506        0.07     0.07        1/1506        0.07       0          1506      1508      1508      9.68      3.97
+r1-every-unbounded        surfaces           0/1503        0.00     0.00        0/1503        0.00       0          1503      1505      1505      9.90      4.00
+r1-every-unbounded        typography         0/1505        0.00     0.00        0/1505        0.00       0          1505      1507      1507      9.74      3.96
+r1-every-unbounded        layout             0/1506        0.00     0.00        0/1506        0.00       0          1506      1508      1508      9.73      3.96
+r1-every-unbounded        S1                 1/1506        0.07     0.00        1/1506        0.07       0          1506      1508      1508      9.66      3.96
+r1-every-unbounded        RR1                0/1507        0.00     0.00        0/1507        0.00       0          1507      1509      1509      9.76      3.98
+r1-every-unbounded        G1                 2/1441        0.14     0.07        2/1506        0.13       1          1441      1508      1508      9.79      3.98
+r1-every-unbounded        A6                 1/1507        0.07     0.00        1/1507        0.07       0          1507      1509      1509      9.76      3.96
+r1-every-unbounded        K400               1/1507        0.07     0.00        1/1507        0.07       0          1507      1509      1509      9.91      3.97
+r1-none-rest              surfaces           2/1505        0.13     0.00        2/1506        0.13       0          1505      1508      1508      9.77      4.02
+r1-none-rest              typography         1/1507        0.07     0.00        1/1507        0.07       0          1507      1509      1509      9.56      3.96
+r1-none-rest              layout             0/1508        0.00     0.00        0/1508        0.00       0          1508      1510      1510      9.57      3.96
+r1-none-rest              S1                 2/1508        0.13     0.00        2/1508        0.13       0          1508      1510      1510      9.59      3.96
+r1-none-rest              RR1                0/1508        0.00     0.00        0/1508        0.00       0          1508      1510      1510      9.63      3.98
+r1-none-rest              G1                 0/1509        0.00     0.00        0/1509        0.00       0          1509      1511      1511      9.50      3.95
+r1-none-rest              A6                 2/1508        0.13     0.00        2/1508        0.13       0          1508      1510      1510      9.63      3.98
+r1-none-rest              K400               1/1509        0.07     0.00        1/1509        0.07       0          1509      1511      1511      9.62      3.97
+r1-painter-pulse          surfaces           1/1505        0.07     0.00        1/1506        0.07       0          1505      1508      1508      9.80      3.99
+r1-painter-pulse          typography         1/1507        0.07     0.07        1/1507        0.07       0          1507      1509      1509      9.57      3.95
+r1-painter-pulse          layout             0/1508        0.00     0.00        0/1508        0.00       0          1508      1510      1510      9.53      3.96
+r1-painter-pulse          S1                 1/1508        0.07     0.00        1/1508        0.07       0          1508      1510      1510      9.37      3.94
+r1-painter-pulse          RR1                0/1507        0.00     0.00        0/1507        0.00       0          1507      1509      1509      9.23      3.92
+r1-painter-pulse          G1                 0/1443        0.00     0.00        0/1508        0.00       1          1443      1510      1510      9.45      3.95
+r1-painter-pulse          A6                 1/1443        0.07     0.07        1/1508        0.07       1          1443      1510      1510      9.55      3.96
+r1-painter-pulse          K400               1/1507        0.07     0.07        1/1507        0.07       0          1507      1509      1509      9.33      3.97
+r1-painter-rest           surfaces           0/1505        0.00     0.00        0/1505        0.00       0          1505      1507      1507      9.74      4.00
+r1-painter-rest           typography         1/1506        0.07     0.07        1/1506        0.07       0          1506      1508      1508      9.48      3.94
+r1-painter-rest           layout             2/1508        0.13     0.00        2/1508        0.13       0          1508      1510      1510      9.53      3.96
+r1-painter-rest           S1                 0/1508        0.00     0.00        0/1508        0.00       0          1508      1510      1510      9.60      3.97
+r1-painter-rest           RR1                0/1509        0.00     0.00        0/1509        0.00       0          1509      1511      1511      9.50      3.94
+r1-painter-rest           G1                 1/1509        0.07     0.00        1/1509        0.07       0          1509      1511      1511      9.57      3.96
+r1-painter-rest           A6                 0/1509        0.00     0.00        0/1509        0.00       0          1509      1511      1511      9.67      3.98
+r1-painter-rest           K400               1/1507        0.07     0.07        1/1507        0.07       0          1507      1509      1509      9.60      3.98
+r1-rest-bound0            surfaces           0/1503        0.00     0.00        0/1503        0.00       0          1503      1505      1505      9.95      4.02
+r1-rest-bound0            typography         1/1505        0.07     0.07        1/1505        0.07       0          1505      1507      1507      9.74      3.98
+r1-rest-bound0            layout             1/1505        0.07     0.07        1/1505        0.07       0          1505      1507      1507      9.70      3.98
+r1-rest-bound0            S1                 3/1505        0.20     0.07        3/1505        0.20       0          1505      1507      1507      9.74      3.97
+r1-rest-bound0            RR1                1/1504        0.07     0.00        1/1504        0.07       0          1504      1506      1506      9.63      3.98
+r1-rest-bound0            G1                 0/1505        0.00     0.00        0/1505        0.00       0          1505      1507      1507      9.73      3.97
+r1-rest-bound0            A6                 1/1439        0.07     0.07        1/1504        0.07       1          1439      1506      1506      9.77      3.99
+r1-rest-bound0            K400               1/1507        0.07     0.00        1/1507        0.07       0          1507      1509      1509      9.77      3.97
+r1-rest-unbounded         surfaces           0/1504        0.00     0.00        0/1504        0.00       0          1504      1506      1506      9.93      4.02
+r1-rest-unbounded         typography         1/1506        0.07     0.00        1/1506        0.07       0          1506      1508      1508      9.64      3.96
+r1-rest-unbounded         layout             1/1439        0.07     0.07        1/1504        0.07       1          1439      1506      1506      9.64      3.95
+r1-rest-unbounded         S1                 0/1506        0.00     0.00        0/1507        0.00       0          1506      1509      1509      9.75      3.96
+r1-rest-unbounded         RR1                0/1504        0.00     0.00        0/1505        0.00       0          1504      1507      1507      9.74      3.97
+r1-rest-unbounded         G1                 0/1504        0.00     0.00        0/1504        0.00       0          1504      1506      1506      9.75      3.97
+r1-rest-unbounded         A6                 0/1504        0.00     0.00        0/1504        0.00       0          1504      1506      1506      9.79      3.97
+r1-rest-unbounded         K400               0/1506        0.00     0.00        0/1506        0.00       0          1506      1508      1508      9.90      3.97
+r2-canvas-pulse           surfaces           0/1505        0.00     0.00        0/1505        0.00       0          1505      1507      1507      9.72      3.99
+r2-canvas-pulse           typography         1/1507        0.07     0.07        1/1507        0.07       0          1507      1509      1509      9.62      3.98
+r2-canvas-pulse           layout             0/1508        0.00     0.00        0/1508        0.00       0          1508      1510      1510      9.64      3.97
+r2-canvas-pulse           S1                 1/1443        0.07     0.07        1/1508        0.07       1          1443      1510      1510      9.65      3.96
+r2-canvas-pulse           RR1                1/1509        0.07     0.00        1/1509        0.07       0          1509      1511      1511      9.68      3.98
+r2-canvas-pulse           G1                 0/1509        0.00     0.00        0/1509        0.00       0          1509      1511      1511      9.61      3.98
+r2-canvas-pulse           A6                 0/1508        0.00     0.00        0/1508        0.00       0          1508      1510      1510      9.64      3.96
+r2-canvas-pulse           K400               1/1500        0.07     0.07        1/1501        0.07       0          1500      1503      1503      9.68      3.98
+r2-canvas-rest            surfaces           0/1507        0.00     0.00        0/1507        0.00       0          1507      1509      1509      9.78      3.99
+r2-canvas-rest            typography         1/1507        0.07     0.07        1/1507        0.07       0          1507      1509      1509      9.68      3.96
+r2-canvas-rest            layout             0/1508        0.00     0.00        0/1508        0.00       0          1508      1510      1510      9.65      3.98
+r2-canvas-rest            S1                 2/1508        0.13     0.00        2/1508        0.13       0          1508      1510      1510      9.69      3.96
+r2-canvas-rest            RR1                0/1508        0.00     0.00        0/1508        0.00       0          1508      1510      1510      9.70      3.96
+r2-canvas-rest            G1                 1/1508        0.07     0.00        1/1508        0.07       0          1508      1510      1510      9.53      3.94
+r2-canvas-rest            A6                 0/1507        0.00     0.00        0/1507        0.00       0          1507      1509      1509      9.68      3.98
+r2-canvas-rest            K400               2/1435        0.14     0.14        2/1500        0.13       1          1435      1502      1502      9.90      4.01
+r2-clip-noneloop          surfaces           0/1502        0.00     0.00        0/1502        0.00       0          1502      1504      1504      9.88      4.01
+r2-clip-noneloop          typography         1/1507        0.07     0.00        1/1507        0.07       0          1507      1509      1509      9.73      3.98
+r2-clip-noneloop          layout             0/1506        0.00     0.00        0/1506        0.00       0          1506      1508      1508      9.60      3.96
+r2-clip-noneloop          S1                 3/1440        0.21     0.07        3/1505        0.20       1          1440      1507      1507      9.72      3.97
+r2-clip-noneloop          RR1                0/1506        0.00     0.00        0/1506        0.00       0          1506      1508      1508      9.75      3.98
+r2-clip-noneloop          G1                 1/1507        0.07     0.00        1/1507        0.07       0          1507      1509      1509      9.71      3.98
+r2-clip-noneloop          A6                 0/1506        0.00     0.00        0/1506        0.00       0          1506      1508      1508      9.77      3.98
+r2-clip-noneloop          K400               1/1503        0.07     0.07        1/1503        0.07       0          1503      1505      1505      9.75      3.98
+r2-clip-oneloop           surfaces           0/1502        0.00     0.00        0/1502        0.00       0          1502      1504      1504      9.83      4.01
+r2-clip-oneloop           typography         1/1503        0.07     0.07        1/1503        0.07       0          1503      1505      1505      9.71      3.98
+r2-clip-oneloop           layout             0/1506        0.00     0.00        0/1506        0.00       0          1506      1508      1508      9.69      3.97
+r2-clip-oneloop           S1                 0/1505        0.00     0.00        0/1505        0.00       0          1505      1507      1507      9.71      3.97
+r2-clip-oneloop           RR1                1/1439        0.07     0.07       12/1493        0.80      12          1439      1495      1495      9.57      3.91
+r2-clip-oneloop           G1                 0/1505        0.00     0.00        0/1505        0.00       0          1505      1507      1507      9.61      3.96
+r2-clip-oneloop           A6                 3/1439        0.21     0.07        3/1504        0.20       1          1439      1506      1506      9.73      3.97
+r2-clip-oneloop           K400               3/1505        0.20     0.07        3/1505        0.20       0          1505      1507      1507      9.73      3.98
+r2-clip-product           surfaces           2/1503        0.13     0.00        2/1504        0.13       0          1503      1506      1506      9.72      3.98
+r2-clip-product           typography         0/1509        0.00     0.00        0/1509        0.00       0          1509      1511      1511      9.70      3.97
+r2-clip-product           layout             1/1508        0.07     0.00        1/1508        0.07       0          1508      1510      1510      9.67      3.97
+r2-clip-product           S1                 2/1502        0.13     0.07        2/1507        0.13       1          1502      1509      1509      9.73      3.97
+r2-clip-product           RR1                1/1507        0.07     0.00        1/1507        0.07       0          1507      1509      1509      9.74      3.98
+r2-clip-product           G1                 1/1442        0.07     0.07        1/1507        0.07       1          1442      1509      1509      9.71      3.97
+r2-clip-product           A6                 1/1506        0.07     0.00        1/1506        0.07       0          1506      1508      1508      9.59      3.97
+r2-clip-product           K400               2/1505        0.13     0.07        2/1505        0.13       0          1505      1507      1507      9.74      3.97
+r2-every-bound0           surfaces           1/1505        0.07     0.00        1/1505        0.07       0          1505      1507      1507      9.87      4.01
+r2-every-bound0           typography         3/1504        0.20     0.07        3/1505        0.20       0          1504      1507      1507      9.74      3.96
+r2-every-bound0           layout             2/1506        0.13     0.07        2/1506        0.13       0          1506      1508      1508      9.74      3.97
+r2-every-bound0           S1                 1/1505        0.07     0.07        1/1505        0.07       0          1505      1507      1507      9.79      3.97
+r2-every-bound0           RR1                0/1507        0.00     0.00        0/1507        0.00       0          1507      1509      1509      9.79      3.97
+r2-every-bound0           G1                 2/1443        0.14     0.07        2/1508        0.13       1          1443      1510      1510      9.74      3.99
+r2-every-bound0           A6                 2/1507        0.13     0.00        2/1508        0.13       0          1507      1510      1510      9.69      3.98
+r2-every-bound0           K400               0/1507        0.00     0.00        0/1507        0.00       0          1507      1509      1509      9.79      3.98
+r2-every-product          surfaces           0/1503        0.00     0.00        0/1503        0.00       0          1503      1505      1505      9.91      4.00
+r2-every-product          typography         1/1507        0.07     0.00        1/1507        0.07       0          1507      1509      1509      9.74      3.97
+r2-every-product          layout             0/1507        0.00     0.00        0/1507        0.00       0          1507      1509      1509      9.77      3.98
+r2-every-product          S1                 1/1508        0.07     0.00        1/1508        0.07       0          1508      1510      1510      9.81      3.96
+r2-every-product          RR1                0/1506        0.00     0.00        0/1506        0.00       0          1506      1508      1508      9.78      3.97
+r2-every-product          G1                 0/1507        0.00     0.00        0/1507        0.00       0          1507      1509      1509      9.67      3.95
+r2-every-product          A6                 0/1508        0.00     0.00        0/1508        0.00       0          1508      1510      1510      9.80      3.98
+r2-every-product          K400               1/1505        0.07     0.07        1/1505        0.07       0          1505      1507      1507      9.85      3.98
+r2-every-unbounded        surfaces           1/1437        0.07     0.07        2/1501        0.13       2          1437      1503      1503      9.89      3.99
+r2-every-unbounded        typography         0/1507        0.00     0.00        0/1507        0.00       0          1507      1509      1509      9.80      3.98
+r2-every-unbounded        layout             1/1508        0.07     0.00        1/1508        0.07       0          1508      1510      1510      9.66      3.96
+r2-every-unbounded        S1                 0/1506        0.00     0.00        0/1506        0.00       0          1506      1508      1508      9.79      3.97
+r2-every-unbounded        RR1                1/1507        0.07     0.00        1/1507        0.07       0          1507      1509      1509      9.75      3.96
+r2-every-unbounded        G1                 3/1507        0.20     0.00        3/1507        0.20       0          1507      1509      1509      9.76      3.96
+r2-every-unbounded        A6                 0/1507        0.00     0.00        0/1507        0.00       0          1507      1509      1509      9.78      3.96
+r2-every-unbounded        K400               1/1509        0.07     0.00        1/1509        0.07       0          1509      1511      1511      9.91      3.94
+r2-none-rest              surfaces           1/1504        0.07     0.00        1/1504        0.07       0          1504      1506      1506      9.73      4.01
+r2-none-rest              typography         0/1509        0.00     0.00        0/1509        0.00       0          1509      1511      1511      9.53      3.96
+r2-none-rest              layout             1/1507        0.07     0.00        1/1507        0.07       0          1507      1509      1509      9.60      3.97
+r2-none-rest              S1                 3/1443        0.21     0.07        3/1508        0.20       1          1443      1510      1510      9.50      3.96
+r2-none-rest              RR1                0/1509        0.00     0.00        0/1510        0.00       0          1509      1512      1512      9.60      3.97
+r2-none-rest              G1                 0/1508        0.00     0.00        0/1508        0.00       0          1508      1510      1510      9.59      3.97
+r2-none-rest              A6                 1/1507        0.07     0.00        1/1508        0.07       0          1507      1510      1510      9.57      3.98
+r2-none-rest              K400               0/1509        0.00     0.00        0/1509        0.00       0          1509      1511      1511      9.58      3.95
+r2-painter-pulse          surfaces           0/1503        0.00     0.00        0/1503        0.00       0          1503      1505      1505      9.81      4.00
+r2-painter-pulse          typography         2/1506        0.13     0.07        2/1506        0.13       0          1506      1508      1508      9.68      3.98
+r2-painter-pulse          layout             0/1508        0.00     0.00        0/1508        0.00       0          1508      1510      1510      9.55      3.96
+r2-painter-pulse          S1                 0/1508        0.00     0.00        0/1508        0.00       0          1508      1510      1510      9.67      3.96
+r2-painter-pulse          RR1                0/1508        0.00     0.00        0/1508        0.00       0          1508      1510      1510      9.67      3.97
+r2-painter-pulse          G1                 1/1442        0.07     0.07        1/1507        0.07       1          1442      1509      1509      9.65      3.98
+r2-painter-pulse          A6                 1/1508        0.07     0.00        1/1508        0.07       0          1508      1510      1510      9.66      3.96
+r2-painter-pulse          K400               2/1508        0.13     0.07        2/1508        0.13       0          1508      1510      1510      9.72      3.99
+r2-painter-rest           surfaces           2/1506        0.13     0.00        2/1506        0.13       0          1506      1508      1508      9.62      3.98
+r2-painter-rest           typography         4/1506        0.27     0.07        4/1506        0.27       0          1506      1508      1508      9.62      3.97
+r2-painter-rest           layout             0/1508        0.00     0.00        0/1508        0.00       0          1508      1510      1510      9.63      3.97
+r2-painter-rest           S1                 1/1508        0.07     0.00        1/1508        0.07       0          1508      1510      1510      9.36      3.91
+r2-painter-rest           RR1                0/1510        0.00     0.00        0/1511        0.00       0          1510      1513      1513      9.61      3.96
+r2-painter-rest           G1                 1/1509        0.07     0.00        1/1509        0.07       0          1509      1511      1511      9.63      3.96
+r2-painter-rest           A6                 0/1510        0.00     0.00        0/1510        0.00       0          1510      1512      1512      9.49      3.98
+r2-painter-rest           K400               3/1443        0.21     0.14        3/1508        0.20       1          1443      1510      1510      9.67      3.97
+r2-rest-bound0            surfaces           0/1505        0.00     0.00        0/1505        0.00       0          1505      1507      1507      9.81      3.98
+r2-rest-bound0            typography         2/1505        0.13     0.07        2/1505        0.13       0          1505      1507      1507      9.66      3.95
+r2-rest-bound0            layout             1/1505        0.07     0.07        1/1505        0.07       0          1505      1507      1507      9.74      3.97
+r2-rest-bound0            S1                 1/1506        0.07     0.07        1/1506        0.07       0          1506      1508      1508      9.82      3.96
+r2-rest-bound0            RR1                0/1508        0.00     0.00        0/1508        0.00       0          1508      1510      1510      9.81      3.98
+r2-rest-bound0            G1                 0/1508        0.00     0.00        0/1508        0.00       0          1508      1510      1510      9.78      3.98
+r2-rest-bound0            A6                 0/1508        0.00     0.00        0/1508        0.00       0          1508      1510      1510      9.84      3.98
+r2-rest-bound0            K400               0/1507        0.00     0.00        0/1508        0.00       0          1507      1510      1510      9.83      3.97
+r2-rest-unbounded         surfaces           1/1504        0.07     0.00        1/1504        0.07       0          1504      1506      1506      9.79      3.98
+r2-rest-unbounded         typography         0/1509        0.00     0.00        0/1509        0.00       0          1509      1511      1511      9.73      3.96
+r2-rest-unbounded         layout             1/1441        0.07     0.07        1/1506        0.07       1          1441      1508      1508      9.77      3.97
+r2-rest-unbounded         S1                 0/1505        0.00     0.00        0/1505        0.00       0          1505      1507      1507      9.80      3.98
+r2-rest-unbounded         RR1                0/1507        0.00     0.00        0/1507        0.00       0          1507      1509      1509      9.61      3.95
+r2-rest-unbounded         G1                 0/1508        0.00     0.00        0/1508        0.00       0          1508      1510      1510      9.77      3.97
+r2-rest-unbounded         A6                 0/1506        0.00     0.00        0/1507        0.00       0          1506      1509      1509      9.74      3.97
+r2-rest-unbounded         K400               0/1506        0.00     0.00        0/1506        0.00       0          1506      1508      1508      9.94      3.95
+
+## of each arm: the largest share of a round, and the rounds above 1 %
+canvas-pulse        surfaces    layer: largest  0.00 % in r1, above 1 %: none              display: largest  0.00 %, above 1 %: none
+canvas-pulse        typography  layer: largest  0.13 % in r1, above 1 %: none              display: largest  0.13 %, above 1 %: none
+canvas-pulse        layout      layer: largest  0.07 % in r1, above 1 %: none              display: largest  0.07 %, above 1 %: none
+canvas-pulse        S1          layer: largest  0.07 % in r2, above 1 %: none              display: largest  0.07 %, above 1 %: none
+canvas-pulse        RR1         layer: largest  0.13 % in r1, above 1 %: none              display: largest  0.13 %, above 1 %: none
+canvas-pulse        G1          layer: largest  0.00 % in r1, above 1 %: none              display: largest  0.00 %, above 1 %: none
+canvas-pulse        A6          layer: largest  0.07 % in r1, above 1 %: none              display: largest  0.07 %, above 1 %: none
+canvas-pulse        K400        layer: largest  0.07 % in r1, above 1 %: none              display: largest  0.07 %, above 1 %: none
+canvas-rest         surfaces    layer: largest  0.00 % in r1, above 1 %: none              display: largest  0.00 %, above 1 %: none
+canvas-rest         typography  layer: largest  0.13 % in r1, above 1 %: none              display: largest  0.13 %, above 1 %: none
+canvas-rest         layout      layer: largest  0.13 % in r1, above 1 %: none              display: largest  0.13 %, above 1 %: none
+canvas-rest         S1          layer: largest  0.13 % in r2, above 1 %: none              display: largest  0.13 %, above 1 %: none
+canvas-rest         RR1         layer: largest  0.14 % in r1, above 1 %: none              display: largest  0.13 %, above 1 %: none
+canvas-rest         G1          layer: largest  0.07 % in r2, above 1 %: none              display: largest  0.07 %, above 1 %: none
+canvas-rest         A6          layer: largest  0.07 % in r1, above 1 %: none              display: largest  0.07 %, above 1 %: none
+canvas-rest         K400        layer: largest  0.14 % in r2, above 1 %: none              display: largest  0.13 %, above 1 %: none
+clip-noneloop       surfaces    layer: largest  0.00 % in r1, above 1 %: none              display: largest  0.00 %, above 1 %: none
+clip-noneloop       typography  layer: largest  0.07 % in r1, above 1 %: none              display: largest  0.07 %, above 1 %: none
+clip-noneloop       layout      layer: largest  0.00 % in r1, above 1 %: none              display: largest  0.00 %, above 1 %: none
+clip-noneloop       S1          layer: largest  0.21 % in r2, above 1 %: none              display: largest  0.20 %, above 1 %: none
+clip-noneloop       RR1         layer: largest  0.00 % in r1, above 1 %: none              display: largest  0.00 %, above 1 %: none
+clip-noneloop       G1          layer: largest  0.13 % in r1, above 1 %: none              display: largest  0.13 %, above 1 %: none
+clip-noneloop       A6          layer: largest  0.07 % in r1, above 1 %: none              display: largest  0.07 %, above 1 %: none
+clip-noneloop       K400        layer: largest  0.20 % in r1, above 1 %: none              display: largest  0.20 %, above 1 %: none
+clip-oneloop        surfaces    layer: largest  0.00 % in r1, above 1 %: none              display: largest  0.00 %, above 1 %: none
+clip-oneloop        typography  layer: largest  0.20 % in r1, above 1 %: none              display: largest  0.20 %, above 1 %: none
+clip-oneloop        layout      layer: largest  0.07 % in r1, above 1 %: none              display: largest  0.07 %, above 1 %: none
+clip-oneloop        S1          layer: largest  0.00 % in r1, above 1 %: none              display: largest  0.00 %, above 1 %: none
+clip-oneloop        RR1         layer: largest  0.13 % in r1, above 1 %: none              display: largest  0.80 %, above 1 %: none
+clip-oneloop        G1          layer: largest  0.20 % in r1, above 1 %: none              display: largest  0.20 %, above 1 %: none
+clip-oneloop        A6          layer: largest  0.21 % in r2, above 1 %: none              display: largest  0.20 %, above 1 %: none
+clip-oneloop        K400        layer: largest  0.20 % in r2, above 1 %: none              display: largest  0.20 %, above 1 %: none
+clip-product        surfaces    layer: largest  0.15 % in r1, above 1 %: none              display: largest  0.13 %, above 1 %: none
+clip-product        typography  layer: largest  0.07 % in r1, above 1 %: none              display: largest  0.07 %, above 1 %: none
+clip-product        layout      layer: largest  0.07 % in r1, above 1 %: none              display: largest  0.07 %, above 1 %: none
+clip-product        S1          layer: largest  0.21 % in r1, above 1 %: none              display: largest  0.20 %, above 1 %: none
+clip-product        RR1         layer: largest  0.07 % in r2, above 1 %: none              display: largest  0.07 %, above 1 %: none
+clip-product        G1          layer: largest  0.07 % in r2, above 1 %: none              display: largest  0.07 %, above 1 %: none
+clip-product        A6          layer: largest  0.13 % in r1, above 1 %: none              display: largest  0.13 %, above 1 %: none
+clip-product        K400        layer: largest  0.13 % in r1, above 1 %: none              display: largest  0.13 %, above 1 %: none
+every-bound0        surfaces    layer: largest  0.13 % in r1, above 1 %: none              display: largest  0.13 %, above 1 %: none
+every-bound0        typography  layer: largest  0.20 % in r2, above 1 %: none              display: largest  0.20 %, above 1 %: none
+every-bound0        layout      layer: largest  0.13 % in r2, above 1 %: none              display: largest  0.13 %, above 1 %: none
+every-bound0        S1          layer: largest  0.20 % in r1, above 1 %: none              display: largest  0.27 %, above 1 %: none
+every-bound0        RR1         layer: largest  0.07 % in r1, above 1 %: none              display: largest  0.07 %, above 1 %: none
+every-bound0        G1          layer: largest  0.14 % in r2, above 1 %: none              display: largest  0.13 %, above 1 %: none
+every-bound0        A6          layer: largest  0.13 % in r2, above 1 %: none              display: largest  0.13 %, above 1 %: none
+every-bound0        K400        layer: largest  0.00 % in r1, above 1 %: none              display: largest  0.00 %, above 1 %: none
+every-product       surfaces    layer: largest  0.00 % in r1, above 1 %: none              display: largest  0.00 %, above 1 %: none
+every-product       typography  layer: largest  0.07 % in r2, above 1 %: none              display: largest  0.07 %, above 1 %: none
+every-product       layout      layer: largest  0.07 % in r1, above 1 %: none              display: largest  0.07 %, above 1 %: none
+every-product       S1          layer: largest  0.07 % in r1, above 1 %: none              display: largest  0.07 %, above 1 %: none
+every-product       RR1         layer: largest  0.13 % in r1, above 1 %: none              display: largest  0.13 %, above 1 %: none
+every-product       G1          layer: largest  0.00 % in r1, above 1 %: none              display: largest  0.00 %, above 1 %: none
+every-product       A6          layer: largest  0.07 % in r1, above 1 %: none              display: largest  0.07 %, above 1 %: none
+every-product       K400        layer: largest  0.07 % in r2, above 1 %: none              display: largest  0.07 %, above 1 %: none
+every-unbounded     surfaces    layer: largest  0.07 % in r2, above 1 %: none              display: largest  0.13 %, above 1 %: none
+every-unbounded     typography  layer: largest  0.00 % in r1, above 1 %: none              display: largest  0.00 %, above 1 %: none
+every-unbounded     layout      layer: largest  0.07 % in r2, above 1 %: none              display: largest  0.07 %, above 1 %: none
+every-unbounded     S1          layer: largest  0.07 % in r1, above 1 %: none              display: largest  0.07 %, above 1 %: none
+every-unbounded     RR1         layer: largest  0.07 % in r2, above 1 %: none              display: largest  0.07 %, above 1 %: none
+every-unbounded     G1          layer: largest  0.20 % in r2, above 1 %: none              display: largest  0.20 %, above 1 %: none
+every-unbounded     A6          layer: largest  0.07 % in r1, above 1 %: none              display: largest  0.07 %, above 1 %: none
+every-unbounded     K400        layer: largest  0.07 % in r1, above 1 %: none              display: largest  0.07 %, above 1 %: none
+none-rest           surfaces    layer: largest  0.13 % in r1, above 1 %: none              display: largest  0.13 %, above 1 %: none
+none-rest           typography  layer: largest  0.07 % in r1, above 1 %: none              display: largest  0.07 %, above 1 %: none
+none-rest           layout      layer: largest  0.07 % in r2, above 1 %: none              display: largest  0.07 %, above 1 %: none
+none-rest           S1          layer: largest  0.21 % in r2, above 1 %: none              display: largest  0.20 %, above 1 %: none
+none-rest           RR1         layer: largest  0.00 % in r1, above 1 %: none              display: largest  0.00 %, above 1 %: none
+none-rest           G1          layer: largest  0.00 % in r1, above 1 %: none              display: largest  0.00 %, above 1 %: none
+none-rest           A6          layer: largest  0.13 % in r1, above 1 %: none              display: largest  0.13 %, above 1 %: none
+none-rest           K400        layer: largest  0.07 % in r1, above 1 %: none              display: largest  0.07 %, above 1 %: none
+painter-pulse       surfaces    layer: largest  0.07 % in r1, above 1 %: none              display: largest  0.07 %, above 1 %: none
+painter-pulse       typography  layer: largest  0.13 % in r2, above 1 %: none              display: largest  0.13 %, above 1 %: none
+painter-pulse       layout      layer: largest  0.00 % in r1, above 1 %: none              display: largest  0.00 %, above 1 %: none
+painter-pulse       S1          layer: largest  0.07 % in r1, above 1 %: none              display: largest  0.07 %, above 1 %: none
+painter-pulse       RR1         layer: largest  0.00 % in r1, above 1 %: none              display: largest  0.00 %, above 1 %: none
+painter-pulse       G1          layer: largest  0.07 % in r2, above 1 %: none              display: largest  0.07 %, above 1 %: none
+painter-pulse       A6          layer: largest  0.07 % in r1, above 1 %: none              display: largest  0.07 %, above 1 %: none
+painter-pulse       K400        layer: largest  0.13 % in r2, above 1 %: none              display: largest  0.13 %, above 1 %: none
+painter-rest        surfaces    layer: largest  0.13 % in r2, above 1 %: none              display: largest  0.13 %, above 1 %: none
+painter-rest        typography  layer: largest  0.27 % in r2, above 1 %: none              display: largest  0.27 %, above 1 %: none
+painter-rest        layout      layer: largest  0.13 % in r1, above 1 %: none              display: largest  0.13 %, above 1 %: none
+painter-rest        S1          layer: largest  0.07 % in r2, above 1 %: none              display: largest  0.07 %, above 1 %: none
+painter-rest        RR1         layer: largest  0.00 % in r1, above 1 %: none              display: largest  0.00 %, above 1 %: none
+painter-rest        G1          layer: largest  0.07 % in r1, above 1 %: none              display: largest  0.07 %, above 1 %: none
+painter-rest        A6          layer: largest  0.00 % in r1, above 1 %: none              display: largest  0.00 %, above 1 %: none
+painter-rest        K400        layer: largest  0.21 % in r2, above 1 %: none              display: largest  0.20 %, above 1 %: none
+rest-bound0         surfaces    layer: largest  0.00 % in r1, above 1 %: none              display: largest  0.00 %, above 1 %: none
+rest-bound0         typography  layer: largest  0.13 % in r2, above 1 %: none              display: largest  0.13 %, above 1 %: none
+rest-bound0         layout      layer: largest  0.07 % in r1, above 1 %: none              display: largest  0.07 %, above 1 %: none
+rest-bound0         S1          layer: largest  0.20 % in r1, above 1 %: none              display: largest  0.20 %, above 1 %: none
+rest-bound0         RR1         layer: largest  0.07 % in r1, above 1 %: none              display: largest  0.07 %, above 1 %: none
+rest-bound0         G1          layer: largest  0.00 % in r1, above 1 %: none              display: largest  0.00 %, above 1 %: none
+rest-bound0         A6          layer: largest  0.07 % in r1, above 1 %: none              display: largest  0.07 %, above 1 %: none
+rest-bound0         K400        layer: largest  0.07 % in r1, above 1 %: none              display: largest  0.07 %, above 1 %: none
+rest-unbounded      surfaces    layer: largest  0.07 % in r2, above 1 %: none              display: largest  0.07 %, above 1 %: none
+rest-unbounded      typography  layer: largest  0.07 % in r1, above 1 %: none              display: largest  0.07 %, above 1 %: none
+rest-unbounded      layout      layer: largest  0.07 % in r1, above 1 %: none              display: largest  0.07 %, above 1 %: none
+rest-unbounded      S1          layer: largest  0.00 % in r1, above 1 %: none              display: largest  0.00 %, above 1 %: none
+rest-unbounded      RR1         layer: largest  0.00 % in r1, above 1 %: none              display: largest  0.00 %, above 1 %: none
+rest-unbounded      G1          layer: largest  0.00 % in r1, above 1 %: none              display: largest  0.00 %, above 1 %: none
+rest-unbounded      A6          layer: largest  0.00 % in r1, above 1 %: none              display: largest  0.00 %, above 1 %: none
+rest-unbounded      K400        layer: largest  0.00 % in r1, above 1 %: none              display: largest  0.00 %, above 1 %: none
+
+## frames missing from the layer's count, and the lines "timeRecords is at its maximum size[64]" of the launch
+r1-canvas-pulse               82 missing,   1 lines,   82.0 a line
+r1-canvas-rest                81 missing,   1 lines,   81.0 a line
+r1-clip-noneloop              80 missing,   1 lines,   80.0 a line
+r1-clip-oneloop               16 missing,   0 lines
+r1-clip-product              211 missing,   3 lines,   70.3 a line
+r1-every-bound0               83 missing,   1 lines,   83.0 a line
+r1-every-product              81 missing,   1 lines,   81.0 a line
+r1-every-unbounded            81 missing,   1 lines,   81.0 a line
+r1-none-rest                  17 missing,   0 lines
+r1-painter-pulse             147 missing,   2 lines,   73.5 a line
+r1-painter-rest               16 missing,   0 lines
+r1-rest-bound0                81 missing,   1 lines,   81.0 a line
+r1-rest-unbounded             83 missing,   1 lines,   83.0 a line
+r2-canvas-pulse               82 missing,   1 lines,   82.0 a line
+r2-canvas-rest                81 missing,   1 lines,   81.0 a line
+r2-clip-noneloop              81 missing,   1 lines,   81.0 a line
+r2-clip-oneloop              135 missing,   2 lines,   67.5 a line
+r2-clip-product               87 missing,   1 lines,   87.0 a line
+r2-every-bound0               83 missing,   1 lines,   83.0 a line
+r2-every-product              16 missing,   0 lines
+r2-every-unbounded            80 missing,   1 lines,   80.0 a line
+r2-none-rest                  83 missing,   1 lines,   83.0 a line
+r2-painter-pulse              81 missing,   1 lines,   81.0 a line
+r2-painter-rest               82 missing,   1 lines,   82.0 a line
+r2-rest-bound0                17 missing,   0 lines
+r2-rest-unbounded             82 missing,   1 lines,   82.0 a line
+launches with a line: 1967 missing over 25 lines, 78.7 a line
+largest share of one entry: 17ms bucket counted 0.2656042496679947 and left out 0.14587892049598833
+the same on the three scenes, arms *-rest and *-pulse: 0.2656042496679947 and 0.06640106241699867

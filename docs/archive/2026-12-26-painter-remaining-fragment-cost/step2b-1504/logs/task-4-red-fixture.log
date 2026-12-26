@@ -1,0 +1,27 @@
+   Compiling package-gate v0.0.0 (<worktrees>/v021-fragment-cost-3/unity/package-gate)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1.07s
+     Running tests/order_fixture.rs (target/debug/deps/order_fixture-506009802709c461)
+
+running 4 tests
+test the_order_fixture_keeps_its_six_nodes_and_their_colours ... ok
+test the_clip_fixture_keeps_its_boxes_and_colours ... FAILED
+test the_order_fixture_is_what_its_source_compiles_to ... ok
+test the_clip_fixture_is_what_its_source_compiles_to ... ok
+
+failures:
+
+---- the_clip_fixture_keeps_its_boxes_and_colours stdout ----
+
+thread 'the_clip_fixture_keeps_its_boxes_and_colours' (211784031) panicked at unity/package-gate/tests/order_fixture.rs:271:5:
+assertion `left == right` failed
+  left: [("clip", false, [0, 0, 960, 680], 0, Some([0, 0, 1])), ("solid-clip", true, [60, 60, 200, 160], 0, None), ("solid", false, [100, 100, 240, 160], 0, Some([1, 0, 0])), ("gradient-clip", true, [60, 300, 200, 160], 0, None), ("gradient", false, [100, 340, 240, 160], 0, Some([0, 1, 0])), ("stroke-clip", true, [360, 60, 200, 160], 0, None), ("stroke", false, [400, 100, 240, 160], 0, Some([1, 1, 1])), ("glyph-clip", true, [360, 300, 260, 135], 0, None), ("glyphs", false, [380, 360, 160, 146], 0, Some([0, 0, 0])), ("outer-clip", true, [660, 60, 240, 240], 0, None), ("inner-clip", true, [700, 100, 160, 260], 0, None), ("nested", false, [720, 120, 170, 280], 0, Some([0, 1, 1]))]
+ right: [("clip", false, [0, 0, 960, 680], 0, Some([0, 0, 1])), ("solid-clip", true, [60, 60, 200, 160], 0, None), ("solid", false, [100, 100, 240, 160], 0, Some([1, 0, 0])), ("gradient-clip", true, [60, 300, 200, 160], 0, None), ("gradient", false, [100, 340, 240, 160], 0, Some([0, 1, 0])), ("stroke-clip", true, [360, 60, 200, 160], 0, None), ("stroke", false, [400, 100, 240, 160], 0, Some([1, 1, 1])), ("glyph-clip", true, [360, 300, 260, 135], 0, None), ("glyphs", false, [380, 360, 160, 146], 0, Some([0, 0, 0])), ("outer-clip", true, [660, 60, 240, 240], 0, None), ("inner-clip", true, [700, 100, 160, 260], 0, None), ("nested", false, [720, 120, 170, 280], 0, Some([0, 1, 1])), ("rounded", false, [60, 600, 200, 120], 40, Some([1, 1, 0])), ("rounded-clip", true, [360, 580, 160, 150], 0, None), ("rounded-one", false, [380, 600, 200, 120], 40, Some([1, 0, 1])), ("rounded-outer-clip", true, [640, 580, 220, 150], 0, None), ("rounded-inner-clip", true, [660, 620, 260, 110], 0, None), ("rounded-two", false, [680, 600, 200, 120], 40, Some([0, 1, 0]))]
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    the_clip_fixture_keeps_its_boxes_and_colours
+
+test result: FAILED. 3 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `-p package-gate --test order_fixture`

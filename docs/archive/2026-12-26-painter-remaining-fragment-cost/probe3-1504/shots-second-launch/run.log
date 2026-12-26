@@ -1,0 +1,9 @@
+== launch player1.apk surfaces p hash 3662cc5a6c09 23:58:06 battery 23.5 C, Thermal Status: 0, rotation 1, Physical size: 1080x2340
+shot surfaces p: scene surfaces arm p: 18:::GRADIENT=4,GRADIENT/box=2,SOLID=5,STROKE=5,TEXT=2; 5 stroke(s), 0 rotated, edge width 1
+== done surfaces 23:58:11 battery 23.5 C
+== launch player1.apk typography p hash 3662cc5a6c09 23:58:27 battery 23.5 C, Thermal Status: 0, rotation 1, Physical size: 1080x2340
+shot typography p: scene typography arm p: 12:::SOLID=5,TEXT=6,TEXT/box=1; 0 stroke(s), 0 rotated, edge width 1
+== done typography 23:58:34 battery 23.5 C
+== launch player1.apk layout p hash 3662cc5a6c09 23:58:49 battery 23.6 C, Thermal Status: 0, rotation 1, Physical size: 1080x2340
+shot layout p: scene layout arm p: 3:::SOLID=2,STROKE=1; 1 stroke(s), 0 rotated, edge width 1
+== done layout 23:58:58 battery 23.6 C

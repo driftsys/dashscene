@@ -1,0 +1,22 @@
+diff --git a/unity/render-gate/DashsceneRenderGate.cs b/unity/render-gate/DashsceneRenderGate.cs
+index 277e3d90..83f22dcd 100644
+--- a/unity/render-gate/DashsceneRenderGate.cs
++++ b/unity/render-gate/DashsceneRenderGate.cs
+@@ -3321,7 +3321,7 @@ public sealed class DashsceneRenderGate : MonoBehaviour
+                 : 0.0f;
+             var sides = new[]
+             {
+-                new Vector2(size.x * 0.5f, size.y + outside),
++                new Vector2(size.x * 0.5f, size.y + outside + 20.0f),
+                 new Vector2(-outside, size.y * 0.5f),
+                 new Vector2(size.x + outside, size.y * 0.5f),
+             };
+@@ -3367,7 +3367,7 @@ public sealed class DashsceneRenderGate : MonoBehaviour
+         var points = new[]
+         {
+             ClipAt("one-box stroke", oneBox, 1, 435, 530, true, Color.white),
+-            ClipAt("one-box stroke", oneBox, 1, 535, 530, false, Color.white),
++            ClipAt("one-box stroke", oneBox, 1, 480, 510, false, Color.white),
+         };
+         foreach (var probe in points)
+         {

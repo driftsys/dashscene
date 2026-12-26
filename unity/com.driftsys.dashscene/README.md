@@ -66,7 +66,7 @@ What is here:
 - `Runtime/DrawRouting.cs`, `PainterRegistry.cs` — which draw path each instance
   takes, the runs the ordered path draws with their material keys, shader
   programs and clip states, the test that an instance needs no clip code, the
-  bound on how many a cut by kind of paint and clip state may give, the ordered
+  bound on how many a cut by shader program and clip state may give, the ordered
   buffer's capacity and its interleaved rows, and when the ordered pass
   subscribes. Engine-independent, and `unity/ffi-check` executes them;
   `BrgPainter` composes them and keeps only the engine calls.

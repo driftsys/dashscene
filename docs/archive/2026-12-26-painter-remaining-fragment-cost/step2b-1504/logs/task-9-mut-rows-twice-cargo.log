@@ -1,0 +1,195 @@
+
+running 32 tests
+................................
+test result: ok. 32 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 5 tests
+.....
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+
+running 3 tests
+...
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+
+running 2 tests
+..
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+
+running 10 tests
+..........
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+
+running 5 tests
+.....
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+
+running 2 tests
+..
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+
+running 29 tests
+...................... 22/29
+the_varyings_carry_what_the_vertex_stage_computes --- FAILED
+. 24/29
+one_function_reads_the_fixed_rows --- FAILED
+....
+failures:
+
+---- the_varyings_carry_what_the_vertex_stage_computes stdout ----
+
+thread 'the_varyings_carry_what_the_vertex_stage_computes' (236084668) panicked at unity/package-gate/tests/fragment_reads.rs:445:5:
+assertion `left == right` failed: unity/com.driftsys.dashscene/Runtime/Shaders/DashsceneInstance.hlsl's DsVertex does not take the instance's rows, its clamped radii and its stroke's band before it chooses the corner.
+  left: "uint4 paint = _DsPaint; uint kind = DsKind(paint.x); float4 corners = _DsCorners; DsRows rows = DsFixedRows(kind, paint.y); float2 halfSize = quad.zw * 0.5; float4 clamped = clamp_radii(halfSize, corners); float2 band = float2(0.0, 0.0); #if DS_DRAWS_STROKES if (kind == DS_KIND_STROKE) { DsRows again = DsFixedRows(kind, paint.y + (input.vertexID / 24u)); band = stroke_band(again.row1.x, again.row1.y); } #endif"
+ right: "uint4 paint = _DsPaint; uint kind = DsKind(paint.x); float4 corners = _DsCorners; DsRows rows = DsFixedRows(kind, paint.y); float2 halfSize = quad.zw * 0.5; float4 clamped = clamp_radii(halfSize, corners); float2 band = float2(0.0, 0.0); #if DS_DRAWS_STROKES if (kind == DS_KIND_STROKE) { band = stroke_band(rows.row1.x, rows.row1.y); } #endif"
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- one_function_reads_the_fixed_rows stdout ----
+
+thread 'one_function_reads_the_fixed_rows' (236084648) panicked at unity/package-gate/tests/fragment_reads.rs:1244:5:
+assertion `left == right` failed
+  left: 2
+ right: 1
+
+
+failures:
+    one_function_reads_the_fixed_rows
+    the_varyings_carry_what_the_vertex_stage_computes
+
+test result: FAILED. 27 passed; 2 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+
+error: test failed, to rerun pass `-p package-gate --test fragment_reads`
+
+running 5 tests
+.....
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 3 tests
+...
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+
+running 11 tests
+...........
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+
+running 2 tests
+..
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 13 tests
+.............
+test result: ok. 13 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+
+running 7 tests
+.......
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+
+running 4 tests
+....
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+
+running 7 tests
+.......
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+
+running 9 tests
+.........
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.08s
+
+
+running 4 tests
+....
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+
+running 25 tests
+.........................
+test result: ok. 25 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 8 tests
+........
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.08s
+
+
+running 2 tests
+..
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 7 tests
+..... 5/7
+the_heap_row_widths_agree_across_the_three_places_that_state_them --- FAILED
+.
+failures:
+
+---- the_heap_row_widths_agree_across_the_three_places_that_state_them stdout ----
+
+thread 'the_heap_row_widths_agree_across_the_three_places_that_state_them' (236085023) panicked at unity/package-gate/tests/sdf_hlsl_is_generated.rs:411:9:
+the ordered path does not contain `if (kind == DS_KIND_STROKE) { band = stroke_band(rows.row1.x, rows.row1.y); }`: it does not take the stroke's colour from the first row and its width and alignment from the second.
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    the_heap_row_widths_agree_across_the_three_places_that_state_them
+
+test result: FAILED. 6 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+error: test failed, to rerun pass `-p package-gate --test sdf_hlsl_is_generated`
+
+running 4 tests
+....
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+
+running 12 tests
+............
+test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+
+running 7 tests
+.......
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.11s
+
+
+running 5 tests
+.....
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+
+running 8 tests
+........
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+
+running 7 tests
+.......
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+error: 2 targets failed:
+    `-p package-gate --test fragment_reads`
+    `-p package-gate --test sdf_hlsl_is_generated`

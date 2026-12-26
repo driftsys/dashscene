@@ -1,0 +1,90 @@
+diff --git a/goldens/dsb/diag-A6.dsb b/goldens/dsb/diag-A6.dsb
+new file mode 100644
+index 0000000000000000000000000000000000000000..6fcca09a3e33f6e3ac54e6d17fa090f3ef3eed32
+GIT binary patch
+literal 492
+zcmeBl33lS;lHy`yZ~#IE21XzTfm0e!{tH}Vu$zB$T}%6A*OfPW)@5sUZ)cpg;`htx
+zhmReBr~;{n=xBfn<UkE*GC4cdsd>A&{$Y*RT(N0y#BCO+aqjyk;u|p8v~|{@V3>XZ
+zFoTPMhk*si;$Ywck{~e<4`h@IkYESWAAlHS=@cL?0b&;*Rsmv=x>f)G{|8b)P;i)m
+zLE#_+!yTZsFGvZ)F+6g!@W?SR@G-~$^|Juo#K0f{<iP-@9ghf@BS)k;3_#yYAccbn
+z%t|o50O%hN7f@KFWG1HTI+_7p#s>@=4zLS>!i+p%b!-eGKr`5Y?6YTl>}SoKX?OO_
+K8N0N!G<yKnRa!#;
+
+literal 0
+HcmV?d00001
+
+diff --git a/goldens/dsb/diag-G1.dsb b/goldens/dsb/diag-G1.dsb
+new file mode 100644
+index 0000000000000000000000000000000000000000..ea411f95ac6d58ffa3cea6c23a09e8e885eb97a2
+GIT binary patch
+literal 420
+zcmeBl33lS;lHy`yZ~#IE21XzTfy;b)vO9h@O}&#AxuV?NI_&hx&n(w}UEzKcz}D=s
+z_;M3O6-YfqM*~zq1!_P(FUzl_qBF))%bmC0`}RF|_Rl>pRqEp#EM6v`aSndG38r5F
+z%-~|+VPFBWI2gEqBuEUz0~u8U#7sc!0K_6d%)r3MAO|E_fNB{SB!D~^C^*c(pm30Z
+z;f@OfgD((+02fdN!d!@chztY60-zcX7j_^wB{MNy*WD0kA|C@gkOY|w1WYjd6o4ES
+zpbJG9WRUCwDQU0=kr2>e53&h_5dbW2pO%(pzk1awI}l#AN(-b1Dy9V#*Ro#)6o-jH
+K%!Hc@RtEqkrbTT4
+
+literal 0
+HcmV?d00001
+
+diff --git a/goldens/dsb/diag-RR1.dsb b/goldens/dsb/diag-RR1.dsb
+new file mode 100644
+index 0000000000000000000000000000000000000000..c06318cb283a877850fa4adcedf47b0a17f985f0
+GIT binary patch
+literal 340
+zcmeBl33lS;lHy`yZ~#IE21XzT0k+576~$G2#qBF!Z9IR@Eu_TgUuRc(;pNxIn{BQ!
+zOnL=T1yT>u(Et^=0;O%XtZ@5sZn5BTwx%<e9v@l3)YraeqfQ#L{i|pf_b)ofVfqEY
+z3@!#91{NTTgMkZ3g2X^PkjXVb%ml;^Kr8~p3=Dh>azK&=sFs020?31bg2N093I`b&
+z?zk{8_yREqZ~;{y%!TNO$S^Q00IKnD0hyALnV7B{6l4gJ;Q^Y?4mO(y$OZ#O88Fr0
+iz`%fv*?{h0VPFHwojv1YKWpYpyR&D`*rlbV*#iKsDLRV)
+
+literal 0
+HcmV?d00001
+
+diff --git a/goldens/dsb/diag-S1.dsb b/goldens/dsb/diag-S1.dsb
+new file mode 100644
+index 0000000000000000000000000000000000000000..ecadc5c46904b0d2a71b39160e35424426a18ddd
+GIT binary patch
+literal 316
+zcmeBl33lS;lHy`yZ~#IE21XzTf$PV5wdOo}6V|4CUjItLzmkI?u2)1N5|?C#d96G4
+zPWlBz6-YfqM*~z~50ox-=w9(+?PZ<1tKS^r{4+jGHd_5t@t0f~Q{UImF3}zZF#Q5x
+z1{VVl0}GJF!N3J1L1G{t$m9|rW&&adAQk~)1_nL`IUvabRLj610p!6z!C?jlg@X(X
+zcU%}4e1RAQxPU4U=0fyCWEdD00M&T7umia%nThGT!G=H+`54%NB*<hSVB`T)Y(RTi
+Z7}$X9vuAwlXU&{xclOK~I|haZdjOQhHw*v(
+
+literal 0
+HcmV?d00001
+
+diff --git a/justfile b/justfile
+index 473ce2aa..452f07d3 100644
+--- a/justfile
++++ b/justfile
+@@ -4271,9 +4271,10 @@ unity-demo-android unity_version="6000.3.23f1" action="cycle" profile="demo-rele
+     # APK is an offset into the APK rather than a file. The three documents that
+     # map are staged; the scenes are what this recipe is for.
+     documents=(
+-      "v03-paint.dsb|paint: fills, strokes, corners, and one image fill the painter refuses|0|false"
+-      "v07-variant-topology.dsb|layout: a variant set, at rest — nothing here can switch it|0|false"
+-      "v018-variant-shelf.dsb|layout: the variant shelf|0|false"
++      "diag-S1.dsb|diag S1|0|false"
++      "diag-RR1.dsb|diag RR1|0|false"
++      "diag-G1.dsb|diag G1|0|false"
++      "diag-A6.dsb|diag A6|0|false"
+     )
+     manifest="${project}/Assets/StreamingAssets/showcase.json"
+     printf '{ "documents": [' > "${manifest}"
+diff --git a/unity/demo/DemoBuild.cs b/unity/demo/DemoBuild.cs
+index 10577c18..f6575682 100644
+--- a/unity/demo/DemoBuild.cs
++++ b/unity/demo/DemoBuild.cs
+@@ -460,6 +460,9 @@ public static class DemoBuild
+         // disarmed (`Runtime/Engine/DashsceneGpuTime.cs`). Read back as the
+         // setting above is, with the same limit.
+         PlayerSettings.enableFrameTimingStats = true;
++        // Scratch, #1504: a missing variant draws the error shader, not a near match.
++        PlayerSettings.strictShaderVariantMatching = true;
++        Debug.Log($"[demo-build] strict variant matching {PlayerSettings.strictShaderVariantMatching}");
+         if (!PlayerSettings.enableFrameTimingStats)
+         {
+             failures.Add(

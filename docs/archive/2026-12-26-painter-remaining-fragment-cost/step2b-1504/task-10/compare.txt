@@ -1,0 +1,241 @@
+## dump
+      42
+       0
+42
+procedural: Text 3, overlay general 4, one kind 21, all 28
+  DS_ONLY_SOLID 3
+  DS_ONLY_SQUARE 3
+  DS_ONLY_LINEAR 3
+  DS_ONLY_RADIAL 3
+  DS_ONLY_ANGULAR 3
+  DS_ONLY_DIAMOND 3
+  DS_ONLY_STROKE 3
+Text-DASHSCENE_PROCEDURAL-DS_HAS_CLIPS.glsl
+Text-DASHSCENE_PROCEDURAL-DS_ONE_CLIP_BOX.glsl
+Text-DASHSCENE_PROCEDURAL.glsl
+UnlitOverlay-DASHSCENE_PROCEDURAL-DS_HAS_CLIPS-DS_HAS_STROKES.glsl
+UnlitOverlay-DASHSCENE_PROCEDURAL-DS_HAS_CLIPS-DS_ONLY_ANGULAR.glsl
+UnlitOverlay-DASHSCENE_PROCEDURAL-DS_HAS_CLIPS-DS_ONLY_DIAMOND.glsl
+UnlitOverlay-DASHSCENE_PROCEDURAL-DS_HAS_CLIPS-DS_ONLY_LINEAR.glsl
+UnlitOverlay-DASHSCENE_PROCEDURAL-DS_HAS_CLIPS-DS_ONLY_RADIAL.glsl
+UnlitOverlay-DASHSCENE_PROCEDURAL-DS_HAS_CLIPS-DS_ONLY_SOLID.glsl
+UnlitOverlay-DASHSCENE_PROCEDURAL-DS_HAS_CLIPS-DS_ONLY_SQUARE.glsl
+UnlitOverlay-DASHSCENE_PROCEDURAL-DS_HAS_CLIPS-DS_ONLY_STROKE.glsl
+UnlitOverlay-DASHSCENE_PROCEDURAL-DS_HAS_CLIPS.glsl
+UnlitOverlay-DASHSCENE_PROCEDURAL-DS_HAS_STROKES.glsl
+UnlitOverlay-DASHSCENE_PROCEDURAL-DS_ONE_CLIP_BOX-DS_ONLY_ANGULAR.glsl
+UnlitOverlay-DASHSCENE_PROCEDURAL-DS_ONE_CLIP_BOX-DS_ONLY_DIAMOND.glsl
+UnlitOverlay-DASHSCENE_PROCEDURAL-DS_ONE_CLIP_BOX-DS_ONLY_LINEAR.glsl
+UnlitOverlay-DASHSCENE_PROCEDURAL-DS_ONE_CLIP_BOX-DS_ONLY_RADIAL.glsl
+UnlitOverlay-DASHSCENE_PROCEDURAL-DS_ONE_CLIP_BOX-DS_ONLY_SOLID.glsl
+UnlitOverlay-DASHSCENE_PROCEDURAL-DS_ONE_CLIP_BOX-DS_ONLY_SQUARE.glsl
+UnlitOverlay-DASHSCENE_PROCEDURAL-DS_ONE_CLIP_BOX-DS_ONLY_STROKE.glsl
+UnlitOverlay-DASHSCENE_PROCEDURAL-DS_ONLY_ANGULAR.glsl
+UnlitOverlay-DASHSCENE_PROCEDURAL-DS_ONLY_DIAMOND.glsl
+UnlitOverlay-DASHSCENE_PROCEDURAL-DS_ONLY_LINEAR.glsl
+UnlitOverlay-DASHSCENE_PROCEDURAL-DS_ONLY_RADIAL.glsl
+UnlitOverlay-DASHSCENE_PROCEDURAL-DS_ONLY_SOLID.glsl
+UnlitOverlay-DASHSCENE_PROCEDURAL-DS_ONLY_SQUARE.glsl
+UnlitOverlay-DASHSCENE_PROCEDURAL-DS_ONLY_STROKE.glsl
+UnlitOverlay-DASHSCENE_PROCEDURAL.glsl
+DOTS 14 of 14 equal the base; 14 in the dump
+task-9: 42 equal
+task-8: differs UnlitOverlay-DASHSCENE_PROCEDURAL-DS_HAS_CLIPS-DS_HAS_STROKES.glsl
+task-8: differs UnlitOverlay-DASHSCENE_PROCEDURAL-DS_HAS_CLIPS-DS_ONLY_STROKE.glsl
+task-8: differs UnlitOverlay-DASHSCENE_PROCEDURAL-DS_HAS_CLIPS.glsl
+task-8: differs UnlitOverlay-DASHSCENE_PROCEDURAL-DS_HAS_STROKES.glsl
+task-8: differs UnlitOverlay-DASHSCENE_PROCEDURAL-DS_ONE_CLIP_BOX-DS_ONLY_STROKE.glsl
+task-8: differs UnlitOverlay-DASHSCENE_PROCEDURAL-DS_ONLY_STROKE.glsl
+task-8: differs UnlitOverlay-DASHSCENE_PROCEDURAL.glsl
+task-8: 35 equal
+base: differs Text-DASHSCENE_PROCEDURAL-DS_HAS_CLIPS.glsl
+base: differs Text-DASHSCENE_PROCEDURAL-DS_ONE_CLIP_BOX.glsl
+base: differs Text-DASHSCENE_PROCEDURAL.glsl
+base: differs UnlitOverlay-DASHSCENE_PROCEDURAL-DS_HAS_CLIPS-DS_HAS_STROKES.glsl
+base: absent UnlitOverlay-DASHSCENE_PROCEDURAL-DS_HAS_CLIPS-DS_ONLY_ANGULAR.glsl
+base: absent UnlitOverlay-DASHSCENE_PROCEDURAL-DS_HAS_CLIPS-DS_ONLY_DIAMOND.glsl
+base: absent UnlitOverlay-DASHSCENE_PROCEDURAL-DS_HAS_CLIPS-DS_ONLY_LINEAR.glsl
+base: absent UnlitOverlay-DASHSCENE_PROCEDURAL-DS_HAS_CLIPS-DS_ONLY_RADIAL.glsl
+base: differs UnlitOverlay-DASHSCENE_PROCEDURAL-DS_HAS_CLIPS-DS_ONLY_SOLID.glsl
+base: absent UnlitOverlay-DASHSCENE_PROCEDURAL-DS_HAS_CLIPS-DS_ONLY_SQUARE.glsl
+base: differs UnlitOverlay-DASHSCENE_PROCEDURAL-DS_HAS_CLIPS-DS_ONLY_STROKE.glsl
+base: differs UnlitOverlay-DASHSCENE_PROCEDURAL-DS_HAS_CLIPS.glsl
+base: differs UnlitOverlay-DASHSCENE_PROCEDURAL-DS_HAS_STROKES.glsl
+base: absent UnlitOverlay-DASHSCENE_PROCEDURAL-DS_ONE_CLIP_BOX-DS_ONLY_ANGULAR.glsl
+base: absent UnlitOverlay-DASHSCENE_PROCEDURAL-DS_ONE_CLIP_BOX-DS_ONLY_DIAMOND.glsl
+base: absent UnlitOverlay-DASHSCENE_PROCEDURAL-DS_ONE_CLIP_BOX-DS_ONLY_LINEAR.glsl
+base: absent UnlitOverlay-DASHSCENE_PROCEDURAL-DS_ONE_CLIP_BOX-DS_ONLY_RADIAL.glsl
+base: differs UnlitOverlay-DASHSCENE_PROCEDURAL-DS_ONE_CLIP_BOX-DS_ONLY_SOLID.glsl
+base: absent UnlitOverlay-DASHSCENE_PROCEDURAL-DS_ONE_CLIP_BOX-DS_ONLY_SQUARE.glsl
+base: differs UnlitOverlay-DASHSCENE_PROCEDURAL-DS_ONE_CLIP_BOX-DS_ONLY_STROKE.glsl
+base: absent UnlitOverlay-DASHSCENE_PROCEDURAL-DS_ONLY_ANGULAR.glsl
+base: absent UnlitOverlay-DASHSCENE_PROCEDURAL-DS_ONLY_DIAMOND.glsl
+base: absent UnlitOverlay-DASHSCENE_PROCEDURAL-DS_ONLY_LINEAR.glsl
+base: absent UnlitOverlay-DASHSCENE_PROCEDURAL-DS_ONLY_RADIAL.glsl
+base: differs UnlitOverlay-DASHSCENE_PROCEDURAL-DS_ONLY_SOLID.glsl
+base: absent UnlitOverlay-DASHSCENE_PROCEDURAL-DS_ONLY_SQUARE.glsl
+base: differs UnlitOverlay-DASHSCENE_PROCEDURAL-DS_ONLY_STROKE.glsl
+base: differs UnlitOverlay-DASHSCENE_PROCEDURAL.glsl
+base: gone UnlitOverlay-DASHSCENE_PROCEDURAL-DS_HAS_CLIPS-DS_ONLY_GRADIENT.glsl
+base: gone UnlitOverlay-DASHSCENE_PROCEDURAL-DS_ONE_CLIP_BOX-DS_ONLY_GRADIENT.glsl
+base: gone UnlitOverlay-DASHSCENE_PROCEDURAL-DS_ONLY_GRADIENT.glsl
+base: 14 equal
+## committed build, demo pictures
+--- task-9/compare task-10/compare 0 0
+00.png               640x480 RGBA  0 pixels differ, largest 0 levels
+01.png               640x480 RGBA  0 pixels differ, largest 0 levels
+02.png               640x480 RGBA  0 pixels differ, largest 0 levels
+03.png               640x480 RGBA  0 pixels differ, largest 0 levels
+04.png               640x480 RGBA  0 pixels differ, largest 0 levels
+05.png               640x480 RGBA  0 pixels differ, largest 0 levels
+06.png               640x480 RGBA  0 pixels differ, largest 0 levels
+7 pictures compared, 0 failed, limits 0 pixels and 0 levels
+exit 0
+--- task-10/compare task-10/gate-cut/commit-None/painter 0 0
+00.png               640x480 RGBA  0 pixels differ, largest 0 levels
+01.png               640x480 RGBA  0 pixels differ, largest 0 levels
+02.png               640x480 RGBA  0 pixels differ, largest 0 levels
+03.png               640x480 RGBA  0 pixels differ, largest 0 levels
+04.png               640x480 RGBA  0 pixels differ, largest 0 levels
+05.png               640x480 RGBA  0 pixels differ, largest 0 levels
+06.png               640x480 RGBA  0 pixels differ, largest 0 levels
+7 pictures compared, 0 failed, limits 0 pixels and 0 levels
+exit 0
+--- task-3/compare task-10/gate-cut/commit-FullQuadStrokes/painter 0 0
+00.png               640x480 RGBA  0 pixels differ, largest 0 levels
+01.png               640x480 RGBA  0 pixels differ, largest 0 levels
+02.png               640x480 RGBA  0 pixels differ, largest 0 levels
+03.png               640x480 RGBA  0 pixels differ, largest 0 levels
+04.png               640x480 RGBA  0 pixels differ, largest 0 levels
+05.png               640x480 RGBA  0 pixels differ, largest 0 levels
+06.png               640x480 RGBA  0 pixels differ, largest 0 levels
+7 pictures compared, 0 failed, limits 0 pixels and 0 levels
+exit 0
+--- base/compare task-10/gate-cut/commit-FullQuadStrokes/painter 200 2
+00.png               640x480 RGBA  2 pixels differ, largest 1 levels
+01.png               640x480 RGBA  1 pixels differ, largest 1 levels
+02.png               640x480 RGBA  0 pixels differ, largest 0 levels
+03.png               640x480 RGBA  0 pixels differ, largest 0 levels
+04.png               640x480 RGBA  0 pixels differ, largest 0 levels
+05.png               640x480 RGBA  0 pixels differ, largest 0 levels
+06.png               640x480 RGBA  0 pixels differ, largest 0 levels
+7 pictures compared, 0 failed, limits 200 pixels and 2 levels
+exit 0
+--- task-10/gate-cut/commit-FullQuadStrokes/painter task-10/gate-cut/commit-None/painter 1000000 1
+00.png               640x480 RGBA  243 pixels differ, largest 1 levels
+01.png               640x480 RGBA  0 pixels differ, largest 0 levels
+02.png               640x480 RGBA  80 pixels differ, largest 1 levels
+03.png               640x480 RGBA  0 pixels differ, largest 0 levels
+04.png               640x480 RGBA  0 pixels differ, largest 0 levels
+05.png               640x480 RGBA  0 pixels differ, largest 0 levels
+06.png               640x480 RGBA  0 pixels differ, largest 0 levels
+7 pictures compared, 0 failed, limits 1000000 pixels and 1 levels
+exit 0
+--- base/compare task-10/compare 200 2
+00.png               640x480 RGBA  245 pixels differ, largest 1 levels  FAIL
+01.png               640x480 RGBA  1 pixels differ, largest 1 levels
+02.png               640x480 RGBA  80 pixels differ, largest 1 levels
+03.png               640x480 RGBA  0 pixels differ, largest 0 levels
+04.png               640x480 RGBA  0 pixels differ, largest 0 levels
+05.png               640x480 RGBA  0 pixels differ, largest 0 levels
+06.png               640x480 RGBA  0 pixels differ, largest 0 levels
+7 pictures compared, 1 failed, limits 200 pixels and 2 levels
+exit 1
+## render frames
+--- base/render task-10/render 0 0 --names control.png,cutout-high.png,cutout-low.png,order.png
+control.png          1024x768 RGBA  0 pixels differ, largest 0 levels
+cutout-high.png      1024x768 RGBA  0 pixels differ, largest 0 levels
+cutout-low.png       1024x768 RGBA  0 pixels differ, largest 0 levels
+order.png            1024x768 RGBA  0 pixels differ, largest 0 levels
+4 pictures compared, 0 failed, limits 0 pixels and 0 levels
+exit 0
+--- base/render task-10/render 1000000 1 --names overlay.png,settle.png,settle-1.png,settle-60.png,thread-cost.png
+overlay.png          1024x768 RGBA  741 pixels differ, largest 1 levels
+settle-1.png         1024x768 RGBA  741 pixels differ, largest 1 levels
+settle-60.png        1024x768 RGBA  741 pixels differ, largest 1 levels
+settle.png           1024x768 RGBA  1209 pixels differ, largest 1 levels
+thread-cost.png      1024x768 RGBA  741 pixels differ, largest 1 levels
+5 pictures compared, 0 failed, limits 1000000 pixels and 1 levels
+exit 0
+--- task-5/render task-10/render 1000000 1 --names clip.png,clip-general.png,clip-general-unclipped.png,clip-loop.png,clip-hard.png
+clip-general-unclipped.png 1024x768 RGBA  0 pixels differ, largest 0 levels
+clip-general.png     1024x768 RGBA  0 pixels differ, largest 0 levels
+clip-hard.png        1024x768 RGBA  0 pixels differ, largest 0 levels
+clip-loop.png        1024x768 RGBA  1 pixels differ, largest 1 levels
+clip.png             1024x768 RGBA  1 pixels differ, largest 1 levels
+5 pictures compared, 0 failed, limits 1000000 pixels and 1 levels
+exit 0
+--- task-9/render task-10/render 0 0
+clip-general-unclipped.png 1024x768 RGBA  0 pixels differ, largest 0 levels
+clip-general.png     1024x768 RGBA  0 pixels differ, largest 0 levels
+clip-hard.png        1024x768 RGBA  0 pixels differ, largest 0 levels
+clip-loop.png        1024x768 RGBA  0 pixels differ, largest 0 levels
+clip.png             1024x768 RGBA  0 pixels differ, largest 0 levels
+control.png          1024x768 RGBA  0 pixels differ, largest 0 levels
+cutout-high.png      1024x768 RGBA  0 pixels differ, largest 0 levels
+cutout-low.png       1024x768 RGBA  0 pixels differ, largest 0 levels
+order.png            1024x768 RGBA  0 pixels differ, largest 0 levels
+overlay.png          1024x768 RGBA  0 pixels differ, largest 0 levels
+settle-1.png         1024x768 RGBA  0 pixels differ, largest 0 levels
+settle-60.png        1024x768 RGBA  0 pixels differ, largest 0 levels
+settle.png           1024x768 RGBA  0 pixels differ, largest 0 levels
+stroke-full.png      1024x768 RGBA  0 pixels differ, largest 0 levels
+stroke-loop.png      1024x768 RGBA  0 pixels differ, largest 0 levels
+stroke.png           1024x768 RGBA  0 pixels differ, largest 0 levels
+thread-cost.png      1024x768 RGBA  0 pixels differ, largest 0 levels
+17 pictures compared, 0 failed, limits 0 pixels and 0 levels
+exit 0
+## stroke takes
+--- task-8/render task-10/render 0 0 --names stroke-full.png
+stroke-full.png      1024x768 RGBA  0 pixels differ, largest 0 levels
+1 pictures compared, 0 failed, limits 0 pixels and 0 levels
+exit 0
+--- task-8/render task-10/render 1000000 1 --names stroke.png,stroke-loop.png
+stroke-loop.png      1024x768 RGBA  3387 pixels differ, largest 1 levels
+stroke.png           1024x768 RGBA  3387 pixels differ, largest 1 levels
+2 pictures compared, 0 failed, limits 1000000 pixels and 1 levels
+exit 0
+--- task-10/pair/a task-10/pair/b 1000000 1
+stroke-loop.png      1024x768 RGBA  3387 pixels differ, largest 1 levels
+stroke.png           1024x768 RGBA  3387 pixels differ, largest 1 levels
+2 pictures compared, 0 failed, limits 1000000 pixels and 1 levels
+exit 0
+## edges
+wide top     pixel  179 exact 0.320 picture 0.319..0.319 over 41 samples, contrast 188, rule exact, off by 0.0009
+wide bottom  pixel  274 exact 0.347 picture 0.346..0.346 over 41 samples, contrast 188, rule exact, off by 0.0009
+wide left    pixel  126 exact 0.333 picture 0.335..0.335 over 41 samples, contrast 188, rule exact, off by 0.0018
+wide right   pixel  613 exact 0.333 picture 0.335..0.335 over 41 samples, contrast 188, rule exact, off by 0.0018
+one  top     pixel  281 exact 0.987 picture 0.992..0.992 over 41 samples, contrast 132, rule exact, off by 0.0058
+one  bottom  pixel  375 exact 0.680 picture 0.682..0.682 over 41 samples, contrast 132, rule exact, off by 0.0018
+one  left    pixel  126 exact 0.333 picture 0.333..0.333 over 41 samples, contrast 132, rule exact, off by 0.0000
+one  right   pixel  286 exact 0.667 picture 0.667..0.667 over 41 samples, contrast 132, rule exact, off by 0.0000
+two  top     pixel  281 exact 0.987 picture 0.992..0.992 over 41 samples, contrast 132, rule exact, off by 0.0058
+two  bottom  pixel  307 exact 0.680 picture 0.682..0.682 over 41 samples, contrast 132, rule exact, off by 0.0018
+two  left    pixel  293 exact 0.667 picture 0.667..0.667 over 17 samples, contrast 132, rule exact, off by 0.0000
+two  right   pixel  373 exact 0.333 picture 0.333..0.333 over 17 samples, contrast 132, rule exact, off by 0.0000
+tall top     pixel  179 exact 0.320 picture 0.323..0.323 over 41 samples, contrast 158, rule exact, off by 0.0028
+tall bottom  pixel  375 exact 0.680 picture 0.684..0.684 over 41 samples, contrast 158, rule exact, off by 0.0035
+tall left    pixel   26 exact 0.333 picture 0.335..0.335 over 41 samples, contrast 158, rule exact, off by 0.0021
+tall right   pixel  119 exact 1.000 picture 1.000..1.000 over 41 samples, contrast 158, rule exact, off by 0.0000
+tall right   pixel  120 exact 0.000 picture 0.000..0.000 over 41 samples, contrast 158, rule exact, off by 0.0000
+17 edge pixels, 0 over 0.015 from the exact value, 0 failed
+exit 0
+wide top     pixel  179 exact 0.320 picture 0.319..0.319 over 41 samples, contrast 188, rule exact, off by 0.0009
+wide bottom  pixel  274 exact 0.347 picture 0.346..0.346 over 41 samples, contrast 188, rule exact, off by 0.0009
+wide left    pixel  126 exact 0.333 picture 0.335..0.335 over 41 samples, contrast 188, rule exact, off by 0.0018
+wide right   pixel  613 exact 0.333 picture 0.335..0.335 over 41 samples, contrast 188, rule exact, off by 0.0018
+one  top     pixel  281 exact 0.987 picture 0.992..0.992 over 41 samples, contrast 132, rule exact, off by 0.0058
+one  bottom  pixel  375 exact 0.680 picture 0.682..0.682 over 41 samples, contrast 132, rule exact, off by 0.0018
+one  left    pixel  126 exact 0.333 picture 0.333..0.333 over 41 samples, contrast 132, rule exact, off by 0.0000
+one  right   pixel  286 exact 0.667 picture 0.667..0.667 over 41 samples, contrast 132, rule exact, off by 0.0000
+two  top     pixel  281 exact 0.987 picture 0.992..0.992 over 41 samples, contrast 132, rule exact, off by 0.0058
+two  bottom  pixel  307 exact 0.680 picture 0.682..0.682 over 41 samples, contrast 132, rule exact, off by 0.0018
+two  left    pixel  293 exact 0.667 picture 0.667..0.667 over 17 samples, contrast 132, rule exact, off by 0.0000
+two  right   pixel  373 exact 0.333 picture 0.333..0.333 over 17 samples, contrast 132, rule exact, off by 0.0000
+tall top     pixel  179 exact 0.320 picture 0.323..0.323 over 41 samples, contrast 158, rule exact, off by 0.0028
+tall bottom  pixel  375 exact 0.680 picture 0.684..0.684 over 41 samples, contrast 158, rule exact, off by 0.0035
+tall left    pixel   26 exact 0.333 picture 0.335..0.335 over 41 samples, contrast 158, rule exact, off by 0.0021
+tall right   pixel  119 exact 1.000 picture 1.000..1.000 over 41 samples, contrast 158, rule exact, off by 0.0000
+tall right   pixel  120 exact 0.000 picture 0.000..0.000 over 41 samples, contrast 158, rule exact, off by 0.0000
+17 edge pixels, 0 over 0.015 from the exact value, 0 failed
+exit 0

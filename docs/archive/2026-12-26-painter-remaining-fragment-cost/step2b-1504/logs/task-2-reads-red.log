@@ -1,0 +1,77 @@
+   Compiling bitflags v2.13.1
+   Compiling hashbrown v0.17.1
+   Compiling safe_arch v0.7.4
+   Compiling naga v30.0.0
+   Compiling serde_core v1.0.229
+   Compiling serde v1.0.229
+   Compiling once_cell v1.21.4
+   Compiling wide v0.7.33
+   Compiling png v0.18.1
+   Compiling flatbuffers v25.12.19
+   Compiling dashbuf v0.0.0 (<worktrees>/v021-fragment-cost-3/crates/dashbuf)
+   Compiling indexmap v2.14.0
+   Compiling image v0.25.10
+   Compiling naga-types v30.0.0
+   Compiling simba v0.9.1
+   Compiling dashscene-validator v0.0.0 (<worktrees>/v021-fragment-cost-3/crates/dashscene-validator)
+   Compiling serde_json v1.0.157
+   Compiling nalgebra v0.34.2
+   Compiling package-gate v0.0.0 (<worktrees>/v021-fragment-cost-3/unity/package-gate)
+   Compiling fdsm v0.8.0
+   Compiling dashc v0.0.0 (<worktrees>/v021-fragment-cost-3/crates/dashc)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 20.03s
+     Running tests/fragment_reads.rs (target/debug/deps/fragment_reads-bc43cf91a0216904)
+
+running 28 tests
+test an_assignment_is_told_from_a_read ... ok
+test a_branch_ends_at_its_own_directive ... ok
+test each_kind_reads_its_own_rows ... ok
+test both_paths_read_a_gradient_with_the_same_two_functions ... ok
+test each_arm_asks_for_its_own_kinds_rows ... ok
+test an_edge_width_of_zero_or_less_is_a_hard_edge_on_the_ordered_path ... FAILED
+test a_kind_keyword_makes_the_kind_a_constant_on_the_ordered_path_alone ... ok
+test every_function_is_named_with_the_stage_that_runs_it ... ok
+test both_paths_map_a_glyph_with_the_same_two_functions ... ok
+test each_sampled_texture_is_declared_once_at_full_precision ... ok
+test the_angular_tolerance_is_a_fraction_of_a_pixel_in_the_handle_frame ... ok
+test every_storage_buffer_is_named_here ... ok
+test no_macro_replaces_a_name_that_is_not_the_packages ... ok
+test the_batch_renderer_group_branch_keeps_the_listed_terms ... ok
+test the_editor_gates_sample_has_every_storage_buffer ... ok
+test the_entry_points_are_the_pinned_stage_functions ... ok
+test no_other_file_and_no_macro_reaches_the_instance_row_or_a_table ... ok
+test one_function_reads_a_clip_box_for_the_loop_and_for_the_one_box_program ... FAILED
+test the_fragment_stage_changes_no_value_that_crosses ... ok
+test the_varyings_carry_what_the_vertex_stage_computes ... ok
+test the_stage_wrappers_pass_the_interpolants_through ... ok
+test the_ordered_macro_follows_the_procedural_keyword ... ok
+test the_fragment_stage_reads_only_what_crosses ... ok
+test the_fragment_stage_loads_no_instance_row ... ok
+test one_function_reads_the_fixed_rows ... ok
+test the_per_pixel_parts_do_no_per_corner_work ... ok
+test the_ordered_fragment_stage_only_evaluates ... ok
+test the_vertex_stage_reads_no_more_buffers_than_vulkan_guarantees ... ok
+
+failures:
+
+---- an_edge_width_of_zero_or_less_is_a_hard_edge_on_the_ordered_path stdout ----
+
+thread 'an_edge_width_of_zero_or_less_is_a_hard_edge_on_the_ordered_path' (203700395) panicked at unity/package-gate/tests/fragment_reads.rs:822:5:
+assertion `left == right` failed: unity/com.driftsys.dashscene/Runtime/Shaders/DashsceneInstance.hlsl's DsScaledDistance does not give the ramps of the general program the distance whose coverage is that of a zero edge width, or another program tests the width for every pixel.
+  left: "float DsScaledDistance(float d) { return _DsGlobals.x > 0.0 ? d : 0.5 - coverage(d, 0.0);"
+ right: "float DsScaledDistance(float d) { #if DS_GENERAL return _DsGlobals.x > 0.0 ? d : 0.5 - coverage(d, 0.0); #else return d; #endif"
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- one_function_reads_a_clip_box_for_the_loop_and_for_the_one_box_program stdout ----
+
+thread 'one_function_reads_a_clip_box_for_the_loop_and_for_the_one_box_program' (203700415) panicked at unity/package-gate/tests/fragment_reads.rs:751:9:
+unity/com.driftsys.dashscene/Runtime/Shaders/DashsceneInstance.hlsl does not contain `#if DS_ORDERED && DS_ONE_CLIP_BOX && !DS_GENERAL #define DS_CLIP_BOX 1 #else #define DS_CLIP_BOX 0 #endif`: a program that draws every kind can read a clip box in the vertex stage, as a fifth storage buffer.
+
+
+failures:
+    an_edge_width_of_zero_or_less_is_a_hard_edge_on_the_ordered_path
+    one_function_reads_a_clip_box_for_the_loop_and_for_the_one_box_program
+
+test result: FAILED. 26 passed; 2 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
+
+error: test failed, to rerun pass `-p package-gate --test fragment_reads`

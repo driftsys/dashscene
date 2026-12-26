@@ -1,0 +1,15 @@
+diff --git a/unity/com.driftsys.dashscene/Runtime/Shaders/DashsceneInstance.hlsl b/unity/com.driftsys.dashscene/Runtime/Shaders/DashsceneInstance.hlsl
+index c4ba8404..d525dc48 100644
+--- a/unity/com.driftsys.dashscene/Runtime/Shaders/DashsceneInstance.hlsl
++++ b/unity/com.driftsys.dashscene/Runtime/Shaders/DashsceneInstance.hlsl
+@@ -1089,8 +1089,8 @@ DsVaryings DsVertex(DsAttributes input)
+     // can be missed or drawn twice.
+     float depth = stroke_hole_inset(band.x, clamped, _DsGlobals.x);
+     float2 centre = quad.xy + halfSize;
+-    float2 holeLo = clamp(min(quad.xy + depth.xx, centre), lo, hi);
+-    float2 holeHi = clamp(max(quad.xy + quad.zw - depth.xx, centre), lo, hi);
++    float2 holeLo = clamp(quad.xy + depth.xx, lo, hi);
++    float2 holeHi = clamp(quad.xy + quad.zw - depth.xx, lo, hi);
+     float3 corner = DsRingCorner(input.vertexID);
+     float2 low = corner.z > 0.5 ? holeLo : lo;
+     float2 high = corner.z > 0.5 ? holeHi : hi;

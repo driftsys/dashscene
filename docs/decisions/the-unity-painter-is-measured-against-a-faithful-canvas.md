@@ -514,9 +514,22 @@ either.** Story #1504's step 2a moved the arithmetic that is constant or linear
 over a quad to the vertex stage, and draws each run with a program for its kind
 of paint and its clip state. On two rounds, at rest and in a transition, the
 painter's GPU time is below the Canvas's on `layout` and above it on `surfaces`
-and `typography`. The criterion is not ruled on before step 2b, when the six
-rows are taken again. The numbers are in `docs/design/android-toolchain.md`,
-"The run programs, an interim reading (2026-12-25)".
+and `typography`. The criterion is not ruled on before the six rows are taken
+again. The numbers are in `docs/design/android-toolchain.md`, "The run programs,
+an interim reading (2026-12-25)".
+
+**A third interim reading, of 2026-12-26, does not rule on the criterion
+either.** Story #1504's step 2b added programs for square solids and for each
+gradient type, and draws a stroke without its empty middle. The painter's
+`gpuFrameTime` mean is then below the Canvas's on all six rows, on `typography`
+in a transition by less than the band. **That is not a GPU verdict**: the
+panel-rate test of D1 fails on five of the rows, only `layout` in a transition
+passes it, and no `frameReady` cadence was taken. Process CPU per frame has no
+result at rest on any scene, by D1's band, and is below the Canvas's in a
+transition, with a count of frames that is not the one of D1's tool. The retake
+of the six rows has to pass the panel-rate test in every round, or take the
+cadence. The numbers are in `docs/design/android-toolchain.md`, "The remaining
+fragment cost, an interim reading (2026-12-26)".
 
 **The budget record's D1 is met by the Unity painter**: `surfaces` at the panel
 rate in all three takes, at rest and in a transition.

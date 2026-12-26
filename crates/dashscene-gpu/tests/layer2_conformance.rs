@@ -64,10 +64,10 @@
 //! 512-row quadrature.
 //!
 //! Not all of them are, and saying so is the point. `coverage`, the four
-//! gradient parameterizations and the per-pixel parts of those five have
-//! expectations transliterated from the same expression the shader uses,
-//! because those functions *are* their definitions and there is no second
-//! derivation to write. They still catch a WGSL-side
+//! gradient parameterizations, the per-pixel parts of those five and
+//! `stroke_hole_inset` have expectations transliterated from the same
+//! expression the shader uses, because those functions *are* their definitions
+//! and there is no second derivation to write. They still catch a WGSL-side
 //! error, which mutation testing confirms, but they check the transliteration
 //! and not the mathematics, and a reader should not think otherwise. Every case
 //! in the file carries a `reference` field saying which it is.
@@ -843,6 +843,18 @@ fn reference_stroke_band_coverage(past_hi: f32, past_lo: f32) -> f32 {
     ((-past_hi).min(0.5) - (-past_lo).max(-0.5)).clamp(0.0, 1.0)
 }
 
+/// The depth inside a box from which its stroke covers nothing —
+/// transliterated, because the depth is its own definition.
+/// [`a_stroke_covers_nothing_inside_its_hole`] is what checks that it is deep
+/// enough.
+fn reference_stroke_hole_inset(band_lo: f32, radii: [f32; 4], margin: f32) -> f32 {
+    let mut ordered = radii;
+    ordered.sort_by(f32::total_cmp);
+    let band_depth = if band_lo < 0.0 { -band_lo } else { 0.0 };
+    let corner_depth = if ordered[3] < 0.0 { 0.0 } else { ordered[3] };
+    band_depth + corner_depth + margin
+}
+
 /// One gradient parameterization at a point of the handle frame —
 /// transliterated, because each is its own definition.
 ///
@@ -1010,6 +1022,11 @@ fn reference_value(function: &str, args: &[Value]) -> Vec<f64> {
             scalar(args, 2),
             scalar(args, 3),
         ) as f64],
+        "stroke_hole_inset" => {
+            vec![
+                reference_stroke_hole_inset(scalar(args, 0), vec4(args, 1), scalar(args, 2)) as f64,
+            ]
+        }
         // Evaluated at the argument the *shader* sees, not at the decimal the
         // file spells: the claim is that `erf_approx` is within 1e-3 of the
         // error function at its f32 input, so the reference rounds to f32
@@ -1087,6 +1104,7 @@ probed_functions! {
     the_recorded_stroke_bands_match_the_reference => "stroke_band",
     the_recorded_stroke_band_coverage_matches_the_reference => "stroke_band_coverage",
     the_recorded_stroke_coverage_matches_the_reference => "stroke_coverage",
+    the_recorded_stroke_hole_insets_match_the_reference => "stroke_hole_inset",
     the_recorded_error_function_matches_the_reference => "erf_approx",
     the_recorded_blurred_boxes_match_the_reference => "blurred_rounded_box",
 }
@@ -1119,6 +1137,7 @@ fn entry_point_for(function: &str) -> &'static str {
         "stroke_band" => "probe_stroke_band",
         "stroke_band_coverage" => "probe_stroke_band_coverage",
         "stroke_coverage" => "probe_stroke_coverage",
+        "stroke_hole_inset" => "probe_stroke_hole_inset",
         "erf_approx" => "probe_erf",
         "blurred_rounded_box" => "probe_blurred_rounded_box",
         other => panic!("{TABLE_PATH} names {other}, which this suite cannot dispatch"),
@@ -1287,6 +1306,16 @@ fn dispatch(case: &FunctionCase) -> (&'static str, Vec<Probe>, Vec<[f32; 4]>) {
                 });
             }
             "probe_stroke_coverage"
+        }
+        "stroke_hole_inset" => {
+            for probe in &case.probes {
+                probes.push(Probe {
+                    v0: vec4(&probe.args, 1),
+                    v1: [scalar(&probe.args, 0), scalar(&probe.args, 2), 0.0, 0.0],
+                    ..Probe::default()
+                });
+            }
+            "probe_stroke_hole_inset"
         }
         "coverage_ramp" | "erf_approx" => {
             for probe in &case.probes {
@@ -2213,6 +2242,15 @@ const CASE_SPECS: &[CaseSpec] = &[
                     shader used before story #579 fails it, a faithful port does not",
     },
     CaseSpec {
+        name: "stroke_hole_inset",
+        signature: "stroke_hole_inset(band_lo: f32, radii: vec4f, margin: f32) -> f32",
+        arguments: &["band_lo", "radii", "margin"],
+        result: "f32",
+        tolerance: 1e-5,
+        reference: "transliterated — the depth is its own definition. That no stroke coverage \
+                    is left below it is a property, a_stroke_covers_nothing_inside_its_hole",
+    },
+    CaseSpec {
         name: "erf_approx",
         signature: "erf_approx(x: f32) -> f32",
         arguments: &["x"],
@@ -2264,6 +2302,11 @@ fn fixture_args(function: &str) -> Vec<Vec<Value>> {
             // corners rather than the two that meet an edge passed all three.
             vec![json!([50.0, 30.0]), json!([70.0, 60.0, 0.0, 0.0])],
             vec![json!([50.0, 30.0]), json!([0.0, 50.0, 40.0, 0.0])],
+            // Radii below zero keep their sign, with no clamping and beside an
+            // over-subscribed edge.
+            vec![json!([50.0, 30.0]), json!([-6.0, -4.0, -8.0, -2.0])],
+            vec![json!([50.0, 30.0]), json!([-6.0, 16.0, 4.0, 8.0])],
+            vec![json!([20.0, 10.0]), json!([-6.0, 48.0, 32.0, 8.0])],
         ],
         "rounded_box_sdf" => {
             // A spread of points and boxes: inside, outside, on an edge, in a
@@ -2577,6 +2620,30 @@ fn fixture_args(function: &str) -> Vec<Vec<Value>> {
                 for align in [0.0f64, 1.0, 2.0] {
                     for d in [-3.0f64, -1.0, 0.0, 1.0, 3.0] {
                         rows.push(vec![json!(d), json!(4.0), json!(align), json!(aa)]);
+                    }
+                }
+            }
+            rows
+        }
+        "stroke_hole_inset" => {
+            // The lower limit of a stroke 4 wide that is Inside, Center and
+            // Outside, and one above zero, which adds nothing to the depth. An
+            // Outside stroke's limit is also that of every stroke of width 0.
+            let mut rows = Vec::new();
+            for band_lo in [-4.0f64, -2.0, 0.0, 1.5] {
+                // No radius, then the largest in each of the four places, then
+                // none above zero, then one below zero beside three above.
+                for radii in [
+                    [0.0f64, 0.0, 0.0, 0.0],
+                    [16.0, 4.0, 8.0, 2.0],
+                    [2.0, 16.0, 4.0, 8.0],
+                    [8.0, 2.0, 16.0, 4.0],
+                    [4.0, 8.0, 2.0, 16.0],
+                    [-6.0, -4.0, -8.0, -2.0],
+                    [-6.0, 16.0, 4.0, 8.0],
+                ] {
+                    for margin in [0.5f64, 2.0] {
+                        rows.push(vec![json!(band_lo), json!(radii), json!(margin)]);
                     }
                 }
             }
@@ -2989,6 +3056,265 @@ fn the_per_pixel_stroke_part_agrees_with_stroke_coverage() {
         whole[bad[0]].v1,
         got[bad[0]],
         want[bad[0]]
+    );
+}
+
+/// One stroked box of [`a_stroke_covers_nothing_inside_its_hole`].
+#[derive(Clone, Copy, Debug)]
+struct StrokedBox {
+    half: [f32; 2],
+    /// As a document gives them, before `clamp_radii`.
+    radii: [f32; 4],
+    width: f32,
+    align: f32,
+    /// The edge width, which is also the margin of the hole.
+    aa: f32,
+}
+
+/// Every point of the hole that `stroke_hole_inset` reports has a stroke
+/// coverage of exactly zero.
+///
+/// A painter does not draw the hole, so a coverage above zero in it is a pixel
+/// missing from the picture. Every value on the way is the shader's own: the
+/// clamped radii, the band, the inset, the distance and the coverage.
+///
+/// **The samples cannot show a hole that is smaller than it could be.** That
+/// costs a painter time and changes no picture. The table's rows for
+/// `stroke_hole_inset` hold the value itself.
+#[test]
+fn a_stroke_covers_nothing_inside_its_hole() {
+    // The cases a random box does not hold for certain, each with whether it
+    // has a hole.
+    let named = |half, radii, width, align| StrokedBox {
+        half,
+        radii,
+        width,
+        align,
+        aa: 1.0,
+    };
+    let round = [10.0f32, 4.0, 16.0, 8.0];
+    let cases: [(&str, StrokedBox, bool); 11] = [
+        (
+            "a box of zero size",
+            named([0.0; 2], round, 4.0, 0.0),
+            false,
+        ),
+        (
+            "a box of zero size and a stroke of width 0",
+            named([0.0; 2], [0.0; 4], 0.0, 1.0),
+            false,
+        ),
+        (
+            "a box of zero height",
+            named([50.0, 0.0], round, 4.0, 2.0),
+            false,
+        ),
+        (
+            "an Inside stroke thicker than half the box",
+            named([50.0, 30.0], [0.0; 4], 31.0, 0.0),
+            false,
+        ),
+        (
+            "a pill, whose radii are clamped to half its height",
+            named([50.0, 30.0], [9999.0; 4], 4.0, 0.0),
+            false,
+        ),
+        (
+            "a stroke of width 0",
+            named([50.0, 30.0], round, 0.0, 0.0),
+            true,
+        ),
+        (
+            "an Outside stroke thicker than the box",
+            named([50.0, 30.0], round, 200.0, 2.0),
+            true,
+        ),
+        (
+            "one radius that is clamped to more than half the height",
+            named([50.0, 30.0], [70.0, 0.0, 0.0, 0.0], 0.0, 1.0),
+            false,
+        ),
+        (
+            "a sharp corner beside three round ones",
+            named([50.0, 30.0], [0.0, 8.0, 12.0, 20.0], 4.0, 0.0),
+            true,
+        ),
+        // The load gate refuses a negative radius, but a producer that stages one
+        // through the arena meets no check. The distance to such a corner is that
+        // of a sharp one inside the box.
+        (
+            "four negative radii",
+            named([50.0, 30.0], [-6.0; 4], 8.0, 0.0),
+            true,
+        ),
+        (
+            "a negative radius beside three positive ones",
+            named([50.0, 30.0], [-6.0, 16.0, 4.0, 8.0], 8.0, 0.0),
+            true,
+        ),
+    ];
+
+    // SplitMix64 from a fixed seed, so a failure repeats.
+    let mut state = 1504u64;
+    let mut unit = move || {
+        state = state.wrapping_add(0x9e37_79b9_7f4a_7c15);
+        let mut z = state;
+        z = (z ^ (z >> 30)).wrapping_mul(0xbf58_476d_1ce4_e5b9);
+        z = (z ^ (z >> 27)).wrapping_mul(0x94d0_49bb_1331_11eb);
+        ((z ^ (z >> 31)) >> 40) as f32 / (1u64 << 24) as f32
+    };
+    let mut boxes: Vec<StrokedBox> = cases.iter().map(|&(_, stroked, _)| stroked).collect();
+    for index in 0..2400usize {
+        let half = [unit() * 200.0, unit() * 200.0];
+        let short = 2.0 * half[0].min(half[1]);
+        // Sharp corners, small ones, ones up to what the box allows, and ones
+        // past it, which `clamp_radii` scales down.
+        let most_radius = [0.0, 0.2, 0.5, 2.0][index % 4] * short;
+        // Hairlines, strokes that leave a middle, and strokes up to more than
+        // the box.
+        let most_width = [0.05, 0.5, 1.5][index / 4 % 3] * short;
+        boxes.push(StrokedBox {
+            half,
+            radii: [(); 4].map(|()| unit() * most_radius),
+            width: unit() * most_width,
+            align: (index / 12 % 3) as f32,
+            aa: [0.5, 1.0, 2.0][index / 36 % 3],
+        });
+    }
+
+    let gpu = Gpu::new();
+    let clamped = gpu.run(
+        "probe_clamp_radii",
+        &boxes
+            .iter()
+            .flat_map(|stroked| {
+                [0.0f32, 1.0, 2.0, 3.0].map(|which| Probe {
+                    v0: stroked.radii,
+                    v1: [which, 0.0, 0.0, 0.0],
+                    q: stroked.half,
+                    ..Probe::default()
+                })
+            })
+            .collect::<Vec<_>>(),
+    );
+    let band_lo = gpu.run(
+        "probe_stroke_band",
+        &boxes
+            .iter()
+            .map(|stroked| Probe {
+                v1: [stroked.width, stroked.align, 0.0, 0.0],
+                ..Probe::default()
+            })
+            .collect::<Vec<_>>(),
+    );
+    let insets = gpu.run(
+        "probe_stroke_hole_inset",
+        &boxes
+            .iter()
+            .zip(clamped.chunks_exact(4))
+            .zip(&band_lo)
+            .map(|((stroked, radii), &lo)| Probe {
+                v0: [radii[0], radii[1], radii[2], radii[3]],
+                v1: [lo, stroked.aa, 0.0, 0.0],
+                ..Probe::default()
+            })
+            .collect::<Vec<_>>(),
+    );
+
+    // Half the hole's extent. An inset below zero would put the hole outside
+    // the box, which is the ring turned inside out.
+    let mut holes: Vec<Option<[f32; 2]>> = Vec::with_capacity(boxes.len());
+    for (stroked, &inset) in boxes.iter().zip(&insets) {
+        assert!(
+            inset >= stroked.aa,
+            "the hole of {stroked:?} begins {inset} inside the box, which is less than \
+             its edge width"
+        );
+        let hole = stroked.half.map(|half| half - inset);
+        holes.push((hole[0] > 0.0 && hole[1] > 0.0).then_some(hole));
+    }
+
+    // The hole's four corners, its four edge middles, its centre and points
+    // between, as fractions of its half extent.
+    let mut at: Vec<[f32; 2]> = Vec::new();
+    for y in [-1.0f32, -0.5, 0.0, 0.5, 1.0] {
+        for x in [-1.0f32, -0.5, 0.0, 0.5, 1.0] {
+            at.push([x, y]);
+        }
+    }
+    let samples: Vec<(usize, [f32; 2])> = holes
+        .iter()
+        .enumerate()
+        .filter_map(|(index, hole)| hole.map(|hole| (index, hole)))
+        .flat_map(|(index, hole)| {
+            at.iter()
+                .map(move |[x, y]| (index, [x * hole[0], y * hole[1]]))
+        })
+        .collect();
+    let distances = gpu.run(
+        "probe_rounded_box_sdf",
+        &samples
+            .iter()
+            .map(|&(index, p)| Probe {
+                v0: boxes[index].radii,
+                p,
+                q: boxes[index].half,
+                ..Probe::default()
+            })
+            .collect::<Vec<_>>(),
+    );
+    let coverage = gpu.run(
+        "probe_stroke_coverage",
+        &samples
+            .iter()
+            .zip(&distances)
+            .map(|(&(index, _), &d)| {
+                let stroked = boxes[index];
+                Probe {
+                    v1: [d, stroked.width, stroked.align, stroked.aa],
+                    ..Probe::default()
+                }
+            })
+            .collect::<Vec<_>>(),
+    );
+    assert_eq!(coverage.len(), samples.len(), "one coverage per sample");
+
+    // `!=` is true for a NaN too, so one is reported and not passed over.
+    let covered: Vec<usize> = (0..samples.len()).filter(|&i| coverage[i] != 0.0).collect();
+    if let Some(&first) = covered.first() {
+        let (index, p) = samples[first];
+        panic!(
+            "{} of {} sample(s) inside a hole have a stroke coverage other than 0. The \
+             first is {} at {p:?}, a distance of {}, in {:?}, whose hole begins {} inside \
+             the box",
+            covered.len(),
+            samples.len(),
+            coverage[first],
+            distances[first],
+            boxes[index],
+            insets[index],
+        );
+    }
+
+    for ((name, stroked, has_hole), hole) in cases.iter().zip(&holes) {
+        assert_eq!(
+            hole.is_some(),
+            *has_hole,
+            "{name}, {stroked:?}: the hole's half extent is {hole:?}"
+        );
+    }
+    let random = &holes[cases.len()..];
+    let with = random.iter().flatten().count();
+    let without = random.len() - with;
+    println!(
+        "{with} of {} random boxes have a hole, {without} have none",
+        random.len()
+    );
+    assert!(
+        with * 4 >= random.len() && without * 10 >= random.len(),
+        "{with} of {} random boxes have a hole and {without} have none, so one of the two \
+         cases is hardly examined",
+        random.len()
     );
 }
 

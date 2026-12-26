@@ -1,0 +1,13 @@
+diff --git a/unity/render-gate/DashsceneRenderGate.cs b/unity/render-gate/DashsceneRenderGate.cs
+index 277e3d90..3e263d51 100644
+--- a/unity/render-gate/DashsceneRenderGate.cs
++++ b/unity/render-gate/DashsceneRenderGate.cs
+@@ -713,7 +713,7 @@ public sealed class DashsceneRenderGate : MonoBehaviour
+     /// The class materials of an overlay painter: the general program with the
+     /// clip loop and without it, and the two programs for solids, the four for
+     /// gradients and the one for strokes, each in the three clip states.
+-    private const int OverlayClassMaterials = 23;
++    private const int OverlayClassMaterials = 22;
+ 
+     /// `BrgPainter.OrderedRunAgreement` after the first drawn overlay frame.
+     ///

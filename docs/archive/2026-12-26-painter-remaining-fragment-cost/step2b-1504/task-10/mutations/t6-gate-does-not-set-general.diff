@@ -1,0 +1,12 @@
+diff --git a/unity/com.driftsys.dashscene/Runtime/Engine/BrgPainter.cs b/unity/com.driftsys.dashscene/Runtime/Engine/BrgPainter.cs
+index f0b236c9..eb88aabc 100644
+--- a/unity/com.driftsys.dashscene/Runtime/Engine/BrgPainter.cs
++++ b/unity/com.driftsys.dashscene/Runtime/Engine/BrgPainter.cs
+@@ -1910,7 +1910,6 @@ namespace Driftsys.Dashscene
+ #if DASHSCENE_RENDER_GATE
+             if (CutForGate == GateCut.General || CutForGate == GateCut.GeneralWithoutClips)
+             {
+-                general = true;
+             }
+             if (CutForGate == GateCut.GeneralWithoutClips)
+             {
