@@ -1,0 +1,15 @@
+## logs/shots-painter against ../step2b-1504/session/shots/product
+surfaces         0 px differ, largest 0
+typography       0 px differ, largest 0
+layout           0 px differ, largest 0
+exit 0
+## logs/shots-painter against patched/shots-painter
+surfaces         0 px differ, largest 0
+typography       0 px differ, largest 0
+layout           0 px differ, largest 0
+exit 0
+## logs/shots-canvas against ../step2b-1504/session/shots/canvas
+surfaces         0 px differ, largest 0
+typography       0 px differ, largest 0
+layout           0 px differ, largest 0
+exit 0

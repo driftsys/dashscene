@@ -1,0 +1,20 @@
+10 s windows 72
+composed minus layer count, without a missed frame: Counter({2: 32, 3: 1})
+with one: Counter({67: 15, 2: 6, 66: 5, 132: 3, 131: 2, 127: 1, 194: 1, 191: 1, 206: 1, 190: 1, 130: 1, 192: 1, 68: 1})
+lost records: 33 of them with missed frames 33 ; windows with missed frames 39 ; lost in all 3291
+timeRecords lines in the cadence logs (floor windows and the gaps included) 88
+display above 1 %:
+  ('surfaces', 'rest', 'canvas', 3, 3, 405, 6, 597)
+  ('surfaces', 'transition', 'canvas', 3, 2, 411, 8, 600)
+  ('layout', 'rest', 'canvas', 4, 1, 345, 58, 549)
+  ('surfaces', 'transition', 'painter', 6, 2, 409, 7, 597)
+  ('typography', 'transition', 'painter', 6, 3, 405, 8, 595)
+painter missed by round, timed [34, 60, 35, 52, 78, 223] 10 s [8, 1, 4, 6, 2, 21]
+canvas missed by round, timed [17, 56, 19, 77, 141, 161] 10 s [6, 4, 20, 63, 4, 6]
+25 s, rows by the display, launches above 1 %:
+  surfaces rest ['r4 canvas 1.41', 'r5 painter 1.34', 'r5 canvas 3.57', 'r6 painter 5.74', 'r6 canvas 2.43'] | layer: ['r5 canvas 1.63', 'r6 painter 2.50', 'r6 canvas 1.27']
+  surfaces transition ['r6 painter 2.79', 'r6 canvas 2.37'] | layer: ['r6 painter 1.53', 'r6 canvas 1.28']
+  typography rest ['r4 canvas 1.33', 'r5 canvas 1.75', 'r6 painter 2.37', 'r6 canvas 1.61'] | layer: ['r5 canvas 1.40', 'r6 painter 1.81', 'r6 canvas 1.08']
+  typography transition ['r2 canvas 1.17', 'r3 painter 1.52', 'r5 painter 1.86'] | layer: ['r6 painter 1.09']
+  layout rest ['r2 painter 1.04', 'r4 painter 1.28', 'r4 canvas 1.61', 'r5 canvas 2.23', 'r6 painter 2.37', 'r6 canvas 2.78'] | layer: ['r5 canvas 1.27', 'r6 painter 1.06']
+  layout transition ['r6 painter 1.20'] | layer: []

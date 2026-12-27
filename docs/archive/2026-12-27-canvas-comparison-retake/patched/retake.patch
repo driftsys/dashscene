@@ -1,0 +1,15 @@
+diff --git a/unity/com.driftsys.dashscene/Samples~/Showcase/DashsceneCanvasBaseline.cs b/unity/com.driftsys.dashscene/Samples~/Showcase/DashsceneCanvasBaseline.cs
+index 624614b1..c6ab8242 100644
+--- a/unity/com.driftsys.dashscene/Samples~/Showcase/DashsceneCanvasBaseline.cs
++++ b/unity/com.driftsys.dashscene/Samples~/Showcase/DashsceneCanvasBaseline.cs
+@@ -618,6 +618,10 @@ namespace Driftsys.Dashscene.Samples
+             {
+                 Debug.Log($"[showcase] drew {Label(_index)}: {_painter.InstanceCount} "
+                           + $"instance(s), rung {_painter.Rung}{tail}");
++                var runs = _painter.OrderedRunAgreement(0);
++                Debug.Log($"[retake] draws {Label(_index)}: {runs.General + runs.Solid + runs.Square + runs.Linear + runs.Radial + runs.Angular + runs.Diamond + runs.Stroke} "
++                          + $"at {Screen.width}x{Screen.height}: general {runs.General}, solid {runs.Solid}, square {runs.Square}, linear {runs.Linear}, "
++                          + $"radial {runs.Radial}, angular {runs.Angular}, diamond {runs.Diamond}, stroke {runs.Stroke}");
+             }
+         }
+ 

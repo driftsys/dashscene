@@ -1,0 +1,40 @@
+Sun Dec 27 07:14:31 CET 2026
+938c2275219500065ffbbe78a3c7b3ee7e311434
+   Compiling dashscene-ffi v0.0.0 (<worktrees>/p1504-retake/crates/dashscene-ffi)
+    Finished `demo-release` profile [optimized] target(s) in 3.77s
+   Compiling dashscene-ffi v0.0.0 (<worktrees>/p1504-retake/crates/dashscene-ffi)
+   Compiling demo-producer v0.0.0 (<worktrees>/p1504-retake/unity/demo-producer)
+    Finished `demo-release` profile [optimized] target(s) in 21.91s
+   Compiling dashscene-ffi v0.0.0 (<worktrees>/p1504-retake/crates/dashscene-ffi)
+    Finished `demo-release` profile [optimized] target(s) in 2.41s
+demo-exports: OK (demo-release) — 20 shipped entry points present unchanged, 9 ds_demo_ added:
+  ds_demo_action
+  ds_demo_build
+  ds_demo_face_key
+  ds_demo_pulse
+  ds_demo_run_text
+  ds_demo_scene_count
+  ds_demo_scene_name
+  ds_demo_scene_summary
+  ds_demo_signal
+    Finished `demo-release` profile [optimized] target(s) in 0.48s
+unity-demo-android: staged libdemo_producer.so as libdashscene_ffi.so
+unity-demo-android: producer profile demo-release, commit 938c2275
+_tmp-essentials: 37 asset(s) into <worktrees>/p1504-retake/target/unity-demo-android/Assets/TextMesh Pro
+unity-demo-android: building the TMP font assets (log: <worktrees>/p1504-retake/target/unity-demo-android/fonts.log)
+[demo-fonts] Assets/Resources/DashsceneFont-Inter-400.asset from Assets/Fonts/Inter-400.otf
+[demo-fonts] Assets/Resources/DashsceneFont-Inter-600.asset from Assets/Fonts/Inter-600.otf
+[demo-fonts] Assets/Resources/DashsceneFont-NotoSansArabic-400.asset from Assets/Fonts/NotoSansArabic-400.ttf
+[demo-fonts] OK
+unity-demo-android: building the APK in 6000.3.23f1 (log: <worktrees>/p1504-retake/target/unity-demo-android/editor.log)
+[demo-build] URP defaults before the floor: supportsHDR True, msaa 1, depthTexture False, opaqueTexture False, postProcessData null
+[demo-build] android: IL2CPP, ARM64 exactly, minSdk 33, autorotation on, optimized frame pacing on, frame timing stats on, graphics Vulkan, id com.driftsys.dashscene.showcase
+[demo-build] player options None
+[demo-build] build Succeeded, 0 error(s)
+[demo-build] player <worktrees>/p1504-retake/target/unity-demo-android/Build/DashsceneShowcase.apk
+[demo-build] OK
+unity-demo-android: the APK holds the staged library
+unity-demo-android: built and not run, as asked
+unity-demo-android: <worktrees>/p1504-retake/target/unity-demo-android/Build/DashsceneShowcase.apk
+Sun Dec 27 07:28:09 CET 2026
+exit 0

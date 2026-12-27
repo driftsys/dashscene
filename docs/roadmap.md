@@ -243,9 +243,9 @@ made the whole slice read as blocked whenever either half was. Optimization and
 debt this slice motivates sit on #1120; anything that would read the same if
 v0.21 had never happened goes to `v1` instead.
 
-**#1441 measures the Unity painter beside a faithful uGUI Canvas** — lower on
-CPU, at or below on GPU, with no tolerance above — on the target device, and
-that criterion holds the slice open. The ruling is
+**#1441 measures the Unity painter beside a faithful uGUI Canvas**, on GPU and
+on CPU, on the target device. The epic gates the slice, which stays open while
+the epic is open. The ruling is
 [`decisions/the-unity-painter-is-measured-against-a-faithful-canvas.md`](decisions/the-unity-painter-is-measured-against-a-faithful-canvas.md).
 Its first ten stories are #1442 to #1451, listed in the epic's table. The first
 nine are built, and the tenth, #1451, is complete by the owner's ruling of
@@ -253,28 +253,26 @@ nine are built, and the tenth, #1451, is complete by the owner's ruling of
 painter the settle path, the dirty-range upload, the ordered draw pass, the fast
 paths and the occlusion pass.
 
-**The criterion is not met, so the epic stays open.** Story #1451 read the
-comparison on 2026-12-23
-([`design/android-toolchain.md`](design/android-toolchain.md), "The Unity
-painter beside a faithful Canvas"): the painter's GPU time was 3.1 to 5.1 times
-the Canvas's on all six rows, and its process CPU per presented frame was lower
-on five rows of six. **Two items hold the epic open**:
+**The six rows were taken again on 2026-12-27, and each meets the GPU and the
+CPU clause as the owner amended them on that date.** The epic is open, and
+closing it is the owner's decision. In the first reading, story #1451's of
+2026-12-23, the painter's GPU time was 3.1 to 5.1 times the Canvas's on all six
+rows, and its process CPU was lower on five rows of six. The rulings and the
+verdicts are in the record named above, and the readings in
+[`design/android-toolchain.md`](design/android-toolchain.md), "The six rows
+after step 2b (2026-12-27)".
 
-- **The GPU rows, all six.** Story #1504, an eleventh story, works on the
-  painter's cost per shaded pixel, and the rows are taken again after it. Its
-  steps are built, all on the ordered path: the vertex stage reads the instance
-  and parameter tables; step 2a computes the per-corner arithmetic there, within
-  R-T5, and draws each run with a program for its kind of paint and its clip
-  state; and step 2b adds programs per gradient type and for square solids, and
-  draws strokes without their empty middle. An interim reading after step 2b has
-  the painter's `gpuFrameTime` below the Canvas's on all six rows, on
-  `typography` in a transition by less than the band. It does not rule on the
-  clause, because the panel-rate test fails on five of them: the verdict of
-  2026-12-23 stands. **What waits is the retake of the six rows**, which has to
-  pass that test in every round or take the `frameReady` cadence.
-- **The process-CPU row on `layout` at rest**, where the painter is not lower:
-  6.83 against 6.74 ms. The row stands as recorded, and is read with the CPU
-  band the owner set when the rows are retaken after story #1504.
+- **The GPU rows.** Story #1504, an eleventh story, works on the painter's cost
+  per shaded pixel. Its steps are built, all on the ordered path: the vertex
+  stage reads the instance and parameter tables; step 2a computes the per-corner
+  arithmetic there, within R-T5, and draws each run with a program for its kind
+  of paint and its clip state; and step 2b adds programs per gradient type and
+  for square solids, and draws strokes without their empty middle.
+- **The CPU rows at rest.** The painter is level with the Canvas there, and not
+  lower. Story #1518 holds the work that would take it lower, and the owner
+  deferred it to `v1`.
+- **The measuring tool** does not compute the CPU divisor that the record names
+  yet: issue #1519.
 
 The main-thread clause, which no row could be read against, was withdrawn by the
 owner on 2026-12-24.

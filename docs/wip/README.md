@@ -253,10 +253,10 @@ held a driver prompt.
 
 **Ten again, when that pair was archived** (2026-12-23), in story #1451's pull
 request. The plan's first nine stories are built and its tenth, #1451, has taken
-its reading, so there is nothing left in it to build. The epic is still open,
-because the comparison the pair planned was read and its criterion was not met.
-`docs/roadmap.md`, under v0.21, lists what holds it open. The criterion, the
-fairness rules and the results are in
+its reading, so there is nothing left in it to build. The epic stayed open then,
+because the comparison the pair planned was read on that date and its criterion
+was not met. The later readings are in the decision record, "Results against
+D1". The criterion, the fairness rules and the results are in
 `docs/decisions/the-unity-painter-is-measured-against-a-faithful-canvas.md`, and
 the readings are in `docs/design/android-toolchain.md`.
 

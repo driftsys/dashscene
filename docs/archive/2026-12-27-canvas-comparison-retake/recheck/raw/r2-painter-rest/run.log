@@ -1,0 +1,8 @@
+unity-frame-cost: device Pixel 5, commit unknown, 1 sweep(s) of 25s per entry, player arguments '-renderer painter -pulse 0 -entries layout,typography,surfaces'
+unity-frame-cost: sweep A
+unity-frame-cost: sweep A: 0 sample(s) over 3 entries
+unity-frame-cost: sweep A: extent(s) 2340x1080 
+unity-frame-cost: held at rest (-pulse 0): no frame-cost or thread-cost table
+unity-frame-cost: wrote docs/archive/2026-12-27-canvas-comparison-retake/recheck/raw/r2-painter-rest/unity-cpu.md — 3 row(s) from 3 dump(s)
+unity-frame-cost: wrote docs/archive/2026-12-27-canvas-comparison-retake/recheck/raw/r2-painter-rest/unity-gpu.md — 18 row(s) from 18 captured line(s)
+unity-frame-cost: one extent (2340x1080 ) and one API (Vulkan ) across every sweep

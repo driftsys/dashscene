@@ -26,8 +26,10 @@
 # frame-cost line, `unity-threads.md` for the thread-time line, which reports
 # what the first excludes by construction (story #1443, D3 of
 # `docs/decisions/the-unity-painter-is-measured-against-a-faithful-canvas.md`),
-# and `unity-cpu.md` for D1's own criterion — the sampler's CPU divided by the
-# **compositor's** frame count over the same window (issue #1457). That window
+# and `unity-cpu.md` for process CPU per presented frame — the sampler's CPU
+# divided by the **compositor's** frame count for the player's layer over the
+# same window (issue #1457). D1 of that record has named another divisor since
+# 2026-12-27, which this script does not compute yet (issue #1519). That window
 # covers the entry's dwell, and is longer than it by about three `adb shell`
 # round trips (see the `-clear` below): `dumpsys SurfaceFlinger --timestats` is
 # cleared and dumped once per entry rather than once per sweep, because a
@@ -160,7 +162,7 @@ if [ "${gpu_time_off}" -eq 1 ]; then gpu_time_due=0; fi
 # **Held at rest: `-pulse 0`.** The player then draws a scene once and skips
 # every settled frame after it, so the frame-cost line (240 drawn frames) and
 # the thread-cost line (300) never close, and neither table can be written.
-# `unity-cpu.md` still can: D1's process CPU per presented frame reads the
+# `unity-cpu.md` still can: process CPU per presented frame reads the
 # sampler and the compositor's own count, neither of which needs a drawn
 # frame. The GPU-time line counts every frame, drawn or not, so `unity-gpu.md`
 # is written too, unless `-no-gpu-time` is given. The at-rest main-thread term
@@ -413,7 +415,7 @@ for index in $(seq 1 "${sweeps}"); do
     # **One compositor window per entry, not one per sweep** (issue #1457): D1
     # of
     # `docs/decisions/the-unity-painter-is-measured-against-a-faithful-canvas.md`
-    # wants the compositor's frame count over the SAME window the sampler read
+    # wants the compositor's counts over the SAME window the sampler read
     # across, and a window over the whole sweep would give one figure per
     # sweep rather than per row. `-enable` is sent once, before the first
     # entry's window opens; `-clear` bounds every window, per entry, the way

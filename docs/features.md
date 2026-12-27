@@ -717,19 +717,15 @@ Checked against `crates/dashpaint/src/lib.rs`, `crates/dashscene-skia/src/`,
       drawn both ways in the same player
       (`docs/design/android-toolchain.md`). Both held 60 frames per second on
       every scene. This renderer took 3.1 to 5.1 times the graphics processor
-      time on that date, where the requirement is no more than the same; story
-      #1504 is the work on that. The same record holds interim readings of its
-      steps. In the last one, of 2026-12-26, this renderer's graphics processor
-      time is below the other's on all three scenes, in one of the six readings
-      by less than the readings vary. That does not settle the requirement,
-      because on two scenes and part of the third the display did not keep its
-      rate closely enough for the comparison to count. In the
-      measurement of 2026-12-23 this renderer took less processor time per frame
-      on five of the six readings, and slightly more on one, the `layout` scene
-      when nothing moves.
+      time on that date, where the requirement is no more than the same. Story
+      #1504 then made it cheaper, and the readings were taken again on
+      2026-12-27: this renderer's graphics processor time is below the other's
+      on all three scenes, at rest and in a transition. Its processor time is
+      lower while something moves, and level with the other's when nothing
+      moves. That meets the requirement as the owner amended it on that date
+      (`docs/decisions/the-unity-painter-is-measured-against-a-faithful-canvas.md`).
       A second processor requirement, on the main thread alone, could not be
-      measured, and the owner withdrew it on 2026-12-24. The readings are taken
-      again after story #1504.
+      measured, and the owner withdrew it on 2026-12-24.
 - [ ] **Browsers without WebGPU** — WebGPU is the newer browser graphics
       standard the lean renderer needs. A browser lacking it is told so and
       draws nothing. Supporting the older standard is a redesign, and a v1

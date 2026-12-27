@@ -1,0 +1,849 @@
+         1798351977.375 14886 14886 I GameService: (REDACTED) onGameStarted; requesting createGameSession: %s
+         1798351977.380  1840  3853 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.driftsys.dashscene.showcase/com.unity3d.player.UnityPlayerActivity (has extras)} with LAUNCH_SINGLE_TASK from uid 2000 (BAL_ALLOW_PERMISSION) result code=0
+         1798351977.410   452   452 I hscene.showcase: Using CollectorTypeCC GC.
+         1798351977.414   452   452 E hscene.showcase: Not starting debugger since process cannot load the jdwp agent.
+         1798351977.424   452   452 D CompatibilityChangeReporter: Compat change id reported: 171979766; UID 10273; state: ENABLED
+         1798351977.424   452   452 D CompatibilityChangeReporter: Compat change id reported: 242716250; UID 10273; state: ENABLED
+         1798351977.427   452   452 I hscene.showcase: Failed to add image file: Failed to find OatDexFile for DexFile /data/app/~~0y-9feDJjw86HUNzPsdC7Q==/com.driftsys.dashscene.showcase-kEz1YX_wc7S58Nyf9iJFhg==/base.apk (canonical path /data/app/~~0y-9feDJjw86HUNzPsdC7Q==/com.driftsys.dashscene.showcase-kEz1YX_wc7S58Nyf9iJFhg==/base.apk) in OatFile /data/app/~~LstTtsevigxPrp1E_OYDPQ==/com.driftsys.dashscene.showcase-A4qPUsXn3QJRrWVI0blFKg==/oat/arm64/base.odex
+         1798351977.428   452   452 D nativeloader: Configuring clns-4 for other apk /data/app/~~LstTtsevigxPrp1E_OYDPQ==/com.driftsys.dashscene.showcase-A4qPUsXn3QJRrWVI0blFKg==/base.apk. target_sdk_version=36, uses_libraries=, library_path=/data/app/~~LstTtsevigxPrp1E_OYDPQ==/com.driftsys.dashscene.showcase-A4qPUsXn3QJRrWVI0blFKg==/lib/arm64:/data/app/~~LstTtsevigxPrp1E_OYDPQ==/com.driftsys.dashscene.showcase-A4qPUsXn3QJRrWVI0blFKg==/base.apk!/lib/arm64-v8a, permitted_path=/data:/mnt/expand:/data/user/0/com.driftsys.dashscene.showcase
+         1798351977.432   452   452 V GraphicsEnvironment: Currently set values for:
+         1798351977.433   452   452 V GraphicsEnvironment:   angle_gl_driver_selection_pkgs=[]
+         1798351977.433   452   452 V GraphicsEnvironment:   angle_gl_driver_selection_values=[]
+         1798351977.433   452   452 V GraphicsEnvironment: ANGLE GameManagerService for com.driftsys.dashscene.showcase: false
+         1798351977.433   452   452 V GraphicsEnvironment: com.driftsys.dashscene.showcase is not listed in per-application setting
+         1798351977.433   452   452 V GraphicsEnvironment: Updatable production driver is not supported on the device.
+         1798351977.464   452   452 I IL2CPP  : JNI_OnLoad
+         1798351977.464   452   452 V Unity   : Context Type: ActivityOrService
+         1798351977.472   452   452 D CompatibilityChangeReporter: Compat change id reported: 237531167; UID 10273; state: DISABLED
+         1798351977.502   452   550 I Unity   : MemoryManager: Using 'Dynamic Heap' Allocator.
+         1798351977.502   452   452 W AdrenoUtils: <ReadGpuID_from_sysfs:197>: Failed to open /sys/class/kgsl/kgsl-3d0/gpu_model
+         1798351977.502   452   452 W AdrenoUtils: <ReadGpuID:221>: Failed to read chip ID from gpu_model. Fallback to use the GSL path
+         1798351977.519   452   550 I Unity   : SystemInfo CPU = ARM64 FP ASIMD AES, Cores = 8, Memory = 7461mb
+         1798351977.519   452   550 I Unity   : SystemInfo ARM big.LITTLE configuration: 2 big (mask: 0xc0), 6 little (mask: 0x3f)
+         1798351977.519   452   550 I Unity   : ApplicationInfo 'com.driftsys.dashscene.showcase', Version '1.0', Min API Level '33', Target API Level '36'
+         1798351977.519   452   550 I Unity   : Built from '6000.3/staging' branch, Version '6000.3.23f1 (09d2ecc7fb28)', Build type 'Release', Scripting Backend 'il2cpp', CPU 'arm64-v8a', Stripping 'Enabled'
+         1798351977.519   452   550 I Unity   : Device Model 'Google Pixel 5', OS 'Android OS 14 (API 34)'
+         1798351977.652   452   550 I Unity   : Company Name: driftsys
+         1798351977.652   452   550 I Unity   : Product Name: DashsceneShowcase
+         1798351977.655   452   550 D vulkan  : searching for layers in '/data/app/~~LstTtsevigxPrp1E_OYDPQ==/com.driftsys.dashscene.showcase-A4qPUsXn3QJRrWVI0blFKg==/lib/arm64'
+         1798351977.655   452   550 D vulkan  : searching for layers in '/data/app/~~LstTtsevigxPrp1E_OYDPQ==/com.driftsys.dashscene.showcase-A4qPUsXn3QJRrWVI0blFKg==/base.apk!/lib/arm64-v8a'
+         1798351977.658   452   550 I AdrenoVK-0: ===== BEGIN DUMP OF OVERRIDDEN SETTINGS =====
+         1798351977.658   452   550 I AdrenoVK-0: ===== END DUMP OF OVERRIDDEN SETTINGS =====
+         1798351977.658   452   550 I AdrenoVK-0: QUALCOMM build          : 4783c89, I46ff5fc46f
+         1798351977.658   452   550 I AdrenoVK-0: Build Date              : 11/30/20
+         1798351977.658   452   550 I AdrenoVK-0: Shader Compiler Version : EV031.31.04.01
+         1798351977.658   452   550 I AdrenoVK-0: Local Branch            : QPR2
+         1798351977.658   452   550 I AdrenoVK-0: Remote Branch           : 
+         1798351977.658   452   550 I AdrenoVK-0: Remote Branch           : 
+         1798351977.658   452   550 I AdrenoVK-0: Reconstruct Branch      : 
+         1798351977.658   452   550 I AdrenoVK-0: Build Config            : S P 10.0.4 AArch64
+         1798351977.658   452   550 I AdrenoVK-0: Driver Path             : /vendor/lib64/hw/vulkan.adreno.so
+         1798351977.661   452   550 I AdrenoVK-0: QUALCOMM build          : 4783c89, I46ff5fc46f
+         1798351977.661   452   550 I AdrenoVK-0: Build Date              : 11/30/20
+         1798351977.661   452   550 I AdrenoVK-0: Shader Compiler Version : EV031.31.04.01
+         1798351977.661   452   550 I AdrenoVK-0: Local Branch            : QPR2
+         1798351977.661   452   550 I AdrenoVK-0: Remote Branch           : 
+         1798351977.661   452   550 I AdrenoVK-0: Remote Branch           : 
+         1798351977.661   452   550 I AdrenoVK-0: Reconstruct Branch      : 
+         1798351977.661   452   550 I AdrenoVK-0: Build Config            : S P 10.0.4 AArch64
+         1798351977.661   452   550 I AdrenoVK-0: Driver Path             : /vendor/lib64/hw/vulkan.adreno.so
+         1798351977.664   452   550 I SwappyWrapper: SwappyWrapperInit() succeeded. Build: Sun Dec 27 07:07:27 2026
+         1798351977.673   452   550 E qdgralloc: GetGpuPixelFormat: No map for format: 0x38
+         1798351977.673   452   550 E AdrenoUtils: <validate_memory_layout_input_parmas:1923>: Unknown Format 0
+         1798351977.673   452   550 E AdrenoUtils: <adreno_init_memory_layout:4634>: Memory Layout input parameter validation failed!
+         1798351977.673   452   550 E qdgralloc: GetGpuResourceSizeAndDimensions Graphics metadata init failed
+         1798351977.673   452   550 E Gralloc4: isSupported(1, 1, 56, 1, ...) failed with 1
+         1798351977.673   661   666 E qdgralloc: GetGpuPixelFormat: No map for format: 0x38
+         1798351977.673   661   666 E AdrenoUtils: <validate_memory_layout_input_parmas:1923>: Unknown Format 0
+         1798351977.673   661   666 E AdrenoUtils: <adreno_init_memory_layout:4634>: Memory Layout input parameter validation failed!
+         1798351977.673   661   666 E qdgralloc: GetGpuResourceSizeAndDimensions Graphics metadata init failed
+         1798351977.673   452   550 E GraphicBufferAllocator: Failed to allocate (4 x 4) layerCount 1 format 56 usage b00: 1
+         1798351977.673   452   550 E AHardwareBuffer: GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -1), handle=0x0
+         1798351977.673   452   550 E qdgralloc: GetGpuPixelFormat: No map for format: 0x3b
+         1798351977.673   452   550 E AdrenoUtils: <validate_memory_layout_input_parmas:1923>: Unknown Format 0
+         1798351977.673   452   550 E AdrenoUtils: <adreno_init_memory_layout:4634>: Memory Layout input parameter validation failed!
+         1798351977.673   452   550 E qdgralloc: GetGpuResourceSizeAndDimensions Graphics metadata init failed
+         1798351977.673   452   550 E Gralloc4: isSupported(1, 1, 59, 1, ...) failed with 1
+         1798351977.673   661   666 E qdgralloc: GetGpuPixelFormat: No map for format: 0x3b
+         1798351977.673   661   666 E AdrenoUtils: <validate_memory_layout_input_parmas:1923>: Unknown Format 0
+         1798351977.673   661   666 E AdrenoUtils: <adreno_init_memory_layout:4634>: Memory Layout input parameter validation failed!
+         1798351977.673   661   666 E qdgralloc: GetGpuResourceSizeAndDimensions Graphics metadata init failed
+         1798351977.673   452   550 E GraphicBufferAllocator: Failed to allocate (4 x 4) layerCount 1 format 59 usage b00: 1
+         1798351977.673   452   550 E AHardwareBuffer: GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -1), handle=0x0
+         1798351977.673   452   550 E qdgralloc: GetGpuPixelFormat: No map for format: 0x38
+         1798351977.673   452   550 E AdrenoUtils: <validate_memory_layout_input_parmas:1923>: Unknown Format 0
+         1798351977.673   452   550 E AdrenoUtils: <adreno_init_memory_layout:4634>: Memory Layout input parameter validation failed!
+         1798351977.673   452   550 E qdgralloc: GetGpuResourceSizeAndDimensions Graphics metadata init failed
+         1798351977.673   452   550 E Gralloc4: isSupported(1, 1, 56, 1, ...) failed with 1
+         1798351977.673   661   666 E qdgralloc: GetGpuPixelFormat: No map for format: 0x38
+         1798351977.674   661   666 E AdrenoUtils: <validate_memory_layout_input_parmas:1923>: Unknown Format 0
+         1798351977.674   661   666 E AdrenoUtils: <adreno_init_memory_layout:4634>: Memory Layout input parameter validation failed!
+         1798351977.674   661   666 E qdgralloc: GetGpuResourceSizeAndDimensions Graphics metadata init failed
+         1798351977.674   452   550 E GraphicBufferAllocator: Failed to allocate (4 x 4) layerCount 1 format 56 usage b00: 1
+         1798351977.674   452   550 E AHardwareBuffer: GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -1), handle=0x0
+         1798351977.674   452   550 E qdgralloc: GetGpuPixelFormat: No map for format: 0x3b
+         1798351977.674   452   550 E AdrenoUtils: <validate_memory_layout_input_parmas:1923>: Unknown Format 0
+         1798351977.674   452   550 E AdrenoUtils: <adreno_init_memory_layout:4634>: Memory Layout input parameter validation failed!
+         1798351977.674   452   550 E qdgralloc: GetGpuResourceSizeAndDimensions Graphics metadata init failed
+         1798351977.674   452   550 E Gralloc4: isSupported(1, 1, 59, 1, ...) failed with 1
+         1798351977.674   661   666 E qdgralloc: GetGpuPixelFormat: No map for format: 0x3b
+         1798351977.674   661   666 E AdrenoUtils: <validate_memory_layout_input_parmas:1923>: Unknown Format 0
+         1798351977.674   661   666 E AdrenoUtils: <adreno_init_memory_layout:4634>: Memory Layout input parameter validation failed!
+         1798351977.674   661   666 E qdgralloc: GetGpuResourceSizeAndDimensions Graphics metadata init failed
+         1798351977.674   452   550 E GraphicBufferAllocator: Failed to allocate (4 x 4) layerCount 1 format 59 usage b00: 1
+         1798351977.674   452   550 E AHardwareBuffer: GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -1), handle=0x0
+         1798351977.680   452   659 D AChoreographer: Attaching thread to JVM for AChoreographer
+         1798351977.685   452   662 I SwappyDisplayManager: Starting looper thread
+         1798351977.691   452   550 V MediaRouter: Selecting route: RouteInfo{ name=Phone, description=null, status=null, category=RouteCategory{ name=System types=ROUTE_TYPE_LIVE_AUDIO ROUTE_TYPE_LIVE_VIDEO  groupable=false }, supportedTypes=ROUTE_TYPE_LIVE_AUDIO ROUTE_TYPE_LIVE_VIDEO , presentationDisplay=null }
+         1798351977.691   452   550 I MediaRouter: Skip setBluetoothA2dpOn(): types=8388615, isPlaybackActive()=false, BT route=null
+         1798351977.868   452   662 I SwappyDisplayManager: Terminating looper thread
+         1798351977.869   452   550 E qdgralloc: GetGpuPixelFormat: No map for format: 0x38
+         1798351977.869   452   550 E AdrenoUtils: <validate_memory_layout_input_parmas:1923>: Unknown Format 0
+         1798351977.869   452   550 E AdrenoUtils: <adreno_init_memory_layout:4634>: Memory Layout input parameter validation failed!
+         1798351977.869   452   550 E qdgralloc: GetGpuResourceSizeAndDimensions Graphics metadata init failed
+         1798351977.869   452   550 E Gralloc4: isSupported(1, 1, 56, 1, ...) failed with 1
+         1798351977.869   661   666 E qdgralloc: GetGpuPixelFormat: No map for format: 0x38
+         1798351977.869   661   666 E AdrenoUtils: <validate_memory_layout_input_parmas:1923>: Unknown Format 0
+         1798351977.869   661   666 E AdrenoUtils: <adreno_init_memory_layout:4634>: Memory Layout input parameter validation failed!
+         1798351977.869   661   666 E qdgralloc: GetGpuResourceSizeAndDimensions Graphics metadata init failed
+         1798351977.869   452   550 E GraphicBufferAllocator: Failed to allocate (4 x 4) layerCount 1 format 56 usage b00: 1
+         1798351977.869   452   550 E AHardwareBuffer: GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -1), handle=0x0
+         1798351977.869   452   550 E qdgralloc: GetGpuPixelFormat: No map for format: 0x3b
+         1798351977.869   452   550 E AdrenoUtils: <validate_memory_layout_input_parmas:1923>: Unknown Format 0
+         1798351977.869   452   550 E AdrenoUtils: <adreno_init_memory_layout:4634>: Memory Layout input parameter validation failed!
+         1798351977.869   452   550 E qdgralloc: GetGpuResourceSizeAndDimensions Graphics metadata init failed
+         1798351977.869   452   550 E Gralloc4: isSupported(1, 1, 59, 1, ...) failed with 1
+         1798351977.869   661   666 E qdgralloc: GetGpuPixelFormat: No map for format: 0x3b
+         1798351977.869   661   666 E AdrenoUtils: <validate_memory_layout_input_parmas:1923>: Unknown Format 0
+         1798351977.869   661   666 E AdrenoUtils: <adreno_init_memory_layout:4634>: Memory Layout input parameter validation failed!
+         1798351977.869   661   666 E qdgralloc: GetGpuResourceSizeAndDimensions Graphics metadata init failed
+         1798351977.869   452   550 E GraphicBufferAllocator: Failed to allocate (4 x 4) layerCount 1 format 59 usage b00: 1
+         1798351977.869   452   550 E AHardwareBuffer: GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -1), handle=0x0
+         1798351977.869   452   550 E qdgralloc: GetGpuPixelFormat: No map for format: 0x38
+         1798351977.869   452   550 E AdrenoUtils: <validate_memory_layout_input_parmas:1923>: Unknown Format 0
+         1798351977.869   452   550 E AdrenoUtils: <adreno_init_memory_layout:4634>: Memory Layout input parameter validation failed!
+         1798351977.869   452   550 E qdgralloc: GetGpuResourceSizeAndDimensions Graphics metadata init failed
+         1798351977.869   452   550 E Gralloc4: isSupported(1, 1, 56, 1, ...) failed with 1
+         1798351977.869   661   666 E qdgralloc: GetGpuPixelFormat: No map for format: 0x38
+         1798351977.869   661   666 E AdrenoUtils: <validate_memory_layout_input_parmas:1923>: Unknown Format 0
+         1798351977.869   661   666 E AdrenoUtils: <adreno_init_memory_layout:4634>: Memory Layout input parameter validation failed!
+         1798351977.869   661   666 E qdgralloc: GetGpuResourceSizeAndDimensions Graphics metadata init failed
+         1798351977.869   452   550 E GraphicBufferAllocator: Failed to allocate (4 x 4) layerCount 1 format 56 usage b00: 1
+         1798351977.869   452   550 E AHardwareBuffer: GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -1), handle=0x0
+         1798351977.869   452   550 E qdgralloc: GetGpuPixelFormat: No map for format: 0x3b
+         1798351977.869   452   550 E AdrenoUtils: <validate_memory_layout_input_parmas:1923>: Unknown Format 0
+         1798351977.869   452   550 E AdrenoUtils: <adreno_init_memory_layout:4634>: Memory Layout input parameter validation failed!
+         1798351977.869   452   550 E qdgralloc: GetGpuResourceSizeAndDimensions Graphics metadata init failed
+         1798351977.869   452   550 E Gralloc4: isSupported(1, 1, 59, 1, ...) failed with 1
+         1798351977.869   661   666 E qdgralloc: GetGpuPixelFormat: No map for format: 0x3b
+         1798351977.869   661   666 E AdrenoUtils: <validate_memory_layout_input_parmas:1923>: Unknown Format 0
+         1798351977.869   661   666 E AdrenoUtils: <adreno_init_memory_layout:4634>: Memory Layout input parameter validation failed!
+         1798351977.869   661   666 E qdgralloc: GetGpuResourceSizeAndDimensions Graphics metadata init failed
+         1798351977.869   452   550 E GraphicBufferAllocator: Failed to allocate (4 x 4) layerCount 1 format 59 usage b00: 1
+         1798351977.869   452   550 E AHardwareBuffer: GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -1), handle=0x0
+         1798351977.875   452   731 I SwappyDisplayManager: Starting looper thread
+         1798351979.988   452   550 W Unity   : [showcase] thread cost counters this player cannot record: Render Thread, Canvas.SendWillRenderCanvases, Canvas.BuildBatch, GC Allocated In Frame
+         1798351979.988   452   550 W Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1798351979.988   452   550 W Unity   : Driftsys.Dashscene.Samples.DashsceneShowcase:Awake()
+         1798351979.988   452   550 W Unity   : 
+         1798351980.025   452   550 I Unity   : [showcase] entries: 6 (3 scene(s), 3 document(s))
+         1798351980.025   452   550 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1798351980.025   452   550 I Unity   : Driftsys.Dashscene.Samples.DashsceneShowcase:Awake()
+         1798351980.025   452   550 I Unity   : 
+         1798351980.025   452   550 I IL2CPP  : Locale en-US
+         1798351980.025   452   550 I Unity   : [showcase] drawable: 2340x1080 px, document framing 400
+         1798351980.025   452   550 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1798351980.025   452   550 I Unity   : Driftsys.Dashscene.Samples.DashsceneShowcase:Awake()
+         1798351980.025   452   550 I Unity   : 
+         1798351980.026   452   550 I Unity   : [showcase] graphics: Vulkan, Adreno (TM) 620, Vulkan 1.1.0 [512.490.0 (0x801ea000)]
+         1798351980.026   452   550 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1798351980.026   452   550 I Unity   : Driftsys.Dashscene.Samples.DashsceneShowcase:Awake()
+         1798351980.026   452   550 I Unity   : 
+         1798351980.057   452   550 W Unity   : [showcase] thread cost counters this player cannot record: Render Thread, Canvas.SendWillRenderCanvases, Canvas.BuildBatch, GC Allocated In Frame
+         1798351980.057   452   550 W Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1798351980.057   452   550 W Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Awake()
+         1798351980.057   452   550 W Unity   : UnityEngine.GameObject:Internal_AddComponentWithType(Type)
+         1798351980.057   452   550 W Unity   : UnityEngine.GameObject:AddComponent()
+         1798351980.057   452   550 W Unity   : 
+         1798351980.057   452   550 I Unity   : [showcase] pulse: off
+         1798351980.057   452   550 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1798351980.057   452   550 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Awake()
+         1798351980.057   452   550 I Unity   : UnityEngine.GameObject:Internal_AddComponentWithType(Type)
+         1798351980.057   452   550 I Unity   : UnityEngine.GameObject:AddComponent()
+         1798351980.057   452   550 I Unity   : 
+         1798351980.058   452   550 I Unity   : [showcase] entries: 6 (3 scene(s), 3 document(s))
+         1798351980.058   452   550 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1798351980.058   452   550 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Awake()
+         1798351980.058   452   550 I Unity   : UnityEngine.GameObject:Internal_AddComponentWithType(Type)
+         1798351980.058   452   550 I Unity   : UnityEngine.GameObject:AddComponent()
+         1798351980.058   452   550 I Unity   : 
+         1798351980.059   452   550 I Unity   : [showcase] renderer: painter
+         1798351980.059   452   550 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1798351980.059   452   550 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Awake()
+         1798351980.059   452   550 I Unity   : UnityEngine.GameObject:Internal_AddComponentWithType(Type)
+         1798351980.059   452   550 I Unity   : UnityEngine.GameObject:AddComponent()
+         1798351980.059   452   550 I Unity   : 
+         1798351980.059   452   550 I Unity   : [showcase] graphics: Vulkan, Adreno (TM) 620
+         1798351980.059   452   550 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1798351980.059   452   550 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Awake()
+         1798351980.059   452   550 I Unity   : UnityEngine.GameObject:Internal_AddComponentWithType(Type)
+         1798351980.059   452   550 I Unity   : UnityEngine.GameObject:AddComponent()
+         1798351980.059   452   550 I Unity   : 
+         1798351980.098   452   550 W Unity   : [dashscene] shadows: not drawn — this painter emits no shadow instance.
+         1798351980.098   452   550 W Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1798351980.098   452   550 W Unity   : Driftsys.Dashscene.BrgPainter:Draw(FrameLease)
+         1798351980.098   452   550 W Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1798351980.098   452   550 W Unity   : 
+         1798351980.099   452   550 W Unity   : [dashscene] backdrop blurs: not drawn, and not fixable by adding a pass — a backdrop reads what the painter itself composited, and this painter's target also holds the engine's scene.
+         1798351980.099   452   550 W Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1798351980.099   452   550 W Unity   : Driftsys.Dashscene.BrgPainter:Draw(FrameLease)
+         1798351980.099   452   550 W Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1798351980.099   452   550 W Unity   : 
+         1798351980.099   452   550 W Unity   : [dashscene] image fills: not drawn — no texture is uploaded from the payload.
+         1798351980.099   452   550 W Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1798351980.099   452   550 W Unity   : Driftsys.Dashscene.BrgPainter:Draw(FrameLease)
+         1798351980.099   452   550 W Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1798351980.099   452   550 W Unity   : 
+         1798351980.099   452   550 W Unity   : [dashscene] baked vector nodes: not drawn — their outline is a coverage field rather than the parametric rounded box shaded here.
+         1798351980.099   452   550 W Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1798351980.099   452   550 W Unity   : Driftsys.Dashscene.BrgPainter:Draw(FrameLease)
+         1798351980.099   452   550 W Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1798351980.099   452   550 W Unity   : 
+         1798351980.099   452   550 W Unity   : [dashscene] render-target groups: not composited — a translucent group's overlapping children are drawn twice.
+         1798351980.099   452   550 W Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1798351980.099   452   550 W Unity   : Driftsys.Dashscene.BrgPainter:Draw(FrameLease)
+         1798351980.099   452   550 W Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1798351980.099   452   550 W Unity   : 
+         1798351980.099   452   550 W Unity   : [dashscene] 9 rect(s) affected, first at index 2. The document asked for these and this painter did not draw them.
+         1798351980.099   452   550 W Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1798351980.099   452   550 W Unity   : Driftsys.Dashscene.BrgPainter:Draw(FrameLease)
+         1798351980.099   452   550 W Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1798351980.099   452   550 W Unity   : 
+         1798351980.103   452   550 I Unity   : [showcase] drew scene surfaces: 88 instance(s), rung RawBuffer, refused shadows: not drawn — this painter emits no shadow instance. backdrop blurs: not drawn, and not fixable by adding a pass — a backdrop reads what the painter itself composited, and this painter's target also holds the engine's scene. image fills: not drawn — no texture is uploaded from the payload. baked vector nodes: not drawn — their outline is a coverage field rather than the parametric rounded box shaded here. render-target groups: not composited — a translucent group's overlapping children are drawn twice. 9 rect(s) affected, first at index 2. The document asked for these and this painter did not draw them.
+         1798351980.103   452   550 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1798351980.103   452   550 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:ReportDrew()
+         1798351980.103   452   550 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1798351980.103   452   550 I Unity   : 
+         1798351980.103   452   550 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1798351980.103   452   550 E Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1798351980.103   452   550 E Unity   : Driftsys.Dashscene.BrgPainter:Declares(Material, String, LocalKeyword&)
+         1798351980.103   452   550 E Unity   : Driftsys.Dashscene.BrgPainter:CarriesKeywordsOf(Material, UInt32, DrawPath, OrderedProgram, OrderedClip)
+         1798351980.103   452   550 E Unity   : Driftsys.Dashscene.BrgPainter:OrderedRunAgreement(UInt32)
+         1798351980.103   452   550 E Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:ReportDrew()
+         1798351980.103   452   550 E Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1798351980.103   452   550 E Unity   : 
+         1798351980.103   452   550 E Unity   : Local keyword DS_ONLY_SOLID doesn't exist in the shader.
+         1798351980.103   452   550 E Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1798351980.103   452   550 E Unity   : Driftsys.Dashscene.BrgPainter:Declares(Material, String, LocalKeyword&)
+         1798351980.103   452   550 E Unity   : Driftsys.Dashscene.BrgPainter:CarriesKeywordsOf(Material, UInt32, DrawPath, OrderedProgram, OrderedClip)
+         1798351980.103   452   550 E Unity   : Driftsys.Dashscene.BrgPainter:OrderedRunAgreement(UInt32)
+         1798351980.103   452   550 E Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:ReportDrew()
+         1798351980.103   452   550 E Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1798351980.103   452   550 E Unity   : 
+         1798351980.104   452   550 E Unity   : Local keyword DS_ONLY_SQUARE doesn't exist in the shader.
+         1798351980.104   452   550 E Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1798351980.104   452   550 E Unity   : Driftsys.Dashscene.BrgPainter:Declares(Material, String, LocalKeyword&)
+         1798351980.104   452   550 E Unity   : Driftsys.Dashscene.BrgPainter:CarriesKeywordsOf(Material, UInt32, DrawPath, OrderedProgram, OrderedClip)
+         1798351980.104   452   550 E Unity   : Driftsys.Dashscene.BrgPainter:OrderedRunAgreement(UInt32)
+         1798351980.104   452   550 E Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:ReportDrew()
+         1798351980.104   452   550 E Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1798351980.104   452   550 E Unity   : 
+         1798351980.104   452   550 E Unity   : Local keyword DS_ONLY_LINEAR doesn't exist in the shader.
+         1798351980.104   452   550 E Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1798351980.104   452   550 E Unity   : Driftsys.Dashscene.BrgPainter:Declares(Material, String, LocalKeyword&)
+         1798351980.104   452   550 E Unity   : Driftsys.Dashscene.BrgPainter:CarriesKeywordsOf(Material, UInt32, DrawPath, OrderedProgram, OrderedClip)
+         1798351980.104   452   550 E Unity   : Driftsys.Dashscene.BrgPainter:OrderedRunAgreement(UInt32)
+         1798351980.104   452   550 E Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:ReportDrew()
+         1798351980.104   452   550 E Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1798351980.104   452   550 E Unity   : 
+         1798351980.104   452   550 E Unity   : Local keyword DS_ONLY_RADIAL doesn't exist in the shader.
+         1798351980.104   452   550 E Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1798351980.104   452   550 E Unity   : Driftsys.Dashscene.BrgPainter:Declares(Material, String, LocalKeyword&)
+         1798351980.104   452   550 E Unity   : Driftsys.Dashscene.BrgPainter:CarriesKeywordsOf(Material, UInt32, DrawPath, OrderedProgram, OrderedClip)
+         1798351980.104   452   550 E Unity   : Driftsys.Dashscene.BrgPainter:OrderedRunAgreement(UInt32)
+         1798351980.104   452   550 E Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:ReportDrew()
+         1798351980.104   452   550 E Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1798351980.104   452   550 E Unity   : 
+         1798351980.104   452   550 E Unity   : Local keyword DS_ONLY_ANGULAR doesn't exist in the shader.
+         1798351980.104   452   550 E Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1798351980.104   452   550 E Unity   : Driftsys.Dashscene.BrgPainter:Declares(Material, String, LocalKeyword&)
+         1798351980.104   452   550 E Unity   : Driftsys.Dashscene.BrgPainter:CarriesKeywordsOf(Material, UInt32, DrawPath, OrderedProgram, OrderedClip)
+         1798351980.104   452   550 E Unity   : Driftsys.Dashscene.BrgPainter:OrderedRunAgreement(UInt32)
+         1798351980.104   452   550 E Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:ReportDrew()
+         1798351980.104   452   550 E Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1798351980.104   452   550 E Unity   : 
+         1798351980.104   452   550 E Unity   : Local keyword DS_ONLY_DIAMOND doesn't exist in the shader.
+         1798351980.104   452   550 E Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1798351980.104   452   550 E Unity   : Driftsys.Dashscene.BrgPainter:Declares(Material, String, LocalKeyword&)
+         1798351980.104   452   550 E Unity   : Driftsys.Dashscene.BrgPainter:CarriesKeywordsOf(Material, UInt32, DrawPath, OrderedProgram, OrderedClip)
+         1798351980.104   452   550 E Unity   : Driftsys.Dashscene.BrgPainter:OrderedRunAgreement(UInt32)
+         1798351980.104   452   550 E Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:ReportDrew()
+         1798351980.104   452   550 E Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1798351980.104   452   550 E Unity   : 
+         1798351980.105   452   550 E Unity   : Local keyword DS_ONLY_STROKE doesn't exist in the shader.
+         1798351980.105   452   550 E Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1798351980.105   452   550 E Unity   : Driftsys.Dashscene.BrgPainter:Declares(Material, String, LocalKeyword&)
+         1798351980.105   452   550 E Unity   : Driftsys.Dashscene.BrgPainter:CarriesKeywordsOf(Material, UInt32, DrawPath, OrderedProgram, OrderedClip)
+         1798351980.105   452   550 E Unity   : Driftsys.Dashscene.BrgPainter:OrderedRunAgreement(UInt32)
+         1798351980.105   452   550 E Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:ReportDrew()
+         1798351980.105   452   550 E Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1798351980.105   452   550 E Unity   : 
+         1798351980.105   452   550 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1798351980.105   452   550 E Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1798351980.105   452   550 E Unity   : Driftsys.Dashscene.BrgPainter:Declares(Material, String, LocalKeyword&)
+         1798351980.105   452   550 E Unity   : Driftsys.Dashscene.BrgPainter:CarriesKeywordsOf(Material, UInt32, DrawPath, OrderedProgram, OrderedClip)
+         1798351980.105   452   550 E Unity   : Driftsys.Dashscene.BrgPainter:OrderedRunAgreement(UInt32)
+         1798351980.105   452   550 E Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:ReportDrew()
+         1798351980.105   452   550 E Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1798351980.105   452   550 E Unity   : 
+         1798351980.105   452   550 E Unity   : Local keyword DS_ONLY_SOLID doesn't exist in the shader.
+         1798351980.105   452   550 E Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1798351980.105   452   550 E Unity   : Driftsys.Dashscene.BrgPainter:Declares(Material, String, LocalKeyword&)
+         1798351980.105   452   550 E Unity   : Driftsys.Dashscene.BrgPainter:CarriesKeywordsOf(Material, UInt32, DrawPath, OrderedProgram, OrderedClip)
+         1798351980.105   452   550 E Unity   : Driftsys.Dashscene.BrgPainter:OrderedRunAgreement(UInt32)
+         1798351980.105   452   550 E Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:ReportDrew()
+         1798351980.105   452   550 E Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1798351980.105   452   550 E Unity   : 
+         1798351980.105   452   550 E Unity   : Local keyword DS_ONLY_SQUARE doesn't exist in the shader.
+         1798351980.105   452   550 E Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1798351980.105   452   550 E Unity   : Driftsys.Dashscene.BrgPainter:Declares(Material, String, LocalKeyword&)
+         1798351980.105   452   550 E Unity   : Driftsys.Dashscene.BrgPainter:CarriesKeywordsOf(Material, UInt32, DrawPath, OrderedProgram, OrderedClip)
+         1798351980.105   452   550 E Unity   : Driftsys.Dashscene.BrgPainter:OrderedRunAgreement(UInt32)
+         1798351980.105   452   550 E Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:ReportDrew()
+         1798351980.105   452   550 E Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1798351980.105   452   550 E Unity   : 
+         1798351980.105   452   550 E Unity   : Local keyword DS_ONLY_LINEAR doesn't exist in the shader.
+         1798351980.105   452   550 E Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1798351980.105   452   550 E Unity   : Driftsys.Dashscene.BrgPainter:Declares(Material, String, LocalKeyword&)
+         1798351980.105   452   550 E Unity   : Driftsys.Dashscene.BrgPainter:CarriesKeywordsOf(Material, UInt32, DrawPath, OrderedProgram, OrderedClip)
+         1798351980.105   452   550 E Unity   : Driftsys.Dashscene.BrgPainter:OrderedRunAgreement(UInt32)
+         1798351980.105   452   550 E Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:ReportDrew()
+         1798351980.105   452   550 E Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1798351980.105   452   550 E Unity   : 
+         1798351980.106   452   550 E Unity   : Local keyword DS_ONLY_RADIAL doesn't exist in the shader.
+         1798351980.106   452   550 E Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1798351980.106   452   550 E Unity   : Driftsys.Dashscene.BrgPainter:Declares(Material, String, LocalKeyword&)
+         1798351980.106   452   550 E Unity   : Driftsys.Dashscene.BrgPainter:CarriesKeywordsOf(Material, UInt32, DrawPath, OrderedProgram, OrderedClip)
+         1798351980.106   452   550 E Unity   : Driftsys.Dashscene.BrgPainter:OrderedRunAgreement(UInt32)
+         1798351980.106   452   550 E Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:ReportDrew()
+         1798351980.106   452   550 E Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1798351980.106   452   550 E Unity   : 
+         1798351980.106   452   550 E Unity   : Local keyword DS_ONLY_ANGULAR doesn't exist in the shader.
+         1798351980.106   452   550 E Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1798351980.106   452   550 E Unity   : Driftsys.Dashscene.BrgPainter:Declares(Material, String, LocalKeyword&)
+         1798351980.106   452   550 E Unity   : Driftsys.Dashscene.BrgPainter:CarriesKeywordsOf(Material, UInt32, DrawPath, OrderedProgram, OrderedClip)
+         1798351980.106   452   550 E Unity   : Driftsys.Dashscene.BrgPainter:OrderedRunAgreement(UInt32)
+         1798351980.106   452   550 E Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:ReportDrew()
+         1798351980.106   452   550 E Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1798351980.106   452   550 E Unity   : 
+         1798351980.106   452   550 E Unity   : Local keyword DS_ONLY_DIAMOND doesn't exist in the shader.
+         1798351980.106   452   550 E Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1798351980.106   452   550 E Unity   : Driftsys.Dashscene.BrgPainter:Declares(Material, String, LocalKeyword&)
+         1798351980.106   452   550 E Unity   : Driftsys.Dashscene.BrgPainter:CarriesKeywordsOf(Material, UInt32, DrawPath, OrderedProgram, OrderedClip)
+         1798351980.106   452   550 E Unity   : Driftsys.Dashscene.BrgPainter:OrderedRunAgreement(UInt32)
+         1798351980.106   452   550 E Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:ReportDrew()
+         1798351980.106   452   550 E Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1798351980.106   452   550 E Unity   : 
+         1798351980.106   452   550 E Unity   : Local keyword DS_ONLY_STROKE doesn't exist in the shader.
+         1798351980.106   452   550 E Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1798351980.106   452   550 E Unity   : Driftsys.Dashscene.BrgPainter:Declares(Material, String, LocalKeyword&)
+         1798351980.106   452   550 E Unity   : Driftsys.Dashscene.BrgPainter:CarriesKeywordsOf(Material, UInt32, DrawPath, OrderedProgram, OrderedClip)
+         1798351980.106   452   550 E Unity   : Driftsys.Dashscene.BrgPainter:OrderedRunAgreement(UInt32)
+         1798351980.106   452   550 E Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:ReportDrew()
+         1798351980.106   452   550 E Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1798351980.106   452   550 E Unity   : 
+         1798351980.107   452   550 I Unity   : [retake] draws scene surfaces: 19 at 2340x1080: general 2, solid 5, square 0, linear 2, radial 2, angular 2, diamond 1, stroke 5
+         1798351980.107   452   550 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1798351980.107   452   550 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:ReportDrew()
+         1798351980.107   452   550 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1798351980.107   452   550 I Unity   : 
+         1798351984.442   452   550 I Unity   : [showcase] gpu time — scene surfaces at 2340x1080 over 235 frames — gpu mean 2.05 p50 2.02 p95 2.10 max 5.83 ms, unread 5
+         1798351984.442   452   550 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1798351984.442   452   550 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1798351984.442   452   550 I Unity   : 
+         1798351988.440   452   550 I Unity   : [showcase] gpu time — scene surfaces at 2340x1080 over 240 frames — gpu mean 2.03 p50 2.03 p95 2.08 max 2.11 ms, unread 0
+         1798351988.440   452   550 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1798351988.440   452   550 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1798351988.440   452   550 I Unity   : 
+         1798351989.558   778   779 W AdrenoUtils: <ReadGpuID_from_sysfs:197>: Failed to open /sys/class/kgsl/kgsl-3d0/gpu_model
+         1798351989.558   778   779 W AdrenoUtils: <ReadGpuID:221>: Failed to read chip ID from gpu_model. Fallback to use the GSL path
+         1798351989.890   452   550 I Unity   : [showcase] drew scene typography: 393 instance(s), rung RawBuffer
+         1798351989.890   452   550 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1798351989.890   452   550 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:ReportDrew()
+         1798351989.890   452   550 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1798351989.890   452   550 I Unity   : 
+         1798351989.890   452   550 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1798351989.890   452   550 E Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1798351989.890   452   550 E Unity   : Driftsys.Dashscene.BrgPainter:Declares(Material, String, LocalKeyword&)
+         1798351989.890   452   550 E Unity   : Driftsys.Dashscene.BrgPainter:CarriesKeywordsOf(Material, UInt32, DrawPath, OrderedProgram, OrderedClip)
+         1798351989.890   452   550 E Unity   : Driftsys.Dashscene.BrgPainter:OrderedRunAgreement(UInt32)
+         1798351989.890   452   550 E Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:ReportDrew()
+         1798351989.890   452   550 E Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1798351989.890   452   550 E Unity   : 
+         1798351989.891   452   550 E Unity   : Local keyword DS_ONLY_SOLID doesn't exist in the shader.
+         1798351989.891   452   550 E Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1798351989.891   452   550 E Unity   : Driftsys.Dashscene.BrgPainter:Declares(Material, String, LocalKeyword&)
+         1798351989.891   452   550 E Unity   : Driftsys.Dashscene.BrgPainter:CarriesKeywordsOf(Material, UInt32, DrawPath, OrderedProgram, OrderedClip)
+         1798351989.891   452   550 E Unity   : Driftsys.Dashscene.BrgPainter:OrderedRunAgreement(UInt32)
+         1798351989.891   452   550 E Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:ReportDrew()
+         1798351989.891   452   550 E Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1798351989.891   452   550 E Unity   : 
+         1798351989.891   452   550 E Unity   : Local keyword DS_ONLY_SQUARE doesn't exist in the shader.
+         1798351989.891   452   550 E Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1798351989.891   452   550 E Unity   : Driftsys.Dashscene.BrgPainter:Declares(Material, String, LocalKeyword&)
+         1798351989.891   452   550 E Unity   : Driftsys.Dashscene.BrgPainter:CarriesKeywordsOf(Material, UInt32, DrawPath, OrderedProgram, OrderedClip)
+         1798351989.891   452   550 E Unity   : Driftsys.Dashscene.BrgPainter:OrderedRunAgreement(UInt32)
+         1798351989.891   452   550 E Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:ReportDrew()
+         1798351989.891   452   550 E Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1798351989.891   452   550 E Unity   : 
+         1798351989.891   452   550 E Unity   : Local keyword DS_ONLY_LINEAR doesn't exist in the shader.
+         1798351989.891   452   550 E Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1798351989.891   452   550 E Unity   : Driftsys.Dashscene.BrgPainter:Declares(Material, String, LocalKeyword&)
+         1798351989.891   452   550 E Unity   : Driftsys.Dashscene.BrgPainter:CarriesKeywordsOf(Material, UInt32, DrawPath, OrderedProgram, OrderedClip)
+         1798351989.891   452   550 E Unity   : Driftsys.Dashscene.BrgPainter:OrderedRunAgreement(UInt32)
+         1798351989.891   452   550 E Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:ReportDrew()
+         1798351989.891   452   550 E Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1798351989.891   452   550 E Unity   : 
+         1798351989.891   452   550 E Unity   : Local keyword DS_ONLY_RADIAL doesn't exist in the shader.
+         1798351989.891   452   550 E Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1798351989.891   452   550 E Unity   : Driftsys.Dashscene.BrgPainter:Declares(Material, String, LocalKeyword&)
+         1798351989.891   452   550 E Unity   : Driftsys.Dashscene.BrgPainter:CarriesKeywordsOf(Material, UInt32, DrawPath, OrderedProgram, OrderedClip)
+         1798351989.891   452   550 E Unity   : Driftsys.Dashscene.BrgPainter:OrderedRunAgreement(UInt32)
+         1798351989.891   452   550 E Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:ReportDrew()
+         1798351989.891   452   550 E Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1798351989.891   452   550 E Unity   : 
+         1798351989.892   452   550 E Unity   : Local keyword DS_ONLY_ANGULAR doesn't exist in the shader.
+         1798351989.892   452   550 E Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1798351989.892   452   550 E Unity   : Driftsys.Dashscene.BrgPainter:Declares(Material, String, LocalKeyword&)
+         1798351989.892   452   550 E Unity   : Driftsys.Dashscene.BrgPainter:CarriesKeywordsOf(Material, UInt32, DrawPath, OrderedProgram, OrderedClip)
+         1798351989.892   452   550 E Unity   : Driftsys.Dashscene.BrgPainter:OrderedRunAgreement(UInt32)
+         1798351989.892   452   550 E Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:ReportDrew()
+         1798351989.892   452   550 E Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1798351989.892   452   550 E Unity   : 
+         1798351989.892   452   550 E Unity   : Local keyword DS_ONLY_DIAMOND doesn't exist in the shader.
+         1798351989.892   452   550 E Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1798351989.892   452   550 E Unity   : Driftsys.Dashscene.BrgPainter:Declares(Material, String, LocalKeyword&)
+         1798351989.892   452   550 E Unity   : Driftsys.Dashscene.BrgPainter:CarriesKeywordsOf(Material, UInt32, DrawPath, OrderedProgram, OrderedClip)
+         1798351989.892   452   550 E Unity   : Driftsys.Dashscene.BrgPainter:OrderedRunAgreement(UInt32)
+         1798351989.892   452   550 E Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:ReportDrew()
+         1798351989.892   452   550 E Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1798351989.892   452   550 E Unity   : 
+         1798351989.892   452   550 E Unity   : Local keyword DS_ONLY_STROKE doesn't exist in the shader.
+         1798351989.892   452   550 E Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1798351989.892   452   550 E Unity   : Driftsys.Dashscene.BrgPainter:Declares(Material, String, LocalKeyword&)
+         1798351989.892   452   550 E Unity   : Driftsys.Dashscene.BrgPainter:CarriesKeywordsOf(Material, UInt32, DrawPath, OrderedProgram, OrderedClip)
+         1798351989.892   452   550 E Unity   : Driftsys.Dashscene.BrgPainter:OrderedRunAgreement(UInt32)
+         1798351989.892   452   550 E Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:ReportDrew()
+         1798351989.892   452   550 E Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1798351989.892   452   550 E Unity   : 
+         1798351989.893   452   550 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1798351989.893   452   550 E Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1798351989.893   452   550 E Unity   : Driftsys.Dashscene.BrgPainter:Declares(Material, String, LocalKeyword&)
+         1798351989.893   452   550 E Unity   : Driftsys.Dashscene.BrgPainter:CarriesKeywordsOf(Material, UInt32, DrawPath, OrderedProgram, OrderedClip)
+         1798351989.893   452   550 E Unity   : Driftsys.Dashscene.BrgPainter:OrderedRunAgreement(UInt32)
+         1798351989.893   452   550 E Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:ReportDrew()
+         1798351989.893   452   550 E Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1798351989.893   452   550 E Unity   : 
+         1798351989.893   452   550 E Unity   : Local keyword DS_ONLY_SOLID doesn't exist in the shader.
+         1798351989.893   452   550 E Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1798351989.893   452   550 E Unity   : Driftsys.Dashscene.BrgPainter:Declares(Material, String, LocalKeyword&)
+         1798351989.893   452   550 E Unity   : Driftsys.Dashscene.BrgPainter:CarriesKeywordsOf(Material, UInt32, DrawPath, OrderedProgram, OrderedClip)
+         1798351989.893   452   550 E Unity   : Driftsys.Dashscene.BrgPainter:OrderedRunAgreement(UInt32)
+         1798351989.893   452   550 E Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:ReportDrew()
+         1798351989.893   452   550 E Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1798351989.893   452   550 E Unity   : 
+         1798351989.893   452   550 E Unity   : Local keyword DS_ONLY_SQUARE doesn't exist in the shader.
+         1798351989.893   452   550 E Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1798351989.893   452   550 E Unity   : Driftsys.Dashscene.BrgPainter:Declares(Material, String, LocalKeyword&)
+         1798351989.893   452   550 E Unity   : Driftsys.Dashscene.BrgPainter:CarriesKeywordsOf(Material, UInt32, DrawPath, OrderedProgram, OrderedClip)
+         1798351989.893   452   550 E Unity   : Driftsys.Dashscene.BrgPainter:OrderedRunAgreement(UInt32)
+         1798351989.893   452   550 E Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:ReportDrew()
+         1798351989.893   452   550 E Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1798351989.893   452   550 E Unity   : 
+         1798351989.893   452   550 E Unity   : Local keyword DS_ONLY_LINEAR doesn't exist in the shader.
+         1798351989.893   452   550 E Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1798351989.893   452   550 E Unity   : Driftsys.Dashscene.BrgPainter:Declares(Material, String, LocalKeyword&)
+         1798351989.893   452   550 E Unity   : Driftsys.Dashscene.BrgPainter:CarriesKeywordsOf(Material, UInt32, DrawPath, OrderedProgram, OrderedClip)
+         1798351989.893   452   550 E Unity   : Driftsys.Dashscene.BrgPainter:OrderedRunAgreement(UInt32)
+         1798351989.893   452   550 E Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:ReportDrew()
+         1798351989.893   452   550 E Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1798351989.893   452   550 E Unity   : 
+         1798351989.894   452   550 E Unity   : Local keyword DS_ONLY_RADIAL doesn't exist in the shader.
+         1798351989.894   452   550 E Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1798351989.894   452   550 E Unity   : Driftsys.Dashscene.BrgPainter:Declares(Material, String, LocalKeyword&)
+         1798351989.894   452   550 E Unity   : Driftsys.Dashscene.BrgPainter:CarriesKeywordsOf(Material, UInt32, DrawPath, OrderedProgram, OrderedClip)
+         1798351989.894   452   550 E Unity   : Driftsys.Dashscene.BrgPainter:OrderedRunAgreement(UInt32)
+         1798351989.894   452   550 E Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:ReportDrew()
+         1798351989.894   452   550 E Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1798351989.894   452   550 E Unity   : 
+         1798351989.894   452   550 E Unity   : Local keyword DS_ONLY_ANGULAR doesn't exist in the shader.
+         1798351989.894   452   550 E Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1798351989.894   452   550 E Unity   : Driftsys.Dashscene.BrgPainter:Declares(Material, String, LocalKeyword&)
+         1798351989.894   452   550 E Unity   : Driftsys.Dashscene.BrgPainter:CarriesKeywordsOf(Material, UInt32, DrawPath, OrderedProgram, OrderedClip)
+         1798351989.894   452   550 E Unity   : Driftsys.Dashscene.BrgPainter:OrderedRunAgreement(UInt32)
+         1798351989.894   452   550 E Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:ReportDrew()
+         1798351989.894   452   550 E Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1798351989.894   452   550 E Unity   : 
+         1798351989.894   452   550 E Unity   : Local keyword DS_ONLY_DIAMOND doesn't exist in the shader.
+         1798351989.894   452   550 E Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1798351989.894   452   550 E Unity   : Driftsys.Dashscene.BrgPainter:Declares(Material, String, LocalKeyword&)
+         1798351989.894   452   550 E Unity   : Driftsys.Dashscene.BrgPainter:CarriesKeywordsOf(Material, UInt32, DrawPath, OrderedProgram, OrderedClip)
+         1798351989.894   452   550 E Unity   : Driftsys.Dashscene.BrgPainter:OrderedRunAgreement(UInt32)
+         1798351989.894   452   550 E Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:ReportDrew()
+         1798351989.894   452   550 E Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1798351989.894   452   550 E Unity   : 
+         1798351989.894   452   550 E Unity   : Local keyword DS_ONLY_STROKE doesn't exist in the shader.
+         1798351989.894   452   550 E Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1798351989.894   452   550 E Unity   : Driftsys.Dashscene.BrgPainter:Declares(Material, String, LocalKeyword&)
+         1798351989.894   452   550 E Unity   : Driftsys.Dashscene.BrgPainter:CarriesKeywordsOf(Material, UInt32, DrawPath, OrderedProgram, OrderedClip)
+         1798351989.894   452   550 E Unity   : Driftsys.Dashscene.BrgPainter:OrderedRunAgreement(UInt32)
+         1798351989.894   452   550 E Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:ReportDrew()
+         1798351989.894   452   550 E Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1798351989.894   452   550 E Unity   : 
+         1798351989.895   452   550 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1798351989.895   452   550 E Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1798351989.895   452   550 E Unity   : Driftsys.Dashscene.BrgPainter:Declares(Material, String, LocalKeyword&)
+         1798351989.895   452   550 E Unity   : Driftsys.Dashscene.BrgPainter:CarriesKeywordsOf(Material, UInt32, DrawPath, OrderedProgram, OrderedClip)
+         1798351989.895   452   550 E Unity   : Driftsys.Dashscene.BrgPainter:OrderedRunAgreement(UInt32)
+         1798351989.895   452   550 E Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:ReportDrew()
+         1798351989.895   452   550 E Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1798351989.895   452   550 E Unity   : 
+         1798351989.895   452   550 E Unity   : Local keyword DS_ONLY_SOLID doesn't exist in the shader.
+         1798351989.895   452   550 E Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1798351989.895   452   550 E Unity   : Driftsys.Dashscene.BrgPainter:Declares(Material, String, LocalKeyword&)
+         1798351989.895   452   550 E Unity   : Driftsys.Dashscene.BrgPainter:CarriesKeywordsOf(Material, UInt32, DrawPath, OrderedProgram, OrderedClip)
+         1798351989.895   452   550 E Unity   : Driftsys.Dashscene.BrgPainter:OrderedRunAgreement(UInt32)
+         1798351989.895   452   550 E Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:ReportDrew()
+         1798351989.895   452   550 E Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1798351989.895   452   550 E Unity   : 
+         1798351989.895   452   550 E Unity   : Local keyword DS_ONLY_SQUARE doesn't exist in the shader.
+         1798351989.895   452   550 E Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1798351989.895   452   550 E Unity   : Driftsys.Dashscene.BrgPainter:Declares(Material, String, LocalKeyword&)
+         1798351989.895   452   550 E Unity   : Driftsys.Dashscene.BrgPainter:CarriesKeywordsOf(Material, UInt32, DrawPath, OrderedProgram, OrderedClip)
+         1798351989.895   452   550 E Unity   : Driftsys.Dashscene.BrgPainter:OrderedRunAgreement(UInt32)
+         1798351989.895   452   550 E Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:ReportDrew()
+         1798351989.895   452   550 E Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1798351989.895   452   550 E Unity   : 
+         1798351989.896   452   550 E Unity   : Local keyword DS_ONLY_LINEAR doesn't exist in the shader.
+         1798351989.896   452   550 E Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1798351989.896   452   550 E Unity   : Driftsys.Dashscene.BrgPainter:Declares(Material, String, LocalKeyword&)
+         1798351989.896   452   550 E Unity   : Driftsys.Dashscene.BrgPainter:CarriesKeywordsOf(Material, UInt32, DrawPath, OrderedProgram, OrderedClip)
+         1798351989.896   452   550 E Unity   : Driftsys.Dashscene.BrgPainter:OrderedRunAgreement(UInt32)
+         1798351989.896   452   550 E Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:ReportDrew()
+         1798351989.896   452   550 E Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1798351989.896   452   550 E Unity   : 
+         1798351989.896   452   550 E Unity   : Local keyword DS_ONLY_RADIAL doesn't exist in the shader.
+         1798351989.896   452   550 E Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1798351989.896   452   550 E Unity   : Driftsys.Dashscene.BrgPainter:Declares(Material, String, LocalKeyword&)
+         1798351989.896   452   550 E Unity   : Driftsys.Dashscene.BrgPainter:CarriesKeywordsOf(Material, UInt32, DrawPath, OrderedProgram, OrderedClip)
+         1798351989.896   452   550 E Unity   : Driftsys.Dashscene.BrgPainter:OrderedRunAgreement(UInt32)
+         1798351989.896   452   550 E Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:ReportDrew()
+         1798351989.896   452   550 E Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1798351989.896   452   550 E Unity   : 
+         1798351989.896   452   550 E Unity   : Local keyword DS_ONLY_ANGULAR doesn't exist in the shader.
+         1798351989.896   452   550 E Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1798351989.896   452   550 E Unity   : Driftsys.Dashscene.BrgPainter:Declares(Material, String, LocalKeyword&)
+         1798351989.896   452   550 E Unity   : Driftsys.Dashscene.BrgPainter:CarriesKeywordsOf(Material, UInt32, DrawPath, OrderedProgram, OrderedClip)
+         1798351989.896   452   550 E Unity   : Driftsys.Dashscene.BrgPainter:OrderedRunAgreement(UInt32)
+         1798351989.896   452   550 E Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:ReportDrew()
+         1798351989.896   452   550 E Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1798351989.896   452   550 E Unity   : 
+         1798351989.896   452   550 E Unity   : Local keyword DS_ONLY_DIAMOND doesn't exist in the shader.
+         1798351989.896   452   550 E Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1798351989.896   452   550 E Unity   : Driftsys.Dashscene.BrgPainter:Declares(Material, String, LocalKeyword&)
+         1798351989.896   452   550 E Unity   : Driftsys.Dashscene.BrgPainter:CarriesKeywordsOf(Material, UInt32, DrawPath, OrderedProgram, OrderedClip)
+         1798351989.896   452   550 E Unity   : Driftsys.Dashscene.BrgPainter:OrderedRunAgreement(UInt32)
+         1798351989.896   452   550 E Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:ReportDrew()
+         1798351989.896   452   550 E Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1798351989.896   452   550 E Unity   : 
+         1798351989.897   452   550 E Unity   : Local keyword DS_ONLY_STROKE doesn't exist in the shader.
+         1798351989.897   452   550 E Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1798351989.897   452   550 E Unity   : Driftsys.Dashscene.BrgPainter:Declares(Material, String, LocalKeyword&)
+         1798351989.897   452   550 E Unity   : Driftsys.Dashscene.BrgPainter:CarriesKeywordsOf(Material, UInt32, DrawPath, OrderedProgram, OrderedClip)
+         1798351989.897   452   550 E Unity   : Driftsys.Dashscene.BrgPainter:OrderedRunAgreement(UInt32)
+         1798351989.897   452   550 E Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:ReportDrew()
+         1798351989.897   452   550 E Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1798351989.897   452   550 E Unity   : 
+         1798351989.897   452   550 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1798351989.897   452   550 E Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1798351989.897   452   550 E Unity   : Driftsys.Dashscene.BrgPainter:Declares(Material, String, LocalKeyword&)
+         1798351989.897   452   550 E Unity   : Driftsys.Dashscene.BrgPainter:CarriesKeywordsOf(Material, UInt32, DrawPath, OrderedProgram, OrderedClip)
+         1798351989.897   452   550 E Unity   : Driftsys.Dashscene.BrgPainter:OrderedRunAgreement(UInt32)
+         1798351989.897   452   550 E Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:ReportDrew()
+         1798351989.897   452   550 E Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1798351989.897   452   550 E Unity   : 
+         1798351989.897   452   550 E Unity   : Local keyword DS_ONLY_SOLID doesn't exist in the shader.
+         1798351989.897   452   550 E Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1798351989.897   452   550 E Unity   : Driftsys.Dashscene.BrgPainter:Declares(Material, String, LocalKeyword&)
+         1798351989.897   452   550 E Unity   : Driftsys.Dashscene.BrgPainter:CarriesKeywordsOf(Material, UInt32, DrawPath, OrderedProgram, OrderedClip)
+         1798351989.897   452   550 E Unity   : Driftsys.Dashscene.BrgPainter:OrderedRunAgreement(UInt32)
+         1798351989.897   452   550 E Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:ReportDrew()
+         1798351989.897   452   550 E Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1798351989.897   452   550 E Unity   : 
+         1798351989.898   452   550 E Unity   : Local keyword DS_ONLY_SQUARE doesn't exist in the shader.
+         1798351989.898   452   550 E Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1798351989.898   452   550 E Unity   : Driftsys.Dashscene.BrgPainter:Declares(Material, String, LocalKeyword&)
+         1798351989.898   452   550 E Unity   : Driftsys.Dashscene.BrgPainter:CarriesKeywordsOf(Material, UInt32, DrawPath, OrderedProgram, OrderedClip)
+         1798351989.898   452   550 E Unity   : Driftsys.Dashscene.BrgPainter:OrderedRunAgreement(UInt32)
+         1798351989.898   452   550 E Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:ReportDrew()
+         1798351989.898   452   550 E Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1798351989.898   452   550 E Unity   : 
+         1798351989.898   452   550 E Unity   : Local keyword DS_ONLY_LINEAR doesn't exist in the shader.
+         1798351989.898   452   550 E Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1798351989.898   452   550 E Unity   : Driftsys.Dashscene.BrgPainter:Declares(Material, String, LocalKeyword&)
+         1798351989.898   452   550 E Unity   : Driftsys.Dashscene.BrgPainter:CarriesKeywordsOf(Material, UInt32, DrawPath, OrderedProgram, OrderedClip)
+         1798351989.898   452   550 E Unity   : Driftsys.Dashscene.BrgPainter:OrderedRunAgreement(UInt32)
+         1798351989.898   452   550 E Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:ReportDrew()
+         1798351989.898   452   550 E Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1798351989.898   452   550 E Unity   : 
+         1798351989.898   452   550 E Unity   : Local keyword DS_ONLY_RADIAL doesn't exist in the shader.
+         1798351989.898   452   550 E Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1798351989.898   452   550 E Unity   : Driftsys.Dashscene.BrgPainter:Declares(Material, String, LocalKeyword&)
+         1798351989.898   452   550 E Unity   : Driftsys.Dashscene.BrgPainter:CarriesKeywordsOf(Material, UInt32, DrawPath, OrderedProgram, OrderedClip)
+         1798351989.898   452   550 E Unity   : Driftsys.Dashscene.BrgPainter:OrderedRunAgreement(UInt32)
+         1798351989.898   452   550 E Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:ReportDrew()
+         1798351989.898   452   550 E Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1798351989.898   452   550 E Unity   : 
+         1798351989.898   452   550 E Unity   : Local keyword DS_ONLY_ANGULAR doesn't exist in the shader.
+         1798351989.898   452   550 E Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1798351989.898   452   550 E Unity   : Driftsys.Dashscene.BrgPainter:Declares(Material, String, LocalKeyword&)
+         1798351989.898   452   550 E Unity   : Driftsys.Dashscene.BrgPainter:CarriesKeywordsOf(Material, UInt32, DrawPath, OrderedProgram, OrderedClip)
+         1798351989.898   452   550 E Unity   : Driftsys.Dashscene.BrgPainter:OrderedRunAgreement(UInt32)
+         1798351989.898   452   550 E Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:ReportDrew()
+         1798351989.898   452   550 E Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1798351989.898   452   550 E Unity   : 
+         1798351989.899   452   550 E Unity   : Local keyword DS_ONLY_DIAMOND doesn't exist in the shader.
+         1798351989.899   452   550 E Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1798351989.899   452   550 E Unity   : Driftsys.Dashscene.BrgPainter:Declares(Material, String, LocalKeyword&)
+         1798351989.899   452   550 E Unity   : Driftsys.Dashscene.BrgPainter:CarriesKeywordsOf(Material, UInt32, DrawPath, OrderedProgram, OrderedClip)
+         1798351989.899   452   550 E Unity   : Driftsys.Dashscene.BrgPainter:OrderedRunAgreement(UInt32)
+         1798351989.899   452   550 E Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:ReportDrew()
+         1798351989.899   452   550 E Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1798351989.899   452   550 E Unity   : 
+         1798351989.899   452   550 E Unity   : Local keyword DS_ONLY_STROKE doesn't exist in the shader.
+         1798351989.899   452   550 E Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1798351989.899   452   550 E Unity   : Driftsys.Dashscene.BrgPainter:Declares(Material, String, LocalKeyword&)
+         1798351989.899   452   550 E Unity   : Driftsys.Dashscene.BrgPainter:CarriesKeywordsOf(Material, UInt32, DrawPath, OrderedProgram, OrderedClip)
+         1798351989.899   452   550 E Unity   : Driftsys.Dashscene.BrgPainter:OrderedRunAgreement(UInt32)
+         1798351989.899   452   550 E Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:ReportDrew()
+         1798351989.899   452   550 E Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1798351989.899   452   550 E Unity   : 
+         1798351989.899   452   550 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1798351989.899   452   550 E Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1798351989.899   452   550 E Unity   : Driftsys.Dashscene.BrgPainter:Declares(Material, String, LocalKeyword&)
+         1798351989.899   452   550 E Unity   : Driftsys.Dashscene.BrgPainter:CarriesKeywordsOf(Material, UInt32, DrawPath, OrderedProgram, OrderedClip)
+         1798351989.899   452   550 E Unity   : Driftsys.Dashscene.BrgPainter:OrderedRunAgreement(UInt32)
+         1798351989.899   452   550 E Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:ReportDrew()
+         1798351989.899   452   550 E Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1798351989.899   452   550 E Unity   : 
+         1798351989.900   452   550 E Unity   : Local keyword DS_ONLY_SOLID doesn't exist in the shader.
+         1798351989.900   452   550 E Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1798351989.900   452   550 E Unity   : Driftsys.Dashscene.BrgPainter:Declares(Material, String, LocalKeyword&)
+         1798351989.900   452   550 E Unity   : Driftsys.Dashscene.BrgPainter:CarriesKeywordsOf(Material, UInt32, DrawPath, OrderedProgram, OrderedClip)
+         1798351989.900   452   550 E Unity   : Driftsys.Dashscene.BrgPainter:OrderedRunAgreement(UInt32)
+         1798351989.900   452   550 E Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:ReportDrew()
+         1798351989.900   452   550 E Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1798351989.900   452   550 E Unity   : 
+         1798351989.900   452   550 E Unity   : Local keyword DS_ONLY_SQUARE doesn't exist in the shader.
+         1798351989.900   452   550 E Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1798351989.900   452   550 E Unity   : Driftsys.Dashscene.BrgPainter:Declares(Material, String, LocalKeyword&)
+         1798351989.900   452   550 E Unity   : Driftsys.Dashscene.BrgPainter:CarriesKeywordsOf(Material, UInt32, DrawPath, OrderedProgram, OrderedClip)
+         1798351989.900   452   550 E Unity   : Driftsys.Dashscene.BrgPainter:OrderedRunAgreement(UInt32)
+         1798351989.900   452   550 E Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:ReportDrew()
+         1798351989.900   452   550 E Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1798351989.900   452   550 E Unity   : 
+         1798351989.900   452   550 E Unity   : Local keyword DS_ONLY_LINEAR doesn't exist in the shader.
+         1798351989.900   452   550 E Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1798351989.900   452   550 E Unity   : Driftsys.Dashscene.BrgPainter:Declares(Material, String, LocalKeyword&)
+         1798351989.900   452   550 E Unity   : Driftsys.Dashscene.BrgPainter:CarriesKeywordsOf(Material, UInt32, DrawPath, OrderedProgram, OrderedClip)
+         1798351989.900   452   550 E Unity   : Driftsys.Dashscene.BrgPainter:OrderedRunAgreement(UInt32)
+         1798351989.900   452   550 E Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:ReportDrew()
+         1798351989.900   452   550 E Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1798351989.900   452   550 E Unity   : 
+         1798351989.900   452   550 E Unity   : Local keyword DS_ONLY_RADIAL doesn't exist in the shader.
+         1798351989.900   452   550 E Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1798351989.900   452   550 E Unity   : Driftsys.Dashscene.BrgPainter:Declares(Material, String, LocalKeyword&)
+         1798351989.900   452   550 E Unity   : Driftsys.Dashscene.BrgPainter:CarriesKeywordsOf(Material, UInt32, DrawPath, OrderedProgram, OrderedClip)
+         1798351989.900   452   550 E Unity   : Driftsys.Dashscene.BrgPainter:OrderedRunAgreement(UInt32)
+         1798351989.900   452   550 E Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:ReportDrew()
+         1798351989.900   452   550 E Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1798351989.900   452   550 E Unity   : 
+         1798351989.900   452   550 E Unity   : Local keyword DS_ONLY_ANGULAR doesn't exist in the shader.
+         1798351989.900   452   550 E Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1798351989.900   452   550 E Unity   : Driftsys.Dashscene.BrgPainter:Declares(Material, String, LocalKeyword&)
+         1798351989.900   452   550 E Unity   : Driftsys.Dashscene.BrgPainter:CarriesKeywordsOf(Material, UInt32, DrawPath, OrderedProgram, OrderedClip)
+         1798351989.900   452   550 E Unity   : Driftsys.Dashscene.BrgPainter:OrderedRunAgreement(UInt32)
+         1798351989.900   452   550 E Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:ReportDrew()
+         1798351989.900   452   550 E Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1798351989.900   452   550 E Unity   : 
+         1798351989.901   452   550 E Unity   : Local keyword DS_ONLY_DIAMOND doesn't exist in the shader.
+         1798351989.901   452   550 E Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1798351989.901   452   550 E Unity   : Driftsys.Dashscene.BrgPainter:Declares(Material, String, LocalKeyword&)
+         1798351989.901   452   550 E Unity   : Driftsys.Dashscene.BrgPainter:CarriesKeywordsOf(Material, UInt32, DrawPath, OrderedProgram, OrderedClip)
+         1798351989.901   452   550 E Unity   : Driftsys.Dashscene.BrgPainter:OrderedRunAgreement(UInt32)
+         1798351989.901   452   550 E Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:ReportDrew()
+         1798351989.901   452   550 E Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1798351989.901   452   550 E Unity   : 
+         1798351989.901   452   550 E Unity   : Local keyword DS_ONLY_STROKE doesn't exist in the shader.
+         1798351989.901   452   550 E Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1798351989.901   452   550 E Unity   : Driftsys.Dashscene.BrgPainter:Declares(Material, String, LocalKeyword&)
+         1798351989.901   452   550 E Unity   : Driftsys.Dashscene.BrgPainter:CarriesKeywordsOf(Material, UInt32, DrawPath, OrderedProgram, OrderedClip)
+         1798351989.901   452   550 E Unity   : Driftsys.Dashscene.BrgPainter:OrderedRunAgreement(UInt32)
+         1798351989.901   452   550 E Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:ReportDrew()
+         1798351989.901   452   550 E Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1798351989.901   452   550 E Unity   : 
+         1798351989.901   452   550 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1798351989.901   452   550 E Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1798351989.901   452   550 E Unity   : Driftsys.Dashscene.BrgPainter:Declares(Material, String, LocalKeyword&)
+         1798351989.901   452   550 E Unity   : Driftsys.Dashscene.BrgPainter:CarriesKeywordsOf(Material, UInt32, DrawPath, OrderedProgram, OrderedClip)
+         1798351989.901   452   550 E Unity   : Driftsys.Dashscene.BrgPainter:OrderedRunAgreement(UInt32)
+         1798351989.901   452   550 E Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:ReportDrew()
+         1798351989.901   452   550 E Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1798351989.901   452   550 E Unity   : 
+         1798351989.901   452   550 E Unity   : Local keyword DS_ONLY_SOLID doesn't exist in the shader.
+         1798351989.901   452   550 E Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1798351989.901   452   550 E Unity   : Driftsys.Dashscene.BrgPainter:Declares(Material, String, LocalKeyword&)
+         1798351989.901   452   550 E Unity   : Driftsys.Dashscene.BrgPainter:CarriesKeywordsOf(Material, UInt32, DrawPath, OrderedProgram, OrderedClip)
+         1798351989.901   452   550 E Unity   : Driftsys.Dashscene.BrgPainter:OrderedRunAgreement(UInt32)
+         1798351989.901   452   550 E Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:ReportDrew()
+         1798351989.901   452   550 E Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1798351989.901   452   550 E Unity   : 
+         1798351989.902   452   550 E Unity   : Local keyword DS_ONLY_SQUARE doesn't exist in the shader.
+         1798351989.902   452   550 E Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1798351989.902   452   550 E Unity   : Driftsys.Dashscene.BrgPainter:Declares(Material, String, LocalKeyword&)
+         1798351989.902   452   550 E Unity   : Driftsys.Dashscene.BrgPainter:CarriesKeywordsOf(Material, UInt32, DrawPath, OrderedProgram, OrderedClip)
+         1798351989.902   452   550 E Unity   : Driftsys.Dashscene.BrgPainter:OrderedRunAgreement(UInt32)
+         1798351989.902   452   550 E Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:ReportDrew()
+         1798351989.902   452   550 E Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1798351989.902   452   550 E Unity   : 
+         1798351989.902   452   550 E Unity   : Local keyword DS_ONLY_LINEAR doesn't exist in the shader.
+         1798351989.902   452   550 E Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1798351989.902   452   550 E Unity   : Driftsys.Dashscene.BrgPainter:Declares(Material, String, LocalKeyword&)
+         1798351989.902   452   550 E Unity   : Driftsys.Dashscene.BrgPainter:CarriesKeywordsOf(Material, UInt32, DrawPath, OrderedProgram, OrderedClip)
+         1798351989.902   452   550 E Unity   : Driftsys.Dashscene.BrgPainter:OrderedRunAgreement(UInt32)
+         1798351989.902   452   550 E Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:ReportDrew()
+         1798351989.902   452   550 E Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1798351989.902   452   550 E Unity   : 
+         1798351989.902   452   550 E Unity   : Local keyword DS_ONLY_RADIAL doesn't exist in the shader.
+         1798351989.902   452   550 E Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1798351989.902   452   550 E Unity   : Driftsys.Dashscene.BrgPainter:Declares(Material, String, LocalKeyword&)
+         1798351989.902   452   550 E Unity   : Driftsys.Dashscene.BrgPainter:CarriesKeywordsOf(Material, UInt32, DrawPath, OrderedProgram, OrderedClip)
+         1798351989.902   452   550 E Unity   : Driftsys.Dashscene.BrgPainter:OrderedRunAgreement(UInt32)
+         1798351989.902   452   550 E Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:ReportDrew()
+         1798351989.902   452   550 E Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1798351989.902   452   550 E Unity   : 
+         1798351989.902   452   550 E Unity   : Local keyword DS_ONLY_ANGULAR doesn't exist in the shader.
+         1798351989.902   452   550 E Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1798351989.902   452   550 E Unity   : Driftsys.Dashscene.BrgPainter:Declares(Material, String, LocalKeyword&)
+         1798351989.902   452   550 E Unity   : Driftsys.Dashscene.BrgPainter:CarriesKeywordsOf(Material, UInt32, DrawPath, OrderedProgram, OrderedClip)
+         1798351989.902   452   550 E Unity   : Driftsys.Dashscene.BrgPainter:OrderedRunAgreement(UInt32)
+         1798351989.902   452   550 E Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:ReportDrew()
+         1798351989.902   452   550 E Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1798351989.902   452   550 E Unity   : 
+         1798351989.903   452   550 E Unity   : Local keyword DS_ONLY_DIAMOND doesn't exist in the shader.
+         1798351989.903   452   550 E Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1798351989.903   452   550 E Unity   : Driftsys.Dashscene.BrgPainter:Declares(Material, String, LocalKeyword&)
+         1798351989.903   452   550 E Unity   : Driftsys.Dashscene.BrgPainter:CarriesKeywordsOf(Material, UInt32, DrawPath, OrderedProgram, OrderedClip)
+         1798351989.903   452   550 E Unity   : Driftsys.Dashscene.BrgPainter:OrderedRunAgreement(UInt32)
+         1798351989.903   452   550 E Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:ReportDrew()
+         1798351989.903   452   550 E Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1798351989.903   452   550 E Unity   : 
+         1798351989.903   452   550 E Unity   : Local keyword DS_ONLY_STROKE doesn't exist in the shader.
+         1798351989.903   452   550 E Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1798351989.903   452   550 E Unity   : Driftsys.Dashscene.BrgPainter:Declares(Material, String, LocalKeyword&)
+         1798351989.903   452   550 E Unity   : Driftsys.Dashscene.BrgPainter:CarriesKeywordsOf(Material, UInt32, DrawPath, OrderedProgram, OrderedClip)
+         1798351989.903   452   550 E Unity   : Driftsys.Dashscene.BrgPainter:OrderedRunAgreement(UInt32)
+         1798351989.903   452   550 E Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:ReportDrew()
+         1798351989.903   452   550 E Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1798351989.903   452   550 E Unity   : 
+         1798351989.903   452   550 E Unity   : Local keyword DS_HAS_STROKES doesn't exist in the shader.
+         1798351989.903   452   550 E Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1798351989.903   452   550 E Unity   : Driftsys.Dashscene.BrgPainter:Declares(Material, String, LocalKeyword&)
+         1798351989.903   452   550 E Unity   : Driftsys.Dashscene.BrgPainter:CarriesKeywordsOf(Material, UInt32, DrawPath, OrderedProgram, OrderedClip)
+         1798351989.903   452   550 E Unity   : Driftsys.Dashscene.BrgPainter:OrderedRunAgreement(UInt32)
+         1798351989.903   452   550 E Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:ReportDrew()
+         1798351989.903   452   550 E Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1798351989.903   452   550 E Unity   : 
+         1798351989.903   452   550 E Unity   : Local keyword DS_ONLY_SOLID doesn't exist in the shader.
+         1798351989.903   452   550 E Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1798351989.903   452   550 E Unity   : Driftsys.Dashscene.BrgPainter:Declares(Material, String, LocalKeyword&)
+         1798351989.903   452   550 E Unity   : Driftsys.Dashscene.BrgPainter:CarriesKeywordsOf(Material, UInt32, DrawPath, OrderedProgram, OrderedClip)
+         1798351989.903   452   550 E Unity   : Driftsys.Dashscene.BrgPainter:OrderedRunAgreement(UInt32)
+         1798351989.903   452   550 E Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:ReportDrew()
+         1798351989.903   452   550 E Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1798351989.903   452   550 E Unity   : 
+         1798351989.904   452   550 E Unity   : Local keyword DS_ONLY_SQUARE doesn't exist in the shader.
+         1798351989.904   452   550 E Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1798351989.904   452   550 E Unity   : Driftsys.Dashscene.BrgPainter:Declares(Material, String, LocalKeyword&)
+         1798351989.904   452   550 E Unity   : Driftsys.Dashscene.BrgPainter:CarriesKeywordsOf(Material, UInt32, DrawPath, OrderedProgram, OrderedClip)
+         1798351989.904   452   550 E Unity   : Driftsys.Dashscene.BrgPainter:OrderedRunAgreement(UInt32)
+         1798351989.904   452   550 E Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:ReportDrew()
+         1798351989.904   452   550 E Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1798351989.904   452   550 E Unity   : 
+         1798351989.904   452   550 E Unity   : Local keyword DS_ONLY_LINEAR doesn't exist in the shader.
+         1798351989.904   452   550 E Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1798351989.904   452   550 E Unity   : Driftsys.Dashscene.BrgPainter:Declares(Material, String, LocalKeyword&)
+         1798351989.904   452   550 E Unity   : Driftsys.Dashscene.BrgPainter:CarriesKeywordsOf(Material, UInt32, DrawPath, OrderedProgram, OrderedClip)
+         1798351989.904   452   550 E Unity   : Driftsys.Dashscene.BrgPainter:OrderedRunAgreement(UInt32)
+         1798351989.904   452   550 E Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:ReportDrew()
+         1798351989.904   452   550 E Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1798351989.904   452   550 E Unity   : 
+         1798351989.904   452   550 E Unity   : Local keyword DS_ONLY_RADIAL doesn't exist in the shader.
+         1798351989.904   452   550 E Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1798351989.904   452   550 E Unity   : Driftsys.Dashscene.BrgPainter:Declares(Material, String, LocalKeyword&)
+         1798351989.904   452   550 E Unity   : Driftsys.Dashscene.BrgPainter:CarriesKeywordsOf(Material, UInt32, DrawPath, OrderedProgram, OrderedClip)
+         1798351989.904   452   550 E Unity   : Driftsys.Dashscene.BrgPainter:OrderedRunAgreement(UInt32)
+         1798351989.904   452   550 E Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:ReportDrew()
+         1798351989.904   452   550 E Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1798351989.904   452   550 E Unity   : 
+         1798351989.904   452   550 E Unity   : Local keyword DS_ONLY_ANGULAR doesn't exist in the shader.
+         1798351989.904   452   550 E Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1798351989.904   452   550 E Unity   : Driftsys.Dashscene.BrgPainter:Declares(Material, String, LocalKeyword&)
+         1798351989.904   452   550 E Unity   : Driftsys.Dashscene.BrgPainter:CarriesKeywordsOf(Material, UInt32, DrawPath, OrderedProgram, OrderedClip)
+         1798351989.904   452   550 E Unity   : Driftsys.Dashscene.BrgPainter:OrderedRunAgreement(UInt32)
+         1798351989.904   452   550 E Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:ReportDrew()
+         1798351989.904   452   550 E Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1798351989.904   452   550 E Unity   : 
+         1798351989.905   452   550 E Unity   : Local keyword DS_ONLY_DIAMOND doesn't exist in the shader.
+         1798351989.905   452   550 E Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1798351989.905   452   550 E Unity   : Driftsys.Dashscene.BrgPainter:Declares(Material, String, LocalKeyword&)
+         1798351989.905   452   550 E Unity   : Driftsys.Dashscene.BrgPainter:CarriesKeywordsOf(Material, UInt32, DrawPath, OrderedProgram, OrderedClip)
+         1798351989.905   452   550 E Unity   : Driftsys.Dashscene.BrgPainter:OrderedRunAgreement(UInt32)
+         1798351989.905   452   550 E Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:ReportDrew()
+         1798351989.905   452   550 E Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1798351989.905   452   550 E Unity   : 
+         1798351989.905   452   550 E Unity   : Local keyword DS_ONLY_STROKE doesn't exist in the shader.
+         1798351989.905   452   550 E Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1798351989.905   452   550 E Unity   : Driftsys.Dashscene.BrgPainter:Declares(Material, String, LocalKeyword&)
+         1798351989.905   452   550 E Unity   : Driftsys.Dashscene.BrgPainter:CarriesKeywordsOf(Material, UInt32, DrawPath, OrderedProgram, OrderedClip)
+         1798351989.905   452   550 E Unity   : Driftsys.Dashscene.BrgPainter:OrderedRunAgreement(UInt32)
+         1798351989.905   452   550 E Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:ReportDrew()
+         1798351989.905   452   550 E Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1798351989.905   452   550 E Unity   : 
+         1798351989.905   452   550 I Unity   : [retake] draws scene typography: 12 at 2340x1080: general 7, solid 4, square 1, linear 0, radial 0, angular 0, diamond 0, stroke 0
+         1798351989.905   452   550 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1798351989.905   452   550 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:ReportDrew()
+         1798351989.905   452   550 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1798351989.905   452   550 I Unity   : 
+         1798351993.920   452   550 I Unity   : [showcase] gpu time — scene typography at 2340x1080 over 240 frames — gpu mean 1.52 p50 1.50 p95 1.56 max 2.45 ms, unread 0
+         1798351993.920   452   550 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1798351993.920   452   550 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1798351993.920   452   550 I Unity   : 
+         1798351995.021   790   791 W AdrenoUtils: <ReadGpuID_from_sysfs:197>: Failed to open /sys/class/kgsl/kgsl-3d0/gpu_model
+         1798351995.021   790   791 W AdrenoUtils: <ReadGpuID:221>: Failed to read chip ID from gpu_model. Fallback to use the GSL path
+         1798351995.305   452   550 I Unity   : [showcase] drew scene layout: 91 instance(s), rung RawBuffer
+         1798351995.305   452   550 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1798351995.305   452   550 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:ReportDrew()
+         1798351995.305   452   550 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1798351995.305   452   550 I Unity   : 
+         1798351995.306   452   550 I Unity   : [retake] draws scene layout: 4 at 2340x1080: general 0, solid 2, square 1, linear 0, radial 0, angular 0, diamond 0, stroke 1
+         1798351995.306   452   550 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1798351995.306   452   550 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:ReportDrew()
+         1798351995.306   452   550 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1798351995.306   452   550 I Unity   : 
+         1798351999.262   452   550 I Unity   : [showcase] gpu time — scene layout at 2340x1080 over 215 frames — gpu mean 1.46 p50 1.47 p95 1.51 max 1.53 ms, unread 25
+         1798351999.262   452   550 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1798351999.262   452   550 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1798351999.262   452   550 I Unity   : 
+         1798352000.446   802   803 W AdrenoUtils: <ReadGpuID_from_sysfs:197>: Failed to open /sys/class/kgsl/kgsl-3d0/gpu_model
+         1798352000.446   802   803 W AdrenoUtils: <ReadGpuID:221>: Failed to read chip ID from gpu_model. Fallback to use the GSL path
