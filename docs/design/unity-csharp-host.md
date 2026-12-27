@@ -2063,6 +2063,88 @@ different painters — the lean one on Android, the BRG one here. Track B of epi
 #1107 wants exactly that comparison, and this is the shared content it can be
 taken over.
 
+### The Canvas baseline: what it shades, and how it clips
+
+`-renderer canvas` draws the entries through `CanvasScene`, a uGUI hierarchy
+built from the same committed frame, to the fairness rules of
+[`../decisions/the-unity-painter-is-measured-against-a-faithful-canvas.md`](../decisions/the-unity-painter-is-measured-against-a-faithful-canvas.md)
+D2. A transparent pixel costs a Canvas what any other does, so three things
+reduce the shaded area; the border and the clip also change the picture
+(2026-12-27).
+
+- **A stroke's `Image` has `fillCenter` off.** `CanvasSprites.Border` is the
+  larger of the corner radius and the stroke's inward reach, plus the padding,
+  so the sprite's one-texel centre holds no stroke ink.
+- **A solid fill with a solid stroke is one `Image`**, whose sprite holds both
+  colours, blended as the painter blends them. The rect's opacity is in the two
+  colours. The first commit that changes a colour or the opacity makes the rect
+  two tinted `Image`s (`SplitImage`), because a new bake per frame would cost a
+  readback where a team tints two sprites. No showcase scene does that.
+- **A clip region takes the first of these that is right** (`ClipInk`):
+
+| The clip boxes                                           | What the Canvas does                 |
+| -------------------------------------------------------- | ------------------------------------ |
+| leave nothing of the fill and the stroke                 | the `Image`s are disabled            |
+| cut the ink by no more than the anti-aliasing band       | nothing                              |
+| only one cuts, a gradient with no stroke and no rotation | the gradient is baked cut to the box |
+| cut other ink with their straight edges alone            | one `RectMask2D` for all of them     |
+| one cuts other ink with a rounded corner                 | a `Mask`                             |
+
+A box that the others make needless is left out, and a rotated node is tested by
+the box round it. Elements that follow one another under the same masks and clip
+region share the objects, which are moved and not made again while every element
+under them takes the same new region and each box cuts the same way. Siblings
+that parted do not share masks again. **A gradient whose clip box moves over it,
+or whose node changes size, is a mask from the first change on** (`StillBaked`),
+because a bake per frame would cost a readback per frame.
+
+The three clipped nodes of the showcase at 2340x1080:
+
+- `clip-overflow` and `mask-content` of `surfaces` are baked. A team exports a
+  gradient under a round clip as a round image. A `Mask` gives the same circle
+  with a hard edge and draws it twice more: 4,488,389 pixels for the scene where
+  the bake gives 4,175,672.
+- `clip-text` of `typography` takes nothing: its line ends inside the box, and a
+  `Mask` there changed no pixel. At 640x480 the line runs past the box, and the
+  node takes a `RectMask2D`. For text the test is per glyph, on the glyph's own
+  box. `DrawRouting.ClipStateOf` answers the same question for the painter by a
+  stricter test, on the drawn quad.
+
+**The shaded area is the sum over the triangles that each `CanvasRenderer`
+holds** (`CanvasScene.Census`), in pixels at 2340x1080, at rest:
+
+| Scene        | Before 2026-12-27 |     After | Change |
+| ------------ | ----------------: | --------: | -----: |
+| `surfaces`   |         4,888,710 | 4,175,672 | -14.6% |
+| `typography` |         3,141,384 | 3,141,384 |      0 |
+| `layout`     |         5,468,473 | 5,452,090 |  -0.3% |
+
+A judged run photographs a scene at rest and again after four pulses, when a
+showcase scene is back at its first state and the fixture is in its second. A
+Canvas run logs that line for both, and after the first pulse, which hides a
+node of `layout`. `just unity-demo <version> compare` holds the lines at 640x480
+and at 2340x1080 to `unity/demo/canvas-census.txt`, each entry's picture to the
+painter's within a band of its own, and single pixels at the clips and strokes
+that a band is too wide for. **`unity/demo-producer`'s `canvas_fixture` is an
+entry of that action alone.** It drives what no showcase scene reaches: a
+`Mask`, two boxes, a rotated node, a gradient outside its box, and colours and
+clips that change in later commits, `SplitImage` among them. The render gate's
+`clip.dsb` is in the run at 2340x1080 alone, for its census: it is the one entry
+whose clipped gradients are baked at a scale other than 1.
+
+**What still differs in the pictures** is text spacing, edges that fall between
+two pixels, and the edge of a mask: a `RectMask2D` fades its outermost pixel and
+a `Mask` has no anti-aliasing. In `surfaces`, three gradients differ too: the
+inside of `tile-radial` by 3 to 4 levels, and pixels at the centre of
+`tile-angular` and of `mask-content`, where the angle turns within one pixel, by
+up to 58 and 12.
+
+**What the Canvas still does not draw**: a fill stacked over the first
+(`PaintEntry.ExtraFills`), which no entry has and issue #1464 holds, and the
+text of a committed document, because the producer answers no string for one.
+The text document shows its boxes without its glyphs, so `compare` leaves it
+out.
+
 ## The `.meta` files, and how they were made
 
 R-E2 requires a committed `.meta` beside every path Unity imports, because a

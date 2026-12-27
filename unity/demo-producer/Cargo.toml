@@ -33,3 +33,7 @@ dashscene-ffi = { path = "../../crates/dashscene-ffi", features = [
 # The scenes. `publish = false`, which is why this crate exists rather than the
 # producer living in `dashscene-ffi` — see that crate's `src/demo.rs`.
 showcase = { path = "../../corpus/showcase" }
+# What `src/canvas_fixture.rs` is written with.
+dashlang.workspace = true
+dashpaint.workspace = true
+dashscene-core.workspace = true

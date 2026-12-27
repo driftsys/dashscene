@@ -4,8 +4,9 @@
 // Story #1444, and the fairness rules' rule 2
 // (`docs/decisions/the-unity-painter-is-measured-against-a-faithful-canvas.md`
 // D2): a solid fill, its corners and a static stroke are one 9-sliced sprite per
-// distinct shape, rasterised once at load and tinted through `Image.color`. This
-// is the rasteriser. Nothing here runs per frame.
+// distinct shape, rasterised once at load and tinted through `Image.color`; ink 2
+// below holds two colours of its own and takes a white tint. This is the
+// rasteriser. Nothing here runs per frame.
 //
 // **Why a shader rather than C#.** The rounded-box distance exists once, in
 // `crates/dashscene-gpu/src/shaders/sdf.wgsl`, and `just sdf-hlsl` compiles it
@@ -40,8 +41,13 @@ Shader "Dashscene/Samples/SpriteBake"
     {
         _DsCorners("Corner radii (tl, tr, br, bl)", Vector) = (0, 0, 0, 0)
 
-        // width, align (0 inside, 1 centre, 2 outside), ring, anti-aliasing band
-        _DsStroke("Stroke (width, align, ring, aa)", Vector) = (0, 0, 0, 1)
+        // width, align (0 inside, 1 centre, 2 outside), ink (0 the fill, 1 the
+        // stroke, 2 both in their own colours), anti-aliasing band
+        _DsStroke("Stroke (width, align, ink, aa)", Vector) = (0, 0, 0, 1)
+
+        // Read for ink 2 alone.
+        _DsFillColour("Fill colour", Vector) = (1, 1, 1, 1)
+        _DsStrokeColour("Stroke colour", Vector) = (1, 1, 1, 1)
 
         // The box's half-extent, then the texture's extent, both in texels.
         _DsBox("Box (half x, half y, size x, size y)", Vector) = (1, 1, 3, 3)
@@ -57,6 +63,12 @@ Shader "Dashscene/Samples/SpriteBake"
         // The node's own box inside the baked texture: its extent in texels,
         // then the padding the texture carries on every side.
         _DsUnit("Node (width, height, pad, unused)", Vector) = (1, 1, 1, 0)
+
+        // The part of the texture a clipped gradient bakes, and the clip box, in
+        // texels of the whole texture with y down.
+        _DsWindow("Window (x, y, width, height)", Vector) = (0, 0, 3, 3)
+        _DsClip("Clip box (centre x, centre y, half x, half y)", Vector) = (0, 0, 1000000, 1000000)
+        _DsClipCorners("Clip corner radii (tl, tr, br, bl)", Vector) = (0, 0, 0, 0)
     }
 
     SubShader
@@ -89,6 +101,8 @@ Shader "Dashscene/Samples/SpriteBake"
             float4 _DsCorners;
             float4 _DsStroke;
             float4 _DsBox;
+            float4 _DsFillColour;
+            float4 _DsStrokeColour;
 
             struct DsBakeAttributes
             {
@@ -125,6 +139,18 @@ Shader "Dashscene/Samples/SpriteBake"
                 float ring = stroke_coverage(d, _DsStroke.x, _DsStroke.y, aa);
                 float fill = coverage(d, aa);
 
+                // The painter blends the fill and then the stroke. This is the one
+                // colour that gives the same result over any background, with
+                // straight alpha, as the tinted sprite below has.
+                if (_DsStroke.z > 1.5)
+                {
+                    float over = ring * _DsStrokeColour.a;
+                    float under = fill * _DsFillColour.a * (1.0 - over);
+                    float alpha = over + under;
+                    float3 ink = _DsStrokeColour.rgb * over + _DsFillColour.rgb * under;
+                    return float4(ink / max(alpha, 1e-6), alpha);
+                }
+
                 // Straight alpha over white, because `Image.color` tints a
                 // sprite by multiplying every channel: a premultiplied texel
                 // would darken with the tint's own alpha a second time.
@@ -139,9 +165,10 @@ Shader "Dashscene/Samples/SpriteBake"
         // ramp from the baked strip instead (story #1449).
         //
         // **The alpha carries the box coverage as well as the ramp's**, so a
-        // gradient on a rounded node keeps its corners. A team would reach for a
-        // mask; a mask costs a stencil pass per node, which would be an expense
-        // this baseline invented rather than one the design implies.
+        // gradient on a rounded node keeps its corners, and the coverage of a clip
+        // box that cuts the node. A `Mask` would cut the same shape, with a
+        // hard edge, at two more draws of the shape per node, which a team that
+        // exports a round image does not pay.
         Pass
         {
             Name "DashsceneGradientBake"
@@ -168,6 +195,9 @@ Shader "Dashscene/Samples/SpriteBake"
             float4 _DsOffsetsLo;
             float4 _DsOffsetsHi;
             float4 _DsUnit;
+            float4 _DsWindow;
+            float4 _DsClip;
+            float4 _DsClipCorners;
             float4 _DsStops[8];
 
             struct DsBakeAttributes
@@ -199,7 +229,7 @@ Shader "Dashscene/Samples/SpriteBake"
                 // space the handles are stored in, and which the texture is not,
                 // because the texture carries the anti-aliasing pad on each
                 // side.
-                float2 texel = float2(input.uv.x, 1.0 - input.uv.y) * _DsBox.zw;
+                float2 texel = float2(input.uv.x, 1.0 - input.uv.y) * _DsWindow.zw + _DsWindow.xy;
                 float2 unit = (texel - _DsUnit.zz) / max(_DsUnit.xy, 1e-6);
 
                 float2 origin = _DsHandles.xy;
@@ -242,7 +272,12 @@ Shader "Dashscene/Samples/SpriteBake"
                 float d = rounded_box_sdf(texel - _DsBox.zw * 0.5, _DsBox.xy, _DsCorners);
                 float box = coverage(d, _DsStroke.w);
 
-                return float4(ramp.rgb, ramp.a * box);
+                // `DsClipCoverage`'s term for one box: a clip multiplies into the
+                // shape's own coverage (`docs/decisions/clip-edge-semantics.md`).
+                float clip = coverage(
+                    rounded_box_sdf(texel - _DsClip.xy, _DsClip.zw, _DsClipCorners), _DsStroke.w);
+
+                return float4(ramp.rgb, ramp.a * box * clip);
             }
             ENDHLSL
         }

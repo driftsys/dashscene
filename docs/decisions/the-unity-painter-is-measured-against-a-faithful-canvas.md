@@ -13,6 +13,8 @@
              ruled on. Amended 2026-12-27 by three rulings of the owner, made on
              the recommendation of the agent session: the CPU clause at rest,
              the divisor of the CPU comparison, and which GPU mean is compared.
+             A fourth ruling of that date, "fix the Canvas", amends rules 2 and 7
+             of D2 and adds rule 9; the readings in this record are older than it.
              **Read against D1 as amended on 2026-12-27: each of the six rows
              meets the GPU clause and the CPU clause.** The first reading, of
              2026-12-23, did not meet D1 as it was then: the GPU clause failed
@@ -73,15 +75,17 @@ the gradient or the clip loop, and a gradient reads a baked strip instead of
 evaluating its stops. Overdraw was the same on both sides on that date: both
 drew every element blended, back to front, with no depth test. Since story #1450
 the painter shades only the pieces of each rect that no later opaque rect
-covers, and the Canvas still draws every element whole. Draw submission favours
-the Canvas, which batches by material where the painter emitted one draw command
-per visible instance. Since story #1448 the overlay class and text draw one per
-contiguous same-material run. CPU under animation favours the painter and CPU at
-rest favours the Canvas, because the painter's host did the same work, on that
-date, whether or not anything changed and a Canvas at rest rebuilds nothing.
-Since story #1445 the host does not draw a frame whose tick reports no advance,
-and the reading of 2026-12-23 below no longer shows the Canvas ahead at rest on
-every scene. Text is SDF on both sides, and the engine floor is shared.
+covers, and the Canvas draws every element whole, but for a stroke's empty
+middle and the clipped part of a baked gradient since 2026-12-27. Draw
+submission favours the Canvas, which batches by material where the painter
+emitted one draw command per visible instance. Since story #1448 the overlay
+class and text draw one per contiguous same-material run. CPU under animation
+favours the painter and CPU at rest favours the Canvas, because the painter's
+host did the same work, on that date, whether or not anything changed and a
+Canvas at rest rebuilds nothing. Since story #1445 the host does not draw a
+frame whose tick reports no advance, and the reading of 2026-12-23 below no
+longer shows the Canvas ahead at rest on every scene. Text is SDF on both sides,
+and the engine floor is shared.
 
 Four rulings followed, each an answer to a question put in session, the fourth
 later the same day. **The baseline is a faithful Canvas** — the same scenes as a
@@ -273,7 +277,7 @@ picture — stays out.
   not a display-class requirement either: issue #549 is open and this record
   pins no geometry.
 
-- **D2 — the fairness rules, eight of them.** The Canvas is built to be what a
+- **D2 — the fairness rules, nine of them.** The Canvas is built to be what a
   careful Unity UI team would ship for the same design, and every advantage such
   a team would have is given to it. The rules are a decision record rather than
   prose in a story because they will be argued.
@@ -288,7 +292,10 @@ picture — stays out.
      per distinct shape — corner radius, stroke width, stroke alignment —
      rasterised once at load at the shape's pixel size and tinted through
      `Image.color`. A rect whose fill and stroke are both static solid colours
-     is one `Image`; otherwise the fill and the stroke are two.
+     is one `Image`; otherwise the fill and the stroke are two. **By the owner's
+     ruling of 2026-12-27, "fix the Canvas"**: the `Image` of a stroke does not
+     draw the stroke's empty middle, and the sprite's border includes the
+     stroke's inward reach.
   3. **Linear gradients** are a 256-texel strip stretched across the `Image`;
      **radial, angular and diamond gradients** — the three kinds
      `gradient_colour` in `crates/dashscene-gpu/src/shaders/paint.wgsl` branches
@@ -321,18 +328,31 @@ picture — stays out.
      later reopens the reading, as the budget record already rules for its own
      D1.
   7. **Nothing is culled by hand** on either side. Both renderers draw every
-     instance the document holds in the shown root.
+     instance the document holds in the shown root, but for what rule 9
+     disables.
   8. **The animated subtree is isolated**, as a careful team isolates it: a rect
      the scene's pulses move sits on its own child Canvas from the first pulse
      that dirties it, so a rebuild covers the moving elements and not the whole
      scene — the structural mirror of the dirty set rule 5 hands over. Pinned at
      run time: the batch-build marker reads zero at rest, and during a pulse the
      rebuilt Canvas holds only isolated elements.
+  9. **A clip region is applied, by the cheapest means that keeps the picture**
+     (the owner's ruling of 2026-12-27, "fix the Canvas"): an `Image` is
+     disabled where the clip leaves nothing of the fill and the stroke, nothing
+     is done where no clip box cuts the node's ink, and a gradient with no
+     stroke and no rotation that one box cuts is baked at its clipped shape and
+     size, until the box moves over it or the node changes size. Other ink takes
+     a `RectMask2D` where straight edges alone cut it and a `Mask` where a
+     rounded corner does; a rotated node is tested by the box round it.
 
-  **As built, three rules read differently, and story #1444 records why here
-  rather than only in its code.** Each is a departure from this record's letter
-  that keeps its intent; a reader auditing the baseline meets them here.
+  **As built, four rules read differently, and the reasons are here rather than
+  only in the code.** Each is a departure from this record's letter that keeps
+  its intent; a reader auditing the baseline meets them here.
 
+  - **Rule 2's one `Image` is a sprite per shape and pair of colours**, with the
+    two colours baked in it and a white tint, because one tint cannot give two
+    colours. The first commit that changes a colour or the rect's opacity makes
+    it two tinted `Image`s.
   - **Rule 3, every gradient kind is baked at the node's pixel size**, including
     the linear one this record makes a 256-texel strip. A stretched strip cannot
     carry the node's rounded corners or its anti-aliased edge, so a node with

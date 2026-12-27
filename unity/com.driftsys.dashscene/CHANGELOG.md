@@ -213,6 +213,18 @@ the Cargo workspace rather than moving on its own.
 
 ### Fixed
 
+- **The Canvas baseline shades no pixel that a careful Canvas would not, and
+  applies clip regions** (issues #1464 and #1461). A stroke's `Image` no longer
+  draws its empty middle, and the sprite's border includes the stroke's inward
+  reach, so the middle of a stroke on square corners no longer covers the fill
+  with stroke ink. A solid fill and a solid stroke are one `Image`. A gradient
+  with no stroke and no rotation that one clip box cuts is baked at its clipped
+  shape and size; other clipped ink takes a `RectMask2D` or a `Mask`, and none
+  where the clip cuts nothing. A judged Canvas run logs `[showcase] census …`,
+  with the images and the shaded area read from the meshes, and
+  `-judge-size <width>x<height>` sets a judged run's extent, which is the
+  screen's without it. Stacked fills and the text of a committed document are
+  still not drawn.
 - **`-renderer` draws on Android.** `DashsceneCanvasBaseline.LoadManifest` read
   `showcase.json` with
   `File.ReadAllText(Path.Combine(Application.streamingAssetsPath, ...))`, and

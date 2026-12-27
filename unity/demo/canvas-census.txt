@@ -1,0 +1,31 @@
+scene surfaces at 640x480: 25 image(s), 3 stroke(s) with 0 filled middle(s), 0 mask(s), 0 rect mask(s), 8 gradient bake(s), 516638 px shaded
+scene surfaces at 640x480 after 1 pulse(s): 25 image(s), 3 stroke(s) with 0 filled middle(s), 0 mask(s), 0 rect mask(s), 8 gradient bake(s), 505276 px shaded
+scene surfaces at 640x480 after 4 pulse(s): 25 image(s), 3 stroke(s) with 0 filled middle(s), 0 mask(s), 0 rect mask(s), 8 gradient bake(s), 516638 px shaded
+scene typography at 640x480: 6 image(s), 0 stroke(s) with 0 filled middle(s), 0 mask(s), 1 rect mask(s), 0 gradient bake(s), 376726 px shaded
+scene typography at 640x480 after 1 pulse(s): 6 image(s), 0 stroke(s) with 0 filled middle(s), 0 mask(s), 1 rect mask(s), 0 gradient bake(s), 378916 px shaded
+scene typography at 640x480 after 4 pulse(s): 6 image(s), 0 stroke(s) with 0 filled middle(s), 0 mask(s), 1 rect mask(s), 0 gradient bake(s), 376726 px shaded
+scene layout at 640x480: 28 image(s), 0 stroke(s) with 0 filled middle(s), 0 mask(s), 0 rect mask(s), 0 gradient bake(s), 671623 px shaded
+scene layout at 640x480 after 1 pulse(s): 27 image(s), 0 stroke(s) with 0 filled middle(s), 0 mask(s), 0 rect mask(s), 0 gradient bake(s), 668712 px shaded
+scene layout at 640x480 after 4 pulse(s): 28 image(s), 0 stroke(s) with 0 filled middle(s), 0 mask(s), 0 rect mask(s), 0 gradient bake(s), 671623 px shaded
+scene canvas fixture at 640x480: 39 image(s), 2 stroke(s) with 0 filled middle(s), 6 mask(s), 8 rect mask(s), 7 gradient bake(s), 610240 px shaded
+scene canvas fixture at 640x480 after 1 pulse(s): 42 image(s), 3 stroke(s) with 0 filled middle(s), 7 mask(s), 9 rect mask(s), 8 gradient bake(s), 628572 px shaded
+scene canvas fixture at 640x480 after 4 pulse(s): 42 image(s), 3 stroke(s) with 0 filled middle(s), 7 mask(s), 9 rect mask(s), 8 gradient bake(s), 628572 px shaded
+paint: fills, strokes, corners, and one image fill the painter refuses at 640x480: 13 image(s), 0 stroke(s) with 0 filled middle(s), 0 mask(s), 1 rect mask(s), 4 gradient bake(s), 1100428 px shaded
+layout: a variant set, at rest — nothing here can switch it at 640x480: 2 image(s), 0 stroke(s) with 0 filled middle(s), 0 mask(s), 0 rect mask(s), 0 gradient bake(s), 12600 px shaded
+layout: the variant shelf at 640x480: 3 image(s), 0 stroke(s) with 0 filled middle(s), 0 mask(s), 0 rect mask(s), 0 gradient bake(s), 5292 px shaded
+scene surfaces at 2340x1080: 25 image(s), 3 stroke(s) with 0 filled middle(s), 0 mask(s), 0 rect mask(s), 8 gradient bake(s), 4175672 px shaded
+scene surfaces at 2340x1080 after 1 pulse(s): 25 image(s), 3 stroke(s) with 0 filled middle(s), 0 mask(s), 0 rect mask(s), 8 gradient bake(s), 4067080 px shaded
+scene surfaces at 2340x1080 after 4 pulse(s): 25 image(s), 3 stroke(s) with 0 filled middle(s), 0 mask(s), 0 rect mask(s), 8 gradient bake(s), 4175672 px shaded
+scene typography at 2340x1080: 6 image(s), 0 stroke(s) with 0 filled middle(s), 0 mask(s), 0 rect mask(s), 0 gradient bake(s), 3141384 px shaded
+scene typography at 2340x1080 after 1 pulse(s): 6 image(s), 0 stroke(s) with 0 filled middle(s), 0 mask(s), 0 rect mask(s), 0 gradient bake(s), 3161994 px shaded
+scene typography at 2340x1080 after 4 pulse(s): 6 image(s), 0 stroke(s) with 0 filled middle(s), 0 mask(s), 0 rect mask(s), 0 gradient bake(s), 3141384 px shaded
+scene layout at 2340x1080: 28 image(s), 0 stroke(s) with 0 filled middle(s), 0 mask(s), 0 rect mask(s), 0 gradient bake(s), 5452090 px shaded
+scene layout at 2340x1080 after 1 pulse(s): 27 image(s), 0 stroke(s) with 0 filled middle(s), 0 mask(s), 0 rect mask(s), 0 gradient bake(s), 5435707 px shaded
+scene layout at 2340x1080 after 4 pulse(s): 28 image(s), 0 stroke(s) with 0 filled middle(s), 0 mask(s), 0 rect mask(s), 0 gradient bake(s), 5452090 px shaded
+scene canvas fixture at 2340x1080: 39 image(s), 2 stroke(s) with 0 filled middle(s), 6 mask(s), 8 rect mask(s), 7 gradient bake(s), 610240 px shaded
+scene canvas fixture at 2340x1080 after 1 pulse(s): 42 image(s), 3 stroke(s) with 0 filled middle(s), 7 mask(s), 9 rect mask(s), 8 gradient bake(s), 628572 px shaded
+scene canvas fixture at 2340x1080 after 4 pulse(s): 42 image(s), 3 stroke(s) with 0 filled middle(s), 7 mask(s), 9 rect mask(s), 8 gradient bake(s), 628572 px shaded
+paint: fills, strokes, corners, and one image fill the painter refuses at 2340x1080: 13 image(s), 0 stroke(s) with 0 filled middle(s), 0 mask(s), 1 rect mask(s), 4 gradient bake(s), 5534998 px shaded
+layout: a variant set, at rest — nothing here can switch it at 2340x1080: 2 image(s), 0 stroke(s) with 0 filled middle(s), 0 mask(s), 0 rect mask(s), 0 gradient bake(s), 61640 px shaded
+layout: the variant shelf at 2340x1080: 3 image(s), 0 stroke(s) with 0 filled middle(s), 0 mask(s), 0 rect mask(s), 0 gradient bake(s), 25392 px shaded
+clip: solids, strokes and gradients that clip boxes cut at 2340x1080: 11 image(s), 1 stroke(s) with 0 filled middle(s), 0 mask(s), 5 rect mask(s), 4 gradient bake(s), 4356044 px shaded

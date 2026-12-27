@@ -117,7 +117,8 @@ namespace Driftsys.Dashscene.Samples
         private const float PulseSeconds = 2.5f;
 
         /// The period `-pulse <seconds>` names, or [`PulseSeconds`] without it.
-        /// Zero never pulses.
+        /// Zero never pulses. A judged run does not read it: it pulses on its own
+        /// frame count, `JudgePulses`.
         private float _pulseSeconds = PulseSeconds;
 
         /// The dt every tick is driven with under `-judge`.
@@ -130,12 +131,27 @@ namespace Driftsys.Dashscene.Samples
         private const float JudgeDelta = 1.0f / 60.0f;
 
         /// Frames each entry is held for under `-judge`, before it is
-        /// photographed.
+        /// photographed and between two of its pulses.
         ///
-        /// 1.5 seconds of scene time at [`JudgeDelta`]: long enough for the
-        /// scripted pulse's spring to settle, and short of the 2.5 s at which the
-        /// next pulse would fire and put the two runs in different phases.
+        /// 1.5 seconds of scene time at [`JudgeDelta`]: long enough for a
+        /// scripted pulse's spring to settle. The timed pulse does not run.
         private const int JudgeFrames = 90;
+
+        /// The scripted pulses a judged scene takes after its first photograph,
+        /// [`JudgeFrames`] apart, and before its second.
+        ///
+        /// Four, because every showcase scene is back at its first state then: an
+        /// element that a pulse hid or moved is drawn as it was, through what
+        /// `CanvasScene.Apply` did to it on the way.
+        private const int JudgePulses = 4;
+
+        /// The pulse after which the census is read once more: `layout` hides a
+        /// node with it.
+        private const int HidingPulse = 1;
+
+        /// `CANVAS_FIXTURE` of `unity/demo-producer`, a scene that is judged and
+        /// that no other run lists.
+        private const int FixtureScene = 1000;
 
         private Renderer _renderer;
         private DashsceneRuntime _runtime;
@@ -194,6 +210,7 @@ namespace Driftsys.Dashscene.Samples
 
         private string _judgeDirectory;
         private int _framesOnEntry;
+        private int _judgedPulses;
         private RenderTexture _target;
 
         /// The three run-time pins the judged run carries beside the pictures.
@@ -214,6 +231,11 @@ namespace Driftsys.Dashscene.Samples
         private int TotalCount => SceneCount + _entries.Count;
 
         private bool IsScene(int index) => index < SceneCount;
+
+#if DASHSCENE_DEMO_PRODUCER
+        /// The producer's index of listed scene `index`.
+        private static int SceneId(int index) => index < DemoScenes.Count ? index : FixtureScene;
+#endif
 
         private void Awake()
         {
@@ -250,8 +272,8 @@ namespace Driftsys.Dashscene.Samples
             // so a run reading the allocation pin has to be a run with both
             // instruments quiet. The GPU-time instrument stays armed in that
             // run and allocates only when its window closes, which no judged
-            // entry reaches: `JudgeFrames` is below `GpuTimeAccumulator.Sample`,
-            // and each new entry discards the window.
+            // run reaches: `JudgeFrames` is below `GpuTimeAccumulator.Sample`,
+            // and each new entry and each judged pulse discards the window.
             _noFrameCost = Array.IndexOf(args, "-no-frame-cost") >= 0;
 
             // **Said once, at launch, rather than left as an absent line**, the
@@ -300,7 +322,7 @@ namespace Driftsys.Dashscene.Samples
             if (Array.IndexOf(args, "-pulse") >= 0 && Array.IndexOf(args, "-judge") >= 0)
             {
                 Fail("-pulse and -judge do not combine: a judged entry is photographed "
-                     + "after JudgeFrames, which is sized against the 2.5 s pulse.");
+                     + "after JudgeFrames, and a judged run pulses on its own frame count.");
                 return;
             }
             _pulseSeconds = pulse.Value;
@@ -308,6 +330,14 @@ namespace Driftsys.Dashscene.Samples
                       + (_pulseSeconds > 0.0f
                           ? "every " + _pulseSeconds.ToString("R", CultureInfo.InvariantCulture) + " s"
                           : "off"));
+
+            var size = JudgeSizeFromArguments(args);
+            if (size == null)
+            {
+                Fail("-judge-size takes <width>x<height>, both above zero, and got '"
+                     + ArgumentAfter(args, "-judge-size") + "'.");
+                return;
+            }
 
             if (_judgeDirectory != null)
             {
@@ -321,7 +351,11 @@ namespace Driftsys.Dashscene.Samples
                 Time.captureDeltaTime = JudgeDelta;
                 _judgeDirectory = Path.Combine(_judgeDirectory, Name(_renderer));
                 Directory.CreateDirectory(_judgeDirectory);
-                PrepareRenderTarget();
+
+                // A `-batchmode` player's screen is 640x480 whatever its
+                // `-screen-width` says, so the extent of a judged run is an
+                // argument of its own.
+                PrepareRenderTarget(size.Value);
             }
 
             if (!ReadSceneTable() || !LoadManifest())
@@ -545,8 +579,29 @@ namespace Driftsys.Dashscene.Samples
                 return;
             }
 
-            Capture(_index);
-            JudgeThePins();
+            _framesOnEntry = 0;
+            if (_judgedPulses == 0)
+            {
+                Capture($"{_index:D2}");
+                JudgeThePins();
+                LogCensus(string.Empty);
+            }
+            else if (_judgedPulses == HidingPulse)
+            {
+                LogCensus($" after {_judgedPulses} pulse(s)");
+            }
+            if (IsScene(_index) && _judgedPulses < JudgePulses)
+            {
+                PulseTheJudgedScene();
+                return;
+            }
+            if (_judgedPulses > 0)
+            {
+                Capture($"{_index:D2}-pulsed");
+                JudgeThePins();
+                LogCensus($" after {_judgedPulses} pulse(s)");
+            }
+
             if (_index + 1 >= TotalCount)
             {
                 Debug.Log($"[showcase] judged {TotalCount} entries into {_judgeDirectory}");
@@ -559,6 +614,10 @@ namespace Driftsys.Dashscene.Samples
 
         /// Reads the three settled-frame pins, reports them, and fails the run on
         /// the two that are verdicts.
+        ///
+        /// **After a judged scene's pulses the pins cover little.** `surfaces`
+        /// then logs no settled frame and `layout` at most one, so a reading
+        /// taken there checks almost nothing on those two scenes.
         ///
         /// **They were computed and thrown away, which is worse than not
         /// computing them.** The fields' own remarks called them "the three
@@ -581,7 +640,16 @@ namespace Driftsys.Dashscene.Samples
 
             Debug.Log($"[showcase] pins {Label(_index)}: {_skippedFrames} settled frame(s), "
                       + $"{_rebuiltAtRest} rebuild(s) at rest, {_allocatedDelta} byte(s) "
-                      + "allocated while settled");
+                      + $"allocated while settled, {_scene.IsolatedCount} of "
+                      + $"{_scene.ElementCount} rect(s) isolated");
+
+            if (_judgedPulses > 0
+                && (_scene.IsolatedCount == 0 || _scene.IsolatedCount == _scene.ElementCount))
+            {
+                Fail($"{_scene.IsolatedCount} of the {_scene.ElementCount} rects of "
+                     + $"{Label(_index)} are isolated after its pulses. Rule 8 isolates "
+                     + "those that the pulses move and no other.");
+            }
 
             if (_rebuiltAtRest > 0)
             {
@@ -598,6 +666,46 @@ namespace Driftsys.Dashscene.Samples
                      + "managed byte(s) on the main thread. D3 makes allocation part of "
                      + "CPU and asks a steady frame for zero.");
             }
+        }
+
+        /// What the Canvas shades, which `just unity-demo`'s `compare` action
+        /// holds to `unity/demo/canvas-census.txt`.
+        private void LogCensus(string when)
+        {
+            if (_renderer == Renderer.Canvas)
+            {
+                Debug.Log($"[showcase] census {Label(_index)} at {Drawable.x}x{Drawable.y}{when}: "
+                          + _scene.Census());
+            }
+        }
+
+        private void PulseTheJudgedScene()
+        {
+#if DASHSCENE_DEMO_PRODUCER
+            _judgedPulses++;
+
+            // The pins are read again after the last pulse, over the frames since.
+            _skippedFrames = 0;
+            _rebuiltAtRest = 0;
+            _allocatedDelta = 0;
+            _allocatedAtSettle = -1;
+            _gpuTime.Reset();
+            try
+            {
+                _runtime.PulseDemoScene((ulong)_judgedPulses);
+
+                // The fixture's changes are variant switches. A showcase scene's
+                // own switch is not judged: it does not return in four steps.
+                if (SceneId(_index) == FixtureScene)
+                {
+                    _runtime.RunDemoAction();
+                }
+            }
+            catch (DashsceneException e)
+            {
+                Fail($"the judged pulse failed: {e.Message}");
+            }
+#endif
         }
 
         private void ReportDrew()
@@ -670,7 +778,8 @@ namespace Driftsys.Dashscene.Samples
                 return;
             }
 
-            if (!IsScene(_index) || _runtime == null || _failed)
+            // A judged run pulses on its own frame count.
+            if (!IsScene(_index) || _runtime == null || _failed || _judgeDirectory != null)
             {
                 return;
             }
@@ -705,6 +814,7 @@ namespace Driftsys.Dashscene.Samples
             _phase = 0;
             _reported = false;
             _framesOnEntry = 0;
+            _judgedPulses = 0;
 
             // Per entry, because the verdict is per entry: without this the
             // first entry that rebuilt at rest would fail every entry after it,
@@ -775,9 +885,9 @@ namespace Driftsys.Dashscene.Samples
                 if (entry == null)
                 {
 #if DASHSCENE_DEMO_PRODUCER
-                    _builtWidth = (uint)Screen.width;
-                    _builtHeight = (uint)Screen.height;
-                    _runtime.BuildDemoScene(index, _builtWidth, _builtHeight);
+                    _builtWidth = (uint)Drawable.x;
+                    _builtHeight = (uint)Drawable.y;
+                    _runtime.BuildDemoScene(SceneId(index), _builtWidth, _builtHeight);
                     _runtime.PulseDemoScene(_phase);
 #else
                     Fail($"scene {index} was listed and this build carries no producer.");
@@ -856,7 +966,7 @@ namespace Driftsys.Dashscene.Samples
                 var canvasHeight = ((RectTransform)host.transform).rect.height;
                 if (canvasHeight <= 0.0f)
                 {
-                    canvasHeight = Screen.height;
+                    canvasHeight = Drawable.y;
                 }
 
                 using (var lease = _runtime.AcquireFrame())
@@ -925,12 +1035,18 @@ namespace Driftsys.Dashscene.Samples
             }
         }
 
-        private void PrepareRenderTarget()
+        /// The extent a scene is built at and drawn into.
+        private Vector2Int Drawable => _target != null
+            ? new Vector2Int(_target.width, _target.height)
+            : new Vector2Int(Screen.width, Screen.height);
+
+        private void PrepareRenderTarget(Vector2Int size)
         {
-            _target = new RenderTexture(Screen.width, Screen.height, 24, RenderTextureFormat.ARGB32)
+            _target = new RenderTexture(size.x, size.y, 24, RenderTextureFormat.ARGB32)
             {
                 name = "DashsceneCanvasBaseline",
             };
+            _camera.targetTexture = _target;
             _camera.enabled = false;
         }
 
@@ -955,7 +1071,7 @@ namespace Driftsys.Dashscene.Samples
             RenderPipeline.SubmitRenderRequest(_camera, request);
         }
 
-        private void Capture(int index)
+        private void Capture(string name)
         {
             var shot = new Texture2D(_target.width, _target.height, TextureFormat.RGBA32, false);
             var previous = RenderTexture.active;
@@ -987,14 +1103,14 @@ namespace Driftsys.Dashscene.Samples
             shot.SetPixels32(pixels);
             shot.Apply();
 
-            var path = Path.Combine(_judgeDirectory, $"{index:D2}.png");
+            var path = Path.Combine(_judgeDirectory, $"{name}.png");
             File.WriteAllBytes(path, shot.EncodeToPNG());
             Destroy(shot);
 
             File.AppendAllText(
                 Path.Combine(_judgeDirectory, "entries.txt"),
-                $"{index:D2}\t{Label(_index)}\n");
-            Debug.Log($"[showcase] judged {Label(index)} -> {path}");
+                $"{name}\t{Label(_index)}\n");
+            Debug.Log($"[showcase] judged {Label(_index)} -> {path}");
         }
 
         private void FrameCamera()
@@ -1033,7 +1149,7 @@ namespace Driftsys.Dashscene.Samples
 
             // The occlusion pass's band is the painter's edge width (story
             // #1450), handed over before the first tick. The Canvas renderer
-            // draws whole rects and sets no band.
+            // cuts no occlusion pieces and sets no band.
             _runtime.SetAaBand(_painter.EdgeWidth);
         }
 
@@ -1043,10 +1159,10 @@ namespace Driftsys.Dashscene.Samples
             try
             {
                 var count = DemoScenes.Count;
-                _sceneNames = new string[count];
-                for (var i = 0; i < count; i++)
+                _sceneNames = new string[count + (_judgeDirectory != null ? 1 : 0)];
+                for (var i = 0; i < _sceneNames.Length; i++)
                 {
-                    _sceneNames[i] = DemoScenes.Name(i);
+                    _sceneNames[i] = DemoScenes.Name(SceneId(i));
                 }
                 return true;
             }
@@ -1151,6 +1267,22 @@ namespace Driftsys.Dashscene.Samples
                    && seconds >= 0.0f && !float.IsInfinity(seconds) ? seconds : (float?)null;
         }
 
+        /// The extent `-judge-size <width>x<height>` names, the screen's without
+        /// the flag, and null when the value is anything else.
+        private static Vector2Int? JudgeSizeFromArguments(string[] args)
+        {
+            if (Array.IndexOf(args, "-judge-size") < 0)
+            {
+                return new Vector2Int(Screen.width, Screen.height);
+            }
+
+            var parts = (ArgumentAfter(args, "-judge-size") ?? string.Empty).Split('x');
+            return parts.Length == 2
+                   && int.TryParse(parts[0], NumberStyles.None, CultureInfo.InvariantCulture, out var width)
+                   && int.TryParse(parts[1], NumberStyles.None, CultureInfo.InvariantCulture, out var height)
+                   && width > 0 && height > 0 ? new Vector2Int(width, height) : (Vector2Int?)null;
+        }
+
         private static string ArgumentAfter(string[] args, string flag)
         {
             var at = Array.IndexOf(args, flag);
@@ -1204,6 +1336,7 @@ namespace Driftsys.Dashscene.Samples
                 // this player, and the disable is this component's doing.
                 if (_camera != null)
                 {
+                    _camera.targetTexture = null;
                     _camera.enabled = true;
                 }
                 _target.Release();

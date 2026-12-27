@@ -276,6 +276,12 @@ has an interim reading on the phone. How it works and what was considered are in
 `docs/design/unity-csharp-host.md`, "Two draw paths", and the reading is in
 `docs/design/android-toolchain.md`. The story and its epic are still open.
 
+**Still ten after the Canvas baseline fix** (2026-12-27). Its specification and
+plan are one file, which was written here and archived in the same pull request
+as `2026-12-27-faithful-canvas-fix.md`, so it is not in this directory's history
+on `main`. The record is `docs/design/unity-csharp-host.md`, "The Canvas
+baseline".
+
 **Two prompts for one slice has happened before and is not a supersession.**
 v0.19 carried an Android prompt and a debt prompt at once, each for a different
 half of the slice. **Both were archived together on 2026-08-16**, at the close,
@@ -618,8 +624,9 @@ is `2026-08-29-v021-DEVICE-LANE-DRIVER-PROMPT.md`, on 2026-08-29**, which went
 straight to `docs/archive/` with the commit that built the work. The files that
 left this directory most recently are not prompts: the Canvas-parity
 specification and plan, on 2026-12-23, and after them those of story #1504's two
-steps, the last on 2026-12-26. Before that prompt, v0.21's two, both on
-2026-08-17 — `2026-08-17-v021-UNITY-TOOLCHAIN-DRIVER-PROMPT.md` and
+steps, the last on 2026-12-26, and that of the Canvas baseline fix on
+2026-12-27. Before that prompt, v0.21's two, both on 2026-08-17 —
+`2026-08-17-v021-UNITY-TOOLCHAIN-DRIVER-PROMPT.md` and
 `2026-08-17-v021-ANDROID-MEASUREMENT-DRIVER-PROMPT.md`, each reaching
 `docs/archive/` with the pull request that briefed it rather than through this
 directory. They are not a case of "two left together", which means one commit:
