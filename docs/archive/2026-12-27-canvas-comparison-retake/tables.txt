@@ -1,0 +1,230 @@
+
+## The six rows
+
+| scene | state | GPU painter | GPU Canvas | difference | band | GPU reads | panel 10 s | panel 25 s | CPU painter | CPU Canvas | difference | band | CPU reads |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| surfaces | rest | 2.032 | 2.115 | -0.083 | 0.022 | at or below | passes | FAILS | 7.217 | 7.190 | +0.027 | 0.194 | no result |
+| surfaces | transition | 1.984 | 2.084 | -0.100 | 0.012 | at or below | passes | FAILS | 7.870 | 8.548 | -0.678 | 0.181 | below |
+| typography | rest | 1.505 | 1.561 | -0.056 | 0.012 | at or below | passes | FAILS | 6.900 | 6.928 | -0.028 | 0.288 | no result |
+| typography | transition | 1.498 | 1.601 | -0.103 | 0.044 | at or below | passes | FAILS | 7.573 | 7.935 | -0.362 | 0.163 | below |
+| layout | rest | 1.459 | 2.124 | -0.665 | 0.010 | at or below | passes | FAILS | 6.640 | 6.782 | -0.142 | 0.285 | no result |
+| layout | transition | 1.448 | 2.136 | -0.688 | 0.010 | at or below | passes | passes | 7.140 | 7.663 | -0.523 | 0.173 | below |
+
+## GPU, each round, ms
+
+| scene | state | renderer | r1 | r2 | r3 | r4 | r5 | r6 | mean | spread |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| surfaces | rest | painter | 2.030 | 2.030 | 2.030 | 2.032 | 2.030 | 2.040 | 2.032 | 0.010 |
+| surfaces | rest | canvas | 2.104 | 2.118 | 2.108 | 2.114 | 2.126 | 2.120 | 2.115 | 0.022 |
+| surfaces | rest | none | 0.690 | 0.690 | 0.690 | 0.690 | 0.690 | 0.680 | 0.688 | 0.010 |
+| surfaces | transition | painter | 1.982 | 1.980 | 1.986 | 1.984 | 1.986 | 1.986 | 1.984 | 0.006 |
+| surfaces | transition | canvas | 2.080 | 2.082 | 2.082 | 2.086 | 2.084 | 2.092 | 2.084 | 0.012 |
+| typography | rest | painter | 1.512 | 1.500 | 1.502 | 1.500 | 1.512 | 1.506 | 1.505 | 0.012 |
+| typography | rest | canvas | 1.560 | 1.560 | 1.560 | 1.564 | 1.566 | 1.558 | 1.561 | 0.008 |
+| typography | rest | none | 0.690 | 0.690 | 0.690 | 0.690 | 0.690 | 0.680 | 0.688 | 0.010 |
+| typography | transition | painter | 1.478 | 1.478 | 1.522 | 1.516 | 1.518 | 1.478 | 1.498 | 0.044 |
+| typography | transition | canvas | 1.596 | 1.604 | 1.598 | 1.606 | 1.604 | 1.600 | 1.601 | 0.010 |
+| layout | rest | painter | 1.460 | 1.462 | 1.456 | 1.464 | 1.454 | 1.460 | 1.459 | 0.010 |
+| layout | rest | canvas | 2.120 | 2.126 | 2.124 | 2.122 | 2.128 | 2.126 | 2.124 | 0.008 |
+| layout | rest | none | 0.690 | 0.690 | 0.690 | 0.690 | 0.690 | 0.680 | 0.688 | 0.010 |
+| layout | transition | painter | 1.448 | 1.450 | 1.446 | 1.448 | 1.446 | 1.450 | 1.448 | 0.004 |
+| layout | transition | canvas | 2.130 | 2.138 | 2.130 | 2.140 | 2.140 | 2.138 | 2.136 | 0.010 |
+
+## GPU, painter minus Canvas, each round
+
+| scene | state | r1 | r2 | r3 | r4 | r5 | r6 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| surfaces | rest | -0.074 | -0.088 | -0.078 | -0.082 | -0.096 | -0.080 |
+| surfaces | transition | -0.098 | -0.102 | -0.096 | -0.102 | -0.098 | -0.106 |
+| typography | rest | -0.048 | -0.060 | -0.058 | -0.064 | -0.054 | -0.052 |
+| typography | transition | -0.118 | -0.126 | -0.076 | -0.090 | -0.086 | -0.122 |
+| layout | rest | -0.660 | -0.664 | -0.668 | -0.658 | -0.674 | -0.666 |
+| layout | transition | -0.682 | -0.688 | -0.684 | -0.692 | -0.694 | -0.688 |
+
+## CPU, primary count, each round, ms
+
+| scene | state | renderer | r1 | r2 | r3 | r4 | r5 | r6 | mean | spread |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| surfaces | rest | painter | 7.250 | 7.178 | 7.160 | 7.232 | 7.241 | 7.242 | 7.217 | 0.090 |
+| surfaces | rest | canvas | 7.270 | 7.250 | 7.238 | 7.076 | 7.106 | 7.199 | 7.190 | 0.194 |
+| surfaces | rest | none | 6.240 | 6.266 | 6.241 | 6.188 | 6.258 | 6.359 | 6.259 | 0.172 |
+| surfaces | transition | painter | 7.849 | 7.757 | 7.880 | 7.868 | 7.938 | 7.925 | 7.870 | 0.181 |
+| surfaces | transition | canvas | 8.587 | 8.544 | 8.639 | 8.489 | 8.501 | 8.527 | 8.548 | 0.151 |
+| typography | rest | painter | 6.969 | 6.885 | 6.815 | 6.988 | 6.948 | 6.795 | 6.900 | 0.193 |
+| typography | rest | canvas | 6.910 | 6.914 | 7.090 | 6.942 | 6.803 | 6.910 | 6.928 | 0.288 |
+| typography | rest | none | 6.203 | 6.136 | 6.058 | 6.155 | 6.085 | 6.153 | 6.132 | 0.145 |
+| typography | transition | painter | 7.655 | 7.572 | 7.527 | 7.642 | 7.545 | 7.496 | 7.573 | 0.160 |
+| typography | transition | canvas | 7.955 | 7.832 | 7.994 | 7.923 | 7.944 | 7.959 | 7.935 | 0.163 |
+| layout | rest | painter | 6.715 | 6.612 | 6.743 | 6.601 | 6.714 | 6.458 | 6.640 | 0.285 |
+| layout | rest | canvas | 6.762 | 6.734 | 6.867 | 6.786 | 6.768 | 6.778 | 6.782 | 0.133 |
+| layout | rest | none | 6.226 | 6.169 | 6.180 | 6.157 | 6.134 | 6.263 | 6.188 | 0.128 |
+| layout | transition | painter | 7.221 | 7.048 | 7.171 | 7.131 | 7.214 | 7.055 | 7.140 | 0.173 |
+| layout | transition | canvas | 7.731 | 7.589 | 7.705 | 7.634 | 7.676 | 7.643 | 7.663 | 0.142 |
+
+## CPU, painter minus Canvas, each round, primary count
+
+| scene | state | r1 | r2 | r3 | r4 | r5 | r6 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| surfaces | rest | -0.020 | -0.073 | -0.077 | +0.156 | +0.135 | +0.043 |
+| surfaces | transition | -0.738 | -0.787 | -0.760 | -0.620 | -0.562 | -0.602 |
+| typography | rest | +0.060 | -0.028 | -0.275 | +0.046 | +0.146 | -0.114 |
+| typography | transition | -0.299 | -0.260 | -0.467 | -0.281 | -0.399 | -0.464 |
+| layout | rest | -0.047 | -0.122 | -0.124 | -0.185 | -0.054 | -0.320 |
+| layout | transition | -0.510 | -0.541 | -0.535 | -0.503 | -0.462 | -0.588 |
+
+## CPU under every count (sum: composed plus missed)
+
+| scene | state | count | painter | Canvas | difference | band | reads |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| surfaces | rest | primary | 7.217 | 7.190 | +0.027 | 0.194 | no result |
+| surfaces | rest | layer | 11.216 | 10.397 | +0.819 | 12.818 | no result |
+| surfaces | rest | composed | 7.330 | 7.283 | +0.047 | 0.478 | no result |
+| surfaces | rest | sum | 7.217 | 7.190 | +0.027 | 0.194 | no result |
+| surfaces | rest | player | 7.216 | 7.188 | +0.029 | 0.194 | no result |
+| surfaces | transition | primary | 7.870 | 8.548 | -0.678 | 0.181 | below |
+| surfaces | transition | layer | 10.742 | 10.970 | -0.227 | 8.197 | no result |
+| surfaces | transition | composed | 7.932 | 8.614 | -0.682 | 0.380 | below |
+| surfaces | transition | sum | 7.870 | 8.548 | -0.678 | 0.181 | below |
+| surfaces | transition | player | 7.869 | 8.547 | -0.678 | 0.181 | below |
+| typography | rest | primary | 6.900 | 6.928 | -0.028 | 0.288 | no result |
+| typography | rest | layer | 9.946 | 9.664 | +0.282 | 6.976 | no result |
+| typography | rest | composed | 6.956 | 6.989 | -0.033 | 0.201 | no result |
+| typography | rest | sum | 6.900 | 6.928 | -0.028 | 0.288 | no result |
+| typography | rest | player | 6.884 | 6.920 | -0.036 | 0.287 | no result |
+| typography | transition | primary | 7.573 | 7.935 | -0.362 | 0.163 | below |
+| typography | transition | layer | 10.385 | 9.636 | +0.750 | 3.574 | no result |
+| typography | transition | composed | 7.639 | 7.974 | -0.335 | 0.135 | below |
+| typography | transition | sum | 7.573 | 7.935 | -0.362 | 0.163 | below |
+| typography | transition | player | 7.555 | 7.922 | -0.367 | 0.165 | below |
+| layout | rest | primary | 6.640 | 6.782 | -0.142 | 0.285 | no result |
+| layout | rest | layer | 8.450 | 10.333 | -1.884 | 5.120 | no result |
+| layout | rest | composed | 6.696 | 6.876 | -0.180 | 0.186 | no result |
+| layout | rest | sum | 6.640 | 6.782 | -0.142 | 0.285 | no result |
+| layout | rest | player | 6.641 | 6.783 | -0.143 | 0.286 | no result |
+| layout | transition | primary | 7.140 | 7.663 | -0.523 | 0.173 | below |
+| layout | transition | layer | 9.131 | 9.483 | -0.352 | 3.339 | no result |
+| layout | transition | composed | 7.177 | 7.694 | -0.518 | 0.168 | below |
+| layout | transition | sum | 7.140 | 7.663 | -0.523 | 0.173 | below |
+| layout | transition | player | 7.140 | 7.663 | -0.523 | 0.169 | below |
+
+## Panel rate, 10 s window (D1): share above 17 ms, %, layer (display)
+
+| scene | state | renderer | r1 | r2 | r3 | r4 | r5 | r6 | fps, least | dropped | test |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| surfaces | rest | painter | 0.19 (0.17) | 0.00 (0.00) | 0.19 (0.17) | 0.21 (0.33) | 0.00 (0.00) | 0.00 (0.00) | 62.4 | 0 | passes |
+| surfaces | rest | canvas | 0.00 (0.00) | 0.00 (0.00) | 0.74 (1.01) | 0.21 (0.16) | 0.00 (0.00) | 0.00 (0.00) | 62.0 | 0 | passes |
+| surfaces | rest | none | 0.00 (0.00) | 0.00 (0.00) | 0.42 (0.67) | 0.00 (0.00) | 0.00 (0.15) | 0.19 (0.17) | 62.2 | 0 | passes |
+| surfaces | transition | painter | 0.00 (0.00) | 0.00 (0.00) | 0.00 (0.00) | 0.00 (0.00) | 0.00 (0.00) | 0.49 (1.17) | 62.2 | 0 | passes |
+| surfaces | transition | canvas | 0.00 (0.00) | 0.00 (0.00) | 0.49 (1.33) | 0.00 (0.00) | 0.19 (0.17) | 0.41 (0.65) | 62.2 | 0 | passes |
+| surfaces | transition | none | 0.21 (0.17) | 0.21 (0.17) | 0.00 (0.00) | 0.00 (0.00) | 0.19 (0.67) | 0.21 (0.17) | 62.4 | 0 | passes |
+| typography | rest | painter | 0.42 (0.33) | 0.00 (0.00) | 0.00 (0.00) | 0.00 (0.00) | 0.00 (0.00) | 0.00 (0.00) | 62.2 | 0 | passes |
+| typography | rest | canvas | 0.19 (0.33) | 0.00 (0.00) | 0.19 (0.33) | 0.19 (0.17) | 0.19 (0.17) | 0.00 (0.00) | 62.4 | 0 | passes |
+| typography | rest | none | 0.00 (0.00) | 0.00 (0.00) | 0.00 (0.00) | 0.19 (0.17) | 1.19 (1.01) | 0.00 (0.00) | 61.7 | 0 | FAILS |
+| typography | transition | painter | 0.00 (0.00) | 0.18 (0.17) | 0.00 (0.00) | 0.00 (0.00) | 0.00 (0.00) | 0.74 (1.34) | 62.0 | 0 | passes |
+| typography | transition | canvas | 0.21 (0.33) | 0.00 (0.00) | 0.00 (0.00) | 0.00 (0.00) | 0.18 (0.16) | 0.37 (0.33) | 62.4 | 0 | passes |
+| typography | transition | none | 0.00 (0.00) | 0.00 (0.00) | 0.00 (0.00) | 0.19 (0.17) | 0.18 (0.16) | 0.00 (0.00) | 62.4 | 0 | passes |
+| layout | rest | painter | 0.19 (0.33) | 0.00 (0.00) | 0.00 (0.00) | 0.19 (0.17) | 0.19 (0.15) | 0.43 (0.33) | 62.2 | 0 | passes |
+| layout | rest | canvas | 0.00 (0.00) | 0.00 (0.00) | 0.19 (0.33) | 0.29 (10.56) | 0.00 (0.00) | 0.00 (0.00) | 62.3 | 0 | passes |
+| layout | rest | none | 0.21 (0.17) | 0.00 (0.00) | 0.17 (0.17) | 0.21 (0.33) | 0.21 (2.56) | 0.17 (0.46) | 62.4 | 0 | passes |
+| layout | transition | painter | 0.00 (0.00) | 0.00 (0.00) | 0.00 (0.00) | 0.00 (0.00) | 0.00 (0.00) | 0.19 (0.17) | 62.4 | 0 | passes |
+| layout | transition | canvas | 0.00 (0.00) | 0.19 (0.17) | 0.17 (0.17) | 0.00 (0.00) | 0.00 (0.00) | 0.19 (0.17) | 62.4 | 0 | passes |
+| layout | transition | none | 0.21 (0.33) | 0.21 (0.16) | 0.00 (0.00) | 0.18 (0.16) | 0.42 (0.50) | 0.19 (0.17) | 62.2 | 0 | passes |
+
+## Panel rate, 25 s of the timed launches: share above 17 ms, %, layer (display)
+
+| scene | state | renderer | r1 | r2 | r3 | r4 | r5 | r6 | fps, least | dropped | test |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| surfaces | rest | painter | 0.23 (0.53) | 0.85 (0.92) | 0.30 (0.26) | 0.67 (0.80) | 0.32 (1.34) | 2.50 (5.74) | 60.9 | 0 | FAILS |
+| surfaces | rest | canvas | 0.07 (0.07) | 0.22 (0.20) | 0.32 (0.26) | 0.54 (1.41) | 1.63 (3.57) | 1.27 (2.43) | 61.4 | 0 | FAILS |
+| surfaces | rest | none | 0.33 (0.33) | 0.21 (0.20) | 0.23 (0.33) | 1.18 (1.92) | 0.97 (1.54) | 28.57 (88.70) | 47.9 | 0 | FAILS |
+| surfaces | transition | painter | 0.32 (0.53) | 0.21 (0.32) | 0.23 (0.26) | 0.51 (0.40) | 0.53 (0.60) | 1.53 (2.79) | 61.5 | 0 | FAILS |
+| surfaces | transition | canvas | 0.39 (0.46) | 0.22 (0.78) | 0.14 (0.13) | 0.30 (0.40) | 0.32 (0.60) | 1.28 (2.37) | 61.7 | 0 | FAILS |
+| typography | rest | painter | 0.24 (0.46) | 0.94 (0.91) | 0.28 (0.33) | 0.51 (0.60) | 0.63 (0.60) | 1.81 (2.37) | 61.1 | 0 | FAILS |
+| typography | rest | canvas | 0.30 (0.33) | 0.21 (0.20) | 0.39 (0.46) | 0.62 (1.33) | 1.40 (1.75) | 1.08 (1.61) | 61.5 | 0 | FAILS |
+| typography | rest | none | 0.23 (0.20) | 0.31 (0.65) | 0.22 (0.26) | 0.52 (0.73) | 0.51 (0.39) | 6.45 (78.66) | 58.5 | 0 | FAILS |
+| typography | transition | painter | 0.56 (0.59) | 0.57 (0.46) | 0.50 (1.52) | 0.30 (0.33) | 0.67 (1.86) | 1.09 (0.94) | 61.6 | 0 | FAILS |
+| typography | transition | canvas | 0.14 (0.13) | 0.49 (1.17) | 0.22 (0.20) | 0.30 (0.40) | 0.85 (0.86) | 0.42 (0.73) | 61.9 | 0 | passes |
+| layout | rest | painter | 0.00 (0.00) | 0.43 (1.04) | 0.07 (0.06) | 0.42 (1.28) | 0.24 (0.26) | 1.06 (2.37) | 61.8 | 0 | FAILS |
+| layout | rest | canvas | 0.32 (0.26) | 0.58 (0.97) | 0.15 (0.26) | 0.90 (1.61) | 1.27 (2.23) | 0.87 (2.78) | 61.7 | 0 | FAILS |
+| layout | rest | none | 0.23 (1.07) | 0.21 (0.26) | 0.24 (0.20) | 0.52 (0.73) | 0.61 (0.94) | 6.45 (80.62) | 58.5 | 0 | FAILS |
+| layout | transition | painter | 0.22 (0.26) | 0.42 (0.52) | 0.22 (0.20) | 0.32 (0.27) | 0.65 (0.65) | 0.81 (1.20) | 62.0 | 0 | passes |
+| layout | transition | canvas | 0.07 (0.07) | 0.50 (0.39) | 0.00 (0.00) | 0.32 (0.26) | 0.66 (0.80) | 0.66 (1.00) | 62.1 | 0 | passes |
+
+## frameReady cadence, ms (decides only where the 10 s test fails)
+
+| scene | state | painter | Canvas | difference | band | reads | painter rounds | Canvas rounds | least rows |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| surfaces | rest | 16.754 | 16.799 | -0.045 | 0.276 | at or below | 16.93 16.66 16.67 16.67 16.80 16.80 | 16.66 16.67 16.80 16.93 16.80 16.94 | 127 |
+| surfaces | transition | 16.821 | 16.776 | +0.045 | 0.273 | above, no result | 16.93 16.80 16.79 16.80 16.80 16.80 | 16.80 16.94 16.66 16.80 16.80 16.66 | 127 |
+| typography | rest | 16.751 | 16.886 | -0.134 | 0.527 | at or below | 16.93 16.67 16.66 16.79 16.79 16.66 | 16.93 16.93 17.19 16.80 16.80 16.67 | 126 |
+| typography | transition | 16.777 | 16.703 | +0.074 | 0.305 | above, no result | 16.80 16.67 16.66 16.80 16.94 16.80 | 16.50 16.80 16.79 16.66 16.80 16.66 | 126 |
+| layout | rest | 16.737 | 16.827 | -0.090 | 0.305 | at or below | 16.66 16.80 16.97 16.66 16.66 16.67 | 16.80 16.93 16.67 16.97 16.80 16.80 | 127 |
+| layout | transition | 16.798 | 16.803 | -0.005 | 0.263 | at or below | 16.80 16.93 16.80 16.67 16.80 16.80 | 16.67 16.79 16.92 16.80 16.84 16.80 | 126 |
+
+## Unread GPU frames of the counted ones, each round
+
+| scene | state | renderer | r1 | r2 | r3 | r4 | r5 | r6 | counted a round |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| surfaces | rest | painter | 0 | 0 | 0 | 0 | 0 | 0 | 1200 |
+| surfaces | rest | canvas | 0 | 0 | 0 | 0 | 0 | 0 | 1200 |
+| surfaces | rest | none | 235 | 0 | 248 | 0 | 265 | 0 | 1200 |
+| surfaces | transition | painter | 0 | 0 | 0 | 0 | 0 | 0 | 1200 |
+| surfaces | transition | canvas | 0 | 0 | 0 | 0 | 0 | 0 | 1200 |
+| typography | rest | painter | 252 | 0 | 0 | 0 | 269 | 0 | 1200 |
+| typography | rest | canvas | 230 | 280 | 199 | 259 | 261 | 262 | 1200 |
+| typography | rest | none | 236 | 0 | 253 | 0 | 278 | 0 | 1200 |
+| typography | transition | painter | 0 | 0 | 248 | 265 | 259 | 0 | 1200 |
+| typography | transition | canvas | 232 | 241 | 236 | 253 | 267 | 262 | 1200 |
+| layout | rest | painter | 218 | 262 | 238 | 270 | 247 | 226 | 1200 |
+| layout | rest | canvas | 236 | 283 | 285 | 261 | 270 | 281 | 1200 |
+| layout | rest | none | 203 | 0 | 227 | 0 | 276 | 0 | 1200 |
+| layout | transition | painter | 273 | 263 | 259 | 258 | 270 | 247 | 1200 |
+| layout | transition | canvas | 265 | 272 | 244 | 298 | 284 | 287 | 1200 |
+
+## GPU, only rounds without unread frames
+
+| scene | state | painter rounds | Canvas rounds | painter | Canvas | difference | rounds where both have none | paired difference |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| surfaces | rest | [1, 2, 3, 4, 5, 6] | [1, 2, 3, 4, 5, 6] | 2.032 | 2.115 | -0.083 | [1, 2, 3, 4, 5, 6] | -0.083 |
+| surfaces | transition | [1, 2, 3, 4, 5, 6] | [1, 2, 3, 4, 5, 6] | 1.984 | 2.084 | -0.100 | [1, 2, 3, 4, 5, 6] | -0.100 |
+| typography | rest | [2, 3, 4, 6] | none | none | none | none | none | none |
+| typography | transition | [1, 2, 6] | none | none | none | none | none | none |
+| layout | rest | none | none | none | none | none | none | none |
+| layout | transition | none | none | none | none | none | none | none |
+
+## Each launch: timeRecords lines, primary count, frames (layer/composed/missed/player), drawn, windows counted and refused, seconds
+
+| launch | lines | primary | surfaces | typography | layout | drawn | counted | refused | seconds |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| r1-rest-painter | 17 | sum | 1309/1502/8/1509 | 1264/1521/7/1532 | 1525/1527/0/1528 | 0/0/0 | 5/5/5 | 0/0/0 | 25.1/25.3/25.1 |
+| r1-rest-canvas | 12 | sum | 1442/1509/1/1510 | 1319/1515/4/1521 | 1266/1528/4/1532 | 0/0/0 | 5/5/5 | 0/0/0 | 25.1/25.1/25.2 |
+| r1-transition-painter | 20 | sum | 1255/1514/8/1522 | 1070/1524/8/1536 | 1387/1518/3/1521 | 1440/1440/1440 | 5/5/5 | 0/0/0 | 25.2/25.4/25.1 |
+| r1-transition-canvas | 15 | sum | 1298/1511/6/1517 | 1462/1529/1/1533 | 1449/1516/1/1517 | 1440/1440/1440 | 5/5/5 | 0/0/0 | 25.1/25.4/25.1 |
+| r1-rest-none | 12 | sum | 1230/1514/6/1520 | 1317/1514/3/1517 | 1318/1502/16/1518 | 0/0/0 | 5/5/5 | 0/0/0 | 25.1/25.1/25.2 |
+| r2-rest-painter | 39 | sum | 1055/1532/13/1545 | 953/1536/13/1553 | 1158/1534/16/1550 | 0/0/0 | 5/5/5 | 0/0/0 | 25.2/25.6/25.3 |
+| r2-rest-canvas | 30 | sum | 1384/1516/2/1518 | 1403/1535/2/1539 | 1028/1542/17/1559 | 0/0/0 | 5/5/5 | 0/0/0 | 25.1/25.3/25.4 |
+| r2-transition-painter | 26 | sum | 1414/1543/3/1546 | 1222/1518/5/1527 | 1186/1548/10/1557 | 1440/1440/1440 | 5/5/5 | 0/0/0 | 25.4/25.2/25.3 |
+| r2-transition-canvas | 33 | sum | 1356/1537/12/1549 | 1226/1541/17/1560 | 1193/1536/6/1542 | 1440/1440/1440 | 5/5/5 | 0/0/0 | 25.5/25.3/25.3 |
+| r2-rest-none | 14 | sum | 1398/1530/2/1532 | 1275/1531/10/1541 | 1405/1536/3/1539 | 0/0/0 | 5/5/5 | 0/0/0 | 25.4/25.3/25.3 |
+| r3-rest-painter | 16 | sum | 1344/1541/3/1545 | 1429/1537/3/1544 | 1483/1550/1/1551 | 0/0/0 | 5/5/5 | 0/0/0 | 25.5/25.3/25.4 |
+| r3-rest-canvas | 14 | sum | 1257/1519/4/1523 | 1271/1531/6/1539 | 1330/1525/5/1530 | 0/0/0 | 5/5/5 | 0/0/0 | 25.2/25.4/25.2 |
+| r3-transition-painter | 17 | sum | 1323/1519/4/1524 | 1208/1518/22/1544 | 1385/1517/2/1519 | 1440/1440/1440 | 5/5/5 | 0/0/0 | 25.2/25.3/25.1 |
+| r3-transition-canvas | 11 | sum | 1385/1517/2/1519 | 1377/1509/2/1513 | 1513/1515/0/1515 | 1440/1440/1440 | 5/5/5 | 0/0/0 | 25.2/25.1/25.1 |
+| r3-rest-none | 20 | sum | 1317/1512/5/1517 | 1342/1538/4/1542 | 1253/1515/4/1518 | 0/0/0 | 5/5/5 | 0/0/0 | 25.1/25.4/25.1 |
+| r4-rest-painter | 33 | sum | 1043/1495/12/1508 | 1177/1501/8/1512 | 1179/1492/19/1511 | 0/0/0 | 5/5/5 | 0/0/0 | 25.0/25.1/25.0 |
+| r4-rest-canvas | 34 | sum | 1113/1491/20/1511 | 1128/1507/19/1528 | 892/1491/24/1514 | 0/0/0 | 5/5/5 | 0/0/0 | 25.1/25.3/25.1 |
+| r4-transition-painter | 22 | sum | 1184/1511/5/1516 | 1315/1511/4/1517 | 1247/1509/4/1513 | 1440/1440/1440 | 5/5/5 | 0/0/0 | 25.1/25.1/25.1 |
+| r4-transition-canvas | 21 | sum | 1312/1507/5/1512 | 1316/1511/5/1518 | 1251/1513/4/1517 | 1440/1440/1440 | 5/5/5 | 0/0/0 | 25.1/25.1/25.1 |
+| r4-rest-none | 32 | sum | 933/1514/29/1543 | 1147/1504/11/1515 | 1150/1501/11/1513 | 0/0/0 | 5/5/5 | 0/0/0 | 25.3/25.1/25.1 |
+| r5-rest-painter | 31 | sum | 1263/1499/19/1518 | 1112/1502/8/1513 | 1257/1517/5/1522 | 0/0/0 | 5/5/5 | 0/0/0 | 25.2/25.1/25.1 |
+| r5-rest-canvas | 59 | sum | 735/1458/52/1510 | 784/1485/25/1512 | 787/1481/33/1514 | 0/0/0 | 5/5/5 | 0/0/0 | 25.1/25.1/25.1 |
+| r5-transition-painter | 31 | sum | 1129/1503/9/1512 | 1040/1508/27/1539 | 1077/1531/10/1541 | 1440/1440/1440 | 5/5/5 | 0/0/0 | 25.1/25.5/25.5 |
+| r5-transition-canvas | 40 | sum | 1248/1506/9/1515 | 1053/1506/11/1519 | 1054/1507/11/1518 | 1440/1440/1440 | 5/5/5 | 0/0/0 | 25.1/25.1/25.1 |
+| r5-rest-none | 43 | sum | 926/1499/23/1522 | 1171/1523/5/1528 | 984/1499/14/1513 | 0/0/0 | 5/5/5 | 0/0/0 | 25.3/25.3/25.1 |
+| r6-rest-painter | 70 | sum | 520/1430/81/1512 | 717/1477/34/1514 | 851/1478/35/1513 | 0/0/0 | 5/5/5 | 0/0/0 | 25.1/25.1/25.1 |
+| r6-rest-canvas | 55 | sum | 789/1481/36/1518 | 922/1495/24/1521 | 922/1477/41/1518 | 0/0/0 | 5/5/5 | 0/0/0 | 25.2/25.1/25.1 |
+| r6-transition-painter | 48 | sum | 719/1471/42/1513 | 915/1498/13/1514 | 993/1498/18/1516 | 1440/1440/1440 | 5/5/5 | 0/0/0 | 25.1/25.1/25.1 |
+| r6-transition-canvas | 47 | sum | 784/1476/36/1512 | 1180/1502/9/1513 | 1058/1503/15/1518 | 1440/1440/1440 | 5/5/5 | 0/0/0 | 25.1/25.1/25.1 |
+| r6-rest-none | 131 | sum | 7/807/715/1522 | 31/855/673/1528 | 31/838/676/1514 | 0/0/0 | 5/5/5 | 0/0/0 | 25.2/25.2/25.1 |
+
+battery 22.6 to 23.7 C over 88 readings; thermal values ['0']; pauses 0; refused: ['u-rest-painter, kept as logs/refused/u-rest-painter-1: typography: window of 26.5 s | typography: 1600 + 0 frames', 'r2-rest-painter, kept as logs/refused/r2-rest-painter-1: surfaces: 1551 + 14 frames | layout: 1584 + 10 frames', 'r2-rest-painter, kept as logs/refused/r2-rest-painter-2: typography: 1544 + 20 frames']

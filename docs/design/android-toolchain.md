@@ -1667,11 +1667,12 @@ round, because the counter is wall time and includes the wait for the pacer. The
 owner withdrew D1's main-thread clause on 2026-12-24, so D1 no longer reads this
 line.
 
-**The painter's launches log an engine error that the Canvas's do not**:
+**The painter's launches logged an engine error that the Canvas's did not**:
 `Local keyword DS_HAS_STROKES doesn't exist in the shader`, three times for each
 load of a showcase scene, outside the counted windows. `Text.shader` does not
 declare that keyword, and `BrgPainter.Declares` constructs a `LocalKeyword` to
-ask whether a shader does.
+ask whether a shader does. The player of `938c2275` does not log it
+(2026-12-27).
 
 #### The lean painter's row (issue #1347)
 
@@ -1757,8 +1758,8 @@ temperature. Not read in this session: a transition, and whether
 **Procedure.** `measure/android/unity-frame-cost.sh`, one launch per arm and
 round, a dwell of 25 s per entry, two interleaved rounds, the second in reverse
 order. A reading is the mean of five 240-frame windows after the first. All 112
-readings were accepted, and all 112 compositor windows pass D1's panel-rate
-test. `S1`, `RR1`, `G1` and `A6` are the documents of
+readings were accepted, and all 112 compositor windows pass the panel-rate test
+that D1 had then. `S1`, `RR1`, `G1` and `A6` are the documents of
 [`../technotes/unity-painter-gpu-cost.md`](../technotes/unity-painter-gpu-cost.md):
 a solid, a rounded solid, a gradient, and six translucent layers. They cover 49
 % of the drawable (issue #1510), so their times are not those of a full screen.
@@ -1787,7 +1788,7 @@ mean. Dumps: `session/r{1,2}-<arm>/`. The three scene rows are interim:
 
 - **The step lowers every entry, and none reaches the Canvas.** At rest the
   scenes take 1.7 to 3.2 times the Canvas's time (interim). The verdict of
-  2026-12-23 on the GPU clause of D1 stands.
+  2026-12-23 on the GPU clause of D1 stood.
 - **The two declarations alone cost time on the scenes**: `float` is above
   `before` by 0.058, 0.253 and 0.292 ms on `surfaces`, `typography` and `layout`
   (interim), each more than its band. It is below on `RR1`, `G1` and `A6`, and
@@ -1885,7 +1886,7 @@ second session of the section above:
 
 - **`layout` is below the Canvas; `surfaces` and `typography` are above it.**
   This reading does not rule on the GPU clause of D1: the verdict of 2026-12-23
-  stands until the six rows are taken again.
+  stood until the six rows were taken again on 2026-12-27.
 - **More than half of the gain since step 1 does not come from the runs.** With
   a bound of 0 every run of nodes draws with the general program, and the scenes
   already read 3.942, 2.292 and 2.337 ms. The cut by kind and clip state adds
@@ -1978,13 +1979,13 @@ draws, the lit classes, OpenGL ES, the GPU clock, and any other phone.
     status  **interim**: step 2b of story #1504, and not a take of D1's six
             rows, so it does not rule on the criterion of epic #1441. **Its GPU
             values are `gpuFrameTime` readings and not D1 verdicts**, because
-            D1's test of the panel rate fails on five rows of six and no
-            `frameReady` cadence was taken. Taken on the same Pixel 5 (Adreno
-            620, Vulkan) from one APK, its hash equal to the installed file
-            before and after every launch. Unity 6000.3.23f1, at `15daf8ad`,
-            plus `applied.patch` and `session.patch`, which add documents,
-            launch arguments, forced cuts and log lines and change no shader.
-            2340x1080, rotated display. The archive is
+            the test of the panel rate that D1 had then fails on five rows of
+            six and no `frameReady` cadence was taken. Taken on the same Pixel 5
+            (Adreno 620, Vulkan) from one APK, its hash equal to the installed
+            file before and after every launch. Unity 6000.3.23f1, at
+            `15daf8ad`, plus `applied.patch` and `session.patch`, which add
+            documents, launch arguments, forced cuts and log lines and change no
+            shader. 2340x1080, rotated display. The archive is
             `docs/archive/2026-12-26-painter-remaining-fragment-cost/step2b-1504/session/`,
             and each path below is relative to it; `RESULTS.md` there holds the
             whole analysis.
@@ -2019,34 +2020,35 @@ spread (`tables.txt`):
   `A6` reads 2.508 against 2.539, below by more than the band of 0.018. In step
   2a the painter read 1.240 and 2.996.
 - **The panel-rate test** allows at most 1 % of the presented intervals above 17
-  ms in every round. The largest share is 1.83 % (`panel-rate.txt`). D1 then
-  compares the cadence, so five rows have no verdict here.
+  ms in every round. The largest share is 1.83 % (`panel-rate.txt`). D1, as it
+  was then, compared the cadence in that case, so five rows have no verdict
+  here.
 - **8391 of 100800 GPU frames could not be read**, with both renderers and the
   floor, and the rounds that hold them read higher. Between rounds of the same
   kind the signs hold: `surfaces` is then at -0.082 (`unread.txt`).
 
 **Process CPU per frame**, in milliseconds:
 
-| scene        | state | painter     | Canvas      | painter minus Canvas | band | by D1's band |
-| ------------ | ----- | ----------- | ----------- | -------------------: | ---: | ------------ |
-| `surfaces`   | rest  | 7.29 (0.18) | 7.15 (0.25) |                +0.14 | 0.25 | no result    |
-| `typography` | rest  | 6.89 (0.28) | 6.97 (0.27) |                -0.08 | 0.28 | no result    |
-| `layout`     | rest  | 6.77 (0.37) | 6.84 (0.28) |                -0.07 | 0.37 | no result    |
-| `surfaces`   | pulse | 7.93 (0.03) | 8.41 (0.04) |                -0.48 | 0.04 | below        |
-| `typography` | pulse | 7.65 (0.19) | 7.98 (0.19) |                -0.33 | 0.19 | below        |
-| `layout`     | pulse | 7.30 (0.06) | 7.79 (0.36) |                -0.49 | 0.36 | below        |
+| scene        | state | painter     | Canvas      | painter minus Canvas | band | by D1's band, as it was then |
+| ------------ | ----- | ----------- | ----------- | -------------------: | ---: | ---------------------------- |
+| `surfaces`   | rest  | 7.29 (0.18) | 7.15 (0.25) |                +0.14 | 0.25 | no result                    |
+| `typography` | rest  | 6.89 (0.28) | 6.97 (0.27) |                -0.08 | 0.28 | no result                    |
+| `layout`     | rest  | 6.77 (0.37) | 6.84 (0.28) |                -0.07 | 0.37 | no result                    |
+| `surfaces`   | pulse | 7.93 (0.03) | 8.41 (0.04) |                -0.48 | 0.04 | below                        |
+| `typography` | pulse | 7.65 (0.19) | 7.98 (0.19) |                -0.33 | 0.19 | below                        |
+| `layout`     | pulse | 7.30 (0.06) | 7.79 (0.36) |                -0.49 | 0.36 | below                        |
 
 - **On `surfaces` at rest the painter is above the Canvas in six rounds of six
   under the count used**, although the difference is inside the band. With the
   composed frames alone it is below in two of the six. The cause is not known.
-- **The count of frames is not the one of D1's tool.** That tool divides by the
-  compositor's count for the player's layer, which was broken in this session:
-  the compositor logged `timeRecords is at its maximum size[64]` and lost about
-  65 frames with each such line. The table divides by the composed plus the
-  missed frames, a rule that was set during the session. The composed frames
-  alone and the player's own count give the same verdicts. With the layer's
-  count `surfaces` and `typography` in a transition become "no result"
-  (`cpu-counts.txt`).
+- **The count of frames is not the one of the committed tool.** That tool
+  divides by the compositor's count for the player's layer, which was broken in
+  this session: the compositor logged `timeRecords is at its maximum size[64]`
+  and lost about 65 frames with each such line. The table divides by the
+  composed plus the missed frames, a rule that was set during the session and
+  that has been D1's since 2026-12-27. The composed frames alone and the
+  player's own count give the same verdicts. With the layer's count `surfaces`
+  and `typography` in a transition become "no result" (`cpu-counts.txt`).
 
 **The compositor missed frames, and the cause is not verified.** It missed up to
 56 in an entry's 25 s in the accepted launches, and 578 to 710 in three refused
@@ -2056,6 +2058,9 @@ s windows, a restart of the phone, heat, an application opened by a person and,
 for these arms, `-draw-every-frame`. These stay open: the overlay session that
 Google Play's game service starts at each launch, the phone's Wi-Fi activity,
 the session's own build and patch, and three entries a launch in place of eight.
+Later readings answer two of these: frames are missed with Wi-Fi off, and with
+an unpatched player, so neither Wi-Fi activity nor the patch is needed for it
+("The six rows after step 2b (2026-12-27)" below).
 
 **The hole of a stroke opens.** Two documents hold the same 16 boxes of 620x380:
 strokes of 8 px read 0.891 ms, and strokes of 200 px, which leave no hole, read
@@ -2100,6 +2105,123 @@ drew with any cut. Those of an angular and of a radial gradient and of text drew
 with the loop only under a forced cut. Also not covered: the lit classes, OpenGL
 ES (issue #1492), the clocks of the GPU and the CPU, the published player, which
 has no `DASHSCENE_RENDER_GATE`, and any other phone.
+
+### The six rows after step 2b (2026-12-27)
+
+    status  taken 2026-12-27, from 07:44 to 09:56, on the same Pixel 5 (Android
+            14, Adreno 620, Vulkan), from one APK built by
+            `just unity-demo-android 6000.3.23f1 build` at `938c2275` with no
+            patch, `BuildOptions.None`, sha256
+            `744d1fda651200924babfa1fa519ce608bbec010ffd322cce86ba95182e59c8b`,
+            its hash equal to the installed file before and after every launch.
+            Story #1504. 2340x1080, rotated display, thermal status 0 and Wi-Fi
+            off at every check. The archive is
+            `docs/archive/2026-12-27-canvas-comparison-retake/`, and each path
+            below is relative to it. `RESULTS.md` there reads the rows by the
+            rules D1 had before the owner's rulings of the same day.
+
+The verdicts, the draws, the shares above 17 ms and the rules are in
+[`../decisions/the-unity-painter-is-measured-against-a-faithful-canvas.md`](../decisions/the-unity-painter-is-measured-against-a-faithful-canvas.md),
+"The retake of 2026-12-27"; this section holds the readings. `scripts/report.py`
+derives `tables.txt` from the logs, and `scripts/amended.py` derives
+`amended.txt`.
+
+**Procedure.** Six interleaved rounds, even rounds in reverse order. A round is
+five launches of `measure/android/unity-frame-cost.sh` with a dwell of 25 s per
+entry (painter, Canvas and floor at rest, painter and Canvas in a transition),
+and two launches for the cadence, one a state, with
+`measure/android/gpu-capture.sh` and its window of 10 s. A GPU reading is the
+mean of five windows of 240 frames after the first of the entry. The rules were
+written before the first launch, and changed once before any timing
+(`RULES.md`).
+
+**GPU time**, `gpuFrameTime` in milliseconds:
+
+| scene        | state      | renderer |    r1 |    r2 |    r3 |    r4 |    r5 |    r6 |  mean | spread |
+| ------------ | ---------- | -------- | ----: | ----: | ----: | ----: | ----: | ----: | ----: | -----: |
+| `surfaces`   | rest       | painter  | 2.030 | 2.030 | 2.030 | 2.032 | 2.030 | 2.040 | 2.032 |  0.010 |
+| `surfaces`   | rest       | Canvas   | 2.104 | 2.118 | 2.108 | 2.114 | 2.126 | 2.120 | 2.115 |  0.022 |
+| `surfaces`   | rest       | floor    | 0.690 | 0.690 | 0.690 | 0.690 | 0.690 | 0.680 | 0.688 |  0.010 |
+| `surfaces`   | transition | painter  | 1.982 | 1.980 | 1.986 | 1.984 | 1.986 | 1.986 | 1.984 |  0.006 |
+| `surfaces`   | transition | Canvas   | 2.080 | 2.082 | 2.082 | 2.086 | 2.084 | 2.092 | 2.084 |  0.012 |
+| `typography` | rest       | painter  | 1.512 | 1.500 | 1.502 | 1.500 | 1.512 | 1.506 | 1.505 |  0.012 |
+| `typography` | rest       | Canvas   | 1.560 | 1.560 | 1.560 | 1.564 | 1.566 | 1.558 | 1.561 |  0.008 |
+| `typography` | rest       | floor    | 0.690 | 0.690 | 0.690 | 0.690 | 0.690 | 0.680 | 0.688 |  0.010 |
+| `typography` | transition | painter  | 1.478 | 1.478 | 1.522 | 1.516 | 1.518 | 1.478 | 1.498 |  0.044 |
+| `typography` | transition | Canvas   | 1.596 | 1.604 | 1.598 | 1.606 | 1.604 | 1.600 | 1.601 |  0.010 |
+| `layout`     | rest       | painter  | 1.460 | 1.462 | 1.456 | 1.464 | 1.454 | 1.460 | 1.459 |  0.010 |
+| `layout`     | rest       | Canvas   | 2.120 | 2.126 | 2.124 | 2.122 | 2.128 | 2.126 | 2.124 |  0.008 |
+| `layout`     | rest       | floor    | 0.690 | 0.690 | 0.690 | 0.690 | 0.690 | 0.680 | 0.688 |  0.010 |
+| `layout`     | transition | painter  | 1.448 | 1.450 | 1.446 | 1.448 | 1.446 | 1.450 | 1.448 |  0.004 |
+| `layout`     | transition | Canvas   | 2.130 | 2.138 | 2.130 | 2.140 | 2.140 | 2.138 | 2.136 |  0.010 |
+
+**Process CPU per refresh period**, in milliseconds. The committed tool divides
+by the layer's count, so `scripts/read.py` computes this (issue #1519):
+
+| scene        | state      | renderer |    r1 |    r2 |    r3 |    r4 |    r5 |    r6 |  mean | spread |
+| ------------ | ---------- | -------- | ----: | ----: | ----: | ----: | ----: | ----: | ----: | -----: |
+| `surfaces`   | rest       | painter  | 7.250 | 7.178 | 7.160 | 7.232 | 7.241 | 7.242 | 7.217 |  0.090 |
+| `surfaces`   | rest       | Canvas   | 7.270 | 7.250 | 7.238 | 7.076 | 7.106 | 7.199 | 7.190 |  0.194 |
+| `surfaces`   | rest       | floor    | 6.240 | 6.266 | 6.241 | 6.188 | 6.258 | 6.359 | 6.259 |  0.172 |
+| `surfaces`   | transition | painter  | 7.849 | 7.757 | 7.880 | 7.868 | 7.938 | 7.925 | 7.870 |  0.181 |
+| `surfaces`   | transition | Canvas   | 8.587 | 8.544 | 8.639 | 8.489 | 8.501 | 8.527 | 8.548 |  0.151 |
+| `typography` | rest       | painter  | 6.969 | 6.885 | 6.815 | 6.988 | 6.948 | 6.795 | 6.900 |  0.193 |
+| `typography` | rest       | Canvas   | 6.910 | 6.914 | 7.090 | 6.942 | 6.803 | 6.910 | 6.928 |  0.288 |
+| `typography` | rest       | floor    | 6.203 | 6.136 | 6.058 | 6.155 | 6.085 | 6.153 | 6.132 |  0.145 |
+| `typography` | transition | painter  | 7.655 | 7.572 | 7.527 | 7.642 | 7.545 | 7.496 | 7.573 |  0.160 |
+| `typography` | transition | Canvas   | 7.955 | 7.832 | 7.994 | 7.923 | 7.944 | 7.959 | 7.935 |  0.163 |
+| `layout`     | rest       | painter  | 6.715 | 6.612 | 6.743 | 6.601 | 6.714 | 6.458 | 6.640 |  0.285 |
+| `layout`     | rest       | Canvas   | 6.762 | 6.734 | 6.867 | 6.786 | 6.768 | 6.778 | 6.782 |  0.133 |
+| `layout`     | rest       | floor    | 6.226 | 6.169 | 6.180 | 6.157 | 6.134 | 6.263 | 6.188 |  0.128 |
+| `layout`     | transition | painter  | 7.221 | 7.048 | 7.171 | 7.131 | 7.214 | 7.055 | 7.140 |  0.173 |
+| `layout`     | transition | Canvas   | 7.731 | 7.589 | 7.705 | 7.634 | 7.676 | 7.643 | 7.663 |  0.142 |
+
+- **The compositor lost records of the layer in all 30 timed launches.** The
+  layer's count is 2 to 991 below composed plus missed on the painter's and the
+  Canvas's entries. Composed plus missed is 60.16 to 61.69 for each second of
+  the marker window, because the dump is longer than that window ("CPU per
+  presented frame (2026-09-06)" below).
+- **The `frameReady` cadence** was taken in every round, on at least 126 rows a
+  dump. The means of the six rows are 16.74 to 16.82 ms for the painter and
+  16.70 to 16.89 for the Canvas.
+- **Unread GPU frames**: 4324 of the painter's 43200 counted frames and 6248 of
+  the Canvas's. `surfaces` has none with either renderer. On `typography` every
+  Canvas round has some, and on `layout` every round of both, so a comparison
+  without them exists for `surfaces` alone, where nothing changes. The cause is
+  not known.
+- **Three launches were refused**, all for the frames or the seconds of an
+  entry, and taken again at once: one untimed launch and two of the painter at
+  rest in round 2 (`logs/refused/`). With either of those two in its place
+  `typography` at rest keeps its CPU verdict.
+- **An earlier player was stopped before any timing.** Its patch, one log line
+  that reports the draws, made Unity log keyword errors. The logs of the
+  unpatched player have no shader, variant, keyword or pipeline error. No
+  validation layer was on.
+- **The pictures** of the three scenes equal those of the section above in every
+  pixel, with both renderers.
+
+**The budget record's test on `surfaces`** passes for the painter in all twelve
+windows of 10 s by the layer's histogram, which is the one it names. In one of
+them, round 6 in a transition, that histogram had lost records and the display's
+reads 1.17 %, so the pass is not established there.
+
+**The compositor missed frames with every renderer.** In the timed launches it
+missed more in the later rounds: 34, 60, 35, 52, 78 and 223 by round for the
+painter, 17, 56, 19, 77, 141 and 161 for the Canvas, and 25, 15, 13, 51, 42 and
+2064 for the floor, which draws nothing and has one launch a round. The windows
+of 10 s show no steady growth. The cause is not known.
+
+**A re-check with Wi-Fi off, on 2026-12-26 at 23:05**, used the player of the
+section above, at rest, in five launches. One, of the painter, was refused for
+its number of frames; the four others are two of the painter and two of the
+Canvas. The compositor missed 3 to 8 frames in an entry's 25 s in the four, and
+the largest share above 17 ms is 0.60 % in either histogram
+(`recheck/panel-rate.txt`). So Wi-Fi activity is not needed for missed frames;
+whether it adds to them was not tested.
+
+Not verified: the clocks of the GPU and the CPU, why the missed frames grow, the
+share the windows of 10 s would have with a complete layer histogram, Vulkan
+validation, and any other phone.
 
 ### The thread-time line, and the URP floor (2026-09-05)
 
@@ -2333,25 +2455,26 @@ started after that sample printed a **negative** wall time.
 
 Issue #1457, closing the gap D1 names in
 [`../decisions/the-unity-painter-is-measured-against-a-faithful-canvas.md`](../decisions/the-unity-painter-is-measured-against-a-faithful-canvas.md):
-before it, no instrument reported process CPU per presented frame. The CPU
-sampler's `utime + stime` divided by the **compositor's** frame count over the
-same window is now `unity-cpu.md`, which `unity-frame-cost.sh` writes beside
-`unity-frames.md` and `unity-threads.md`. A run held at rest with `-pulse 0`
-closes neither of those two lines, so it writes only `unity-cpu.md` and, without
-`-no-gpu-time`, `unity-gpu.md`; with that flag, `DS_DISPLAY=rotate` refuses it.
-"The same window" is approximate in two ways. The CPU figure is taken over the
-sampler's readings at or before the window's start and at or before its end
-(`cpu_over`), not over the window's own seconds, and
-`cpu ms per presented frame` is that percentage times `window s`. On 16 of the
-17 rows below that have a CPU figure, the pair's span is within 2.5 % of the
+before it, no instrument reported process CPU per presented frame. **D1 divides
+by another count since 2026-12-27**, which this table does not compute yet
+(issue #1519). The CPU sampler's `utime + stime` divided by the **compositor's**
+frame count over the same window is now `unity-cpu.md`, which
+`unity-frame-cost.sh` writes beside `unity-frames.md` and `unity-threads.md`. A
+run held at rest with `-pulse 0` closes neither of those two lines, so it writes
+only `unity-cpu.md` and, without `-no-gpu-time`, `unity-gpu.md`; with that flag,
+`DS_DISPLAY=rotate` refuses it. "The same window" is approximate in two ways.
+The CPU figure is taken over the sampler's readings at or before the window's
+start and at or before its end (`cpu_over`), not over the window's own seconds,
+and `cpu ms per presented frame` is that percentage times `window s`. On 16 of
+the 17 rows below that have a CPU figure, the pair's span is within 2.5 % of the
 window's seconds. C5 is the exception: its last sampler reading is 3.1 s before
 its end marker, so its CPU figure is over a 20.2 s pair inside a 23.1 s window.
 The compositor window runs from a `-clear` to a `-dump`, and is longer than the
 marker window by about three `adb shell` round trips: it opens before
 `keyevent 93` and the start marker, so its first frames still show the previous
 entry, and it closes at the `-dump` after the end marker. That difference is not
-measured. This is the instrument. The comparison D1 asks for is story #1451's,
-in "The Unity painter beside a faithful Canvas" above.
+measured. This is the instrument. The comparisons D1 asks for are in "The Unity
+painter beside a faithful Canvas" and "The six rows after step 2b" above.
 
 **The window covers the entry's dwell**, one compositor clear-and-dump per entry
 per sweep rather than one per sweep, and is longer than the dwell by the round
@@ -2420,7 +2543,8 @@ redraw is pending (`SettleLoop.ShouldDraw`, called in `DashsceneShowcase.cs`
 before the draw), so once one of these entries settles the player stops drawing,
 no 240-frame sample closes, and the compositor still presents at about 60 Hz.
 The player's own drawn-frame report and the compositor's presented count diverge
-here — the reason D1 requires the compositor's count rather than the player's.
+here — the reason D1 takes its divisor from the compositor and not from the
+player.
 
 `drawn frames (player)` is not a count of frames drawn inside the window. It
 sums the frame-cost samples whose report falls inside the window, each with all

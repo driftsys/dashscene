@@ -1,4 +1,4 @@
-# The Unity painter is measured against a faithful Canvas: at or below on GPU, lower on CPU
+# The Unity painter is measured against a faithful Canvas: at or below on GPU; on CPU, lower in a transition and at most the band above at rest
 
     status   **accepted (2026-09-05, owner ruling in session)**. Amended
              2026-09-06 by story #1444, which records under D2 the three rules
@@ -10,14 +10,19 @@
              clause and give its CPU comparison a band. How D1 takes the GPU
              comparison was ruled on 2026-12-23 by the agent session the owner
              delegated decisions to; D1 says which of those rules the owner has
-             ruled on. **Read against D1 on 2026-12-23, and not met**: the GPU
-             clause fails on every row. "Results against D1" below holds the
-             verdicts and the owner's rulings on them. What is accepted is the
-             CRITERION, the rules for building the baseline it is read against,
-             and the instruments that read it — D1 to D3 below bind the stories
-             of epic #1441. How the criterion is met is those stories' own. D4
-             carried the reading of R-T2 that story #1450's mechanism rests
-             on until that story moved it beside the rule, which it did in
+             ruled on. Amended 2026-12-27 by three rulings of the owner, made on
+             the recommendation of the agent session: the CPU clause at rest,
+             the divisor of the CPU comparison, and which GPU mean is compared.
+             **Read against D1 as amended on 2026-12-27: each of the six rows
+             meets the GPU clause and the CPU clause.** The first reading, of
+             2026-12-23, did not meet D1 as it was then: the GPU clause failed
+             on every row. "Results against D1" below holds the verdicts, the
+             owner's rulings on them and what was not read. What is accepted
+             is the CRITERION, the rules for building the baseline it is read
+             against, and the instruments that read it — D1 to D3 below bind the
+             stories of epic #1441. How the criterion is met is those stories'
+             own. D4 carried the reading of R-T2 that story #1450's mechanism
+             rests on until that story moved it beside the rule, which it did in
              the pull request that landed the pass.
     date     2026-09-05
     source   the owner's ruling of 2026-09-05, gardened from §2, §3, §4 and §9
@@ -93,29 +98,40 @@ picture — stays out.
 
 ## Decision
 
-- **D1 — the criterion is parity on GPU and a win on CPU, per scene and per
-  state.** On the target device the budget record names — the Pixel 5, a
-  1080x2340 panel in the 60 Hz mode, read in landscape at the 2340x1080 drawable
-  the player reports — for **each** of the three showcase scenes, **at rest**
-  (no transition in flight, the tick reporting no advance) and **during a
-  transition** (a spring from the scripted pulse in flight — no showcase scene
-  carries a variant transition, so no FLIP track runs, which
-  `corpus/showcase/src/layout.rs` records of the set; read with `-pulse 0.5`,
-  which the owner confirmed on 2026-12-24), with the same URP asset, the same
-  camera and the same player:
+- **D1 — the criterion is parity on GPU and, on CPU, a win in a transition and
+  parity at rest, per scene and per state.** On the target device the budget
+  record names — the Pixel 5, a 1080x2340 panel in the 60 Hz mode, read in
+  landscape at the 2340x1080 drawable the player reports — for **each** of the
+  three showcase scenes, **at rest** (no transition in flight, the tick
+  reporting no advance) and **during a transition** (a spring from the scripted
+  pulse in flight — no showcase scene carries a variant transition, so no FLIP
+  track runs, which `corpus/showcase/src/layout.rs` records of the set; read
+  with `-pulse 0.5`, which the owner confirmed on 2026-12-24), with the same URP
+  asset, the same camera and the same player:
 
   - **GPU, required.** The Unity painter's GPU mean shall be **at or below** the
     faithful Canvas's for the same scene in the same state. No tolerance above.
-    **Which mean is compared was amended 2026-12-23, by the owner's ruling of
-    2026-10-11 (issue #1488)**: where both renderers present at the panel rate
-    for that scene and state, it is the `gpuFrameTime` mean of D3's instrument;
-    where at least one misses the panel rate, it is the `frameReady` cadence
-    mean, which is recorded in both cases. The pacer caps the cadence at the
-    refresh period, so it cannot rank two renderers that both fit in one frame:
-    on 2026-10-11 the painter's `frameReady` cadence mean was 16.63-16.84 ms on
-    all three scenes, while a scratch `gpuFrameTime` probe on 2026-10-12 read
-    zero on at most one frame in 61, held to ±0.1 ms within an arm and moved
-    with load
+    **Which mean is compared, by the owner's ruling of 2026-12-27**, made on the
+    agent session's recommendation: `gpuFrameTime` is the comparison for a scene
+    and state where both renderers' `gpuFrameTime` means are below the refresh
+    period. The `frameReady` cadence is the comparison where a renderer's
+    `gpuFrameTime` mean is at or above the refresh period. The share of
+    presented intervals above 17 ms is reported per round, from the layer's
+    histogram and from the display's, and no longer selects the comparison. The
+    pacer caps the cadence at the refresh period, so the cadence cannot rank two
+    renderers that both fit in one frame; and on the Pixel 5 the layer's
+    histogram loses records in windows that have missed frames, and only there,
+    so the test could not be relied on.
+
+    This supersedes the panel-rate test that the agent session set on 2026-12-23
+    and that was not put to the owner. The panel-rate condition in the owner's
+    ruling of 2026-10-11 (issue #1488) therefore no longer selects the
+    comparison either. The `gpuFrameTime` mean is that of D3's instrument, and
+    the cadence mean is recorded in both cases. What the two means read at the
+    panel rate: on 2026-10-11 the painter's `frameReady` cadence mean was
+    16.63-16.84 ms on all three scenes, while a scratch `gpuFrameTime` probe on
+    2026-10-12 read zero on at most one frame in 61, held to ±0.1 ms within an
+    arm and moved with load
     (`docs/archive/2026-12-23-v021-canvas-comparison/probe-1488/RESULTS.md`
     sections 2 and 6). The committed instrument's first comparison is story
     #1451's, in "Results against D1" below. **Met when** both cadence readings
@@ -142,18 +158,15 @@ picture — stays out.
     **How the `gpuFrameTime` comparison is taken, ruled 2026-12-23** by the
     agent session the owner delegated decisions to on 2026-12-23. On 2026-12-24
     the owner adopted its band definition for the CPU clause below and confirmed
-    the rotated display. The other rules here, among them the interleaving, the
-    window selection and the panel-rate test, were not put to the owner. A
-    renderer presents at the panel rate for a scene and state only if every
-    round meets the "Met when" test of D1 in
-    `docs/decisions/the-gpu-frame-on-the-target-device-is-budgeted.md`; if any
-    round of either renderer misses it, the cadence is the comparison for that
-    scene and state. The painter, the Canvas and the floor are read from one
-    installed APK, its hash verified on the device, in launches interleaved
-    within one session: each round visits every renderer once, there are at
-    least two rounds, and a reading is the mean over the rounds. The display is
-    rotated at its physical size (`user_rotation 1`, auto-rotate off), and not
-    overridden with `wm size`; `DS_DISPLAY=rotate` is that setup in
+    the rotated display. The other rules here, among them the interleaving and
+    the window selection, were not put to the owner. The panel-rate test that
+    stood here was removed on 2026-12-27, by the owner's ruling above. The
+    painter, the Canvas and the floor are read from one installed APK, its hash
+    verified on the device, in launches interleaved within one session: each
+    round visits every renderer once, there are at least two rounds, and a
+    reading is the mean over the rounds. The display is rotated at its physical
+    size (`user_rotation 1`, auto-rotate off), and not overridden with
+    `wm size`; `DS_DISPLAY=rotate` is that setup in
     `measure/android/unity-frame-cost.sh`, whose default is the override. The
     two are different readings at one reported extent: on the Pixel 5 on
     2026-12-23, one APK that logged 2340x1080 under both, painter at rest, two
@@ -186,42 +199,69 @@ picture — stays out.
     `driftsys/dashscene-v021-lanes/probe-1412/RESULTS.md`, outside this
     repository, and that file states why they are upper bounds: the derivation
     applied neither corner radii nor clip boxes to a core's interior.
-  - **CPU, required.** The Unity painter's **process CPU per presented frame**
-    shall be lower than the Canvas's. **The main-thread clause that stood beside
-    it was withdrawn on 2026-12-24, by the owner's ruling**, in both halves: a
-    main-thread cost above the empty-scene floor lower than the Canvas's, and at
-    rest one at or below the floor's own p95. The thread-time instrument cannot
-    report that quantity: it has no line at rest, none for the floor in a
-    transition, and it reads wall time that includes the wait for the pacer.
-    Process CPU per presented frame was read on every row and covers all
-    threads. **No instrument reported process CPU per presented frame before
-    issue #1457**: the sampler was normalised by
-    `measure/android/frame-table.py` over the interval each sample covers, as a
-    percentage of one core, and the compositor's frame count came from a
-    separate `measure/android/gpu-capture.sh` run with its own window. Issue
-    #1457's pull request joined them — one window per entry per sweep, the
+  - **CPU, required.** The Unity painter's **process CPU per refresh period** is
+    compared with the Canvas's, by a rule for each state.
+
+    **At rest, by the owner's ruling of 2026-12-27**, made on the agent
+    session's recommendation: the clause is met when the painter's mean is not
+    above the Canvas's by more than the band. In a transition the clause is
+    unchanged: the painter's mean is below the Canvas's by more than the band.
+    At rest the painter takes no frame from the engine, and packs, cuts and
+    uploads nothing; what remains is one tick and the submission of the draws.
+    That the Canvas pays a similar cost per camera pass is an inference, from
+    two documents that the painter draws in one draw, `G1` and `A6`: process CPU
+    at rest was 6.53 and 6.76 ms for the painter and 6.63 and 6.77 ms for the
+    Canvas
+    (`docs/archive/2026-12-26-painter-remaining-fragment-cost/step2b-1504/session/tables.txt`).
+    Story #1518 holds the work that would take the painter lower, and it is
+    deferred.
+
+    **The divisor, by the owner's ruling of 2026-12-27**, made on the agent
+    session's recommendation: it is the display's composed frames plus its
+    missed frames over the window, read from the same compositor dump, which is
+    the number of refresh periods of the window. It replaces the frame count of
+    the player's layer, because the compositor loses records of the layer on
+    this phone (`timeRecords is at its maximum size[64]`). **It counts refresh
+    periods in which nothing was composed, so the quantity is process CPU per
+    refresh period of the window and no longer per presented frame.** The
+    layer's count and the composed count are reported beside it, and a table
+    says so where a verdict differs between composed plus missed and composed
+    alone. The committed tool does not compute it yet: issue #1519.
+
+    **The main-thread clause that stood beside it was withdrawn on 2026-12-24,
+    by the owner's ruling**, in both halves: a main-thread cost above the
+    empty-scene floor lower than the Canvas's, and at rest one at or below the
+    floor's own p95. The thread-time instrument cannot report that quantity: it
+    has no line at rest, none for the floor in a transition, and it reads wall
+    time that includes the wait for the pacer. Process CPU per presented frame
+    was read on every row and covers all threads. **No instrument reported
+    process CPU per presented frame before issue #1457**: the sampler was
+    normalised by `measure/android/frame-table.py` over the interval each sample
+    covers, as a percentage of one core, and the compositor's frame count came
+    from a separate `measure/android/gpu-capture.sh` run with its own window.
+    Issue #1457's pull request joined them — one window per entry per sweep, the
     sampler and the compositor read across it, the frame count taken from the
     compositor rather than from the player's own drawn-frame reports, because a
     layer that presents nothing for part of a window makes drawn and presented
     differ, which `docs/design/android-toolchain.md` records happening on
     `typography`. **Met when** `utime + stime` from `/proc/<pid>/stat`, taken by
     `ds_cpu_sampler_start` in `measure/android/lib.sh` — which
-    `measure/android/frame-capture.sh` starts for the lean host and nothing
-    starts for the Unity one, so story #1443 wires it into
-    `measure/android/unity-frame-cost.sh` — divided by the compositor's frame
-    count over the same window is lower for the painter, read with the band
+    `measure/android/frame-capture.sh` starts for the lean host and, since story
+    #1443, `measure/android/unity-frame-cost.sh` for the Unity one — divided by
+    the divisor above meets the rule above for the state, read with the band
     below.
 
     **The CPU comparison has a band from the next take onward, by the owner's
     ruling of 2026-12-24.** The definition is the one the `gpuFrameTime`
     comparison uses: for a scene and state, the larger of the two renderers'
-    round-to-round spreads, maximum minus minimum of the per-round means. A
-    painter mean below the Canvas's by more than the band meets the clause; one
-    above it by more than the band fails it; a difference of the band or less,
-    in either direction, is not a result either way, and the table says so. The
-    band decides whether a difference was measured, not how large a difference
-    is allowed. It is not applied to the table of 2026-12-23, and it was set
-    before the retake that follows story #1504.
+    round-to-round spreads, maximum minus minimum of the per-round means. In a
+    transition, a painter mean below the Canvas's by more than the band meets
+    the clause; one above it by more than the band fails it; a difference of the
+    band or less, in either direction, is not a result either way, and the table
+    says so. At rest, since the ruling of 2026-12-27, a painter mean above the
+    Canvas's by more than the band fails the clause and any other meets it. The
+    band is not applied to the table of 2026-12-23, and it was set before the
+    retake that followed story #1504.
 
   A reading on another device, another extent, another scene or another display
   mode is a new row, not a substitute — the budget record's rule, unchanged.
@@ -346,13 +386,13 @@ picture — stays out.
     rebuild markers `Canvas.SendWillRenderCanvases` and `Canvas.BuildBatch`; it
     reports per 240 drawn frames in the same shape as `FrameCostSample.Line`,
     disarmed by the same kind of argument. Beside it, the process sampler
-    `ds_cpu_sampler_start` in `measure/android/lib.sh`, read against the
-    compositor's frame count over the same window — it exists and the lean
-    host's capture already starts it, so what the Unity capture gains is the
-    call; and the empty entry's readings, taken in the same run, are the floor.
-    Since the owner's ruling of 2026-12-24, D1's CPU clause reads only the
-    process sampler against that frame count; the thread-time instrument stays
-    in the package as a diagnostic.
+    `ds_cpu_sampler_start` in `measure/android/lib.sh`, read over the same
+    window as the compositor — it exists, and both the lean host's capture and,
+    since story #1443, the Unity one start it; and the empty entry's readings,
+    taken in the same run, are the floor. Since the owner's ruling of
+    2026-12-24, D1's CPU clause reads only the process sampler, against the
+    divisor that D1 names; the thread-time instrument stays in the package as a
+    diagnostic.
   - **Allocation is part of CPU.** A steady frame — no transition, no
     reallocation — shall allocate zero managed bytes on the main thread,
     measured by `GC.GetAllocatedBytesForCurrentThread` around the host's
@@ -422,14 +462,16 @@ picture — stays out.
   readings are in `docs/design/android-toolchain.md`, "The panel rate is
   reached, and what stories #1448 and #1450 cost".
 
-## Results against D1 (2026-12-23)
+## Results against D1
+
+### The table of 2026-12-23
 
 Story #1451 took the table on the Pixel 5 from one player built at `e64fdd0`, in
 three interleaved rounds. The readings, their spreads and their dump paths are
 in `docs/design/android-toolchain.md`, "The Unity painter beside a faithful
 Canvas (2026-12-23)"; this section reads them against D1. Both renderers met the
-panel-rate test in every take, so `gpuFrameTime` is the GPU comparison on every
-row. Milliseconds, means over the rounds:
+panel-rate test that D1 had on that date in every take, so `gpuFrameTime` is the
+GPU comparison on every row. Milliseconds, means over the rounds:
 
 | scene        | state      | GPU painter | GPU Canvas | difference |  band | GPU   | CPU painter | CPU Canvas | difference | process CPU   |
 | ------------ | ---------- | ----------: | ---------: | ---------: | ----: | ----- | ----------: | ---------: | ---------: | ------------- |
@@ -448,7 +490,8 @@ is the outcome.**
    the Canvas's GPU time, and the smallest excess, 4.666 ms, is more than 1000
    times its band. The owner confirmed this verdict: the GPU clause is not
    changed, epic #1441 stays open, story #1504 carries the work, and the six GPU
-   rows are taken again when it lands. Where the time goes is explained in
+   rows are taken again when it lands (they were, on 2026-12-27, below). Where
+   the time goes is explained in
    [`../technotes/unity-painter-gpu-cost.md`](../technotes/unity-painter-gpu-cost.md).
 2. **Process CPU per presented frame is lower on five rows, and is not lower on
    `layout` at rest**: 6.83 against 6.74 ms, with every painter round above
@@ -459,8 +502,8 @@ is the outcome.**
    that they are read with D1's CPU band when they are retaken after story
    #1504.
 3. **Main-thread cost above the floor is not a result on any row, and the owner
-   withdrew the clause.** D1's CPU clause states the ground. Process CPU per
-   presented frame is the whole of the required CPU clause.
+   withdrew the clause.** D1's CPU clause states the ground. Process CPU is the
+   whole of the required CPU clause.
 4. **"During a transition" was read with `-pulse 0.5`.** D1 named no value. The
    owner confirmed this one; any period shorter than the spring's settle of
    about 1.5 s keeps a spring in flight.
@@ -493,46 +536,105 @@ is the outcome.**
   painter's. They are left out of the means. The cause was not found.
 - One floor window presented 1443 frames where the others presented about 1508,
   with none dropped. Not explained.
-- The painter logs `Local keyword DS_HAS_STROKES doesn't exist in the shader` as
-  an engine error, three times for each load of a showcase scene and outside the
-  counted windows.
+- The painter logged `Local keyword DS_HAS_STROKES doesn't exist in the shader`
+  as an engine error, three times for each load of a showcase scene and outside
+  the counted windows. The player of `938c2275` does not log it (2026-12-27).
 - D3's allocation term was not read: a `BuildOptions.None` player registers no
   `GC Allocated In Frame` counter.
 
-**An interim reading of 2026-12-24 does not change a verdict above, and the GPU
-clause is still not met.** Story #1504's first step moved the per-pixel reads of
-the instance, paint, stroke and glyph tables to the vertex stage on the ordered
-path; the lit classes still read theirs per pixel. The painter then takes 1.7 to
-3.2 times the Canvas's GPU time on the three scenes at rest, and is above the
-Canvas on every scene in a transition as well. That is two rounds of that step
-and not a take of the six rows, which are taken again at the end of the story.
-The numbers are in `docs/design/android-toolchain.md`, "The vertex-stage reads,
-an interim reading (2026-12-24)".
+### Three interim readings
 
-**A second interim reading, of 2026-12-25, does not rule on the criterion
+**An interim reading of 2026-12-24 did not change a verdict above, and the GPU
+clause was still not met.** Story #1504's first step moved the per-pixel reads
+of the instance, paint, stroke and glyph tables to the vertex stage on the
+ordered path; the lit classes still read theirs per pixel. The painter then took
+1.7 to 3.2 times the Canvas's GPU time on the three scenes at rest, and was
+above the Canvas on every scene in a transition as well. That is two rounds of
+that step and not a take of the six rows. The numbers are in
+`docs/design/android-toolchain.md`, "The vertex-stage reads, an interim reading
+(2026-12-24)".
+
+**A second interim reading, of 2026-12-25, did not rule on the criterion
 either.** Story #1504's step 2a moved the arithmetic that is constant or linear
 over a quad to the vertex stage, and draws each run with a program for its kind
 of paint and its clip state. On two rounds, at rest and in a transition, the
-painter's GPU time is below the Canvas's on `layout` and above it on `surfaces`
-and `typography`. The criterion is not ruled on before the six rows are taken
-again. The numbers are in `docs/design/android-toolchain.md`, "The run programs,
-an interim reading (2026-12-25)".
+painter's GPU time was below the Canvas's on `layout` and above it on `surfaces`
+and `typography`. The numbers are in `docs/design/android-toolchain.md`, "The
+run programs, an interim reading (2026-12-25)".
 
-**A third interim reading, of 2026-12-26, does not rule on the criterion
+**A third interim reading, of 2026-12-26, did not rule on the criterion
 either.** Story #1504's step 2b added programs for square solids and for each
 gradient type, and draws a stroke without its empty middle. The painter's
-`gpuFrameTime` mean is then below the Canvas's on all six rows, on `typography`
-in a transition by less than the band. **That is not a GPU verdict**: the
-panel-rate test of D1 fails on five of the rows, only `layout` in a transition
-passes it, and no `frameReady` cadence was taken. Process CPU per frame has no
-result at rest on any scene, by D1's band, and is below the Canvas's in a
-transition, with a count of frames that is not the one of D1's tool. The retake
-of the six rows has to pass the panel-rate test in every round, or take the
-cadence. The numbers are in `docs/design/android-toolchain.md`, "The remaining
-fragment cost, an interim reading (2026-12-26)".
+`gpuFrameTime` mean was then below the Canvas's on all six rows, on `typography`
+in a transition by less than the band. **That was not a GPU verdict**: the
+panel-rate test that D1 had then failed on five of the rows, only `layout` in a
+transition passed it, and no `frameReady` cadence was taken. Process CPU had no
+result at rest on any scene, by the rule D1 had then, and was below the Canvas's
+in a transition, with composed plus missed frames as the divisor, which was not
+D1's until 2026-12-27. The six rows were taken again on 2026-12-27, and the
+owner's ruling of that date removed the panel-rate test. The numbers are in
+`docs/design/android-toolchain.md`, "The remaining fragment cost, an interim
+reading (2026-12-26)".
 
-**The budget record's D1 is met by the Unity painter**: `surfaces` at the panel
-rate in all three takes, at rest and in a transition.
+**The budget record's D1 was met by the Unity painter on 2026-12-23**:
+`surfaces` at the panel rate in all three takes, at rest and in a transition.
+
+### The retake of 2026-12-27
+
+The six rows after story #1504's step 2b, on the Pixel 5, from one unpatched
+player of `938c2275`, in six interleaved rounds. **Each of the six rows meets
+the GPU clause and the CPU clause of D1 as amended on that date.** Milliseconds,
+means over the rounds, the CPU per refresh period:
+
+| scene        | state      | GPU painter | GPU Canvas | difference |  band | GPU | CPU painter | CPU Canvas | difference |  band | CPU |
+| ------------ | ---------- | ----------: | ---------: | ---------: | ----: | --- | ----------: | ---------: | ---------: | ----: | --- |
+| `surfaces`   | rest       |       2.032 |      2.115 |     -0.083 | 0.022 | met |       7.217 |      7.190 |     +0.027 | 0.194 | met |
+| `surfaces`   | transition |       1.984 |      2.084 |     -0.100 | 0.012 | met |       7.870 |      8.548 |     -0.678 | 0.181 | met |
+| `typography` | rest       |       1.505 |      1.561 |     -0.056 | 0.012 | met |       6.900 |      6.928 |     -0.028 | 0.288 | met |
+| `typography` | transition |       1.498 |      1.601 |     -0.103 | 0.044 | met |       7.573 |      7.935 |     -0.362 | 0.163 | met |
+| `layout`     | rest       |       1.459 |      2.124 |     -0.665 | 0.010 | met |       6.640 |      6.782 |     -0.142 | 0.285 | met |
+| `layout`     | transition |       1.448 |      2.136 |     -0.688 | 0.010 | met |       7.140 |      7.663 |     -0.523 | 0.173 | met |
+
+- **GPU**: every mean is below the refresh period of 16.67 ms, so `gpuFrameTime`
+  is the comparison on every row. The painter's mean is lower in each of the 36
+  pairs of rounds.
+- **CPU**: at rest no difference exceeds the band in either direction, so the
+  painter is level with the Canvas and not lower. No verdict differs between
+  composed plus missed and composed alone. With the layer's count, the divisor
+  before the ruling, the three rows in a transition have no result.
+- **Draws**: `surfaces` 19, `typography` 12, `layout` 4. They come from a
+  patched build of the same painter source, because the unpatched player does
+  not report them.
+
+**The share of presented intervals above 17 ms**, in percent, smallest and
+largest of the twelve windows of a row (six rounds, both renderers):
+
+| scene        | state      | 10 s, layer  | 10 s, display | 25 s, layer  | 25 s, display |
+| ------------ | ---------- | ------------ | ------------- | ------------ | ------------- |
+| `surfaces`   | rest       | 0.00 to 0.74 | 0.00 to 1.01  | 0.07 to 2.50 | 0.07 to 5.74  |
+| `surfaces`   | transition | 0.00 to 0.49 | 0.00 to 1.33  | 0.14 to 1.53 | 0.13 to 2.79  |
+| `typography` | rest       | 0.00 to 0.42 | 0.00 to 0.33  | 0.21 to 1.81 | 0.20 to 2.37  |
+| `typography` | transition | 0.00 to 0.74 | 0.00 to 1.34  | 0.14 to 1.09 | 0.13 to 1.86  |
+| `layout`     | rest       | 0.00 to 0.43 | 0.00 to 10.56 | 0.00 to 1.27 | 0.00 to 2.78  |
+| `layout`     | transition | 0.00 to 0.19 | 0.00 to 0.17  | 0.00 to 0.81 | 0.00 to 1.20  |
+
+**The player that draws nothing misses frames as well**, so the missed frames
+are not a property of either renderer. The compositor missed frames in 25 of its
+36 windows of 10 s and in all 18 of its windows of 25 s, and 20 and 18 of them
+have intervals above 17 ms in the layer's histogram. The cause of the missed
+frames is unknown.
+
+**Not verified**: the clocks of the GPU and the CPU; why some GPU frames have no
+reading, which are left out of the means; Vulkan validation; and any other
+phone. D3's allocation term and D1's GPU target were not read.
+
+The evidence is in `docs/archive/2026-12-27-canvas-comparison-retake/`. The
+times and the shares are derived by `scripts/report.py` and
+`scripts/amended.py`, as `tables.txt` and `amended.txt`, and the draws are in
+`patched/shots-painter/logcat.log`. The GPU and CPU values of each round and the
+procedure are in `docs/design/android-toolchain.md`, "The six rows after step 2b
+(2026-12-27)"; the share above 17 ms and the cadence of each round are in
+`tables.txt`.
 
 ## Consequences
 
@@ -541,14 +643,16 @@ rate in all three takes, at rest and in a transition.
   builds D3's thread-time instrument and the URP floor its own title names;
   story #1444 builds the Canvas entries to D2 and the empty entry that is D3's
   floor, which its `-renderer none` argument selects; and story #1451 read the
-  comparison table against D1. That story was to close the epic; it does not,
-  because the GPU clause fails (ruling 1 above) and the CPU clause is not met on
-  `layout` at rest (ruling 2 above). Story #1504 is an eleventh story of the
-  epic that this record binds as well.
+  comparison table against D1. That story was to close the epic. It did not,
+  because on 2026-12-23 the GPU clause failed (ruling 1 above) and process CPU
+  was not lower on `layout` at rest (ruling 2 above). In the reading of
+  2026-12-27 each of the six rows meets both clauses of D1 as amended. Whether
+  the epic closes is the owner's decision, and this record does not make it.
+  Story #1504 is an eleventh story of the epic that this record binds as well.
 - **This record binds those stories and does not itself decide when the slice
   closes.** Epic #1441 is gating on v0.21 by the owner's ruling of 2026-09-05,
   which `docs/roadmap.md` records; that gating status, not this record, is what
-  holds the slice open until the criterion is met.
+  holds the slice open while epic #1441 is open.
 - **The budget record's D1 remains a separate obligation**, and meeting D1 here
   does not meet it. Every compositor reading a story takes under D3 serves both
   records, so a story reports its scene against both; issues #1413 and #1293
@@ -558,13 +662,16 @@ rate in all three takes, at rest and in a transition.
   or another display class is a new row, and no display geometry is pinned by
   the specification.
 - **Every reading this record is met by lives elsewhere.** Where the painter
-  stands today — the per-scene `frameReady` cadence means and the shaded areas
-  derived with no device — is `docs/design/android-toolchain.md`, "The Unity
-  host's presented rate, and what bounds it": PR #1409 landed that section and
-  PR #1431 added the per-scene cadence table to it. The comparison against D1 is
-  the section after it, "The Unity painter beside a faithful Canvas
-  (2026-12-23)", and its raw readings are under
-  `docs/archive/2026-12-23-v021-canvas-comparison/`.
+  stands today is in "Results against D1" above and in
+  `docs/design/android-toolchain.md`, "The six rows after step 2b (2026-12-27)".
+  The first per-scene `frameReady` cadence means and the shaded areas derived
+  with no device are in that file, "The Unity host's presented rate, and what
+  bounds it": PR #1409 landed that section and PR #1431 added the per-scene
+  cadence table to it. The first comparison against D1 is the section after it,
+  "The Unity painter beside a faithful Canvas (2026-12-23)", and its raw
+  readings are under `docs/archive/2026-12-23-v021-canvas-comparison/`. The raw
+  readings of the retake are under
+  `docs/archive/2026-12-27-canvas-comparison-retake/`.
 
 ## Alternatives considered
 
@@ -587,6 +694,10 @@ rate in all three takes, at rest and in a transition.
 - **A tolerance above the Canvas, 5 %.** Proposed and refused by the owner: the
   criterion is at or below, and story #1450's pass is what makes "below"
   reachable.
+- **Keeping "lower" on CPU at rest, and holding the epic open on story #1518**
+  (2026-12-27 amendment). Not taken by the owner: what is left at rest is one
+  tick and the submission of the draws, and the Canvas probably pays a similar
+  cost (D1), so the story is deferred.
 - **Waiting for the depth experiment before choosing the overdraw mechanism.**
   Offered and refused: the occlusion pass needs no driver behaviour and is
   derived without a device, so it is committed now, and R-T2's depth-tested form

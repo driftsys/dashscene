@@ -1424,12 +1424,13 @@ def emit_unity_gpu(table, source, describe, clk_tck, unreadable, out):
 def emit_unity_cpu(table, source, describe, clk_tck, unreadable, out):
     """The Unity showcase player's CPU-per-presented-frame table (issue #1457).
 
-    D1 of
+    This divides the sampler's `utime + stime` by the **compositor's** frame
+    count for the player's layer. D1 of
     `docs/decisions/the-unity-painter-is-measured-against-a-faithful-canvas.md`
-    divides the sampler's `utime + stime` by the **compositor's** frame count,
-    not the player's own drawn-frame count — a layer that presents nothing for
-    part of a window makes drawn and presented differ, which
-    `docs/design/android-toolchain.md` records happening on `typography`.
+    has named another divisor since 2026-12-27, which is not computed here yet
+    (issue #1519). The count is not the player's own drawn-frame count — a layer
+    that presents nothing for part of a window makes drawn and presented differ,
+    which `docs/design/android-toolchain.md` records happening on `typography`.
     `presented frames` and `dropped` are the compositor's own count for the
     package's layer.
 

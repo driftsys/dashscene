@@ -1,0 +1,51 @@
+## GPU: the gpuFrameTime mean, where both means are below the refresh period of 16.67 ms
+surfaces   rest        painter 2.032 canvas 2.115 difference -0.083 band 0.022 met; painter lower in 6 of 6 rounds
+surfaces   transition  painter 1.984 canvas 2.084 difference -0.100 band 0.012 met; painter lower in 6 of 6 rounds
+typography rest        painter 1.505 canvas 1.561 difference -0.056 band 0.012 met; painter lower in 6 of 6 rounds
+typography transition  painter 1.498 canvas 1.601 difference -0.103 band 0.044 met; painter lower in 6 of 6 rounds
+layout     rest        painter 1.459 canvas 2.124 difference -0.665 band 0.010 met; painter lower in 6 of 6 rounds
+layout     transition  painter 1.448 canvas 2.136 difference -0.688 band 0.010 met; painter lower in 6 of 6 rounds
+
+## CPU, ms per refresh period (sum: composed plus missed), and over the composed frames and the layer's count
+sum      surfaces   rest        painter 7.217 canvas 7.190 difference +0.027 band 0.194 met
+sum      surfaces   transition  painter 7.870 canvas 8.548 difference -0.678 band 0.181 met
+sum      typography rest        painter 6.900 canvas 6.928 difference -0.028 band 0.288 met
+sum      typography transition  painter 7.573 canvas 7.935 difference -0.362 band 0.163 met
+sum      layout     rest        painter 6.640 canvas 6.782 difference -0.142 band 0.285 met
+sum      layout     transition  painter 7.140 canvas 7.663 difference -0.523 band 0.173 met
+composed surfaces   rest        painter 7.330 canvas 7.283 difference +0.047 band 0.478 met
+composed surfaces   transition  painter 7.932 canvas 8.614 difference -0.682 band 0.380 met
+composed typography rest        painter 6.956 canvas 6.989 difference -0.033 band 0.201 met
+composed typography transition  painter 7.639 canvas 7.974 difference -0.335 band 0.135 met
+composed layout     rest        painter 6.696 canvas 6.876 difference -0.180 band 0.186 met
+composed layout     transition  painter 7.177 canvas 7.694 difference -0.518 band 0.168 met
+layer    surfaces   rest        painter 11.216 canvas 10.397 difference +0.819 band 12.818 met
+layer    surfaces   transition  painter 10.742 canvas 10.970 difference -0.227 band 8.197 no result
+layer    typography rest        painter 9.946 canvas 9.664 difference +0.282 band 6.976 met
+layer    typography transition  painter 10.385 canvas 9.636 difference +0.750 band 3.574 no result
+layer    layout     rest        painter 8.450 canvas 10.333 difference -1.884 band 5.120 met
+layer    layout     transition  painter 9.131 canvas 9.483 difference -0.352 band 3.339 no result
+
+## share of the presented intervals above 17 ms, %, least and most of the rounds of both renderers
+surfaces   rest        10 s: layer 0.00 to 0.74, display 0.00 to 1.01; 25 s: layer 0.07 to 2.50, display 0.07 to 5.74
+surfaces   transition  10 s: layer 0.00 to 0.49, display 0.00 to 1.33; 25 s: layer 0.14 to 1.53, display 0.13 to 2.79
+typography rest        10 s: layer 0.00 to 0.42, display 0.00 to 0.33; 25 s: layer 0.21 to 1.81, display 0.20 to 2.37
+typography transition  10 s: layer 0.00 to 0.74, display 0.00 to 1.34; 25 s: layer 0.14 to 1.09, display 0.13 to 1.86
+layout     rest        10 s: layer 0.00 to 0.43, display 0.00 to 10.56; 25 s: layer 0.00 to 1.27, display 0.00 to 2.78
+layout     transition  10 s: layer 0.00 to 0.19, display 0.00 to 0.17; 25 s: layer 0.00 to 0.81, display 0.00 to 1.20
+
+## missed frames and intervals above 17 ms, by renderer; none is the player that draws nothing
+10 s             painter  36 windows; with missed frames 19, missed by round [8, 1, 4, 6, 2, 21]; with an interval above 17 ms: layer 12, display 12; largest share: layer 0.74 %, display 1.34 %
+10 s             canvas   36 windows; with missed frames 20, missed by round [6, 4, 20, 63, 4, 6]; with an interval above 17 ms: layer 17, display 17; largest share: layer 0.74 %, display 10.56 %
+10 s             none     36 windows; with missed frames 25, missed by round [8, 3, 8, 6, 32, 8]; with an interval above 17 ms: layer 20, display 21; largest share: layer 1.19 %, display 2.56 %
+25 s, at rest    painter  18 windows; with missed frames 17, missed by round [15, 42, 7, 39, 32, 150]; with an interval above 17 ms: layer 17, display 17; largest share: layer 2.50 %, display 5.74 %
+25 s, at rest    canvas   18 windows; with missed frames 18, missed by round [9, 21, 15, 63, 110, 101]; with an interval above 17 ms: layer 18, display 18; largest share: layer 1.63 %, display 3.57 %
+25 s, at rest    none     18 windows; with missed frames 18, missed by round [25, 15, 13, 51, 42, 2064]; with an interval above 17 ms: layer 18, display 18; largest share: layer 28.57 %, display 88.70 %
+25 s, transition painter  18 windows; with missed frames 18, missed by round [19, 18, 28, 13, 46, 73]; with an interval above 17 ms: layer 18, display 18; largest share: layer 1.53 %, display 2.79 %
+25 s, transition canvas   18 windows; with missed frames 17, missed by round [8, 35, 4, 14, 31, 60]; with an interval above 17 ms: layer 17, display 17; largest share: layer 1.28 %, display 2.37 %
+
+## counts of the 30 timed launches, three scenes each
+composed plus missed, a second of the marker window: 60.16 to 61.69
+composed plus missed minus the layer's count: 2 to 1515
+unread GPU frames: painter 4324, canvas 6248, of 43200 each
+launches without the timeRecords line: 0

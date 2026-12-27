@@ -1,0 +1,40 @@
+## 10 s windows with a layer or a display share above 0.3 %
+  c3 rest surfaces canvas: layer 3 of 405 (0.74 %), display (6, 597) (1.01 %), composed 599, missed 7; latency intervals above 18 ms 1 of 126
+  c4 rest surfaces painter: layer 1 of 476 (0.21 %), display (2, 605) (0.33 %), composed 607, missed 3; latency intervals above 18 ms 0 of 126
+surfaces rest: by the display above 1 %: ['r3 canvas']
+  c3 transition surfaces canvas: layer 2 of 411 (0.49 %), display (8, 600) (1.33 %), composed 602, missed 9; latency intervals above 18 ms 0 of 126
+  c6 transition surfaces painter: layer 2 of 409 (0.49 %), display (7, 597) (1.17 %), composed 599, missed 9; latency intervals above 18 ms 1 of 126
+  c6 transition surfaces canvas: layer 2 of 484 (0.41 %), display (4, 612) (0.65 %), composed 614, missed 4; latency intervals above 18 ms 0 of 126
+surfaces transition: by the display above 1 %: ['r3 canvas', 'r6 painter']
+  c1 rest typography painter: layer 2 of 478 (0.42 %), display (2, 603) (0.33 %), composed 605, missed 2; latency intervals above 18 ms 2 of 126
+  c1 rest typography canvas: layer 1 of 539 (0.19 %), display (2, 603) (0.33 %), composed 605, missed 2; latency intervals above 18 ms 2 of 125
+  c3 rest typography canvas: layer 1 of 537 (0.19 %), display (2, 601) (0.33 %), composed 603, missed 2; latency intervals above 18 ms 4 of 126
+typography rest: by the display above 1 %: none
+  c1 transition typography canvas: layer 1 of 477 (0.21 %), display (2, 606) (0.33 %), composed 608, missed 3; latency intervals above 18 ms 0 of 126
+  c6 transition typography painter: layer 3 of 405 (0.74 %), display (8, 595) (1.34 %), composed 597, missed 9; latency intervals above 18 ms 1 of 126
+  c6 transition typography canvas: layer 2 of 538 (0.37 %), display (2, 603) (0.33 %), composed 605, missed 1; latency intervals above 18 ms 0 of 126
+typography transition: by the display above 1 %: ['r6 painter']
+  c1 rest layout painter: layer 1 of 540 (0.19 %), display (2, 604) (0.33 %), composed 606, missed 2; latency intervals above 18 ms 0 of 126
+  c3 rest layout canvas: layer 1 of 537 (0.19 %), display (2, 601) (0.33 %), composed 603, missed 2; latency intervals above 18 ms 1 of 126
+  c4 rest layout canvas: layer 1 of 345 (0.29 %), display (58, 549) (10.56 %), composed 551, missed 59; latency intervals above 18 ms 1 of 126
+  c6 rest layout painter: layer 2 of 470 (0.43 %), display (2, 600) (0.33 %), composed 602, missed 2; latency intervals above 18 ms 0 of 126
+layout rest: by the display above 1 %: ['r4 canvas']
+layout transition: by the display above 1 %: none
+
+## the rows over the rounds in which both renderers pass in the 25 s
+surfaces   rest       gpu rounds [1, 2, 3, 4]: 2.030 2.111 difference -0.080 band 0.014
+surfaces   rest       cpu rounds [1, 2, 3, 4]: 7.205 7.209 difference -0.003 band 0.194
+surfaces   transition gpu rounds [1, 2, 3, 4, 5]: 1.984 2.083 difference -0.099 band 0.006
+surfaces   transition cpu rounds [1, 2, 3, 4, 5]: 7.858 8.552 difference -0.694 band 0.181
+typography rest       gpu rounds [1, 2, 3, 4]: 1.504 1.561 difference -0.057 band 0.012
+typography rest       cpu rounds [1, 2, 3, 4]: 6.914 6.964 difference -0.050 band 0.181
+typography transition gpu rounds [1, 2, 3, 4, 5]: 1.502 1.602 difference -0.099 band 0.044
+typography transition cpu rounds [1, 2, 3, 4, 5]: 7.588 7.930 difference -0.341 band 0.163
+layout     rest       gpu rounds [1, 2, 3, 4]: 1.460 2.123 difference -0.663 band 0.008
+layout     rest       cpu rounds [1, 2, 3, 4]: 6.668 6.787 difference -0.120 band 0.142
+layout     transition gpu rounds [1, 2, 3, 4, 5, 6]: 1.448 2.136 difference -0.688 band 0.010
+layout     transition cpu rounds [1, 2, 3, 4, 5, 6]: 7.140 7.663 difference -0.523 band 0.173
+
+## largest difference from the tool's own tables: GPU mean 0.0000 ms, CPU over the layer count 0.0050 ms
+
+## 51 device logs: "Local keyword" 0, shader or pipeline lines 0, E Unity lines 0; control, the patched log: 72

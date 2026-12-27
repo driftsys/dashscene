@@ -1,0 +1,12 @@
+23:04:59 install Success; installed hash 2bc03db9234913b12117866c4c4b725387cf34a93a14bc7776b42f0bae20146d; battery 21.2 C, thermal 0, cores 0-7, governor schedutil
+23:05:08 cost r1-painter-rest start: -renderer painter -pulse 0 -entries surfaces,typography,layout; hash ok; battery 21.2 C, thermal 0, cores 0-7, governor schedutil
+23:06:39 cost r1-painter-rest end: hash ok; battery 21.3 C, thermal 0, cores 0-7, governor schedutil; surfaces gpu 2.034 cpu 7.16 draws [19]; typography gpu 1.498 cpu 6.85 draws [12]; layout gpu 1.460 cpu 6.67 draws [4]
+23:06:39 REFUSED r1-painter-rest, kept as refused/r1-painter-rest-1: layout: 1699 + 6 frames in 25 s
+23:06:47 cost r1-canvas-rest start: -renderer canvas -pulse 0 -entries surfaces,typography,layout; hash ok; battery 21.3 C, thermal 0, cores 0-7, governor schedutil
+23:08:15 cost r1-canvas-rest end: hash ok; battery 21.6 C, thermal 0, cores 0-7, governor schedutil; surfaces gpu 2.120 cpu 7.14 draws []; typography gpu 1.566 cpu 6.86 draws []; layout gpu 2.130 cpu 6.80 draws []
+23:08:23 cost r2-painter-rest start: -renderer painter -pulse 0 -entries layout,typography,surfaces; hash ok; battery 21.6 C, thermal 0, cores 0-7, governor schedutil
+23:09:50 cost r2-painter-rest end: hash ok; battery 21.6 C, thermal 0, cores 0-7, governor schedutil; layout gpu 1.448 cpu 6.81 draws [4]; typography gpu 1.500 cpu 6.87 draws [12]; surfaces gpu 2.038 cpu 7.23 draws [19]
+23:09:59 cost r2-canvas-rest start: -renderer canvas -pulse 0 -entries layout,typography,surfaces; hash ok; battery 21.8 C, thermal 0, cores 0-7, governor schedutil
+23:11:27 cost r2-canvas-rest end: hash ok; battery 21.9 C, thermal 0, cores 0-7, governor schedutil; layout gpu 2.112 cpu 6.91 draws []; typography gpu 1.544 cpu 7.03 draws []; surfaces gpu 2.140 cpu 7.08 draws []
+23:11:50 cost r3-painter-rest start: -renderer painter -pulse 0 -entries surfaces,typography,layout; hash ok; battery 21.9 C, thermal 0, cores 0-7, governor schedutil
+23:13:17 cost r3-painter-rest end: hash ok; battery 22.0 C, thermal 0, cores 0-7, governor schedutil; surfaces gpu 2.038 cpu 7.22 draws [19]; typography gpu 1.500 cpu 6.89 draws [12]; layout gpu 1.460 cpu 6.66 draws [4]

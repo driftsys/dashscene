@@ -1,0 +1,37 @@
+launch                    entry          layer >17 / all      %  >=18, %  display >17 / all      %  missed  layer frames  composed gpu comp.  frame ms render ms
+r1-canvas-rest            surfaces           6/1116        0.54     0.54        8/1504        0.53       8          1116      1506      1506     10.74      4.01
+r1-canvas-rest            typography         4/1329        0.30     0.30        5/1523        0.33       4          1329      1525      1525     10.53      3.97
+r1-canvas-rest            layout             5/1186        0.42     0.42        8/1508        0.53       8          1186      1510      1510     10.57      3.99
+r2-canvas-rest            layout             3/1317        0.23     0.23        3/1512        0.20       3          1317      1514      1514     10.63      4.01
+r2-canvas-rest            typography         6/1173        0.51     0.43        6/1498        0.40       5          1173      1500      1500     10.71      4.00
+r2-canvas-rest            surfaces           4/1186        0.34     0.34        6/1509        0.40       6          1186      1511      1511     10.43      3.96
+r2-painter-rest           layout             5/1183        0.42     0.42        5/1508        0.33       5          1183      1510      1510     10.73      4.02
+r2-painter-rest           typography         3/1273        0.24     0.24        4/1503        0.27       4          1273      1505      1505     10.58      3.98
+r2-painter-rest           surfaces           7/1169        0.60     0.60        9/1494        0.60       8          1169      1496      1496     10.78      4.02
+r3-painter-rest           surfaces           4/1244        0.32     0.32        5/1503        0.33       5          1244      1505      1505     10.75      4.01
+r3-painter-rest           typography         6/1177        0.51     0.51        7/1501        0.47       6          1177      1503      1503     10.61      3.97
+r3-painter-rest           layout             5/1115        0.45     0.45        6/1504        0.40       7          1115      1506      1506     10.58      3.96
+r1-painter-rest-1         surfaces           7/1116        0.63     0.54        7/1506        0.46       6          1116      1508      1508     10.67      4.01
+r1-painter-rest-1         typography         4/1315        0.30     0.30        6/1508        0.40       5          1315      1510      1510     10.57      3.98
+r1-painter-rest-1         layout             5/1374        0.36     0.29        6/1697        0.35       6          1374      1699      1699     10.54      3.99
+
+## of each arm: the largest share of a round, and the rounds above 1 %
+canvas-rest         surfaces    layer: largest  0.54 % in r1, above 1 %: none              display: largest  0.53 %, above 1 %: none
+canvas-rest         typography  layer: largest  0.51 % in r2, above 1 %: none              display: largest  0.40 %, above 1 %: none
+canvas-rest         layout      layer: largest  0.42 % in r1, above 1 %: none              display: largest  0.53 %, above 1 %: none
+painter-rest        layout      layer: largest  0.45 % in r3, above 1 %: none              display: largest  0.40 %, above 1 %: none
+painter-rest        typography  layer: largest  0.51 % in r3, above 1 %: none              display: largest  0.47 %, above 1 %: none
+painter-rest        surfaces    layer: largest  0.60 % in r2, above 1 %: none              display: largest  0.60 %, above 1 %: none
+painter-rest-1      surfaces    layer: largest  0.63 % in r1, above 1 %: none              display: largest  0.46 %, above 1 %: none
+painter-rest-1      typography  layer: largest  0.30 % in r1, above 1 %: none              display: largest  0.40 %, above 1 %: none
+painter-rest-1      layout      layer: largest  0.36 % in r1, above 1 %: none              display: largest  0.35 %, above 1 %: none
+
+## frames missing from the layer's count, and the lines "timeRecords is at its maximum size[64]" of the launch
+r1-canvas-rest               910 missing,  14 lines,   65.0 a line
+r2-canvas-rest               849 missing,  13 lines,   65.3 a line
+r2-painter-rest              886 missing,  13 lines,   68.2 a line
+r3-painter-rest              978 missing,  15 lines,   65.2 a line
+r1-painter-rest-1            912 missing,  14 lines,   65.1 a line
+launches with a line: 4535 missing over 69 lines, 65.7 a line
+largest share of one entry: 17ms bucket counted 0.6272401433691757 and left out 0.5988023952095808
+the same on the three scenes, arms *-rest and *-pulse: 0.5988023952095808 and 0.5988023952095808
