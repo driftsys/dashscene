@@ -1,0 +1,6 @@
+gpu-capture: collecting compositor frame statistics for 10 s
+gpu-capture: totalFrames = 601, missedFrames = 3 -> docs/archive/2026-12-28-canvas-comparison-corrected/retake2-1504/logs/c1-transition/surfaces-painter/sf-timestats.txt
+gpu-capture: layer: SurfaceView[com.driftsys.dashscene.showcase/com.unity3d.player.UnityPlayerActivity](BLAST)#15263
+gpu-capture: --latency: 127 frame row(s) -> docs/archive/2026-12-28-canvas-comparison-corrected/retake2-1504/logs/c1-transition/surfaces-painter/sf-latency.txt
+gpu-capture: gfxinfo: no total reported -> docs/archive/2026-12-28-canvas-comparison-corrected/retake2-1504/logs/c1-transition/surfaces-painter/gfxinfo.txt
+gpu-capture: staged perfetto-frames.pbtx and its command -> docs/archive/2026-12-28-canvas-comparison-corrected/retake2-1504/logs/c1-transition/surfaces-painter/perfetto-README.md

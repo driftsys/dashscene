@@ -1,0 +1,28 @@
+10 s windows 72
+composed minus layer count, without a missed frame: Counter({2: 19, 3: 2})
+with one: Counter({67: 10, 131: 5, 132: 3, 188: 2, 66: 2, 2: 2, 130: 2, 61: 1, 170: 1, 245: 1, 82: 1, 59: 1, 64: 1, 60: 1, 198: 1, 195: 1, 93: 1, 380: 1, 204: 1, 104: 1, 193: 1, 430: 1, 294: 1, 194: 1, 63: 1, 121: 1, 365: 1, 124: 1, 355: 1, 390: 1, 65: 1, 10: 1})
+lost records: 48 of them with missed frames 48 ; windows with missed frames 51 ; lost in all 6998
+timeRecords lines in the cadence logs (floor windows and the gaps included) 150
+display above 1 %:
+  ('typography', 'rest', 'canvas', 1, 2, 404, 11, 590)
+  ('typography', 'rest', 'painter', 2, 1, 534, 7, 593)
+  ('surfaces', 'transition', 'canvas', 2, 5, 338, 23, 581)
+  ('layout', 'transition', 'canvas', 2, 2, 405, 12, 591)
+  ('layout', 'rest', 'canvas', 4, 5, 209, 14, 587)
+  ('surfaces', 'transition', 'painter', 4, 3, 393, 6, 595)
+  ('layout', 'transition', 'canvas', 4, 3, 405, 7, 596)
+  ('surfaces', 'rest', 'painter', 5, 6, 139, 34, 567)
+  ('surfaces', 'rest', 'canvas', 5, 3, 273, 36, 565)
+  ('layout', 'rest', 'canvas', 5, 5, 207, 32, 570)
+  ('surfaces', 'transition', 'painter', 5, 3, 452, 28, 574)
+  ('surfaces', 'transition', 'canvas', 5, 4, 217, 32, 570)
+  ('typography', 'transition', 'canvas', 5, 3, 138, 76, 526)
+painter missed by round, timed [57, 155, 68, 2155, 80, 52] 10 s [13, 17, 11, 10, 76, 3]
+canvas missed by round, timed [146, 121, 16, 2133, 253, 67] 10 s [17, 38, 12, 32, 185, 1]
+25 s, rows by the display, launches above 1 %:
+  surfaces rest ['r2 painter 3.22', 'r2 canvas 2.31', 'r3 painter 1.14', 'r4 painter 91.72', 'r4 canvas 3.78', 'r5 canvas 5.17', 'r6 canvas 1.62'] | layer: ['r2 painter 1.99', 'r2 canvas 1.68', 'r4 painter 16.67', 'r4 canvas 1.53', 'r5 canvas 4.02']
+  surfaces transition ['r1 canvas 3.29', 'r2 painter 1.01', 'r2 canvas 1.48', 'r4 painter 2.37', 'r4 canvas 86.49', 'r5 painter 2.04', 'r5 canvas 3.43'] | layer: ['r1 canvas 1.41', 'r4 painter 1.84', 'r4 canvas 20.00', 'r5 canvas 1.39']
+  typography rest ['r2 painter 2.24', 'r2 canvas 1.48', 'r4 painter 83.23', 'r4 canvas 2.16', 'r6 canvas 1.01'] | layer: ['r2 painter 1.67', 'r2 canvas 1.18', 'r4 painter 7.69', 'r4 canvas 1.54']
+  typography transition ['r1 painter 1.28', 'r1 canvas 4.00', 'r4 painter 1.34', 'r4 canvas 76.93', 'r5 canvas 1.76', 'r6 painter 1.07'] | layer: ['r1 canvas 2.56', 'r4 canvas 5.88', 'r5 canvas 1.81']
+  layout rest ['r2 painter 2.51', 'r2 canvas 1.28', 'r4 painter 82.03', 'r4 canvas 2.16', 'r5 canvas 2.93', 'r6 canvas 1.07'] | layer: ['r2 painter 1.55', 'r2 canvas 1.06', 'r4 painter 8.57', 'r4 canvas 1.03', 'r5 canvas 1.06']
+  layout transition ['r1 painter 1.54', 'r1 canvas 1.68', 'r2 painter 1.14', 'r2 canvas 1.27', 'r4 painter 1.07', 'r4 canvas 77.65', 'r5 canvas 3.71'] | layer: ['r1 painter 1.18', 'r1 canvas 1.15', 'r2 canvas 1.20', 'r4 canvas 6.06', 'r5 canvas 1.40']

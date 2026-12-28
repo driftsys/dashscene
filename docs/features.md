@@ -717,12 +717,16 @@ Checked against `crates/dashpaint/src/lib.rs`, `crates/dashscene-skia/src/`,
       drawn both ways in the same player
       (`docs/design/android-toolchain.md`). Both held 60 frames per second on
       every scene. This renderer took 3.1 to 5.1 times the graphics processor
-      time on that date, where the requirement is no more than the same. Story
+      time on that date, where the requirement was no more than the same. Story
       #1504 then made it cheaper, and the readings were taken again on
-      2026-12-27: this renderer's graphics processor time is below the other's
-      on all three scenes, at rest and in a transition. Its processor time is
-      lower while something moves, and level with the other's when nothing
-      moves. That meets the requirement as the owner amended it on that date
+      2026-12-28, after the other side was corrected to stop drawing the empty
+      middle of a stroke and the clipped part of a gradient.
+      This renderer's graphics processor time is now below the other's on two
+      scenes, and above it by about 0.1 ms or less on `surfaces`. Its processor time is
+      lower while something moves, and about the same when nothing moves. The
+      requirement, as the owner amended it on that date, is met but for one
+      case: `surfaces` with nothing moving is slightly over in total, and the
+      owner accepts it as equal
       (`docs/decisions/the-unity-painter-is-measured-against-a-faithful-canvas.md`).
       A second processor requirement, on the main thread alone, could not be
       measured, and the owner withdrew it on 2026-12-24.

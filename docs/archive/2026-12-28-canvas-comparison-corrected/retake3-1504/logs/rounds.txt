@@ -1,0 +1,118 @@
+2026-12-28 07:22:20 cost u-rest-painter start: painter rest; hash ok; battery 21.4 C, thermal 0
+2026-12-28 07:25:02 cost u-rest-painter end: hash ok; battery 21.8 C, thermal 0; surfaces gpu 2.026 cpu 7.20 unread 0/1200 >17ms 0.32 %
+2026-12-28 07:25:02   u-rest-painter surfaces: composed 1504, missed 5, 60.00 composed frames per second
+2026-12-28 07:25:08 cost u-rest-canvas start: canvas rest; hash ok; battery 21.8 C, thermal 0
+2026-12-28 07:27:50 cost u-rest-canvas end: hash ok; battery 22.2 C, thermal 0; surfaces gpu 1.920 cpu 7.15 unread 0/1200 >17ms 0.42 %
+2026-12-28 07:27:50   u-rest-canvas surfaces: composed 1504, missed 5, 60.01 composed frames per second
+2026-12-28 07:27:56 cost u-rest-none start: none rest; hash ok; battery 22.3 C, thermal 0
+2026-12-28 07:30:38 cost u-rest-none end: hash ok; battery 22.5 C, thermal 0; surfaces gpu 0.692 cpu 6.33 unread 0/1200 >17ms 0.67 %
+2026-12-28 07:30:38   u-rest-none surfaces: composed 1501, missed 8, 59.87 composed frames per second
+2026-12-28 07:30:44 cost r1-rest-painter start: painter rest; hash ok; battery 22.5 C, thermal 0
+2026-12-28 07:33:27 cost r1-rest-painter end: hash ok; battery 22.8 C, thermal 0; surfaces gpu 2.030 cpu 7.28 unread 0/1200 >17ms 0.82 %
+2026-12-28 07:33:27   r1-rest-painter surfaces: composed 1496, missed 13, 59.67 composed frames per second
+2026-12-28 07:33:32 cost r1-rest-canvas start: canvas rest; hash ok; battery 22.8 C, thermal 0
+2026-12-28 07:36:15 cost r1-rest-canvas end: hash ok; battery 23.1 C, thermal 0; surfaces gpu 1.924 cpu 7.21 unread 0/1200 >17ms 0.82 %
+2026-12-28 07:36:15   r1-rest-canvas surfaces: composed 1488, missed 20, 59.40 composed frames per second
+2026-12-28 07:36:21 cost r1-rest-none start: none rest; hash ok; battery 23.1 C, thermal 0
+2026-12-28 07:39:03 cost r1-rest-none end: hash ok; battery 23.2 C, thermal 0; surfaces gpu 0.690 cpu 6.35 unread 0/1200 >17ms 0.67 %
+2026-12-28 07:39:03   r1-rest-none surfaces: composed 1497, missed 10, 59.77 composed frames per second
+2026-12-28 07:39:09 cost r2-rest-canvas start: canvas rest; hash ok; battery 23.2 C, thermal 0
+2026-12-28 07:41:51 cost r2-rest-canvas end: hash ok; battery 23.4 C, thermal 0; surfaces gpu 1.922 cpu 7.21 unread 0/1200 >17ms 0.32 %
+2026-12-28 07:41:51   r2-rest-canvas surfaces: composed 1492, missed 15, 59.57 composed frames per second
+2026-12-28 07:41:57 cost r2-rest-painter start: painter rest; hash ok; battery 23.5 C, thermal 0
+2026-12-28 07:44:39 cost r2-rest-painter end: hash ok; battery 23.6 C, thermal 0; surfaces gpu 2.030 cpu 7.33 unread 0/1200 >17ms 0.58 %
+2026-12-28 07:44:39   r2-rest-painter surfaces: composed 1492, missed 15, 59.57 composed frames per second
+2026-12-28 07:44:45 cost r2-rest-none start: none rest; hash ok; battery 23.6 C, thermal 0
+2026-12-28 07:47:27 cost r2-rest-none end: hash ok; battery 23.7 C, thermal 0; surfaces gpu 0.690 cpu 6.43 unread 0/1200 >17ms 0.23 %
+2026-12-28 07:47:27   r2-rest-none surfaces: composed 1506, missed 4, 60.01 composed frames per second
+2026-12-28 07:47:33 cost r3-rest-painter start: painter rest; hash ok; battery 23.7 C, thermal 0
+2026-12-28 07:50:15 cost r3-rest-painter end: hash ok; battery 23.9 C, thermal 0; surfaces gpu 2.022 cpu 7.38 unread 0/1200 >17ms 0.22 %
+2026-12-28 07:50:15   r3-rest-painter surfaces: composed 1504, missed 4, 60.02 composed frames per second
+2026-12-28 07:50:21 cost r3-rest-canvas start: canvas rest; hash ok; battery 23.9 C, thermal 0
+2026-12-28 07:53:03 cost r3-rest-canvas end: hash ok; battery 24.0 C, thermal 0; surfaces gpu 1.920 cpu 7.14 unread 0/1200 >17ms 1.18 %
+2026-12-28 07:53:03   r3-rest-canvas surfaces: composed 1488, missed 19, 59.38 composed frames per second
+2026-12-28 07:53:09 cost r3-rest-none start: none rest; hash ok; battery 24.0 C, thermal 0
+2026-12-28 07:55:52 cost r3-rest-none end: hash ok; battery 24.0 C, thermal 0; surfaces gpu 0.690 cpu 6.34 unread 258/1200 >17ms 1.18 %
+2026-12-28 07:55:52   r3-rest-none surfaces: composed 1489, missed 20, 59.41 composed frames per second
+2026-12-28 07:55:58 cost r4-rest-canvas start: canvas rest; hash ok; battery 24.0 C, thermal 0
+2026-12-28 07:58:40 cost r4-rest-canvas end: hash ok; battery 24.1 C, thermal 0; surfaces gpu 1.926 cpu 7.17 unread 0/1200 >17ms 0.93 %
+2026-12-28 07:58:40   r4-rest-canvas surfaces: composed 1471, missed 36, 58.73 composed frames per second
+2026-12-28 07:58:46 cost r4-rest-painter start: painter rest; hash ok; battery 24.1 C, thermal 0
+2026-12-28 08:01:29 cost r4-rest-painter end: hash ok; battery 24.3 C, thermal 0; surfaces gpu 2.032 cpu 7.17 unread 0/1200 >17ms 2.64 %
+2026-12-28 08:01:29   r4-rest-painter surfaces: composed 1467, missed 41, 58.52 composed frames per second
+2026-12-28 08:01:35 cost r4-rest-none start: none rest; hash ok; battery 24.3 C, thermal 0
+2026-12-28 08:04:18 cost r4-rest-none end: hash ok; battery 24.3 C, thermal 0; surfaces gpu 0.690 cpu 6.27 unread 244/1200 >17ms 1.30 %
+2026-12-28 08:04:18   r4-rest-none surfaces: composed 1478, missed 30, 59.01 composed frames per second
+2026-12-28 08:04:25 cost r5-rest-painter start: painter rest; hash ok; battery 24.3 C, thermal 0
+2026-12-28 08:07:08 cost r5-rest-painter end: hash ok; battery 24.4 C, thermal 0; surfaces gpu 2.032 cpu 7.20 unread 0/1200 >17ms 0.77 %
+2026-12-28 08:07:08   r5-rest-painter surfaces: composed 1480, missed 29, 59.02 composed frames per second
+2026-12-28 08:07:14 cost r5-rest-canvas start: canvas rest; hash ok; battery 24.4 C, thermal 0
+2026-12-28 08:09:57 cost r5-rest-canvas end: hash ok; battery 24.5 C, thermal 0; surfaces gpu 1.922 cpu 7.18 unread 0/1200 >17ms 0.82 %
+2026-12-28 08:09:57   r5-rest-canvas surfaces: composed 1476, missed 31, 58.92 composed frames per second
+2026-12-28 08:10:03 cost r5-rest-none start: none rest; hash ok; battery 24.5 C, thermal 0
+2026-12-28 08:12:49 cost r5-rest-none end: hash ok; battery 24.5 C, thermal 0; surfaces gpu 0.692 cpu 6.23 unread 0/1200 >17ms 0.98 %
+2026-12-28 08:12:49   r5-rest-none surfaces: composed 1496, missed 15, 59.63 composed frames per second
+2026-12-28 08:12:56 cost r6-rest-canvas start: canvas rest; hash ok; battery 24.5 C, thermal 0
+2026-12-28 08:15:42 cost r6-rest-canvas end: hash ok; battery 24.5 C, thermal 0; surfaces gpu 1.924 cpu 7.22 unread 0/1200 >17ms 0.87 %
+2026-12-28 08:15:42   r6-rest-canvas surfaces: composed 1485, missed 26, 59.15 composed frames per second
+2026-12-28 08:15:48 cost r6-rest-painter start: painter rest; hash ok; battery 24.5 C, thermal 0
+2026-12-28 08:18:33 cost r6-rest-painter end: hash ok; battery 24.6 C, thermal 0; surfaces gpu 2.032 cpu 7.27 unread 0/1200 >17ms 1.38 %
+2026-12-28 08:18:33   r6-rest-painter surfaces: composed 1471, missed 41, 58.58 composed frames per second
+2026-12-28 08:18:39 cost r6-rest-none start: none rest; hash ok; battery 24.6 C, thermal 0
+2026-12-28 08:21:23 cost r6-rest-none end: hash ok; battery 24.6 C, thermal 0; surfaces gpu 0.690 cpu 6.31 unread 0/1200 >17ms 1.70 %
+2026-12-28 08:21:23   r6-rest-none surfaces: composed 1472, missed 39, 58.63 composed frames per second
+2026-12-28 08:21:29 cost r7-rest-painter start: painter rest; hash ok; battery 24.6 C, thermal 0
+2026-12-28 08:24:13 cost r7-rest-painter end: hash ok; battery 24.7 C, thermal 0; surfaces gpu 2.030 cpu 7.23 unread 0/1200 >17ms 0.82 %
+2026-12-28 08:24:13   r7-rest-painter surfaces: composed 1494, missed 15, 59.59 composed frames per second
+2026-12-28 08:24:19 cost r7-rest-canvas start: canvas rest; hash ok; battery 24.7 C, thermal 0
+2026-12-28 08:27:02 cost r7-rest-canvas end: hash ok; battery 24.8 C, thermal 0; surfaces gpu 1.922 cpu 7.14 unread 0/1200 >17ms 0.80 %
+2026-12-28 08:27:02   r7-rest-canvas surfaces: composed 1488, missed 21, 59.33 composed frames per second
+2026-12-28 08:27:08 cost r7-rest-none start: none rest; hash ok; battery 24.8 C, thermal 0
+2026-12-28 08:29:51 cost r7-rest-none end: hash ok; battery 24.8 C, thermal 0; surfaces gpu 0.690 cpu 6.32 unread 263/1200 >17ms 1.11 %
+2026-12-28 08:29:51   r7-rest-none surfaces: composed 1495, missed 16, 59.62 composed frames per second
+2026-12-28 08:29:57 cost r8-rest-canvas start: canvas rest; hash ok; battery 24.8 C, thermal 0
+2026-12-28 08:32:40 cost r8-rest-canvas end: hash ok; battery 24.8 C, thermal 0; surfaces gpu 1.920 cpu 7.21 unread 0/1200 >17ms 1.00 %
+2026-12-28 08:32:41   r8-rest-canvas surfaces: composed 1492, missed 17, 59.54 composed frames per second
+2026-12-28 08:32:47 cost r8-rest-painter start: painter rest; hash ok; battery 24.8 C, thermal 0
+2026-12-28 08:35:31 cost r8-rest-painter end: hash ok; battery 24.9 C, thermal 0; surfaces gpu 2.024 cpu 7.36 unread 0/1200 >17ms 0.00 %
+2026-12-28 08:35:31   r8-rest-painter surfaces: composed 1509, missed 0, 60.18 composed frames per second
+2026-12-28 08:35:38 cost r8-rest-none start: none rest; hash ok; battery 24.9 C, thermal 0
+2026-12-28 08:38:20 cost r8-rest-none end: hash ok; battery 24.9 C, thermal 0; surfaces gpu 0.692 cpu 6.25 unread 0/1200 >17ms 0.99 %
+2026-12-28 08:38:20   r8-rest-none surfaces: composed 1489, missed 20, 59.43 composed frames per second
+2026-12-28 08:38:27 cost r9-rest-painter start: painter rest; hash ok; battery 24.9 C, thermal 0
+2026-12-28 08:41:09 cost r9-rest-painter end: hash ok; battery 24.9 C, thermal 0; surfaces gpu 2.034 cpu 7.25 unread 0/1200 >17ms 1.25 %
+2026-12-28 08:41:09   r9-rest-painter surfaces: composed 1467, missed 41, 58.53 composed frames per second
+2026-12-28 08:41:16 cost r9-rest-canvas start: canvas rest; hash ok; battery 24.9 C, thermal 0
+2026-12-28 08:44:00 cost r9-rest-canvas end: hash ok; battery 25.0 C, thermal 0; surfaces gpu 1.924 cpu 7.13 unread 0/1200 >17ms 1.06 %
+2026-12-28 08:44:00   r9-rest-canvas surfaces: composed 1480, missed 33, 59.05 composed frames per second
+2026-12-28 08:44:07 cost r9-rest-none start: none rest; hash ok; battery 25.0 C, thermal 0
+2026-12-28 08:46:51 cost r9-rest-none end: hash ok; battery 25.0 C, thermal 0; surfaces gpu 0.690 cpu 6.23 unread 239/1200 >17ms 1.68 %
+2026-12-28 08:46:51   r9-rest-none surfaces: composed 1476, missed 33, 58.87 composed frames per second
+2026-12-28 08:46:58 cost r10-rest-canvas start: canvas rest; hash ok; battery 25.0 C, thermal 0
+2026-12-28 08:49:41 cost r10-rest-canvas end: hash ok; battery 25.0 C, thermal 0; surfaces gpu 1.926 cpu 7.22 unread 0/1200 >17ms 0.76 %
+2026-12-28 08:49:41   r10-rest-canvas surfaces: composed 1492, missed 18, 59.54 composed frames per second
+2026-12-28 08:49:47 cost r10-rest-painter start: painter rest; hash ok; battery 25.0 C, thermal 0
+2026-12-28 08:52:31 cost r10-rest-painter end: hash ok; battery 25.1 C, thermal 0; surfaces gpu 2.026 cpu 7.31 unread 0/1200 >17ms 0.81 %
+2026-12-28 08:52:31   r10-rest-painter surfaces: composed 1489, missed 19, 59.43 composed frames per second
+2026-12-28 08:52:37 cost r10-rest-none start: none rest; hash ok; battery 25.1 C, thermal 0
+2026-12-28 08:55:20 cost r10-rest-none end: hash ok; battery 25.1 C, thermal 0; surfaces gpu 0.690 cpu 6.27 unread 257/1200 >17ms 1.10 %
+2026-12-28 08:55:20   r10-rest-none surfaces: composed 1493, missed 17, 59.53 composed frames per second
+2026-12-28 08:55:26 cost r11-rest-painter start: painter rest; hash ok; battery 25.1 C, thermal 0
+2026-12-28 08:58:09 cost r11-rest-painter end: hash ok; battery 25.1 C, thermal 0; surfaces gpu 2.034 cpu 7.26 unread 0/1200 >17ms 1.41 %
+2026-12-28 08:58:09   r11-rest-painter surfaces: composed 1477, missed 31, 58.96 composed frames per second
+2026-12-28 08:58:16 cost r11-rest-canvas start: canvas rest; hash ok; battery 25.1 C, thermal 0
+2026-12-28 09:00:59 cost r11-rest-canvas end: hash ok; battery 25.2 C, thermal 0; surfaces gpu 1.922 cpu 7.13 unread 0/1200 >17ms 0.99 %
+2026-12-28 09:00:59   r11-rest-canvas surfaces: composed 1484, missed 24, 59.23 composed frames per second
+2026-12-28 09:01:06 cost r11-rest-none start: none rest; hash ok; battery 25.2 C, thermal 0
+2026-12-28 09:03:49 cost r11-rest-none end: hash ok; battery 25.2 C, thermal 0; surfaces gpu 0.690 cpu 6.19 unread 208/1200 >17ms 1.25 %
+2026-12-28 09:03:49   r11-rest-none surfaces: composed 1475, missed 34, 58.81 composed frames per second
+2026-12-28 09:03:55 cost r12-rest-canvas start: canvas rest; hash ok; battery 25.2 C, thermal 0
+2026-12-28 09:06:38 cost r12-rest-canvas end: hash ok; battery 25.2 C, thermal 0; surfaces gpu 1.916 cpu 7.21 unread 0/1200 >17ms 0.32 %
+2026-12-28 09:06:38   r12-rest-canvas surfaces: composed 1495, missed 13, 59.65 composed frames per second
+2026-12-28 09:06:44 cost r12-rest-painter start: painter rest; hash ok; battery 25.2 C, thermal 0
+2026-12-28 09:09:27 cost r12-rest-painter end: hash ok; battery 25.3 C, thermal 0; surfaces gpu 2.030 cpu 7.27 unread 0/1200 >17ms 1.85 %
+2026-12-28 09:09:27   r12-rest-painter surfaces: composed 1460, missed 47, 58.31 composed frames per second
+2026-12-28 09:09:33 cost r12-rest-none start: none rest; hash ok; battery 25.3 C, thermal 0
+2026-12-28 09:12:17 cost r12-rest-none end: hash ok; battery 25.2 C, thermal 0; surfaces gpu 0.690 cpu 6.24 unread 232/1200 >17ms 1.50 %
+2026-12-28 09:12:17   r12-rest-none surfaces: composed 1478, missed 46, 58.38 composed frames per second
+ALL ROUNDS DONE

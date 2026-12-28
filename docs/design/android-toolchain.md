@@ -2118,7 +2118,9 @@ has no `DASHSCENE_RENDER_GATE`, and any other phone.
             off at every check. The archive is
             `docs/archive/2026-12-27-canvas-comparison-retake/`, and each path
             below is relative to it. `RESULTS.md` there reads the rows by the
-            rules D1 had before the owner's rulings of the same day.
+            rules D1 had before the owner's rulings of the same day. The Canvas
+            is the one before pull request #1521; the next section has the
+            corrected one.
 
 The verdicts, the draws, the shares above 17 ms and the rules are in
 [`../decisions/the-unity-painter-is-measured-against-a-faithful-canvas.md`](../decisions/the-unity-painter-is-measured-against-a-faithful-canvas.md),
@@ -2222,6 +2224,110 @@ whether it adds to them was not tested.
 Not verified: the clocks of the GPU and the CPU, why the missed frames grow, the
 share the windows of 10 s would have with a complete layer histogram, Vulkan
 validation, and any other phone.
+
+### The six rows against the corrected Canvas (2026-12-28)
+
+    status  taken 2026-12-28 in two sessions, on the same Pixel 5 (Android 14,
+            Adreno 620, Vulkan), from one APK built by
+            `just unity-demo-android 6000.3.23f1 build` at `cfff3303`, the
+            commit of pull request #1521, with no patch; sha256
+            `b1fe55456102dd09c425cf3ae2da5549bec9f3d8c2ae8391fea17f120346b522`,
+            its hash equal to the installed file before and after the launches.
+            Story #1504. 2340x1080, rotated display, thermal status 0 and Wi-Fi
+            off at every check. The archive is
+            `docs/archive/2026-12-28-canvas-comparison-corrected/`, and each
+            path below is relative to it.
+
+The rule, the verdicts and the owner's rulings are in
+[`../decisions/the-unity-painter-is-measured-against-a-faithful-canvas.md`](../decisions/the-unity-painter-is-measured-against-a-faithful-canvas.md),
+"Against the corrected Canvas (2026-12-28)"; this section holds the readings.
+`recompute.py` derives the times of the painter and the Canvas from the logs, as
+`recompute.txt`; the floor rows are in each session's tables.
+
+**Six rounds of the six rows** (`retake2-1504/`), timed from 00:17 to 02:19, by
+the procedure of the section above: five launches of 25 s per entry and two for
+the cadence in a round, even rounds in reverse order. The battery read 24.5 to
+25.8 C.
+
+**GPU time**, `gpuFrameTime` in milliseconds:
+
+| scene        | state      | renderer |    r1 |    r2 |    r3 |    r4 |    r5 |    r6 |  mean | spread |
+| ------------ | ---------- | -------- | ----: | ----: | ----: | ----: | ----: | ----: | ----: | -----: |
+| `surfaces`   | rest       | painter  | 2.024 | 2.038 | 2.034 | 2.110 | 2.030 | 2.034 | 2.045 |  0.086 |
+| `surfaces`   | rest       | Canvas   | 1.920 | 1.924 | 1.918 | 1.934 | 1.930 | 1.926 | 1.925 |  0.016 |
+| `surfaces`   | rest       | floor    | 0.696 | 0.698 | 0.698 | 0.698 | 0.690 | 0.680 | 0.693 |  0.018 |
+| `surfaces`   | transition | painter  | 1.984 | 1.984 | 1.988 | 1.992 | 1.984 | 1.978 | 1.985 |  0.014 |
+| `surfaces`   | transition | Canvas   | 1.910 | 1.904 | 1.898 | 2.048 | 1.902 | 1.894 | 1.926 |  0.154 |
+| `typography` | rest       | painter  | 1.490 | 1.506 | 1.500 | 1.572 | 1.494 | 1.502 | 1.511 |  0.082 |
+| `typography` | rest       | Canvas   | 1.558 | 1.562 | 1.566 | 1.564 | 1.556 | 1.566 | 1.562 |  0.010 |
+| `typography` | rest       | floor    | 0.700 | 0.694 | 0.696 | 0.696 | 0.690 | 0.686 | 0.694 |  0.014 |
+| `typography` | transition | painter  | 1.520 | 1.514 | 1.478 | 1.518 | 1.514 | 1.514 | 1.510 |  0.042 |
+| `typography` | transition | Canvas   | 1.610 | 1.604 | 1.602 | 1.634 | 1.604 | 1.604 | 1.610 |  0.032 |
+| `layout`     | rest       | painter  | 1.450 | 1.460 | 1.460 | 1.514 | 1.448 | 1.460 | 1.465 |  0.066 |
+| `layout`     | rest       | Canvas   | 2.116 | 2.110 | 2.118 | 2.122 | 2.122 | 2.120 | 2.118 |  0.012 |
+| `layout`     | rest       | floor    | 0.690 | 0.692 | 0.698 | 0.696 | 0.690 | 0.682 | 0.691 |  0.016 |
+| `layout`     | transition | painter  | 1.440 | 1.440 | 1.448 | 1.448 | 1.438 | 1.442 | 1.443 |  0.010 |
+| `layout`     | transition | Canvas   | 2.140 | 2.142 | 2.132 | 2.182 | 2.138 | 2.136 | 2.145 |  0.050 |
+
+**Process CPU per refresh period**, in milliseconds:
+
+| scene        | state      | renderer |    r1 |    r2 |    r3 |    r4 |    r5 |    r6 |  mean | spread |
+| ------------ | ---------- | -------- | ----: | ----: | ----: | ----: | ----: | ----: | ----: | -----: |
+| `surfaces`   | rest       | painter  | 7.378 | 7.308 | 7.338 | 7.374 | 7.448 | 7.317 | 7.361 |  0.140 |
+| `surfaces`   | rest       | Canvas   | 7.261 | 7.184 | 7.223 | 7.224 | 7.175 | 7.188 | 7.209 |  0.086 |
+| `surfaces`   | rest       | floor    | 6.290 | 6.339 | 6.207 | 6.220 | 6.332 | 6.430 | 6.303 |  0.223 |
+| `surfaces`   | transition | painter  | 7.898 | 7.963 | 7.953 | 7.950 | 7.975 | 8.039 | 7.963 |  0.141 |
+| `surfaces`   | transition | Canvas   | 8.492 | 8.519 | 8.562 | 8.602 | 8.508 | 8.448 | 8.522 |  0.153 |
+| `typography` | rest       | painter  | 7.030 | 6.841 | 7.006 | 7.336 | 7.023 | 6.955 | 7.031 |  0.495 |
+| `typography` | rest       | Canvas   | 7.044 | 6.955 | 7.049 | 6.963 | 6.954 | 6.923 | 6.981 |  0.126 |
+| `typography` | rest       | floor    | 6.224 | 6.231 | 6.150 | 6.087 | 6.228 | 6.275 | 6.199 |  0.188 |
+| `typography` | transition | painter  | 7.557 | 7.703 | 7.586 | 7.613 | 7.744 | 7.791 | 7.666 |  0.234 |
+| `typography` | transition | Canvas   | 7.964 | 8.031 | 8.054 | 8.183 | 8.040 | 7.978 | 8.042 |  0.219 |
+| `layout`     | rest       | painter  | 6.845 | 6.706 | 6.814 | 7.079 | 6.792 | 6.756 | 6.832 |  0.372 |
+| `layout`     | rest       | Canvas   | 6.904 | 6.814 | 6.893 | 6.855 | 6.833 | 6.777 | 6.846 |  0.127 |
+| `layout`     | rest       | floor    | 6.197 | 6.203 | 6.174 | 6.140 | 6.196 | 6.273 | 6.197 |  0.132 |
+| `layout`     | transition | painter  | 7.131 | 7.191 | 7.168 | 7.124 | 7.302 | 7.367 | 7.214 |  0.242 |
+| `layout`     | transition | Canvas   | 7.748 | 7.681 | 7.789 | 7.896 | 7.751 | 7.692 | 7.759 |  0.215 |
+
+- **Four launches ran while the compositor composed about half of the frames.**
+  Three are timed and were kept: `r4-rest-painter`, `r4-transition-canvas` and
+  the floor `r6-rest-none`, at 31 to 34 composed frames per second. The fourth,
+  the cadence launch `c6-transition-1`, was refused, because one of its dumps
+  had no record of the player's layer. The cause of this state is not known.
+- **Round 6 was interrupted** by that refusal. The phone had already been
+  restored, with the earlier APK installed and one sleep and wake; the measured
+  APK was installed again, its hash checked, and the round taken whole about a
+  minute and a half later.
+- **The painter's CPU mean is higher than on 2026-12-27 on every row**, by 0.074
+  to 0.192 ms, with the same painter code. The cause is not known.
+- **The shares above 17 ms and the cadence** of each round are in
+  `retake2-1504/tables.txt`.
+
+**Twelve rounds of `surfaces` at rest** (`retake3-1504/`), timed from 07:30 to
+09:12, with the same APK. A round is three launches: painter and Canvas, the
+first of the two alternating, then the floor. No cadence was taken. A launch
+composing fewer than 50 frames per second was to be refused; none did, at 58.3
+to 60.2 in the 36 launches. The battery read 22.5 to 25.3 C. Milliseconds:
+
+| round | GPU painter | GPU Canvas | CPU painter | CPU Canvas | total painter | total Canvas | total difference |
+| ----: | ----------: | ---------: | ----------: | ---------: | ------------: | -----------: | ---------------: |
+|     1 |       2.030 |      1.924 |       7.277 |      7.210 |         9.307 |        9.134 |           +0.173 |
+|     2 |       2.030 |      1.922 |       7.331 |      7.213 |         9.361 |        9.135 |           +0.226 |
+|     3 |       2.022 |      1.920 |       7.380 |      7.135 |         9.402 |        9.055 |           +0.347 |
+|     4 |       2.032 |      1.926 |       7.165 |      7.166 |         9.197 |        9.092 |           +0.105 |
+|     5 |       2.032 |      1.922 |       7.197 |      7.182 |         9.229 |        9.104 |           +0.125 |
+|     6 |       2.032 |      1.924 |       7.272 |      7.219 |         9.304 |        9.143 |           +0.161 |
+|     7 |       2.030 |      1.922 |       7.233 |      7.138 |         9.263 |        9.060 |           +0.202 |
+|     8 |       2.024 |      1.920 |       7.360 |      7.209 |         9.384 |        9.129 |           +0.255 |
+|     9 |       2.034 |      1.924 |       7.253 |      7.135 |         9.287 |        9.059 |           +0.228 |
+|    10 |       2.026 |      1.926 |       7.315 |      7.224 |         9.341 |        9.150 |           +0.191 |
+|    11 |       2.034 |      1.922 |       7.260 |      7.132 |         9.294 |        9.054 |           +0.240 |
+|    12 |       2.030 |      1.916 |       7.271 |      7.212 |         9.301 |        9.128 |           +0.173 |
+
+The floor, which draws nothing, reads 0.690 ms of GPU, 6.285 of CPU and 6.975 in
+total, as means of the twelve rounds.
+
+Not verified: the clocks of the GPU and the CPU, and any other phone.
 
 ### The thread-time line, and the URP floor (2026-09-05)
 
@@ -2474,7 +2580,8 @@ marker window by about three `adb shell` round trips: it opens before
 `keyevent 93` and the start marker, so its first frames still show the previous
 entry, and it closes at the `-dump` after the end marker. That difference is not
 measured. This is the instrument. The comparisons D1 asks for are in "The Unity
-painter beside a faithful Canvas" and "The six rows after step 2b" above.
+painter beside a faithful Canvas", "The six rows after step 2b" and "The six
+rows against the corrected Canvas" above.
 
 **The window covers the entry's dwell**, one compositor clear-and-dump per entry
 per sweep rather than one per sweep, and is longer than the dwell by the round

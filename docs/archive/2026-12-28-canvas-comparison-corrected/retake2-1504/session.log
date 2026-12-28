@@ -1,0 +1,228 @@
+2026-12-28 00:04:43 install unity-retake2-1504.apk: Success, installed hash b1fe55456102dd09c425cf3ae2da5549bec9f3d8c2ae8391fea17f120346b522; battery 23.3 C, thermal 0
+2026-12-28 00:04:50 shots shots-painter start: painter rest; hash ok; battery 23.3 C, thermal 0
+2026-12-28 00:05:02 shot shots-painter surfaces
+2026-12-28 00:05:08 shot shots-painter typography
+2026-12-28 00:05:13 shot shots-painter layout
+2026-12-28 00:05:13 shots shots-painter end: hash ok; battery 23.3 C, thermal 0
+2026-12-28 00:05:19 shots shots-canvas start: canvas rest; hash ok; battery 23.3 C, thermal 0
+2026-12-28 00:05:32 shot shots-canvas surfaces
+2026-12-28 00:05:38 shot shots-canvas typography
+2026-12-28 00:05:43 shot shots-canvas layout
+2026-12-28 00:05:43 shots shots-canvas end: hash ok; battery 23.3 C, thermal 0
+2026-12-28 00:06:29 cost u-rest-painter start: painter rest; hash ok; battery 23.4 C, thermal 0
+2026-12-28 00:09:14 cost u-rest-painter end: hash ok; battery 23.7 C, thermal 0; surfaces gpu 2.032 cpu 7.25 unread 0/1200 >17ms 0.31 %; typography gpu 1.500 cpu 6.97 unread 0/1200 >17ms 0.63 %; layout gpu 1.456 cpu 6.69 unread 278/1200 >17ms 0.42 %
+2026-12-28 00:09:20 cost u-rest-canvas start: canvas rest; hash ok; battery 23.7 C, thermal 0
+2026-12-28 00:12:02 cost u-rest-canvas end: hash ok; battery 24.1 C, thermal 0; surfaces gpu 1.930 cpu 7.16 unread 0/1200 >17ms 0.80 %; typography gpu 1.566 cpu 6.97 unread 266/1200 >17ms 1.10 %; layout gpu 2.122 cpu 6.79 unread 300/1200 >17ms 0.63 %
+2026-12-28 00:12:08 cost u-rest-none start: none rest; hash ok; battery 24.1 C, thermal 0
+2026-12-28 00:14:50 cost u-rest-none end: hash ok; battery 24.3 C, thermal 0; surfaces gpu 0.700 cpu 6.32 unread 0/1200 >17ms 0.15 %; typography gpu 0.700 cpu 6.27 unread 0/1200 >17ms 0.15 %; layout gpu 0.700 cpu 6.28 unread 0/1200 >17ms 0.15 %
+2026-12-28 00:14:56 cadence uc-rest start: painter rest; hash ok; battery 24.4 C, thermal 0
+2026-12-28 00:15:25   uc-rest surfaces painter: fps 62.4 dropped 0, >17 ms 1 of 471 (0.21 %, display 0.17 %), missed 2, frameReady 16.675 ms over 127 rows
+2026-12-28 00:15:41   uc-rest surfaces canvas: fps 61.8 dropped 0, >17 ms 4 of 367 (1.09 %, display 9.87 %), missed 54, frameReady 20.941 ms over 127 rows
+2026-12-28 00:15:57   uc-rest surfaces none: fps 62.5 dropped 0, >17 ms 0 of 538 (0.00 %, display 0.00 %), missed 1, frameReady 16.671 ms over 127 rows
+2026-12-28 00:16:17   uc-rest typography painter: fps 62.5 dropped 0, >17 ms 0 of 601 (0.00 %, display 0.00 %), missed 1, frameReady 16.801 ms over 126 rows
+2026-12-28 00:16:33   uc-rest typography canvas: fps 62.4 dropped 0, >17 ms 1 of 566 (0.18 %, display 0.17 %), missed 1, frameReady 16.937 ms over 127 rows
+2026-12-28 00:16:49   uc-rest typography none: fps 62.5 dropped 0, >17 ms 0 of 601 (0.00 %, display 0.00 %), missed 0, frameReady 16.673 ms over 127 rows
+2026-12-28 00:17:10   uc-rest layout painter: fps 62.5 dropped 0, >17 ms 0 of 536 (0.00 %, display 0.00 %), missed 1, frameReady 16.669 ms over 127 rows
+2026-12-28 00:17:26   uc-rest layout canvas: fps 62.4 dropped 0, >17 ms 1 of 573 (0.17 %, display 0.17 %), missed 1, frameReady 16.935 ms over 126 rows
+2026-12-28 00:17:42   uc-rest layout none: fps 62.5 dropped 0, >17 ms 0 of 536 (0.00 %, display 0.00 %), missed 1, frameReady 16.800 ms over 127 rows
+2026-12-28 00:17:47 cadence uc-rest end: hash ok; battery 24.5 C, thermal 0
+2026-12-28 00:17:53 cost r1-rest-painter start: painter rest; hash ok; battery 24.5 C, thermal 0
+2026-12-28 00:20:35 cost r1-rest-painter end: hash ok; battery 24.8 C, thermal 0; surfaces gpu 2.024 cpu 7.38 unread 0/1200 >17ms 0.51 %; typography gpu 1.490 cpu 7.03 unread 0/1200 >17ms 0.14 %; layout gpu 1.450 cpu 6.85 unread 259/1200 >17ms 0.15 %
+2026-12-28 00:20:41 cost r1-rest-canvas start: canvas rest; hash ok; battery 24.8 C, thermal 0
+2026-12-28 00:23:24 cost r1-rest-canvas end: hash ok; battery 25.0 C, thermal 0; surfaces gpu 1.920 cpu 7.26 unread 0/1200 >17ms 0.15 %; typography gpu 1.558 cpu 7.04 unread 270/1200 >17ms 0.22 %; layout gpu 2.116 cpu 6.90 unread 256/1200 >17ms 0.33 %
+2026-12-28 00:23:30 cost r1-rest-none start: none rest; hash ok; battery 25.0 C, thermal 0
+2026-12-28 00:26:12 cost r1-rest-none end: hash ok; battery 25.1 C, thermal 0; surfaces gpu 0.696 cpu 6.29 unread 264/1200 >17ms 0.32 %; typography gpu 0.700 cpu 6.22 unread 242/1200 >17ms 0.22 %; layout gpu 0.690 cpu 6.20 unread 269/1200 >17ms 0.54 %
+2026-12-28 00:26:18 cost r1-transition-painter start: painter transition; hash ok; battery 25.1 C, thermal 0
+2026-12-28 00:29:01 cost r1-transition-painter end: hash ok; battery 25.2 C, thermal 0; surfaces gpu 1.984 cpu 7.90 unread 0/1200 >17ms 0.57 %; typography gpu 1.520 cpu 7.56 unread 251/1200 >17ms 0.92 %; layout gpu 1.440 cpu 7.13 unread 255/1200 >17ms 1.18 %
+2026-12-28 00:29:07 cost r1-transition-canvas start: canvas transition; hash ok; battery 25.2 C, thermal 0
+2026-12-28 00:31:49 cost r1-transition-canvas end: hash ok; battery 25.3 C, thermal 0; surfaces gpu 1.910 cpu 8.49 unread 0/1200 >17ms 1.41 %; typography gpu 1.610 cpu 7.96 unread 240/1200 >17ms 2.56 %; layout gpu 2.140 cpu 7.75 unread 265/1200 >17ms 1.15 %
+2026-12-28 00:31:55 cadence c1-rest start: painter rest; hash ok; battery 25.3 C, thermal 0
+2026-12-28 00:32:18   c1-rest surfaces painter: fps 62.2 dropped 0, >17 ms 2 of 470 (0.43 %, display 0.50 %), missed 2, frameReady 16.673 ms over 127 rows
+2026-12-28 00:32:34   c1-rest surfaces canvas: fps 62.5 dropped 0, >17 ms 0 of 601 (0.00 %, display 0.00 %), missed 0, frameReady 16.806 ms over 127 rows
+2026-12-28 00:32:49   c1-rest surfaces none: fps 62.5 dropped 0, >17 ms 0 of 601 (0.00 %, display 0.00 %), missed 0, frameReady 16.673 ms over 127 rows
+2026-12-28 00:33:10   c1-rest typography painter: fps 62.4 dropped 0, >17 ms 1 of 535 (0.19 %, display 0.17 %), missed 2, frameReady 16.937 ms over 127 rows
+2026-12-28 00:33:26   c1-rest typography canvas: fps 62.2 dropped 0, >17 ms 2 of 404 (0.50 %, display 1.86 %), missed 12, frameReady 17.058 ms over 127 rows
+2026-12-28 00:33:42   c1-rest typography none: fps 62.5 dropped 0, >17 ms 0 of 601 (0.00 %, display 0.00 %), missed 0, frameReady 16.805 ms over 127 rows
+2026-12-28 00:34:03   c1-rest layout painter: fps 62.4 dropped 0, >17 ms 1 of 470 (0.21 %, display 0.17 %), missed 2, frameReady 16.808 ms over 127 rows
+2026-12-28 00:34:19   c1-rest layout canvas: fps 62.4 dropped 0, >17 ms 1 of 536 (0.19 %, display 0.33 %), missed 2, frameReady 16.804 ms over 127 rows
+2026-12-28 00:34:35   c1-rest layout none: fps 62.5 dropped 0, >17 ms 0 of 601 (0.00 %, display 0.00 %), missed 0, frameReady 16.670 ms over 127 rows
+2026-12-28 00:34:40 cadence c1-rest end: hash ok; battery 25.4 C, thermal 0
+2026-12-28 00:34:46 cadence c1-transition start: painter transition; hash ok; battery 25.4 C, thermal 0
+2026-12-28 00:35:09   c1-transition surfaces painter: fps 62.4 dropped 0, >17 ms 1 of 470 (0.21 %, display 0.17 %), missed 3, frameReady 16.803 ms over 127 rows
+2026-12-28 00:35:24   c1-transition surfaces canvas: fps 62.5 dropped 0, >17 ms 0 of 600 (0.00 %, display 0.00 %), missed 0, frameReady 16.936 ms over 127 rows
+2026-12-28 00:35:40   c1-transition surfaces none: fps 62.5 dropped 0, >17 ms 0 of 537 (0.00 %, display 0.00 %), missed 1, frameReady 16.678 ms over 127 rows
+2026-12-28 00:36:01   c1-transition typography painter: fps 62.2 dropped 0, >17 ms 2 of 469 (0.43 %, display 0.33 %), missed 2, frameReady 16.674 ms over 127 rows
+2026-12-28 00:36:17   c1-transition typography canvas: fps 62.5 dropped 0, >17 ms 0 of 601 (0.00 %, display 0.00 %), missed 0, frameReady 16.673 ms over 126 rows
+2026-12-28 00:36:33   c1-transition typography none: fps 62.5 dropped 0, >17 ms 0 of 601 (0.00 %, display 0.00 %), missed 0, frameReady 16.674 ms over 127 rows
+2026-12-28 00:36:54   c1-transition layout painter: fps 62.5 dropped 0, >17 ms 0 of 471 (0.00 %, display 0.17 %), missed 2, frameReady 16.809 ms over 127 rows
+2026-12-28 00:37:09   c1-transition layout canvas: fps 62.4 dropped 0, >17 ms 1 of 469 (0.21 %, display 0.33 %), missed 3, frameReady 16.804 ms over 127 rows
+2026-12-28 00:37:25   c1-transition layout none: fps 62.5 dropped 0, >17 ms 0 of 601 (0.00 %, display 0.00 %), missed 0, frameReady 16.799 ms over 127 rows
+2026-12-28 00:37:31 cadence c1-transition end: hash ok; battery 25.5 C, thermal 0
+2026-12-28 00:37:38 cadence c2-transition start: canvas transition; hash ok; battery 25.5 C, thermal 0
+2026-12-28 00:38:02   c2-transition surfaces canvas: fps 61.7 dropped 0, >17 ms 5 of 338 (1.48 %, display 3.96 %), missed 22, frameReady 17.823 ms over 127 rows
+2026-12-28 00:38:18   c2-transition surfaces none: fps 62.2 dropped 0, >17 ms 2 of 504 (0.40 %, display 0.84 %), missed 6, frameReady 17.212 ms over 126 rows
+2026-12-28 00:38:34   c2-transition surfaces painter: fps 62.0 dropped 0, >17 ms 3 of 431 (0.70 %, display 0.50 %), missed 3, frameReady 16.939 ms over 127 rows
+2026-12-28 00:38:55   c2-transition typography canvas: fps 62.2 dropped 0, >17 ms 2 of 469 (0.43 %, display 0.67 %), missed 4, frameReady 17.202 ms over 127 rows
+2026-12-28 00:39:11   c2-transition typography none: fps 62.5 dropped 0, >17 ms 0 of 601 (0.00 %, display 0.00 %), missed 1, frameReady 16.671 ms over 126 rows
+2026-12-28 00:39:26   c2-transition typography painter: fps 62.4 dropped 0, >17 ms 1 of 535 (0.19 %, display 0.17 %), missed 1, frameReady 16.803 ms over 127 rows
+2026-12-28 00:39:47   c2-transition layout canvas: fps 62.2 dropped 0, >17 ms 2 of 405 (0.49 %, display 2.03 %), missed 11, frameReady 16.931 ms over 127 rows
+2026-12-28 00:40:03   c2-transition layout none: fps 61.7 dropped 0, >17 ms 3 of 261 (1.15 %, display 4.51 %), missed 27, frameReady 16.796 ms over 127 rows
+2026-12-28 00:40:19   c2-transition layout painter: fps 62.2 dropped 0, >17 ms 2 of 520 (0.38 %, display 0.33 %), missed 2, frameReady 16.944 ms over 127 rows
+2026-12-28 00:40:24 cadence c2-transition end: hash ok; battery 25.6 C, thermal 0
+2026-12-28 00:40:30 cadence c2-rest start: canvas rest; hash ok; battery 25.6 C, thermal 0
+2026-12-28 00:40:53   c2-rest surfaces canvas: fps 62.5 dropped 0, >17 ms 0 of 601 (0.00 %, display 0.00 %), missed 0, frameReady 16.808 ms over 127 rows
+2026-12-28 00:41:09   c2-rest surfaces none: fps 62.5 dropped 0, >17 ms 0 of 599 (0.00 %, display 0.00 %), missed 1, frameReady 16.806 ms over 127 rows
+2026-12-28 00:41:25   c2-rest surfaces painter: fps 62.4 dropped 0, >17 ms 1 of 535 (0.19 %, display 0.17 %), missed 2, frameReady 16.907 ms over 127 rows
+2026-12-28 00:41:46   c2-rest typography canvas: fps 62.5 dropped 0, >17 ms 0 of 601 (0.00 %, display 0.00 %), missed 0, frameReady 16.674 ms over 127 rows
+2026-12-28 00:42:01   c2-rest typography none: fps 62.4 dropped 0, >17 ms 1 of 534 (0.19 %, display 0.17 %), missed 2, frameReady 16.802 ms over 127 rows
+2026-12-28 00:42:17   c2-rest typography painter: fps 62.4 dropped 0, >17 ms 1 of 534 (0.19 %, display 1.18 %), missed 8, frameReady 16.802 ms over 127 rows
+2026-12-28 00:42:38   c2-rest layout canvas: fps 62.5 dropped 0, >17 ms 0 of 601 (0.00 %, display 0.00 %), missed 1, frameReady 16.803 ms over 127 rows
+2026-12-28 00:42:54   c2-rest layout none: fps 62.4 dropped 0, >17 ms 1 of 536 (0.19 %, display 0.17 %), missed 1, frameReady 16.653 ms over 127 rows
+2026-12-28 00:43:10   c2-rest layout painter: fps 62.4 dropped 0, >17 ms 1 of 535 (0.19 %, display 0.17 %), missed 1, frameReady 17.074 ms over 127 rows
+2026-12-28 00:43:15 cadence c2-rest end: hash ok; battery 25.6 C, thermal 0
+2026-12-28 00:43:21 cost r2-transition-canvas start: canvas transition; hash ok; battery 25.6 C, thermal 0
+2026-12-28 00:46:04 cost r2-transition-canvas end: hash ok; battery 25.7 C, thermal 0; surfaces gpu 1.904 cpu 8.52 unread 0/1200 >17ms 0.78 %; typography gpu 1.604 cpu 8.03 unread 264/1200 >17ms 0.38 %; layout gpu 2.142 cpu 7.68 unread 257/1200 >17ms 1.20 %
+2026-12-28 00:46:11 cost r2-transition-painter start: painter transition; hash ok; battery 25.7 C, thermal 0
+2026-12-28 00:48:53 cost r2-transition-painter end: hash ok; battery 25.7 C, thermal 0; surfaces gpu 1.984 cpu 7.96 unread 0/1200 >17ms 0.67 %; typography gpu 1.514 cpu 7.70 unread 273/1200 >17ms 0.51 %; layout gpu 1.440 cpu 7.19 unread 276/1200 >17ms 0.77 %
+2026-12-28 00:48:59 cost r2-rest-none start: none rest; hash ok; battery 25.7 C, thermal 0
+2026-12-28 00:51:42 cost r2-rest-none end: hash ok; battery 25.7 C, thermal 0; surfaces gpu 0.698 cpu 6.34 unread 250/1200 >17ms 0.87 %; typography gpu 0.694 cpu 6.23 unread 258/1200 >17ms 0.54 %; layout gpu 0.692 cpu 6.20 unread 282/1200 >17ms 0.69 %
+2026-12-28 00:51:48 cost r2-rest-canvas start: canvas rest; hash ok; battery 25.7 C, thermal 0
+2026-12-28 00:54:30 cost r2-rest-canvas end: hash ok; battery 25.7 C, thermal 0; surfaces gpu 1.924 cpu 7.18 unread 0/1200 >17ms 1.68 %; typography gpu 1.562 cpu 6.96 unread 245/1200 >17ms 1.18 %; layout gpu 2.110 cpu 6.81 unread 0/1200 >17ms 1.06 %
+2026-12-28 00:54:36 cost r2-rest-painter start: painter rest; hash ok; battery 25.7 C, thermal 0
+2026-12-28 00:57:18 cost r2-rest-painter end: hash ok; battery 25.7 C, thermal 0; surfaces gpu 2.038 cpu 7.31 unread 0/1200 >17ms 1.99 %; typography gpu 1.506 cpu 6.84 unread 0/1200 >17ms 1.67 %; layout gpu 1.460 cpu 6.71 unread 229/1200 >17ms 1.55 %
+2026-12-28 00:57:27 cost r3-rest-painter start: painter rest; hash ok; battery 25.7 C, thermal 0
+2026-12-28 01:00:09 cost r3-rest-painter end: hash ok; battery 25.8 C, thermal 0; surfaces gpu 2.034 cpu 7.34 unread 0/1200 >17ms 0.77 %; typography gpu 1.500 cpu 7.01 unread 0/1200 >17ms 0.60 %; layout gpu 1.460 cpu 6.81 unread 285/1200 >17ms 0.32 %
+2026-12-28 01:00:15 cost r3-rest-canvas start: canvas rest; hash ok; battery 25.8 C, thermal 0
+2026-12-28 01:02:57 cost r3-rest-canvas end: hash ok; battery 25.8 C, thermal 0; surfaces gpu 1.918 cpu 7.22 unread 0/1200 >17ms 0.23 %; typography gpu 1.566 cpu 7.05 unread 272/1200 >17ms 0.14 %; layout gpu 2.118 cpu 6.89 unread 286/1200 >17ms 0.32 %
+2026-12-28 01:03:04 cost r3-rest-none start: none rest; hash ok; battery 25.8 C, thermal 0
+2026-12-28 01:05:46 cost r3-rest-none end: hash ok; battery 25.7 C, thermal 0; surfaces gpu 0.698 cpu 6.21 unread 261/1200 >17ms 0.98 %; typography gpu 0.696 cpu 6.15 unread 258/1200 >17ms 0.89 %; layout gpu 0.698 cpu 6.17 unread 257/1200 >17ms 0.88 %
+2026-12-28 01:05:52 cost r3-transition-painter start: painter transition; hash ok; battery 25.7 C, thermal 0
+2026-12-28 01:08:35 cost r3-transition-painter end: hash ok; battery 25.7 C, thermal 0; surfaces gpu 1.988 cpu 7.95 unread 0/1200 >17ms 0.67 %; typography gpu 1.478 cpu 7.59 unread 0/1200 >17ms 0.57 %; layout gpu 1.448 cpu 7.17 unread 281/1200 >17ms 0.80 %
+2026-12-28 01:08:41 cost r3-transition-canvas start: canvas transition; hash ok; battery 25.7 C, thermal 0
+2026-12-28 01:11:24 cost r3-transition-canvas end: hash ok; battery 25.8 C, thermal 0; surfaces gpu 1.898 cpu 8.56 unread 0/1200 >17ms 0.07 %; typography gpu 1.602 cpu 8.05 unread 237/1200 >17ms 0.14 %; layout gpu 2.132 cpu 7.79 unread 268/1200 >17ms 0.14 %
+2026-12-28 01:11:30 cadence c3-rest start: painter rest; hash ok; battery 25.8 C, thermal 0
+2026-12-28 01:11:52   c3-rest surfaces painter: fps 62.4 dropped 0, >17 ms 2 of 543 (0.37 %, display 0.50 %), missed 2, frameReady 17.112 ms over 127 rows
+2026-12-28 01:12:08   c3-rest surfaces canvas: fps 62.4 dropped 0, >17 ms 1 of 536 (0.19 %, display 0.67 %), missed 4, frameReady 16.677 ms over 127 rows
+2026-12-28 01:12:24   c3-rest surfaces none: fps 62.2 dropped 0, >17 ms 2 of 511 (0.39 %, display 0.33 %), missed 2, frameReady 16.938 ms over 127 rows
+2026-12-28 01:12:45   c3-rest typography painter: fps 62.4 dropped 0, >17 ms 1 of 542 (0.18 %, display 0.17 %), missed 2, frameReady 16.928 ms over 127 rows
+2026-12-28 01:13:01   c3-rest typography canvas: fps 62.0 dropped 0, >17 ms 3 of 402 (0.75 %, display 0.50 %), missed 3, frameReady 16.935 ms over 127 rows
+2026-12-28 01:13:16   c3-rest typography none: fps 62.4 dropped 0, >17 ms 1 of 471 (0.21 %, display 0.17 %), missed 1, frameReady 16.803 ms over 127 rows
+2026-12-28 01:13:37   c3-rest layout painter: fps 62.2 dropped 0, >17 ms 2 of 405 (0.49 %, display 0.67 %), missed 5, frameReady 16.805 ms over 127 rows
+2026-12-28 01:13:53   c3-rest layout canvas: fps 62.2 dropped 0, >17 ms 2 of 505 (0.40 %, display 0.84 %), missed 5, frameReady 17.074 ms over 127 rows
+2026-12-28 01:14:09   c3-rest layout none: fps 62.4 dropped 0, >17 ms 1 of 470 (0.21 %, display 0.33 %), missed 3, frameReady 16.804 ms over 127 rows
+2026-12-28 01:14:14 cadence c3-rest end: hash ok; battery 25.8 C, thermal 0
+2026-12-28 01:14:20 cadence c3-transition start: painter transition; hash ok; battery 25.8 C, thermal 0
+2026-12-28 01:14:43   c3-transition surfaces painter: fps 62.5 dropped 0, >17 ms 0 of 601 (0.00 %, display 0.00 %), missed 0, frameReady 16.802 ms over 127 rows
+2026-12-28 01:14:59   c3-transition surfaces canvas: fps 62.5 dropped 0, >17 ms 0 of 601 (0.00 %, display 0.00 %), missed 0, frameReady 16.973 ms over 127 rows
+2026-12-28 01:15:15   c3-transition surfaces none: fps 62.4 dropped 0, >17 ms 1 of 471 (0.21 %, display 0.33 %), missed 3, frameReady 17.071 ms over 127 rows
+2026-12-28 01:15:36   c3-transition typography painter: fps 62.4 dropped 0, >17 ms 1 of 537 (0.19 %, display 0.17 %), missed 1, frameReady 16.803 ms over 127 rows
+2026-12-28 01:15:53   c3-transition typography canvas: fps 62.5 dropped 0, >17 ms 0 of 602 (0.00 %, display 0.00 %), missed 0, frameReady 16.673 ms over 127 rows
+2026-12-28 01:16:08   c3-transition typography none: fps 62.5 dropped 0, >17 ms 0 of 602 (0.00 %, display 0.00 %), missed 0, frameReady 16.671 ms over 126 rows
+2026-12-28 01:16:30   c3-transition layout painter: fps 62.5 dropped 0, >17 ms 0 of 536 (0.00 %, display 0.00 %), missed 1, frameReady 16.934 ms over 127 rows
+2026-12-28 01:16:46   c3-transition layout canvas: fps 62.5 dropped 0, >17 ms 0 of 602 (0.00 %, display 0.00 %), missed 0, frameReady 16.975 ms over 127 rows
+2026-12-28 01:17:02   c3-transition layout none: fps 62.5 dropped 0, >17 ms 0 of 538 (0.00 %, display 0.00 %), missed 0, frameReady 16.668 ms over 127 rows
+2026-12-28 01:17:07 cadence c3-transition end: hash ok; battery 25.8 C, thermal 0
+2026-12-28 01:17:23 cadence c4-transition start: canvas transition; hash ok; battery 25.8 C, thermal 0
+2026-12-28 01:17:46   c4-transition surfaces canvas: fps 62.2 dropped 0, >17 ms 3 of 498 (0.60 %, display 0.50 %), missed 2, frameReady 16.805 ms over 127 rows
+2026-12-28 01:18:02   c4-transition surfaces none: fps 62.4 dropped 0, >17 ms 1 of 471 (0.21 %, display 0.33 %), missed 2, frameReady 16.933 ms over 127 rows
+2026-12-28 01:18:18   c4-transition surfaces painter: fps 62.0 dropped 0, >17 ms 3 of 393 (0.76 %, display 1.01 %), missed 6, frameReady 17.064 ms over 127 rows
+2026-12-28 01:18:38   c4-transition typography canvas: fps 62.2 dropped 0, >17 ms 3 of 470 (0.64 %, display 0.84 %), missed 4, frameReady 17.329 ms over 127 rows
+2026-12-28 01:18:54   c4-transition typography none: fps 62.1 dropped 0, >17 ms 2 of 373 (0.54 %, display 0.67 %), missed 5, frameReady 16.800 ms over 127 rows
+2026-12-28 01:19:10   c4-transition typography painter: fps 62.5 dropped 0, >17 ms 0 of 601 (0.00 %, display 0.00 %), missed 0, frameReady 16.669 ms over 127 rows
+2026-12-28 01:19:31   c4-transition layout canvas: fps 62.2 dropped 0, >17 ms 3 of 405 (0.74 %, display 1.17 %), missed 7, frameReady 16.930 ms over 127 rows
+2026-12-28 01:19:47   c4-transition layout none: fps 62.5 dropped 0, >17 ms 0 of 601 (0.00 %, display 0.00 %), missed 0, frameReady 16.672 ms over 127 rows
+2026-12-28 01:20:03   c4-transition layout painter: fps 62.4 dropped 0, >17 ms 1 of 535 (0.19 %, display 0.17 %), missed 1, frameReady 16.673 ms over 127 rows
+2026-12-28 01:20:08 cadence c4-transition end: hash ok; battery 25.8 C, thermal 0
+2026-12-28 01:20:14 cadence c4-rest start: canvas rest; hash ok; battery 25.8 C, thermal 0
+2026-12-28 01:20:37   c4-rest surfaces canvas: fps 62.2 dropped 0, >17 ms 2 of 469 (0.43 %, display 0.50 %), missed 3, frameReady 16.811 ms over 127 rows
+2026-12-28 01:20:53   c4-rest surfaces none: fps 62.4 dropped 0, >17 ms 1 of 536 (0.19 %, display 0.33 %), missed 2, frameReady 16.650 ms over 127 rows
+2026-12-28 01:21:09   c4-rest surfaces painter: fps 62.5 dropped 0, >17 ms 0 of 600 (0.00 %, display 0.00 %), missed 0, frameReady 16.801 ms over 127 rows
+2026-12-28 01:21:30   c4-rest typography canvas: fps 62.4 dropped 0, >17 ms 1 of 536 (0.19 %, display 0.17 %), missed 1, frameReady 16.670 ms over 127 rows
+2026-12-28 01:21:45   c4-rest typography none: fps 62.5 dropped 0, >17 ms 0 of 535 (0.00 %, display 0.00 %), missed 1, frameReady 16.797 ms over 127 rows
+2026-12-28 01:22:01   c4-rest typography painter: fps 62.4 dropped 0, >17 ms 1 of 535 (0.19 %, display 0.33 %), missed 2, frameReady 16.800 ms over 127 rows
+2026-12-28 01:22:22   c4-rest layout canvas: fps 61.0 dropped 0, >17 ms 5 of 209 (2.39 %, display 2.39 %), missed 15, frameReady 16.934 ms over 127 rows
+2026-12-28 01:22:38   c4-rest layout none: fps 62.4 dropped 0, >17 ms 2 of 501 (0.40 %, display 0.67 %), missed 4, frameReady 17.337 ms over 127 rows
+2026-12-28 01:22:54   c4-rest layout painter: fps 62.5 dropped 0, >17 ms 0 of 536 (0.00 %, display 0.00 %), missed 1, frameReady 16.670 ms over 127 rows
+2026-12-28 01:22:59 cadence c4-rest end: hash ok; battery 25.8 C, thermal 0
+2026-12-28 01:23:06 cost r4-transition-canvas start: canvas transition; hash ok; battery 25.8 C, thermal 0
+2026-12-28 01:25:48 cost r4-transition-canvas end: hash ok; battery 25.8 C, thermal 0; surfaces gpu 2.048 cpu 8.60 unread 0/1200 >17ms 20.00 %; typography gpu 1.634 cpu 8.18 unread 195/1200 >17ms 5.88 %; layout gpu 2.182 cpu 7.90 unread 213/1200 >17ms 6.06 %
+2026-12-28 01:25:54 cost r4-transition-painter start: painter transition; hash ok; battery 25.8 C, thermal 0
+2026-12-28 01:28:37 cost r4-transition-painter end: hash ok; battery 25.8 C, thermal 0; surfaces gpu 1.992 cpu 7.95 unread 0/1200 >17ms 1.84 %; typography gpu 1.518 cpu 7.61 unread 245/1200 >17ms 0.82 %; layout gpu 1.448 cpu 7.12 unread 243/1200 >17ms 0.80 %
+2026-12-28 01:28:43 cost r4-rest-none start: none rest; hash ok; battery 25.8 C, thermal 0
+2026-12-28 01:31:26 cost r4-rest-none end: hash ok; battery 25.7 C, thermal 0; surfaces gpu 0.698 cpu 6.22 unread 248/1200 >17ms 1.69 %; typography gpu 0.696 cpu 6.09 unread 223/1200 >17ms 1.14 %; layout gpu 0.696 cpu 6.14 unread 228/1200 >17ms 1.70 %
+2026-12-28 01:31:32 cost r4-rest-canvas start: canvas rest; hash ok; battery 25.7 C, thermal 0
+2026-12-28 01:34:15 cost r4-rest-canvas end: hash ok; battery 25.7 C, thermal 0; surfaces gpu 1.934 cpu 7.22 unread 0/1200 >17ms 1.53 %; typography gpu 1.564 cpu 6.96 unread 276/1200 >17ms 1.54 %; layout gpu 2.122 cpu 6.85 unread 245/1200 >17ms 1.03 %
+2026-12-28 01:34:21 cost r4-rest-painter start: painter rest; hash ok; battery 25.7 C, thermal 0
+2026-12-28 01:37:03 cost r4-rest-painter end: hash ok; battery 25.7 C, thermal 0; surfaces gpu 2.110 cpu 7.37 unread 0/1200 >17ms 16.67 %; typography gpu 1.572 cpu 7.34 unread 158/1200 >17ms 7.69 %; layout gpu 1.514 cpu 7.08 unread 143/1200 >17ms 8.57 %
+2026-12-28 01:37:15 cost r5-rest-painter start: painter rest; hash ok; battery 25.7 C, thermal 0
+2026-12-28 01:39:58 cost r5-rest-painter end: hash ok; battery 25.7 C, thermal 0; surfaces gpu 2.030 cpu 7.45 unread 0/1200 >17ms 0.23 %; typography gpu 1.494 cpu 7.02 unread 0/1200 >17ms 0.63 %; layout gpu 1.448 cpu 6.79 unread 269/1200 >17ms 0.65 %
+2026-12-28 01:40:04 cost r5-rest-canvas start: canvas rest; hash ok; battery 25.7 C, thermal 0
+2026-12-28 01:42:46 cost r5-rest-canvas end: hash ok; battery 25.7 C, thermal 0; surfaces gpu 1.930 cpu 7.17 unread 0/1200 >17ms 4.02 %; typography gpu 1.556 cpu 6.95 unread 267/1200 >17ms 0.40 %; layout gpu 2.122 cpu 6.83 unread 260/1200 >17ms 1.06 %
+2026-12-28 01:42:52 cost r5-rest-none start: none rest; hash ok; battery 25.7 C, thermal 0
+2026-12-28 01:45:36 cost r5-rest-none end: hash ok; battery 25.6 C, thermal 0; surfaces gpu 0.690 cpu 6.33 unread 261/1200 >17ms 0.40 %; typography gpu 0.690 cpu 6.23 unread 266/1200 >17ms 0.53 %; layout gpu 0.690 cpu 6.20 unread 274/1200 >17ms 0.57 %
+2026-12-28 01:45:42 cost r5-transition-painter start: painter transition; hash ok; battery 25.6 C, thermal 0
+2026-12-28 01:48:24 cost r5-transition-painter end: hash ok; battery 25.6 C, thermal 0; surfaces gpu 1.984 cpu 7.98 unread 0/1200 >17ms 0.82 %; typography gpu 1.514 cpu 7.74 unread 271/1200 >17ms 0.51 %; layout gpu 1.438 cpu 7.30 unread 270/1200 >17ms 0.67 %
+2026-12-28 01:48:30 cost r5-transition-canvas start: canvas transition; hash ok; battery 25.6 C, thermal 0
+2026-12-28 01:51:13 cost r5-transition-canvas end: hash ok; battery 25.6 C, thermal 0; surfaces gpu 1.902 cpu 8.51 unread 0/1200 >17ms 1.39 %; typography gpu 1.604 cpu 8.04 unread 263/1200 >17ms 1.81 %; layout gpu 2.138 cpu 7.75 unread 257/1200 >17ms 1.40 %
+2026-12-28 01:51:19 cadence c5-rest start: painter rest; hash ok; battery 25.6 C, thermal 0
+2026-12-28 01:51:42   c5-rest surfaces painter: fps 59.8 dropped 0, >17 ms 6 of 139 (4.32 %, display 6.00 %), missed 35, frameReady 18.921 ms over 127 rows
+2026-12-28 01:51:58   c5-rest surfaces canvas: fps 61.8 dropped 0, >17 ms 3 of 273 (1.10 %, display 6.37 %), missed 37, frameReady 16.676 ms over 127 rows
+2026-12-28 01:52:13   c5-rest surfaces none: fps 62.4 dropped 0, >17 ms 1 of 535 (0.19 %, display 0.17 %), missed 1, frameReady 16.665 ms over 127 rows
+2026-12-28 01:52:34   c5-rest typography painter: fps 62.2 dropped 0, >17 ms 2 of 406 (0.49 %, display 0.67 %), missed 6, frameReady 17.040 ms over 127 rows
+2026-12-28 01:52:50   c5-rest typography canvas: fps 62.4 dropped 0, >17 ms 1 of 535 (0.19 %, display 0.84 %), missed 5, frameReady 16.804 ms over 127 rows
+2026-12-28 01:53:06   c5-rest typography none: fps 61.9 dropped 0, >17 ms 3 of 338 (0.89 %, display 1.52 %), missed 10, frameReady 16.783 ms over 127 rows
+2026-12-28 01:53:27   c5-rest layout painter: fps 62.2 dropped 0, >17 ms 2 of 479 (0.42 %, display 0.50 %), missed 3, frameReady 16.939 ms over 127 rows
+2026-12-28 01:53:42   c5-rest layout canvas: fps 60.9 dropped 0, >17 ms 5 of 207 (2.42 %, display 5.61 %), missed 32, frameReady 16.929 ms over 127 rows
+2026-12-28 01:53:58   c5-rest layout none: fps 60.7 dropped 0, >17 ms 5 of 183 (2.73 %, display 3.26 %), missed 21, frameReady 17.333 ms over 127 rows
+2026-12-28 01:54:04 cadence c5-rest end: hash ok; battery 25.7 C, thermal 0
+2026-12-28 01:54:10 cadence c5-transition start: painter transition; hash ok; battery 25.7 C, thermal 0
+2026-12-28 01:54:33   c5-transition surfaces painter: fps 62.1 dropped 0, >17 ms 3 of 452 (0.66 %, display 4.88 %), missed 28, frameReady 20.110 ms over 127 rows
+2026-12-28 01:54:49   c5-transition surfaces canvas: fps 61.3 dropped 0, >17 ms 4 of 217 (1.84 %, display 5.61 %), missed 32, frameReady 17.339 ms over 127 rows
+2026-12-28 01:55:04   c5-transition surfaces none: fps 62.4 dropped 0, >17 ms 1 of 536 (0.19 %, display 0.17 %), missed 1, frameReady 16.800 ms over 126 rows
+2026-12-28 01:55:25   c5-transition typography painter: fps 62.5 dropped 0, >17 ms 0 of 602 (0.00 %, display 0.00 %), missed 0, frameReady 16.809 ms over 126 rows
+2026-12-28 01:55:41   c5-transition typography canvas: fps 61.1 dropped 0, >17 ms 3 of 138 (2.17 %, display 14.45 %), missed 76, frameReady 22.360 ms over 127 rows
+2026-12-28 01:55:57   c5-transition typography none: fps 61.9 dropped 0, >17 ms 3 of 319 (0.94 %, display 5.81 %), missed 34, frameReady 18.652 ms over 127 rows
+2026-12-28 01:56:17   c5-transition layout painter: fps 62.4 dropped 0, >17 ms 1 of 535 (0.19 %, display 0.67 %), missed 4, frameReady 16.644 ms over 127 rows
+2026-12-28 01:56:33   c5-transition layout canvas: fps 62.2 dropped 0, >17 ms 2 of 470 (0.43 %, display 0.50 %), missed 3, frameReady 16.672 ms over 127 rows
+2026-12-28 01:56:49   c5-transition layout none: fps 62.4 dropped 0, >17 ms 2 of 536 (0.37 %, display 0.33 %), missed 1, frameReady 16.803 ms over 127 rows
+2026-12-28 01:56:55 cadence c5-transition end: hash ok; battery 25.7 C, thermal 0
+2026-12-28 01:57:06 cadence c6-transition start: canvas transition; hash ok; battery 25.7 C, thermal 0
+2026-12-28 01:57:29   c6-transition surfaces canvas: fps 49.4 dropped 0, >17 ms 1 of 4 (25.00 %, display 94.50 %), missed 292, frameReady 32.805 ms over 127 rows
+2026-12-28 01:57:45   c6-transition surfaces none: fps 30.3 dropped 0, >17 ms 1 of 1 (100.00 %, display 96.73 %), missed 296, frameReady 32.659 ms over 127 rows
+2026-12-28 01:58:01   c6-transition surfaces painter: fps 30.3 dropped 0, >17 ms 1 of 1 (100.00 %, display 97.05 %), missed 298, frameReady 32.184 ms over 127 rows
+2026-12-28 01:58:32 install unity-step2a-1504.apk: Success, installed hash c9c187ba3fd33f1cf2eaf2fa94299c02338444872c0b1cc89ca3d8b2f41f99df; battery 25.7 C, thermal 0
+2026-12-28 01:59:27 NOTE c6-transition had no layer record in the dump of typography canvas; kept as logs/refused/c6-transition-1; the phone was restored once and round 6 is taken again
+2026-12-28 01:59:32 install unity-retake2-1504.apk: Success, installed hash b1fe55456102dd09c425cf3ae2da5549bec9f3d8c2ae8391fea17f120346b522; battery 25.6 C, thermal 0
+2026-12-28 01:59:38 cadence c6-transition start: canvas transition; hash ok; battery 25.6 C, thermal 0
+2026-12-28 02:00:01   c6-transition surfaces canvas: fps 62.5 dropped 0, >17 ms 0 of 602 (0.00 %, display 0.00 %), missed 0, frameReady 16.935 ms over 127 rows
+2026-12-28 02:00:17   c6-transition surfaces none: fps 62.5 dropped 0, >17 ms 0 of 602 (0.00 %, display 0.00 %), missed 0, frameReady 16.673 ms over 127 rows
+2026-12-28 02:00:32   c6-transition surfaces painter: fps 62.5 dropped 0, >17 ms 0 of 600 (0.00 %, display 0.00 %), missed 0, frameReady 16.674 ms over 127 rows
+2026-12-28 02:00:53   c6-transition typography canvas: fps 62.5 dropped 0, >17 ms 0 of 601 (0.00 %, display 0.00 %), missed 1, frameReady 16.808 ms over 127 rows
+2026-12-28 02:01:09   c6-transition typography none: fps 62.5 dropped 0, >17 ms 0 of 602 (0.00 %, display 0.00 %), missed 0, frameReady 16.672 ms over 126 rows
+2026-12-28 02:01:25   c6-transition typography painter: fps 62.4 dropped 0, >17 ms 1 of 592 (0.17 %, display 0.33 %), missed 2, frameReady 16.943 ms over 127 rows
+2026-12-28 02:01:46   c6-transition layout canvas: fps 62.5 dropped 0, >17 ms 0 of 603 (0.00 %, display 0.00 %), missed 0, frameReady 16.673 ms over 127 rows
+2026-12-28 02:02:01   c6-transition layout none: fps 62.5 dropped 0, >17 ms 0 of 536 (0.00 %, display 0.00 %), missed 1, frameReady 16.800 ms over 127 rows
+2026-12-28 02:02:17   c6-transition layout painter: fps 62.5 dropped 0, >17 ms 0 of 601 (0.00 %, display 0.00 %), missed 0, frameReady 16.802 ms over 127 rows
+2026-12-28 02:02:23 cadence c6-transition end: hash ok; battery 25.5 C, thermal 0
+2026-12-28 02:02:29 cadence c6-rest start: canvas rest; hash ok; battery 25.5 C, thermal 0
+2026-12-28 02:02:51   c6-rest surfaces canvas: fps 62.5 dropped 0, >17 ms 0 of 602 (0.00 %, display 0.00 %), missed 0, frameReady 16.676 ms over 126 rows
+2026-12-28 02:03:07   c6-rest surfaces none: fps 62.5 dropped 0, >17 ms 0 of 601 (0.00 %, display 0.00 %), missed 0, frameReady 16.937 ms over 127 rows
+2026-12-28 02:03:23   c6-rest surfaces painter: fps 62.5 dropped 0, >17 ms 0 of 601 (0.00 %, display 0.00 %), missed 0, frameReady 16.804 ms over 127 rows
+2026-12-28 02:03:44   c6-rest typography canvas: fps 62.5 dropped 0, >17 ms 0 of 602 (0.00 %, display 0.00 %), missed 0, frameReady 16.803 ms over 127 rows
+2026-12-28 02:03:59   c6-rest typography none: fps 62.5 dropped 0, >17 ms 0 of 602 (0.00 %, display 0.00 %), missed 0, frameReady 16.806 ms over 126 rows
+2026-12-28 02:04:15   c6-rest typography painter: fps 62.5 dropped 0, >17 ms 0 of 602 (0.00 %, display 0.00 %), missed 0, frameReady 16.807 ms over 126 rows
+2026-12-28 02:04:36   c6-rest layout canvas: fps 62.5 dropped 0, >17 ms 0 of 602 (0.00 %, display 0.00 %), missed 0, frameReady 16.936 ms over 127 rows
+2026-12-28 02:04:52   c6-rest layout none: fps 62.5 dropped 0, >17 ms 0 of 601 (0.00 %, display 0.00 %), missed 0, frameReady 16.801 ms over 127 rows
+2026-12-28 02:05:08   c6-rest layout painter: fps 62.5 dropped 0, >17 ms 0 of 535 (0.00 %, display 0.00 %), missed 1, frameReady 16.671 ms over 127 rows
+2026-12-28 02:05:13 cadence c6-rest end: hash ok; battery 25.5 C, thermal 0
+2026-12-28 02:05:19 cost r6-transition-canvas start: canvas transition; hash ok; battery 25.5 C, thermal 0
+2026-12-28 02:08:01 cost r6-transition-canvas end: hash ok; battery 25.6 C, thermal 0; surfaces gpu 1.894 cpu 8.45 unread 0/1200 >17ms 0.22 %; typography gpu 1.604 cpu 7.98 unread 276/1200 >17ms 0.29 %; layout gpu 2.136 cpu 7.69 unread 300/1200 >17ms 0.32 %
+2026-12-28 02:08:07 cost r6-transition-painter start: painter transition; hash ok; battery 25.6 C, thermal 0
+2026-12-28 02:10:50 cost r6-transition-painter end: hash ok; battery 25.6 C, thermal 0; surfaces gpu 1.978 cpu 8.04 unread 0/1200 >17ms 0.31 %; typography gpu 1.514 cpu 7.79 unread 237/1200 >17ms 0.31 %; layout gpu 1.442 cpu 7.37 unread 238/1200 >17ms 0.22 %
+2026-12-28 02:10:56 cost r6-rest-none start: none rest; hash ok; battery 25.6 C, thermal 0
+2026-12-28 02:14:13 cost r6-rest-none end: read again after the second addition to RULES.md; hash was checked by the script after the launch; no refusal
+2026-12-28 02:14:19 cost r6-rest-canvas start: canvas rest; hash ok; battery 25.4 C, thermal 0
+2026-12-28 02:17:01 cost r6-rest-canvas end: hash ok; battery 25.3 C, thermal 0; surfaces gpu 1.926 cpu 7.19 unread 0/1200 >17ms 0.77 %; typography gpu 1.566 cpu 6.92 unread 268/1200 >17ms 0.77 %; layout gpu 2.120 cpu 6.78 unread 296/1200 >17ms 0.96 %
+2026-12-28 02:17:07 cost r6-rest-painter start: painter rest; hash ok; battery 25.3 C, thermal 0
+2026-12-28 02:19:49 cost r6-rest-painter end: hash ok; battery 25.3 C, thermal 0; surfaces gpu 2.034 cpu 7.32 unread 0/1200 >17ms 0.54 %; typography gpu 1.502 cpu 6.95 unread 0/1200 >17ms 0.51 %; layout gpu 1.460 cpu 6.76 unread 279/1200 >17ms 0.67 %
+2026-12-28 02:20:34 install unity-step2a-1504.apk: Success, installed hash c9c187ba3fd33f1cf2eaf2fa94299c02338444872c0b1cc89ca3d8b2f41f99df; battery 25.3 C, thermal 0

@@ -690,23 +690,24 @@ their parent rather than apart from it:
 - [the-unity-painter-is-measured-against-a-faithful-canvas.md](the-unity-painter-is-measured-against-a-faithful-canvas.md)
   — **accepted** (2026-09-05, owner ruling): the Unity painter is measured
   beside a uGUI Canvas built from the same document, and on the target device
-  its GPU mean shall be at or below the Canvas's with no tolerance above, while
-  its process CPU shall be lower in a transition and not above by more than the
-  band at rest; D1 says which GPU mean and which CPU divisor are compared. D2 is
-  the nine fairness rules that make the Canvas the one a careful Unity UI team
-  would ship; D3 defines the instruments against `demo/src/shell.rs` and
-  `DashsceneFrameCost.cs`; D4 carried R-T2's reinterpretation — its intent is
-  met by story #1450's occlusion pass as well as by the depth-tested core the
-  rule names — until that story wrote it beside the rule. **Read on 2026-12-23
-  and not met**: the painter took 3.1 to 5.1 times the Canvas's GPU time on
-  every row. **Amended by the owner on 2026-12-24** (the main-thread clause is
-  withdrawn, and the CPU comparison has a band) **and on 2026-12-27** (the CPU
-  clause at rest, the CPU divisor, which GPU mean is compared, and "fix the
-  Canvas", which amends rules 2 and 7 of D2 and adds rule 9). **Read again on
-  2026-12-27**, after story #1504's steps and before the Canvas fix: each of the
-  six rows meets the GPU and the CPU clause as amended. Binds the stories of
-  gating epic #1441. The budget record above is a separate obligation and still
-  binds; #549 still stands.
+  its GPU mean, its process CPU and their total shall each exceed the Canvas's
+  by no more than 1 % of the frame budget; D1 has the rule, and says which GPU
+  mean and which CPU divisor are compared. D2 is the nine fairness rules that
+  make the Canvas the one a careful Unity UI team would ship; D3 defines the
+  instruments against `demo/src/shell.rs` and `DashsceneFrameCost.cs`; D4
+  carried R-T2's reinterpretation — its intent is met by story #1450's occlusion
+  pass as well as by the depth-tested core the rule names — until that story
+  wrote it beside the rule. **Read on 2026-12-23 and not met**: the painter took
+  3.1 to 5.1 times the Canvas's GPU time on every row. **Amended by the owner on
+  2026-12-24** (the main-thread clause is withdrawn, and the CPU comparison has
+  a band) **and on 2026-12-27** (the CPU clause at rest, the CPU divisor, which
+  GPU mean is compared, and "fix the Canvas", which amends rules 2 and 7 of D2
+  and adds rule 9) **and on 2026-12-28** (the allowance of 1 %, and `surfaces`
+  at rest accepted as parity). **Read again on 2026-12-28**, against the
+  corrected Canvas: five of the six rows meet D1. `surfaces` at rest meets it on
+  GPU and on CPU, and its total has no result, slightly over the allowance.
+  Binds the stories of gating epic #1441. The budget record above is a separate
+  obligation and still binds; #549 still stands.
 - [unity-package-distribution-is-a-git-url-and-meta-files-are-committed.md](unity-package-distribution-is-a-git-url-and-meta-files-are-committed.md)
   — **accepted** (2026-08-21, story #1125): UPM over a Git URL, and every file
   Unity imports carries a committed `.meta`, because a Git-URL package is
