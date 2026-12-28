@@ -1,0 +1,179 @@
+A = 0.1667 ms
+
+## Six rounds
+surfaces   rest       GPU   painter 2.045 Canvas 1.925 difference +0.120 band 0.086 met | paired: sd 0.0282 se 0.01153 above 6 of 6, mean minus A -0.0470 = -4.08 se
+surfaces   rest       CPU   painter 7.361 Canvas 7.209 difference +0.152 band 0.140 met | paired: sd 0.0609 se 0.02486 above 6 of 6, mean minus A -0.0151 = -0.61 se
+surfaces   rest       total painter 9.406 Canvas 9.134 difference +0.271 band 0.138 no result | paired: sd 0.0627 se 0.02562 above 6 of 6, mean minus A +0.1046 = +4.08 se
+surfaces   transition GPU   painter 1.985 Canvas 1.926 difference +0.059 band 0.154 met | paired: sd 0.0566 se 0.02310 above 5 of 6, mean minus A -0.1077 = -4.66 se
+surfaces   transition CPU   painter 7.963 Canvas 8.522 difference -0.559 band 0.153 met | paired: sd 0.0840 se 0.03430 above 0 of 6, mean minus A -0.7254 = -21.15 se
+surfaces   transition total painter 9.948 Canvas 10.448 difference -0.500 band 0.307 met | paired: sd 0.1243 se 0.05075 above 0 of 6, mean minus A -0.6664 = -13.13 se
+typography rest       GPU   painter 1.511 Canvas 1.562 difference -0.051 band 0.082 met | paired: sd 0.0294 se 0.01199 above 1 of 6, mean minus A -0.2180 = -18.19 se
+typography rest       CPU   painter 7.031 Canvas 6.981 difference +0.050 band 0.495 met | paired: sd 0.1701 se 0.06942 above 3 of 6, mean minus A -0.1166 = -1.68 se
+typography rest       total painter 8.542 Canvas 8.543 difference -0.001 band 0.561 met | paired: sd 0.1968 se 0.08034 above 2 of 6, mean minus A -0.1679 = -2.09 se
+typography transition GPU   painter 1.510 Canvas 1.610 difference -0.100 band 0.042 met | paired: sd 0.0157 se 0.00641 above 0 of 6, mean minus A -0.2667 = -41.61 se
+typography transition CPU   painter 7.666 Canvas 8.042 difference -0.376 band 0.234 met | paired: sd 0.1352 se 0.05518 above 0 of 6, mean minus A -0.5426 = -9.83 se
+typography transition total painter 9.175 Canvas 9.651 difference -0.476 band 0.243 met | paired: sd 0.1476 se 0.06025 above 0 of 6, mean minus A -0.6426 = -10.67 se
+layout     rest       GPU   painter 1.465 Canvas 2.118 difference -0.653 band 0.066 met | paired: sd 0.0233 se 0.00952 above 0 of 6, mean minus A -0.8193 = -86.09 se
+layout     rest       CPU   painter 6.832 Canvas 6.846 difference -0.014 band 0.372 met | paired: sd 0.1203 se 0.04912 above 1 of 6, mean minus A -0.1804 = -3.67 se
+layout     rest       total painter 8.297 Canvas 8.964 difference -0.666 band 0.426 met | paired: sd 0.1407 se 0.05745 above 0 of 6, mean minus A -0.8331 = -14.50 se
+layout     transition GPU   painter 1.443 Canvas 2.145 difference -0.702 band 0.050 met | paired: sd 0.0168 se 0.00688 above 0 of 6, mean minus A -0.8690 = -126.34 se
+layout     transition CPU   painter 7.214 Canvas 7.759 difference -0.546 band 0.242 met | paired: sd 0.1567 se 0.06397 above 0 of 6, mean minus A -0.7122 = -11.13 se
+layout     transition total painter 8.656 Canvas 9.904 difference -1.248 band 0.255 met | paired: sd 0.1671 se 0.06820 above 0 of 6, mean minus A -1.4145 = -20.74 se
+
+## Six rounds, without the launches that composed fewer than 50 frames per second
+surfaces   rest       GPU   painter 2.032 Canvas 1.925 difference +0.107 band 0.016 met
+surfaces   rest       CPU   painter 7.358 Canvas 7.209 difference +0.149 band 0.140 met
+surfaces   rest       total painter 9.390 Canvas 9.134 difference +0.256 band 0.132 no result
+surfaces   transition GPU   painter 1.985 Canvas 1.902 difference +0.083 band 0.016 met
+surfaces   transition CPU   painter 7.963 Canvas 8.506 difference -0.543 band 0.141 met
+surfaces   transition total painter 9.948 Canvas 10.407 difference -0.459 band 0.135 met
+typography rest       GPU   painter 1.498 Canvas 1.562 difference -0.064 band 0.016 met
+typography rest       CPU   painter 6.971 Canvas 6.981 difference -0.011 band 0.189 met
+typography rest       total painter 8.469 Canvas 8.543 difference -0.074 band 0.173 met
+typography transition GPU   painter 1.510 Canvas 1.605 difference -0.095 band 0.042 met
+typography transition CPU   painter 7.666 Canvas 8.013 difference -0.348 band 0.234 met
+typography transition total painter 9.175 Canvas 9.618 difference -0.443 band 0.241 met
+layout     rest       GPU   painter 1.456 Canvas 2.118 difference -0.662 band 0.012 met
+layout     rest       CPU   painter 6.783 Canvas 6.846 difference -0.063 band 0.139 met
+layout     rest       total painter 8.238 Canvas 8.964 difference -0.726 band 0.129 met
+layout     transition GPU   painter 1.443 Canvas 2.138 difference -0.695 band 0.010 met
+layout     transition CPU   painter 7.214 Canvas 7.732 difference -0.518 band 0.242 met
+layout     transition total painter 8.656 Canvas 9.870 difference -1.213 band 0.238 met
+
+## Six rounds, the CPU divided by the composed frames alone
+surfaces   rest       CPU_composed painter 8.553 Canvas 7.369 difference +1.184 band 6.764 no result | paired: sd 2.6666 se 1.08863 above 5 of 6, mean minus A +1.0172 = +0.93 se
+surfaces   rest       total_composed painter 10.598 Canvas 9.294 difference +1.304 band 6.840 no result | paired: sd 2.6944 se 1.09997 above 6 of 6, mean minus A +1.1369 = +1.03 se
+surfaces   transition CPU_composed painter 8.064 Canvas 9.877 difference -1.812 band 7.558 met | paired: sd 2.9779 se 1.21572 above 0 of 6, mean minus A -1.9791 = -1.63 se
+surfaces   transition total_composed painter 10.049 Canvas 11.803 difference -1.753 band 7.712 met | paired: sd 3.0344 se 1.23877 above 0 of 6, mean minus A -1.9201 = -1.55 se
+typography rest       CPU_composed painter 8.095 Canvas 7.041 difference +1.053 band 6.442 no result | paired: sd 2.5794 se 1.05305 above 3 of 6, mean minus A +0.8867 = +0.84 se
+typography rest       total_composed painter 9.605 Canvas 8.603 difference +1.002 band 6.508 no result | paired: sd 2.6085 se 1.06491 above 2 of 6, mean minus A +0.8354 = +0.78 se
+typography transition CPU_composed painter 7.733 Canvas 9.169 difference -1.436 band 6.475 met | paired: sd 2.6101 se 1.06558 above 0 of 6, mean minus A -1.6027 = -1.50 se
+typography transition total_composed painter 9.243 Canvas 10.779 difference -1.536 band 6.505 met | paired: sd 2.6182 se 1.06886 above 0 of 6, mean minus A -1.7027 = -1.59 se
+layout     rest       CPU_composed painter 7.848 Canvas 6.946 difference +0.902 band 6.075 no result | paired: sd 2.4342 se 0.99375 above 1 of 6, mean minus A +0.7351 = +0.74 se
+layout     rest       total_composed painter 9.314 Canvas 9.064 difference +0.249 band 6.129 no result | paired: sd 2.4562 se 1.00275 above 1 of 6, mean minus A +0.0824 = +0.08 se
+layout     transition CPU_composed painter 7.277 Canvas 8.873 difference -1.596 band 6.279 met | paired: sd 2.5576 se 1.04412 above 0 of 6, mean minus A -1.7627 = -1.69 se
+layout     transition total_composed painter 8.720 Canvas 11.018 difference -2.298 band 6.325 met | paired: sd 2.5731 se 1.05046 above 0 of 6, mean minus A -2.4650 = -2.35 se
+
+## The same, without the launches that composed fewer than 50 frames per second
+surfaces   rest       CPU_composed painter 7.439 Canvas 7.369 difference +0.070 band 0.304 met
+surfaces   rest       total_composed painter 9.471 Canvas 9.294 difference +0.177 band 0.316 no result
+surfaces   transition CPU_composed painter 8.064 Canvas 8.647 difference -0.583 band 0.334 met
+surfaces   transition total_composed painter 10.049 Canvas 10.549 difference -0.500 band 0.342 met
+typography rest       CPU_composed painter 7.028 Canvas 7.041 difference -0.013 band 0.123 met
+typography rest       total_composed painter 8.527 Canvas 8.603 difference -0.077 band 0.131 met
+typography transition CPU_composed painter 7.733 Canvas 8.110 difference -0.377 band 0.282 met
+typography transition total_composed painter 9.243 Canvas 9.715 difference -0.472 band 0.288 met
+layout     rest       CPU_composed painter 6.843 Canvas 6.946 difference -0.103 band 0.188 met
+layout     rest       total_composed painter 8.299 Canvas 9.064 difference -0.765 band 0.190 met
+layout     transition CPU_composed painter 7.277 Canvas 7.845 difference -0.568 band 0.305 met
+layout     transition total_composed painter 8.720 Canvas 9.983 difference -1.263 band 0.307 met
+
+## Twelve rounds, the CPU divided by the composed frames alone
+surfaces   rest       CPU_composed painter 7.397 Canvas 7.291 difference +0.106 band 0.199 met | paired: sd 0.0691 se 0.01994 above 12 of 12, mean minus A -0.0605 = -3.04 se
+surfaces   rest       total_composed painter 9.427 Canvas 9.214 difference +0.213 band 0.199 no result | paired: sd 0.0705 se 0.02036 above 12 of 12, mean minus A +0.0468 = +2.30 se
+
+## Six rounds, without round 4
+surfaces   rest       GPU   painter 2.032 Canvas 1.924 difference +0.108 band 0.014 met | paired: sd 0.0067 se 0.00299 above 5 of 5, mean minus A -0.0583 = -19.47 se
+surfaces   rest       CPU   painter 7.358 Canvas 7.206 difference +0.152 band 0.140 met | paired: sd 0.0681 se 0.03044 above 5 of 5, mean minus A -0.0147 = -0.48 se
+surfaces   rest       total painter 9.390 Canvas 9.130 difference +0.260 band 0.132 no result | paired: sd 0.0635 se 0.02840 above 5 of 5, mean minus A +0.0937 = +3.30 se
+surfaces   transition GPU   painter 1.984 Canvas 1.902 difference +0.082 band 0.016 met | paired: sd 0.0058 se 0.00261 above 5 of 5, mean minus A -0.0847 = -32.47 se
+surfaces   transition CPU   painter 7.966 Canvas 8.506 difference -0.540 band 0.141 met | paired: sd 0.0790 se 0.03533 above 0 of 5, mean minus A -0.7068 = -20.01 se
+surfaces   transition total painter 9.949 Canvas 10.407 difference -0.458 band 0.135 met | paired: sd 0.0797 se 0.03566 above 0 of 5, mean minus A -0.6248 = -17.52 se
+typography rest       GPU   painter 1.498 Canvas 1.562 difference -0.063 band 0.016 met | paired: sd 0.0046 se 0.00206 above 0 of 5, mean minus A -0.2299 = -111.63 se
+typography rest       CPU   painter 6.971 Canvas 6.985 difference -0.014 band 0.189 met | paired: sd 0.0705 se 0.03152 above 2 of 5, mean minus A -0.1810 = -5.74 se
+typography rest       total painter 8.469 Canvas 8.547 difference -0.078 band 0.173 met | paired: sd 0.0686 se 0.03066 above 1 of 5, mean minus A -0.2442 = -7.97 se
+typography transition GPU   painter 1.508 Canvas 1.605 difference -0.097 band 0.042 met | paired: sd 0.0152 se 0.00680 above 0 of 5, mean minus A -0.2635 = -38.75 se
+typography transition CPU   painter 7.676 Canvas 8.013 difference -0.337 band 0.234 met | paired: sd 0.1074 se 0.04803 above 0 of 5, mean minus A -0.5038 = -10.49 se
+typography transition total painter 9.184 Canvas 9.618 difference -0.434 band 0.241 met | paired: sd 0.1182 se 0.05288 above 0 of 5, mean minus A -0.6006 = -11.36 se
+layout     rest       GPU   painter 1.456 Canvas 2.117 difference -0.662 band 0.012 met | paired: sd 0.0090 se 0.00402 above 0 of 5, mean minus A -0.8283 = -206.04 se
+layout     rest       CPU   painter 6.783 Canvas 6.844 difference -0.061 band 0.139 met | paired: sd 0.0335 se 0.01499 above 0 of 5, mean minus A -0.2280 = -15.21 se
+layout     rest       total painter 8.238 Canvas 8.961 difference -0.723 band 0.129 met | paired: sd 0.0284 se 0.01270 above 0 of 5, mean minus A -0.8896 = -70.07 se
+layout     transition GPU   painter 1.442 Canvas 2.138 difference -0.696 band 0.010 met | paired: sd 0.0073 se 0.00329 above 0 of 5, mean minus A -0.8627 = -262.50 se
+layout     transition CPU   painter 7.232 Canvas 7.732 difference -0.500 band 0.236 met | paired: sd 0.1241 se 0.05549 above 0 of 5, mean minus A -0.6670 = -12.02 se
+layout     transition total painter 8.673 Canvas 9.870 difference -1.196 band 0.238 met | paired: sd 0.1225 se 0.05477 above 0 of 5, mean minus A -1.3630 = -24.88 se
+
+## Twelve rounds
+surfaces   rest       GPU   painter 2.030 Canvas 1.922 difference +0.107 band 0.012 met | paired: sd 0.0040 se 0.00116 above 12 of 12, mean minus A -0.0593 = -51.00 se
+surfaces   rest       CPU   painter 7.276 Canvas 7.181 difference +0.095 band 0.215 met | paired: sd 0.0654 se 0.01889 above 11 of 12, mean minus A -0.0718 = -3.80 se
+surfaces   rest       total painter 9.306 Canvas 9.104 difference +0.202 band 0.205 no result | paired: sd 0.0641 se 0.01850 above 12 of 12, mean minus A +0.0355 = +1.92 se
+
+## Launches in which the display composed fewer than 50 frames per second
+six rounds r4-rest-painter: composed per second 31.4 32.9 33.1
+six rounds r4-transition-canvas: composed per second 32.3 34.1 34.0
+six rounds r6-rest-none: composed per second 32.4 33.8 33.7
+twelve rounds, surfaces: 58.3 to 60.2 composed per second in 36 launches
+window of 10 s refused/c6-transition-1/surfaces-canvas composed 311 missed 292
+window of 10 s refused/c6-transition-1/surfaces-none composed 308 missed 296
+window of 10 s refused/c6-transition-1/surfaces-painter composed 307 missed 298
+window of 10 s refused/c6-transition-1/typography-canvas composed 305 missed 299
+counted GPU windows a launch and scene: [5]
+
+## Six rounds of 2026-12-28 minus the six of 2026-12-27, means
+surfaces   rest       GPU   painter +0.013 Canvas -0.190
+surfaces   rest       CPU   painter +0.143 Canvas +0.019
+surfaces   rest       total painter +0.156 Canvas -0.170
+surfaces   transition GPU   painter +0.001 Canvas -0.158
+surfaces   transition CPU   painter +0.093 Canvas -0.026
+surfaces   transition total painter +0.094 Canvas -0.184
+typography rest       GPU   painter +0.005 Canvas +0.001
+typography rest       CPU   painter +0.131 Canvas +0.053
+typography rest       total painter +0.137 Canvas +0.054
+typography transition GPU   painter +0.011 Canvas +0.008
+typography transition CPU   painter +0.093 Canvas +0.107
+typography transition total painter +0.104 Canvas +0.115
+layout     rest       GPU   painter +0.006 Canvas -0.006
+layout     rest       CPU   painter +0.192 Canvas +0.063
+layout     rest       total painter +0.198 Canvas +0.057
+layout     transition GPU   painter -0.005 Canvas +0.009
+layout     transition CPU   painter +0.074 Canvas +0.096
+layout     transition total painter +0.068 Canvas +0.105
+
+## Each round (GPU, CPU, total; painter then Canvas)
+six surfaces rest 1 2.0240 7.3781 9.4021 1.9200 7.2606 9.1806
+six surfaces rest 2 2.0380 7.3084 9.3464 1.9240 7.1843 9.1083
+six surfaces rest 3 2.0340 7.3383 9.3723 1.9180 7.2227 9.1407
+six surfaces rest 4 2.1100 7.3740 9.4840 1.9340 7.2243 9.1583
+six surfaces rest 5 2.0300 7.4483 9.4783 1.9300 7.1750 9.1050
+six surfaces rest 6 2.0340 7.3172 9.3512 1.9260 7.1880 9.1140
+six typography rest 1 1.4900 7.0295 8.5195 1.5580 7.0435 8.6015
+six typography rest 2 1.5060 6.8407 8.3467 1.5620 6.9553 8.5173
+six typography rest 3 1.5000 7.0057 8.5057 1.5660 7.0489 8.6149
+six typography rest 4 1.5720 7.3357 8.9077 1.5640 6.9632 8.5272
+six typography rest 5 1.4940 7.0226 8.5166 1.5560 6.9538 8.5098
+six typography rest 6 1.5020 6.9545 8.4565 1.5660 6.9232 8.4892
+six layout rest 1 1.4500 6.8451 8.2951 2.1160 6.9044 9.0204
+six layout rest 2 1.4600 6.7065 8.1665 2.1100 6.8137 8.9237
+six layout rest 3 1.4600 6.8138 8.2738 2.1180 6.8927 9.0107
+six layout rest 4 1.5140 7.0790 8.5930 2.1220 6.8549 8.9769
+six layout rest 5 1.4480 6.7920 8.2400 2.1220 6.8326 8.9546
+six layout rest 6 1.4600 6.7561 8.2161 2.1200 6.7769 8.8969
+six surfaces transition 1 1.9840 7.8980 9.8820 1.9100 8.4916 10.4016
+six surfaces transition 2 1.9840 7.9634 9.9474 1.9040 8.5192 10.4232
+six surfaces transition 3 1.9880 7.9526 9.9406 1.8980 8.5615 10.4595
+six surfaces transition 4 1.9920 7.9502 9.9422 2.0480 8.6017 10.6497
+six surfaces transition 5 1.9840 7.9753 9.9593 1.9020 8.5079 10.4099
+six surfaces transition 6 1.9780 8.0390 10.0170 1.8940 8.4485 10.3425
+six typography transition 1 1.5200 7.5571 9.0771 1.6100 7.9642 9.5742
+six typography transition 2 1.5140 7.7030 9.2170 1.6040 8.0312 9.6352
+six typography transition 3 1.4780 7.5860 9.0640 1.6020 8.0535 9.6555
+six typography transition 4 1.5180 7.6129 9.1309 1.6340 8.1830 9.8170
+six typography transition 5 1.5140 7.7442 9.2582 1.6040 8.0397 9.6437
+six typography transition 6 1.5140 7.7910 9.3050 1.6040 7.9784 9.5824
+six layout transition 1 1.4400 7.1311 8.5711 2.1400 7.7478 9.8878
+six layout transition 2 1.4400 7.1908 8.6308 2.1420 7.6809 9.8229
+six layout transition 3 1.4480 7.1678 8.6158 2.1320 7.7888 9.9208
+six layout transition 4 1.4480 7.1243 8.5723 2.1820 7.8956 10.0776
+six layout transition 5 1.4380 7.3016 8.7396 2.1380 7.7506 9.8886
+six layout transition 6 1.4420 7.3667 8.8087 2.1360 7.6918 9.8278
+twelve surfaces rest 1 2.0300 7.2772 9.3072 1.9240 7.2102 9.1342
+twelve surfaces rest 2 2.0300 7.3306 9.3606 1.9220 7.2130 9.1350
+twelve surfaces rest 3 2.0220 7.3799 9.4019 1.9200 7.1350 9.0550
+twelve surfaces rest 4 2.0320 7.1653 9.1973 1.9260 7.1661 9.0921
+twelve surfaces rest 5 2.0320 7.1970 9.2290 1.9220 7.1817 9.1037
+twelve surfaces rest 6 2.0320 7.2720 9.3040 1.9240 7.2186 9.1426
+twelve surfaces rest 7 2.0300 7.2326 9.2626 1.9220 7.1385 9.0605
+twelve surfaces rest 8 2.0240 7.3605 9.3845 1.9200 7.2094 9.1294
+twelve surfaces rest 9 2.0340 7.2527 9.2867 1.9240 7.1347 9.0587
+twelve surfaces rest 10 2.0260 7.3147 9.3407 1.9260 7.2240 9.1500
+twelve surfaces rest 11 2.0340 7.2603 9.2943 1.9220 7.1321 9.0541
+twelve surfaces rest 12 2.0300 7.2706 9.3006 1.9160 7.2116 9.1276

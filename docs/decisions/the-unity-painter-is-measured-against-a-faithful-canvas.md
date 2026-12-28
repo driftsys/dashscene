@@ -1,4 +1,4 @@
-# The Unity painter is measured against a faithful Canvas: at or below on GPU; on CPU, lower in a transition and at most the band above at rest
+# The Unity painter is measured against a faithful Canvas: on GPU, on CPU and in total, at most 1 % of the frame budget above it
 
     status   **accepted (2026-09-05, owner ruling in session)**. Amended
              2026-09-06 by story #1444, which records under D2 the three rules
@@ -14,12 +14,22 @@
              the recommendation of the agent session: the CPU clause at rest,
              the divisor of the CPU comparison, and which GPU mean is compared.
              A fourth ruling of that date, "fix the Canvas", amends rules 2 and 7
-             of D2 and adds rule 9; the readings in this record are older than it.
-             **Read against D1 as amended on 2026-12-27: each of the six rows
-             meets the GPU clause and the CPU clause.** The first reading, of
-             2026-12-23, did not meet D1 as it was then: the GPU clause failed
-             on every row. "Results against D1" below holds the verdicts, the
-             owner's rulings on them and what was not read. What is accepted
+             of D2 and adds rule 9; the readings of 2026-12-27 and before are
+             older than it. Amended 2026-12-28 by the owner's rulings of
+             2026-12-27 and 2026-12-28: one allowance, 1 % of the frame budget,
+             for the GPU, for the CPU and for their total; and `surfaces` at rest
+             accepted as parity with its excess recorded.
+             **Read against D1 as amended on 2026-12-28, with the Canvas that
+             pull request #1521 corrected: five of the six rows meet the three
+             comparisons. `surfaces` at rest meets those of the GPU and the CPU;
+             its total has no result, with a best estimate slightly over the
+             allowance, and the owner accepts the row as parity.** The reading of
+             2026-12-27, against the Canvas before that pull request, met the GPU
+             clause and the CPU clause on each of the six rows by D1 as it was on
+             that date. The first reading, of 2026-12-23, did not meet D1 as it
+             was then: the GPU clause failed on every row. "Results against D1"
+             below holds the verdicts, the owner's rulings on them and what was
+             not read. What is accepted
              is the CRITERION, the rules for building the baseline it is read
              against, and the instruments that read it — D1 to D3 below bind the
              stories of epic #1441. How the criterion is met is those stories'
@@ -92,9 +102,10 @@ later the same day. **The baseline is a faithful Canvas** — the same scenes as
 Unity UI team would ship them, not the cheapest possible Canvas — which D2
 defines. **The work is a new gating epic on v0.21**, #1441, beside the two MVP
 epics, so the slice does not close before the criterion is measured and met.
-**The GPU criterion carries no tolerance above the Canvas**: "within 5 %" was
+**The GPU criterion carried no tolerance above the Canvas**: "within 5 %" was
 proposed and refused, and the target is below the Canvas by the fraction story
-#1450's occlusion pass removes. **Both painters take what is shared**: the
+#1450's occlusion pass removes. Since 2026-12-28 it carries the allowance that
+D1 states, by the owner's ruling. **Both painters take what is shared**: the
 occlusion pass runs on the shared side so both painters read the same pieces,
 and the document's validated kind set specialises the shader. What P1 forbids
 baking — resolved layout, glyph positions, and rasterised pixels of the composed
@@ -102,19 +113,43 @@ picture — stays out.
 
 ## Decision
 
-- **D1 — the criterion is parity on GPU and, on CPU, a win in a transition and
-  parity at rest, per scene and per state.** On the target device the budget
-  record names — the Pixel 5, a 1080x2340 panel in the 60 Hz mode, read in
-  landscape at the 2340x1080 drawable the player reports — for **each** of the
-  three showcase scenes, **at rest** (no transition in flight, the tick
+- **D1 — the criterion is parity with the Canvas on GPU, on CPU and in total,
+  within one allowance, per scene and per state.** On the target device the
+  budget record names — the Pixel 5, a 1080x2340 panel in the 60 Hz mode, read
+  in landscape at the 2340x1080 drawable the player reports — for **each** of
+  the three showcase scenes, **at rest** (no transition in flight, the tick
   reporting no advance) and **during a transition** (a spring from the scripted
   pulse in flight — no showcase scene carries a variant transition, so no FLIP
   track runs, which `corpus/showcase/src/layout.rs` records of the set; read
   with `-pulse 0.5`, which the owner confirmed on 2026-12-24), with the same URP
   asset, the same camera and the same player:
 
-  - **GPU, required.** The Unity painter's GPU mean shall be **at or below** the
-    faithful Canvas's for the same scene in the same state. No tolerance above.
+  - **The rule: three comparisons per scene and state, each with the same
+    allowance**, by the owner's rulings of 2026-12-27 and 2026-12-28. With A = 1
+    % of the frame budget, the refresh period (0.167 ms at 60 Hz), D1 is met for
+    a scene and state when:
+
+    1. the painter's GPU mean is at most the Canvas's plus A;
+    2. the painter's CPU mean per refresh period is at most the Canvas's plus A;
+    3. the painter's total, CPU plus GPU, is at most the Canvas's total plus A.
+
+    A comparison whose difference is above A by more than the band has failed.
+    One whose difference is above A by the band or less is "no result", and is
+    reported as that. The allowance is a fixed share of the time a frame has, so
+    it carries to another panel unchanged and does not grow with a scene's cost.
+
+    The owner stated the goal as parity with a Unity Canvas, not a win, and
+    ruled in this order: "I would say if we are within 10% of unity canvas we
+    should be ok"; "ok 1% of the budget is better"; "same for cpu i guess";
+    "Measure cpu and gpu separate : allowance for cpu alloawance for gpu"; "And
+    then total"; and, asked which allowance the total has, "1%".
+
+    This replaces what "met" meant until then: on GPU, at or below the Canvas;
+    on CPU, at rest not above it by more than the band, and in a transition
+    below it by more than the band. It does not change the CPU divisor, which
+    GPU mean is compared, or the band's definition, all three below.
+  - **GPU, required.** The Unity painter's GPU mean is compared with the
+    faithful Canvas's for the same scene in the same state, by comparison 1.
     **Which mean is compared, by the owner's ruling of 2026-12-27**, made on the
     agent session's recommendation: `gpuFrameTime` is the comparison for a scene
     and state where both renderers' `gpuFrameTime` means are below the refresh
@@ -146,18 +181,18 @@ picture — stays out.
     after that window, which is the compositor's own ring rather than the
     window. The entry is named by the player's own `[showcase] drew` line; where
     the cadence is the comparison, each take is one run of one player holding
-    both renderers; and the painter's compared mean does not exceed the
-    Canvas's. **A dump of fewer than 100 frame rows is not a reading**:
-    `--latency` returns the refresh period and no rows on Android 15, which
+    both renderers; and the painter's compared mean meets comparison 1. **A dump
+    of fewer than 100 frame rows is not a reading**: `--latency` returns the
+    refresh period and no rows on Android 15, which
     `measure/android/gpu-capture.sh` reports and does not fail on, and an empty
     set would satisfy every comparison here. The state is held for the whole of
     each dump — the entry left untouched for the at-rest reading, the pulse
     driven for the transition one — and the story that takes a reading records
     the procedure it held it with beside the numbers, since a dump spanning both
     states describes neither. Where the cadence is the comparison, the procedure
-    is taken at least twice, and the reading, the band and its verdicts are the
-    ones ruled below, with takes in place of rounds (ruled 2026-12-23, by the
-    session the next paragraph names).
+    is taken at least twice, and the reading and the band are the ones ruled
+    below, and the verdicts those of the rule above, with takes in place of
+    rounds (ruled 2026-12-23, by the session the next paragraph names).
 
     **How the `gpuFrameTime` comparison is taken, ruled 2026-12-23** by the
     agent session the owner delegated decisions to on 2026-12-23. On 2026-12-24
@@ -182,13 +217,20 @@ picture — stays out.
     2026-10-12 were taken rotated. A per-round mean is the mean of the
     `gpu mean` values of at least three consecutive windows, not counting the
     first window after the launch, an entry change or a renderer change; a round
-    in which no window has a frame count above zero is not a reading. The band
-    for a scene and state is the larger of the two renderers' round-to-round
-    spreads, maximum minus minimum of the per-round means. A painter mean at or
-    below the Canvas's meets the clause; one above it by more than the band
-    fails it; one above it by the band or less is not a result either way, and
-    the table says so. The band decides whether a difference was measured, not
-    how large a difference is allowed.
+    in which no window has a frame count above zero is not a reading. **A launch
+    at 30 Hz composition is retaken, not kept** (2026-12-28, a rule of procedure
+    from the agent session and its review): a timed launch in which the display
+    composes fewer than 50 frames per second over the compositor's window for
+    any of its entries is recorded, named and taken again. At most two retakes a
+    position; if the second is also below 50, the session stops and reports. The
+    band for a scene and state is the larger of the two renderers'
+    round-to-round spreads, maximum minus minimum of the per-round means. Since
+    2026-12-28 the total has a band of the same definition, on the totals of the
+    rounds; a round's total is its GPU mean plus its CPU mean. The total is
+    defined only where `gpuFrameTime` is the GPU comparison. Where the cadence
+    is, comparison 3 is not read, and whether such a row meets D1 is put to the
+    owner. The band decides whether a difference was measured, not how large a
+    difference is allowed; the allowance does that.
   - **GPU, target.** Below the Canvas's, by an amount whose upper bound is the
     scene's occluded fraction, which story #1450's occlusion pass removes. **Met
     when** the shaded-area instrument of issue #1296 counts the reduction with
@@ -204,18 +246,14 @@ picture — stays out.
     repository, and that file states why they are upper bounds: the derivation
     applied neither corner radii nor clip boxes to a core's interior.
   - **CPU, required.** The Unity painter's **process CPU per refresh period** is
-    compared with the Canvas's, by a rule for each state.
+    compared with the Canvas's by comparison 2, in both states.
 
-    **At rest, by the owner's ruling of 2026-12-27**, made on the agent
-    session's recommendation: the clause is met when the painter's mean is not
-    above the Canvas's by more than the band. In a transition the clause is
-    unchanged: the painter's mean is below the Canvas's by more than the band.
-    At rest the painter takes no frame from the engine, and packs, cuts and
-    uploads nothing; what remains is one tick and the submission of the draws.
-    That the Canvas pays a similar cost per camera pass is an inference, from
-    two documents that the painter draws in one draw, `G1` and `A6`: process CPU
-    at rest was 6.53 and 6.76 ms for the painter and 6.63 and 6.77 ms for the
-    Canvas
+    The at-rest ruling of 2026-12-27 rested on this: at rest the painter takes
+    no frame from the engine, and packs, cuts and uploads nothing; what remains
+    is one tick and the submission of the draws. That the Canvas pays a similar
+    cost per camera pass is an inference, from two documents that the painter
+    draws in one draw, `G1` and `A6`: process CPU at rest was 6.53 and 6.76 ms
+    for the painter and 6.63 and 6.77 ms for the Canvas
     (`docs/archive/2026-12-26-painter-remaining-fragment-cost/step2b-1504/session/tables.txt`).
     Story #1518 holds the work that would take the painter lower, and it is
     deferred.
@@ -252,20 +290,15 @@ picture — stays out.
     `ds_cpu_sampler_start` in `measure/android/lib.sh` — which
     `measure/android/frame-capture.sh` starts for the lean host and, since story
     #1443, `measure/android/unity-frame-cost.sh` for the Unity one — divided by
-    the divisor above meets the rule above for the state, read with the band
-    below.
+    the divisor above meets comparison 2, read with the band below.
 
     **The CPU comparison has a band from the next take onward, by the owner's
     ruling of 2026-12-24.** The definition is the one the `gpuFrameTime`
     comparison uses: for a scene and state, the larger of the two renderers'
-    round-to-round spreads, maximum minus minimum of the per-round means. In a
-    transition, a painter mean below the Canvas's by more than the band meets
-    the clause; one above it by more than the band fails it; a difference of the
-    band or less, in either direction, is not a result either way, and the table
-    says so. At rest, since the ruling of 2026-12-27, a painter mean above the
-    Canvas's by more than the band fails the clause and any other meets it. The
-    band is not applied to the table of 2026-12-23, and it was set before the
-    retake that followed story #1504.
+    round-to-round spreads, maximum minus minimum of the per-round means. Since
+    2026-12-28 the rule above says how the band is used. The band is not applied
+    to the table of 2026-12-23, and it was set before the retake that followed
+    story #1504.
 
   A reading on another device, another extent, another scene or another display
   mode is a new row, not a substitute — the budget record's rule, unchanged.
@@ -601,6 +634,12 @@ reading (2026-12-26)".
 
 ### The retake of 2026-12-27
 
+**The `surfaces` rows here were read against a Canvas that shaded 17.1 % more
+pixels than a careful team's**, which pull request #1521 corrected
+(`docs/design/unity-csharp-host.md`, "The Canvas baseline"). Under D1 as it
+stood on 2026-12-27, the corrected Canvas would give `surfaces` at rest a
+failure on GPU (the next section).
+
 The six rows after story #1504's step 2b, on the Pixel 5, from one unpatched
 player of `938c2275`, in six interleaved rounds. **Each of the six rows meets
 the GPU clause and the CPU clause of D1 as amended on that date.** Milliseconds,
@@ -656,6 +695,87 @@ procedure are in `docs/design/android-toolchain.md`, "The six rows after step 2b
 (2026-12-27)"; the share above 17 ms and the cadence of each round are in
 `tables.txt`.
 
+### Against the corrected Canvas (2026-12-28)
+
+The six rows on the Pixel 5 from one unpatched player of `cfff3303`, the commit
+of pull request #1521, in six interleaved rounds, by D1 as amended on
+2026-12-28. A is 0.167 ms. Milliseconds, means over the rounds; the total of a
+round is its GPU plus its CPU:
+
+| scene        | state      | comparison | painter | Canvas | difference |  band | verdict       |
+| ------------ | ---------- | ---------- | ------: | -----: | ---------: | ----: | ------------- |
+| `surfaces`   | rest       | GPU        |   2.045 |  1.925 |     +0.120 | 0.086 | met           |
+| `surfaces`   | rest       | CPU        |   7.361 |  7.209 |     +0.152 | 0.140 | met           |
+| `surfaces`   | rest       | total      |   9.406 |  9.134 |     +0.271 | 0.138 | **no result** |
+| `surfaces`   | transition | GPU        |   1.985 |  1.926 |     +0.059 | 0.154 | met           |
+| `surfaces`   | transition | CPU        |   7.963 |  8.522 |     -0.559 | 0.153 | met           |
+| `surfaces`   | transition | total      |   9.948 | 10.448 |     -0.500 | 0.307 | met           |
+| `typography` | rest       | GPU        |   1.511 |  1.562 |     -0.051 | 0.082 | met           |
+| `typography` | rest       | CPU        |   7.031 |  6.981 |     +0.050 | 0.495 | met           |
+| `typography` | rest       | total      |   8.542 |  8.543 |     -0.001 | 0.561 | met           |
+| `typography` | transition | GPU        |   1.510 |  1.610 |     -0.100 | 0.042 | met           |
+| `typography` | transition | CPU        |   7.666 |  8.042 |     -0.376 | 0.234 | met           |
+| `typography` | transition | total      |   9.175 |  9.651 |     -0.476 | 0.243 | met           |
+| `layout`     | rest       | GPU        |   1.465 |  2.118 |     -0.653 | 0.066 | met           |
+| `layout`     | rest       | CPU        |   6.832 |  6.846 |     -0.014 | 0.372 | met           |
+| `layout`     | rest       | total      |   8.297 |  8.964 |     -0.666 | 0.426 | met           |
+| `layout`     | transition | GPU        |   1.443 |  2.145 |     -0.702 | 0.050 | met           |
+| `layout`     | transition | CPU        |   7.214 |  7.759 |     -0.546 | 0.242 | met           |
+| `layout`     | transition | total      |   8.656 |  9.904 |     -1.248 | 0.255 | met           |
+
+Each `gpuFrameTime` mean is below the refresh period, so it is the comparison on
+every row.
+
+**`surfaces` at rest was then read alone in twelve rounds**, from the same
+player. The standard error is that of the twelve paired differences:
+
+| comparison | painter | Canvas | difference | standard error |  band | painter above | verdict       |
+| ---------- | ------: | -----: | ---------: | -------------: | ----: | ------------- | ------------- |
+| GPU        |   2.030 |  1.922 |     +0.107 |         0.0012 | 0.012 | 12 of 12      | met           |
+| CPU        |   7.276 |  7.181 |     +0.095 |         0.0189 | 0.215 | 11 of 12      | met           |
+| total      |   9.306 |  9.104 |     +0.202 |         0.0185 | 0.205 | 12 of 12      | **no result** |
+
+**`surfaces` at rest is accepted as parity with its excess recorded**, by the
+owner's ruling of 2026-12-28. The other choice put to the owner was to remove
+the excess first. GPU and CPU are each within A. **Comparison 3 is not met on
+this row**: the painter's total is 0.202 ms above the Canvas's, which is 1.2 %
+of the budget against 1 %. That is above A by 0.036 ms, or 1.9 standard errors.
+By the band rule it reads "no result", and the best estimate is slightly over.
+Story #1518 carries the excess. In the six rounds above, the total of this row
+is above A by 0.105 ms, also inside the band. Both sessions give the same three
+verdicts on this row.
+
+- **On the GPU, what moved between the two sessions is the Canvas.** On
+  `surfaces` at rest its GPU mean went down by 0.190 ms from 2026-12-27, and the
+  painter's, whose code is the same, moved by 0.013 ms. The painter's CPU mean
+  rose by 0.143 ms and the Canvas's by 0.019.
+- **Three timed launches of the six rounds composed 31 to 34 frames per second**
+  and were kept, because the rule on such launches is later: `r4-rest-painter`,
+  `r4-transition-canvas` and the floor `r6-rest-none`. The first two read up to
+  0.15 ms higher on GPU and 0.37 ms higher on CPU than the mean of the other
+  rounds of their rows. Without them every verdict above is the same. The twelve
+  rounds have no such launch.
+- **With the composed frames alone as the divisor**, the CPU and the total of
+  the three rows at rest have no result in the six rounds, because of
+  `r4-rest-painter`. Without the two launches of round 4 the verdicts are those
+  of the table, and in the twelve rounds they are the same.
+- **By D1 as it stood on 2026-12-27**, `surfaces` at rest would fail on GPU in
+  both sessions (0.120 ms above, band 0.086; 0.107, band 0.012), and on CPU in
+  the six rounds (0.152, band 0.140) but not in the twelve (0.095, band 0.215).
+- **The Canvas sets a text's string once**, so in the `typography` transition it
+  does not typeset the readout that changes, and does less work there than a
+  faithful one. How much less is not measured (issue #1524).
+
+**Not verified**: the clocks of the GPU and the CPU, the cause of the 30 Hz
+composition, why the painter's CPU mean is higher than on 2026-12-27 on every
+row, and any other phone.
+
+The evidence is in `docs/archive/2026-12-28-canvas-comparison-corrected/`, where
+`recompute.py` derives the numbers of this section from the logs, as
+`recompute.txt`. The rounds and the procedure are in
+`docs/design/android-toolchain.md`, "The six rows against the corrected Canvas
+(2026-12-28)".
+
 ## Consequences
 
 - **The first ten stories of epic #1441 cite D1, D2 and D3 by name**, and no
@@ -666,9 +786,11 @@ procedure are in `docs/design/android-toolchain.md`, "The six rows after step 2b
   comparison table against D1. That story was to close the epic. It did not,
   because on 2026-12-23 the GPU clause failed (ruling 1 above) and process CPU
   was not lower on `layout` at rest (ruling 2 above). In the reading of
-  2026-12-27 each of the six rows meets both clauses of D1 as amended. Whether
-  the epic closes is the owner's decision, and this record does not make it.
-  Story #1504 is an eleventh story of the epic that this record binds as well.
+  2026-12-28 five of the six rows meet D1, and the owner accepts the sixth,
+  `surfaces` at rest, as parity with its excess recorded; story #1518 carries
+  that excess. Whether the epic closes is the owner's decision, and this record
+  does not make it. Story #1504 is an eleventh story of the epic that this
+  record binds as well. Whether it closes is the owner's decision too.
 - **This record binds those stories and does not itself decide when the slice
   closes.** Epic #1441 is gating on v0.21 by the owner's ruling of 2026-09-05,
   which `docs/roadmap.md` records; that gating status, not this record, is what
@@ -683,15 +805,16 @@ procedure are in `docs/design/android-toolchain.md`, "The six rows after step 2b
   the specification.
 - **Every reading this record is met by lives elsewhere.** Where the painter
   stands today is in "Results against D1" above and in
-  `docs/design/android-toolchain.md`, "The six rows after step 2b (2026-12-27)".
-  The first per-scene `frameReady` cadence means and the shaded areas derived
-  with no device are in that file, "The Unity host's presented rate, and what
-  bounds it": PR #1409 landed that section and PR #1431 added the per-scene
-  cadence table to it. The first comparison against D1 is the section after it,
-  "The Unity painter beside a faithful Canvas (2026-12-23)", and its raw
-  readings are under `docs/archive/2026-12-23-v021-canvas-comparison/`. The raw
-  readings of the retake are under
-  `docs/archive/2026-12-27-canvas-comparison-retake/`.
+  `docs/design/android-toolchain.md`, "The six rows against the corrected Canvas
+  (2026-12-28)". The first per-scene `frameReady` cadence means and the shaded
+  areas derived with no device are in that file, "The Unity host's presented
+  rate, and what bounds it": PR #1409 landed that section and PR #1431 added the
+  per-scene cadence table to it. The first comparison against D1 is the section
+  after it, "The Unity painter beside a faithful Canvas (2026-12-23)", and its
+  raw readings are under `docs/archive/2026-12-23-v021-canvas-comparison/`. The
+  raw readings of the two later comparisons are under
+  `docs/archive/2026-12-27-canvas-comparison-retake/` and
+  `docs/archive/2026-12-28-canvas-comparison-corrected/`.
 
 ## Alternatives considered
 
@@ -711,9 +834,19 @@ procedure are in `docs/design/android-toolchain.md`, "The six rows after step 2b
   `brg-draw-command-order-is-not-guaranteed.md` D5 measured — a draw command
   carrying `HasSortingPosition` names exactly one visible instance. Story #1447
   reads what that shape costs on the device before story #1448 is written.
-- **A tolerance above the Canvas, 5 %.** Proposed and refused by the owner: the
-  criterion is at or below, and story #1450's pass is what makes "below"
-  reachable.
+- **A tolerance above the Canvas, 5 %.** Proposed and refused by the owner on
+  2026-09-05: the criterion was then at or below, and story #1450's pass was
+  what was expected to make "below" reachable. The allowance of 2026-12-28 is a
+  share of the frame budget and not of the Canvas's time.
+- **An allowance of 10 % of the Canvas's frame** (2026-12-28 amendment, as are
+  the two below). The owner's first wording. 1 % of the budget replaced it,
+  because a relative allowance scales with the scene's cost and grows on a heavy
+  scene.
+- **An allowance on the total only.** Not taken: the owner ruled that the GPU
+  and the CPU are compared separately, and then the total. A total alone would
+  let a gain on one hide a loss on the other.
+- **Removing the 0.036 ms on `surfaces` at rest before recording.** Not taken by
+  the owner, who accepts the row as parity; story #1518 carries the excess.
 - **Keeping "lower" on CPU at rest, and holding the epic open on story #1518**
   (2026-12-27 amendment). Not taken by the owner: what is left at rest is one
   tick and the submission of the draws, and the Canvas probably pays a similar

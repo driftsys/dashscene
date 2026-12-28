@@ -253,14 +253,16 @@ nine are built, and the tenth, #1451, is complete by the owner's ruling of
 painter the settle path, the dirty-range upload, the ordered draw pass, the fast
 paths and the occlusion pass.
 
-**The six rows were taken again on 2026-12-27, and each meets the GPU and the
-CPU clause as the owner amended them on that date.** The epic is open, and
-closing it is the owner's decision. In the first reading, story #1451's of
-2026-12-23, the painter's GPU time was 3.1 to 5.1 times the Canvas's on all six
-rows, and its process CPU was lower on five rows of six. The rulings and the
-verdicts are in the record named above, and the readings in
+**The six rows were taken again on 2026-12-28, against a corrected Canvas and by
+the criterion as the owner amended it on that date. Five meet it. `surfaces` at
+rest meets it on GPU and on CPU; its total has no result, slightly over the
+allowance, and the owner accepts the row as parity with that excess recorded.**
+The epic is open, and closing it is the owner's decision. In the first reading,
+story #1451's of 2026-12-23, the painter's GPU time was 3.1 to 5.1 times the
+Canvas's on all six rows, and its process CPU was lower on five rows of six. The
+rulings and the verdicts are in the record named above, and the readings in
 [`design/android-toolchain.md`](design/android-toolchain.md), "The six rows
-after step 2b (2026-12-27)".
+against the corrected Canvas (2026-12-28)".
 
 - **The GPU rows.** Story #1504, an eleventh story, works on the painter's cost
   per shaded pixel. Its steps are built, all on the ordered path: the vertex
@@ -268,8 +270,9 @@ after step 2b (2026-12-27)".
   arithmetic there, within R-T5, and draws each run with a program for its kind
   of paint and its clip state; and step 2b adds programs per gradient type and
   for square solids, and draws strokes without their empty middle.
-- **The CPU rows at rest.** The painter is level with the Canvas there, and not
-  lower. Story #1518 holds the work that would take it lower, and the owner
+- **The CPU rows at rest.** The painter is within the allowance there, and not
+  measurably lower than the Canvas. Story #1518 holds the work that would take
+  it lower, and carries the excess of the total on `surfaces`; the owner
   deferred it to `v1`.
 - **The measuring tool** does not compute the CPU divisor that the record names
   yet: issue #1519.

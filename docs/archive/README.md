@@ -14,7 +14,7 @@ absolute path into a developer's home directory has been replaced by
 `<worktrees>/`, so a `git worktree add` line reads `<worktrees>/wt-lane-h-gpu`
 rather than naming one machine. Nineteen files were affected when the edit was
 made, on 2026-08-17, three of them predating v0.20. Files archived later follow
-the same rule, except in the five directories named further down.
+the same rule, except in the six directories named further down.
 
 It is a departure from verbatim, recorded here because that is the contract.
 The substitution is mechanical.
@@ -25,10 +25,11 @@ two directories in one command, so its primary checkout reads
 `<primary-checkout>` and only its worktree directory reads `<worktrees>/`. In
 `2026-12-23-v021-canvas-comparison/`, `2026-12-24-painter-fragment-reads/`,
 `2026-12-24-painter-run-programs/`,
-`2026-12-26-painter-remaining-fragment-cost/` and
-`2026-12-27-canvas-comparison-retake/`, a path into the Android SDK reads
+`2026-12-26-painter-remaining-fragment-cost/`,
+`2026-12-27-canvas-comparison-retake/` and
+`2026-12-28-canvas-comparison-corrected/`, a path into the Android SDK reads
 `<android-sdk>/`, and in the second, third and fourth a path into a session's
-temporary directory reads `<scratch>/`. In the last two the phone's serial
+temporary directory reads `<scratch>/`. In the last three the phone's serial
 number reads `<device-serial>`.
 
 **A second departure, 2026-08-18.** One sentence in

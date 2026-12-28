@@ -1,0 +1,270 @@
+## 1/2 recomputed against tables.txt
+cells compared 384 mismatches 0
+gpu  surfaces   rest       all    P 2.0450 C 1.9253 d +0.1197 band 0.0860 (P 0.0860 C 0.0160) met; D1 above band True
+gpu  surfaces   rest       no r4  P 2.0320 C 1.9236 d +0.1084 band 0.0140 (P 0.0140 C 0.0120) met; D1 above band True
+gpu  surfaces   rest       no two P 2.0320 C 1.9253 d +0.1067 band 0.0160 (P 0.0140 C 0.0160) met; D1 above band True
+gpu  surfaces   rest       no r6  P 2.0472 C 1.9252 d +0.1220 band 0.0860 (P 0.0860 C 0.0160) met; D1 above band True
+gpu  surfaces   transition all    P 1.9850 C 1.9260 d +0.0590 band 0.1540 (P 0.0140 C 0.1540) met; D1 above band False
+gpu  surfaces   transition no r4  P 1.9836 C 1.9016 d +0.0820 band 0.0160 (P 0.0100 C 0.0160) met; D1 above band True
+gpu  surfaces   transition no two P 1.9850 C 1.9016 d +0.0834 band 0.0160 (P 0.0140 C 0.0160) met; D1 above band True
+gpu  surfaces   transition no r6  P 1.9864 C 1.9324 d +0.0540 band 0.1500 (P 0.0080 C 0.1500) met; D1 above band False
+gpu  typography rest       all    P 1.5107 C 1.5620 d -0.0513 band 0.0820 (P 0.0820 C 0.0100) met; D1 above band False
+gpu  typography rest       no r4  P 1.4984 C 1.5616 d -0.0632 band 0.0160 (P 0.0160 C 0.0100) met; D1 above band False
+gpu  typography rest       no two P 1.4984 C 1.5620 d -0.0636 band 0.0160 (P 0.0160 C 0.0100) met; D1 above band False
+gpu  typography rest       no r6  P 1.5124 C 1.5612 d -0.0488 band 0.0820 (P 0.0820 C 0.0100) met; D1 above band False
+gpu  typography transition all    P 1.5097 C 1.6097 d -0.1000 band 0.0420 (P 0.0420 C 0.0320) met; D1 above band False
+gpu  typography transition no r4  P 1.5080 C 1.6048 d -0.0968 band 0.0420 (P 0.0420 C 0.0080) met; D1 above band False
+gpu  typography transition no two P 1.5097 C 1.6048 d -0.0951 band 0.0420 (P 0.0420 C 0.0080) met; D1 above band False
+gpu  typography transition no r6  P 1.5088 C 1.6108 d -0.1020 band 0.0420 (P 0.0420 C 0.0320) met; D1 above band False
+gpu  layout     rest       all    P 1.4653 C 2.1180 d -0.6527 band 0.0660 (P 0.0660 C 0.0120) met; D1 above band False
+gpu  layout     rest       no r4  P 1.4556 C 2.1172 d -0.6616 band 0.0120 (P 0.0120 C 0.0120) met; D1 above band False
+gpu  layout     rest       no two P 1.4556 C 2.1180 d -0.6624 band 0.0120 (P 0.0120 C 0.0120) met; D1 above band False
+gpu  layout     rest       no r6  P 1.4664 C 2.1176 d -0.6512 band 0.0660 (P 0.0660 C 0.0120) met; D1 above band False
+gpu  layout     transition all    P 1.4427 C 2.1450 d -0.7023 band 0.0500 (P 0.0100 C 0.0500) met; D1 above band False
+gpu  layout     transition no r4  P 1.4416 C 2.1376 d -0.6960 band 0.0100 (P 0.0100 C 0.0100) met; D1 above band False
+gpu  layout     transition no two P 1.4427 C 2.1376 d -0.6949 band 0.0100 (P 0.0100 C 0.0100) met; D1 above band False
+gpu  layout     transition no r6  P 1.4428 C 2.1468 d -0.7040 band 0.0500 (P 0.0100 C 0.0500) met; D1 above band False
+cpu  surfaces   rest       all    P 7.3607 C 7.2092 d +0.1516 band 0.1399 (P 0.1399 C 0.0857) met; D1 above band True
+cpu  surfaces   rest       no r4  P 7.3581 C 7.2061 d +0.1520 band 0.1399 (P 0.1399 C 0.0857) met; D1 above band True
+cpu  surfaces   rest       no two P 7.3581 C 7.2092 d +0.1489 band 0.1399 (P 0.1399 C 0.0857) met; D1 above band True
+cpu  surfaces   rest       no r6  P 7.3694 C 7.2134 d +0.1560 band 0.1399 (P 0.1399 C 0.0857) met; D1 above band True
+cpu  surfaces   transition all    P 7.9631 C 8.5218 d -0.5587 band 0.1532 (P 0.1410 C 0.1532) met; D1 above band False
+cpu  surfaces   transition no r4  P 7.9656 C 8.5058 d -0.5401 band 0.1410 (P 0.1410 C 0.1130) met; D1 above band False
+cpu  surfaces   transition no two P 7.9631 C 8.5058 d -0.5427 band 0.1410 (P 0.1410 C 0.1130) met; D1 above band False
+cpu  surfaces   transition no r6  P 7.9479 C 8.5364 d -0.5885 band 0.1101 (P 0.0773 C 0.1101) met; D1 above band False
+cpu  typography rest       all    P 7.0314 C 6.9813 d +0.0501 band 0.4950 (P 0.4950 C 0.1257) met; D1 above band False
+cpu  typography rest       no r4  P 6.9706 C 6.9849 d -0.0144 band 0.1888 (P 0.1888 C 0.1257) met; D1 above band False
+cpu  typography rest       no two P 6.9706 C 6.9813 d -0.0107 band 0.1888 (P 0.1888 C 0.1257) met; D1 above band False
+cpu  typography rest       no r6  P 7.0468 C 6.9929 d +0.0539 band 0.4950 (P 0.4950 C 0.0950) met; D1 above band False
+cpu  typography transition all    P 7.6657 C 8.0417 d -0.3760 band 0.2339 (P 0.2339 C 0.2188) met; D1 above band False
+cpu  typography transition no r4  P 7.6763 C 8.0134 d -0.3371 band 0.2339 (P 0.2339 C 0.0893) met; D1 above band False
+cpu  typography transition no two P 7.6657 C 8.0134 d -0.3477 band 0.2339 (P 0.2339 C 0.0893) met; D1 above band False
+cpu  typography transition no r6  P 7.6407 C 8.0543 d -0.4137 band 0.2188 (P 0.1871 C 0.2188) met; D1 above band False
+cpu  layout     rest       all    P 6.8321 C 6.8458 d -0.0138 band 0.3725 (P 0.3725 C 0.1275) met; D1 above band False
+cpu  layout     rest       no r4  P 6.7827 C 6.8440 d -0.0613 band 0.1386 (P 0.1386 C 0.1275) met; D1 above band False
+cpu  layout     rest       no two P 6.7827 C 6.8458 d -0.0631 band 0.1386 (P 0.1386 C 0.1275) met; D1 above band False
+cpu  layout     rest       no r6  P 6.8473 C 6.8596 d -0.0124 band 0.3725 (P 0.3725 C 0.0907) met; D1 above band False
+cpu  layout     transition all    P 7.2137 C 7.7593 d -0.5455 band 0.2424 (P 0.2424 C 0.2147) met; D1 above band False
+cpu  layout     transition no r4  P 7.2316 C 7.7320 d -0.5004 band 0.2356 (P 0.2356 C 0.1080) met; D1 above band False
+cpu  layout     transition no two P 7.2137 C 7.7320 d -0.5182 band 0.2424 (P 0.2424 C 0.1080) met; D1 above band False
+cpu  layout     transition no r6  P 7.1831 C 7.7728 d -0.5896 band 0.2147 (P 0.1773 C 0.2147) met; D1 above band False
+cpui surfaces   rest       all    P 7.3636 C 7.2118 d +0.1517 band 0.1405 (P 0.1405 C 0.0857) met; D1 above band True
+cpui surfaces   rest       no r4  P 7.3613 C 7.2075 d +0.1539 band 0.1405 (P 0.1405 C 0.0857) met; D1 above band True
+cpui surfaces   rest       no two P 7.3613 C 7.2118 d +0.1495 band 0.1405 (P 0.1405 C 0.0857) met; D1 above band True
+cpui surfaces   rest       no r6  P 7.3728 C 7.2161 d +0.1567 band 0.1405 (P 0.1405 C 0.0857) met; D1 above band True
+cpui surfaces   transition all    P 7.9641 C 8.5212 d -0.5570 band 0.1565 (P 0.1468 C 0.1565) met; D1 above band False
+cpui surfaces   transition no r4  P 7.9660 C 8.5049 d -0.5389 band 0.1468 (P 0.1468 C 0.1124) met; D1 above band False
+cpui surfaces   transition no two P 7.9641 C 8.5049 d -0.5408 band 0.1468 (P 0.1468 C 0.1124) met; D1 above band False
+cpui surfaces   transition no r6  P 7.9482 C 8.5362 d -0.5880 band 0.1094 (P 0.0784 C 0.1094) met; D1 above band False
+cpui typography rest       all    P 7.0163 C 6.9697 d +0.0466 band 0.5068 (P 0.5068 C 0.1370) met; D1 above band False
+cpui typography rest       no r4  P 6.9532 C 6.9759 d -0.0227 band 0.1859 (P 0.1859 C 0.1370) met; D1 above band False
+cpui typography rest       no two P 6.9532 C 6.9697 d -0.0165 band 0.1859 (P 0.1859 C 0.1370) met; D1 above band False
+cpui typography rest       no r6  P 7.0302 C 6.9815 d +0.0487 band 0.5068 (P 0.5068 C 0.1131) met; D1 above band False
+cpui typography transition all    P 7.6608 C 8.0375 d -0.3767 band 0.2143 (P 0.2143 C 0.2073) met; D1 above band False
+cpui typography transition no r4  P 7.6720 C 8.0099 d -0.3379 band 0.2143 (P 0.2143 C 0.0828) met; D1 above band False
+cpui typography transition no two P 7.6608 C 8.0099 d -0.3491 band 0.2143 (P 0.2143 C 0.0828) met; D1 above band False
+cpui typography transition no r6  P 7.6387 C 8.0514 d -0.4127 band 0.2025 (P 0.1830 C 0.2025) met; D1 above band False
+cpui layout     rest       all    P 6.8349 C 6.8481 d -0.0133 band 0.3689 (P 0.3689 C 0.1304) met; D1 above band False
+cpui layout     rest       no r4  P 6.7859 C 6.8457 d -0.0598 band 0.1367 (P 0.1367 C 0.1304) met; D1 above band False
+cpui layout     rest       no two P 6.7859 C 6.8481 d -0.0622 band 0.1367 (P 0.1367 C 0.1304) met; D1 above band False
+cpui layout     rest       no r6  P 6.8507 C 6.8619 d -0.0112 band 0.3689 (P 0.3689 C 0.0966) met; D1 above band False
+cpui layout     transition all    P 7.2200 C 7.7662 d -0.5462 band 0.2321 (P 0.2321 C 0.2221) met; D1 above band False
+cpui layout     transition no r4  P 7.2370 C 7.7388 d -0.5018 band 0.2271 (P 0.2271 C 0.1199) met; D1 above band False
+cpui layout     transition no two P 7.2200 C 7.7388 d -0.5188 band 0.2321 (P 0.2321 C 0.1199) met; D1 above band False
+cpui layout     transition no r6  P 7.1906 C 7.7812 d -0.5905 band 0.2221 (P 0.1692 C 0.2221) met; D1 above band False
+## 3 30 Hz
+now 4 rest painter surfaces comp 787 miss 720 share 30-36ms 0.917 composed/s 31.4 player fps 60.00 rr 60 sw 0, client 787, unread 0
+now 4 rest painter typography comp 825 miss 685 share 30-36ms 0.831 composed/s 32.9 player fps 59.99 rr 60 sw 0, client 825, unread 158
+now 4 rest painter layout comp 831 miss 680 share 30-36ms 0.820 composed/s 33.1 player fps 59.99 rr 60 sw 0, client 831, unread 143
+now 4 transition canvas surfaces comp 809 miss 698 share 30-36ms 0.865 composed/s 32.3 player fps 59.99 rr 60 sw 0, client 809, unread 0
+now 4 transition canvas typography comp 856 miss 657 share 30-36ms 0.768 composed/s 34.1 player fps 59.99 rr 60 sw 0, client 856, unread 195
+now 4 transition canvas layout comp 852 miss 660 share 30-36ms 0.775 composed/s 34.0 player fps 59.99 rr 60 sw 0, client 852, unread 213
+now 6 rest none surfaces comp 812 miss 695 share 30-36ms 0.857 composed/s 32.4 player fps 59.99 rr ? sw 0, client 812, unread 0
+now 6 rest none typography comp 846 miss 664 share 30-36ms 0.784 composed/s 33.8 player fps 59.99 rr 60 sw 0, client 846, unread 0
+now 6 rest none layout comp 845 miss 666 share 30-36ms 0.790 composed/s 33.7 player fps 59.99 rr 60 sw 0, client 845, unread 0
+last 6 rest none surfaces comp 807 miss 715 share 30-36ms 0.887 composed/s 32.0 player fps 60.01 rr 60 sw 0, client 807, unread 0
+last 6 rest none typography comp 855 miss 673 share 30-36ms 0.785 composed/s 33.9 player fps 60.02 rr 60 sw 0, client 855, unread 0
+last 6 rest none layout comp 838 miss 676 share 30-36ms 0.806 composed/s 33.4 player fps 60.02 rr 60 sw 0, client 838, unread 0
+client==composed everywhere True
+## 4 missed by launch in time order
+now r1-rest-painter pos 1 min 0.0 gap s - missed [5, 1, 2]
+now r1-rest-canvas pos 2 min 2.8 gap s -7 missed [3, 2, 13]
+now r1-rest-none pos 3 min 5.6 gap s -7 missed [11, 1, 13]
+now r1-transition-painter pos 4 min 8.4 gap s -7 missed [11, 18, 20]
+now r1-transition-canvas pos 5 min 11.2 gap s -6 missed [47, 56, 25]
+now r2-transition-canvas pos 1 min 25.5 gap s 679 missed [21, 5, 17]
+now r2-transition-painter pos 2 min 28.3 gap s -5 missed [16, 7, 17]
+now r2-rest-none pos 3 min 31.1 gap s -6 missed [14, 8, 13]
+now r2-rest-canvas pos 4 min 33.9 gap s -7 missed [34, 21, 23]
+now r2-rest-painter pos 5 min 36.7 gap s -7 missed [47, 31, 37]
+now r3-rest-painter pos 1 min 39.6 gap s -4 missed [17, 9, 10]
+now r3-rest-canvas pos 2 min 42.4 gap s -7 missed [4, 1, 5]
+now r3-rest-none pos 3 min 45.2 gap s -6 missed [13, 20, 13]
+now r3-transition-painter pos 4 min 48.0 gap s -7 missed [14, 8, 10]
+now r3-transition-canvas pos 5 min 50.8 gap s -6 missed [1, 1, 4]
+now r4-transition-canvas pos 1 min 65.2 gap s 690 missed [698, 657, 660]
+now r4-transition-painter pos 2 min 68.0 gap s -6 missed [35, 19, 16]
+now r4-rest-none pos 3 min 70.8 gap s -6 missed [28, 23, 66]
+now r4-rest-canvas pos 4 min 73.6 gap s -6 missed [55, 31, 32]
+now r4-rest-painter pos 5 min 76.5 gap s -6 missed [720, 685, 680]
+now r5-rest-painter pos 1 min 79.4 gap s -1 missed [5, 10, 9]
+now r5-rest-canvas pos 2 min 82.2 gap s -6 missed [74, 7, 43]
+now r5-rest-none pos 3 min 85.0 gap s -6 missed [7, 8, 9]
+now r5-transition-painter pos 4 min 87.8 gap s -6 missed [30, 12, 14]
+now r5-transition-canvas pos 5 min 90.6 gap s -6 missed [50, 25, 54]
+now r6-transition-canvas pos 1 min 107.4 gap s 834 missed [3, 2, 8]
+now r6-transition-painter pos 2 min 110.2 gap s -7 missed [7, 15, 2]
+now r6-rest-none pos 3 min 113.0 gap s -6 missed [695, 664, 666]
+now r6-rest-canvas pos 4 min 116.4 gap s 28 missed [24, 15, 15]
+now r6-rest-painter pos 5 min 119.2 gap s -7 missed [8, 11, 9]
+now all launch totals (n, mean, median):
+    rest painter (6, 382.7, 32.0)
+    rest canvas (6, 67, 66.0)
+    rest none (6, 378.7, 40.5)
+    transition painter (6, 45.2, 44.5)
+    transition canvas (6, 389, 85.5)
+    transition none None
+    * painter (12, 213.9, 38.0)
+    * canvas (12, 228, 66.0)
+    * none (6, 378.7, 40.5)
+    pos 1 (6, 356.5, 30.0)
+    pos 2 (6, 47.7, 32.0)
+    pos 3 (6, 378.7, 40.5)
+    pos 4 (6, 64.5, 55.0)
+    pos 5 (6, 415.2, 121.5)
+     painter first of pair (6, 34.2, 34.0) second (6, 393.7, 55.0)
+     canvas first of pair (6, 386.8, 66.0) second (6, 69.2, 71.0)
+    round 1 (5, 45.6, 25)
+    round 2 (5, 62.2, 43)
+    round 3 (5, 26, 32)
+    round 4 (5, 881, 118)
+    round 5 (5, 71.4, 56)
+    round 6 (5, 428.8, 28)
+now without 30Hz launches launch totals (n, mean, median):
+    rest painter (5, 42.2, 28)
+    rest canvas (6, 67, 66.0)
+    rest none (5, 49.4, 35)
+    transition painter (6, 45.2, 44.5)
+    transition canvas (5, 63.8, 43)
+    transition none None
+    * painter (11, 43.8, 36)
+    * canvas (11, 65.5, 54)
+    * none (5, 49.4, 35)
+    pos 1 (5, 24.8, 24)
+    pos 2 (6, 47.7, 32.0)
+    pos 3 (5, 49.4, 35)
+    pos 4 (6, 64.5, 55.0)
+    pos 5 (5, 81.2, 115)
+     painter first of pair (6, 34.2, 34.0) second (5, 55.4, 40)
+     canvas first of pair (5, 61.2, 54) second (6, 69.2, 71.0)
+    round 1 (5, 45.6, 25)
+    round 2 (5, 62.2, 43)
+    round 3 (5, 26, 32)
+    round 4 (3, 101.7, 117)
+    round 5 (5, 71.4, 56)
+    round 6 (4, 29.8, 26.0)
+last r1-rest-painter pos 1 min 0.0 gap s - missed [8, 7, 0]
+last r1-rest-canvas pos 2 min 2.8 gap s -5 missed [1, 4, 4]
+last r1-rest-none pos 3 min 5.7 gap s -4 missed [6, 3, 16]
+last r1-transition-painter pos 4 min 8.6 gap s -1 missed [8, 8, 3]
+last r1-transition-canvas pos 5 min 11.5 gap s 1 missed [6, 1, 1]
+last r2-transition-canvas pos 1 min 27.0 gap s 756 missed [12, 17, 6]
+last r2-transition-painter pos 2 min 30.2 gap s 16 missed [3, 5, 10]
+last r2-rest-none pos 3 min 33.4 gap s 14 missed [2, 10, 3]
+last r2-rest-canvas pos 4 min 36.5 gap s 13 missed [2, 2, 17]
+last r2-rest-painter pos 5 min 45.9 gap s 388 missed [13, 13, 16]
+last r3-rest-painter pos 1 min 49.1 gap s 21 missed [3, 3, 1]
+last r3-rest-canvas pos 2 min 52.3 gap s 13 missed [4, 6, 5]
+last r3-rest-none pos 3 min 55.3 gap s 4 missed [5, 4, 4]
+last r3-transition-painter pos 4 min 58.2 gap s 2 missed [4, 22, 2]
+last r3-transition-canvas pos 5 min 61.2 gap s 4 missed [2, 2, 0]
+last r4-transition-canvas pos 1 min 76.9 gap s 765 missed [5, 5, 4]
+last r4-transition-painter pos 2 min 79.7 gap s -4 missed [5, 4, 4]
+last r4-rest-none pos 3 min 82.6 gap s -3 missed [29, 11, 11]
+last r4-rest-canvas pos 4 min 85.4 gap s -5 missed [20, 19, 24]
+last r4-rest-painter pos 5 min 88.4 gap s 2 missed [12, 8, 19]
+last r5-rest-painter pos 1 min 91.3 gap s 0 missed [19, 8, 5]
+last r5-rest-canvas pos 2 min 94.1 gap s -5 missed [52, 25, 33]
+last r5-rest-none pos 3 min 97.0 gap s -4 missed [23, 5, 14]
+last r5-transition-painter pos 4 min 99.9 gap s 2 missed [9, 27, 10]
+last r5-transition-canvas pos 5 min 103.3 gap s 25 missed [9, 11, 11]
+last r6-transition-canvas pos 1 min 118.2 gap s 722 missed [36, 9, 15]
+last r6-transition-painter pos 2 min 121.1 gap s -4 missed [42, 13, 18]
+last r6-rest-none pos 3 min 124.0 gap s -2 missed [715, 673, 676]
+last r6-rest-canvas pos 4 min 126.8 gap s -4 missed [36, 24, 41]
+last r6-rest-painter pos 5 min 129.7 gap s -2 missed [81, 34, 35]
+last all launch totals (n, mean, median):
+    rest painter (6, 47.5, 35.5)
+    rest canvas (6, 53.2, 42.0)
+    rest none (6, 368.3, 33.5)
+    transition painter (6, 32.8, 23.5)
+    transition canvas (6, 25.3, 22.5)
+    transition none None
+    * painter (12, 40.2, 30.0)
+    * canvas (12, 39.2, 26.0)
+    * none (6, 368.3, 33.5)
+    pos 1 (6, 27.2, 23.5)
+    pos 2 (6, 39.7, 16.5)
+    pos 3 (6, 368.3, 33.5)
+    pos 4 (6, 46.3, 37.0)
+    pos 5 (6, 45.7, 35.0)
+     painter first of pair (6, 24.5, 23.5) second (6, 55.8, 40.5)
+     canvas first of pair (6, 49, 47.5) second (6, 29.5, 12.0)
+    round 1 (5, 15.2, 15)
+    round 2 (5, 26.2, 21)
+    round 3 (5, 13.4, 13)
+    round 4 (5, 36, 39)
+    round 5 (5, 52.2, 42)
+    round 6 (5, 489.6, 101)
+last without 30Hz launches launch totals (n, mean, median):
+    rest painter (6, 47.5, 35.5)
+    rest canvas (6, 53.2, 42.0)
+    rest none (5, 29.2, 25)
+    transition painter (6, 32.8, 23.5)
+    transition canvas (6, 25.3, 22.5)
+    transition none None
+    * painter (12, 40.2, 30.0)
+    * canvas (12, 39.2, 26.0)
+    * none (5, 29.2, 25)
+    pos 1 (6, 27.2, 23.5)
+    pos 2 (6, 39.7, 16.5)
+    pos 3 (5, 29.2, 25)
+    pos 4 (6, 46.3, 37.0)
+    pos 5 (6, 45.7, 35.0)
+     painter first of pair (6, 24.5, 23.5) second (6, 55.8, 40.5)
+     canvas first of pair (6, 49, 47.5) second (6, 29.5, 12.0)
+    round 1 (5, 15.2, 15)
+    round 2 (5, 26.2, 21)
+    round 3 (5, 13.4, 13)
+    round 4 (5, 36, 39)
+    round 5 (5, 52.2, 42)
+    round 6 (4, 96, 87.0)
+## 4b effect of missed frames, deviation from the mean of the same row and renderer over launches at 60 Hz
+now gpu 60 Hz windows: slope +0.00189 ms per 10 missed, r +0.47, n 66; 30 Hz minus 60 Hz mean: [('surfaces', 'rest', 'painter', 0.078), ('surfaces', 'transition', 'canvas', 0.146), ('typography', 'rest', 'painter', 0.074), ('typography', 'transition', 'canvas', 0.029), ('layout', 'rest', 'painter', 0.058), ('layout', 'transition', 'canvas', 0.044)]
+    >=15 missed minus <15, per row: {('surfaces', 'rest', 'painter'): (3, 2, 0.0067), ('surfaces', 'rest', 'canvas'): (2, 4, 0.0095), ('surfaces', 'transition', 'painter'): (3, 3, 0.0033), ('surfaces', 'transition', 'canvas'): (2, 3, 0.0093), ('typography', 'rest', 'painter'): (4, 1, 0.0095), ('typography', 'rest', 'canvas'): (3, 3, 0.004), ('typography', 'transition', 'painter'): (3, 3, 0.0153), ('typography', 'transition', 'canvas'): (3, 2, 0.0037), ('layout', 'rest', 'painter'): (4, 1, 0.0055), ('layout', 'rest', 'canvas'): (2, 4, 0.0015), ('layout', 'transition', 'painter'): (3, 3, 0.0), ('layout', 'transition', 'canvas'): (2, 3, 0.006)} mean 0.0062
+now cpu 60 Hz windows: slope -0.01294 ms per 10 missed, r -0.35, n 66; 30 Hz minus 60 Hz mean: [('surfaces', 'rest', 'painter', 0.016), ('surfaces', 'transition', 'canvas', 0.096), ('typography', 'rest', 'painter', 0.365), ('typography', 'transition', 'canvas', 0.17), ('layout', 'rest', 'painter', 0.296), ('layout', 'transition', 'canvas', 0.164)]
+    >=15 missed minus <15, per row: {('surfaces', 'rest', 'painter'): (3, 2, -0.0579), ('surfaces', 'rest', 'canvas'): (2, 4, -0.0488), ('surfaces', 'transition', 'painter'): (3, 3, -0.0002), ('surfaces', 'transition', 'canvas'): (2, 3, 0.0013), ('typography', 'rest', 'painter'): (4, 1, -0.1624), ('typography', 'rest', 'canvas'): (3, 3, -0.0682), ('typography', 'transition', 'painter'): (3, 3, -0.0241), ('typography', 'transition', 'canvas'): (3, 2, -0.0191), ('layout', 'rest', 'painter'): (4, 1, -0.0953), ('layout', 'rest', 'canvas'): (2, 4, -0.0791), ('layout', 'transition', 'painter'): (3, 3, -0.13), ('layout', 'transition', 'canvas'): (2, 3, -0.0139)} mean -0.0581
+last gpu 60 Hz windows: slope +0.00216 ms per 10 missed, r +0.41, n 72; 30 Hz minus 60 Hz mean: []
+    >=15 missed minus <15, per row: {('surfaces', 'rest', 'painter'): (4, 2, 0.0045), ('surfaces', 'rest', 'canvas'): (3, 3, 0.01), ('surfaces', 'transition', 'painter'): (5, 1, 0.0024), ('surfaces', 'transition', 'canvas'): (5, 1, 0.0092), ('typography', 'rest', 'painter'): (5, 1, 0.0008), ('typography', 'rest', 'canvas'): (3, 3, 0.0027), ('typography', 'transition', 'painter'): (4, 2, 0.0325), ('typography', 'transition', 'canvas'): (5, 1, 0.0032), ('layout', 'rest', 'painter'): (3, 3, 0.0053), ('layout', 'rest', 'canvas'): (2, 4, 0.0035), ('layout', 'transition', 'painter'): (5, 1, 0.0024), ('layout', 'transition', 'canvas'): (5, 1, 0.0024)} mean 0.0066
+last cpu 60 Hz windows: slope -0.01648 ms per 10 missed, r -0.34, n 72; 30 Hz minus 60 Hz mean: []
+    >=15 missed minus <15, per row: {('surfaces', 'rest', 'painter'): (4, 2, 0.0366), ('surfaces', 'rest', 'canvas'): (3, 3, -0.1257), ('surfaces', 'transition', 'painter'): (5, 1, 0.067), ('surfaces', 'transition', 'canvas'): (5, 1, -0.0249), ('typography', 'rest', 'painter'): (5, 1, -0.126), ('typography', 'rest', 'canvas'): (3, 3, -0.0864), ('typography', 'transition', 'painter'): (4, 2, -0.0551), ('typography', 'transition', 'canvas'): (5, 1, -0.1236), ('layout', 'rest', 'painter'): (3, 3, -0.1667), ('layout', 'rest', 'canvas'): (2, 4, -0.0482), ('layout', 'transition', 'painter'): (5, 1, -0.1018), ('layout', 'transition', 'canvas'): (5, 1, -0.0242)} mean -0.0649
+## 4c the floor, r6 30 Hz
+surfaces [(0.696, 6.29, 11), (0.698, 6.339, 14), (0.698, 6.207, 13), (0.698, 6.22, 28), (0.69, 6.332, 7), (0.68, 6.43, 695)]
+typography [(0.7, 6.224, 1), (0.694, 6.231, 8), (0.696, 6.15, 20), (0.696, 6.087, 23), (0.69, 6.228, 8), (0.686, 6.275, 664)]
+layout [(0.69, 6.197, 13), (0.692, 6.203, 13), (0.698, 6.174, 13), (0.696, 6.14, 66), (0.69, 6.196, 9), (0.682, 6.273, 666)]
+## 5 duplicate or order check
+['r1-rest-painter', 'r1-rest-canvas', 'r1-rest-none', 'r1-transition-painter', 'r1-transition-canvas', 'r2-transition-canvas', 'r2-transition-painter', 'r2-rest-none', 'r2-rest-canvas', 'r2-rest-painter', 'r3-rest-painter', 'r3-rest-canvas', 'r3-rest-none', 'r3-transition-painter', 'r3-transition-canvas', 'r4-transition-canvas', 'r4-transition-painter', 'r4-rest-none', 'r4-rest-canvas', 'r4-rest-painter', 'r5-rest-painter', 'r5-rest-canvas', 'r5-rest-none', 'r5-transition-painter', 'r5-transition-canvas', 'r6-transition-canvas', 'r6-transition-painter', 'r6-rest-none', 'r6-rest-canvas', 'r6-rest-painter']
+windows 90 distinct starts 90
+## 6 between sessions
+gpu surfaces rest: painter +0.0130, canvas -0.1897 (without the two launches +0.0000, -0.1897); bands last 0.022 now 0.086 (without two 0.016); Canvas spreads 0.022 0.016; |canvas|>|drift|+both bands True, without two True; ranges canvas last 2.104-2.126 now 1.918-1.934
+gpu surfaces transition: painter +0.0010, canvas -0.1583 (without the two launches +0.0010, -0.1827); bands last 0.012 now 0.154 (without two 0.016); Canvas spreads 0.012 0.154; |canvas|>|drift|+both bands False, without two True; ranges canvas last 2.080-2.092 now 1.894-2.048
+gpu typography rest: painter +0.0053, canvas +0.0007 (without the two launches -0.0069, +0.0007); bands last 0.012 now 0.082 (without two 0.016); Canvas spreads 0.008 0.010; |canvas|>|drift|+both bands False, without two False; ranges canvas last 1.558-1.566 now 1.556-1.566
+gpu typography transition: painter +0.0113, canvas +0.0083 (without the two launches +0.0113, +0.0035); bands last 0.044 now 0.042 (without two 0.042); Canvas spreads 0.010 0.032; |canvas|>|drift|+both bands False, without two False; ranges canvas last 1.596-1.606 now 1.602-1.634
+gpu layout rest: painter +0.0060, canvas -0.0063 (without the two launches -0.0037, -0.0063); bands last 0.010 now 0.066 (without two 0.012); Canvas spreads 0.008 0.012; |canvas|>|drift|+both bands False, without two False; ranges canvas last 2.120-2.128 now 2.110-2.122
+gpu layout transition: painter -0.0053, canvas +0.0090 (without the two launches -0.0053, +0.0016); bands last 0.010 now 0.050 (without two 0.010); Canvas spreads 0.010 0.050; |canvas|>|drift|+both bands False, without two False; ranges canvas last 2.130-2.140 now 2.132-2.182
+cpu surfaces rest: painter +0.1435, canvas +0.0193 (without the two launches +0.1408, +0.0193); bands last 0.194 now 0.140 (without two 0.140); Canvas spreads 0.194 0.086; |canvas|>|drift|+both bands False, without two False; ranges canvas last 7.076-7.270 now 7.175-7.261
+cpu surfaces transition: painter +0.0935, canvas -0.0261 (without the two launches +0.0935, -0.0421); bands last 0.181 now 0.153 (without two 0.141); Canvas spreads 0.151 0.153; |canvas|>|drift|+both bands False, without two False; ranges canvas last 8.489-8.639 now 8.448-8.602
+cpu typography rest: painter +0.1313, canvas +0.0533 (without the two launches +0.0704, +0.0533); bands last 0.288 now 0.495 (without two 0.189); Canvas spreads 0.288 0.126; |canvas|>|drift|+both bands False, without two False; ranges canvas last 6.803-7.090 now 6.923-7.049
+cpu typography transition: painter +0.0929, canvas +0.1072 (without the two launches +0.0929, +0.0789); bands last 0.163 now 0.234 (without two 0.234); Canvas spreads 0.163 0.219; |canvas|>|drift|+both bands False, without two False; ranges canvas last 7.832-7.994 now 7.964-8.183
+cpu layout rest: painter +0.1916, canvas +0.0634 (without the two launches +0.1422, +0.0634); bands last 0.285 now 0.372 (without two 0.139); Canvas spreads 0.133 0.127; |canvas|>|drift|+both bands False, without two False; ranges canvas last 6.734-6.867 now 6.777-6.904
+cpu layout transition: painter +0.0738, canvas +0.0961 (without the two launches +0.0738, +0.0688); bands last 0.173 now 0.242 (without two 0.242); Canvas spreads 0.142 0.215; |canvas|>|drift|+both bands False, without two False; ranges canvas last 7.589-7.731 now 7.681-7.896

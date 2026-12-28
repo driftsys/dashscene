@@ -1,0 +1,104 @@
+
+# The same verdict tables without round 4, whose launches r4-rest-painter and r4-transition-canvas ran while the compositor composed at 30 Hz
+
+## Verdicts, GPU, ms, A = 0.167
+
+| scene | state | painter | Canvas | difference | band | new rule | D1 as on main | both means below the refresh period |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| surfaces | rest | 2.032 | 1.924 | +0.108 | 0.014 | met | failed | yes |
+| surfaces | transition | 1.984 | 1.902 | +0.082 | 0.016 | met | failed | yes |
+| typography | rest | 1.498 | 1.562 | -0.063 | 0.016 | met | met | yes |
+| typography | transition | 1.508 | 1.605 | -0.097 | 0.042 | met | met | yes |
+| layout | rest | 1.456 | 2.117 | -0.662 | 0.012 | met | met | yes |
+| layout | transition | 1.442 | 2.138 | -0.696 | 0.010 | met | met | yes |
+
+## Verdicts, CPU, ms, A = 0.167
+
+| scene | state | painter | Canvas | difference | band | new rule | D1 as on main |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| surfaces | rest | 7.358 | 7.206 | +0.152 | 0.140 | met | failed |
+| surfaces | transition | 7.966 | 8.506 | -0.540 | 0.141 | met | met |
+| typography | rest | 6.971 | 6.985 | -0.014 | 0.189 | met | met |
+| typography | transition | 7.676 | 8.013 | -0.337 | 0.234 | met | met |
+| layout | rest | 6.783 | 6.844 | -0.061 | 0.139 | met | met |
+| layout | transition | 7.232 | 7.732 | -0.500 | 0.236 | met | met |
+
+## Verdicts, CPU under every count, ms (sum: composed plus missed, the count that decides)
+
+| scene | state | count | painter | Canvas | difference | band | new rule | D1 as on main |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| surfaces | rest | sum | 7.358 | 7.206 | +0.152 | 0.140 | met | failed |
+| surfaces | rest | composed | 7.439 | 7.343 | +0.096 | 0.304 | met | met |
+| surfaces | rest | layer | 11.092 | 14.185 | -3.093 | 21.019 | met | met |
+| surfaces | rest | player | 7.357 | 7.205 | +0.151 | 0.136 | met | failed |
+| surfaces | transition | sum | 7.966 | 8.506 | -0.540 | 0.141 | met | met |
+| surfaces | transition | composed | 8.049 | 8.647 | -0.598 | 0.334 | met | met |
+| surfaces | transition | layer | 11.231 | 13.003 | -1.773 | 8.916 | met | no result |
+| surfaces | transition | player | 7.965 | 8.506 | -0.541 | 0.143 | met | met |
+| typography | rest | sum | 6.971 | 6.985 | -0.014 | 0.189 | met | met |
+| typography | rest | composed | 7.028 | 7.028 | +0.001 | 0.085 | met | met |
+| typography | rest | layer | 9.613 | 9.189 | +0.424 | 5.881 | no result | met |
+| typography | rest | player | 6.957 | 6.975 | -0.017 | 0.187 | met | met |
+| typography | transition | sum | 7.676 | 8.013 | -0.337 | 0.234 | met | met |
+| typography | transition | composed | 7.738 | 8.110 | -0.373 | 0.282 | met | met |
+| typography | transition | layer | 10.275 | 13.380 | -3.105 | 12.075 | met | no result |
+| typography | transition | player | 7.663 | 8.004 | -0.341 | 0.233 | met | met |
+| layout | rest | sum | 6.783 | 6.844 | -0.061 | 0.139 | met | met |
+| layout | rest | composed | 6.843 | 6.935 | -0.092 | 0.188 | met | met |
+| layout | rest | layer | 9.882 | 10.461 | -0.579 | 6.796 | met | met |
+| layout | rest | player | 6.782 | 6.845 | -0.063 | 0.140 | met | met |
+| layout | transition | sum | 7.232 | 7.732 | -0.500 | 0.236 | met | met |
+| layout | transition | composed | 7.292 | 7.845 | -0.553 | 0.305 | met | met |
+| layout | transition | layer | 10.799 | 11.791 | -0.992 | 6.414 | met | no result |
+| layout | transition | player | 7.232 | 7.732 | -0.500 | 0.234 | met | met |
+
+## Against the last session, GPU, ms
+
+| scene | state | painter last | painter now | painter drift | larger painter spread | Canvas last | Canvas now | Canvas movement | larger Canvas spread | Canvas movement minus painter drift | difference last | difference now |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| surfaces | rest | 2.032 | 2.032 | +0.000 | 0.014 | 2.115 | 1.924 | -0.191 | 0.022 | -0.191 | -0.083 | +0.108 |
+| surfaces | transition | 1.984 | 1.984 | -0.0004 | 0.010 | 2.084 | 1.902 | -0.182 | 0.016 | -0.182 | -0.100 | +0.082 |
+| typography | rest | 1.505 | 1.498 | -0.007 | 0.016 | 1.561 | 1.562 | +0.001 | 0.010 | +0.007 | -0.056 | -0.063 |
+| typography | transition | 1.498 | 1.508 | +0.010 | 0.044 | 1.601 | 1.605 | +0.004 | 0.010 | -0.006 | -0.103 | -0.097 |
+| layout | rest | 1.459 | 1.456 | -0.003 | 0.012 | 2.124 | 2.117 | -0.007 | 0.012 | -0.003 | -0.665 | -0.662 |
+| layout | transition | 1.448 | 1.442 | -0.006 | 0.010 | 2.136 | 2.138 | +0.002 | 0.010 | +0.008 | -0.688 | -0.696 |
+
+## Against the last session, CPU, ms
+
+| scene | state | painter last | painter now | painter drift | larger painter spread | Canvas last | Canvas now | Canvas movement | larger Canvas spread | Canvas movement minus painter drift | difference last | difference now |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| surfaces | rest | 7.217 | 7.358 | +0.141 | 0.140 | 7.190 | 7.206 | +0.016 | 0.194 | -0.125 | +0.027 | +0.152 |
+| surfaces | transition | 7.870 | 7.966 | +0.096 | 0.181 | 8.548 | 8.506 | -0.042 | 0.151 | -0.138 | -0.678 | -0.540 |
+| typography | rest | 6.900 | 6.971 | +0.071 | 0.193 | 6.928 | 6.985 | +0.057 | 0.288 | -0.014 | -0.028 | -0.014 |
+| typography | transition | 7.573 | 7.676 | +0.103 | 0.234 | 7.935 | 8.013 | +0.078 | 0.163 | -0.025 | -0.362 | -0.337 |
+| layout | rest | 6.640 | 6.783 | +0.143 | 0.285 | 6.782 | 6.844 | +0.062 | 0.133 | -0.081 | -0.142 | -0.061 |
+| layout | transition | 7.140 | 7.232 | +0.092 | 0.236 | 7.663 | 7.732 | +0.069 | 0.142 | -0.023 | -0.523 | -0.500 |
+
+## Missed frames, and intervals above 17 ms, all rounds together
+
+| scene | state | renderer | window | missed by round | missed | composed | layer histogram | display histogram |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| surfaces | rest | painter | 25 s | 5 47 17 5 8 | 82 | 7464 | 36 of 5303 (0.68 %) | 83 of 7454 (1.11 %) |
+| surfaces | rest | painter | 10 s | 2 2 2 35 0 | 41 | 2978 | 11 of 2288 (0.48 %) | 41 of 2968 (1.38 %) |
+| surfaces | rest | canvas | 25 s | 3 34 4 74 24 | 139 | 7395 | 40 of 4801 (0.83 %) | 139 of 7385 (1.88 %) |
+| surfaces | rest | canvas | 10 s | 0 0 4 37 0 | 41 | 2977 | 4 of 2613 (0.15 %) | 40 of 2967 (1.35 %) |
+| surfaces | transition | painter | 25 s | 11 16 14 30 7 | 78 | 7460 | 32 of 5391 (0.59 %) | 77 of 7450 (1.03 %) |
+| surfaces | transition | painter | 10 s | 3 3 0 28 0 | 34 | 2984 | 7 of 2554 (0.27 %) | 32 of 2974 (1.08 %) |
+| surfaces | transition | canvas | 25 s | 47 21 1 50 3 | 122 | 7427 | 33 of 5348 (0.62 %) | 125 of 7417 (1.69 %) |
+| surfaces | transition | canvas | 10 s | 0 22 0 32 0 | 54 | 2965 | 9 of 2358 (0.38 %) | 55 of 2955 (1.86 %) |
+| typography | rest | painter | 25 s | 1 31 9 10 11 | 62 | 7477 | 35 of 5678 (0.62 %) | 68 of 7467 (0.91 %) |
+| typography | rest | painter | 10 s | 2 8 2 6 0 | 18 | 3003 | 5 of 2619 (0.19 %) | 13 of 2993 (0.43 %) |
+| typography | rest | canvas | 25 s | 2 21 1 7 15 | 46 | 7503 | 28 of 5955 (0.47 %) | 50 of 7493 (0.67 %) |
+| typography | rest | canvas | 10 s | 12 0 3 5 0 | 20 | 2997 | 6 of 2544 (0.24 %) | 19 of 2987 (0.64 %) |
+| typography | transition | painter | 25 s | 18 7 8 12 15 | 60 | 7479 | 31 of 5684 (0.55 %) | 64 of 7469 (0.86 %) |
+| typography | transition | painter | 10 s | 2 1 1 0 2 | 6 | 3013 | 5 of 2735 (0.18 %) | 6 of 3003 (0.20 %) |
+| typography | transition | canvas | 25 s | 56 5 1 25 2 | 89 | 7453 | 37 of 5317 (0.70 %) | 97 of 7443 (1.30 %) |
+| typography | transition | canvas | 10 s | 0 4 0 76 1 | 81 | 2937 | 5 of 2411 (0.21 %) | 80 of 2927 (2.73 %) |
+| layout | rest | painter | 25 s | 2 37 10 9 9 | 67 | 7489 | 31 of 5450 (0.57 %) | 67 of 7479 (0.90 %) |
+| layout | rest | painter | 10 s | 2 1 5 3 1 | 12 | 3006 | 6 of 2424 (0.25 %) | 9 of 2996 (0.30 %) |
+| layout | rest | canvas | 25 s | 13 23 5 43 15 | 99 | 7461 | 35 of 5078 (0.69 %) | 96 of 7451 (1.29 %) |
+| layout | rest | canvas | 10 s | 2 1 5 32 0 | 40 | 2979 | 8 of 2451 (0.33 %) | 39 of 2969 (1.31 %) |
+| layout | transition | painter | 25 s | 20 17 10 14 2 | 63 | 7490 | 35 of 5188 (0.67 %) | 67 of 7480 (0.90 %) |
+| layout | transition | painter | 10 s | 2 2 1 4 0 | 9 | 3010 | 3 of 2663 (0.11 %) | 7 of 3000 (0.23 %) |
+| layout | transition | canvas | 25 s | 25 17 4 54 8 | 108 | 7454 | 38 of 5198 (0.73 %) | 110 of 7444 (1.48 %) |
+| layout | transition | canvas | 10 s | 3 11 0 3 0 | 17 | 3003 | 5 of 2549 (0.20 %) | 17 of 2993 (0.57 %) |

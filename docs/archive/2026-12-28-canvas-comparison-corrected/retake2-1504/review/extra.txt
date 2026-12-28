@@ -1,0 +1,28 @@
+now pairs without a 30 Hz launch 10 Canvas minus painter [10, 79, -37, 3, -26, -26, 100, 73, 26, -11] mean 19.1 above 0: 6 | second minus first [10, 79, 37, -3, -26, -26, 100, 73, -26, 11] mean 22.9 above 0: 6
+   r(missed, minutes) 0.09 r(missed, position) 0.44 n 27
+last pairs without a 30 Hz launch 12 Canvas minus painter [-6, -11, -21, 17, 8, -24, 24, 1, 78, -15, -49, -13] mean -0.9 above 0: 5 | second minus first [-6, -11, 21, -17, 8, -24, -24, -1, 78, -15, 49, 13] mean 5.9 above 0: 5
+   r(missed, minutes) 0.69 r(missed, position) 0.19 n 29
+refused:
+   c6-transition-1/surfaces-canvas/sf-timestats.txt (311, 292, True)
+   c6-transition-1/surfaces-none/sf-timestats.txt (308, 296, True)
+   c6-transition-1/surfaces-painter/sf-timestats.txt (307, 298, True)
+   c6-transition-1/typography-canvas/sf-timestats.txt (305, 299, False)
+retake2-1504 r4-rest-painter entries 1-6 (composed, missed, layer record) [(787, 720, True), (825, 685, True), (831, 680, True), (826, 684, True), (832, 681, True), (833, 682, True)]
+retake2-1504 r4-transition-canvas entries 1-6 (composed, missed, layer record) [(809, 698, True), (856, 657, True), (852, 660, True), (839, 671, True), (838, 673, True), (848, 664, True)]
+retake2-1504 r6-rest-none entries 1-6 (composed, missed, layer record) [(812, 695, False), (846, 664, True), (845, 666, True), (836, 676, True), (841, 669, True), (838, 673, True)]
+retake-1504 r6-rest-none entries 1-6 (composed, missed, layer record) [(807, 715, True), (855, 673, True), (838, 676, True), (829, 682, True), (833, 683, True), (900, 631, True)]
+retake2-1504 10 s windows missed painter [13, 17, 11, 10, 76, 3]
+retake2-1504 10 s windows missed canvas [17, 38, 12, 32, 185, 1]
+retake-1504 10 s windows missed painter [8, 1, 4, 6, 2, 21]
+retake-1504 10 s windows missed canvas [6, 4, 20, 63, 4, 6]
+logs 49 error lines 0
+painter picture surfaces same bytes True
+painter picture typography same bytes True
+painter picture layout same bytes True
+GPU windows a launch and scene {5}
+round 1 battery 24.5 25.5 14
+round 2 battery 25.5 25.7 14
+round 3 battery 25.7 25.8 14
+round 4 battery 25.7 25.8 14
+round 5 battery 25.6 25.7 14
+round 6 battery 25.3 25.7 14
