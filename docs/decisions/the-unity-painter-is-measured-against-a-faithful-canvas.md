@@ -788,13 +788,13 @@ The evidence is in `docs/archive/2026-12-28-canvas-comparison-corrected/`, where
   was not lower on `layout` at rest (ruling 2 above). In the reading of
   2026-12-28 five of the six rows meet D1, and the owner accepts the sixth,
   `surfaces` at rest, as parity with its excess recorded; story #1518 carries
-  that excess. Whether the epic closes is the owner's decision, and this record
-  does not make it. Story #1504 is an eleventh story of the epic that this
-  record binds as well. Whether it closes is the owner's decision too.
+  that excess. Story #1504 is an eleventh story of the epic that this record
+  binds as well. The owner closed the epic and that story on 2026-12-28.
 - **This record binds those stories and does not itself decide when the slice
   closes.** Epic #1441 is gating on v0.21 by the owner's ruling of 2026-09-05,
   which `docs/roadmap.md` records; that gating status, not this record, is what
-  holds the slice open while epic #1441 is open.
+  held the slice open while the epic was open. Since 2026-12-28 the slice is
+  held open by gating epic #1107 alone.
 - **The budget record's D1 remains a separate obligation**, and meeting D1 here
   does not meet it. Every compositor reading a story takes under D3 serves both
   records, so a story reports its scene against both; issues #1413 and #1293
@@ -875,8 +875,8 @@ The evidence is in `docs/archive/2026-12-28-canvas-comparison-corrected/`, where
 - **The cheapest possible Canvas as the baseline.** Refused as the criterion:
   flat `Image`s and legacy `Text` are not the same picture. It may still be read
   once as a floor, and no story here does so.
-- **Placing the work on the non-gating epic #1120.** Refused: the owner wants
-  the slice held open on this criterion, which is why #1441 is gating.
+- **Placing the work on the non-gating epic #1120.** Refused: the owner wanted
+  the slice held open on this criterion, which is why #1441 was made gating.
 - **Occlusion in the C# packer alone.** The first draft of the mechanism,
   refused later the same day when the owner asked whether the work benefits the
   lean painter. One pass on the shared side costs a C ABI change and provides

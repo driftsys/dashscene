@@ -264,7 +264,8 @@ the readings are in `docs/design/android-toolchain.md`.
 specification and the plan of that step were held here while the branch was
 built, without a row in the table below. The commit that wrote their records
 archived both, as `2026-12-24-painter-run-programs.md` and
-`2026-12-24-painter-run-programs-plan.md`. The story is still open.
+`2026-12-24-painter-run-programs-plan.md`. The story was still open then; the
+owner closed it on 2026-12-28.
 
 **Eleven on the branch of story #1504's step 2b**, when its specification,
 `2026-12-26-painter-remaining-fragment-cost.md`, was added (2026-12-26).
@@ -274,7 +275,8 @@ was added later the same day.
 **Ten again, when that pair was archived** (2026-12-26). The step is built and
 has an interim reading on the phone. How it works and what was considered are in
 `docs/design/unity-csharp-host.md`, "Two draw paths", and the reading is in
-`docs/design/android-toolchain.md`. The story and its epic are still open.
+`docs/design/android-toolchain.md`. The story and its epic were still open then;
+the owner closed both on 2026-12-28.
 
 **Still ten after the Canvas baseline fix** (2026-12-27). Its specification and
 plan are one file, which was written here and archived in the same pull request

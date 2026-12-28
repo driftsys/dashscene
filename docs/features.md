@@ -351,9 +351,9 @@ Checked against `crates/dashscene-core/src/arena.rs`,
       the two GPU stories it carries are on v0.21: #1412, which was dropped as
       not planned, and #1413, which is open. The v1 hold stands for the rest.
       **The Unity renderer meets that budget** — one scene, on one phone, at 60
-      frames per second — since 2026-10-11. It does not meet the second bar set
-      for it, a comparison with Unity's own user-interface system; see the Unity
-      renderer in section 9.
+      frames per second — since 2026-10-11. It meets the second bar set for it,
+      a comparison with Unity's own user-interface system, but for one case that
+      the owner accepts as equal; see the Unity renderer in section 9.
 
 ## 6. The design file format
 
