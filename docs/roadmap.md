@@ -230,12 +230,12 @@ it depended on, and the revision notes written at its close — is in
 ### v0.21 — Unity and Android on target hardware — open
 
 **Four epics, three of which gate the slice.** #1106 (Unity) and #1107 (target
-hardware) were filed 2026-08-16 as the MVP pair; #1441 was added 2026-09-05 and
-gates beside them; #1120 holds what is not MVP and does not gate. **v0.21 closes
-when the three gating epics have closed.** #1106 closed on 2026-09-05; #1107 and
-#1441 remain. Whatever #1120 still holds at that point moves out rather than
-holding the slice open. The design findings are held on tracking issue #851 and
-must not be re-derived.
+hardware) were filed 2026-08-16 as the MVP pair; #1441 was added 2026-09-05 as a
+third gating epic; #1120 holds what is not MVP and does not gate. **v0.21 closes
+when the three gating epics have closed.** #1106 closed on 2026-09-05 and #1441
+on 2026-12-28; #1107 remains. Whatever #1120 still holds at that point moves out
+rather than holding the slice open. The design findings are held on tracking
+issue #851 and must not be re-derived.
 
 The MVP pair are two epics because the halves gate on different kinds of thing —
 #1106 on owner-supplied decisions and #1107 on a device — so one epic would have
@@ -243,9 +243,9 @@ made the whole slice read as blocked whenever either half was. Optimization and
 debt this slice motivates sit on #1120; anything that would read the same if
 v0.21 had never happened goes to `v1` instead.
 
-**#1441 measures the Unity painter beside a faithful uGUI Canvas**, on GPU and
-on CPU, on the target device. The epic gates the slice, which stays open while
-the epic is open. The ruling is
+**#1441 measured the Unity painter beside a faithful uGUI Canvas**, on GPU and
+on CPU, on the target device. The epic gated the slice until the owner closed it
+on 2026-12-28. The ruling is
 [`decisions/the-unity-painter-is-measured-against-a-faithful-canvas.md`](decisions/the-unity-painter-is-measured-against-a-faithful-canvas.md).
 Its first ten stories are #1442 to #1451, listed in the epic's table. The first
 nine are built, and the tenth, #1451, is complete by the owner's ruling of
@@ -257,19 +257,22 @@ paths and the occlusion pass.
 the criterion as the owner amended it on that date. Five meet it. `surfaces` at
 rest meets it on GPU and on CPU; its total has no result, slightly over the
 allowance, and the owner accepts the row as parity with that excess recorded.**
-The epic is open, and closing it is the owner's decision. In the first reading,
-story #1451's of 2026-12-23, the painter's GPU time was 3.1 to 5.1 times the
-Canvas's on all six rows, and its process CPU was lower on five rows of six. The
-rulings and the verdicts are in the record named above, and the readings in
+The owner closed the epic on 2026-12-28, with that row accepted. Stories #1448
+and #1450 and debts #1458, #1464, #1488, #1517, #1519 and #1524 under it were
+still open at that close. In the first reading, story #1451's of 2026-12-23, the
+painter's GPU time was 3.1 to 5.1 times the Canvas's on all six rows, and its
+process CPU was lower on five rows of six. The rulings and the verdicts are in
+the record named above, and the readings in
 [`design/android-toolchain.md`](design/android-toolchain.md), "The six rows
 against the corrected Canvas (2026-12-28)".
 
-- **The GPU rows.** Story #1504, an eleventh story, works on the painter's cost
-  per shaded pixel. Its steps are built, all on the ordered path: the vertex
-  stage reads the instance and parameter tables; step 2a computes the per-corner
-  arithmetic there, within R-T5, and draws each run with a program for its kind
-  of paint and its clip state; and step 2b adds programs per gradient type and
-  for square solids, and draws strokes without their empty middle.
+- **The GPU rows.** Story #1504, an eleventh story, worked on the painter's cost
+  per shaded pixel; the owner closed it on 2026-12-28. Its steps are built, all
+  on the ordered path: the vertex stage reads the instance and parameter tables;
+  step 2a computes the per-corner arithmetic there, within R-T5, and draws each
+  run with a program for its kind of paint and its clip state; and step 2b adds
+  programs per gradient type and for square solids, and draws strokes without
+  their empty middle.
 - **The CPU rows at rest.** The painter is within the allowance there, and not
   measurably lower than the Canvas. Story #1518 holds the work that would take
   it lower, and carries the excess of the total on `surfaces`; the owner
