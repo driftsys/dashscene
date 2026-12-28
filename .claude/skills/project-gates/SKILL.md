@@ -429,7 +429,7 @@ documentation-only diff most jobs skip. Read the individual jobs.
                       them together — and it stages the native library the
                       package does not ship, so it says nothing about a
                       released plugin layout (issue #1334). Takes a version
-                      and one of three actions: `run` opens the window a person
+                      and one of four actions: `run` opens the window a person
                       drives, `build` stops after the build, and `cycle` walks
                       every entry once — the scenes and the documents — quits,
                       and FAILS unless the player reported that all of them
@@ -440,11 +440,19 @@ documentation-only diff most jobs skip. Read the individual jobs.
                       when story #1342 added them. It also fails a player that
                       reports zero scenes, which is what a library without
                       `ds_demo_*` or a build without the define looks like —
-                      both leave the documents drawing perfectly. The one shape
-                      that
-                      reports rather than being watched, bounded in two stages
-                      — up to 90 s for the player's census line, then three
-                      seconds per entry plus thirty —
+                      both leave the documents drawing perfectly. A fourth
+                      action, `compare`, IS a check: it judges the painter and
+                      the Canvas baseline over the scenes, the documents without
+                      text and `unity/demo-producer`'s Canvas fixture, holds each
+                      pair of pictures to a band of its own, and holds what the
+                      Canvas shades to `unity/demo/canvas-census.txt`. Run it for
+                      a change of `Samples~/Showcase/Canvas*.cs`, of
+                      `DashsceneCanvasBaseline.cs` beside them, of
+                      `unity/demo/SpriteBake.shader`, or of
+                      `unity/demo-producer/src/canvas_fixture.rs`. `cycle`
+                      reports too, bounded in two stages — up to 90 s for the
+                      player's census line, then three seconds per entry plus
+                      thirty —
                       because a document that never draws and a player that
                       never exits look the same from outside. Anything else is
                       refused. Needs a Unity editor, so it is outside

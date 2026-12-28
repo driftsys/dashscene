@@ -235,7 +235,8 @@ fn the_pushed_index_and_label_are_set_when_the_entry_changes_and_not_per_frame()
     }
 }
 
-/// A judged entry ends before a GPU-time window can close.
+/// A judged entry ends, or takes its next pulse, before a GPU-time window can
+/// close.
 ///
 /// A closing window allocates, and a judged run with `-no-frame-cost` fails
 /// when a settled frame does. That flag does not disarm this instrument, so the

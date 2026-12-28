@@ -1,7 +1,7 @@
 // The faithful Canvas: a uGUI hierarchy built at load from the runtime's own
 // resolved rect table, and driven per frame from the lease's dirty set.
 //
-// Story #1444, to the eight fairness rules of
+// Story #1444, to the nine fairness rules of
 // `docs/decisions/the-unity-painter-is-measured-against-a-faithful-canvas.md`
 // D2. What each rule costs is where it is implemented:
 //
@@ -12,7 +12,8 @@
 //     comparison of two scenes rather than of two renderers.
 //  2. **One 9-sliced sprite per distinct shape**, from `CanvasSprites`, tinted
 //     through `Image.color`. A rect whose fill and stroke are both static solid
-//     colours is one `Image`; otherwise the fill and the stroke are two.
+//     colours is one `Image`; otherwise the fill and the stroke are two, and
+//     the stroke's leaves its empty middle out (`MakeRing`).
 //  3. **Gradients are baked** at the node's pixel size, EVERY kind — where the
 //     rule's letter bakes a linear one as a 256-texel strip stretched across the
 //     `Image`. `CanvasSprites.BakeGradient` carries the argument: a stretched
@@ -20,8 +21,10 @@
 //     a node with either would draw a hard square boundary, which is a different
 //     picture and rule 1 forbids that. Baked at load, which is the PNG a team
 //     ships moved to run time, and re-baked only when a row's stops differ from
-//     the ones the element cached.
-//  5. **`Apply` walks the dirty set and nothing else.** A Canvas that rewrote
+//     the ones the element cached, or once, when a clip box that the bake holds
+//     or the size of its node changes.
+//  5. **`Apply` loops over the dirty set alone**; beyond it, it touches only
+//     elements that share a mask with a dirty one. A Canvas that rewrote
 //     every element each frame would be the painter's advantage, and rule 5 says
 //     that advantage is not taken. `unity/package-gate`'s `canvas_baseline.rs`
 //     holds this method to exactly one loop over `frame.Dirty`.
@@ -30,17 +33,23 @@
 //     `FramePacker` over the same frame and keeps its `PackDiagnostics`, rather
 //     than counting refusals a second way that could disagree with the painter's
 //     while both looked right.
-//  7. **Nothing is culled.** Every rect the shown root holds becomes an element.
+//  7. **Nothing is culled.** Every rect the shown root holds becomes an element;
+//     its `Image`s are off where its clip leaves nothing of them.
 //  8. **`Isolate`** moves a rect the pulses dirty onto its own child `Canvas`,
 //     once, from the first pulse that touches it.
+//  9. **`Clip`** applies the rect's clip region, by the cheapest means that
+//     keeps the picture.
 //
 // Rule 4, text, is `CanvasText` — and it places one object per text NODE where
 // the rule says one per glyph RUN, because the producer reaches the text through
 // the run's anchor rect and so answers the whole node's string. `PlaceText`
 // carries that argument.
 //
-// Both departures are recorded in the decision record itself, under D2, so a
-// reader of the rules meets them there rather than only here.
+// The one `Image` of rule 2 is a sprite per shape and pair of colours, with a
+// white tint, because one tint cannot give two colours.
+//
+// All of these departures are recorded in the decision record itself, under D2,
+// so a reader of the rules meets them there rather than only here.
 //
 // **This file contains no `unsafe`.** A sample is copied into a consumer's
 // `Assets/` and compiles into `Assembly-CSharp`, which does not allow unsafe
@@ -49,6 +58,7 @@
 
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using Driftsys.Dashscene.BoundaryB;
 using TMPro;
 using UnityEngine;
@@ -71,7 +81,7 @@ namespace Driftsys.Dashscene.Samples
     /// `DashsceneShowcase.UpdateEdgeWidth` inverts to get the painter's
     /// `EdgeWidth`. Taking it from the camera rather than assuming a document is
     /// built at the drawable's extent is what lets the same code place a scene
-    /// (built at `Screen.width` by `Screen.height`, so the scalar is one) and a
+    /// (built at the drawable's extent, so the scalar is one) and a
     /// committed document (framed by `DemoBuild`'s own orthographic size).
     public readonly struct DocumentToCanvas
     {
@@ -295,6 +305,11 @@ namespace Driftsys.Dashscene.Samples
 
                 _elements[anchor].Text =
                     MakeText(_elements[anchor], run, _runAnchors[r], source, font);
+                if (_elements[anchor].Clips.Length > 0)
+                {
+                    _elements[anchor].Text.ForceMeshUpdate();
+                    ClipInk(_elements[anchor], _runAnchors[r], default);
+                }
             }
 
             _runs = System.Array.Empty<GlyphRun>();
@@ -441,21 +456,13 @@ namespace Driftsys.Dashscene.Samples
                 : default;
             element.StrokeWidth = entry.Stroke.Count > 0 ? stroke.Width * _map.Scale : 0.0f;
             element.StrokeAlign = entry.Stroke.Count > 0 ? stroke.Align : StrokeAlign.Inside;
-            element.Corners = new CornerRadii
-            {
-                TopLeft = entry.Corners.TopLeft * _map.Scale,
-                TopRight = entry.Corners.TopRight * _map.Scale,
-                BottomRight = entry.Corners.BottomRight * _map.Scale,
-                BottomLeft = entry.Corners.BottomLeft * _map.Scale,
-            };
+            element.Corners = Scaled(Clamped(entry.Corners, rect.W, rect.H), _map.Scale);
 
             element.Fill = MakeFill(element, entry, frame);
-            if (entry.Stroke.Count > 0)
+            element.OneImage = entry.Fill.Tag == PaintTag.Solid && entry.Stroke.Count > 0;
+            if (entry.Stroke.Count > 0 && !element.OneImage)
             {
-                element.Ring = MakeImage(element, "stroke");
-                element.Ring.sprite =
-                    _sprites.Ring(element.Corners, element.StrokeWidth, element.StrokeAlign);
-                element.Ring.type = Image.Type.Sliced;
+                MakeRing(element);
             }
 
             Place(element, rect);
@@ -486,6 +493,20 @@ namespace Driftsys.Dashscene.Samples
                     fill.type = Image.Type.Sliced;
                     return fill;
             }
+        }
+
+        /// The stroke's own `Image`, over the fill.
+        ///
+        /// **`fillCenter` is off**: uGUI's default draws the sprite's stretched
+        /// centre, which holds no ink here, and a transparent pixel costs what
+        /// any other does.
+        private void MakeRing(Element element)
+        {
+            element.Ring = MakeImage(element, StrokeName);
+            element.Ring.sprite =
+                _sprites.Ring(element.Corners, element.StrokeWidth, element.StrokeAlign);
+            element.Ring.type = Image.Type.Sliced;
+            element.Ring.fillCenter = false;
         }
 
         /// One `Image` under the element, grown past the node box by the sprite's
@@ -528,7 +549,8 @@ namespace Driftsys.Dashscene.Samples
             element.Rect.pivot = pivot;
             element.Rect.sizeDelta = new Vector2(rect.W, rect.H) * _map.Scale;
             element.Rect.anchoredPosition =
-                _map.Of(rect.X + rect.RotationAnchor.X, rect.Y + rect.RotationAnchor.Y);
+                _map.Of(rect.X + rect.RotationAnchor.X, rect.Y + rect.RotationAnchor.Y)
+                - (element.Under != null ? element.Under.Origin : Vector2.zero);
 
             // Negated: the document turns clockwise about a y-down axis, and a
             // uGUI z rotation turns counter-clockwise about a y-up one.
@@ -539,6 +561,8 @@ namespace Driftsys.Dashscene.Samples
         /// The node's colour, and a gradient re-baked only when its stops moved.
         private void Tint(Element element, in RectEntry rect, in PaintEntry entry, in DsFrame frame)
         {
+            Clip(element, rect, frame);
+
             // **The entry decides, not the element.** A rect the scene hides keeps
             // its row and interns to the default paint entry — no fill, no
             // stroke — so branching on what `Make` built would leave the Image
@@ -549,10 +573,26 @@ namespace Driftsys.Dashscene.Samples
             var hasFill = element.Fill != null && entry.Fill.Tag != PaintTag.None;
             if (element.Fill != null)
             {
-                element.Fill.enabled = hasFill;
+                element.Fill.enabled = hasFill && !element.Hidden;
             }
 
-            if (hasFill)
+            var strokes = FrameRows.Of<Stroke>(frame.Strokes);
+            var hasStroke = entry.Stroke.Count > 0 && entry.Stroke.Offset < strokes.Length;
+            if (element.OneImage && (hasFill || hasStroke))
+            {
+                var solids = FrameRows.Of<BoundaryB.Color>(frame.Solids);
+                if (hasFill && hasStroke && entry.Fill.Index < solids.Length
+                    && TintOneImage(
+                        element,
+                        Tinted(solids[(int)entry.Fill.Index], rect.Opacity),
+                        Tinted(strokes[(int)entry.Stroke.Offset].Color, rect.Opacity)))
+                {
+                    return;
+                }
+                SplitImage(element);
+            }
+
+            if (hasFill && !element.Hidden)
             {
                 if (element.GradientRow >= 0)
                 {
@@ -572,13 +612,10 @@ namespace Driftsys.Dashscene.Samples
             // The stroke's own half of the same rule, with the bound `Make`
             // applies and this did not: a row past the table is a corrupt frame,
             // which the painter reports and keeps drawing through.
-            var strokes = FrameRows.Of<Stroke>(frame.Strokes);
-            var hasRing = element.Ring != null
-                && entry.Stroke.Count > 0
-                && entry.Stroke.Offset < strokes.Length;
+            var hasRing = element.Ring != null && hasStroke;
             if (element.Ring != null)
             {
-                element.Ring.enabled = hasRing;
+                element.Ring.enabled = hasRing && !element.Hidden;
             }
 
             if (hasRing)
@@ -586,6 +623,467 @@ namespace Driftsys.Dashscene.Samples
                 element.Ring.color =
                     Tinted(strokes[(int)entry.Stroke.Offset].Color, rect.Opacity);
             }
+        }
+
+        /// Rule 2's one `Image` for a solid fill and a solid stroke, and whether
+        /// the element can stay one.
+        ///
+        /// The rect's opacity is in the two colours and not in the tint, because
+        /// the painter blends the fill and the stroke one after the other, each
+        /// at that opacity.
+        private bool TintOneImage(
+            Element element, UnityEngine.Color fill, UnityEngine.Color stroke)
+        {
+            if (element.BakedFill == null)
+            {
+                element.BakedFill = fill;
+                element.BakedStroke = stroke;
+                element.Fill.color = UnityEngine.Color.white;
+                element.Fill.sprite = _sprites.FillAndStroke(
+                    element.Corners, element.StrokeWidth, element.StrokeAlign, fill, stroke);
+            }
+            return element.BakedFill == fill && element.BakedStroke == stroke;
+        }
+
+        /// Makes the element two `Image`s, for a rect whose colours are not static.
+        ///
+        /// Once, at the first commit that changes one: a sprite baked again for
+        /// each colour of an animation would cost a readback per frame, where a
+        /// team tints two sprites.
+        private void SplitImage(Element element)
+        {
+            element.OneImage = false;
+            element.Fill.sprite =
+                _sprites.Fill(element.Corners, element.StrokeWidth, element.StrokeAlign);
+            MakeRing(element);
+
+            // Over the fill and under the node's text.
+            element.Ring.transform.SetSiblingIndex(1);
+        }
+
+        /// Applies the rect's clip region to what the element draws.
+        ///
+        /// **The first of these that is right, which is the cheapest one.** Ink
+        /// wholly outside the clip is not drawn. A box that cuts no ink takes
+        /// nothing: `DrawRouting.ClipStateOf` answers the same question for the
+        /// painter by a stricter test, on the drawn quad. A gradient that one box
+        /// cuts is baked at its clipped shape, until the box moves over it or the node
+        /// changes size. Boxes whose straight edges alone cut
+        /// the ink are one `RectMask2D`, and one whose rounded corner does is a
+        /// `Mask`, which draws the box twice more.
+        private void Clip(Element element, in RectEntry rect, in DsFrame frame)
+        {
+            var regions = FrameRows.Of<ClipRegion>(frame.ClipRegions);
+            var region = rect.Clip < (uint)regions.Length ? regions[(int)rect.Clip] : default;
+            if (element.Rect == null || (region.Count == 0 && element.Clips.Length == 0))
+            {
+                return;
+            }
+
+            var boxes = FrameRows.Of<ClipBox>(frame.ClipBoxes);
+            var first = (int)Math.Min(region.Offset, (uint)boxes.Length);
+            var clips = boxes
+                .Slice(first, (int)Math.Min(region.Count, (uint)(boxes.Length - first)))
+                .ToArray();
+            for (var b = 0; b < clips.Length; b++)
+            {
+                clips[b].Corners = Clamped(clips[b].Corners, clips[b].W, clips[b].H);
+            }
+
+            element.Clips = clips;
+            ClipInk(element, rect, FrameRows.Of<RectEntry>(frame.Rects));
+        }
+
+        /// The radii of a box, scaled down together when two of them exceed an
+        /// edge. `clamp_radii` in the shader library, which the painter clamps
+        /// with. A node's are clamped to the size it has at load.
+        private static CornerRadii Clamped(in CornerRadii c, float w, float h)
+        {
+            var f = Mathf.Min(
+                1.0f,
+                w / Mathf.Max(c.TopLeft + c.TopRight, c.BottomLeft + c.BottomRight, 1e-6f),
+                h / Mathf.Max(c.TopLeft + c.BottomLeft, c.TopRight + c.BottomRight, 1e-6f));
+            return Scaled(c, f);
+        }
+
+        /// [`Clip`]'s half that needs no frame, for the text that is placed after
+        /// the lease has ended. `rects` is empty then.
+        private void ClipInk(Element element, in RectEntry rect, ReadOnlySpan<RectEntry> rects)
+        {
+            var outset = CanvasSprites.Outset(element.StrokeWidth, element.StrokeAlign) / _map.Scale;
+            var paint = Turned(
+                new Rect(
+                    rect.X - outset,
+                    rect.Y - outset,
+                    rect.W + (outset * 2.0f),
+                    rect.H + (outset * 2.0f)),
+                rect);
+            var paints = element.Fill != null || element.Ring != null;
+            element.Hidden = paints && Outside(paint, element.Clips);
+            paints &= !element.Hidden;
+
+            // A clip that moves under a gradient, or a node that does, is a mask
+            // from its first change on: a team does not export an image per frame.
+            element.BakedClip = null;
+            if (paints && element.GradientRow >= 0 && element.Ring == null && rect.Rotation == 0.0f)
+            {
+                var cutting = Cutting(new List<Rect> { paint }, element.Clips);
+                if (cutting.Count == 1
+                    && (element.BakedStops == null
+                        || StillBaked(element, rect, ClipInTheNode(cutting[0].Box, rect))))
+                {
+                    element.BakedClip = cutting[0].Box;
+                }
+            }
+
+            var inks = new List<Rect>();
+            if (paints && element.BakedClip == null)
+            {
+                inks.Add(paint);
+            }
+            if (element.Text != null)
+            {
+                AddGlyphs(element.Text, rect, inks);
+            }
+
+            Mask(element, Joined(Cutting(inks, element.Clips)), rects);
+            Place(element, rect);
+        }
+
+        /// The boxes that cut any of `inks`, and how, without those that the other
+        /// boxes make needless.
+        private List<(ClipBox Box, Cut Cut)> Cutting(List<Rect> inks, ClipBox[] boxes)
+        {
+            var kept = boxes.Select(box => (Box: box, Cut: Cut.None)).ToList();
+            for (var b = 0; b < kept.Count;)
+            {
+                var cut = Cut.None;
+                foreach (var ink in inks)
+                {
+                    var part = ink;
+                    for (var other = 0; other < kept.Count; other++)
+                    {
+                        part = other == b ? part : Common(part, Bounds(kept[other].Box));
+                    }
+                    if (part.width > 0.0f && part.height > 0.0f)
+                    {
+                        cut = (Cut)Math.Max((int)cut, (int)CutOf(part, kept[b].Box));
+                    }
+                }
+
+                if (cut == Cut.None)
+                {
+                    kept.RemoveAt(b);
+                    continue;
+                }
+                kept[b] = (kept[b].Box, cut);
+                b++;
+            }
+            return kept;
+        }
+
+        /// The boxes that cut with straight edges as the one box they have in
+        /// common, and then the others.
+        private static List<(ClipBox Box, Cut Cut)> Joined(List<(ClipBox Box, Cut Cut)> cutting)
+        {
+            var straight = cutting.Where(mask => mask.Cut == Cut.Edge).ToList();
+            if (straight.Count == 0)
+            {
+                return cutting;
+            }
+
+            var common = straight.Select(mask => Bounds(mask.Box)).Aggregate(Common);
+            var masks = cutting.Where(mask => mask.Cut == Cut.Corner).ToList();
+            masks.Insert(0, (new ClipBox
+            {
+                X = common.x,
+                Y = common.y,
+                W = Mathf.Max(common.width, 0.0f),
+                H = Mathf.Max(common.height, 0.0f),
+            }, Cut.Edge));
+            return masks;
+        }
+
+        private static Rect Bounds(ClipBox box) => new Rect(box.X, box.Y, box.W, box.H);
+
+        /// What two rectangles have in common. Its width or its height is negative
+        /// when that is nothing.
+        private static Rect Common(Rect a, Rect b)
+        {
+            return Rect.MinMaxRect(
+                Mathf.Max(a.xMin, b.xMin),
+                Mathf.Max(a.yMin, b.yMin),
+                Mathf.Min(a.xMax, b.xMax),
+                Mathf.Min(a.yMax, b.yMax));
+        }
+
+        /// Whether the boxes leave nothing of `ink`, with the half of the
+        /// anti-aliasing band that each of the two edges draws past itself.
+        private bool Outside(Rect ink, ClipBox[] boxes)
+        {
+            var band = CanvasSprites.Aa / _map.Scale;
+            foreach (var box in boxes)
+            {
+                ink = Common(ink, Bounds(box));
+            }
+            return ink.width <= -band || ink.height <= -band;
+        }
+
+        /// The box round `ink` when it turns with the node.
+        private static Rect Turned(Rect ink, in RectEntry rect)
+        {
+            if (rect.Rotation == 0.0f)
+            {
+                return ink;
+            }
+
+            var cos = Mathf.Cos(rect.Rotation);
+            var sin = Mathf.Sin(rect.Rotation);
+            var about = new Vector2(rect.X + rect.RotationAnchor.X, rect.Y + rect.RotationAnchor.Y);
+            var from = ink.center - about;
+            var centre = about + new Vector2(
+                (from.x * cos) - (from.y * sin), (from.x * sin) + (from.y * cos));
+            var size = new Vector2(
+                (ink.width * Mathf.Abs(cos)) + (ink.height * Mathf.Abs(sin)),
+                (ink.width * Mathf.Abs(sin)) + (ink.height * Mathf.Abs(cos)));
+            return new Rect(centre - (size * 0.5f), size);
+        }
+
+        /// How a clip box cuts some ink, in the order of what it costs to apply.
+        private enum Cut
+        {
+            None = 0,
+            Edge = 1,
+            Corner = 2,
+        }
+
+        /// How `box` cuts the ink rectangle `ink`, both in document units.
+        ///
+        /// **Less than the anti-aliasing band is no cut**, so a child as large as
+        /// the square-cornered box that clips it takes no mask.
+        private Cut CutOf(in Rect ink, in ClipBox box)
+        {
+            var band = CanvasSprites.Aa / _map.Scale;
+            var left = Mathf.Max(ink.xMin - box.X, 0.0f);
+            var top = Mathf.Max(ink.yMin - box.Y, 0.0f);
+            var right = Mathf.Max(box.X + box.W - ink.xMax, 0.0f);
+            var bottom = Mathf.Max(box.Y + box.H - ink.yMax, 0.0f);
+
+            var outside = left >= box.W || right >= box.W || top >= box.H || bottom >= box.H;
+            if (!outside
+                && (PastCorner(left, top, box.Corners.TopLeft, band)
+                    || PastCorner(right, top, box.Corners.TopRight, band)
+                    || PastCorner(right, bottom, box.Corners.BottomRight, band)
+                    || PastCorner(left, bottom, box.Corners.BottomLeft, band)))
+            {
+                return Cut.Corner;
+            }
+
+            return outside
+                || ink.xMin < box.X - band || ink.xMax > box.X + box.W + band
+                || ink.yMin < box.Y - band || ink.yMax > box.Y + box.H + band
+                ? Cut.Edge
+                : Cut.None;
+        }
+
+        /// Whether the point `x` and `y` inside a box's corner is outside its
+        /// rounding by more than `band`.
+        private static bool PastCorner(float x, float y, float radius, float band)
+        {
+            return x < radius && y < radius
+                && new Vector2(radius - x, radius - y).magnitude > radius + band;
+        }
+
+        /// The box of each glyph of a line of text, in document units.
+        ///
+        /// Per glyph and not the text's bounds, because a line that starts under a
+        /// rounded corner has its first letter below it.
+        private void AddGlyphs(TMP_Text text, in RectEntry rect, List<Rect> inks)
+        {
+            var bounds = text.rectTransform.rect;
+            for (var c = 0; c < text.textInfo.characterCount; c++)
+            {
+                var glyph = text.textInfo.characterInfo[c];
+                if (!glyph.isVisible)
+                {
+                    continue;
+                }
+
+                // The glyph's own box. `bottomLeft` and `topRight` are the drawn
+                // quad's, which the distance field's padding makes larger.
+                var metrics = glyph.textElement.glyph.metrics;
+                var left = glyph.origin + (metrics.horizontalBearingX * glyph.scale);
+                var top = glyph.baseLine + (metrics.horizontalBearingY * glyph.scale);
+                inks.Add(Turned(
+                    new Rect(
+                        rect.X + ((left - bounds.xMin) / _map.Scale),
+                        rect.Y + ((bounds.yMax - top) / _map.Scale),
+                        metrics.width * glyph.scale / _map.Scale,
+                        metrics.height * glyph.scale / _map.Scale),
+                    rect));
+            }
+        }
+
+        /// Puts the element under `masks`, in the place it has in the drawing
+        /// order.
+        ///
+        /// Elements that follow one another under the same masks and clip region
+        /// share one set of objects, as children of one container do in a hierarchy
+        /// a team builds. The set is moved and not made again while every element
+        /// under it takes the same new region and each box cuts the same way.
+        /// Siblings that parted do not share again.
+        private void Mask(
+            Element element,
+            List<(ClipBox Box, Cut Cut)> masks,
+            ReadOnlySpan<RectEntry> rects)
+        {
+            var under = element.Under;
+            if (masks.SequenceEqual(under != null ? under.Masks : NoMasks))
+            {
+                return;
+            }
+
+            if (under != null && under.Masks.Select(mask => mask.Cut).SequenceEqual(
+                    masks.Select(mask => mask.Cut)))
+            {
+                // Each other user has to take the same region later in this same
+                // commit. One that has it already may need other masks.
+                var together = true;
+                foreach (var user in under.Users)
+                {
+                    together &= user == element
+                        || (user.Index < rects.Length
+                            && rects[user.Index].Clip == rects[element.Index].Clip
+                            && !user.Clips.SequenceEqual(element.Clips));
+                }
+                if (together)
+                {
+                    Shape(under, masks);
+                    return;
+                }
+            }
+
+            Leave(element);
+            if (masks.Count == 0)
+            {
+                return;
+            }
+
+            var before = element.Index > 0 ? _elements[element.Index - 1] : null;
+            if (before?.Under != null
+                && before.Under.Users[before.Under.Users.Count - 1] == before
+                && before.Under.Masks.SequenceEqual(masks)
+                && before.Clips.SequenceEqual(element.Clips))
+            {
+                Enter(element, before.Under);
+            }
+            else
+            {
+                Enter(element, NewMasks(masks, element.Rect.GetSiblingIndex()));
+            }
+        }
+
+        private static void Enter(Element element, MaskObjects under)
+        {
+            element.Under = under;
+            under.Users.Add(element);
+            element.Rect.SetParent(under.Objects[under.Objects.Count - 1], false);
+        }
+
+        /// Takes the element out of its mask objects. When it is not the first
+        /// under them, the elements drawn after it get their own.
+        private void Leave(Element element)
+        {
+            var under = element.Under;
+            if (under == null)
+            {
+                return;
+            }
+
+            var outermost = under.Objects[0];
+            var at = under.Users.IndexOf(element);
+            var after = under.Users.GetRange(at + 1, under.Users.Count - at - 1);
+            element.Under = null;
+            element.Rect.SetParent(_root, false);
+            element.Rect.SetSiblingIndex(outermost.GetSiblingIndex() + (at > 0 ? 1 : 0));
+            under.Users.RemoveAt(at);
+            if (at > 0 && after.Count > 0)
+            {
+                under.Users.RemoveRange(at, after.Count);
+                var own = NewMasks(under.Masks, element.Rect.GetSiblingIndex() + 1);
+                foreach (var user in after)
+                {
+                    Enter(user, own);
+                }
+            }
+            if (under.Users.Count == 0)
+            {
+                UnityEngine.Object.Destroy(outermost.gameObject);
+            }
+        }
+
+        /// One object per mask, outermost first, at `order` under the root.
+        private MaskObjects NewMasks(List<(ClipBox Box, Cut Cut)> masks, int order)
+        {
+            var under = new MaskObjects();
+            var parent = _root;
+            foreach (var (_, cut) in masks)
+            {
+                var host = new GameObject("clip", typeof(RectTransform));
+                var transform = (RectTransform)host.transform;
+                transform.SetParent(parent, false);
+                transform.anchorMin = Centre;
+                transform.anchorMax = Centre;
+                if (cut == Cut.Corner)
+                {
+                    var shape = host.AddComponent<Image>();
+                    shape.type = Image.Type.Sliced;
+                    shape.raycastTarget = false;
+                    host.AddComponent<Mask>().showMaskGraphic = false;
+                }
+                else
+                {
+                    host.AddComponent<RectMask2D>();
+                }
+                under.Objects.Add(transform);
+                parent = transform;
+            }
+            under.Objects[0].SetSiblingIndex(order);
+            Shape(under, masks);
+            return under;
+        }
+
+        /// Gives mask objects the boxes they apply.
+        private void Shape(MaskObjects under, List<(ClipBox Box, Cut Cut)> masks)
+        {
+            under.Masks = masks;
+            under.Origin = Vector2.zero;
+            for (var m = 0; m < masks.Count; m++)
+            {
+                var box = masks[m].Box;
+                var transform = under.Objects[m];
+                var centre = _map.Of(box.X + (box.W * 0.5f), box.Y + (box.H * 0.5f));
+                transform.sizeDelta = new Vector2(box.W, box.H) * _map.Scale;
+                transform.anchoredPosition = centre - under.Origin;
+                under.Origin = centre;
+                if (masks[m].Cut == Cut.Corner)
+                {
+                    transform.sizeDelta += Vector2.one * (CanvasSprites.Aa * 2.0f);
+                    transform.GetComponent<Image>().sprite = _sprites.Fill(
+                        Scaled(box.Corners, _map.Scale), 0.0f, StrokeAlign.Inside);
+                }
+            }
+        }
+
+        private static CornerRadii Scaled(in CornerRadii corners, float by)
+        {
+            return new CornerRadii
+            {
+                TopLeft = corners.TopLeft * by,
+                TopRight = corners.TopRight * by,
+                BottomRight = corners.BottomRight * by,
+                BottomLeft = corners.BottomLeft * by,
+            };
         }
 
         /// Boundary B's colour as `Image.color`, with the rect's own opacity
@@ -600,7 +1098,8 @@ namespace Driftsys.Dashscene.Samples
             return new UnityEngine.Color(colour.R, colour.G, colour.B, colour.A * opacity);
         }
 
-        /// Rule 3's "re-bake only when the stops differ from the cached ones".
+        /// Rule 3's "re-bake only when the stops differ from the cached ones", or
+        /// when the bake no longer holds the clip that `ClipInk` chose for it.
         ///
         /// An animated gradient re-bakes, as a real Canvas would have to; no
         /// showcase scene animates one, so on these scenes this is a comparison
@@ -610,20 +1109,35 @@ namespace Driftsys.Dashscene.Samples
             var gradient = FrameRows.Of<Gradient>(frame.Gradients)[element.GradientRow];
             var stops = FrameRows.Of<GradientStop>(frame.GradientStops);
             var count = Mathf.Min((int)gradient.Stops.Count, MaxStops);
-            if (Unchanged(element, gradient, stops, count))
+            var clip = element.BakedClip is ClipBox cutting
+                ? ClipInTheNode(cutting, rect)
+                : (ClipBox?)null;
+            var node = new Vector2(rect.W, rect.H) * _map.Scale;
+            if (Unchanged(element, gradient, stops, count) && StillBaked(element, rect, clip))
             {
                 return;
             }
 
+            var pad = CanvasSprites.Pad(element.StrokeWidth, element.StrokeAlign);
             _sprites.ReleaseGradient(element.Fill.sprite);
             element.Fill.sprite = _sprites.BakeGradient(
                 gradient,
                 stops,
                 element.Corners,
-                rect.W * _map.Scale,
-                rect.H * _map.Scale,
-                CanvasSprites.Pad(element.StrokeWidth, element.StrokeAlign));
+                node.x,
+                node.y,
+                pad,
+                clip,
+                out var window);
 
+            // The `Image` is the part of the padded box that the texture holds.
+            var size = node + (Vector2.one * (pad * 2.0f));
+            var image = element.Fill.rectTransform;
+            image.offsetMin = new Vector2(window.xMin - pad, size.y - window.yMax - pad);
+            image.offsetMax = new Vector2(window.xMax - size.x + pad, pad - window.yMin);
+
+            element.BakedWindowClip = clip;
+            element.BakedNode = node;
             element.BakedKind = gradient.Kind;
             element.BakedStops = new GradientStop[count];
             for (var s = 0; s < count; s++)
@@ -631,6 +1145,43 @@ namespace Driftsys.Dashscene.Samples
                 element.BakedStops[s] = stops[(int)gradient.Stops.Offset + s];
             }
         }
+
+        /// `box` relative to the node's top-left corner, in canvas units.
+        private ClipBox ClipInTheNode(in ClipBox box, in RectEntry rect)
+        {
+            return new ClipBox
+            {
+                X = (box.X - rect.X) * _map.Scale,
+                Y = (box.Y - rect.Y) * _map.Scale,
+                W = box.W * _map.Scale,
+                H = box.H * _map.Scale,
+                Corners = Scaled(box.Corners, _map.Scale),
+            };
+        }
+
+        /// Whether the current bake holds `clip`, or no clip when it is null, and
+        /// for a clipped one also the node's size.
+        ///
+        /// Within a hundredth of a canvas unit: a node that moves with its clip
+        /// box has the same difference of positions only up to rounding.
+        private bool StillBaked(Element element, in RectEntry rect, ClipBox? clip)
+        {
+            if (!(clip is ClipBox now) || !(element.BakedWindowClip is ClipBox was))
+            {
+                return clip == null && element.BakedWindowClip == null;
+            }
+
+            var node = new Vector2(rect.W, rect.H) * _map.Scale;
+            return Near(now.X, was.X) && Near(now.Y, was.Y) && Near(now.W, was.W)
+                && Near(now.H, was.H)
+                && Near(node.x, element.BakedNode.x) && Near(node.y, element.BakedNode.y)
+                && Near(now.Corners.TopLeft, was.Corners.TopLeft)
+                && Near(now.Corners.TopRight, was.Corners.TopRight)
+                && Near(now.Corners.BottomRight, was.Corners.BottomRight)
+                && Near(now.Corners.BottomLeft, was.Corners.BottomLeft);
+        }
+
+        private static bool Near(float a, float b) => Mathf.Abs(a - b) < 0.01f;
 
         /// Whether the element's baked gradient is still the one this row asks
         /// for.
@@ -669,6 +1220,72 @@ namespace Driftsys.Dashscene.Samples
             return true;
         }
 
+        /// What the Canvas shades, as one line of the judged run's log.
+        ///
+        /// **The area is summed over the triangles each `CanvasRenderer` holds**
+        /// and not over the `RectTransform`s, so an empty middle that uGUI leaves
+        /// out is left out here, and one that it draws is counted. A picture
+        /// cannot show the difference, because the texels are transparent. The
+        /// rects' anti-aliasing margins are counted, also outside the screen, and
+        /// a pixel that two graphics cover is counted twice. What a `RectMask2D`
+        /// hides of a graphic it does not cull is counted, because its pixels are
+        /// shaded to nothing. A graphic with a `Mask` is counted twice as well:
+        /// uGUI draws it once to write the stencil and once to clear it.
+        public string Census()
+        {
+            var images = 0;
+            var strokes = 0;
+            var filled = 0;
+            var area = 0.0;
+            foreach (var graphic in _root.GetComponentsInChildren<Graphic>())
+            {
+                if (!graphic.IsActive() || graphic.canvasRenderer.cull)
+                {
+                    continue;
+                }
+
+                if (graphic is Image image)
+                {
+                    images++;
+                    if (image.name == StrokeName)
+                    {
+                        strokes++;
+                        filled += image.fillCenter ? 1 : 0;
+                    }
+                }
+
+                area += MeshArea(graphic.canvasRenderer.GetMesh())
+                    * (graphic.GetComponent<Mask>() != null ? 2.0 : 1.0);
+            }
+
+            return $"{images} image(s), {strokes} stroke(s) with {filled} filled middle(s), "
+                + $"{_root.GetComponentsInChildren<Mask>().Length} mask(s), "
+                + $"{_root.GetComponentsInChildren<RectMask2D>().Length} rect mask(s), "
+                + $"{_sprites.GradientBakes} gradient bake(s), {Math.Round(area)} px shaded";
+        }
+
+        private static double MeshArea(Mesh mesh)
+        {
+            var area = 0.0;
+            if (mesh == null)
+            {
+                return area;
+            }
+
+            var points = mesh.vertices;
+            var corners = mesh.triangles;
+            for (var t = 0; t < corners.Length; t += 3)
+            {
+                var a = points[corners[t]];
+                area += Vector3.Cross(points[corners[t + 1]] - a, points[corners[t + 2]] - a)
+                    .magnitude * 0.5;
+            }
+            return area;
+        }
+
+        /// The name of a stroke's `Image`, which [`Census`] counts by.
+        private const string StrokeName = "stroke";
+
         /// Destroys the hierarchy, and **no sprite and no texture**.
         ///
         /// Every sprite an element points at belongs to `CanvasSprites`: a shape
@@ -683,7 +1300,8 @@ namespace Driftsys.Dashscene.Samples
             {
                 if (element.Rect != null)
                 {
-                    UnityEngine.Object.Destroy(element.Rect.gameObject);
+                    UnityEngine.Object.Destroy(
+                        (element.Under != null ? element.Under.Objects[0] : element.Rect).gameObject);
                 }
             }
             _elements.Clear();
@@ -701,6 +1319,22 @@ namespace Driftsys.Dashscene.Samples
         /// file inside that gate instead of beside it.
         private const int MaxStops = PaintHeap.MaxGradientStops;
 
+        private static readonly List<(ClipBox Box, Cut Cut)> NoMasks =
+            new List<(ClipBox Box, Cut Cut)>();
+
+        /// Mask objects, one inside the other, and the elements under them in
+        /// drawing order.
+        private sealed class MaskObjects
+        {
+            internal List<(ClipBox Box, Cut Cut)> Masks;
+            internal readonly List<RectTransform> Objects = new List<RectTransform>();
+            internal readonly List<Element> Users = new List<Element>();
+
+            /// The canvas position of the innermost object's centre, which the
+            /// elements are placed from.
+            internal Vector2 Origin;
+        }
+
         /// One rect's uGUI objects and the bake state they cache.
         private sealed class Element
         {
@@ -713,6 +1347,29 @@ namespace Driftsys.Dashscene.Samples
             internal float StrokeWidth;
             internal StrokeAlign StrokeAlign;
             internal CornerRadii Corners;
+
+            /// The boxes of the rect's clip region, in document units.
+            internal ClipBox[] Clips = Array.Empty<ClipBox>();
+
+            /// The mask objects the element is under, or null.
+            internal MaskObjects Under;
+
+            /// Whether the clip leaves nothing of the fill and the stroke.
+            internal bool Hidden;
+
+            /// The box the gradient is baked with, in document units, and the one
+            /// the current bake holds, relative to the node.
+            internal ClipBox? BakedClip;
+            internal ClipBox? BakedWindowClip;
+
+            /// The node's size at the current bake, in canvas units. A bake that a
+            /// clip box cuts cannot follow the node's size by being stretched.
+            internal Vector2 BakedNode;
+
+            /// Whether `Fill` holds the stroke as well, and the two colours in it.
+            internal bool OneImage;
+            internal UnityEngine.Color? BakedFill;
+            internal UnityEngine.Color BakedStroke;
 
             /// The gradient row this element's fill is baked from, or -1.
             internal int GradientRow = -1;

@@ -132,6 +132,278 @@ fn apply_walks_the_dirty_set_and_never_the_element_list() {
     );
 }
 
+/// A stroke's `Image` leaves its middle out, and its sprite holds no ink there.
+///
+/// Transparent pixels cost what any other does and change no picture, so no
+/// capture can fail on either half. `unity/demo/canvas-census.txt` pins the
+/// result in a player, which CI does not run; this holds the lines it
+/// depends on.
+#[test]
+fn a_stroke_leaves_its_middle_out() {
+    let scene = cs_scan::blank_comments_and_strings(&showcase("CanvasScene.cs"));
+    let (start, end) = cs_scan::member_body(&scene, "private void MakeRing(Element element)");
+    let ring = cs_scan::squeeze(&scene[start..end]);
+    assert!(
+        ring.contains("element.Ring.fillCenter = false;"),
+        "a stroke's Image draws its stretched centre: {ring}"
+    );
+    assert_eq!(
+        scene.matches("fillCenter =").count(),
+        1,
+        "fillCenter is assigned twice"
+    );
+    assert!(
+        ring.contains("element.Ring.type = Image.Type.Sliced;"),
+        "only a sliced Image leaves its centre out: {ring}"
+    );
+    assert_eq!(
+        ring.matches("_sprites.Ring(").count(),
+        1,
+        "the stroke's Image does not take the stroke's sprite: {ring}"
+    );
+    assert_eq!(
+        scene.matches("_sprites.Ring(").count(),
+        ring.matches("_sprites.Ring(").count(),
+        "a stroke sprite is given to an Image outside MakeRing, which is where \
+         fillCenter is turned off"
+    );
+
+    let sprites = cs_scan::blank_comments_and_strings(&showcase("CanvasSprites.cs"));
+    let (start, end) = cs_scan::member_body(&sprites, "public static int Border(");
+    let border = cs_scan::squeeze(&sprites[start..end]);
+    assert!(
+        border.contains("Mathf.Max(radius, Inset(strokeWidth, align)) + Pad(strokeWidth, align)"),
+        "the 9-slice border omits the stroke's inward reach, so the stretched \
+         centre of a stroke on square corners is opaque: {border}"
+    );
+    let (start, end) = cs_scan::member_body(&sprites, "private static float Inset(");
+    let inset = cs_scan::squeeze(&sprites[start..end]);
+    assert!(
+        inset.contains("return Mathf.Max(strokeWidth, 0.0f) - Outset(strokeWidth, align);"),
+        "the inward reach is not the width less the outward one: {inset}"
+    );
+}
+
+/// D2 rule 2: a solid fill and a solid stroke are one `Image`, and stay one
+/// when a pulse hides the rect.
+#[test]
+fn a_solid_fill_and_stroke_are_one_image() {
+    let scene = cs_scan::blank_comments_and_strings(&showcase("CanvasScene.cs"));
+    let (start, end) = cs_scan::member_body(&scene, "private Element Make(");
+    let make = cs_scan::squeeze(&scene[start..end]);
+    assert!(
+        make.contains(
+            "element.OneImage = entry.Fill.Tag == PaintTag.Solid && entry.Stroke.Count > 0; \
+             if (entry.Stroke.Count > 0 && !element.OneImage) { MakeRing(element); }"
+        ),
+        "a solid fill and a solid stroke are not one Image: {make}"
+    );
+
+    let (start, end) = cs_scan::member_body(&scene, "private void Tint(");
+    let tint = cs_scan::squeeze(&scene[start..end]);
+    assert!(
+        tint.contains("if (element.OneImage && (hasFill || hasStroke))"),
+        "a hidden rect, which has neither, is made two Images: {tint}"
+    );
+}
+
+/// D2 rule 9, as far as a scan sees it: a commit applies the clip, a gradient
+/// that one box cuts is baked with it, and a rounded cut is a `Mask` where a
+/// straight one is a `RectMask2D`. `compare` checks the result, which CI does
+/// not run.
+#[test]
+fn a_clip_is_applied_by_the_means_that_the_record_names() {
+    let scene = cs_scan::blank_comments_and_strings(&showcase("CanvasScene.cs"));
+    for (member, code, what) in [
+        (
+            "private void Tint(",
+            "Clip(element, rect, frame); var hasFill",
+            "a commit does not apply the rect's clip region",
+        ),
+        (
+            "private void ClipInk(",
+            "element.BakedClip = null; \
+             if (paints && element.GradientRow >= 0 && element.Ring == null && rect.Rotation == 0.0f) \
+             { var cutting = Cutting(new List<Rect> { paint }, element.Clips); \
+             if (cutting.Count == 1 && (element.BakedStops == null \
+             || StillBaked(element, rect, ClipInTheNode(cutting[0].Box, rect)))) \
+             { element.BakedClip = cutting[0].Box; } }",
+            "a gradient that one box cuts is not baked at its clipped shape",
+        ),
+        (
+            "private MaskObjects NewMasks(",
+            "if (cut == Cut.Corner) { var shape = host.AddComponent<Image>(); \
+             shape.type = Image.Type.Sliced; shape.raycastTarget = false; \
+             host.AddComponent<Mask>().showMaskGraphic = false; } \
+             else { host.AddComponent<RectMask2D>(); }",
+            "a rounded cut is not a Mask, or a straight one not a RectMask2D",
+        ),
+    ] {
+        let (start, end) = cs_scan::member_body(&scene, member);
+        let body = cs_scan::squeeze(&scene[start..end]);
+        assert!(body.contains(code), "{what}: {body}");
+    }
+}
+
+/// What the `compare` action checks beside the bands, and that a failure of it
+/// fails the recipe. CI does not run the recipe, so this holds its lines.
+#[test]
+fn the_compare_action_fails_on_what_it_checks() {
+    let justfile = justfile();
+    let recipe = package_gate::recipe_code(&justfile, "unity-demo");
+    let body = cs_scan::squeeze(&recipe);
+    for (line, what) in [
+        (
+            "for side in painter canvas census; do",
+            "the three runs are not the painter's, the Canvas's and the census",
+        ),
+        (
+            "judge=(-renderer canvas -judge \"${out}/2340x1080\" -judge-size 2340x1080)",
+            "the census run is not at the extent D1 names",
+        ),
+        (
+            "bands=\"00=0.051 00-pulsed=0.051 01=0.106 01-pulsed=0.106 02=0.032 \
+             02-pulsed=0.032 03=0.007 03-pulsed=0.007 04=0 05=0 06=0\"",
+            "a band moved: change it here too, with the reading it comes from",
+        ),
+        (
+            r#"band="$(printf '%s\n' ${bands} | sed -n "s/^${name%.png}=//p")"
+        if [ -z "${band}" ]; then
+          echo "FAIL ${name} has no band" >> "${report}"
+          status=1
+          continue
+        fi
+        json="$(COMPARE_THRESHOLD=2 cargo run -q -p goldens --bin compare-images \
+          "${left}" "${right}")"
+        fraction="$(printf '%s' "${json}" | jq -r .fraction)"
+        delta="$(printf '%s' "${json}" | jq -r .max_channel_delta)"
+        verdict="PASS"
+        if awk -v f="${fraction}" -v b="${band}" 'BEGIN { exit !(f > b) }'; then
+          verdict="FAIL"
+          status=1
+        fi
+        echo "${verdict} ${name} fraction ${fraction} band ${band} max_channel_delta ${delta}" \
+          >> "${report}"
+      done"#,
+            "a picture is not held to its band",
+        ),
+        (
+            r#"points="00=30,293 00=139,353 00=20,125 00=90,182 01=392,279
+        03=15,30 03=17,30 03=30,15 03=30,17 03=126,90 03=128,90 03=90,110 03=90,112
+        03=371,60 03=372,60 03=320,99 03=320,100 03=290,35 03=288,34 03=248,23
+        03=239,184 03=240,184 03=319,184 03=320,184 03=280,143 03=280,144
+        03=280,223 03=280,224 03=246,151 03=244,149
+        03=216,460 03=158,460 03=163,449 03=200,460 03=433,452
+        03-pulsed=96,456 03-pulsed=296,462"
+      for point in ${points}; do
+        name="${point%%=*}.png"
+        pair="$(COMPARE_AT="${point#*=}" cargo run -q -p goldens --bin compare-images \
+          "${out}/painter/${name}" "${out}/canvas/${name}")"
+        if ! printf '%s\n' "${pair}" | tr -c '0-9\n' ' ' | awk '
+          NF != 10 { exit 1 }
+          { for (c = 3; c <= 5; c++) if ($c - $(c + 4) > 2 || $(c + 4) - $c > 2) exit 1 }'; then
+          echo "FAIL ${name} differs at a point that is read: ${pair}" >> "${report}"
+          status=1
+        fi
+      done"#,
+            "the points are not read, or not on both sides",
+        ),
+        (
+            "if ! diff \"${root}/unity/demo/canvas-census.txt\" \\ \
+             <(sed -n 's/^\\[showcase\\] census //p' \"${out}/canvas.log\" \"${out}/census.log\") \\ \
+             > \"${out}/census.diff\"; then",
+            "the census is not compared with the committed one",
+        ),
+        (
+            "cat \"${out}/census.diff\" >> \"${report}\" status=1 fi",
+            "a census that differs does not fail the action",
+        ),
+        (
+            "cat \"${report}\" if [ \"${status}\" -ne 0 ]; then \
+             echo \"unity-demo: FAILED, by the lines above.\" >&2 \
+             echo \"unity-demo: captures under ${out}\" >&2 exit 1 fi",
+            "a failed check does not end the action with an error",
+        ),
+    ] {
+        let line = cs_scan::squeeze(line);
+        assert!(body.contains(&line), "{what}. `unity-demo` lacks: {line}");
+    }
+    for once in ["bands=", "points="] {
+        assert_eq!(body.matches(once).count(), 1, "`{once}` is assigned twice");
+    }
+
+    let path = package_gate::root().join("unity/demo/canvas-census.txt");
+    let census = std::fs::read_to_string(&path).expect("the committed census");
+    for scene in ["surfaces", "typography", "layout", "canvas fixture"] {
+        for extent in ["640x480", "2340x1080"] {
+            for when in ["", " after 1 pulse(s)", " after 4 pulse(s)"] {
+                let line = format!("scene {scene} at {extent}{when}: ");
+                assert_eq!(
+                    census.lines().filter(|l| l.starts_with(&line)).count(),
+                    1,
+                    "canvas-census.txt has no one line for `{line}`"
+                );
+            }
+        }
+    }
+
+    assert!(
+        census.contains("clip: solids, strokes and gradients that clip boxes cut at 2340x1080: ")
+    );
+    for line in census.lines() {
+        assert!(
+            line.contains(" stroke(s) with 0 filled middle(s), "),
+            "a stroke draws its empty middle: {line}"
+        );
+        assert!(
+            !(line.starts_with("scene canvas fixture") && line.contains(", 0 mask(s)")),
+            "the fixture drives no Mask: {line}"
+        );
+    }
+
+    let baseline = cs_scan::blank_comments_only(&showcase("DashsceneCanvasBaseline.cs"));
+    let (start, end) = cs_scan::member_body(&baseline, "private void LogCensus(string when)");
+    let log = cs_scan::squeeze(&baseline[start..end]);
+    assert!(
+        log.contains(
+            "Debug.Log($\"[showcase] census {Label(_index)} at \
+             {Drawable.x}x{Drawable.y}{when}: \" + _scene.Census());"
+        ),
+        "the judged Canvas run does not write what the scene counts: {log}"
+    );
+}
+
+/// `-judge-size` takes `<width>x<height>`, refuses anything else, and a refusal
+/// ends a judged run.
+#[test]
+fn a_judge_size_that_is_no_extent_is_refused() {
+    let baseline = cs_scan::blank_comments_only(&showcase("DashsceneCanvasBaseline.cs"));
+    let (start, end) = cs_scan::member_body(
+        &baseline,
+        "private static Vector2Int? JudgeSizeFromArguments(string[] args)",
+    );
+    let parse = cs_scan::squeeze(&baseline[start..end]);
+    assert!(
+        parse.contains(
+            "var parts = (ArgumentAfter(args, \"-judge-size\") ?? string.Empty).Split('x'); \
+             return parts.Length == 2 \
+             && int.TryParse(parts[0], NumberStyles.None, CultureInfo.InvariantCulture, out var width) \
+             && int.TryParse(parts[1], NumberStyles.None, CultureInfo.InvariantCulture, out var height) \
+             && width > 0 && height > 0 ? new Vector2Int(width, height) : (Vector2Int?)null;"
+        ),
+        "a malformed or empty extent is not answered with null: {parse}"
+    );
+    let (start, end) = cs_scan::member_body(&baseline, "private void Awake()");
+    let awake = cs_scan::squeeze(&baseline[start..end]);
+    assert!(
+        awake.contains(
+            "var size = JudgeSizeFromArguments(args); if (size == null) { \
+             Fail(\"-judge-size takes <width>x<height>, both above zero, and got '\""
+        ),
+        "a refused extent does not end the run: {awake}"
+    );
+}
+
 /// The samples stay safe, and the package's seam is what reads the rows.
 #[test]
 fn no_sample_this_story_adds_declares_unsafe() {

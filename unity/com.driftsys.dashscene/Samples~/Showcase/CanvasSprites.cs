@@ -6,9 +6,11 @@
 // D2): solid fills, rounded corners and static strokes are one 9-sliced sprite
 // per distinct shape — corner radius, stroke width, stroke alignment —
 // rasterised once at load at the shape's pixel size and tinted through
-// `Image.color`. A team shipping this design by hand would export those PNGs
-// from Figma; baking them at load is that build step moved to run time, and rule
-// 3 says the same of the gradients. **Nothing in this file runs per frame.**
+// `Image.color` — except a solid fill with a solid stroke, which is one sprite
+// per shape and pair of colours with a white tint. A team shipping this design
+// by hand would export those PNGs from Figma; baking them at load is that build
+// step moved to run time, and rule 3 says the same of the gradients. **Nothing
+// in this file runs per frame.**
 //
 // **The distance function is not re-implemented here.** `Dashscene/Samples/
 // SpriteBake` includes the package's generated `Sdf.hlsl`, which `just sdf-hlsl`
@@ -59,10 +61,13 @@ namespace Driftsys.Dashscene.Samples
         /// sprites a caller may release before this object is disposed.
         private readonly List<Sprite> _gradients = new List<Sprite>();
 
-        /// How many distinct shapes were baked. Reported beside the `drew` line,
-        /// because rule 2's cost is a property of the scene rather than of the
-        /// frame.
+        /// How many distinct shapes were baked, a pair of baked colours being
+        /// part of the shape. Reported beside the `drew` line, because rule
+        /// 2's cost is a property of the scene rather than of the frame.
         public int Count => _cache.Count;
+
+        /// How many gradients were baked, each one a readback.
+        public int GradientBakes { get; private set; }
 
         public CanvasSprites()
         {
@@ -83,7 +88,7 @@ namespace Driftsys.Dashscene.Samples
         /// The sprite for a node's fill: the rounded box, with no stroke ink.
         public Sprite Fill(CornerRadii corners, float strokeWidth, StrokeAlign align)
         {
-            return Cached(new Key(corners, strokeWidth, align, ring: false));
+            return Cached(new Key(corners, strokeWidth, align, Ink.Fill, default, default));
         }
 
         /// The sprite for a node's stroke alone, for a rect whose stroke colour
@@ -91,7 +96,19 @@ namespace Driftsys.Dashscene.Samples
         /// are two".
         public Sprite Ring(CornerRadii corners, float strokeWidth, StrokeAlign align)
         {
-            return Cached(new Key(corners, strokeWidth, align, ring: true));
+            return Cached(new Key(corners, strokeWidth, align, Ink.Stroke, default, default));
+        }
+
+        /// The sprite for a solid fill and the solid stroke over it, in their own
+        /// colours — rule 2's "one `Image`". It is drawn with a white tint.
+        public Sprite FillAndStroke(
+            CornerRadii corners,
+            float strokeWidth,
+            StrokeAlign align,
+            UnityEngine.Color fill,
+            UnityEngine.Color stroke)
+        {
+            return Cached(new Key(corners, strokeWidth, align, Ink.Both, fill, stroke));
         }
 
         /// Rule 3's gradient, baked once at the node's pixel size.
@@ -112,6 +129,13 @@ namespace Driftsys.Dashscene.Samples
         /// grows the shape and softens its edge. Measured: a gradient-filled node
         /// with an outside stroke drew half again its size.
         ///
+        /// **`clip` cuts the texture**, and `window` is what is left of the padded
+        /// box: its edges in canvas units from the padded box's top-left corner,
+        /// y down. A team exports a gradient under a round clip as a round image,
+        /// so the bake holds the clip's rounded corners and no texel outside its
+        /// box. The box is relative to the node's top-left corner, in canvas
+        /// units.
+        ///
         /// Not cached: a gradient is a property of one node's extent rather than
         /// of a shape shared between nodes, and an animated one re-bakes.
         public Sprite BakeGradient(
@@ -120,14 +144,36 @@ namespace Driftsys.Dashscene.Samples
             CornerRadii corners,
             float width,
             float height,
-            float pad)
+            float pad,
+            ClipBox? clip,
+            out Rect window)
         {
             var sizeX = Mathf.Max(Mathf.CeilToInt(width + (pad * 2.0f)), 1);
             var sizeY = Mathf.Max(Mathf.CeilToInt(height + (pad * 2.0f)), 1);
 
+            // Whole texels of the uncut texture, so a cut bake has the texels the
+            // uncut one has there.
+            var perUnit = new Vector2(
+                sizeX / (width + (pad * 2.0f)), sizeY / (height + (pad * 2.0f)));
+            var texels = new RectInt(0, 0, sizeX, sizeY);
+            _bake.SetVector(ClipId, new Vector4(0.0f, 0.0f, NoClip, NoClip));
+            _bake.SetVector(ClipCornersId, Vector4.zero);
+            if (clip is ClipBox box)
+            {
+                var half = new Vector2(box.W, box.H) * perUnit * 0.5f;
+                var centre = (new Vector2(box.X + pad, box.Y + pad) * perUnit) + half;
+                var reach = half + (Vector2.one * (Aa * 0.5f));
+                texels.SetMinMax(
+                    Vector2Int.Max(Vector2Int.FloorToInt(centre - reach), texels.min),
+                    Vector2Int.Min(Vector2Int.CeilToInt(centre + reach), texels.max));
+                _bake.SetVector(ClipId, new Vector4(centre.x, centre.y, half.x, half.y));
+                _bake.SetVector(ClipCornersId, Radii(box.Corners));
+            }
             _bake.SetVector(
-                CornersId,
-                new Vector4(corners.TopLeft, corners.TopRight, corners.BottomRight, corners.BottomLeft));
+                WindowId, new Vector4(texels.x, texels.y, texels.width, texels.height));
+            window = new Rect(texels.position / perUnit, texels.size / perUnit);
+
+            _bake.SetVector(CornersId, Radii(corners));
             _bake.SetVector(StrokeId, new Vector4(0.0f, 0.0f, 0.0f, Aa));
             _bake.SetVector(
                 BoxId,
@@ -165,16 +211,21 @@ namespace Driftsys.Dashscene.Samples
             _bake.SetVector(OffsetsHiId, offsets[1]);
             _bake.SetVectorArray(StopsId, _stops);
 
-            var texture = Rasterise(sizeX, sizeY, GradientPass, $"DashsceneGradient {sizeX}x{sizeY}");
+            var texture = Rasterise(
+                texels.width,
+                texels.height,
+                GradientPass,
+                $"DashsceneGradient {texels.width}x{texels.height}");
             var sprite = Sprite.Create(
                 texture,
-                new Rect(0, 0, sizeX, sizeY),
+                new Rect(0, 0, texels.width, texels.height),
                 new Vector2(0.5f, 0.5f),
                 pixelsPerUnit: 1.0f,
                 extrude: 0,
                 meshType: SpriteMeshType.FullRect,
                 border: Vector4.zero);
             _gradients.Add(sprite);
+            GradientBakes++;
             return sprite;
         }
 
@@ -217,6 +268,12 @@ namespace Driftsys.Dashscene.Samples
             }
         }
 
+        /// How far a stroke reaches inside the node's own box, in texels.
+        private static float Inset(float strokeWidth, StrokeAlign align)
+        {
+            return Mathf.Max(strokeWidth, 0.0f) - Outset(strokeWidth, align);
+        }
+
         /// How much larger than its node box a rect's `RectTransform` must be,
         /// on every side, for the baked sprite to hold the stroke's outset and
         /// its anti-aliased edge.
@@ -226,12 +283,18 @@ namespace Driftsys.Dashscene.Samples
         }
 
         /// The 9-slice border, in texels: the corner the slice must keep whole.
+        ///
+        /// **The stroke's inward reach counts, and not only the radius.** Without
+        /// it the centre texel of a stroke on square corners held stroke ink,
+        /// which uGUI stretched over the fill. With it the centre holds none, so
+        /// a stroke's `Image` can leave its middle out.
         public static int Border(CornerRadii corners, float strokeWidth, StrokeAlign align)
         {
             var radius = Mathf.Max(
                 Mathf.Max(corners.TopLeft, corners.TopRight),
                 Mathf.Max(corners.BottomRight, corners.BottomLeft));
-            return Mathf.CeilToInt(Mathf.Max(radius, 0.0f) + Pad(strokeWidth, align));
+            return Mathf.CeilToInt(
+                Mathf.Max(radius, Inset(strokeWidth, align)) + Pad(strokeWidth, align));
         }
 
         private Sprite Cached(Key key)
@@ -257,10 +320,10 @@ namespace Driftsys.Dashscene.Samples
             var pad = Pad(key.Width, key.Align);
             var half = size * 0.5f - pad;
 
-            _bake.SetVector(
-                CornersId,
-                new Vector4(corners.TopLeft, corners.TopRight, corners.BottomRight, corners.BottomLeft));
-            _bake.SetVector(StrokeId, new Vector4(key.Width, (int)key.Align, key.Ring ? 1.0f : 0.0f, Aa));
+            _bake.SetVector(CornersId, Radii(corners));
+            _bake.SetVector(StrokeId, new Vector4(key.Width, (int)key.Align, (int)key.Ink, Aa));
+            _bake.SetVector(FillColourId, key.Fill);
+            _bake.SetVector(StrokeColourId, key.Stroke);
             _bake.SetVector(BoxId, new Vector4(half, half, size, size));
 
             // Linear, because the alpha this writes is coverage rather than a
@@ -348,6 +411,15 @@ namespace Driftsys.Dashscene.Samples
             UnityEngine.Object.Destroy(_bake);
         }
 
+        private static Vector4 Radii(in CornerRadii corners)
+        {
+            return new Vector4(
+                corners.TopLeft, corners.TopRight, corners.BottomRight, corners.BottomLeft);
+        }
+
+        /// The half-extent of a clip box that cuts no texture, in texels.
+        private const float NoClip = 1.0e6f;
+
         /// `Dashscene/Samples/SpriteBake`'s two passes, in declaration order.
         private const int CoveragePass = 0;
         private const int GradientPass = 1;
@@ -364,6 +436,11 @@ namespace Driftsys.Dashscene.Samples
 
         private static readonly int CornersId = Shader.PropertyToID("_DsCorners");
         private static readonly int StrokeId = Shader.PropertyToID("_DsStroke");
+        private static readonly int FillColourId = Shader.PropertyToID("_DsFillColour");
+        private static readonly int StrokeColourId = Shader.PropertyToID("_DsStrokeColour");
+        private static readonly int WindowId = Shader.PropertyToID("_DsWindow");
+        private static readonly int ClipId = Shader.PropertyToID("_DsClip");
+        private static readonly int ClipCornersId = Shader.PropertyToID("_DsClipCorners");
         private static readonly int BoxId = Shader.PropertyToID("_DsBox");
         private static readonly int UnitId = Shader.PropertyToID("_DsUnit");
         private static readonly int HandlesId = Shader.PropertyToID("_DsHandles");
@@ -372,15 +449,31 @@ namespace Driftsys.Dashscene.Samples
         private static readonly int OffsetsHiId = Shader.PropertyToID("_DsOffsetsHi");
         private static readonly int StopsId = Shader.PropertyToID("_DsStops");
 
+        /// What a shape sprite holds. The values are the shader's `_DsStroke.z`.
+        private enum Ink
+        {
+            Fill = 0,
+            Stroke = 1,
+            Both = 2,
+        }
+
         /// One distinct shape. Quantised, so it is comparable and hashable
-        /// without a float equality anywhere.
+        /// without a float equality anywhere but in the two colours of
+        /// [`Ink.Both`], which are compared exactly.
         private readonly struct Key : IEquatable<Key>
         {
             private readonly int _tl, _tr, _br, _bl, _width;
             private readonly StrokeAlign _align;
-            private readonly bool _ring;
+            private readonly Ink _ink;
+            private readonly UnityEngine.Color _fill, _stroke;
 
-            internal Key(CornerRadii corners, float width, StrokeAlign align, bool ring)
+            internal Key(
+                CornerRadii corners,
+                float width,
+                StrokeAlign align,
+                Ink ink,
+                UnityEngine.Color fill,
+                UnityEngine.Color stroke)
             {
                 _tl = Quantise(corners.TopLeft);
                 _tr = Quantise(corners.TopRight);
@@ -388,7 +481,9 @@ namespace Driftsys.Dashscene.Samples
                 _bl = Quantise(corners.BottomLeft);
                 _width = Quantise(width);
                 _align = align;
-                _ring = ring;
+                _ink = ink;
+                _fill = fill;
+                _stroke = stroke;
             }
 
             internal CornerRadii Corners => new CornerRadii
@@ -403,7 +498,11 @@ namespace Driftsys.Dashscene.Samples
 
             internal StrokeAlign Align => _align;
 
-            internal bool Ring => _ring;
+            internal Ink Ink => _ink;
+
+            internal UnityEngine.Color Fill => _fill;
+
+            internal UnityEngine.Color Stroke => _stroke;
 
             /// **Clamped at zero, not merely rounded.** A negative radius or
             /// width is not a shape, and a negative `border` below would make a
@@ -422,7 +521,9 @@ namespace Driftsys.Dashscene.Samples
                     && _bl == other._bl
                     && _width == other._width
                     && _align == other._align
-                    && _ring == other._ring;
+                    && _ink == other._ink
+                    && _fill.Equals(other._fill)
+                    && _stroke.Equals(other._stroke);
             }
 
             public override bool Equals(object obj) => obj is Key other && Equals(other);
@@ -436,13 +537,15 @@ namespace Driftsys.Dashscene.Samples
                 hash = (hash * 31) + _bl;
                 hash = (hash * 31) + _width;
                 hash = (hash * 31) + (int)_align;
-                hash = (hash * 31) + (_ring ? 1 : 0);
+                hash = (hash * 31) + (int)_ink;
+                hash = (hash * 31) + _fill.GetHashCode();
+                hash = (hash * 31) + _stroke.GetHashCode();
                 return hash;
             }
 
             public override string ToString()
             {
-                return $"{_tl},{_tr},{_br},{_bl} w{_width} {_align}{(_ring ? " ring" : string.Empty)}";
+                return $"{_tl},{_tr},{_br},{_bl} w{_width} {_align} {_ink}";
             }
         }
     }

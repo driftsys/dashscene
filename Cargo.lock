@@ -776,6 +776,9 @@ dependencies = [
 name = "demo-producer"
 version = "0.0.0"
 dependencies = [
+ "dashlang",
+ "dashpaint",
+ "dashscene-core",
  "dashscene-ffi",
  "showcase",
 ]

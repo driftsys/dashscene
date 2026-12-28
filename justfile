@@ -2800,6 +2800,8 @@ demo-exports profile="debug":
 # exports no producer-side entry point, and signal binding is still layer 1 and
 # `v1` for every host (issues #1261 and #1262), so a DOCUMENT in this list has
 # no motion at all. That difference is the point rather than a gap.
+# `compare` adds the demo producer's Canvas fixture and leaves the text document
+# out.
 #
 # Needs a Unity editor, so it is outside `check` and outside CI, like
 # `unity-editor` and `unity-render`. Costs tens of minutes for the same two
@@ -3014,8 +3016,13 @@ unity-demo unity_version="6000.3.23f1" action="run" renderer="":
       "v03-paint.dsb|paint: fills, strokes, corners, and one image fill the painter refuses|0|false"
       "v07-variant-topology.dsb|layout: a variant set, at rest — nothing here can switch it|0|false"
       "v018-variant-shelf.dsb|layout: the variant shelf|0|false"
-      "v07-text-hug-in-fill.dsb|text: MSDF glyphs through the cascade|0|true"
     )
+    # Not for `compare`: the producer answers no string for a document, so the
+    # Canvas draws this one's boxes without its glyphs and there is nothing to
+    # compare. `typography` compares text.
+    if [ "{{ action }}" != "compare" ]; then
+      documents+=("v07-text-hug-in-fill.dsb|text: MSDF glyphs through the cascade|0|true")
+    fi
     font="${root}/corpus/fonts/inter/Inter-Regular.otf"
     atlas="${root}/corpus/atlas/inter-ascii"
     for input in "${font}" "${atlas}/atlas.png" "${atlas}/atlas.metrics"; do
@@ -3132,11 +3139,12 @@ unity-demo unity_version="6000.3.23f1" action="run" renderer="":
           exit 1
           ;;
       esac
-      if [ ! -f "${root}/goldens/dsb/${file}" ]; then
-        echo "unity-demo: goldens/dsb/${file} is missing" >&2
+      source="${root}/goldens/dsb/${file}"
+      if [ ! -f "${source}" ]; then
+        echo "unity-demo: ${source} is missing" >&2
         exit 1
       fi
-      cp "${root}/goldens/dsb/${file}" "${project}/Assets/StreamingAssets/documents/"
+      cp "${source}" "${project}/Assets/StreamingAssets/documents/"
       printf '%s{"path":"documents/%s","label":"%s","shownRoot":%s,"text":%s}' \
         "${separator}" "${file}" "${label}" "${root_ordinal}" "${text}" >> "${manifest}"
       separator=","
@@ -3386,11 +3394,11 @@ unity-demo unity_version="6000.3.23f1" action="run" renderer="":
     # Story #1444: the painter's picture against the faithful Canvas's, entry by
     # entry, through the comparator the goldens already use.
     #
-    # **Two launches of one build, not two builds.** The player is built once
-    # above and launched twice here, so nothing about the comparison depends on
+    # **Three launches of one build, not three builds.** The player is built once
+    # above and launched three times here, so nothing about the comparison depends on
     # two compilations agreeing.
     #
-    # **Both runs hold their state the same way.** The player sets
+    # **All runs hold their state the same way.** The player sets
     # `Time.captureDeltaTime` under `-judge`, so each entry is photographed after
     # exactly the same amount of SCENE time whatever the machine's load — without
     # it a spring in flight is a different picture in each run and the fraction
@@ -3400,11 +3408,33 @@ unity-demo unity_version="6000.3.23f1" action="run" renderer="":
       rm -rf "${out}"
       mkdir -p "${out}"
 
-      for side in painter canvas; do
+      # The third run is the Canvas again, at the extent D1 of the comparison's
+      # record names. Its census lines are the check and its pictures are not
+      # compared.
+      #
+      # That run also takes the render gate's `clip.dsb`, the one judged entry
+      # whose clipped gradients are baked at a scale other than 1. It has no band,
+      # because it is larger than 640x480 and holds text that the Canvas does not
+      # draw. The list is written before each run, so that it depends on no other.
+      offered="$(find "${project}/Build" -name showcase.json)"
+      cp "${root}/unity/render-gate/clip.dsb" "$(dirname "${offered}")/documents/"
+      clip_row='{"path":"documents/clip.dsb","label":"clip: solids, strokes and gradients that clip boxes cut","shownRoot":0,"text":true}'
+      for side in painter canvas census; do
+        added="[]"
+        [ "${side}" != "census" ] || added="[${clip_row}]"
+        jq -c --argjson added "${added}" \
+          '.documents |= (map(select(.path != "documents/clip.dsb")) + $added)' \
+          "${offered}" > "${out}/showcase.json"
+        cp "${out}/showcase.json" "${offered}"
         side_log="${out}/${side}.log"
+        pictures="${out}/${side}"
+        judge=(-renderer "${side}" -judge "${out}")
+        if [ "${side}" = "census" ]; then
+          pictures="${out}/2340x1080/canvas"
+          judge=(-renderer canvas -judge "${out}/2340x1080" -judge-size 2340x1080)
+        fi
         echo "unity-demo: judging through the ${side}"
-        "${player}" -batchmode -logFile "${side_log}" -renderer "${side}" \
-          -judge "${out}" -quit &
+        "${player}" -batchmode -logFile "${side_log}" "${judge[@]}" -quit &
         side_pid=$!
         # Bounded for `cycle`'s reason: an entry that never draws looks exactly
         # like a player that never exits.
@@ -3439,47 +3469,49 @@ unity-demo unity_version="6000.3.23f1" action="run" renderer="":
         # **Against the player's own census, not against what it wrote.** The
         # directory cannot be the check: the player creates it in `Awake`,
         # before any capture, so it exists for a run that photographed nothing.
-        census=$({ grep -m1 -E '^\[showcase\] entries: [0-9]+ ' "${side_log}" || true; })
+        #
+        # The last such line: `DashsceneShowcase` writes its own before the
+        # baseline takes the scene over, without the fixture.
+        census=$({ grep -E '^\[showcase\] entries: [0-9]+ ' "${side_log}" || true; } | tail -n 1)
         if [ -z "${census}" ]; then
           echo "unity-demo: the ${side} run reported no entry census." >&2
           exit 1
         fi
-        expected=$(printf '%s' "${census}" | sed -E 's/^.*entries: ([0-9]+) .*$/\1/')
+        # A scene is photographed twice, at rest and after its pulses.
+        expected=$(printf '%s' "${census}" \
+          | sed -E 's/^.*entries: ([0-9]+) \(([0-9]+) scene.*$/\1 + \2/')
+        expected=$((expected))
         shopt -s nullglob
-        written=("${out}/${side}"/*.png)
+        written=("${pictures}"/*.png)
         shopt -u nullglob
         if [ "${#written[@]}" -ne "${expected}" ]; then
           echo "unity-demo: the ${side} run photographed ${#written[@]} of" >&2
-          echo "unity-demo: ${expected} entries. Full log at ${side_log}" >&2
+          echo "unity-demo: ${expected} pictures. Full log at ${side_log}" >&2
           exit 1
         fi
-        echo "unity-demo: ${side} judged ${#written[@]} entries"
+        echo "unity-demo: ${side} wrote ${#written[@]} pictures"
       done
 
-      # **The band is a calibration, and the run it came from is named here.**
-      # Story #1444, 2026-09-06, macOS/Metal on an Apple M3 at 640x480, the
-      # seven entries this recipe's own manifest carries, compared exactly per
-      # channel: surfaces 0.171, typography 0.073, layout 0.182, paint 0.124,
-      # variant topology 0.016, the variant shelf 0.000 — byte identical — and
-      # the text document 0.005. The largest is layout's 0.182; this is that
-      # times 1.5, rounded up to a whole percent.
+      # **One band per picture, and the run they came from is named here.**
+      # 2026-12-27, macOS/Metal on an Apple M3 at 640x480: surfaces 0.0338,
+      # typography 0.0706, layout 0.0213, the Canvas fixture 0.0067, and paint,
+      # variant topology and variant shelf 0. A showcase scene reads the
+      # same after its pulses. Each band is its reading times 1.5, rounded up to a
+      # thousandth, but the fixture's is its reading alone, rounded up: it holds no
+      # text, and one wrong edge of a clip is a small part of it.
       #
-      # **It is wider than a converged baseline would need, and it is wide for
-      # reasons that are filed rather than forgotten.** Three entries still
-      # carry fidelity defects rather than the anti-aliasing and typesetting
-      # differences a band is meant to absorb — issue #1461 names them. Until
-      # those close, a regression smaller than this band is invisible here, so
-      # the band is a floor to tighten and not a tolerance to spend.
+      # **A pixel differs when a channel differs by more than 2 levels of 255.**
+      # The bakes and the painter's gradient strip round to 8 bits at different
+      # points, which moves whole gradients by one level. What is left is
+      # anti-aliased edges, text, the edges of masks, and in `surfaces` the
+      # inside of `tile-radial` and the centres of `tile-angular` and
+      # `mask-content`.
       #
-      # **And this gate does not yet have teeth, which issue #1462 carries.**
-      # Story #1444's own mutation — baking the sprites with no anti-aliasing
-      # band — moved the fraction by four ten-thousandths while moving
-      # `max_channel_delta` from 114 to 219 on `layout`. The fraction counts how
-      # many pixels differ and not by how much, so a change that alters an
-      # existing difference rather than adding new differing pixels does not
-      # reach it. That issue carries what would: pinning the delta beside the
-      # fraction, and tightening this band once #1461 closes.
-      band="0.28"
+      # **The pictures still do not detect a changed anti-aliasing band for
+      # certain**, which issue #1462 carries: it moves pixels that differ
+      # already. The census below does fail for a change of `CanvasSprites.Aa`,
+      # which is in every sprite's padding.
+      bands="00=0.051 00-pulsed=0.051 01=0.106 01-pulsed=0.106 02=0.032 02-pulsed=0.032 03=0.007 03-pulsed=0.007 04=0 05=0 06=0"
       report="${out}/report.txt"
       : > "${report}"
       status=0
@@ -3511,7 +3543,14 @@ unity-demo unity_version="6000.3.23f1" action="run" renderer="":
           status=1
           continue
         fi
-        json="$(cargo run -q -p goldens --bin compare-images "${left}" "${right}")"
+        band="$(printf '%s\n' ${bands} | sed -n "s/^${name%.png}=//p")"
+        if [ -z "${band}" ]; then
+          echo "FAIL ${name} has no band" >> "${report}"
+          status=1
+          continue
+        fi
+        json="$(COMPARE_THRESHOLD=2 cargo run -q -p goldens --bin compare-images \
+          "${left}" "${right}")"
         fraction="$(printf '%s' "${json}" | jq -r .fraction)"
         delta="$(printf '%s' "${json}" | jq -r .max_channel_delta)"
         verdict="PASS"
@@ -3519,17 +3558,58 @@ unity-demo unity_version="6000.3.23f1" action="run" renderer="":
           verdict="FAIL"
           status=1
         fi
-        echo "${verdict} ${name} fraction ${fraction} max_channel_delta ${delta}" \
+        echo "${verdict} ${name} fraction ${fraction} band ${band} max_channel_delta ${delta}" \
           >> "${report}"
       done
 
+      # What a band cannot see, because it is small: single pixels, each within 2
+      # levels of the painter's. In `surfaces`, one just outside the arc that clips
+      # `clip-overflow`, one outside `mask-content`'s, and one on the stroke of
+      # `tile-solid` and of `frost`. In `typography`, one right of `clip-box` where
+      # its line would go on. In the fixture, pixels on both sides of the edges of a
+      # `RectMask2D` (`rect-clip`), of the edges and an arc of a `Mask`
+      # (`cover-inner`, and outside `round-clip`'s arc) and of those of a bake
+      # (`linear-clip`); outside each box of `nest` and inside both; and inside the
+      # end of `capsule`. After the pulses, one outside the outer box of `parting-a`
+      # and one where `lead-b` is drawn over `lead-a`.
+      points="00=30,293 00=139,353 00=20,125 00=90,182 01=392,279
+        03=15,30 03=17,30 03=30,15 03=30,17 03=126,90 03=128,90 03=90,110 03=90,112
+        03=371,60 03=372,60 03=320,99 03=320,100 03=290,35 03=288,34 03=248,23
+        03=239,184 03=240,184 03=319,184 03=320,184 03=280,143 03=280,144
+        03=280,223 03=280,224 03=246,151 03=244,149
+        03=216,460 03=158,460 03=163,449 03=200,460 03=433,452
+        03-pulsed=96,456 03-pulsed=296,462"
+      for point in ${points}; do
+        name="${point%%=*}.png"
+        pair="$(COMPARE_AT="${point#*=}" cargo run -q -p goldens --bin compare-images \
+          "${out}/painter/${name}" "${out}/canvas/${name}")"
+        if ! printf '%s\n' "${pair}" | tr -c '0-9\n' ' ' | awk '
+          NF != 10 { exit 1 }
+          { for (c = 3; c <= 5; c++) if ($c - $(c + 4) > 2 || $(c + 4) - $c > 2) exit 1 }'; then
+          echo "FAIL ${name} differs at a point that is read: ${pair}" >> "${report}"
+          status=1
+        fi
+      done
+
+      # What the Canvas shades, which no picture shows: a transparent texel
+      # costs a pixel and changes none. The expected lines are committed, so a
+      # change of them is a change of the baseline and is made on purpose. Both
+      # extents, because the clip of `typography` cuts its line at 640x480 alone.
+      if ! diff "${root}/unity/demo/canvas-census.txt" \
+        <(sed -n 's/^\[showcase\] census //p' "${out}/canvas.log" "${out}/census.log") \
+        > "${out}/census.diff"; then
+        echo "FAIL the canvas census is not unity/demo/canvas-census.txt:" >> "${report}"
+        cat "${out}/census.diff" >> "${report}"
+        status=1
+      fi
+
       cat "${report}"
       if [ "${status}" -ne 0 ]; then
-        echo "unity-demo: at least one entry differs by more than the ${band} band." >&2
+        echo "unity-demo: FAILED, by the lines above." >&2
         echo "unity-demo: captures under ${out}" >&2
         exit 1
       fi
-      echo "unity-demo: PASS — every entry within the ${band} band"
+      echo "unity-demo: PASS — every entry within its band, and the census as committed"
       exit 0
     fi
 

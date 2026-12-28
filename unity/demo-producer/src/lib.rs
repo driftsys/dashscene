@@ -54,6 +54,10 @@ use std::ffi::c_char;
 
 use showcase::{SCENES, Showcase};
 
+mod canvas_fixture;
+
+use canvas_fixture::{CANVAS_FIXTURE, FIXTURE};
+
 // The shipped ABI, re-exported so the linker keeps it. See the module note.
 pub use dashscene_ffi::*;
 
@@ -94,11 +98,10 @@ thread_local! {
 struct Installed {
     runtime: DsRuntime,
     generation: u64,
-    index: usize,
+    index: u32,
 }
 
-/// How many scenes [`ds_demo_scene_name`] and [`ds_demo_build`] will accept an
-/// index for.
+/// The scenes a host lists; `CANVAS_FIXTURE` past them is accepted too.
 ///
 /// From `showcase::SCENES` rather than a constant here: the list is the corpus's
 /// to grow, and a count written down twice is the census-in-prose defect this
@@ -112,8 +115,8 @@ pub extern "C" fn ds_demo_scene_count() -> u32 {
 /// NUL-terminated into `buf`, truncated on a character boundary to fit `cap`,
 /// returning the length the whole string needs including its terminator.
 ///
-/// Zero for an index past [`ds_demo_scene_count`], which is the one answer a
-/// caller cannot mistake for a name.
+/// Zero for an index that names no scene, which is the one answer a caller
+/// cannot mistake for a name.
 ///
 /// # Safety
 ///
@@ -272,7 +275,7 @@ pub extern "C" fn ds_demo_build(
         INSTALLED.set(Some(Installed {
             runtime,
             generation,
-            index: index as usize,
+            index,
         }));
     }
     status
@@ -422,8 +425,12 @@ fn nothing_installed(what: &str) -> DsStatus {
     )
 }
 
-/// Scene `index`, or `None` past the end of the list.
+/// Scene `index`, or `None` past the end of the list. [`CANVAS_FIXTURE`] is the
+/// one index past [`ds_demo_scene_count`] that names a scene.
 fn scene(index: u32) -> Option<&'static Showcase> {
+    if index == CANVAS_FIXTURE {
+        return Some(&FIXTURE);
+    }
     SCENES.get(usize::try_from(index).ok()?)
 }
 
@@ -439,7 +446,7 @@ fn installed(runtime: DsRuntime) -> Option<(&'static Showcase, u64)> {
     if slot.runtime != runtime {
         return None;
     }
-    Some((SCENES.get(slot.index)?, slot.generation))
+    Some((scene(slot.index)?, slot.generation))
 }
 
 /// Writes `text` into `buf` the way `ds_last_error_message` does.
@@ -793,6 +800,32 @@ mod tests {
             DsStatus::Ok,
             "ds_runtime_release_frame"
         );
+    }
+
+    /// The fixture `unity-demo`'s `compare` judges is built and stepped, and no
+    /// host that walks the count reaches it.
+    #[test]
+    fn the_canvas_fixture_is_outside_the_count_and_its_steps_move_rects() {
+        assert!(CANVAS_FIXTURE >= ds_demo_scene_count());
+        assert_eq!(read(ds_demo_scene_name, CANVAS_FIXTURE), FIXTURE.name);
+
+        let handle = runtime();
+        assert_eq!(
+            ds_demo_build(handle, CANVAS_FIXTURE, 640, 480),
+            DsStatus::Ok
+        );
+        let mut seen = vec![committed(handle, 60).0];
+        for _ in 0..2 {
+            let mut ran = false;
+            assert_eq!(unsafe { ds_demo_action(handle, &mut ran) }, DsStatus::Ok);
+            assert!(ran, "the fixture declares a step");
+            seen.push(committed(handle, 60).0);
+        }
+        assert!(
+            seen[0] != seen[1] && seen[1] != seen[2] && seen[2] != seen[0],
+            "a step commits the same rects as another"
+        );
+        assert_eq!(ds_runtime_free(handle), DsStatus::Ok);
     }
 
     #[test]
