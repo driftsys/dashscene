@@ -1,0 +1,44 @@
+interval 1: thread | A mean [min, max] | B | B - A mean
+  UnityMain           164.92 [163.43, 165.92]   157.40    -7.52
+  UnityGfxDeviceW     141.34 [139.94, 143.05]   105.87   -35.48
+  binder:*             35.03 [ 25.99,  40.36]    39.55    +4.52
+  Job.Worker *         27.04 [ 26.37,  27.97]    24.37    -2.67
+  UnityChoreograp      21.18 [ 21.18,  21.19]    23.17    +1.99
+  Thread-4             22.25 [ 21.98,  22.39]     0.00   -22.25
+  Background Job.      14.79 [ 14.38,  15.19]    16.78    +1.99
+  Filter0               2.13 [  2.00,   2.40]     0.00    -2.13
+  HeapTaskDaemon        1.87 [  1.60,   2.00]     1.60    -0.27
+  process             435.49 [435.00, 435.94]   368.74   -66.75
+  gpu                 121.8969 [121.5206, 122.1982]   121.8478  -0.0490  B inside A range: True
+  render               59.9892 [59.9868, 59.9904]    57.7181  -2.2711  B inside A range: False
+  updates              59.9892 [59.9868, 59.9904]    57.7181  -2.2711  B inside A range: False
+  gpu_per_render        2.0320 [2.0258, 2.0370]     2.1111  +0.0791  B inside A range: False
+  composed           1432.6667 [1367.0000, 1489.0000]  1449.0000  +16.3333  B inside A range: True
+  missed               75.0000 [18.0000, 141.0000]    58.0000  -17.0000  B inside A range: True
+  display              57.2567 [54.6546, 59.4969]    57.8874  +0.6307  B inside A range: True
+  present              28.0264 [14.0335, 49.5874]    57.8075  +29.7811  B inside A range: False
+interval 60: thread | A mean [min, max] | B | B - A mean
+  UnityChoreograp       8.53 [  8.40,   8.80]    28.39   +19.86
+  UnityMain            19.73 [ 19.19,  20.01]    22.39    +2.66
+  Thread-4              9.73 [  9.60,  10.00]     0.00    -9.73
+  Background Job.       1.87 [  0.00,   5.60]     5.60    +3.73
+  UnityGfxDeviceW       4.80 [  4.40,   5.20]     5.20    +0.40
+  Filter0               2.40 [  1.20,   3.20]     0.00    -2.40
+  Thread-9              2.13 [  0.00,   6.00]     0.00    -2.13
+  Thread-10             1.87 [  0.00,   5.20]     0.00    -1.87
+  HeapTaskDaemon        1.47 [  0.80,   2.00]     1.60    +0.13
+  process              55.72 [ 55.22,  56.38]    66.37   +10.65
+  gpu                   2.0287 [2.0246, 2.0334]     3.4385  +1.4098  B inside A range: False
+  render                1.0001 [1.0000, 1.0001]     0.9998  -0.0002  B inside A range: False
+  updates              60.0045 [60.0000, 60.0069]    59.9902  -0.0143  B inside A range: False
+  gpu_per_render        2.0285 [2.0244, 2.0334]     3.4391  +1.4106  B inside A range: False
+  composed             25.6667 [25.0000, 27.0000]    25.0000  -0.6667  B inside A range: True
+  missed               25.6667 [25.0000, 27.0000]    23.0000  -2.6667  B inside A range: False
+  display               1.0265 [0.9996, 1.0803]     0.9996  -0.0270  B inside A range: False
+  present               0.9199 [0.9196, 0.9203]     0.9196  -0.0003  B inside A range: False
+B interval 1, Updates/s per totals step: [57.9, 59.9, 60.0, 60.0, 58.0, 60.0, 60.0, 59.9, 58.1, 57.9, 59.9, 60.1, 49.9, 56.0, 58.0, 53.8, 52.4, 59.9, 59.9, 57.9, 60.2, 59.9, 54.2, 57.9, 60.0, 59.8, 58.0, 58.1, 52.2, 49.9, 54.4, 60.0, 53.9, 58.1, 55.9, 59.9, 60.0, 58.0, 58.1, 59.9, 60.0, 56.0, 56.4, 59.8, 58.5, 53.4, 60.5, 57.7]
+B interval 1 CPU per rendered frame ms: 6.388595088111254 ; A: [7.260569620714527, 7.266770308791086, 7.251128340771105]
+per-state means at 4, 6, 12 (nominal rounds against the slow round):
+  interval 4: nominal rounds mean cpu 158.85 gpu 31.314 render 14.9994 updates 59.998; slow round r1: cpu 74.00 gpu 19.065 render 6.0074 updates 24.030
+  interval 6: nominal rounds mean cpu 132.52 gpu 20.146 render 9.9999 updates 60.080; slow round r1: cpu 65.13 gpu 13.456 render 3.7712 updates 22.627
+  interval 12: nominal rounds mean cpu 90.91 gpu 10.112 render 5.0002 updates 60.002; slow round r2: cpu 49.51 gpu 6.211 render 1.8247 updates 21.896

@@ -1,0 +1,52 @@
+host Tue Dec 29 00:30:33 CET 2026
+$ wm size
+Physical size: 1080x2340
+$ wm density
+Physical density: 440
+$ settings get system user_rotation
+0
+$ settings get system accelerometer_rotation
+0
+$ settings get system screen_brightness
+255
+$ settings get system peak_refresh_rate
+60.0
+$ settings get global low_power
+0
+$ settings get global stay_on_while_plugged_in
+15
+$ dumpsys window | grep -o 'mDreamingLockscreen=[a-z]*'
+mDreamingLockscreen=true
+$ dumpsys window | grep mCurrentFocus
+  mCurrentFocus=Window{46714d2 u0 NotificationShade}
+$ dumpsys power | grep mWakefulness=
+  mWakefulness=Awake
+$ dumpsys battery | grep -E 'level|temperature|status'
+  status: 5
+  level: 100
+  temperature: 250
+$ dumpsys thermalservice | grep -m1 'Thermal Status'
+Thermal Status: 0
+$ pidof com.driftsys.dashscene.showcase || echo no process
+no process
+$ sha256sum $(pm path com.driftsys.dashscene.showcase | sed s/^package://)
+c9c187ba3fd33f1cf2eaf2fa94299c02338444872c0b1cc89ca3d8b2f41f99df  /data/app/~~fcLkAyonv-PKiaPHrPu34A==/com.driftsys.dashscene.showcase-e6W3lMtpJXBwzGYY_i3wfQ==/base.apk
+$ uptime
+ 00:30:35 up 8 days, 13:42,  0 users,  load average: 1.73, 1.30, 1.17
+$ getprop ro.build.fingerprint
+google/redfin/redfin:14/UP1A.231105.001.B2/11260668:user/release-keys
+$ cat /sys/devices/system/cpu/cpufreq/policy*/scaling_governor
+schedutil
+schedutil
+schedutil
+$ logcat -g
+main: ring buffer is 16 MiB (10 MiB consumed, 46 MiB readable), max entry is 5120 B, max payload is 4068 B
+system: ring buffer is 16 MiB (4 MiB consumed, 2 MiB readable), max entry is 5120 B, max payload is 4068 B
+crash: ring buffer is 16 MiB (0 B consumed, 0 B readable), max entry is 5120 B, max payload is 4068 B
+kernel: ring buffer is 16 MiB (0 B consumed, 0 B readable), max entry is 5120 B, max payload is 4068 B
+$ settings get global wifi_on
+0
+$ settings get global airplane_mode_on
+0
+$ settings get global zen_mode
+0

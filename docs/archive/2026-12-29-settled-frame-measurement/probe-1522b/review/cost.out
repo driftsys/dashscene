@@ -1,0 +1,211 @@
+## every launch directory with a start and an end snapshot, in time order
+r1-painter-1-0 ACCEPTED
+    {'cpu': 435.5384, 'gpu': 121.5206, 'render': 59.9868, 'updates': 59.9868, 'samples': 59.9868, 'span': 25.0265, 'unitySpan': 24.4554, 'ntotals': 49, 'composed': 1489.0, 'missed': 18.0, 'present': 49.5874, 'display': 59.4969, 'layerFPS': 62.284, 'engine': 236.9763, 'gpu_per_render': 2.0258, 'intervals': [1.0], 'frame_steps': [30.0, 31.0], 'render_steps': [30.0, 31.0], 'totals_gap': (0.5000139040057547, 0.5155743480136152, 0.5170635409886017), 'drawable': ['2340x1080'], 'rotation': '1', 'interval_arg': ['1'], 'renderer': ['painter'], 'graphics': ['Vulkan'], 'drew': ['scene surfaces'], 'wake': [], 'target': [], 'errors': 0, 'exceptions': 0, 'global_buckets': [('60', '60')], 'layer_blocks': [('60.00', 'Default', 1241.0, 62.284, [])], 'rr_before': [60.000004], 'rr_inside': []}
+r1-painter-2-0 ACCEPTED
+    {'cpu': 252.6045, 'gpu': 44.5678, 'render': 29.9967, 'updates': 60.0338, 'samples': 60.0338, 'span': 25.0193, 'unitySpan': 24.7361, 'ntotals': 49, 'composed': 754.0, 'missed': 318.0, 'present': 30.0567, 'display': 30.1367, 'layerFPS': 30.303, 'engine': 120.5557, 'gpu_per_render': 1.4858, 'intervals': [2.0], 'frame_steps': [30.0, 31.0, 32.0], 'render_steps': [15.0, 16.0], 'totals_gap': (0.5000746849691495, 0.5013127845304552, 0.533659323991742), 'drawable': ['2340x1080'], 'rotation': '1', 'interval_arg': ['2'], 'renderer': ['painter'], 'graphics': ['Vulkan'], 'drew': ['scene surfaces'], 'wake': [], 'target': [], 'errors': 0, 'exceptions': 0, 'global_buckets': [('30', '30'), ('60', '60')], 'layer_blocks': [('30.00', 'Default', 752.0, 30.303, [('60', '60')])], 'rr_before': [30.000002], 'rr_inside': []}
+r1-painter-4-0 ACCEPTED
+    {'cpu': 73.9953, 'gpu': 19.065, 'render': 6.0074, 'updates': 24.0295, 'samples': 24.0295, 'span': 25.0016, 'unitySpan': 24.6363, 'ntotals': 43, 'composed': 153.0, 'missed': 134.0, 'present': 5.9996, 'display': 6.1196, 'layerFPS': 5.947, 'engine': 25.5555, 'gpu_per_render': 3.1736, 'intervals': [4.0], 'frame_steps': [12.0, 15.0, 16.0, 17.0, 20.0], 'render_steps': [3.0, 4.0, 5.0], 'totals_gap': (0.5001099450164475, 0.5842383130220696, 0.6789337130030617), 'drawable': ['2340x1080'], 'rotation': '1', 'interval_arg': ['4'], 'renderer': ['painter'], 'graphics': ['Vulkan'], 'drew': ['scene surfaces'], 'wake': [], 'target': [], 'errors': 0, 'exceptions': 0, 'global_buckets': [('30', '30'), ('60', '60')], 'layer_blocks': [('15.00', 'Default', 150.0, 5.947, [('60', '60')])], 'rr_before': [30.000002], 'rr_inside': []}
+r1-painter-6-0 ACCEPTED
+    {'cpu': 65.1266, 'gpu': 13.4558, 'render': 3.7712, 'updates': 22.6274, 'samples': 22.6274, 'span': 25.0282, 'unitySpan': 24.6604, 'ntotals': 41, 'composed': 95.0, 'missed': 80.0, 'present': 3.7158, 'display': 3.7957, 'layerFPS': 3.708, 'engine': 15.6611, 'gpu_per_render': 3.568, 'intervals': [6.0], 'frame_steps': [12.0, 18.0], 'render_steps': [2.0, 3.0], 'totals_gap': (0.5017985400045291, 0.6291238125122618, 0.7342916870256886), 'drawable': ['2340x1080'], 'rotation': '1', 'interval_arg': ['6'], 'renderer': ['painter'], 'graphics': ['Vulkan'], 'drew': ['scene surfaces'], 'wake': [], 'target': [], 'errors': 0, 'exceptions': 0, 'global_buckets': [('30', '30')], 'layer_blocks': [('10.00', 'Default', 93.0, 3.708, [])], 'rr_before': [20.0], 'rr_inside': []}
+r1-painter-12-0 ACCEPTED
+    {'cpu': 90.7349, 'gpu': 10.1155, 'render': 5.0004, 'updates': 60.0044, 'samples': 60.0044, 'span': 25.0179, 'unitySpan': 24.5982, 'ntotals': 42, 'composed': 126.0, 'missed': 126.0, 'present': 4.9564, 'display': 5.0364, 'layerFPS': 5.0, 'engine': 69.0704, 'gpu_per_render': 2.023, 'intervals': [12.0], 'frame_steps': [36.0], 'render_steps': [3.0], 'totals_gap': (0.5982635489781387, 0.5998728720005602, 0.6018422470078804), 'drawable': ['2340x1080'], 'rotation': '1', 'interval_arg': ['12'], 'renderer': ['painter'], 'graphics': ['Vulkan'], 'drew': ['scene surfaces'], 'wake': [], 'target': [], 'errors': 0, 'exceptions': 0, 'global_buckets': [('30', '30')], 'layer_blocks': [('5.00', 'Default', 124.0, 5.0, [])], 'rr_before': [20.0], 'rr_inside': []}
+r1-painter-60-0 ACCEPTED
+    {'cpu': 55.216, 'gpu': 2.0334, 'render': 1.0, 'updates': 60.0, 'samples': 60.0, 'span': 24.9928, 'unitySpan': 24.0, 'ntotals': 25, 'composed': 27.0, 'missed': 27.0, 'present': 0.9203, 'display': 1.0803, 'layerFPS': 1.0, 'engine': 11.1632, 'gpu_per_render': 2.0334, 'intervals': [60.0], 'frame_steps': [60.0], 'render_steps': [1.0], 'totals_gap': (0.9930003600311466, 0.9996686410158873, 1.00483551598154), 'drawable': ['2340x1080'], 'rotation': '1', 'interval_arg': ['60'], 'renderer': ['painter'], 'graphics': ['Vulkan'], 'drew': ['scene surfaces'], 'wake': [], 'target': [], 'errors': 0, 'exceptions': 0, 'global_buckets': [('30', '30'), ('60', '60')], 'layer_blocks': [('1.00', 'Default', 23.0, 1.0, [('60', '60')])], 'rr_before': [20.0], 'rr_inside': []}
+r2-painter-60-0 not accepted
+    {'cpu': 36.7826, 'gpu': 1.7236, 'render': 0.5001, 'updates': 30.0034, 'samples': 30.0034, 'span': 25.0118, 'unitySpan': 21.9975, 'ntotals': 12, 'composed': 13.0, 'missed': 8.0, 'present': 0.3998, 'display': 0.5198, 'layerFPS': 1.0, 'engine': 3.3587, 'gpu_per_render': 3.4469, 'intervals': [60.0], 'frame_steps': [60.0], 'render_steps': [1.0], 'totals_gap': (1.9947574909892865, 1.9998762930044922, 2.0040570740238763), 'drawable': ['2340x1080'], 'rotation': '1', 'interval_arg': ['60'], 'renderer': ['painter'], 'graphics': ['Vulkan'], 'drew': ['scene surfaces'], 'wake': [], 'target': [], 'errors': 0, 'exceptions': 0, 'global_buckets': [('30', '30')], 'layer_blocks': [('1.00', 'Default', 10.0, 1.0, [])], 'rr_before': [20.0], 'rr_inside': []}
+r2-painter-60-1 not accepted
+    {'cpu': 33.9537, 'gpu': 1.1673, 'render': 0.3693, 'updates': 22.157, 'samples': 22.157, 'span': 25.0341, 'unitySpan': 21.6636, 'ntotals': 9, 'composed': 10.0, 'missed': 9.0, 'present': 0.3196, 'display': 0.3995, 'layerFPS': 1.0, 'engine': 2.3167, 'gpu_per_render': 3.1609, 'intervals': [60.0], 'frame_steps': [60.0], 'render_steps': [1.0], 'totals_gap': (1.928727015038021, 2.6460392480075825, 3.5058239949867165), 'drawable': ['2340x1080'], 'rotation': '1', 'interval_arg': ['60'], 'renderer': ['painter'], 'graphics': ['Vulkan'], 'drew': ['scene surfaces'], 'wake': [], 'target': [], 'errors': 0, 'exceptions': 0, 'global_buckets': [('30', '30')], 'layer_blocks': [('1.00', 'Default', 8.0, 1.0, [])], 'rr_before': [20.0], 'rr_inside': []}
+r2-painter-60-2 ACCEPTED
+    {'cpu': 55.5803, 'gpu': 2.0281, 'render': 1.0001, 'updates': 60.0069, 'samples': 60.0069, 'span': 25.0089, 'unitySpan': 23.9973, 'ntotals': 25, 'composed': 25.0, 'missed': 25.0, 'present': 0.9197, 'display': 0.9996, 'layerFPS': 1.0, 'engine': 10.1564, 'gpu_per_render': 2.0278, 'intervals': [60.0], 'frame_steps': [60.0], 'render_steps': [1.0], 'totals_gap': (0.9938370260060765, 0.9999936669773888, 1.0039022879791446), 'drawable': ['2340x1080'], 'rotation': '1', 'interval_arg': ['60'], 'renderer': ['painter'], 'graphics': ['Vulkan'], 'drew': ['scene surfaces'], 'wake': [], 'target': [], 'errors': 0, 'exceptions': 0, 'global_buckets': [('30', '30')], 'layer_blocks': [('1.00', 'Default', 23.0, 1.0, [])], 'rr_before': [20.0], 'rr_inside': []}
+r2-painter-12-0 ACCEPTED
+    {'cpu': 49.512, 'gpu': 6.2113, 'render': 1.8247, 'updates': 21.8963, 'samples': 21.8963, 'span': 25.0444, 'unitySpan': 24.6617, 'ntotals': 38, 'composed': 47.0, 'missed': 43.0, 'present': 1.7569, 'display': 1.8767, 'layerFPS': 1.833, 'engine': 11.9388, 'gpu_per_render': 3.404, 'intervals': [12.0], 'frame_steps': [4.0, 12.0, 20.0, 24.0], 'render_steps': [1.0, 2.0], 'totals_gap': (0.5000840600114316, 0.6562860029516742, 0.9845444739912637), 'drawable': ['2340x1080'], 'rotation': '1', 'interval_arg': ['12'], 'renderer': ['painter'], 'graphics': ['Vulkan'], 'drew': ['scene surfaces'], 'wake': [], 'target': [], 'errors': 0, 'exceptions': 0, 'global_buckets': [('30', '30'), ('60', '60')], 'layer_blocks': [('5.00', 'Default', 44.0, 1.833, [('60', '60')])], 'rr_before': [20.0], 'rr_inside': []}
+r2-painter-6-0 ACCEPTED
+    {'cpu': 130.3154, 'gpu': 20.0952, 'render': 10.0004, 'updates': 60.0435, 'samples': 60.0435, 'span': 25.0162, 'unitySpan': 24.2991, 'ntotals': 48, 'composed': 251.0, 'missed': 251.0, 'present': 9.9535, 'display': 10.0335, 'layerFPS': 9.804, 'engine': 107.9302, 'gpu_per_render': 2.0094, 'intervals': [6.0], 'frame_steps': [28.0, 29.0, 30.0, 31.0, 32.0, 33.0, 34.0, 36.0], 'render_steps': [5.0, 6.0], 'totals_gap': (0.5000027579953894, 0.5001668729819357, 0.6002408409840427), 'drawable': ['2340x1080'], 'rotation': '1', 'interval_arg': ['6'], 'renderer': ['painter'], 'graphics': ['Vulkan'], 'drew': ['scene surfaces'], 'wake': [], 'target': [], 'errors': 0, 'exceptions': 0, 'global_buckets': [('30', '30')], 'layer_blocks': [('10.00', 'Default', 249.0, 9.804, [])], 'rr_before': [20.0], 'rr_inside': []}
+r2-painter-4-0 ACCEPTED
+    {'cpu': 158.3022, 'gpu': 31.2565, 'render': 15.0, 'updates': 59.9999, 'samples': 59.9999, 'span': 25.0155, 'unitySpan': 24.5334, 'ntotals': 47, 'composed': 377.0, 'missed': 337.0, 'present': 14.9508, 'display': 15.0707, 'layerFPS': 15.069, 'engine': 64.3261, 'gpu_per_render': 2.0838, 'intervals': [4.0], 'frame_steps': [32.0], 'render_steps': [8.0], 'totals_gap': (0.5313851570244879, 0.533360392000759, 0.5352448449702933), 'drawable': ['2340x1080'], 'rotation': '1', 'interval_arg': ['4'], 'renderer': ['painter'], 'graphics': ['Vulkan'], 'drew': ['scene surfaces'], 'wake': [], 'target': [], 'errors': 0, 'exceptions': 0, 'global_buckets': [('30', '30')], 'layer_blocks': [('15.00', 'Default', 374.0, 15.069, [])], 'rr_before': [30.000002], 'rr_inside': []}
+r2-painter-2-0 ACCEPTED
+    {'cpu': 259.0458, 'gpu': 44.5354, 'render': 29.999, 'updates': 60.0384, 'samples': 60.0384, 'span': 25.0149, 'unitySpan': 24.7008, 'ntotals': 49, 'composed': 754.0, 'missed': 347.0, 'present': 30.0621, 'display': 30.1421, 'layerFPS': 30.304, 'engine': 122.207, 'gpu_per_render': 1.4846, 'intervals': [2.0], 'frame_steps': [29.0, 30.0, 31.0, 32.0], 'render_steps': [15.0, 16.0], 'totals_gap': (0.5000090079847723, 0.5009911695087794, 0.5340358859975822), 'drawable': ['2340x1080'], 'rotation': '1', 'interval_arg': ['2'], 'renderer': ['painter'], 'graphics': ['Vulkan'], 'drew': ['scene surfaces'], 'wake': [], 'target': [], 'errors': 0, 'exceptions': 0, 'global_buckets': [('30', '30')], 'layer_blocks': [('30.00', 'Default', 752.0, 30.304, [])], 'rr_before': [30.000002], 'rr_inside': []}
+r2-painter-1-0 ACCEPTED
+    {'cpu': 435.9354, 'gpu': 121.9718, 'render': 59.9903, 'updates': 59.9903, 'samples': 59.9903, 'span': 25.0266, 'unitySpan': 24.8707, 'ntotals': 50, 'composed': 1442.0, 'missed': 66.0, 'present': 20.4582, 'display': 57.6186, 'layerFPS': 60.858, 'engine': 229.5525, 'gpu_per_render': 2.0332, 'intervals': [1.0], 'frame_steps': [30.0, 31.0], 'render_steps': [30.0, 31.0], 'totals_gap': (0.5000057789729873, 0.5021959359874018, 0.5188197389943525), 'drawable': ['2340x1080'], 'rotation': '1', 'interval_arg': ['1'], 'renderer': ['painter'], 'graphics': ['Vulkan'], 'drew': ['scene surfaces'], 'wake': [], 'target': [], 'errors': 0, 'exceptions': 0, 'global_buckets': [('60', '60')], 'layer_blocks': [('60.00', 'Default', 512.0, 60.858, [('60', '60')])], 'rr_before': [60.000004], 'rr_inside': []}
+r3-painter-1-0 ACCEPTED
+    {'cpu': 434.9982, 'gpu': 122.1982, 'render': 59.9904, 'updates': 59.9904, 'samples': 59.9904, 'span': 25.0116, 'unitySpan': 24.9206, 'ntotals': 50, 'composed': 1367.0, 'missed': 141.0, 'present': 14.0335, 'display': 54.6546, 'layerFPS': 60.134, 'engine': 217.4756, 'gpu_per_render': 2.037, 'intervals': [1.0], 'frame_steps': [30.0, 31.0], 'render_steps': [30.0, 31.0], 'totals_gap': (0.5000225499970838, 0.5128581240423955, 0.519379166013092), 'drawable': ['2340x1080'], 'rotation': '1', 'interval_arg': ['1'], 'renderer': ['painter'], 'graphics': ['Vulkan'], 'drew': ['scene surfaces'], 'wake': [], 'target': [], 'errors': 0, 'exceptions': 0, 'global_buckets': [('60', '60')], 'layer_blocks': [('60.00', 'Default', 351.0, 60.134, [])], 'rr_before': [60.000004], 'rr_inside': []}
+r3-painter-2-0 ACCEPTED
+    {'cpu': 257.5137, 'gpu': 45.0504, 'render': 29.9971, 'updates': 59.9943, 'samples': 59.9943, 'span': 25.0084, 'unitySpan': 24.5023, 'ntotals': 49, 'composed': 754.0, 'missed': 397.0, 'present': 30.0699, 'display': 30.1499, 'layerFPS': 30.303, 'engine': 121.3935, 'gpu_per_render': 1.5018, 'intervals': [2.0], 'frame_steps': [29.0, 30.0, 31.0, 32.0], 'render_steps': [15.0, 16.0], 'totals_gap': (0.5000312480260618, 0.5004793984699063, 0.5339785949909128), 'drawable': ['2340x1080'], 'rotation': '1', 'interval_arg': ['2'], 'renderer': ['painter'], 'graphics': ['Vulkan'], 'drew': ['scene surfaces'], 'wake': [], 'target': [], 'errors': 0, 'exceptions': 0, 'global_buckets': [('30', '30')], 'layer_blocks': [('30.00', 'Default', 752.0, 30.303, [])], 'rr_before': [30.000002], 'rr_inside': []}
+r3-painter-4-0 ACCEPTED
+    {'cpu': 159.3977, 'gpu': 31.3719, 'render': 14.9988, 'updates': 59.9951, 'samples': 59.9951, 'span': 25.0317, 'unitySpan': 24.5353, 'ntotals': 47, 'composed': 376.0, 'missed': 353.0, 'present': 14.941, 'display': 15.0209, 'layerFPS': 15.047, 'engine': 105.631, 'gpu_per_render': 2.0916, 'intervals': [4.0], 'frame_steps': [32.0], 'render_steps': [8.0], 'totals_gap': (0.5322584390523843, 0.533286746009253, 0.534382083977107), 'drawable': ['2340x1080'], 'rotation': '1', 'interval_arg': ['4'], 'renderer': ['painter'], 'graphics': ['Vulkan'], 'drew': ['scene surfaces'], 'wake': [], 'target': [], 'errors': 0, 'exceptions': 0, 'global_buckets': [('30', '30')], 'layer_blocks': [('15.00', 'Default', 374.0, 15.047, [])], 'rr_before': [30.000002], 'rr_inside': []}
+r3-painter-6-0 ACCEPTED
+    {'cpu': 134.721, 'gpu': 20.1959, 'render': 9.9993, 'updates': 60.1173, 'samples': 60.1173, 'span': 25.0147, 'unitySpan': 24.7017, 'ntotals': 49, 'composed': 252.0, 'missed': 252.0, 'present': 9.9542, 'display': 10.0741, 'layerFPS': 9.804, 'engine': 134.1261, 'gpu_per_render': 2.0197, 'intervals': [6.0], 'frame_steps': [29.0, 30.0, 31.0, 32.0, 33.0, 34.0, 36.0], 'render_steps': [5.0, 6.0], 'totals_gap': (0.5000100490287878, 0.5001949455181602, 0.6001142780296504), 'drawable': ['2340x1080'], 'rotation': '1', 'interval_arg': ['6'], 'renderer': ['painter'], 'graphics': ['Vulkan'], 'drew': ['scene surfaces'], 'wake': [], 'target': [], 'errors': 0, 'exceptions': 0, 'global_buckets': [('30', '30'), ('60', '60')], 'layer_blocks': [('10.00', 'Default', 249.0, 9.804, [('60', '60')])], 'rr_before': [20.0], 'rr_inside': []}
+r3-painter-12-0 ACCEPTED
+    {'cpu': 91.0857, 'gpu': 10.1093, 'render': 5.0, 'updates': 60.0003, 'samples': 60.0003, 'span': 25.0314, 'unitySpan': 24.5999, 'ntotals': 42, 'composed': 126.0, 'missed': 125.0, 'present': 4.9538, 'display': 5.0337, 'layerFPS': 5.0, 'engine': 69.5151, 'gpu_per_render': 2.0219, 'intervals': [12.0], 'frame_steps': [36.0], 'render_steps': [3.0], 'totals_gap': (0.5985745909856632, 0.5998960500000976, 0.6015947990235873), 'drawable': ['2340x1080'], 'rotation': '1', 'interval_arg': ['12'], 'renderer': ['painter'], 'graphics': ['Vulkan'], 'drew': ['scene surfaces'], 'wake': [], 'target': [], 'errors': 0, 'exceptions': 0, 'global_buckets': [('30', '30')], 'layer_blocks': [('5.00', 'Default', 124.0, 5.0, [])], 'rr_before': [20.0], 'rr_inside': []}
+r3-painter-60-0 ACCEPTED
+    {'cpu': 56.3785, 'gpu': 2.0246, 'render': 1.0001, 'updates': 60.0065, 'samples': 60.0065, 'span': 25.0095, 'unitySpan': 23.9974, 'ntotals': 25, 'composed': 25.0, 'missed': 25.0, 'present': 0.9196, 'display': 0.9996, 'layerFPS': 1.0, 'engine': 11.1957, 'gpu_per_render': 2.0244, 'intervals': [60.0], 'frame_steps': [60.0], 'render_steps': [1.0], 'totals_gap': (0.9965402039815672, 0.9998409590043593, 1.0024504640023224), 'drawable': ['2340x1080'], 'rotation': '1', 'interval_arg': ['60'], 'renderer': ['painter'], 'graphics': ['Vulkan'], 'drew': ['scene surfaces'], 'wake': [], 'target': [], 'errors': 0, 'exceptions': 0, 'global_buckets': [('30', '30')], 'layer_blocks': [('1.00', 'Default', 23.0, 1.0, [])], 'rr_before': [20.0], 'rr_inside': []}
+b-cost-1-0 ACCEPTED
+    {'cpu': 368.7375, 'gpu': 121.8478, 'render': 57.7181, 'updates': 57.7181, 'samples': 57.7181, 'span': 25.0314, 'unitySpan': 24.3251, 'ntotals': 49, 'composed': 1449.0, 'missed': 58.0, 'present': 57.8075, 'display': 57.8874, 'layerFPS': 59.944, 'engine': 229.5661, 'gpu_per_render': 2.1111, 'intervals': [1.0], 'frame_steps': [25.0, 27.0, 28.0, 29.0, 30.0, 31.0], 'render_steps': [25.0, 27.0, 28.0, 29.0, 30.0, 31.0], 'totals_gap': (0.5000303100096062, 0.5012707535061054, 0.5316287510213442), 'drawable': ['2340x1080'], 'rotation': '1', 'interval_arg': ['1'], 'renderer': ['painter'], 'graphics': ['Vulkan'], 'drew': ['scene surfaces'], 'wake': [], 'target': [], 'errors': 0, 'exceptions': 0, 'global_buckets': [('60', '60')], 'layer_blocks': [('0.00', 'Undefined', 1447.0, 59.944, [])], 'rr_before': [], 'rr_inside': []}
+b-cost-60-0 ACCEPTED
+    {'cpu': 66.3704, 'gpu': 3.4385, 'render': 0.9998, 'updates': 59.9902, 'samples': 59.9902, 'span': 25.0112, 'unitySpan': 24.0039, 'ntotals': 25, 'composed': 25.0, 'missed': 23.0, 'present': 0.9196, 'display': 0.9996, 'layerFPS': 1.0, 'engine': 4.2777, 'gpu_per_render': 3.4391, 'intervals': [60.0], 'frame_steps': [60.0], 'render_steps': [1.0], 'totals_gap': (0.9987764529651031, 1.000099370488897, 1.0018112980178557), 'drawable': ['2340x1080'], 'rotation': '1', 'interval_arg': ['60'], 'renderer': ['painter'], 'graphics': ['Vulkan'], 'drew': ['scene surfaces'], 'wake': [], 'target': [], 'errors': 0, 'exceptions': 0, 'global_buckets': [('60', '60')], 'layer_blocks': [('0.00', 'Undefined', 23.0, 1.0, [])], 'rr_before': [], 'rr_inside': []}
+
+## accepted launches against tables.txt / session.log dict (mine - theirs), largest absolute difference per field
+compared launches: ['b-cost-1', 'b-cost-60', 'r1-painter-1', 'r1-painter-12', 'r1-painter-2', 'r1-painter-4', 'r1-painter-6', 'r1-painter-60', 'r2-painter-1', 'r2-painter-12', 'r2-painter-2', 'r2-painter-4', 'r2-painter-6', 'r2-painter-60', 'r3-painter-1', 'r3-painter-12', 'r3-painter-2', 'r3-painter-4', 'r3-painter-6', 'r3-painter-60']
+   cpu -5.684341886080802e-14 r2-painter-1-0
+   gpu 0.0 b-cost-60-0
+   render 0.0 b-cost-60-0
+   composed 0.0 b-cost-60-0
+   missed 0.0 b-cost-60-0
+   present 0.0 b-cost-60-0
+   updates 0.0 b-cost-60-0
+   samples 0.0 b-cost-60-0
+   display 0.0 b-cost-60-0
+   span 0.0 b-cost-60-0
+   unitySpan 0.0 b-cost-60-0
+   layerFPS 0.0 b-cost-60-0
+   engine 0.0 b-cost-60-0
+
+## A means over three rounds [min, max]
+interval 1
+  cpu             mean 435.490671 [434.998165, 435.935443]   per round [435.5384, 435.9354, 434.9982]
+  gpu             mean 121.896887 [121.520645, 122.198224]   per round [121.5206, 121.9718, 122.1982]
+  render          mean 59.989160 [59.986809, 59.990410]   per round [59.9868, 59.9903, 59.9904]
+  updates         mean 59.989160 [59.986809, 59.990410]   per round [59.9868, 59.9903, 59.9904]
+  samples         mean 59.989160 [59.986809, 59.990410]   per round [59.9868, 59.9903, 59.9904]
+  composed        mean 1432.666667 [1367.000000, 1489.000000]   per round [1489.0, 1442.0, 1367.0]
+  missed          mean 75.000000 [18.000000, 141.000000]   per round [18.0, 66.0, 141.0]
+  present         mean 28.026378 [14.033489, 49.587446]   per round [49.5874, 20.4582, 14.0335]
+  display         mean 57.256728 [54.654641, 59.496943]   per round [59.4969, 57.6186, 54.6546]
+  gpu_per_render  mean 2.031982 [2.025789, 2.036963]   per round [2.0258, 2.0332, 2.037]
+  round 1 threads ms/s: [('UnityMain', 163.4), ('UnityGfxDeviceW', 141.1), ('binder:15768_2', 35.2), ('Thread-4', 22.0), ('UnityChoreograp', 21.2), ('Job.Worker 1', 18.8), ('Background Job.', 14.8), ('Job.Worker 0', 9.2), ('binder:15768_3', 5.2), ('Filter0', 2.4)]
+  round 2 threads ms/s: [('UnityMain', 165.4), ('UnityGfxDeviceW', 143.0), ('binder:22742_2', 33.6), ('Thread-4', 22.4), ('UnityChoreograp', 21.2), ('Job.Worker 1', 17.6), ('Background Job.', 14.4), ('Job.Worker 0', 8.8), ('binder:22742_1', 5.2)]
+  round 3 threads ms/s: [('UnityMain', 165.9), ('UnityGfxDeviceW', 139.9), ('binder:23255_3', 24.8), ('Thread-4', 22.4), ('UnityChoreograp', 21.2), ('Job.Worker 1', 18.4), ('Background Job.', 15.2), ('Job.Worker 0', 8.4)]
+interval 2
+  cpu             mean 256.387980 [252.604486, 259.045775]   per round [252.6045, 259.0458, 257.5137]
+  gpu             mean 44.717873 [44.535444, 45.050426]   per round [44.5678, 44.5354, 45.0504]
+  render          mean 29.997592 [29.996663, 29.998973]   per round [29.9967, 29.999, 29.9971]
+  updates         mean 60.022155 [59.994283, 60.038430]   per round [60.0338, 60.0384, 59.9943]
+  samples         mean 60.022155 [59.994283, 60.038430]   per round [60.0338, 60.0384, 59.9943]
+  composed        mean 754.000000 [754.000000, 754.000000]   per round [754.0, 754.0, 754.0]
+  missed          mean 354.000000 [318.000000, 397.000000]   per round [318.0, 347.0, 397.0]
+  present         mean 30.062920 [30.056736, 30.069920]   per round [30.0567, 30.0621, 30.0699]
+  display         mean 30.142874 [30.136674, 30.149894]   per round [30.1367, 30.1421, 30.1499]
+  gpu_per_render  mean 1.490716 [1.484566, 1.501824]   per round [1.4858, 1.4846, 1.5018]
+  round 1 threads ms/s: [('UnityMain', 93.5), ('UnityGfxDeviceW', 83.9), ('binder:16366_3', 19.6), ('Thread-8', 18.4), ('UnityChoreograp', 11.6), ('Thread-4', 11.6), ('Job.Worker 1', 8.0), ('Job.Worker 0', 3.6), ('Filter0', 3.6)]
+  round 2 threads ms/s: [('UnityMain', 94.7), ('UnityGfxDeviceW', 87.1), ('Background Job.', 19.2), ('binder:22258_3', 16.8), ('UnityChoreograp', 12.0), ('Thread-4', 11.2), ('Job.Worker 1', 7.2), ('Filter0', 3.2), ('Job.Worker 0', 2.8), ('binder:22258_1', 2.4)]
+  round 3 threads ms/s: [('UnityMain', 94.4), ('UnityGfxDeviceW', 85.2), ('Thread-8', 18.8), ('binder:23743_5', 16.4), ('UnityChoreograp', 11.6), ('Thread-4', 11.2), ('Job.Worker 1', 9.6), ('Filter0', 3.2), ('binder:23743_4', 2.8), ('Job.Worker 0', 2.8)]
+interval 4
+  cpu             mean 130.565053 [73.995252, 159.397741]   per round [73.9953, 158.3022, 159.3977]
+  gpu             mean 27.231129 [19.065022, 31.371894]   per round [19.065, 31.2565, 31.3719]
+  render          mean 12.002045 [6.007385, 14.999980]   per round [6.0074, 15.0, 14.9988]
+  updates         mean 48.008181 [24.029539, 59.999921]   per round [24.0295, 59.9999, 59.9951]
+  samples         mean 48.008181 [24.029539, 59.999921]   per round [24.0295, 59.9999, 59.9951]
+  composed        mean 302.000000 [153.000000, 377.000000]   per round [153.0, 377.0, 376.0]
+  missed          mean 274.666667 [134.000000, 353.000000]   per round [134.0, 337.0, 353.0]
+  present         mean 11.963805 [5.999615, 14.950760]   per round [5.9996, 14.9508, 14.941]
+  display         mean 12.070411 [6.119607, 15.070686]   per round [6.1196, 15.0707, 15.0209]
+  gpu_per_render  mean 2.449665 [2.083767, 3.173598]   per round [3.1736, 2.0838, 2.0916]
+  round 1 threads ms/s: [('UnityMain', 30.0), ('UnityGfxDeviceW', 15.6), ('UnityChoreograp', 6.8), ('Thread-4', 6.4), ('binder:16958_1', 2.8), ('Background Job.', 2.8), ('binder:16958_3', 2.4)]
+  round 2 threads ms/s: [('UnityMain', 69.2), ('UnityGfxDeviceW', 43.2), ('binder:21766_1', 10.8), ('Thread-10', 10.0), ('UnityChoreograp', 6.0), ('Thread-4', 5.6), ('Job.Worker 1', 5.6), ('Job.Worker 0', 2.4)]
+  round 3 threads ms/s: [('UnityMain', 69.9), ('UnityGfxDeviceW', 43.1), ('binder:24238_3', 13.2), ('Thread-10', 11.2), ('UnityChoreograp', 6.0), ('Thread-4', 5.6), ('Job.Worker 1', 4.8), ('Job.Worker 0', 2.4)]
+interval 6
+  cpu             mean 110.054347 [65.126582, 134.721025]   per round [65.1266, 130.3154, 134.721]
+  gpu             mean 17.915600 [13.455771, 20.195852]   per round [13.4558, 20.0952, 20.1959]
+  render          mean 7.923643 [3.771228, 10.000385]   per round [3.7712, 10.0004, 9.9993]
+  updates         mean 47.596059 [22.627367, 60.117344]   per round [22.6274, 60.0435, 60.1173]
+  samples         mean 47.596059 [22.627367, 60.117344]   per round [22.6274, 60.0435, 60.1173]
+  composed        mean 199.333333 [95.000000, 252.000000]   per round [95.0, 251.0, 252.0]
+  missed          mean 194.333333 [80.000000, 252.000000]   per round [80.0, 251.0, 252.0]
+  present         mean 7.874506 [3.715811, 9.954165]   per round [3.7158, 9.9535, 9.9542]
+  display         mean 7.967768 [3.795721, 10.074094]   per round [3.7957, 10.0335, 10.0741]
+  gpu_per_render  mean 2.532391 [2.009440, 3.568008]   per round [3.568, 2.0094, 2.0197]
+  round 1 threads ms/s: [('UnityMain', 22.4), ('UnityGfxDeviceW', 12.0), ('Thread-4', 10.0), ('UnityChoreograp', 9.2)]
+  round 2 threads ms/s: [('UnityMain', 52.0), ('UnityGfxDeviceW', 32.8), ('UnityChoreograp', 7.6), ('Thread-4', 7.2), ('binder:21274_3', 6.8), ('Thread-10', 6.4), ('Job.Worker 1', 4.8), ('Thread-9', 3.6), ('binder:21274_4', 2.4)]
+  round 3 threads ms/s: [('UnityMain', 58.4), ('UnityGfxDeviceW', 30.0), ('Thread-9', 10.4), ('UnityChoreograp', 7.6), ('Thread-4', 7.2), ('binder:24739_2', 5.6), ('Job.Worker 1', 4.0)]
+interval 12
+  cpu             mean 77.110859 [49.512026, 91.085670]   per round [90.7349, 49.512, 91.0857]
+  gpu             mean 8.812043 [6.211295, 10.115527]   per round [10.1155, 6.2113, 10.1093]
+  render          mean 3.941696 [1.824693, 5.000368]   per round [5.0004, 1.8247, 5.0]
+  updates         mean 47.300352 [21.896316, 60.004415]   per round [60.0044, 21.8963, 60.0003]
+  samples         mean 47.300352 [21.896316, 60.004415]   per round [60.0044, 21.8963, 60.0003]
+  composed        mean 99.666667 [47.000000, 126.000000]   per round [126.0, 47.0, 126.0]
+  missed          mean 98.000000 [43.000000, 126.000000]   per round [126.0, 43.0, 125.0]
+  present         mean 3.889034 [1.756878, 4.956443]   per round [4.9564, 1.7569, 4.9538]
+  display         mean 3.982244 [1.876666, 5.036385]   per round [5.0364, 1.8767, 5.0337]
+  gpu_per_render  mean 2.482943 [2.021851, 3.404022]   per round [2.023, 3.404, 2.0219]
+  round 1 threads ms/s: [('UnityMain', 36.4), ('UnityGfxDeviceW', 18.0), ('Thread-4', 8.4), ('UnityChoreograp', 8.0), ('Background Job.', 6.4), ('binder:18047_3', 2.8), ('Thread-10', 2.4)]
+  round 2 threads ms/s: [('UnityMain', 14.0), ('Thread-4', 10.4), ('UnityChoreograp', 9.6), ('UnityGfxDeviceW', 6.0)]
+  round 3 threads ms/s: [('UnityMain', 34.8), ('UnityGfxDeviceW', 18.8), ('Thread-4', 8.4), ('UnityChoreograp', 7.6), ('Background Job.', 5.6), ('binder:25309_2', 3.2), ('Thread-10', 3.2), ('Filter0', 2.4)]
+interval 60
+  cpu             mean 55.724919 [55.215971, 56.378490]   per round [55.216, 55.5803, 56.3785]
+  gpu             mean 2.028673 [2.024597, 2.033367]   per round [2.0334, 2.0281, 2.0246]
+  render          mean 1.000074 [1.000000, 1.000114]   per round [1.0, 1.0001, 1.0001]
+  updates         mean 60.004465 [60.000029, 60.006864]   per round [60.0, 60.0069, 60.0065]
+  samples         mean 60.004465 [60.000029, 60.006864]   per round [60.0, 60.0069, 60.0065]
+  composed        mean 25.666667 [25.000000, 27.000000]   per round [27.0, 25.0, 25.0]
+  missed          mean 25.666667 [25.000000, 27.000000]   per round [27.0, 25.0, 25.0]
+  present         mean 0.919863 [0.919649, 0.920266]   per round [0.9203, 0.9197, 0.9196]
+  display         mean 1.026526 [0.999619, 1.080312]   per round [1.0803, 0.9996, 0.9996]
+  gpu_per_render  mean 2.028522 [2.024377, 2.033366]   per round [2.0334, 2.0278, 2.0244]
+  round 1 threads ms/s: [('UnityMain', 20.0), ('Thread-4', 10.0), ('UnityChoreograp', 8.8), ('Thread-9', 6.0), ('UnityGfxDeviceW', 4.8), ('HeapTaskDaemon', 2.0)]
+  round 2 threads ms/s: [('UnityMain', 19.2), ('Thread-4', 9.6), ('UnityChoreograp', 8.4), ('Background Job.', 5.6), ('UnityGfxDeviceW', 4.4), ('Filter0', 2.8)]
+  round 3 threads ms/s: [('UnityMain', 20.0), ('Thread-4', 9.6), ('UnityChoreograp', 8.4), ('UnityGfxDeviceW', 5.2), ('Thread-10', 5.2), ('Filter0', 3.2)]
+
+## B
+b-cost-1 {'cpu': 368.737548, 'gpu': 121.847839, 'render': 57.718097, 'updates': 57.718097, 'span': 25.031354, 'unitySpan': 24.325126, 'gpu_per_render': 2.111086, 'present': 57.807501, 'display': 57.887401, 'composed': 1449.0, 'missed': 58.0}
+  threads ms/s: [('UnityMain', 157.4), ('UnityGfxDeviceW', 105.9), ('binder:20653_3', 34.4), ('UnityChoreograp', 23.2), ('Background Job.', 16.8), ('Job.Worker 1', 16.4), ('Job.Worker 0', 8.0), ('binder:20653_2', 5.2)]
+b-cost-60 {'cpu': 66.370378, 'gpu': 3.438516, 'render': 0.999837, 'updates': 59.990203, 'span': 25.011158, 'unitySpan': 24.00392, 'gpu_per_render': 3.439078, 'present': 0.91959, 'display': 0.999554, 'composed': 25.0, 'missed': 23.0}
+  threads ms/s: [('UnityChoreograp', 28.4), ('UnityMain', 22.4), ('Background Job.', 5.6), ('UnityGfxDeviceW', 5.2)]
+
+## per-totals-step rates in the accepted cost windows: (Updates/s, renders/s, step seconds); distinct rounded states
+  r1-painter-1-0   steps 48; states (Updates/s, renders/s): count, seconds -> {(60, 59.5): (1, 0.5), (60, 59.7): (1, 0.5), (60, 59.8): (1, 0.5), (60, 59.9): (11, 5.51), (60, 60.0): (24, 12.29), (60, 60.1): (8, 4.13), (60, 60.3): (1, 0.51), (61, 60.5): (1, 0.51)}
+  r1-painter-2-0   steps 48; states (Updates/s, renders/s): count, seconds -> {(58, 30.0): (5, 2.66), (58, 30.1): (1, 0.53), (60, 29.9): (8, 4.01), (60, 30.0): (22, 11.37), (60, 30.1): (5, 2.66), (62, 30.0): (7, 3.5)}
+  r1-painter-4-0   steps 42; states (Updates/s, renders/s): count, seconds -> {(18, 4.4): (2, 1.35), (18, 4.5): (1, 0.67), (18, 4.6): (2, 1.31), (19, 4.7): (2, 1.28), (19, 4.8): (2, 1.24), (19, 4.9): (1, 0.62), (20, 4.9): (1, 0.61), (20, 5.0): (1, 0.6), (20, 5.1): (1, 0.59), (21, 5.2): (2, 1.15), (21, 5.3): (1, 0.56), (21, 5.4): (1, 0.56), (22, 5.4): (1, 0.55), (22, 5.6): (2, 1.07), (23, 5.7): (2, 1.06), (23, 5.8): (1, 0.51), (24, 5.9): (1, 0.51), (24, 6.0): (1, 0.5), (24, 6.1): (1, 0.65), (25, 6.2): (1, 0.64), (25, 6.3): (1, 0.63), (26, 6.5): (2, 1.23), (27, 6.8): (1, 0.59), (28, 6.9): (1, 0.58), (28, 7.1): (1, 0.56), (29, 7.2): (1, 0.56), (29, 7.7): (1, 0.52), (30, 7.4): (1, 0.54), (32, 8.1): (1, 0.62), (34, 8.0): (1, 0.5), (34, 8.4): (1, 0.59), (35, 8.8): (1, 0.57), (36, 9.1): (1, 0.55), (37, 9.3): (1, 0.54)}
+  r1-painter-6-0   steps 40; states (Updates/s, renders/s): count, seconds -> {(17, 2.8): (3, 2.11), (17, 2.9): (3, 2.08), (18, 3.0): (3, 2.01), (18, 3.1): (1, 0.65), (19, 3.1): (2, 1.28), (19, 3.2): (3, 1.87), (20, 3.3): (1, 0.6), (21, 3.4): (1, 0.58), (21, 3.5): (1, 0.58), (21, 3.6): (2, 1.12), (22, 3.7): (3, 1.62), (23, 3.8): (1, 0.52), (23, 3.9): (1, 0.52), (24, 3.9): (1, 0.51), (24, 4.0): (1, 0.5), (25, 4.1): (1, 0.73), (25, 4.2): (1, 0.72), (26, 4.3): (1, 0.7), (27, 4.4): (1, 0.68), (27, 4.5): (1, 0.66), (28, 4.6): (1, 0.65), (28, 4.7): (1, 0.64), (29, 4.8): (1, 0.63), (31, 5.1): (1, 0.59), (32, 5.3): (1, 0.56), (33, 5.5): (1, 0.54), (35, 5.8): (1, 0.52), (36, 5.9): (1, 0.5)}
+  r1-painter-12-0  steps 41; states (Updates/s, renders/s): count, seconds -> {(60, 5.0): (41, 24.6)}
+  r1-painter-60-0  steps 24; states (Updates/s, renders/s): count, seconds -> {(60, 1.0): (24, 24.0)}
+  r2-painter-60-2  steps 24; states (Updates/s, renders/s): count, seconds -> {(60, 1.0): (24, 24.0)}
+  r2-painter-12-0  steps 37; states (Updates/s, renders/s): count, seconds -> {(8, 2.0): (1, 0.5), (16, 1.4): (1, 0.73), (17, 1.4): (5, 3.55), (17, 1.5): (1, 0.69), (18, 1.5): (4, 2.67), (19, 1.6): (4, 2.53), (20, 1.6): (1, 0.61), (20, 1.7): (1, 0.59), (21, 1.8): (2, 1.13), (22, 1.8): (2, 1.1), (22, 1.9): (2, 1.07), (23, 1.9): (2, 1.05), (24, 2.0): (3, 2.0), (25, 2.1): (1, 0.96), (26, 2.2): (1, 0.92), (27, 2.3): (1, 0.89), (28, 2.3): (1, 0.85), (29, 2.4): (1, 0.83), (31, 2.6): (1, 0.77), (33, 2.7): (1, 0.73), (40, 2.0): (1, 0.5)}
+  r2-painter-6-0   steps 47; states (Updates/s, renders/s): count, seconds -> {(52, 10.0): (2, 1.2), (53, 10.0): (4, 2.4), (56, 10.0): (3, 1.5), (58, 10.0): (3, 1.5), (60, 10.0): (16, 8.2), (62, 10.0): (9, 4.5), (64, 10.0): (5, 2.5), (66, 10.0): (3, 1.5), (68, 10.0): (2, 1.0)}
+  r2-painter-4-0   steps 46; states (Updates/s, renders/s): count, seconds -> {(60, 14.9): (1, 0.54), (60, 15.0): (44, 23.47), (60, 15.1): (1, 0.53)}
+  r2-painter-2-0   steps 48; states (Updates/s, renders/s): count, seconds -> {(58, 29.9): (1, 0.5), (58, 30.0): (5, 2.63), (58, 30.1): (4, 2.13), (60, 29.9): (4, 2.0), (60, 30.0): (20, 10.34), (60, 30.1): (3, 1.59), (62, 30.0): (11, 5.5)}
+  r2-painter-1-0   steps 49; states (Updates/s, renders/s): count, seconds -> {(60, 59.6): (1, 0.5), (60, 59.7): (2, 1.0), (60, 59.8): (2, 1.02), (60, 59.9): (4, 2.0), (60, 60.0): (28, 14.15), (60, 60.1): (9, 4.64), (60, 60.3): (2, 1.03), (60, 60.4): (1, 0.51)}
+  r3-painter-1-0   steps 49; states (Updates/s, renders/s): count, seconds -> {(60, 59.6): (1, 0.5), (60, 59.7): (3, 1.52), (60, 59.8): (2, 1.02), (60, 59.9): (10, 5.02), (60, 60.0): (24, 12.22), (60, 60.1): (5, 2.58), (60, 60.3): (2, 1.03), (60, 60.4): (2, 1.03)}
+  r3-painter-2-0   steps 48; states (Updates/s, renders/s): count, seconds -> {(58, 29.9): (1, 0.5), (58, 30.0): (5, 2.53), (58, 30.1): (2, 1.06), (60, 29.9): (3, 1.5), (60, 30.0): (26, 13.3), (60, 30.1): (3, 1.6), (62, 30.0): (8, 4.0)}
+  r3-painter-4-0   steps 46; states (Updates/s, renders/s): count, seconds -> {(60, 15.0): (46, 24.54)}
+  r3-painter-6-0   steps 48; states (Updates/s, renders/s): count, seconds -> {(52, 10.0): (4, 2.39), (55, 10.0): (1, 0.6), (58, 10.0): (3, 1.5), (60, 10.0): (20, 10.2), (62, 10.0): (14, 7.0), (64, 10.0): (4, 2.0), (66, 10.0): (1, 0.5), (68, 10.0): (1, 0.5)}
+  r3-painter-12-0  steps 41; states (Updates/s, renders/s): count, seconds -> {(60, 5.0): (41, 24.6)}
+  r3-painter-60-0  steps 24; states (Updates/s, renders/s): count, seconds -> {(60, 1.0): (24, 24.0)}
+  b-cost-1-0       steps 48; states (Updates/s, renders/s): count, seconds -> {(50, 49.9): (2, 1.0), (52, 52.2): (1, 0.52), (52, 52.4): (1, 0.51), (53, 53.4): (1, 0.51), (54, 53.8): (1, 0.5), (54, 53.9): (1, 0.5), (54, 54.2): (1, 0.52), (54, 54.4): (1, 0.51), (56, 55.9): (1, 0.5), (56, 56.0): (2, 1.0), (56, 56.4): (1, 0.53), (58, 57.7): (1, 0.5), (58, 57.9): (4, 2.0), (58, 58.0): (4, 2.0), (58, 58.1): (4, 2.07), (59, 58.5): (1, 0.51), (60, 59.8): (2, 1.0), (60, 59.9): (8, 4.04), (60, 60.0): (8, 4.05), (60, 60.1): (1, 0.52), (60, 60.2): (1, 0.52), (60, 60.5): (1, 0.51)}
+  b-cost-60-0      steps 24; states (Updates/s, renders/s): count, seconds -> {(60, 1.0): (24, 24.0)}
+
+## slow rounds: the sequence of per-step rates in time order (Updates/s, renders/s), and GPU ms per render
+  r1-painter-4-0 Updates/s per step: [37.3, 36.4, 35.1, 33.7, 32.2, 34.0, 28.9, 29.7, 28.8, 28.5, 27.5, 27.0, 26.1, 25.9, 25.4, 24.9, 24.4, 23.8, 23.5, 23.4, 22.7, 22.7, 22.4, 22.3, 21.7, 21.4, 21.3, 20.8, 20.8, 20.4, 20.1, 19.6, 19.4, 19.4, 19.2, 18.9, 18.7, 18.3, 18.2, 18.0, 17.8, 17.7]
+     Updates per render per step: [3.75, 4.0, 4.25] ; seconds per render (step mean) min/max 0.107 0.226 ; frameCount mod interval at totals lines [0, 1]
+  r1-painter-6-0 Updates/s per step: [35.7, 34.6, 33.3, 32.0, 30.7, 28.7, 28.3, 27.8, 27.1, 26.6, 25.8, 25.0, 24.5, 23.9, 23.5, 23.3, 23.1, 22.4, 22.2, 21.9, 21.5, 21.4, 20.8, 20.6, 19.9, 19.4, 19.4, 19.0, 18.9, 18.6, 18.4, 18.2, 17.8, 17.8, 17.4, 17.3, 17.3, 17.1, 17.0, 17.1]
+     Updates per render per step: [6.0] ; seconds per render (step mean) min/max 0.168 0.353 ; frameCount mod interval at totals lines [0]
+  r2-painter-12-0 Updates/s per step: [32.9, 31.3, 28.8, 28.1, 27.0, 26.2, 25.1, 24.4, 40.0, 8.0, 23.7, 23.6, 22.9, 22.9, 22.3, 22.4, 22.0, 21.6, 21.2, 21.2, 20.5, 19.7, 19.2, 19.1, 18.8, 18.8, 18.2, 18.3, 17.9, 17.7, 17.5, 17.3, 17.0, 16.9, 16.8, 16.5, 16.4]
+     Updates per render per step: [4.0, 12.0, 20.0] ; seconds per render (step mean) min/max 0.365 0.733 ; frameCount mod interval at totals lines [0, 8]
+  r2-painter-60-0 Updates/s per step: [30.0, 30.0, 30.0, 29.9, 30.1, 30.0, 30.0, 29.9, 30.1, 30.0, 30.0]
+     Updates per render per step: [60.0] ; seconds per render (step mean) min/max 1.995 2.004 ; frameCount mod interval at totals lines [0]
+  r2-painter-60-1 Updates/s per step: [31.1, 27.6, 25.3, 23.7, 21.7, 19.5, 18.2, 17.1]
+     Updates per render per step: [60.0] ; seconds per render (step mean) min/max 1.929 3.506 ; frameCount mod interval at totals lines [0]
+  r2-painter-4-0 Updates/s per step: [60.2, 59.9, 60.0, 60.0, 60.0, 60.0, 60.0, 60.0, 60.0, 60.0, 60.0, 60.0, 60.0, 60.0, 60.0, 60.2, 59.8, 60.0, 60.0, 60.0, 60.0, 60.0, 60.0, 60.0, 60.0, 60.0, 60.0, 60.0, 60.0, 60.0, 60.2, 59.8, 60.0, 60.0, 60.0, 60.0, 60.0, 60.0, 60.0, 60.0, 60.0, 60.0, 60.0, 60.0, 60.0, 60.1]
+     Updates per render per step: [4.0] ; seconds per render (step mean) min/max 0.066 0.067 ; frameCount mod interval at totals lines [0]
+  r2-painter-6-0 Updates/s per step: [62.0, 62.0, 66.0, 58.0, 53.4, 62.0, 60.0, 62.0, 60.0, 66.0, 60.0, 60.0, 60.0, 51.8, 60.0, 68.0, 56.0, 64.0, 60.0, 53.5, 62.0, 60.0, 64.0, 60.0, 64.0, 56.0, 62.0, 53.4, 59.9, 68.0, 60.0, 62.0, 58.0, 53.4, 66.0, 58.0, 64.0, 60.0, 56.0, 60.0, 64.0, 60.0, 62.0, 60.0, 51.8, 60.0, 62.0]
+     Updates per render per step: [5.17, 5.33, 5.6, 5.8, 6.0, 6.2, 6.4, 6.6, 6.8] ; seconds per render (step mean) min/max 0.1 0.1 ; frameCount mod interval at totals lines [0, 1, 2, 3, 4, 5]
+
+## reproduction of probe 1 (painter arm), my recomputation of both
+  interval 1 cpu            probe1 mean 442.2930 [438.0443, 445.4287] sd 3.3107; probe2 mean 435.4907 [434.9982, 435.9354]; difference -6.8023; mean inside probe1 range: False; rounds inside: [False, False, False]
+  interval 1 gpu            probe1 mean 121.3317 [121.0216, 121.6921] sd 0.2464; probe2 mean 121.8969 [121.5206, 122.1982]; difference +0.5651; mean inside probe1 range: False; rounds inside: [True, False, False]
+  interval 1 render         probe1 mean 59.9903 [59.9865, 59.9950] sd 0.0035; probe2 mean 59.9892 [59.9868, 59.9904]; difference -0.0011; mean inside probe1 range: True; rounds inside: [True, True, True]
+  interval 1 updates        probe1 mean 59.9903 [59.9865, 59.9950] sd 0.0035; probe2 mean 59.9892 [59.9868, 59.9904]; difference -0.0011; mean inside probe1 range: True; rounds inside: [True, True, True]
+  interval 1 gpu_per_render probe1 mean 2.0225 [2.0174, 2.0285] sd 0.0040; probe2 mean 2.0320 [2.0258, 2.0370]; difference +0.0095; mean inside probe1 range: False; rounds inside: [True, False, False]
+  interval 1 thread UnityMain        probe1 mean 169.57 [167.13, 171.97]; probe2 mean 164.92 [163.43, 165.92]
+  interval 1 thread UnityGfxDeviceW  probe1 mean 145.99 [144.68, 147.57]; probe2 mean 141.34 [139.94, 143.05]
+    probe1 threads mean ms/s: [('UnityMain', 169.6), ('UnityGfxDeviceW', 146.0), ('binder', 39.6), ('Thread-4', 21.1), ('UnityChoreograp', 20.7), ('Job.Worker 1', 17.9), ('Background Job.', 8.9), ('Job.Worker 0', 8.6), ('Thread-8', 4.5)]
+    probe2 threads mean ms/s: [('UnityMain', 164.9), ('UnityGfxDeviceW', 141.3), ('binder', 35.0), ('Thread-4', 22.2), ('UnityChoreograp', 21.2), ('Job.Worker 1', 18.3), ('Background Job.', 14.8), ('Job.Worker 0', 8.8)]
+  interval 60 cpu            probe1 mean 54.1048 [51.1620, 57.1434] sd 2.3077; probe2 mean 55.7249 [55.2160, 56.3785]; difference +1.6201; mean inside probe1 range: True; rounds inside: [True, True, True]
+  interval 60 gpu            probe1 mean 2.0266 [2.0029, 2.0399] sd 0.0135; probe2 mean 2.0287 [2.0246, 2.0334]; difference +0.0021; mean inside probe1 range: True; rounds inside: [True, True, True]
+  interval 60 render         probe1 mean 1.0001 [1.0000, 1.0002] sd 0.0001; probe2 mean 1.0001 [1.0000, 1.0001]; difference -0.0000; mean inside probe1 range: True; rounds inside: [True, True, True]
+  interval 60 updates        probe1 mean 60.0064 [59.9989, 60.0121] sd 0.0052; probe2 mean 60.0045 [60.0000, 60.0069]; difference -0.0019; mean inside probe1 range: True; rounds inside: [True, True, True]
+  interval 60 gpu_per_render probe1 mean 2.0264 [2.0026, 2.0397] sd 0.0135; probe2 mean 2.0285 [2.0244, 2.0334]; difference +0.0021; mean inside probe1 range: True; rounds inside: [True, True, True]
+  interval 60 thread UnityMain        probe1 mean 18.26 [16.40, 20.38]; probe2 mean 19.73 [19.19, 20.01]
+  interval 60 thread UnityGfxDeviceW  probe1 mean 4.73 [4.40, 5.20]; probe2 mean 4.80 [4.40, 5.20]
+    probe1 threads mean ms/s: [('UnityMain', 18.3), ('Thread-4', 9.9), ('UnityChoreograp', 8.6), ('UnityGfxDeviceW', 4.7), ('Thread-9', 3.5)]
+    probe2 threads mean ms/s: [('UnityMain', 19.7), ('Thread-4', 9.7), ('UnityChoreograp', 8.5), ('UnityGfxDeviceW', 4.8)]

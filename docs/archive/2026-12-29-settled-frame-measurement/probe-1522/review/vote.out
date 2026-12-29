@@ -1,0 +1,193 @@
+## cost launches: vote on the SurfaceView layer in the timestats dump, and display renderFrameRate changes logged inside the window
+  r1-painter-1-0    vote 60.00 Default; global (refresh, render) buckets [('60', '60')]; render rate entering the window 60.000004; changes inside []
+  r1-painter-60-2   vote 1.00 Default; global (refresh, render) buckets [('30', '30'), ('60', '60')]; render rate entering the window 20.0; changes inside []
+  r1-none-1-2       vote 60.00 Default; global (refresh, render) buckets [('60', '60')]; render rate entering the window 60.000004; changes inside []
+  r1-none-60-0      vote 1.00 Default; global (refresh, render) buckets [('30', '30'), ('60', '60')]; render rate entering the window 20.0; changes inside []
+  r2-none-60-0      vote 1.00 Default; global (refresh, render) buckets [('30', '30')]; render rate entering the window 20.0; changes inside []
+  r2-none-1-0       vote 60.00 Default; global (refresh, render) buckets [('60', '60')]; render rate entering the window 60.000004; changes inside []
+  r2-painter-60-0   vote 1.00 Default; global (refresh, render) buckets [('30', '30'), ('60', '60')]; render rate entering the window 20.0; changes inside []
+  r2-painter-1-0    vote 60.00 Default; global (refresh, render) buckets [('60', '60')]; render rate entering the window 60.000004; changes inside []
+  r3-painter-1-0    vote 60.00 Default; global (refresh, render) buckets [('60', '60')]; render rate entering the window 60.000004; changes inside []
+  r3-painter-60-0   vote 1.00 Default; global (refresh, render) buckets [('30', '30')]; render rate entering the window 20.0; changes inside []
+  r3-none-1-0       vote 60.00 Default; global (refresh, render) buckets [('60', '60')]; render rate entering the window 60.000004; changes inside []
+  r3-none-60-0      vote 1.00 Default; global (refresh, render) buckets [('30', '30')]; render rate entering the window 20.0; changes inside []
+  r4-none-60-0      vote 1.00 Default; global (refresh, render) buckets [('30', '30')]; render rate entering the window 20.0; changes inside []
+  r4-none-1-0       vote 60.00 Default; global (refresh, render) buckets [('60', '60')]; render rate entering the window 60.000004; changes inside []
+  r4-painter-60-0   vote 1.00 Default; global (refresh, render) buckets [('30', '30'), ('60', '60')]; render rate entering the window 20.0; changes inside []
+  r4-painter-1-0    vote 60.00 Default; global (refresh, render) buckets [('60', '60')]; render rate entering the window 60.000004; changes inside []
+  r5-painter-1-0    vote 60.00 Default; global (refresh, render) buckets [('60', '60')]; render rate entering the window 60.000004; changes inside []
+  r5-painter-60-0   vote 1.00 Default; global (refresh, render) buckets [('30', '30')]; render rate entering the window 20.0; changes inside []
+  r5-none-1-0       vote 60.00 Default; global (refresh, render) buckets [('60', '60')]; render rate entering the window 60.000004; changes inside []
+  r5-none-60-0      vote 1.00 Default; global (refresh, render) buckets [('30', '30')]; render rate entering the window 20.0; changes inside []
+  r6-none-60-0      vote 1.00 Default; global (refresh, render) buckets [('30', '30')]; render rate entering the window 20.0; changes inside []
+  r6-none-1-0       vote 60.00 Default; global (refresh, render) buckets [('60', '60')]; render rate entering the window 60.000004; changes inside []
+  r6-painter-60-0   vote 1.00 Default; global (refresh, render) buckets [('30', '30'), ('60', '60')]; render rate entering the window 20.0; changes inside []
+  r6-painter-1-0    vote 60.00 Default; global (refresh, render) buckets [('60', '60')]; render rate entering the window 60.000004; changes inside []
+
+## delay launches: display renderFrameRate changes against advance and camera events (epoch seconds, last 3 integer digits kept)
+--- delay-1-0
+   182.506 display renderFrameRate -> 60
+   188.924 ADVANCE frame 238
+   188.941 RENDER frame 238
+   192.921 ADVANCE frame 478
+   192.937 RENDER frame 478
+   196.926 ADVANCE frame 718
+   196.939 RENDER frame 718
+   200.924 ADVANCE frame 958
+   200.944 RENDER frame 958
+   204.928 ADVANCE frame 1198
+   204.939 RENDER frame 1198
+   208.925 ADVANCE frame 1438
+   208.942 RENDER frame 1438
+   212.925 ADVANCE frame 1678
+   212.938 RENDER frame 1678
+   216.927 ADVANCE frame 1918
+   216.943 RENDER frame 1918
+   220.924 ADVANCE frame 2158
+   220.940 RENDER frame 2158
+   224.929 ADVANCE frame 2398
+   224.942 RENDER frame 2398
+   228.927 ADVANCE frame 2638
+   228.940 RENDER frame 2638
+   232.929 ADVANCE frame 2878
+   232.945 RENDER frame 2878
+   236.927 ADVANCE frame 3118
+   236.942 RENDER frame 3118
+   240.931 ADVANCE frame 3358
+   240.944 RENDER frame 3358
+   244.929 ADVANCE frame 3598
+   244.943 RENDER frame 3598
+   248.932 ADVANCE frame 3838
+   248.945 RENDER frame 3838
+   252.931 ADVANCE frame 4078
+   252.945 RENDER frame 4078
+   256.932 ADVANCE frame 4318
+   256.946 RENDER frame 4318
+   260.934 ADVANCE frame 4558
+   260.950 RENDER frame 4558
+   264.915 ADVANCE frame 4797
+   264.930 RENDER frame 4797
+--- delay-60-0
+   273.418 display renderFrameRate -> 60
+   280.050 display renderFrameRate -> 20
+   293.881 ADVANCE frame 600
+   296.368 RENDER frame 601
+   296.372 ADVANCE frame 602
+   296.383 display renderFrameRate -> 60   (11 ms after the last advance, 15 ms after the last camera event)
+   296.499 RENDER frame 602
+   297.736 display renderFrameRate -> 20   (1.24 s after the last logged camera event)
+   311.522 ADVANCE frame 1020
+   313.517 RENDER frame 1021
+   313.534 display renderFrameRate -> 60   (2012 ms after the last advance, 17 ms after the last camera event)
+   314.884 display renderFrameRate -> 20   (1.37 s after the last logged camera event)
+   321.761 ADVANCE frame 1380
+   321.800 RENDER frame 1381
+   321.836 display renderFrameRate -> 60   (75 ms after the last advance, 36 ms after the last camera event)
+   324.000 display renderFrameRate -> 20   (2.20 s after the last logged camera event)
+   333.812 ADVANCE frame 1800
+   335.736 RENDER frame 1801
+   335.783 display renderFrameRate -> 60   (1971 ms after the last advance, 47 ms after the last camera event)
+   337.116 display renderFrameRate -> 20   (1.38 s after the last logged camera event)
+   345.008 ADVANCE frame 2220
+   345.049 RENDER frame 2221
+   345.081 display renderFrameRate -> 60   (73 ms after the last advance, 32 ms after the last camera event)
+   347.232 display renderFrameRate -> 20   (2.18 s after the last logged camera event)
+   354.159 ADVANCE frame 2580
+   354.198 RENDER frame 2581
+   354.233 display renderFrameRate -> 60   (74 ms after the last advance, 35 ms after the last camera event)
+   356.397 display renderFrameRate -> 20   (2.20 s after the last logged camera event)
+   366.704 ADVANCE frame 3000
+   368.635 RENDER frame 3001
+   368.682 display renderFrameRate -> 60   (1978 ms after the last advance, 47 ms after the last camera event)
+   369.947 display renderFrameRate -> 20   (1.31 s after the last logged camera event)
+   378.006 ADVANCE frame 3360
+   379.722 RENDER frame 3361
+   379.729 display renderFrameRate -> 60   (1723 ms after the last advance, 7 ms after the last camera event)
+   381.178 display renderFrameRate -> 20   (1.46 s after the last logged camera event)
+  render rate back to 60: ms after the camera event, min/median/max 7 35 47 ; never before the camera event: True
+--- delay-60-1
+   394.875 display renderFrameRate -> 60
+   400.358 display renderFrameRate -> 20
+   410.253 ADVANCE frame 660
+   410.340 RENDER frame 661
+   410.378 display renderFrameRate -> 60   (125 ms after the last advance, 38 ms after the last camera event)
+   412.560 display renderFrameRate -> 20   (2.22 s after the last logged camera event)
+   420.450 ADVANCE frame 1080
+   420.493 RENDER frame 1081
+   420.528 display renderFrameRate -> 60   (78 ms after the last advance, 35 ms after the last camera event)
+   422.709 display renderFrameRate -> 20   (2.22 s after the last logged camera event)
+   430.855 ADVANCE frame 1440
+   432.570 RENDER frame 1441
+   432.575 display renderFrameRate -> 60   (1720 ms after the last advance, 5 ms after the last camera event)
+   433.992 display renderFrameRate -> 20   (1.42 s after the last logged camera event)
+   442.275 ADVANCE frame 1800
+   444.042 RENDER frame 1801
+   444.075 display renderFrameRate -> 60   (1800 ms after the last advance, 33 ms after the last camera event)
+   445.422 display renderFrameRate -> 20   (1.38 s after the last logged camera event)
+   453.302 ADVANCE frame 2220
+   453.340 RENDER frame 2221
+   453.375 display renderFrameRate -> 60   (73 ms after the last advance, 35 ms after the last camera event)
+   455.609 display renderFrameRate -> 20   (2.27 s after the last logged camera event)
+   463.884 ADVANCE frame 2580
+   465.671 RENDER frame 2581
+   465.722 display renderFrameRate -> 60   (1838 ms after the last advance, 51 ms after the last camera event)
+   467.008 display renderFrameRate -> 20   (1.34 s after the last logged camera event)
+   477.025 ADVANCE frame 3000
+   478.853 RENDER frame 3001
+   478.876 display renderFrameRate -> 60   (1851 ms after the last advance, 23 ms after the last camera event)
+   480.205 display renderFrameRate -> 20   (1.35 s after the last logged camera event)
+   488.364 ADVANCE frame 3360
+   490.008 RENDER frame 3361
+   490.023 display renderFrameRate -> 60   (1659 ms after the last advance, 15 ms after the last camera event)
+   491.542 display renderFrameRate -> 20   (1.53 s after the last logged camera event)
+   499.400 ADVANCE frame 3780
+   499.595 RENDER frame 3781
+   499.625 display renderFrameRate -> 60   (225 ms after the last advance, 30 ms after the last camera event)
+   501.775 display renderFrameRate -> 20   (2.18 s after the last logged camera event)
+  render rate back to 60: ms after the camera event, min/median/max 5 33 51 ; never before the camera event: True
+--- delay-60-2
+   515.757 display renderFrameRate -> 60
+   521.556 display renderFrameRate -> 20
+   531.150 ADVANCE frame 660
+   531.537 RENDER frame 661
+   531.573 display renderFrameRate -> 60   (423 ms after the last advance, 36 ms after the last camera event)
+   533.706 display renderFrameRate -> 20   (2.17 s after the last logged camera event)
+   540.600 ADVANCE frame 1020
+   540.789 RENDER frame 1021
+   540.823 display renderFrameRate -> 60   (223 ms after the last advance, 34 ms after the last camera event)
+   542.972 display renderFrameRate -> 20   (2.18 s after the last logged camera event)
+   549.849 ADVANCE frame 1380
+   549.888 RENDER frame 1381
+   549.920 display renderFrameRate -> 60   (71 ms after the last advance, 32 ms after the last camera event)
+   552.154 display renderFrameRate -> 20   (2.27 s after the last logged camera event)
+   560.045 ADVANCE frame 1800
+   560.087 RENDER frame 1801
+   560.117 display renderFrameRate -> 60   (72 ms after the last advance, 30 ms after the last camera event)
+   562.353 display renderFrameRate -> 20   (2.27 s after the last logged camera event)
+   570.296 ADVANCE frame 2220
+   570.300 RENDER frame 2221
+   571.319 display renderFrameRate -> 60   (1023 ms after the last advance, 1019 ms after the last camera event)
+   573.403 display renderFrameRate -> 20   (3.10 s after the last logged camera event)
+   580.295 ADVANCE frame 2580
+   580.336 RENDER frame 2581
+   580.371 display renderFrameRate -> 60   (76 ms after the last advance, 35 ms after the last camera event)
+   582.553 display renderFrameRate -> 20   (2.22 s after the last logged camera event)
+   589.445 ADVANCE frame 2940
+   589.483 RENDER frame 2941
+   589.521 display renderFrameRate -> 60   (76 ms after the last advance, 38 ms after the last camera event)
+   591.751 display renderFrameRate -> 20   (2.27 s after the last logged camera event)
+   602.011 ADVANCE frame 3360
+   604.152 RENDER frame 3361
+   604.154 ADVANCE frame 3362
+   604.164 display renderFrameRate -> 60   (10 ms after the last advance, 12 ms after the last camera event)
+   604.264 RENDER frame 3362
+   605.517 display renderFrameRate -> 20   (1.25 s after the last logged camera event)
+   613.443 ADVANCE frame 3780
+   613.481 RENDER frame 3781
+   613.516 display renderFrameRate -> 60   (73 ms after the last advance, 35 ms after the last camera event)
+   615.664 display renderFrameRate -> 20   (2.18 s after the last logged camera event)
+   622.591 ADVANCE frame 4140
+   622.593 RENDER frame 4141
+   623.616 display renderFrameRate -> 60   (1025 ms after the last advance, 1023 ms after the last camera event)
+   625.694 display renderFrameRate -> 20   (3.10 s after the last logged camera event)
+  render rate back to 60: ms after the camera event, min/median/max 30 35 1023 ; never before the camera event: True

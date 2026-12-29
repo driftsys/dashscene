@@ -1,0 +1,231 @@
+diff --git a/unity/com.driftsys.dashscene/Samples~/Showcase/DashsceneCanvasBaseline.cs b/unity/com.driftsys.dashscene/Samples~/Showcase/DashsceneCanvasBaseline.cs
+index 3b69cd2f..8f26ef82 100644
+--- a/unity/com.driftsys.dashscene/Samples~/Showcase/DashsceneCanvasBaseline.cs
++++ b/unity/com.driftsys.dashscene/Samples~/Showcase/DashsceneCanvasBaseline.cs
+@@ -325,7 +325,29 @@ namespace Driftsys.Dashscene.Samples
+                      + "after JudgeFrames, and a judged run pulses on its own frame count.");
+                 return;
+             }
++            if (Array.IndexOf(args, "-interval") >= 0
++                && (!int.TryParse(ArgumentAfter(args, "-interval"), out _interval) || _interval < 1))
++            {
++                Fail("-interval requires a positive integer.");
++                return;
++            }
++            Debug.Log($"[showcase] interval: {_interval}");
+             _pulseSeconds = pulse.Value;
++            if (Array.IndexOf(args, "-wake") >= 0)
++            {
++                var mode = ArgumentAfter(args, "-wake");
++                _boost = mode == "boost" || mode == "boost-cost";
++                _delay = mode == "delay" || mode == "boost";
++                if ((!_boost && !_delay) || _pulseSeconds != 0 || Array.IndexOf(args, "-interval") < 0)
++                {
++                    Fail("-wake requires delay, boost or boost-cost with -pulse 0 and -interval.");
++                    return;
++                }
++                Debug.Log($"[probe] wake {mode} seed {Seed}");
++            }
++            _probe = _renderer != Renderer.Canvas && Array.IndexOf(args, "-interval") >= 0;
++            if (_probe)
++                RenderPipelineManager.beginCameraRendering += ProbeCamera;
+             Debug.Log($"[showcase] pulse: "
+                       + (_pulseSeconds > 0.0f
+                           ? "every " + _pulseSeconds.ToString("R", CultureInfo.InvariantCulture) + " s"
+@@ -382,6 +404,74 @@ namespace Driftsys.Dashscene.Samples
+             Show(0);
+         }
+ 
++        private int _interval = 1;
++        private const int Seed = 1522029;
++        private readonly System.Random _random = new System.Random(Seed);
++        private bool _probe, _delay, _boost, _fired;
++        private double _due, _updateTime, _finishAt;
++        private int _stimuli;
++        private double _nextReport, _gpuMs, _lastRender;
++        private int _lastCameraFrame = -1, _renders, _samples;
++        private ulong _lastStart;
++        private readonly FrameTiming[] _latest = new FrameTiming[1];
++
++        private void ProbeCamera(ScriptableRenderContext context, Camera camera)
++        {
++            if (camera.cameraType != CameraType.Game || _lastCameraFrame == Time.frameCount)
++                return;
++            _lastCameraFrame = Time.frameCount;
++            _lastRender = Time.realtimeSinceStartupAsDouble;
++            _renders++;
++            if (_delay)
++            {
++                Debug.Log($"[probe] render {_lastCameraFrame} {_lastRender:R} {OnDemandRendering.willCurrentFrameRender}");
++            }
++        }
++
++        private void Probe(bool needsFrame, bool advanced)
++        {
++            var interval = needsFrame ? 1 : _interval;
++            if (_boost && Application.targetFrameRate != 60 * interval)
++            {
++                Application.targetFrameRate = 60 * interval;
++                Debug.Log($"[probe] target {Application.targetFrameRate}");
++            }
++            var before = _delay && OnDemandRendering.willCurrentFrameRender;
++            if (_interval > 1)
++                OnDemandRendering.renderFrameInterval = interval;
++
++            if (_delay)
++            {
++                var after = OnDemandRendering.willCurrentFrameRender;
++                Debug.Log($"[probe] update {Time.frameCount} {_updateTime:R} {advanced} {needsFrame} {OnDemandRendering.renderFrameInterval} {before} {after} {(_fired ? _due : 0):R}");
++                if (needsFrame || _fired)
++                    _due = 0;
++                else if (_due == 0 && _stimuli < 20)
++                    _due = _updateTime + 3.37 + _random.NextDouble();
++                if (_stimuli == 20 && _updateTime >= _finishAt && _finishAt > 0)
++                {
++                    Debug.Log("[probe] complete");
++                    _finishAt = 0;
++                }
++                return;
++            }
++
++            var now = Time.realtimeSinceStartupAsDouble;
++            // Push already captured this timing. Count each completed record once.
++            if (FrameTimingManager.GetLatestTimings(1, _latest) > 0
++                && _latest[0].frameStartTimestamp > _lastStart)
++            {
++                _lastStart = _latest[0].frameStartTimestamp;
++                _gpuMs += _latest[0].gpuFrameTime;
++                _samples++;
++            }
++            if (now >= _nextReport)
++            {
++                _nextReport = now + 0.5;
++                Debug.Log($"[probe] totals {now:R} {_renders} {_samples} {_gpuMs:R} {_lastRender:R} {Time.frameCount} {OnDemandRendering.renderFrameInterval}");
++            }
++        }
++
+         private void Update()
+         {
+             if (_failed || TotalCount == 0)
+@@ -389,6 +479,11 @@ namespace Driftsys.Dashscene.Samples
+                 return;
+             }
+ 
++            if (_delay)
++            {
++                _updateTime = Time.realtimeSinceStartupAsDouble;
++                _fired = false;
++            }
+             ReadInput();
+             AdvanceOnItsOwn();
+             PulseIfShowingAScene();
+@@ -408,6 +503,11 @@ namespace Driftsys.Dashscene.Samples
+             // deliberately did not draw is still an entry it reached.
+             if (_renderer == Renderer.None)
+             {
++                if (_probe)
++                {
++                    _settle.NoteExtent(Screen.width, Screen.height);
++                    Probe(_settle.ShouldDraw(false), false);
++                }
+                 if (!_reported)
+                 {
+                     _reported = true;
+@@ -443,7 +543,10 @@ namespace Driftsys.Dashscene.Samples
+                 // the extent instead — the first `NoteExtent` above is a change
+                 // from the extent it starts at, so the first frame draws
+                 // whatever the tick reports.
+-                if (!_settle.ShouldDraw(advanced))
++                var needsFrame = _settle.ShouldDraw(advanced);
++                if (_probe)
++                    Probe(needsFrame, advanced);
++                if (!needsFrame)
+                 {
+                     _skippedFrames++;
+ 
+@@ -773,7 +876,7 @@ namespace Driftsys.Dashscene.Samples
+         private void PulseIfShowingAScene()
+         {
+ #if DASHSCENE_DEMO_PRODUCER
+-            if (_pulseSeconds <= 0.0f)
++            if (!_delay && _pulseSeconds <= 0.0f)
+             {
+                 return;
+             }
+@@ -784,13 +887,21 @@ namespace Driftsys.Dashscene.Samples
+                 return;
+             }
+ 
+-            _sincePulse += Time.deltaTime;
+-            if (_sincePulse < _pulseSeconds)
++            if (_delay)
+             {
+-                return;
++                if (_due == 0 || _updateTime < _due)
++                    return;
++                _fired = true;
++                if (++_stimuli == 20)
++                    _finishAt = _updateTime + 8;
++            }
++            else
++            {
++                _sincePulse += Time.deltaTime;
++                if (_sincePulse < _pulseSeconds)
++                    return;
++                _sincePulse -= _pulseSeconds;
+             }
+-
+-            _sincePulse -= _pulseSeconds;
+             _phase++;
+             try
+             {
+@@ -807,6 +918,8 @@ namespace Driftsys.Dashscene.Samples
+         /// with.
+         private void Show(int index)
+         {
++            if (_probe)
++                _settle.ForceRedraw();
+             _index = index;
+             _entryLabel = Label(index);
+             _sinceSwitch = 0.0f;
+@@ -1319,6 +1432,7 @@ namespace Driftsys.Dashscene.Samples
+ 
+         private void OnDestroy()
+         {
++            RenderPipelineManager.beginCameraRendering -= ProbeCamera;
+             TearDownScene();
+ 
+             // A `ProfilerRecorder` holds a native handle and accumulates while
+diff --git a/unity/demo/DemoBuild.cs b/unity/demo/DemoBuild.cs
+index 10577c18..a845e038 100644
+--- a/unity/demo/DemoBuild.cs
++++ b/unity/demo/DemoBuild.cs
+@@ -443,15 +443,16 @@ public static class DemoBuild
+         // `docs/design/android-toolchain.md`, "The Unity host's presented
+         // rate"). The target itself is the sample's to set, before its first
+         // frame — `Samples~/Showcase/DashsceneFramePacing.cs`.
+-        PlayerSettings.Android.optimizedFramePacing = true;
++        var pacing = Environment.GetEnvironmentVariable("DASHSCENE_PROBE_PACING") != "off";
++        PlayerSettings.Android.optimizedFramePacing = pacing;
+                         // Read back, the shape `AndroidProbeBuild` uses for R-E7 to R-E9. The
+         // same process reads the field it set, so this holds that the
+         // assignment ran and reports the value the log below prints; it cannot
+         // tell a setter the editor ignored from one it honoured.
+-        if (!PlayerSettings.Android.optimizedFramePacing)
++        if (PlayerSettings.Android.optimizedFramePacing != pacing)
+         {
+             failures.Add(
+-                "PlayerSettings.Android.optimizedFramePacing did not read back true "
++                "PlayerSettings.Android.optimizedFramePacing did not match the requested value "
+                 + "after being set, issue #1408.");
+         }
+ 
+@@ -463,7 +464,7 @@ public static class DemoBuild
+         if (!PlayerSettings.enableFrameTimingStats)
+         {
+             failures.Add(
+-                "PlayerSettings.enableFrameTimingStats did not read back true "
++                "PlayerSettings.enableFrameTimingStats did not match the requested value "
+                 + "after being set, story #1451.");
+         }
+ 

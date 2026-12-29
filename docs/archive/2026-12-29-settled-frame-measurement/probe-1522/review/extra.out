@@ -1,0 +1,57 @@
+('painter', '1')
+  engine          mean 238.8173 [237.0184, 240.8300]
+  recent          mean 58.9143 [56.8303, 59.5172]
+  binder          mean 39.5784 [38.7851, 39.9675]
+  main            mean 169.5747 [167.1293, 171.9677]
+  gfx             mean 145.9874 [144.6825, 147.5723]
+  other           mean 86.0198 [84.3315, 88.3660]
+  gpu_per_render  mean 2.0225 [2.0174, 2.0285]
+  GPU ms per camera render, per step between totals lines: n 289 min 1.980 median 2.024 max 2.084; steps with no render: [0, 0, 0, 0, 0, 0]
+  renders minus samples at each totals line (lag of FrameTiming), min/max over all rounds: 3.0 3.0
+  coverage samples/renders and samples/Updates per round: [(1.0, 1.0), (1.0, 1.0), (1.0, 1.0), (1.0, 1.0), (1.0, 1.0), (1.0, 1.0)]
+('painter', '60')
+  engine          mean 10.7079 [10.3959, 10.8792]
+  recent          mean 1.0001 [1.0000, 1.0002]
+  binder          mean 0.9328 [0.3998, 1.1999]
+  main            mean 18.2569 [16.3991, 20.3798]
+  gfx             mean 4.7308 [4.3961, 5.1979]
+  other           mean 28.6518 [27.1798, 29.9881]
+  gpu_per_render  mean 2.0264 [2.0026, 2.0397]
+  GPU ms per camera render, per step between totals lines: n 144 min 1.928 median 2.024 max 2.135; steps with no render: [0, 0, 0, 0, 0, 0]
+  coverage samples/renders and samples/Updates per round: [(60.0, 1.0), (60.0, 1.0), (60.0, 1.0), (60.0, 1.0), (60.0, 1.0), (60.0, 1.0)]
+  mean of rounds 1 to 5 only: {'cpu': 54.6934, 'gpu': 2.0272, 'render': 1.0001, 'updates': 60.0072, 'composed': 25.8, 'missed': 25.4, 'present': 0.9196}
+('none', '1')
+  engine          mean 238.1917 [236.2758, 239.1018]
+  recent          mean 59.4541 [57.7016, 59.9963]
+  binder          mean 39.5748 [39.1792, 39.9768]
+  main            mean 151.3699 [145.1591, 160.3149]
+  gfx             mean 124.4550 [119.0860, 134.3621]
+  other           mean 70.6887 [67.1357, 73.9792]
+  gpu_per_render  mean 0.6029 [0.5360, 0.6939]
+  GPU ms per camera render, per step between totals lines: n 291 min 0.448 median 0.583 max 0.702; steps with no render: [0, 0, 0, 0, 0, 0]
+  renders minus samples at each totals line (lag of FrameTiming), min/max over all rounds: 3.0 3.0
+  coverage samples/renders and samples/Updates per round: [(1.0, 1.0), (1.0, 1.0), (1.0, 1.0), (1.0, 1.0), (1.0, 1.0), (1.0, 1.0)]
+('none', '60')
+  engine          mean 9.1451 [2.5173, 11.3166]
+  recent          mean 0.9168 [0.5001, 1.0003]
+  binder          mean 0.5332 [0.0000, 1.1996]
+  main            mean 13.3983 [7.9914, 18.7943]
+  gfx             mean 4.2656 [1.9978, 6.7979]
+  other           mean 28.0585 [25.9850, 30.7671]
+  gpu_per_render  mean 0.7547 [0.6594, 1.2024]
+  GPU ms per camera render, per step between totals lines: n 133 min 0.000 median 0.662 max 2.392; steps with no render: [0, 0, 0, 0, 0, 0]
+  coverage samples/renders and samples/Updates per round: [(60.0, 1.0), (60.0, 1.0), (60.0, 1.0), (60.0, 1.0), (60.0, 1.0), (60.0, 1.0)]
+  mean of rounds 1 to 5 only: {'cpu': 49.5151, 'gpu': 0.6653, 'render': 1.0002, 'updates': 60.0111, 'composed': 25.8, 'missed': 25.0, 'present': 0.9439}
+
+r1-painter-60-2 gpu time lines (frames read, mean ms, unread): [('3', '4.22', '237'), ('4', '2.35', '236'), ('4', '2.04', '236'), ('4', '2.04', '236'), ('4', '2.04', '236'), ('4', '2.01', '236'), ('4', '2.04', '236'), ('4', '2.03', '236')]
+floor-subtracted painter GPU at interval 1, ms/s and ms per frame: 85.16189697453781 1.4196295496847655
+UnityMain ms per Update at interval 60 (painter, none): 0.30424911282874717 0.24547138119142137
+UnityMain ms per Update at interval 1 (painter, none): 2.826704246908016 2.523104515885522
+delay-1-0 clock samples 131 max poll gap s 0.714 median bracket ms 16.65
+delay-60-0 clock samples 169 max poll gap s 1.228 median bracket ms 18.98
+delay-60-1 clock samples 175 max poll gap s 0.697 median bracket ms 19.5
+delay-60-2 clock samples 170 max poll gap s 0.884 median bracket ms 19.4
+r1-painter-1-0.png 137038 83f56f4047eeeed0 IHDR 2340 x 1080
+r1-painter-60-2.png 137038 83f56f4047eeeed0 IHDR 2340 x 1080
+r1-painter-60-0.png 85834 e5f6cfb68b68ad14 IHDR 1080 x 2340
+r1-painter-60-1.png 85834 e5f6cfb68b68ad14 IHDR 1080 x 2340

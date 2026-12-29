@@ -1,0 +1,15 @@
+delay-boost-60-0 holes (frame before, frames missing, ms across, needsFrame before/after): [(95609, 44, 12.59, False, False), (119741, 49, 13.75, False, False), (143835, 48, 13.86, False, False), (167973, 91, 26.28, False, False), (204413, 26, 8.56, False, False), (204440, 4, 1.23, False, False), (228525, 27, 9.31, False, False), (252628, 32, 10.67, False, False), (252661, 4, 1.34, False, False)]
+   nearest hole to any stimulus, frames: 1336 ; largest time across a hole ms 26.28
+   needsFrame False: 83.96 s, frames/s 3364.7, camera renders/s 56.23
+   needsFrame True: 37.30 s, frames/s 49.4, camera renders/s 48.90
+   target lines: 41 ; first six [(1798505391.362, '3600'), (1798505394.937, '60'), (1798505396.459, '3600'), (1798505400.291, '60'), (1798505401.826, '3600'), (1798505405.956, '60')]
+delay-boost-60-1 holes (frame before, frames missing, ms across, needsFrame before/after): [(3752, 52, 15.66, False, False), (27974, 14, 3.97, False, False), (52130, 33, 10.23, False, False), (52164, 5, 1.6, False, False), (76516, 43, 11.98, False, False), (100674, 38, 11.29, False, False), (148872, 28, 7.79, False, False), (160948, 8, 2.27, False, False), (160957, 10, 2.61, False, False), (173014, 1, 0.5, False, False), (185060, 19, 4.99, False, False), (197124, 12, 3.22, False, False), (221226, 19, 5.38, False, False), (221246, 4, 1.31, False, False), (245529, 30, 7.66, False, False), (269610, 29, 8.86, False, False)]
+   nearest hole to any stimulus, frames: 171 ; largest time across a hole ms 15.66
+   needsFrame False: 84.19 s, frames/s 3332.3, camera renders/s 55.71
+   needsFrame True: 37.66 s, frames/s 48.8, camera renders/s 48.31
+   target lines: 41 ; first six [(1798505543.787, '3600'), (1798505547.362, '60'), (1798505548.88, '3600'), (1798505552.712, '60'), (1798505554.247, '3600'), (1798505558.378, '60')]
+delay-boost-60-2 holes (frame before, frames missing, ms across, needsFrame before/after): [(10690, 22, 6.43, False, False), (22787, 12, 4.88, False, False), (34803, 1, 0.5, False, False), (34805, 4, 1.28, False, False), (46881, 4, 1.56, False, False), (71006, 17, 4.64, False, False), (83096, 42, 12.95, False, False), (95188, 34, 10.01, False, False), (107279, 17, 6.13, False, False), (119339, 38, 11.26, False, False), (143451, 8, 4.35, False, False), (155506, 33, 10.3, False, False), (167585, 4, 1.2, False, False), (191635, 27, 8.54, False, False), (203915, 19, 4.9, False, False), (215972, 39, 12.26, False, False), (228025, 61, 17.32, False, False), (240119, 3, 2.86, False, False), (276431, 1, 0.46, False, False)]
+   nearest hole to any stimulus, frames: 498 ; largest time across a hole ms 17.32
+   needsFrame False: 84.03 s, frames/s 3330.3, camera renders/s 55.65
+   needsFrame True: 44.06 s, frames/s 41.1, camera renders/s 40.68
+   target lines: 41 ; first six [(1798505696.311, '3600'), (1798505699.886, '60'), (1798505701.412, '3600'), (1798505705.244, '60'), (1798505706.78, '3600'), (1798505710.911, '60')]

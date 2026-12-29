@@ -1,0 +1,374 @@
+
+=== delay-a-1-0 (interval 1) ===
+Updates logged 6864, frames 1..6864, missing frame numbers 0 in 0 places, Unity span 114.75 s, logged Updates/s 59.82, frames/s by frameCount 59.81; camera lines 6863 (59.808/s)
+stimuli (Update lines with a fired deadline): 20; advanced and needsFrame both True on all: True
+  frame  mod before  due-phase  seen(due->Update)  gap-before  Update->camera (frames)  Update->ten  due->camera  due->ten  settled-for  blocks after the advance (frame, ms, where)
+     215   0 True    0.0976      6.48     17.29     13.63 (0)     13.63     20.11     20.11   3.57s []
+     535   0 True    0.4374      0.15     16.31     13.58 (0)     13.58     13.72     13.72   3.83s []
+     874   0 True    0.0827      4.92     16.97     13.57 (0)     13.57     18.49     18.49   4.13s []
+    1220   0 True    0.8447      9.51     16.19     13.61 (0)     13.61     23.12     23.12   4.26s []
+    1549   0 True    0.3366      1.20     17.12     12.83 (0)     12.83     14.03     14.03   3.97s []
+    1864   0 True    0.5716     14.07     15.66     15.40 (0)     15.40     29.47     29.47   3.73s []
+    2169   0 True    0.6671      4.28     18.74     12.95 (0)     12.95     17.23     17.23   3.56s []
+    2501   0 True    0.1930     11.40     15.41     13.59 (0)     13.59     25.00     25.00   4.02s []
+    2818   0 True    0.4744     11.82     16.70     15.82 (0)     15.82     27.64     27.64   3.75s []
+    3119   0 True    0.4969      8.80     16.84     13.58 (0)     13.58     22.38     22.38   3.51s []
+    3444   0 True    0.9129      7.06     16.26     15.97 (0)     15.97     23.03     23.03   3.89s []
+    3766   0 True    0.2860      2.58     15.14     13.44 (0)     13.44     16.02     16.02   3.86s []
+    4065   0 True    0.2564     15.78     15.94     14.28 (0)     14.28     30.06     30.06   3.45s []
+    4362   0 True    0.2211      2.40     16.86     13.57 (0)     13.57     15.97     15.97   3.45s []
+    4683   0 True    0.5708      2.26     16.00     14.12 (0)     14.12     16.39     16.39   3.83s []
+    5032   0 True    0.3884      1.47     16.69     13.68 (0)     13.68     15.15     15.15   4.32s []
+    5359   0 True    0.8342      6.83     16.30     13.36 (0)     13.36     20.19     20.19   3.93s []
+    5709   0 True    0.6609     12.45     15.07     13.98 (0)     13.98     26.43     26.43   4.32s []
+    6038   0 True    0.1507      7.62     17.60     12.25 (0)     12.25     19.87     19.87   3.96s []
+    6353   0 True    0.4014      5.67     16.47     14.44 (0)     14.44     20.11     20.11   3.74s []
+  seen (due -> firing Update), ms:         n 20 min 0.15 median 6.65 p90 12.45 max 15.78
+  camera (firing Update -> camera), ms:    n 20 min 12.25 median 13.60 p90 15.40 max 15.97
+  ten (firing Update -> ten-run), ms:      n 20 min 12.25 median 13.60 p90 15.40 max 15.97 ; found 20/20
+  due -> first camera, ms:                 n 20 min 13.72 median 20.11 p90 27.64 max 30.06
+  due -> ten-run, ms:                      n 20 min 13.72 median 20.11 p90 27.64 max 30.06
+  pre max gap, ms:                         n 20 min 19.60 median 20.89 p90 21.77 max 22.85 ; windows without a gap start: 0
+  post max gap, ms:                        n 20 min 18.78 median 20.99 p90 22.62 max 24.75
+  seen <= gap before the firing Update in all: True ; frame mod interval counts: {0: 20} ; camera frame delta counts: {0: 20}
+  number of Update gaps above 33.4 ms between the advance and the ten-run, per stimulus: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] ; where: {'before camera': 0, 'after camera': 0, 'no camera in frame': 0}
+  settled gaps: n 5052 min 11.0996 median 16.6738 p90 17.8407 p99 20.1140 max 34.2968 ms; settled wall time 84.23 s; gaps above 33.4 ms: 1 holding 0.04 % of the settled wall time; Updates per settled second 59.98
+  wait of an input arriving at a uniformly random settled instant until the next Update (computed from the gaps): mean 8.38 median 8.34 p90 15.06 p99 17.36 max 34.30 ms
+  player thread-cost lines (frames, main mean, p50, p95, max ms): [('240', '16.64', '16.68', '18.10', '19.30'), ('240', '16.66', '16.65', '18.22', '20.70'), ('240', '16.66', '16.67', '18.50', '21.96'), ('240', '16.64', '16.60', '19.04', '24.72'), ('240', '16.65', '16.60', '18.35', '20.95'), ('240', '16.63', '16.63', '18.09', '21.34'), ('240', '16.66', '16.65', '18.66', '23.61')]
+
+=== delay-a-2-0 (interval 2) ===
+Updates logged 6723, frames 1..6723, missing frame numbers 0 in 0 places, Unity span 114.79 s, logged Updates/s 58.57, frames/s by frameCount 58.56; camera lines 4239 (36.928/s)
+stimuli (Update lines with a fired deadline): 20; advanced and needsFrame both True on all: True
+  frame  mod before  due-phase  seen(due->Update)  gap-before  Update->camera (frames)  Update->ten  due->camera  due->ten  settled-for  blocks after the advance (frame, ms, where)
+     214   0 True    0.0777     18.17     33.67     31.15 (1)     97.50     49.32    115.67   3.57s [(217, 39.4, 'before camera')]
+     532   0 True    0.4112     19.14     30.47     31.04 (1)     95.02     50.17    114.16   3.83s []
+     868   0 True    0.0586     15.18     36.07     20.65 (1)     84.81     35.83     99.99   4.13s []
+    1210   0 True    0.8202     10.55     31.28     31.13 (1)     95.25     41.68    105.80   4.26s [(1211, 33.4, 'before camera')]
+    1534   0 True    0.3028      2.27     31.89      2.11 (1)     68.26      4.38     70.53   3.97s []
+    1846   0 True    0.5215     17.02     31.95     22.23 (1)     86.59     39.25    103.61   3.73s []
+    2148   0 True    0.6089     28.59     33.02     24.28 (1)     89.41     52.86    118.00   3.56s [(2150, 33.6, 'before camera')]
+    2478   0 True    0.1514     19.88     30.32     21.92 (1)     87.64     41.81    107.52   4.02s []
+    2744   0 True    0.4325     32.37     36.97     40.06 (1)    111.92     72.43    144.30   3.75s [(2745, 42.2, 'before camera'), (2746, 66.6, 'after camera')]
+    3040   0 True    0.4628      8.57     30.16     22.13 (1)    123.11     30.70    131.68   3.51s [(3042, 34.3, 'before camera')]
+    3324   0 True    0.8698     33.23     40.58     35.21 (1)    113.62     68.44    146.86   3.89s [(3325, 36.4, 'before camera'), (3326, 73.9, 'before camera')]
+    3642   0 True    0.2604     10.82     30.23     23.19 (1)     54.17     34.01     64.99   3.86s [(3643, 36.7, 'before camera')]
+    3936   0 True    0.2281      9.93     32.95     21.71 (1)     87.77     31.64     97.70   3.45s []
+    4232   0 True    0.1745     30.64     33.84     21.20 (1)     87.31     51.84    117.95   3.45s [(4234, 33.4, 'before camera')]
+    4550   0 True    0.5428     28.29     32.40     23.43 (1)     88.31     51.72    116.60   3.83s []
+    4898   0 True    0.3762     28.92     32.35     22.95 (1)     87.49     51.87    116.41   4.32s []
+    5222   0 True    0.8371      0.12     32.73     22.98 (1)     87.39     23.10     87.51   3.93s []
+    5570   0 True    0.6494     21.82     32.37     22.83 (1)     87.06     44.65    108.88   4.32s []
+    5898   0 True    0.1384     33.49     34.92     20.15 (1)    241.25     53.64    274.75   3.96s []
+    6210   0 True    0.3978      5.97     31.92     21.04 (1)     87.35     27.01     93.32   3.74s [(6212, 34.0, 'before camera')]
+  seen (due -> firing Update), ms:         n 20 min 0.12 median 18.65 p90 32.37 max 33.49
+  camera (firing Update -> camera), ms:    n 20 min 2.11 median 22.89 p90 31.15 max 40.06
+  ten (firing Update -> ten-run), ms:      n 20 min 54.17 median 87.70 p90 113.62 max 241.25 ; found 20/20
+  due -> first camera, ms:                 n 20 min 4.38 median 43.23 p90 53.64 max 72.43
+  due -> ten-run, ms:                      n 20 min 64.99 median 111.52 p90 144.30 max 274.75
+  pre max gap, ms:                         n 20 min 34.10 median 36.03 p90 38.99 max 84.53 ; windows without a gap start: 0
+  post max gap, ms:                        n 20 min 34.08 median 40.74 p90 72.86 max 73.94
+  seen <= gap before the firing Update in all: True ; frame mod interval counts: {0: 20} ; camera frame delta counts: {1: 20}
+  number of Update gaps above 33.4 ms between the advance and the ten-run, per stimulus: [1, 0, 0, 1, 0, 0, 1, 0, 2, 1, 2, 1, 0, 1, 0, 0, 0, 0, 0, 1] ; where: {'before camera': 10, 'after camera': 1, 'no camera in frame': 0}
+  settled gaps: n 4958 min 0.4277 median 16.9892 p90 33.5751 p99 39.3772 max 84.5345 ms; settled wall time 84.52 s; gaps above 33.4 ms: 587 holding 25.65 % of the settled wall time; Updates per settled second 58.66
+  wait of an input arriving at a uniformly random settled instant until the next Update (computed from the gaps): mean 16.26 median 15.88 p90 29.61 p99 43.04 max 84.53 ms
+  settled camera renders 2495: (frame mod interval, willCurrentFrameRender in the camera line) counts {(0, True): 12, (1, False): 2483}
+    period between settled renders one interval apart, ms: n 2462 min 15.8 median 33.4 p90 35.7 max 81.3; nominal 33.3
+    Update -> camera inside the rendering frame, ms: median 20.68 p90 31.35 max 79.56; camera -> next Update, ms: median 11.56 p90 14.64 max 44.49
+    per settled stretch (renders, first period, median, last period, ms): [(105, 31.4, 33.3, 33.4), (115, 18.9, 33.3, 32.9), (123, 31.8, 33.3, 33.7), (126, 31.6, 33.2, 32.9), (117, 46.6, 33.3, 34.4), (111, 31.7, 33.4, 32.7), (106, 15.8, 33.4, 37.8), (120, 33.0, 33.3, 32.4), (88, 17.8, 36.6, 38.0), (104, 32.4, 33.3, 33.8), (97, 17.4, 37.4, 40.2), (115, 33.1, 33.3, 31.6), (101, 32.1, 33.3, 33.8), (103, 31.9, 33.3, 34.6), (114, 17.7, 33.4, 33.5), (129, 32.4, 33.3, 33.6), (117, 20.5, 33.4, 34.5), (129, 32.3, 33.3, 32.4), (119, 17.2, 33.4, 35.0), (112, 17.3, 33.3, 34.1), (211, 17.2, 33.3, 35.9)]
+  player thread-cost lines (frames, main mean, p50, p95, max ms): [('240', '17.23', '16.73', '24.48', '35.83'), ('240', '17.11', '16.67', '19.47', '33.61'), ('240', '17.12', '16.65', '19.23', '66.42'), ('240', '17.25', '16.75', '20.20', '73.95'), ('240', '17.11', '16.69', '20.94', '33.63'), ('240', '17.04', '16.69', '19.36', '32.94'), ('240', '17.12', '16.68', '21.59', '34.76')]
+
+=== delay-a-4-0 (interval 4) ===
+Updates logged 5855, frames 1..5855, missing frame numbers 0 in 0 places, Unity span 114.55 s, logged Updates/s 51.11, frames/s by frameCount 51.10; camera lines 2681 (23.404/s)
+stimuli (Update lines with a fired deadline): 20; advanced and needsFrame both True on all: True
+  frame  mod before  due-phase  seen(due->Update)  gap-before  Update->camera (frames)  Update->ten  due->camera  due->ten  settled-for  blocks after the advance (frame, ms, where)
+     196   0 True    0.1000     36.67     63.23     61.09 (1)    239.98     97.76    276.65   3.57s [(197, 65.6, 'before camera'), (198, 82.3, 'before camera'), (201, 57.2, 'before camera')]
+     484   0 True    0.4438     26.42     63.13     52.75 (1)    117.14     79.17    143.57   3.83s [(485, 65.8, 'before camera'), (486, 52.6, 'before camera')]
+     692   0 True    0.0740      4.07    134.65    129.41 (1)    264.61    133.48    268.68   4.13s [(693, 130.8, 'before camera'), (694, 136.3, 'before camera')]
+    1016   0 True    0.8096     58.68     61.86      1.84 (1)    173.64     60.52    232.32   4.26s [(1017, 65.7, 'after camera'), (1021, 36.7, 'before camera')]
+    1336   0 True    0.2906     45.51     64.31     55.92 (1)    170.93    101.43    216.44   3.97s [(1337, 65.0, 'before camera'), (1338, 56.5, 'before camera')]
+    1632   0 True    0.5230      7.02     63.27     63.48 (1)    176.24     70.49    183.26   3.73s [(1633, 65.0, 'before camera'), (1634, 62.0, 'before camera')]
+    1896   0 True    0.5888     12.90     64.26     52.59 (1)    115.67     65.48    128.56   3.56s [(1897, 64.9, 'before camera'), (1898, 51.3, 'before camera')]
+    2220   0 True    0.0823     54.23     66.27     51.49 (1)    169.12    105.72    223.35   4.02s [(2221, 60.9, 'before camera'), (2222, 57.9, 'before camera'), (2224, 33.5, 'before camera')]
+    2420   0 True    0.3608    112.80    127.47    135.30 (1)    265.09    248.10    377.89   3.75s [(2421, 138.2, 'before camera'), (2422, 130.4, 'before camera')]
+    2700   0 True    0.4640      3.79     66.46      3.58 (1)    171.09      7.37    174.88   3.51s [(2701, 63.8, 'after camera')]
+    3012   0 True    0.8132     53.08     63.82      2.56 (1)    151.59     55.64    204.67   3.89s [(3013, 65.7, 'after camera'), (3014, 34.0, 'after camera')]
+    3320   0 True    0.1694     30.19     64.23      1.94 (1)    239.66     32.13    269.86   3.86s [(3321, 66.5, 'after camera'), (3323, 66.3, 'after camera'), (3326, 41.7, 'before camera')]
+    3560   0 True    0.1223    119.03    164.68     75.80 (1)    156.73    194.82    275.76   3.45s [(3561, 75.9, 'before camera'), (3562, 80.9, 'before camera')]
+    3812   0 True    0.0787     54.14     65.89     53.15 (1)    116.51    107.29    170.65   3.45s [(3813, 64.3, 'before camera'), (3814, 53.9, 'before camera')]
+    4064   0 True    0.4373     64.67    158.47     79.94 (1)    159.72    144.61    224.39   3.83s [(4065, 82.2, 'before camera'), (4066, 80.6, 'before camera')]
+    4396   0 True    0.2386     26.45     63.75     55.63 (1)    172.88     82.08    199.33   4.32s [(4397, 68.0, 'before camera'), (4398, 53.1, 'before camera')]
+    4692   0 True    0.6638      0.31     66.19     54.41 (1)    117.79     54.72    118.10   3.93s [(4693, 66.4, 'before camera'), (4694, 53.0, 'before camera')]
+    5032   0 True    0.4410     22.92     61.22     54.78 (1)    190.20     77.70    213.12   4.32s [(5033, 65.0, 'before camera'), (5034, 57.7, 'before camera')]
+    5280   0 True    0.8900     27.34     72.19     70.78 (1)    144.70     98.12    172.05   3.96s [(5281, 70.3, 'before camera'), (5282, 76.1, 'before camera')]
+    5480   0 True    0.1472    121.93    125.19    133.28 (1)    265.46    255.21    387.39   3.74s [(5481, 136.1, 'before camera'), (5482, 132.1, 'before camera')]
+  seen (due -> firing Update), ms:         n 20 min 0.31 median 33.43 p90 112.80 max 121.93
+  camera (firing Update -> camera), ms:    n 20 min 1.84 median 55.20 p90 129.41 max 135.30
+  ten (firing Update -> ten-run), ms:      n 20 min 115.67 median 171.01 p90 264.61 max 265.46 ; found 20/20
+  due -> first camera, ms:                 n 20 min 7.37 median 89.92 p90 194.82 max 255.21
+  due -> ten-run, ms:                      n 20 min 118.10 median 214.78 p90 276.65 max 387.39
+  pre max gap, ms:                         n 20 min 66.59 median 69.53 p90 141.58 max 164.68 ; windows without a gap start: 0
+  post max gap, ms:                        n 20 min 121.81 median 145.47 p90 216.23 max 250.34
+  seen <= gap before the firing Update in all: True ; frame mod interval counts: {0: 20} ; camera frame delta counts: {1: 20}
+  number of Update gaps above 33.4 ms between the advance and the ten-run, per stimulus: [3, 2, 2, 2, 2, 2, 2, 3, 2, 1, 2, 3, 2, 2, 2, 2, 2, 2, 2, 2] ; where: {'before camera': 36, 'after camera': 6, 'no camera in frame': 0}
+  settled gaps: n 4231 min 0.2521 median 0.9472 p90 65.5593 p99 136.8671 max 250.3409 ms; settled wall time 84.95 s; gaps above 33.4 ms: 1057 holding 96.37 % of the settled wall time; Updates per settled second 49.81
+  wait of an input arriving at a uniformly random settled instant until the next Update (computed from the gaps): mean 42.25 median 37.27 p90 89.19 p99 139.59 max 250.34 ms
+  settled camera renders 1078: (frame mod interval, willCurrentFrameRender in the camera line) counts {(2, False): 4, (3, False): 1066, (0, True): 7, (1, False): 1}
+    period between settled renders one interval apart, ms: n 1045 min 16.2 median 67.3 p90 133.3 max 299.7; nominal 66.7
+    Update -> camera inside the rendering frame, ms: median 51.90 p90 125.79 max 199.30; camera -> next Update, ms: median 12.17 p90 63.66 max 247.81
+    per settled stretch (renders, first period, median, last period, ms): [(48, 132.5, 67.6, 65.9), (51, 299.7, 66.5, 66.9), (30, 235.8, 133.3, 133.9), (62, 17.1, 66.4, 67.4), (59, 16.8, 66.6, 66.6), (53, 231.0, 66.9, 66.4), (44, 294.6, 66.7, 65.2), (60, 16.2, 66.6, 66.2), (29, 16.3, 132.9, 132.8), (50, 150.3, 66.7, 67.4), (57, 17.4, 66.3, 65.7), (56, 135.1, 66.7, 67.2), (39, 115.9, 77.6, 163.9), (43, 293.6, 67.1, 67.3), (41, 115.6, 77.6, 161.7), (63, 166.5, 66.6, 65.6), (53, 17.5, 66.4, 68.1), (64, 17.5, 66.5, 66.8), (41, 16.8, 73.1, 75.1), (29, 17.8, 133.0, 132.0), (73, 149.1, 78.9, 87.5)]
+  player thread-cost lines (frames, main mean, p50, p95, max ms): [('240', '19.09', '16.71', '21.19', '136.25'), ('240', '18.29', '16.62', '21.82', '65.05'), ('240', '19.08', '16.70', '20.27', '138.06'), ('240', '18.96', '16.76', '22.47', '164.51'), ('240', '18.84', '16.64', '23.35', '158.35'), ('240', '18.33', '16.75', '20.66', '76.03')]
+
+=== delay-a-6-0 (interval 6) ===
+Updates logged 6053, frames 1..6053, missing frame numbers 0 in 0 places, Unity span 114.96 s, logged Updates/s 52.65, frames/s by frameCount 52.65; camera lines 2328 (20.251/s)
+stimuli (Update lines with a fired deadline): 20; advanced and needsFrame both True on all: True
+  frame  mod before  due-phase  seen(due->Update)  gap-before  Update->camera (frames)  Update->ten  due->camera  due->ten  settled-for  blocks after the advance (frame, ms, where)
+     210   0 True    0.0881     33.98     95.29     89.33 (1)    238.19    123.31    272.17   3.57s [(211, 92.1, 'before camera'), (212, 142.5, 'after camera')]
+     462   0 True    0.4699    133.66    175.57    116.95 (1)    172.92    250.61    306.58   3.83s [(463, 120.1, 'before camera'), (464, 55.9, 'before camera')]
+     726   0 True    0.1553     91.11    172.96    122.76 (1)    178.68    213.87    269.79   4.13s [(727, 125.2, 'before camera'), (728, 54.7, 'before camera')]
+     936   0 True    0.9187    160.91    201.69    195.52 (1)    294.25    356.43    455.16   4.26s [(937, 197.6, 'before camera'), (938, 99.5, 'before camera')]
+    1230   0 True    0.5562     12.91     95.04     85.88 (1)    236.07     98.79    248.98   3.97s [(1231, 86.5, 'before camera'), (1232, 52.2, 'before camera'), (1233, 99.0, 'before camera')]
+    1512   0 True    0.7432     75.47     97.26     90.71 (1)    237.39    166.17    312.86   3.73s [(1513, 92.7, 'before camera'), (1514, 142.2, 'after camera')]
+    1758   0 True    0.8990    153.64    170.82    118.71 (1)    209.24    272.35    362.88   3.56s [(1759, 121.2, 'before camera'), (1760, 56.2, 'before camera')]
+    2064   0 True    0.4738     44.32     97.25      1.76 (1)    238.00     46.08    282.33   4.02s [(2065, 99.7, 'after camera'), (2067, 103.2, 'after camera')]
+    2358   0 True    0.7208     96.62     98.11     93.36 (1)    285.58    189.97    382.20   3.75s [(2359, 96.1, 'before camera'), (2360, 137.0, 'after camera'), (2361, 49.8, 'after camera')]
+    2634   0 True    0.8263     89.49     95.58     93.99 (1)    242.45    183.48    331.94   3.51s [(2635, 96.6, 'before camera'), (2636, 143.1, 'after camera')]
+    2940   0 True    0.3233     93.32     96.00      3.97 (1)     82.78     97.29    176.10   3.89s [(2941, 79.8, 'after camera')]
+    3240   0 True    0.6955     20.67     94.90      2.64 (1)     83.33     23.31    104.00   3.86s [(3241, 80.3, 'after camera')]
+    3528   0 True    0.5995     66.13     93.32      4.52 (1)    236.19     70.65    302.32   3.45s [(3529, 79.5, 'after camera'), (3530, 105.6, 'after camera'), (3531, 46.7, 'after camera')]
+    3804   0 True    0.5459     19.89     98.42      4.06 (1)    233.03     23.94    252.92   3.45s [(3805, 80.0, 'after camera'), (3806, 105.5, 'after camera'), (3807, 43.8, 'after camera')]
+    4110   0 True    0.8456     68.76     94.92      2.38 (1)    235.99     71.14    304.75   3.83s [(4111, 81.9, 'after camera'), (4112, 109.2, 'after camera'), (4113, 41.8, 'after camera')]
+    4380   0 True    0.6618     65.40    119.26    177.05 (1)    235.36    242.45    300.76   4.32s [(4381, 177.8, 'before camera'), (4382, 57.5, 'before camera')]
+    4682   2 False   0.1150      0.83      0.86     35.86 (1)    167.81     36.69    168.64   3.93s [(4683, 45.5, 'before camera'), (4684, 67.3, 'before camera')]
+    4956   0 True    0.9413     23.46    119.78    177.58 (1)    235.81    201.03    259.27   4.32s [(4957, 179.0, 'before camera'), (4958, 57.0, 'before camera')]
+    5262   0 True    0.4115      1.30     94.65     37.05 (1)    171.22     38.35    172.52   3.96s [(5263, 46.2, 'before camera'), (5264, 68.4, 'before camera')]
+    5562   0 True    0.5782     81.68     92.48     37.62 (1)    190.32    119.30    272.00   3.74s [(5563, 49.6, 'before camera'), (5564, 137.3, 'after camera')]
+  seen (due -> firing Update), ms:         n 20 min 0.83 median 67.44 p90 133.66 max 160.91
+  camera (firing Update -> camera), ms:    n 20 min 1.76 median 87.61 p90 177.05 max 195.52
+  ten (firing Update -> ten-run), ms:      n 20 min 82.78 median 235.59 p90 242.45 max 294.25 ; found 20/20
+  due -> first camera, ms:                 n 20 min 23.31 median 121.30 p90 250.61 max 356.43
+  due -> ten-run, ms:                      n 20 min 104.00 median 277.25 p90 362.88 max 455.16
+  pre max gap, ms:                         n 20 min 99.37 median 100.55 p90 202.46 max 209.67 ; windows without a gap start: 0
+  post max gap, ms:                        n 20 min 204.52 median 236.77 p90 266.70 max 282.01
+  seen <= gap before the firing Update in all: True ; frame mod interval counts: {0: 19, 2: 1} ; camera frame delta counts: {1: 20}
+  number of Update gaps above 33.4 ms between the advance and the ten-run, per stimulus: [2, 2, 2, 2, 3, 2, 2, 2, 3, 2, 1, 1, 3, 3, 3, 2, 2, 2, 2, 2] ; where: {'before camera': 24, 'after camera': 19, 'no camera in frame': 0}
+  settled gaps: n 4478 min 0.2373 median 0.8258 p90 95.7413 p99 193.4706 max 282.0096 ms; settled wall time 85.40 s; gaps above 33.4 ms: 749 holding 96.08 % of the settled wall time; Updates per settled second 52.44
+  wait of an input arriving at a uniformly random settled instant until the next Update (computed from the gaps): mean 57.65 median 52.53 p90 106.02 p99 199.20 max 282.01 ms
+  settled camera renders 774: (frame mod interval, willCurrentFrameRender in the camera line) counts {(2, False): 4, (5, False): 758, (0, True): 2, (4, False): 8, (3, False): 2}
+    period between settled renders one interval apart, ms: n 737 min 16.7 median 100.6 p90 173.3 max 429.9; nominal 100.0
+    Update -> camera inside the rendering frame, ms: median 33.02 p90 118.33 max 244.08; camera -> next Update, ms: median 62.09 p90 97.51 max 281.62
+    per settled stretch (renders, first period, median, last period, ms): [(34, 228.4, 100.1, 101.4), (28, 270.2, 119.1, 181.0), (30, 239.4, 115.3, 180.0), (22, 17.0, 199.8, 201.1), (36, 346.8, 100.3, 98.5), (34, 428.2, 99.8, 101.4), (27, 270.9, 116.6, 176.4), (38, 248.8, 99.9, 96.7), (36, 18.1, 99.4, 98.5), (33, 18.2, 99.8, 98.8), (37, 270.2, 99.9, 102.9), (36, 269.7, 100.3, 101.5), (34, 18.6, 99.7, 104.0), (33, 20.4, 100.3, 98.3), (38, 20.6, 99.5, 99.5), (32, 56.1, 117.6, 120.2), (37, 232.4, 99.9, 98.9), (31, 239.1, 115.9, 123.1), (37, 269.2, 99.9, 99.9), (36, 234.8, 100.0, 100.0), (68, 252.6, 100.1, 101.2)]
+  player thread-cost lines (frames, main mean, p50, p95, max ms): [('240', '20.81', '16.62', '20.76', '201.51'), ('240', '19.99', '16.68', '20.93', '170.70'), ('240', '20.28', '16.64', '19.72', '142.93'), ('240', '18.80', '16.67', '17.97', '105.57'), ('240', '19.81', '16.65', '21.70', '177.82'), ('240', '19.34', '16.65', '19.79', '178.86')]
+
+=== delay-a-12-0 (interval 12) ===
+Updates logged 5459, frames 1..5459, missing frame numbers 0 in 0 places, Unity span 117.58 s, logged Updates/s 46.43, frames/s by frameCount 46.42; camera lines 1847 (15.708/s)
+stimuli (Update lines with a fired deadline): 20; advanced and needsFrame both True on all: True
+  frame  mod before  due-phase  seen(due->Update)  gap-before  Update->camera (frames)  Update->ten  due->camera  due->ten  settled-for  blocks after the advance (frame, ms, where)
+     108   0 True    0.0656    269.52    400.12    397.47 (1)    495.58    666.99    765.10   3.57s [(109, 400.2, 'before camera'), (110, 96.2, 'before camera')]
+     288   0 True    0.8645     67.74    391.77    396.54 (1)    495.82    464.28    563.56   3.83s [(289, 397.9, 'before camera'), (290, 100.6, 'before camera')]
+     540   0 True    0.7776    127.23    275.96    294.21 (1)    412.77    421.44    540.00   4.13s [(541, 296.2, 'before camera'), (542, 113.8, 'after camera')]
+     804   0 True    0.7478    259.70    301.35    305.16 (1)    362.85    564.87    622.55   4.26s [(805, 308.0, 'before camera'), (806, 55.5, 'before camera')]
+    1044   0 True    0.5460     22.50    286.69    292.08 (1)    397.25    314.57    419.75   3.97s [(1045, 294.0, 'before camera'), (1046, 55.3, 'before camera')]
+    1320   0 True    0.8412     32.67    194.02    137.61 (1)    321.60    170.27    354.26   3.73s [(1321, 138.7, 'before camera'), (1322, 46.0, 'before camera'), (1323, 140.4, 'before camera')]
+    1596   0 True    0.9093    164.37    195.09     39.87 (1)    221.19    204.24    385.57   3.56s [(1597, 47.7, 'before camera'), (1598, 40.5, 'before camera'), (1599, 133.2, 'before camera')]
+    1896   0 True    0.5515    122.41    189.76     41.24 (1)    221.70    163.65    344.11   4.02s [(1897, 46.4, 'before camera'), (1898, 139.8, 'after camera'), (1899, 35.2, 'before camera')]
+    2184   0 True    0.8989    173.39    189.84     38.66 (1)    223.16    212.05    396.56   3.75s [(2185, 48.7, 'before camera'), (2186, 40.1, 'before camera'), (2187, 136.7, 'before camera')]
+    2412   0 True    0.0353    224.22    284.94    293.02 (1)    468.78    517.24    693.00   3.51s [(2413, 295.1, 'before camera'), (2414, 66.4, 'before camera'), (2415, 107.9, 'before camera')]
+    2604   0 True    0.7363    247.44    389.82    395.65 (1)    493.05    643.09    740.49   3.89s [(2605, 398.2, 'before camera'), (2606, 97.2, 'before camera')]
+    2849   5 False   0.5412      0.61      0.84    236.51 (1)    357.16    237.12    357.77   3.86s [(2850, 237.6, 'before camera'), (2851, 122.8, 'before camera')]
+    3120   0 True    0.6783     95.36    195.54     38.53 (1)    220.53    133.89    315.90   3.45s [(3121, 46.1, 'before camera'), (3122, 140.0, 'after camera'), (3123, 35.3, 'before camera')]
+    3324   0 True    0.6757     46.01    203.60    322.24 (1)    433.92    368.25    479.93   3.45s [(3325, 324.0, 'before camera'), (3326, 55.4, 'before camera'), (3327, 58.0, 'before camera')]
+    3600   0 True    0.1430     29.64    192.46    190.10 (1)    373.19    219.75    402.83   3.83s [(3601, 190.8, 'before camera'), (3602, 48.2, 'before camera'), (3603, 135.8, 'before camera')]
+    3912   0 True    0.0286     32.71    190.24    197.55 (1)    385.13    230.25    417.84   4.32s [(3913, 198.9, 'before camera'), (3914, 59.3, 'before camera'), (3915, 129.2, 'before camera')]
+    4140   0 True    0.4723     25.17    289.58    297.18 (1)    481.65    322.35    506.81   3.93s [(4141, 297.5, 'before camera'), (4142, 61.6, 'before camera'), (4143, 125.6, 'before camera')]
+    4452   0 True    0.4154      5.76    197.75     39.50 (1)    222.38     45.25    228.13   4.32s [(4453, 47.0, 'before camera'), (4454, 39.0, 'before camera'), (4455, 137.3, 'before camera')]
+    4752   0 True    0.8527    168.04    191.25     37.56 (1)    221.01    205.60    389.05   3.96s [(4753, 46.5, 'before camera'), (4754, 140.6, 'after camera'), (4755, 35.0, 'before camera')]
+    4992   0 True    0.2199    187.65    231.02    305.07 (1)    360.70    492.71    548.35   3.74s [(4993, 310.0, 'before camera'), (4994, 50.6, 'before camera')]
+  seen (due -> firing Update), ms:         n 20 min 0.61 median 108.89 p90 247.44 max 269.52
+  camera (firing Update -> camera), ms:    n 20 min 37.56 median 264.29 p90 395.65 max 397.47
+  ten (firing Update -> ten-run), ms:      n 20 min 220.53 median 368.02 p90 493.05 max 495.82 ; found 20/20
+  due -> first camera, ms:                 n 20 min 45.25 median 275.85 p90 564.87 max 666.99
+  due -> ten-run, ms:                      n 20 min 228.13 median 418.80 p90 693.00 max 765.10
+  pre max gap, ms:                         n 20 min 196.17 median 284.45 p90 400.12 max 405.89 ; windows without a gap start: 0
+  post max gap, ms:                        n 20 min 486.97 median 523.02 p90 556.80 max 561.95
+  seen <= gap before the firing Update in all: True ; frame mod interval counts: {0: 19, 5: 1} ; camera frame delta counts: {1: 20}
+  number of Update gaps above 33.4 ms between the advance and the ten-run, per stimulus: [2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 2, 2, 3, 3, 3, 3, 3, 3, 3, 2] ; where: {'before camera': 48, 'after camera': 4, 'no camera in frame': 0}
+  settled gaps: n 3946 min 0.2335 median 0.7146 p90 2.0808 p99 392.5716 max 561.9492 ms; settled wall time 86.11 s; gaps above 33.4 ms: 334 holding 96.66 % of the settled wall time; Updates per settled second 45.83
+  wait of an input arriving at a uniformly random settled instant until the next Update (computed from the gaps): mean 138.50 median 120.30 p90 291.54 p99 484.37 max 561.95 ms
+  settled camera renders 355: (frame mod interval, willCurrentFrameRender in the camera line) counts {(2, False): 4, (11, False): 336, (3, False): 3, (4, False): 2, (1, False): 2, (6, False): 4, (7, False): 2, (10, False): 1, (5, False): 1}
+    period between settled renders one interval apart, ms: n 315 min 17.5 median 203.5 p90 401.9 max 1067.3; nominal 200.0
+    Update -> camera inside the rendering frame, ms: median 139.25 p90 313.32 max 544.12; camera -> next Update, ms: median 12.09 p90 165.19 max 559.56
+    per settled stretch (renders, first period, median, last period, ms): [(8, 983.6, 399.8, 402.3), (8, 1067.3, 400.4, 400.5), (14, 594.2, 277.2, 289.3), (15, 570.3, 289.9, 304.4), (13, 555.5, 292.7, 295.9), (16, 684.5, 200.6, 198.5), (16, 534.1, 199.8, 199.8), (18, 555.6, 200.5, 202.2), (17, 535.5, 200.0, 200.6), (12, 557.5, 284.9, 295.8), (10, 17.5, 399.7, 399.6), (13, 557.0, 277.1, 237.8), (15, 557.3, 199.9, 200.5), (10, 557.5, 377.7, 214.4), (16, 821.5, 200.8, 198.8), (19, 717.1, 200.5, 200.5), (13, 593.6, 291.0, 299.0), (20, 19.9, 199.8, 200.0), (18, 532.4, 200.1, 201.2), (13, 556.1, 279.8, 241.5), (31, 663.9, 200.4, 200.1)]
+  player thread-cost lines (frames, main mean, p50, p95, max ms): [('240', '25.14', '16.62', '20.05', '397.81'), ('240', '23.59', '16.72', '46.00', '293.91'), ('240', '24.22', '16.64', '21.86', '398.02'), ('240', '21.61', '16.70', '19.81', '323.90'), ('240', '23.55', '16.65', '20.75', '297.45'), ('240', '21.63', '16.71', '23.17', '309.92')]
+
+=== delay-a-60-1 (interval 60) ===
+Updates logged 4679, frames 1..4679, missing frame numbers 0 in 0 places, Unity span 152.92 s, logged Updates/s 30.60, frames/s by frameCount 30.59; camera lines 1496 (9.783/s)
+stimuli (Update lines with a fired deadline): 20; advanced and needsFrame both True on all: True
+  frame  mod before  due-phase  seen(due->Update)  gap-before  Update->camera (frames)  Update->ten  due->camera  due->ten  settled-for  blocks after the advance (frame, ms, where)
+     120   0 True    0.0954   2354.74   2983.04   1995.58 (1)   2091.51   4350.31   4446.25   3.57s [(121, 1997.5, 'before camera'), (122, 94.2, 'before camera')]
+     300   0 True    0.5773    114.24    958.10   1260.61 (1)   1895.48   1374.85   2009.72   3.83s [(301, 1261.5, 'before camera'), (302, 61.9, 'before camera'), (303, 547.2, 'before camera')]
+     599  59 False   0.8558      0.14      0.39    972.01 (0)   2978.95    972.15   2979.09   4.13s [(599, 975.7, 'before camera'), (600, 995.7, 'before camera'), (601, 60.5, 'before camera'), (602, 923.6, 'before camera')]
+     900   0 True    0.2010    881.74    975.53    990.10 (1)   2014.05   1871.84   2895.79   4.26s [(901, 991.7, 'before camera'), (902, 49.1, 'before camera'), (903, 939.8, 'before camera'), (904, 34.6, 'before camera')]
+    1140   0 True    0.1419    946.47    956.88    341.70 (1)   1351.91   1288.17   2298.39   3.97s [(1141, 343.4, 'before camera'), (1142, 143.6, 'after camera'), (1143, 835.0, 'before camera')]
+    1380   0 True    0.2588    269.81    971.50    998.72 (1)   2018.07   1268.54   2287.88   3.73s [(1381, 1001.4, 'before camera'), (1382, 46.2, 'before camera'), (1383, 936.9, 'before camera'), (1384, 35.6, 'before camera')]
+    1560   0 True    0.1918    347.38    982.49     42.32 (1)   1046.76    389.70   1394.14   3.56s [(1561, 47.2, 'before camera'), (1562, 43.1, 'before camera'), (1563, 932.7, 'before camera')]
+    1800   0 True    0.8133   1340.81   1389.32   1404.12 (1)   1997.55   2744.93   3338.35   4.02s [(1801, 1407.6, 'before camera'), (1802, 138.4, 'after camera'), (1803, 429.3, 'before camera')]
+    2040   0 True    0.9950    237.04    987.17    993.32 (1)   2003.87   1230.36   2240.91   3.75s [(2041, 994.8, 'before camera'), (2042, 57.6, 'before camera'), (2043, 928.1, 'before camera')]
+    2280   0 True    0.7935    486.06    967.01    996.95 (1)   2009.80   1483.01   2495.87   3.51s [(2281, 999.1, 'before camera'), (2282, 143.9, 'after camera'), (2283, 839.3, 'before camera')]
+    2460   0 True    0.2489     37.94    967.57     39.88 (1)   1054.91     77.82   1092.85   3.89s [(2461, 47.4, 'before camera'), (2462, 138.2, 'after camera'), (2463, 838.1, 'before camera')]
+    2640   0 True    0.3374     48.27    979.47    338.77 (1)   1406.71    387.04   1454.98   3.86s [(2641, 340.6, 'before camera'), (2642, 56.0, 'before camera'), (2643, 929.7, 'before camera'), (2644, 35.0, 'before camera')]
+    2820   0 True    0.2925    493.77    961.54   1341.35 (1)   1951.90   1835.13   2445.68   3.45s [(2821, 1344.7, 'before camera'), (2822, 57.8, 'before camera'), (2823, 520.6, 'before camera')]
+    3000   0 True    0.2867    497.37    955.06     42.56 (1)   1056.70    539.93   1554.06   3.45s [(3001, 46.6, 'before camera'), (3002, 41.7, 'before camera'), (3003, 937.0, 'before camera')]
+    3180   0 True    0.8869    124.78   2934.08   1417.62 (1)   2016.89   1542.40   2141.67   3.83s [(3181, 1420.4, 'before camera'), (3182, 58.2, 'before camera'), (3183, 500.5, 'before camera'), (3184, 40.5, 'before camera')]
+    3480   0 True    0.3978    880.81    969.77    991.36 (1)   2001.40   1872.18   2882.21   4.32s [(3481, 994.1, 'before camera'), (3482, 51.2, 'before camera'), (3483, 930.9, 'before camera')]
+    3660   0 True    0.3022   1886.18   2876.38   1998.58 (1)   2097.76   3884.76   3983.94   3.93s [(3661, 2001.2, 'before camera'), (3662, 98.0, 'before camera')]
+    3900   0 True    0.8232    608.51    955.13     39.16 (1)   1022.52    647.67   1631.03   4.32s [(3901, 47.0, 'before camera'), (3902, 40.4, 'before camera'), (3903, 936.6, 'before camera')]
+    4140   0 True    0.6565    167.36    970.34    997.29 (1)   2008.67   1164.64   2176.02   3.96s [(4141, 998.4, 'before camera'), (4142, 46.7, 'before camera'), (4143, 933.9, 'before camera')]
+    4320   0 True    0.6470    233.55    973.96      4.82 (1)   2000.78    238.37   2234.33   3.74s [(4321, 996.0, 'after camera'), (4322, 36.0, 'after camera'), (4323, 49.4, 'after camera'), (4324, 889.4, 'before camera')]
+  seen (due -> firing Update), ms:         n 20 min 0.14 median 416.72 p90 1340.81 max 2354.74
+  camera (firing Update -> camera), ms:    n 20 min 4.82 median 992.34 p90 1417.62 max 1998.58
+  ten (firing Update -> ten-run), ms:      n 20 min 1022.52 median 2001.09 p90 2091.51 max 2978.95 ; found 20/20
+  due -> first camera, ms:                 n 20 min 77.82 median 1278.36 p90 2744.93 max 4350.31
+  due -> ten-run, ms:                      n 20 min 1092.85 median 2264.40 p90 3338.35 max 4446.25
+  pre max gap, ms:                         n 20 min 955.06 median 978.31 p90 2876.38 max 2983.04 ; windows without a gap start: 0
+  post max gap, ms:                        n 20 min 908.68 median 1000.20 p90 2874.13 max 2918.60
+  seen <= gap before the firing Update in all: True ; frame mod interval counts: {0: 19, 59: 1} ; camera frame delta counts: {0: 1, 1: 19}
+  number of Update gaps above 33.4 ms between the advance and the ten-run, per stimulus: [2, 3, 4, 4, 3, 4, 3, 3, 3, 3, 3, 4, 3, 3, 4, 3, 2, 3, 3, 4] ; where: {'before camera': 57, 'after camera': 7, 'no camera in frame': 0}
+  settled gaps: n 3240 min 0.2298 median 0.4496 p90 0.8123 p99 973.9555 max 2983.0399 ms; settled wall time 94.18 s; gaps above 33.4 ms: 56 holding 97.71 % of the settled wall time; Updates per settled second 34.40
+  wait of an input arriving at a uniformly random settled instant until the next Update (computed from the gaps): mean 1018.62 median 802.34 p90 2270.88 p99 2835.96 max 2983.04 ms
+  settled camera renders 77: (frame mod interval, willCurrentFrameRender in the camera line) counts {(2, False): 1, (59, False): 56, (15, False): 1, (13, False): 2, (10, False): 6, (17, False): 1, (7, False): 1, (9, False): 2, (11, False): 3, (18, False): 2, (8, False): 1, (16, False): 1}
+    period between settled renders one interval apart, ms: n 35 min 994.9 median 2928.0 p90 3867.5 max 5870.2; nominal 1000.0
+    Update -> camera inside the rendering frame, ms: median 14.26 p90 2094.61 max 2977.88; camera -> next Update, ms: median 6.24 p90 2874.71 max 2926.14
+    per settled stretch (renders, first period, median, last period, ms): [(3, 3080.6, 1002.9, 1002.9), (3, 3131.1, 1003.8, 1003.8), (3, 3034.8, 1004.3, 1004.3)]
+  player thread-cost lines (frames, main mean, p50, p95, max ms): [('240', '61.41', '16.69', '143.58', '1261.47'), ('240', '50.46', '16.74', '35.65', '1407.45'), ('240', '48.77', '16.77', '31.92', '998.96'), ('240', '65.87', '16.68', '57.86', '2933.94'), ('240', '57.02', '16.70', '22.12', '2876.27')]
+
+=== delay-a-60-0 (interval 60) ===
+Updates logged 4199, frames 1..4199, missing frame numbers 0 in 0 places, Unity span 158.88 s, logged Updates/s 26.43, frames/s by frameCount 26.42; camera lines 1486 (9.353/s)
+stimuli (Update lines with a fired deadline): 20; advanced and needsFrame both True on all: True
+  frame  mod before  due-phase  seen(due->Update)  gap-before  Update->camera (frames)  Update->ten  due->camera  due->ten  settled-for  blocks after the advance (frame, ms, where)
+     120   0 True    0.1051   2271.67   2941.26   1994.52 (1)   2092.78   4266.19   4364.45   3.57s [(121, 1996.7, 'before camera'), (122, 96.6, 'before camera')]
+     300   0 True    0.5001    112.22    954.93      4.04 (1)   2058.07    116.25   2170.28   3.83s [(301, 997.0, 'after camera'), (302, 33.6, 'after camera'), (303, 104.2, 'after camera'), (304, 839.3, 'before camera')]
+     600   0 True    0.8074    844.39    966.33    996.46 (1)   2017.59   1840.85   2861.98   4.13s [(601, 998.5, 'before camera'), (602, 145.7, 'after camera'), (603, 839.8, 'before camera'), (604, 35.1, 'before camera')]
+     840   0 True    0.9751   1094.95   1375.69   1401.98 (1)   2114.92   2496.93   3209.87   4.26s [(841, 1404.6, 'before camera'), (842, 65.0, 'before camera'), (843, 510.3, 'before camera')]
+    1020   0 True    0.1745   1847.65   4846.28   1993.82 (1)   2092.22   3841.47   3939.88   3.97s [(1021, 1997.1, 'before camera'), (1022, 97.0, 'before camera')]
+    1200   0 True    0.0483    212.43    980.57   1294.15 (1)   1911.96   1506.58   2124.39   3.73s [(1201, 1295.5, 'before camera'), (1202, 60.9, 'before camera'), (1203, 533.5, 'before camera')]
+    1440   0 True    0.8439    408.74    980.79    998.21 (1)   2005.24   1406.95   2413.97   3.56s [(1441, 1000.9, 'before camera'), (1442, 53.3, 'before camera'), (1443, 927.5, 'before camera')]
+    1680   0 True    0.3361   1204.55   1341.19   1403.47 (1)   2002.05   2608.02   3206.60   4.02s [(1681, 1405.4, 'before camera'), (1682, 71.3, 'before camera'), (1683, 496.6, 'before camera')]
+    1860   0 True    0.3650    193.97    961.16    136.32 (1)   1145.88    330.29   1339.85   3.75s [(1861, 136.9, 'before camera'), (1862, 47.2, 'before camera'), (1863, 939.5, 'before camera')]
+    2040   0 True    0.3362    420.65    955.95     40.07 (1)   1050.29    460.73   1470.94   3.51s [(2041, 49.0, 'before camera'), (2042, 139.3, 'after camera'), (2043, 836.6, 'before camera')]
+    2220   0 True    0.8534   1241.78   2153.18   1006.97 (1)   2012.54   2248.75   3254.33   3.89s [(2221, 1009.7, 'before camera'), (2222, 50.9, 'before camera'), (2223, 926.6, 'before camera')]
+    2400   0 True    0.0246   2041.14   2914.94   1998.28 (1)   2096.69   4039.42   4137.83   3.86s [(2401, 2001.2, 'before camera'), (2402, 97.5, 'before camera')]
+    2580   0 True    0.8290    463.21   2902.35   1391.41 (1)   2020.78   1854.62   2483.99   3.45s [(2581, 1394.0, 'before camera'), (2582, 67.7, 'before camera'), (2583, 527.1, 'before camera'), (2584, 34.1, 'before camera')]
+    2760   0 True    0.8091    497.70    981.04   1292.92 (1)   1914.37   1790.61   2412.07   3.45s [(2761, 1299.6, 'before camera'), (2762, 61.9, 'before camera'), (2763, 528.0, 'before camera')]
+    2940   0 True    0.1903   2072.40   2926.24   1841.22 (1)   1979.60   3913.61   4052.00   3.83s [(2941, 1843.6, 'before camera'), (2942, 45.0, 'before camera'), (2943, 92.7, 'before camera')]
+    3180   0 True    0.7406    611.54    955.92     39.42 (1)   1047.57    650.96   1659.11   4.32s [(3181, 49.0, 'before camera'), (3182, 139.0, 'after camera'), (3183, 833.6, 'before camera')]
+    3360   0 True    0.4853     16.25    953.63   1392.93 (1)   1989.23   1409.19   2005.48   3.93s [(3361, 1394.1, 'before camera'), (3362, 63.0, 'before camera'), (3363, 501.8, 'before camera')]
+    3600   0 True    0.9123    589.20    970.91    291.20 (1)   1322.08    880.40   1911.28   4.32s [(3601, 292.3, 'before camera'), (3602, 53.1, 'before camera'), (3603, 928.7, 'before camera'), (3604, 34.5, 'before camera')]
+    3814  34 False   0.8663      0.91      1.57   1380.51 (1)   1989.13   1381.42   1990.04   3.96s [(3815, 1381.8, 'before camera'), (3816, 63.3, 'before camera'), (3817, 498.5, 'before camera')]
+    3960   0 True    0.7665    273.92   1018.21   1415.71 (1)   2007.52   1689.63   2281.44   3.74s [(3961, 1418.2, 'before camera'), (3962, 126.7, 'before camera'), (3963, 437.9, 'before camera')]
+  seen (due -> firing Update), ms:         n 20 min 0.91 median 543.45 p90 2041.14 max 2271.67
+  camera (firing Update -> camera), ms:    n 20 min 4.04 median 1337.33 p90 1993.82 max 1998.28
+  ten (firing Update -> ten-run), ms:      n 20 min 1047.57 median 2003.64 p90 2092.78 max 2114.92 ; found 20/20
+  due -> first camera, ms:                 n 20 min 116.25 median 1740.12 p90 3913.61 max 4266.19
+  due -> ten-run, ms:                      n 20 min 1339.85 median 2413.02 p90 4052.00 max 4364.45
+  pre max gap, ms:                         n 19 min 953.63 median 981.53 p90 2926.24 max 2941.26 ; windows without a gap start: 1
+  post max gap, ms:                        n 20 min 997.01 median 1404.97 p90 2903.31 max 2912.07
+  seen <= gap before the firing Update in all: True ; frame mod interval counts: {0: 19, 34: 1} ; camera frame delta counts: {1: 20}
+  number of Update gaps above 33.4 ms between the advance and the ten-run, per stimulus: [2, 4, 4, 3, 2, 3, 3, 3, 3, 3, 3, 2, 4, 3, 3, 3, 3, 4, 3, 3] ; where: {'before camera': 55, 'after camera': 6, 'no camera in frame': 0}
+  settled gaps: n 2762 min 0.2255 median 0.5022 p90 0.7995 p99 1018.2142 max 4884.0408 ms; settled wall time 99.44 s; gaps above 33.4 ms: 49 holding 98.14 % of the settled wall time; Updates per settled second 27.78
+  wait of an input arriving at a uniformly random settled instant until the next Update (computed from the gaps): mean 1267.78 median 996.53 p90 2631.52 p99 4367.97 max 4884.04 ms
+  settled camera renders 70: (frame mod interval, willCurrentFrameRender in the camera line) counts {(2, False): 1, (59, False): 49, (15, False): 3, (10, False): 1, (8, False): 5, (13, False): 2, (11, False): 3, (9, False): 1, (12, False): 1, (14, False): 2, (16, False): 1, (50, False): 1}
+    period between settled renders one interval apart, ms: n 28 min 994.6 median 3475.1 p90 5835.3 max 5868.8; nominal 1000.0
+    Update -> camera inside the rendering frame, ms: median 13.57 p90 2147.46 max 4878.62; camera -> next Update, ms: median 10.88 p90 2910.69 max 2948.27
+    per settled stretch (renders, first period, median, last period, ms): [(3, 2912.7, 1006.6, 994.6)]
+  player thread-cost lines (frames, main mean, p50, p95, max ms): [('240', '82.79', '16.67', '104.25', '4846.10'), ('240', '53.89', '16.77', '30.21', '1405.28'), ('240', '49.96', '16.79', '26.67', '2152.98'), ('240', '89.12', '16.72', '67.66', '2926.09'), ('240', '45.53', '16.69', '34.48', '1394.06')]
+
+=== b-delay-1-0 (interval 1) ===
+Updates logged 6789, frames 1..6789, missing frame numbers 0 in 0 places, Unity span 114.77 s, logged Updates/s 59.15, frames/s by frameCount 59.14; camera lines 6788 (59.145/s)
+stimuli (Update lines with a fired deadline): 20; advanced and needsFrame both True on all: True
+  frame  mod before  due-phase  seen(due->Update)  gap-before  Update->camera (frames)  Update->ten  due->camera  due->ten  settled-for  blocks after the advance (frame, ms, where)
+     213   0 True    0.1181      1.85     15.44     14.24 (0)    214.98     16.09    216.83   3.57s []
+     529   0 True    0.4526      2.44     16.91     14.28 (0)     14.28     16.72     16.72   3.83s []
+     863   0 True    0.1038      0.56     12.02     10.67 (0)     10.67     11.23     11.23   4.13s []
+    1206   0 True    0.8664      9.48     16.83     14.77 (0)     14.77     24.24     24.24   4.26s []
+    1531   0 True    0.3596      3.12     15.76     13.89 (0)     13.89     17.01     17.01   3.97s []
+    1843   0 True    0.5933      6.11     16.50     13.24 (0)     13.24     19.35     19.35   3.73s []
+    2146   0 True    0.6745      5.85     15.10     11.17 (0)     11.17     17.03     17.03   3.56s []
+    2472   0 True    0.2019     16.39     16.48     14.08 (0)     14.08     30.46     30.46   4.02s []
+    2782   0 True    0.4880     13.02     16.27     17.56 (0)     17.56     30.58     30.58   3.75s []
+    3080   0 True    0.5157      3.92     13.31     11.98 (0)     11.98     15.89     15.89   3.51s []
+    3404   0 True    0.9288     13.59     18.87     13.48 (0)     13.48     27.07     27.07   3.89s []
+    3726   0 True    0.3041      9.66     21.85     10.14 (0)     10.14     19.80     19.80   3.86s []
+    4021   0 True    0.2766      3.92     16.15     14.57 (0)     14.57     18.49     18.49   3.45s []
+    4315   0 True    0.2301      2.12     19.56     11.64 (0)     11.64     13.76     13.76   3.45s []
+    4630   0 True    0.5806      0.71     14.85     11.36 (0)     11.36     12.07     12.07   3.83s []
+    4977   0 True    0.3977      5.12     16.22     13.96 (0)     13.96     19.08     19.08   4.32s []
+    5301   0 True    0.8440      7.69     15.97     12.19 (0)     12.19     19.88     19.88   3.93s []
+    5645   0 True    0.6774     13.40     15.95     14.05 (0)     14.05     27.45     27.45   4.32s []
+    5973   0 True    0.1652      8.64     14.52     10.91 (0)     10.91     19.56     19.56   3.96s []
+    6284   0 True    0.4223      7.15     15.44      9.00 (0)      9.00     16.15     16.15   3.74s []
+  seen (due -> firing Update), ms:         n 20 min 0.56 median 5.98 p90 13.40 max 16.39
+  camera (firing Update -> camera), ms:    n 20 min 9.00 median 13.36 p90 14.57 max 17.56
+  ten (firing Update -> ten-run), ms:      n 20 min 9.00 median 13.36 p90 14.77 max 214.98 ; found 20/20
+  due -> first camera, ms:                 n 20 min 11.23 median 18.78 p90 27.45 max 30.58
+  due -> ten-run, ms:                      n 20 min 11.23 median 19.21 p90 30.46 max 216.83
+  pre max gap, ms:                         n 20 min 22.07 median 31.25 p90 34.01 max 43.01 ; windows without a gap start: 0
+  post max gap, ms:                        n 20 min 20.75 median 31.52 p90 38.54 max 40.18
+  seen <= gap before the firing Update in all: True ; frame mod interval counts: {0: 20} ; camera frame delta counts: {0: 20}
+  number of Update gaps above 33.4 ms between the advance and the ten-run, per stimulus: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] ; where: {'before camera': 0, 'after camera': 0, 'no camera in frame': 0}
+  settled gaps: n 4991 min 9.1477 median 16.7379 p90 19.1234 p99 26.1430 max 43.0143 ms; settled wall time 84.24 s; gaps above 33.4 ms: 11 holding 0.47 % of the settled wall time; Updates per settled second 59.24
+  wait of an input arriving at a uniformly random settled instant until the next Update (computed from the gaps): mean 8.62 median 8.44 p90 15.48 p99 20.45 max 43.01 ms
+  player thread-cost lines (frames, main mean, p50, p95, max ms): [('240', '16.93', '16.73', '19.64', '33.84'), ('240', '16.79', '16.69', '19.80', '35.92'), ('240', '16.77', '16.70', '19.72', '38.59'), ('240', '16.66', '16.73', '19.33', '22.84'), ('240', '16.71', '16.70', '19.53', '30.64'), ('240', '16.70', '16.80', '19.65', '28.54'), ('240', '16.69', '16.69', '20.09', '40.03')]
+
+=== b-delay-60-0 (interval 60) ===
+Updates logged 5519, frames 1..5519, missing frame numbers 0 in 0 places, Unity span 119.91 s, logged Updates/s 46.03, frames/s by frameCount 46.02; camera lines 1793 (14.953/s)
+stimuli (Update lines with a fired deadline): 20; advanced and needsFrame both True on all: True
+  frame  mod before  due-phase  seen(due->Update)  gap-before  Update->camera (frames)  Update->ten  due->camera  due->ten  settled-for  blocks after the advance (frame, ms, where)
+     180   0 True    0.1088    422.13    967.24      3.88 (1)      3.88    426.01    426.01   3.57s []
+     420   0 True    0.7798    169.35    956.25      3.08 (1)      3.08    172.43    172.43   3.83s []
+     720   0 True    0.4960    871.41    954.56      3.12 (1)      3.12    874.53    874.53   4.13s []
+    1020   0 True    0.0424    743.38    979.95      4.08 (1)      4.08    747.46    747.46   4.26s []
+    1260   0 True    0.1709     32.10    955.49      2.34 (1)      2.34     34.44     34.44   3.97s []
+    1500   0 True    0.3557    265.92    975.53      4.00 (1)      4.00    269.92    269.92   3.73s []
+    1740   0 True    0.6020    437.04    974.55      2.71 (1)      2.71    439.75    439.75   3.56s []
+    2032  52 False   0.4779      0.04      0.39      2.08 (1)      4.14      2.12      4.18   4.02s []
+    2280   0 True    0.7617    250.30    979.44      4.10 (1)    280.96    254.41    531.26   3.75s [(2294, 38.3, 'before camera')]
+    2520   0 True    0.9334    493.13    976.21      3.22 (1)      3.22    496.36    496.36   3.51s []
+    2760   0 True    0.7358    110.13    956.42      4.49 (1)      4.49    114.62    114.62   3.89s []
+    3000   0 True    0.1246    139.27    971.82      4.06 (1)      4.06    143.33    143.33   3.86s []
+    3240   0 True    0.1306    551.75    955.38      2.69 (1)      2.69    554.44    554.44   3.45s []
+    3480   0 True    0.5461    554.55    952.02      2.76 (1)      2.76    557.31    557.31   3.45s []
+    3720   0 True    0.3476    170.74    974.42      2.23 (1)      2.23    172.98    172.98   3.83s []
+    4020   0 True    0.2505    686.32    970.18      2.35 (1)      2.35    688.67    688.67   4.32s []
+    4260   0 True    0.2808     74.12    971.99      4.87 (1)      4.87     78.99     78.99   3.93s []
+    4560   0 True    0.0925    680.76    952.87      4.46 (1)    133.29    685.22    814.05   4.32s []
+    4800   0 True    0.1492     42.16    958.19      5.56 (1)    150.82     47.72    192.98   3.96s []
+    5040   0 True    0.3515    258.30    976.71      3.09 (1)      3.09    261.40    261.40   3.74s []
+  seen (due -> firing Update), ms:         n 20 min 0.04 median 262.11 p90 686.32 max 871.41
+  camera (firing Update -> camera), ms:    n 20 min 2.08 median 3.17 p90 4.49 max 5.56
+  ten (firing Update -> ten-run), ms:      n 20 min 2.23 median 3.55 p90 133.29 max 280.96 ; found 20/20
+  due -> first camera, ms:                 n 20 min 2.12 median 265.66 p90 688.67 max 874.53
+  due -> ten-run, ms:                      n 20 min 4.18 median 347.96 p90 747.46 max 874.53
+  pre max gap, ms:                         n 20 min 956.86 median 978.09 p90 987.84 max 991.49 ; windows without a gap start: 0
+  post max gap, ms:                        n 20 min 997.45 median 1001.11 p90 1001.93 max 1004.31
+  seen <= gap before the firing Update in all: True ; frame mod interval counts: {0: 19, 52: 1} ; camera frame delta counts: {1: 20}
+  number of Update gaps above 33.4 ms between the advance and the ten-run, per stimulus: [0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] ; where: {'before camera': 1, 'after camera': 0, 'no camera in frame': 0}
+  settled gaps: n 3797 min 0.2277 median 0.5744 p90 0.8695 p99 976.8004 max 1004.3149 ms; settled wall time 91.09 s; gaps above 33.4 ms: 91 holding 97.51 % of the settled wall time; Updates per settled second 41.68
+  wait of an input arriving at a uniformly random settled instant until the next Update (computed from the gaps): mean 475.99 median 475.53 p90 875.92 p99 970.57 max 1004.31 ms
+  settled camera renders 92: (frame mod interval, willCurrentFrameRender in the camera line) counts {(2, False): 1, (59, False): 71, (26, False): 16, (25, False): 2, (23, False): 2}
+    period between settled renders one interval apart, ms: n 50 min 975.5 median 1007.8 p90 1027.9 max 1036.1; nominal 1000.0
+    Update -> camera inside the rendering frame, ms: median 0.60 p90 6.58 max 26.76; camera -> next Update, ms: median 971.66 p90 999.23 max 1001.65
+    per settled stretch (renders, first period, median, last period, ms): [(3, 1007.8, 1007.8, 1002.2), (3, 1011.8, 1011.8, 977.8), (3, 1007.8, 1007.8, 983.1), (3, 1010.2, 1010.2, 1027.9), (6, 1026.5, 1005.9, 999.2)]
+  player thread-cost lines (frames, main mean, p50, p95, max ms): [('240', '28.31', '16.66', '18.61', '979.71'), ('240', '28.38', '16.66', '19.14', '975.28'), ('240', '24.60', '16.66', '20.02', '978.98'), ('240', '24.41', '16.65', '18.00', '971.58'), ('240', '28.22', '16.65', '18.58', '974.30'), ('240', '28.28', '16.65', '18.52', '971.69')]
+
+
+## summary table (ms). seen, camera, due->camera: 20 measured stimuli. wait: computed from all settled gaps for an input at a uniformly random instant.
+launch | settled gap median / p90 / p99 / max | share of settled time in gaps > 33.4 ms | wait mean / median / p90 / p99 | seen median / p90 / max | camera median / p90 / max | due->camera median / p90 / max | due->ten median / p90 / max | bound: max gap + max camera
+delay-a-1-0 | 16.67 / 17.84 / 20.11 / 34.30 | 0.0 % | 8.4 / 8.3 / 15.1 / 17.4 | 6.7 / 12.4 / 15.8 | 13.6 / 15.4 / 16.0 | 20.1 / 27.6 / 30.1 | 20.1 / 27.6 / 30.1 | 50.3
+delay-a-2-0 | 16.99 / 33.58 / 39.38 / 84.53 | 25.7 % | 16.3 / 15.9 / 29.6 / 43.0 | 18.7 / 32.4 / 33.5 | 22.9 / 31.2 / 40.1 | 43.2 / 53.6 / 72.4 | 111.5 / 144.3 / 274.7 | 124.6
+delay-a-4-0 | 0.95 / 65.56 / 136.87 / 250.34 | 96.4 % | 42.3 / 37.3 / 89.2 / 139.6 | 33.4 / 112.8 / 121.9 | 55.2 / 129.4 / 135.3 | 89.9 / 194.8 / 255.2 | 214.8 / 276.7 / 387.4 | 385.6
+delay-a-6-0 | 0.83 / 95.74 / 193.47 / 282.01 | 96.1 % | 57.6 / 52.5 / 106.0 / 199.2 | 67.4 / 133.7 / 160.9 | 87.6 / 177.0 / 195.5 | 121.3 / 250.6 / 356.4 | 277.2 / 362.9 / 455.2 | 477.5
+delay-a-12-0 | 0.71 / 2.08 / 392.57 / 561.95 | 96.7 % | 138.5 / 120.3 / 291.5 / 484.4 | 108.9 / 247.4 / 269.5 | 264.3 / 395.7 / 397.5 | 275.8 / 564.9 / 667.0 | 418.8 / 693.0 / 765.1 | 959.4
+delay-a-60-1 | 0.45 / 0.81 / 973.96 / 2983.04 | 97.7 % | 1018.6 / 802.3 / 2270.9 / 2836.0 | 416.7 / 1340.8 / 2354.7 | 992.3 / 1417.6 / 1998.6 | 1278.4 / 2744.9 / 4350.3 | 2264.4 / 3338.4 / 4446.2 | 4981.6
+delay-a-60-0 | 0.50 / 0.80 / 1018.21 / 4884.04 | 98.1 % | 1267.8 / 996.5 / 2631.5 / 4368.0 | 543.4 / 2041.1 / 2271.7 | 1337.3 / 1993.8 / 1998.3 | 1740.1 / 3913.6 / 4266.2 | 2413.0 / 4052.0 / 4364.5 | 6882.3
+b-delay-1-0 | 16.74 / 19.12 / 26.14 / 43.01 | 0.5 % | 8.6 / 8.4 / 15.5 / 20.4 | 6.0 / 13.4 / 16.4 | 13.4 / 14.6 / 17.6 | 18.8 / 27.4 / 30.6 | 19.2 / 30.5 / 216.8 | 60.6
+b-delay-60-0 | 0.57 / 0.87 / 976.80 / 1004.31 | 97.5 % | 476.0 / 475.5 / 875.9 / 970.6 | 262.1 / 686.3 / 871.4 | 3.2 / 4.5 / 5.6 | 265.7 / 688.7 / 874.5 | 348.0 / 747.5 / 874.5 | 1009.9
