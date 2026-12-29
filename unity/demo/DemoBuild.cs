@@ -24,6 +24,7 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 using Driftsys.Dashscene.Samples;
 using UnityEditor;
 using UnityEditor.Build;
@@ -49,82 +50,49 @@ public static class DemoBuild
     /// would then blame on the device.
     private const string ApplicationId = "com.driftsys.dashscene.showcase";
 
-    /// Which player to build, read from the environment.
-    ///
-    /// **An environment variable rather than `-buildTarget`**, for
-    /// `AndroidProbeBuild`'s reason: the switch has to happen before anything
-    /// reads a per-platform setting, and doing it here rather than trusting the
-    /// command line's ordering is what makes that observable.
-    private static bool BuildingForAndroid =>
-        Environment.GetEnvironmentVariable("DASHSCENE_DEMO_TARGET") == "android";
+    /// Whether `DASHSCENE_DEMO_TARGET` asks for the Android player. Read once per
+    /// `Build`, before the build target is switched or the project is configured.
+    /// The script switches the target itself, and does not rely on `-buildTarget`,
+    /// so that the switch happens before any per-platform setting is read.
+    private static bool BuildingForAndroid;
 
-    /// Whether to build a development player, read from the environment.
-    ///
-    /// **It does NOT make `Render Thread` recordable, and it was built in the
-    /// belief that it would.** `docs/design/android-toolchain.md` stated the
-    /// condition for that counter as a player which is neither `-batchmode` nor
-    /// `BuildOptions.None`; story #1447 built exactly that on 2026-09-06 and
-    /// the counter still does not register — the player reports
-    /// `thread cost counters this player cannot record: Render Thread,
-    /// Canvas.SendWillRenderCanvases`. Issue #1458 carries what is still
-    /// missing. Do not use this switch expecting a render-thread figure.
-    ///
-    /// **What it does provide** is `GC Allocated In Frame`, which is an em dash
-    /// on a `BuildOptions.None` Android player and reads on this one.
-    ///
-    /// **Off by default, and the default is what every other reading was taken
-    /// on.** A development player is a different build: its rows are not one
-    /// series with the `BuildOptions.None` rows already in that record, which is
-    /// why this is a switch rather than a change of the default. A reading taken
-    /// with it set says so.
-    ///
-    /// An environment variable rather than a `-buildOptions` argument, which is
-    /// how [`BuildingForAndroid`] and `DASHSCENE_ANDROID_API` already reach this
-    /// script: the recipes pass a fixed argument list — `-batchmode -quit
-    /// -projectPath -executeMethod -logFile` — and carry everything
-    /// build-specific in the environment beside it, so adding a switch costs no
-    /// change to the argument list and cannot depend on its ordering.
-    private static bool BuildingDevelopmentPlayer =>
-        DevPlayerSetting == "1";
+    /// `DASHSCENE_DEV_PLAYER`: `1` builds a development player. Its rows are a
+    /// different series from the `BuildOptions.None` rows in
+    /// `docs/design/android-toolchain.md`. It records `GC Allocated In Frame`;
+    /// it does not make `Render Thread` recordable (issue #1458).
+    private static string DevPlayerSetting;
 
-    /// `DASHSCENE_DEV_PLAYER` as it was set, or the empty string.
-    private static string DevPlayerSetting =>
-        Environment.GetEnvironmentVariable("DASHSCENE_DEV_PLAYER") ?? string.Empty;
-
-    /// Refuses a `DASHSCENE_DEV_PLAYER` that is neither on nor off.
-    ///
-    /// **A misspelt value is silent in the direction that corrupts a
-    /// measurement.** `true`, `TRUE` and a trailing newline all read as "not
-    /// 1", so the build quietly makes a `BuildOptions.None` player and its rows
-    /// are then filed as the development series — the one confusion
-    /// `docs/design/android-toolchain.md` keeps two sets of rows apart to
-    /// prevent. P4's rule — an unrecognised value is a named diagnostic, never a
-    /// silent fallback — is what this applies to a build switch.
-    ///
-    /// **It is stricter than `DASHSCENE_ANDROID_API`'s check, not the same
-    /// one.** That one is `int.TryParse`, which accepts leading and trailing
-    /// whitespace and a sign, so `" 24"` passes there where `" 1"` is refused
-    /// here. Both refuse rather than falling back silently; only this one
-    /// refuses a value that merely LOOKS right.
-    ///
-    /// **The value is rendered rather than interpolated raw.** A trailing
-    /// newline is one of the shapes this exists to catch, and a newline inside
-    /// `Debug.LogError` puts the explanation on a line that does not begin with
-    /// `[demo-build]` — which the recipes' line-anchored `grep` then drops,
-    /// showing the operator the truncated half of the message that says least.
-    private static void RefuseUnrecognisedDevPlayer(List<string> failures)
+    private static string ReadChoice(string name, List<string> failures, params string[] allowed)
     {
-        var raw = DevPlayerSetting;
-        if (raw.Length == 0 || raw == "0" || raw == "1")
+        var raw = Environment.GetEnvironmentVariable(name) ?? string.Empty;
+        if (Array.IndexOf(allowed, raw) >= 0)
         {
-            return;
+            return raw;
         }
 
-        var shown = raw.Replace("\r", "\\r").Replace("\n", "\\n");
-        failures.Add(
-            $"DASHSCENE_DEV_PLAYER is '{shown}', which is neither 1 nor 0. It selects "
-            + "BuildOptions.Development, and a value that is neither would silently "
-            + "build a BuildOptions.None player whose rows are not that series.");
+        InvalidSetting(name, raw, "unset or one of '" + string.Join("', '", allowed) + "'", failures);
+        return null;
+    }
+
+    private static bool ReadInteger(string name, string raw, List<string> failures, out int value)
+    {
+        value = 0;
+        if (raw != null && raw.All(c => c >= '0' && c <= '9') && int.TryParse(raw, out value))
+        {
+            return true;
+        }
+
+        InvalidSetting(name, raw, "ASCII digits representing an integer", failures);
+        return false;
+    }
+
+    // Keep diagnostics on one line for the recipes' log filter.
+    private static void InvalidSetting(string name, string raw, string allowed, List<string> failures)
+    {
+        var shown = raw == null
+            ? "unset"
+            : "'" + raw.Replace("\r", "\\r").Replace("\n", "\\n") + "'";
+        failures.Add($"{name} is {shown}; allowed values: {allowed}.");
     }
 
     private const int WindowWidth = 1280;
@@ -143,38 +111,34 @@ public static class DemoBuild
     {
         var failures = new List<string>();
 
-        if (BuildingForAndroid
-            && EditorUserBuildSettings.activeBuildTarget != BuildTarget.Android
-            && !EditorUserBuildSettings.SwitchActiveBuildTarget(
-                NamedBuildTarget.Android, BuildTarget.Android))
+        var target = ReadChoice("DASHSCENE_DEMO_TARGET", failures, "", "android");
+        DevPlayerSetting = ReadChoice("DASHSCENE_DEV_PLAYER", failures, "", "0", "1");
+        BuildingForAndroid = target == "android";
+
+        if (target != null)
         {
-            failures.Add(
-                "the active build target could not be switched to Android. Android Build "
-                + "Support is not installed in this editor, and everything below would then "
-                + "configure and build a macOS player instead.");
-            Debug.LogError($"[demo-build] {failures[0]}");
-            EditorApplication.Exit(1);
-            return;
+            if (BuildingForAndroid
+                && EditorUserBuildSettings.activeBuildTarget != BuildTarget.Android
+                && !EditorUserBuildSettings.SwitchActiveBuildTarget(
+                    NamedBuildTarget.Android, BuildTarget.Android))
+            {
+                failures.Add(
+                    "the active build target could not be switched to Android. Android Build "
+                    + "Support is not installed in this editor.");
+            }
+            else
+            {
+                CreatePipeline(failures);
+                RefuseAlwaysIncludedShaders(failures);
+                if (BuildingForAndroid)
+                {
+                    SetAndroidPlayerSettings(failures);
+                }
+
+                SetBrgStripping(failures);
+                ImportNativeLibrary(failures);
+            }
         }
-
-        // **First, and in this sequence rather than inside `BuildPlayer`.** It
-        // was in `BuildPlayer` and that was wrong three ways: `BuildScene` had
-        // already written a scene by then, the file's other validators all
-        // report through this sequence, and `BuildPlayer` runs only when
-        // `failures` is empty — so an unrecognised value went UNREPORTED on any
-        // run where something else had already failed, which is the late
-        // discovery this check exists to prevent.
-        RefuseUnrecognisedDevPlayer(failures);
-
-        CreatePipeline(failures);
-        RefuseAlwaysIncludedShaders(failures);
-        if (BuildingForAndroid)
-        {
-            SetAndroidPlayerSettings(failures);
-        }
-
-        SetBrgStripping(failures);
-        ImportNativeLibrary(failures);
 
         // Nothing is built once the verdict is decided: the player build is the
         // expensive half, and a misconfigured project has nothing to show.
@@ -473,11 +437,8 @@ public static class DemoBuild
         // `libdashscene_ffi.so` included — is built through
         // `aarch64-linux-android<ANDROID_API>-clang`.
         var floorText = Environment.GetEnvironmentVariable("DASHSCENE_ANDROID_API");
-        if (!int.TryParse(floorText, out var floor))
+        if (!ReadInteger("DASHSCENE_ANDROID_API", floorText, failures, out var floor))
         {
-            failures.Add(
-                "DASHSCENE_ANDROID_API is unset or not an integer, so the player's minimum "
-                + $"SDK has no value to take (read '{floorText}').");
             return;
         }
 
@@ -561,7 +522,7 @@ public static class DemoBuild
             scenes = new[] { ScenePath },
             locationPathName = Path.Combine("Build", ProductName + Extension(target)),
             target = target,
-            options = BuildingDevelopmentPlayer
+            options = DevPlayerSetting == "1"
                 ? BuildOptions.Development
                 : BuildOptions.None,
 

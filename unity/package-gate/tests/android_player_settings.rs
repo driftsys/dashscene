@@ -275,8 +275,8 @@ fn every_android_player_build_takes_its_sdk_floor_from_the_justfile() {
         // **The one assertion taken over the raw slice**, because the
         // variable's name is a string literal and the blanked view removes it
         // by design. Both build scripts also name `DASHSCENE_ANDROID_API` a
-        // second time inside a `failures.Add(...)` message — a string
-        // literal, not a comment — so a scan of the whole raw file for the
+        // second time to report a bad value — a string literal, not a
+        // comment — so a scan of the whole raw file for the
         // bare name matched a file whose read had been replaced by a literal.
         // Measured, by doing exactly that. Scoping to the applier's body and
         // matching the call is what closes it.
