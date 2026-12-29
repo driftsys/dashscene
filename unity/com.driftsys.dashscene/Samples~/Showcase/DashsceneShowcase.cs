@@ -171,6 +171,7 @@ namespace Driftsys.Dashscene.Samples
         /// The framing `unity/demo/DemoBuild.cs` set up, read once rather than
         /// restated here — it is the one that suits a committed document.
         private float _documentSize;
+        private bool _hasDocumentFraming;
 
         private Vector3 _documentCameraPosition;
         private DashsceneRuntime _runtime;
@@ -353,6 +354,15 @@ namespace Driftsys.Dashscene.Samples
         /// Whether entry `index` is a scene rather than a document.
         private bool IsScene(int index) => index < SceneCount;
 
+        /// The camera's framing from before the first entry, for a component that
+        /// takes the scene over. False when `Awake` stopped before it saved one.
+        public bool TryGetDocumentFraming(out float size, out Vector3 position)
+        {
+            size = _documentSize;
+            position = _documentCameraPosition;
+            return _hasDocumentFraming;
+        }
+
         private void Awake()
         {
             _pacer = new CommitPacer(commitHz);
@@ -419,6 +429,7 @@ namespace Driftsys.Dashscene.Samples
             {
                 _documentSize = startingCamera.orthographicSize;
                 _documentCameraPosition = startingCamera.transform.position;
+                _hasDocumentFraming = true;
             }
 
             _cycleSeconds = CycleSecondsFromCommandLine();

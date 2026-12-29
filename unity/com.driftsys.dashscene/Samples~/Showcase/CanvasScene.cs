@@ -43,7 +43,8 @@
 // Rule 4, text, is `CanvasText` — and it places one object per text NODE where
 // the rule says one per glyph RUN, because the producer reaches the text through
 // the run's anchor rect and so answers the whole node's string. `PlaceText`
-// carries that argument.
+// carries that argument. `RefreshText` reads the string again when a later commit
+// changes the node's glyphs or their places, and sets it if it differs.
 //
 // The one `Image` of rule 2 is a sprite per shape and pair of colours, with a
 // white tint, because one tint cannot give two colours.
@@ -146,12 +147,15 @@ namespace Driftsys.Dashscene.Samples
         private GlyphRun[] _runs = System.Array.Empty<GlyphRun>();
         private RectEntry[] _runAnchors = System.Array.Empty<RectEntry>();
 
+        /// Reserved at load for at most one change per dirty rect.
+        private readonly List<Element> _textChanges = new List<Element>();
+        private int _stringChanges;
+
         /// `_elements.Count`, for the readers outside `Apply`.
         ///
         /// `canvas_baseline.rs` refuses `_elements.Count`, `ElementCount` and
         /// this field alike inside `Apply`'s body, so the cache buys that method
-        /// nothing — it exists for `ElementCount`, `PlaceText`'s bound and
-        /// `Dispose`, which are the three readers that have a reason to ask.
+        /// nothing. The count bounds load-time placement and judged text checks.
         private int _count;
 
         /// How many times `Apply` has run. Read by `Isolate`, which the first
@@ -233,6 +237,7 @@ namespace Driftsys.Dashscene.Samples
                 scene._elements.Add(scene.Make(i, rects[i], entries[(int)rects[i].Paint], frame));
             }
             scene._count = scene._elements.Count;
+            scene._textChanges.Capacity = scene._count;
             scene.CopyGlyphRuns(frame);
             return scene;
         }
@@ -252,10 +257,15 @@ namespace Driftsys.Dashscene.Samples
             var rects = FrameRows.Of<RectEntry>(frame.Rects);
             _runs = runs.ToArray();
             _runAnchors = new RectEntry[_runs.Length];
+            var quads = FrameRows.Of<GlyphQuad>(frame.GlyphQuads);
             for (var r = 0; r < _runs.Length; r++)
             {
                 var anchor = (int)_runs[r].Rect;
                 _runAnchors[r] = anchor < rects.Length ? rects[anchor] : default;
+            }
+            for (var i = 0; i < _count; i++)
+            {
+                _elements[i].GlyphHash = GlyphSignature(i, runs, quads, out _);
             }
         }
 
@@ -376,8 +386,181 @@ namespace Driftsys.Dashscene.Samples
                 Isolate(_elements[i]);
                 Place(_elements[i], rects[i]);
                 Tint(_elements[i], rects[i], PaintOf(rects[i], entries), frame);
+                NoteTextChange(_elements[i], rects[i], frame);
                 AppliedLastFrame++;
             }
+        }
+
+        /// Hash every run of the node in table order: its glyph count, its glyph
+        /// ids, and where each glyph is from the node's first one, in whole units.
+        ///
+        /// The places tell "AB" from "A\nB", whose ids are equal. They are
+        /// relative, so a text that moves keeps its hash.
+        private static ulong GlyphSignature(
+            int anchor, ReadOnlySpan<GlyphRun> runs, ReadOnlySpan<GlyphQuad> quads,
+            out int firstRun)
+        {
+            const ulong Prime = 1099511628211UL;
+            firstRun = -1;
+            var hash = 14695981039346656037UL;
+            var origin = default(GlyphQuad);
+            var placed = false;
+            unchecked
+            {
+                for (var r = 0; r < runs.Length; r++)
+                {
+                    if (runs[r].Rect != (uint)anchor)
+                    {
+                        continue;
+                    }
+                    if (firstRun < 0)
+                    {
+                        firstRun = r;
+                    }
+                    var range = runs[r].Glyphs;
+                    hash = (hash ^ range.Count) * Prime;
+                    for (var g = 0u; g < range.Count; g++)
+                    {
+                        var quad = quads[(int)(range.Offset + g)];
+                        if (!placed)
+                        {
+                            origin = quad;
+                            placed = true;
+                        }
+                        hash = (hash ^ quad.GlyphId) * Prime;
+                        hash = (hash ^ (uint)Mathf.RoundToInt(quad.X - origin.X)) * Prime;
+                        hash = (hash ^ (uint)Mathf.RoundToInt(quad.Y - origin.Y)) * Prime;
+                    }
+                }
+            }
+            return hash;
+        }
+
+        private void NoteTextChange(Element element, in RectEntry rect, in DsFrame frame)
+        {
+            var runs = FrameRows.Of<GlyphRun>(frame.GlyphRuns);
+            var hash = GlyphSignature(
+                element.Index, runs, FrameRows.Of<GlyphQuad>(frame.GlyphQuads), out var run);
+            if (hash == element.GlyphHash)
+            {
+                return;
+            }
+
+            element.GlyphHash = hash;
+            element.TextRun = run;
+            element.TextRow = run < 0 ? default : runs[run];
+            element.TextRect = rect;
+            _textChanges.Add(element);
+        }
+
+        /// Sets the strings of the nodes whose glyphs changed, after the frame
+        /// lease has ended.
+        ///
+        /// A node that had no text at load gets its object here, and a node with no
+        /// run left shows the empty string. The clips are worked out in one later
+        /// lease, because siblings that share a mask are compared by their rects.
+        public void RefreshText(DashsceneRuntime runtime)
+        {
+            var clipped = false;
+            foreach (var element in _textChanges)
+            {
+                var source = element.TextRun < 0
+                    ? string.Empty
+                    : _text.TextOf(element.TextRun) ?? string.Empty;
+                if (source == (element.Text == null ? string.Empty : element.Text.text))
+                {
+                    continue;
+                }
+
+                if (source.Length > 0)
+                {
+                    var font = _text.FontFor((int)element.TextRow.Atlas);
+                    if (font == null)
+                    {
+                        continue;
+                    }
+                    if (element.Text == null)
+                    {
+                        element.Text = MakeText(
+                            element, element.TextRow, element.TextRect, source, font);
+                    }
+                    element.Text.font = font;
+                }
+
+                element.Text.text = source;
+                _stringChanges++;
+                element.TextUnclipped = element.Clips.Length > 0;
+                clipped |= element.TextUnclipped;
+            }
+
+            if (clipped)
+            {
+                using (var lease = runtime.AcquireFrame())
+                {
+                    var rects = FrameRows.Of<RectEntry>(lease.Frame.Rects);
+                    foreach (var element in _textChanges)
+                    {
+                        if (!element.TextUnclipped)
+                        {
+                            continue;
+                        }
+                        element.TextUnclipped = false;
+                        element.Text.ForceMeshUpdate();
+                        ClipInk(element, rects[element.Index], rects);
+                    }
+                }
+            }
+            _textChanges.Clear();
+        }
+
+        /// Compares each node's string on the Canvas with the producer's for the
+        /// current run table, and returns how many it compared.
+        ///
+        /// A node with neither an object nor a string from the producer is not
+        /// compared: it has no text now, or it is a document's, whose text the
+        /// producer cannot answer.
+        public int JudgeText(DashsceneRuntime runtime, Action<string> fail)
+        {
+            // Zero means no run; store each current run index plus one.
+            var indices = new int[_count];
+            using (var lease = runtime.AcquireFrame())
+            {
+                var runs = FrameRows.Of<GlyphRun>(lease.Frame.GlyphRuns);
+                for (var r = 0; r < runs.Length; r++)
+                {
+                    var anchor = (int)runs[r].Rect;
+                    if (anchor < indices.Length && indices[anchor] == 0)
+                    {
+                        indices[anchor] = r + 1;
+                    }
+                }
+            }
+
+            // The read-only lease leaves the shown generation unchanged.
+            var compared = 0;
+            foreach (var element in _elements)
+            {
+                var run = indices[element.Index] - 1;
+                var expected = run < 0 ? string.Empty : _text.ReadText(run) ?? string.Empty;
+                if (element.Text == null && expected.Length == 0)
+                {
+                    continue;
+                }
+
+                compared++;
+                var shown = element.Text == null ? string.Empty : element.Text.text;
+                if (run >= 0 && expected.Length == 0)
+                {
+                    fail($"text at rect {element.Index}: the producer answers no string "
+                         + $"for glyph run {run}.");
+                }
+                else if (shown != expected)
+                {
+                    fail($"text at rect {element.Index}: Canvas '{shown}', "
+                         + $"producer '{expected}'.");
+                }
+            }
+            return compared;
         }
 
         /// The rect's paint entry, or the entry that draws nothing.
@@ -707,7 +890,7 @@ namespace Driftsys.Dashscene.Samples
         }
 
         /// [`Clip`]'s half that needs no frame, for the text that is placed after
-        /// the lease has ended. `rects` is empty then.
+        /// the lease has ended. `rects` is empty when that is at load.
         private void ClipInk(Element element, in RectEntry rect, ReadOnlySpan<RectEntry> rects)
         {
             var outset = CanvasSprites.Outset(element.StrokeWidth, element.StrokeAlign) / _map.Scale;
@@ -741,7 +924,7 @@ namespace Driftsys.Dashscene.Samples
             {
                 inks.Add(paint);
             }
-            if (element.Text != null)
+            if (element.Text != null && !string.IsNullOrEmpty(element.Text.text))
             {
                 AddGlyphs(element.Text, rect, inks);
             }
@@ -1231,7 +1414,9 @@ namespace Driftsys.Dashscene.Samples
         /// hides of a graphic it does not cull is counted, because its pixels are
         /// shaded to nothing. A graphic with a `Mask` is counted twice as well:
         /// uGUI draws it once to write the stencil and once to clear it.
-        public string Census()
+        ///
+        /// `compared` is how many strings [`JudgeText`] read just before.
+        public string Census(int compared)
         {
             var images = 0;
             var strokes = 0;
@@ -1261,7 +1446,8 @@ namespace Driftsys.Dashscene.Samples
             return $"{images} image(s), {strokes} stroke(s) with {filled} filled middle(s), "
                 + $"{_root.GetComponentsInChildren<Mask>().Length} mask(s), "
                 + $"{_root.GetComponentsInChildren<RectMask2D>().Length} rect mask(s), "
-                + $"{_sprites.GradientBakes} gradient bake(s), {Math.Round(area)} px shaded";
+                + $"{_sprites.GradientBakes} gradient bake(s), {Math.Round(area)} px shaded, "
+                + $"{_stringChanges} string change(s), {compared} string(s) compared";
         }
 
         private static double MeshArea(Mesh mesh)
@@ -1343,6 +1529,11 @@ namespace Driftsys.Dashscene.Samples
             internal Image Fill;
             internal Image Ring;
             internal TMP_Text Text;
+            internal ulong GlyphHash;
+            internal int TextRun;
+            internal GlyphRun TextRow;
+            internal bool TextUnclipped;
+            internal RectEntry TextRect;
             internal bool Isolated;
             internal float StrokeWidth;
             internal StrokeAlign StrokeAlign;

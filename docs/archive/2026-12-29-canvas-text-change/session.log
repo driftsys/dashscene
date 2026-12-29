@@ -1,0 +1,55 @@
+2026-12-29 20:07:39 install text-1524.apk: Success, installed hash f87393af4f9c457a80a586c0ac3aa33a03db3a6216fdc491249b30482301d200; battery 24.5 C, thermal 0
+2026-12-29 20:08:46 cost u-transition-painter start: painter transition; hash ok; battery 24.5 C, thermal 0
+2026-12-29 20:11:31 cost u-transition-painter end: hash ok; battery 24.9 C, thermal 0; typography gpu 1.474 cpu 7.62 unread 0/1200 >17ms 0.22 %
+2026-12-29 20:11:32   u-transition-painter typography: composed 1504, missed 3, 60.05 composed frames per second
+2026-12-29 20:11:38 cost u-transition-canvas start: canvas transition; hash ok; battery 24.9 C, thermal 0
+2026-12-29 20:14:25 cost u-transition-canvas end: hash ok; battery 25.4 C, thermal 0; typography gpu 1.610 cpu 7.96 unread 277/1200 >17ms 0.40 %
+2026-12-29 20:14:25   u-transition-canvas typography: composed 1501, missed 9, 59.93 composed frames per second
+2026-12-29 20:14:31 cost r1-transition-painter start: painter transition; hash ok; battery 25.4 C, thermal 0
+2026-12-29 20:17:17 cost r1-transition-painter end: hash ok; battery 25.6 C, thermal 0; typography gpu 1.588 cpu 7.93 unread 265/1200 >17ms 6.67 %
+2026-12-29 20:17:17   r1-transition-painter typography: composed 843, missed 672, 33.61 composed frames per second
+2026-12-29 20:17:17 REFUSED r1-transition-painter, kept as logs/refused/r1-transition-painter-1: 30 Hz test: 33.61 composed frames per second, below 50
+2026-12-29 20:17:24 cost r1-transition-painter start: painter transition; hash ok; battery 25.7 C, thermal 0
+2026-12-29 20:20:14 cost r1-transition-painter end: hash ok; battery 25.9 C, thermal 0; typography gpu 1.478 cpu 7.63 unread 0/1200 >17ms 0.40 %
+2026-12-29 20:20:15   r1-transition-painter typography: composed 1516, missed 4, 60.33 composed frames per second
+2026-12-29 20:20:21 cost r1-transition-canvas start: canvas transition; hash ok; battery 25.9 C, thermal 0
+2026-12-29 20:23:06 cost r1-transition-canvas end: hash ok; battery 26.2 C, thermal 0; typography gpu 1.608 cpu 7.98 unread 271/1200 >17ms 1.18 %
+2026-12-29 20:23:06   r1-transition-canvas typography: composed 1479, missed 31, 59.02 composed frames per second
+2026-12-29 20:23:12 cost r2-transition-canvas start: canvas transition; hash ok; battery 26.2 C, thermal 0
+2026-12-29 20:26:00 cost r2-transition-canvas end: hash ok; battery 26.5 C, thermal 0; typography gpu 1.610 cpu 8.01 unread 257/1200 >17ms 1.02 %
+2026-12-29 20:26:00   r2-transition-canvas typography: composed 1492, missed 18, 59.53 composed frames per second
+2026-12-29 20:26:06 cost r2-transition-painter start: painter transition; hash ok; battery 26.5 C, thermal 0
+2026-12-29 20:28:56 cost r2-transition-painter end: hash ok; battery 26.7 C, thermal 0; typography gpu 1.482 cpu 7.52 unread 0/1200 >17ms 0.92 %
+2026-12-29 20:28:56   r2-transition-painter typography: composed 1487, missed 22, 59.34 composed frames per second
+2026-12-29 20:29:03 cost r3-transition-painter start: painter transition; hash ok; battery 26.7 C, thermal 0
+2026-12-29 20:31:48 cost r3-transition-painter end: hash ok; battery 26.9 C, thermal 0; typography gpu 1.482 cpu 7.55 unread 0/1200 >17ms 0.91 %
+2026-12-29 20:31:48   r3-transition-painter typography: composed 1495, missed 19, 59.60 composed frames per second
+2026-12-29 20:31:54 cost r3-transition-canvas start: canvas transition; hash ok; battery 26.9 C, thermal 0
+2026-12-29 20:34:38 cost r3-transition-canvas end: hash ok; battery 27.0 C, thermal 0; typography gpu 1.610 cpu 7.99 unread 277/1200 >17ms 0.57 %
+2026-12-29 20:34:38   r3-transition-canvas typography: composed 1504, missed 11, 59.90 composed frames per second
+2026-12-29 20:34:44 cost r4-transition-canvas start: canvas transition; hash ok; battery 27.0 C, thermal 0
+2026-12-29 20:37:26 cost r4-transition-canvas end: hash ok; battery 27.2 C, thermal 0; typography gpu 1.608 cpu 8.04 unread 286/1200 >17ms 0.59 %
+2026-12-29 20:37:26   r4-transition-canvas typography: composed 1500, missed 10, 59.87 composed frames per second
+2026-12-29 20:37:32 cost r4-transition-painter start: painter transition; hash ok; battery 27.2 C, thermal 0
+2026-12-29 20:40:14 cost r4-transition-painter end: hash ok; battery 27.2 C, thermal 0; typography gpu 1.584 cpu 7.72 unread 0/1200 >17ms 4.12 %
+2026-12-29 20:40:14   r4-transition-painter typography: composed 836, missed 672, 33.35 composed frames per second
+2026-12-29 20:40:14 REFUSED r4-transition-painter, kept as logs/refused/r4-transition-painter-1: 30 Hz test: 33.35 composed frames per second, below 50
+2026-12-29 20:40:21 cost r4-transition-painter start: painter transition; hash ok; battery 27.2 C, thermal 0
+2026-12-29 20:43:03 cost r4-transition-painter end: hash ok; battery 27.3 C, thermal 0; typography gpu 1.518 cpu 7.61 unread 232/1200 >17ms 1.68 %
+2026-12-29 20:43:03   r4-transition-painter typography: composed 1469, missed 37, 58.66 composed frames per second
+2026-12-29 20:43:09 cost r5-transition-painter start: painter transition; hash ok; battery 27.3 C, thermal 0
+2026-12-29 20:45:51 cost r5-transition-painter end: hash ok; battery 27.4 C, thermal 0; typography gpu 1.516 cpu 7.54 unread 233/1200 >17ms 1.81 %
+2026-12-29 20:45:51   r5-transition-painter typography: composed 1469, missed 38, 58.62 composed frames per second
+2026-12-29 20:45:57 cost r5-transition-canvas start: canvas transition; hash ok; battery 27.4 C, thermal 0
+2026-12-29 20:48:40 cost r5-transition-canvas end: hash ok; battery 27.5 C, thermal 0; typography gpu 1.648 cpu 8.29 unread 199/1200 >17ms 3.70 %
+2026-12-29 20:48:40   r5-transition-canvas typography: composed 832, missed 676, 33.20 composed frames per second
+2026-12-29 20:48:40 REFUSED r5-transition-canvas, kept as logs/refused/r5-transition-canvas-1: 30 Hz test: 33.20 composed frames per second, below 50
+2026-12-29 20:48:46 cost r5-transition-canvas start: canvas transition; hash ok; battery 27.5 C, thermal 0
+2026-12-29 20:51:29 cost r5-transition-canvas end: hash ok; battery 27.5 C, thermal 0; typography gpu 1.608 cpu 8.03 unread 245/1200 >17ms 1.41 %
+2026-12-29 20:51:29   r5-transition-canvas typography: composed 1473, missed 34, 58.81 composed frames per second
+2026-12-29 20:51:35 cost r6-transition-canvas start: canvas transition; hash ok; battery 27.5 C, thermal 0
+2026-12-29 20:54:17 cost r6-transition-canvas end: hash ok; battery 27.6 C, thermal 0; typography gpu 1.612 cpu 7.99 unread 228/1200 >17ms 1.06 %
+2026-12-29 20:54:17   r6-transition-canvas typography: composed 1464, missed 44, 58.45 composed frames per second
+2026-12-29 20:54:23 cost r6-transition-painter start: painter transition; hash ok; battery 27.6 C, thermal 0
+2026-12-29 20:57:05 cost r6-transition-painter end: hash ok; battery 27.7 C, thermal 0; typography gpu 1.474 cpu 7.69 unread 0/1200 >17ms 0.88 %
+2026-12-29 20:57:05   r6-transition-painter typography: composed 1484, missed 23, 59.23 composed frames per second

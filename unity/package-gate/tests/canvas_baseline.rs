@@ -95,6 +95,7 @@ fn apply_walks_the_dirty_set_and_never_the_element_list() {
         "Place(_elements[i], rects[i]);",
         "Tint(_elements[i], rects[i], PaintOf(rects[i], entries), frame);",
         "AppliedLastFrame++;",
+        "NoteTextChange(_elements[i], rects[i], frame);",
     ] {
         assert!(
             body.contains(used),
@@ -262,9 +263,21 @@ fn the_compare_action_fails_on_what_it_checks() {
             "the census run is not at the extent D1 names",
         ),
         (
-            "bands=\"00=0.051 00-pulsed=0.051 01=0.106 01-pulsed=0.106 02=0.032 \
-             02-pulsed=0.032 03=0.007 03-pulsed=0.007 04=0 05=0 06=0\"",
+            "bands=\"00=0.051 00-changed=0.051 00-pulsed=0.051 01=0.106 01-changed=0.106 \
+             01-pulsed=0.106 02=0.032 02-changed=0.032 02-pulsed=0.032 03=0.007 \
+             03-changed=0.007 03-pulsed=0.007 04=0.048 05=0.001 06=0\"",
             "a band moved: change it here too, with the reading it comes from",
+        ),
+        (
+            r#"exit 1
+      fi
+      for band in ${bands}; do
+        if [ ! -f "${out}/painter/${band%%=*}.png" ]; then
+          echo "FAIL ${band%%=*}.png has a band and no picture" >> "${report}"
+          status=1
+        fi
+      done"#,
+            "a band whose picture is missing passes",
         ),
         (
             r#"band="$(printf '%s\n' ${bands} | sed -n "s/^${name%.png}=//p")"
@@ -294,7 +307,7 @@ fn the_compare_action_fails_on_what_it_checks() {
         03=239,184 03=240,184 03=319,184 03=320,184 03=280,143 03=280,144
         03=280,223 03=280,224 03=246,151 03=244,149
         03=216,460 03=158,460 03=163,449 03=200,460 03=433,452
-        03-pulsed=96,456 03-pulsed=296,462"
+        03-pulsed=96,456 03-pulsed=296,462 01-changed=91,173"
       for point in ${points}; do
         name="${point%%=*}.png"
         pair="$(COMPARE_AT="${point#*=}" cargo run -q -p goldens --bin compare-images \
@@ -367,7 +380,7 @@ fn the_compare_action_fails_on_what_it_checks() {
     assert!(
         log.contains(
             "Debug.Log($\"[showcase] census {Label(_index)} at \
-             {Drawable.x}x{Drawable.y}{when}: \" + _scene.Census());"
+             {Drawable.x}x{Drawable.y}{when}: \" + _scene.Census(compared));"
         ),
         "the judged Canvas run does not write what the scene counts: {log}"
     );
@@ -934,4 +947,294 @@ fn body_with_strings(file: &str, signature: &str) -> String {
     let (start, end) = cs_scan::member_body(&scanned, signature);
     let kept = cs_scan::blank_comments_only(&source);
     cs_scan::squeeze(&cs_scan::same_chars(&scanned, start..end, &kept))
+}
+
+/// Issue #1524: a changed string is fetched outside the lease, inside the
+/// Canvas's measured cost, and only when the glyphs changed.
+///
+/// The whole of `RefreshText` is held, because no player runs in CI and each of its
+/// lines is one that can be left out with the suite still green.
+#[test]
+fn text_refresh_is_outside_the_lease_and_inside_draw_cost() {
+    let update = body_with_strings("DashsceneCanvasBaseline.cs", "private void Update()");
+    assert!(
+        update.contains(
+            "frame.MarkDrawn(); } if (_renderer == Renderer.Canvas) \
+             { _scene.RefreshText(_runtime); } var drawTicks ="
+        ),
+        "refresh must run after the lease closes and before drawTicks: {update}"
+    );
+
+    let note = body_with_strings("CanvasScene.cs", "private void NoteTextChange(");
+    assert!(
+        note.contains(
+            "if (hash == element.GlyphHash) { return; } \
+             element.GlyphHash = hash; element.TextRun = run; \
+             element.TextRow = run < 0 ? default : runs[run]; \
+             element.TextRect = rect; _textChanges.Add(element);"
+        ),
+        "{note}"
+    );
+    let apply = body_with_strings("CanvasScene.cs", "public void Apply(DsFrame frame)");
+    assert!(
+        apply.contains(
+            "PaintOf(rects[i], entries), frame); \
+             NoteTextChange(_elements[i], rects[i], frame); AppliedLastFrame++;"
+        ),
+        "every dirty row is looked at: {apply}"
+    );
+    for (name, body) in [("Apply", &apply), ("NoteTextChange", &note)] {
+        for call in ["TextOf(", "ReadText(", "RefreshText("] {
+            assert!(!body.contains(call), "{name} runs under the lease: {body}");
+        }
+    }
+
+    let refresh = body_with_strings("CanvasScene.cs", "public void RefreshText(");
+    let whole = cs_scan::squeeze(
+        r#"
+        var clipped = false;
+        foreach (var element in _textChanges)
+        {
+            var source = element.TextRun < 0
+                ? string.Empty
+                : _text.TextOf(element.TextRun) ?? string.Empty;
+            if (source == (element.Text == null ? string.Empty : element.Text.text))
+            {
+                continue;
+            }
+            if (source.Length > 0)
+            {
+                var font = _text.FontFor((int)element.TextRow.Atlas);
+                if (font == null)
+                {
+                    continue;
+                }
+                if (element.Text == null)
+                {
+                    element.Text = MakeText(
+                        element, element.TextRow, element.TextRect, source, font);
+                }
+                element.Text.font = font;
+            }
+            element.Text.text = source;
+            _stringChanges++;
+            element.TextUnclipped = element.Clips.Length > 0;
+            clipped |= element.TextUnclipped;
+        }
+        if (clipped)
+        {
+            using (var lease = runtime.AcquireFrame())
+            {
+                var rects = FrameRows.Of<RectEntry>(lease.Frame.Rects);
+                foreach (var element in _textChanges)
+                {
+                    if (!element.TextUnclipped)
+                    {
+                        continue;
+                    }
+                    element.TextUnclipped = false;
+                    element.Text.ForceMeshUpdate();
+                    ClipInk(element, rects[element.Index], rects);
+                }
+            }
+        }
+        _textChanges.Clear();
+        "#,
+    );
+    assert_eq!(
+        refresh
+            .trim_matches(['{', ' '])
+            .trim_end_matches([' ', '}']),
+        whole.trim().trim_end_matches([' ', '}'])
+    );
+
+    // A text that became empty adds no ink to the clip.
+    let ink = body_with_strings("CanvasScene.cs", "private void ClipInk(");
+    assert!(
+        ink.contains(
+            "if (element.Text != null && !string.IsNullOrEmpty(element.Text.text)) \
+             { AddGlyphs(element.Text, rect, inks); }"
+        ),
+        "{ink}"
+    );
+}
+
+/// The judged run compares the strings themselves, because equal glyphs do not
+/// prove equal strings, and says how many it compared.
+#[test]
+fn a_judged_run_compares_the_placed_strings_with_the_producers() {
+    let census = body_with_strings("DashsceneCanvasBaseline.cs", "private void LogCensus(");
+    assert!(
+        census.contains("compared = _scene.JudgeText(_runtime, Fail);")
+            && census.contains("_scene.Census(compared)"),
+        "{census}"
+    );
+    let judge = body_with_strings("CanvasScene.cs", "public int JudgeText(");
+    let whole = cs_scan::squeeze(
+        r#"
+        var indices = new int[_count];
+        using (var lease = runtime.AcquireFrame())
+        {
+            var runs = FrameRows.Of<GlyphRun>(lease.Frame.GlyphRuns);
+            for (var r = 0; r < runs.Length; r++)
+            {
+                var anchor = (int)runs[r].Rect;
+                if (anchor < indices.Length && indices[anchor] == 0)
+                {
+                    indices[anchor] = r + 1;
+                }
+            }
+        }
+        var compared = 0;
+        foreach (var element in _elements)
+        {
+            var run = indices[element.Index] - 1;
+            var expected = run < 0 ? string.Empty : _text.ReadText(run) ?? string.Empty;
+            if (element.Text == null && expected.Length == 0)
+            {
+                continue;
+            }
+            compared++;
+            var shown = element.Text == null ? string.Empty : element.Text.text;
+            if (run >= 0 && expected.Length == 0)
+            {
+                fail($"text at rect {element.Index}: the producer answers no string "
+                     + $"for glyph run {run}.");
+            }
+            else if (shown != expected)
+            {
+                fail($"text at rect {element.Index}: Canvas '{shown}', "
+                     + $"producer '{expected}'.");
+            }
+        }
+        return compared;
+        "#,
+    );
+    assert_eq!(
+        judge.trim_matches(['{', ' ']).trim_end_matches([' ', '}']),
+        whole.trim().trim_end_matches([' ', '}'])
+    );
+
+    // The committed lines are what a player run is held to, so they must hold a
+    // change: a file regenerated from a Canvas that sets nothing reads zero.
+    let lines = std::fs::read_to_string(package_gate::root().join("unity/demo/canvas-census.txt"))
+        .expect("the committed census");
+    // The clip of the fixture's `words-cut` is the tenth `RectMask2D`, and only
+    // while its text is longer than the box.
+    for (scene, when, masks, tail) in [
+        ("typography", 1, None, "1 string change(s), 8"),
+        ("typography", 4, None, "4 string change(s), 8"),
+        ("canvas fixture", 1, Some(10), "4 string change(s), 4"),
+        ("canvas fixture", 4, Some(9), "16 string change(s), 4"),
+    ] {
+        for extent in ["640x480", "2340x1080"] {
+            let entry = format!("scene {scene} at {extent} after {when} pulse(s): ");
+            let line = lines
+                .lines()
+                .find(|line| line.starts_with(&entry))
+                .unwrap_or_else(|| panic!("no line `{entry}`"));
+            assert!(
+                line.ends_with(&format!(", {tail} string(s) compared")),
+                "{line}"
+            );
+            if let Some(masks) = masks {
+                assert!(
+                    line.contains(&format!(", {masks} rect mask(s), ")),
+                    "{line}"
+                );
+            }
+        }
+    }
+}
+
+/// The hash covers every run of the node, in order, and the arrangement of its
+/// glyphs. The whole loop is held, because a skipped run or a reset hash leaves
+/// each of its lines in place.
+#[test]
+fn glyph_signature_visits_every_run_and_glyph_of_the_anchor() {
+    let body = body_with_strings("CanvasScene.cs", "private static ulong GlyphSignature(");
+    assert!(
+        body.contains(
+            "for (var r = 0; r < runs.Length; r++) { \
+             if (runs[r].Rect != (uint)anchor) { continue; } \
+             if (firstRun < 0) { firstRun = r; } \
+             var range = runs[r].Glyphs; \
+             hash = (hash ^ range.Count) * Prime; \
+             for (var g = 0u; g < range.Count; g++) { \
+             var quad = quads[(int)(range.Offset + g)]; \
+             if (!placed) { origin = quad; placed = true; } \
+             hash = (hash ^ quad.GlyphId) * Prime; \
+             hash = (hash ^ (uint)Mathf.RoundToInt(quad.X - origin.X)) * Prime; \
+             hash = (hash ^ (uint)Mathf.RoundToInt(quad.Y - origin.Y)) * Prime; } } } \
+             return hash;"
+        ),
+        "{body}"
+    );
+    let load = body_with_strings("CanvasScene.cs", "private void CopyGlyphRuns(");
+    assert!(
+        load.contains("_elements[i].GlyphHash = GlyphSignature(i, runs, quads, out _);"),
+        "{load}"
+    );
+}
+
+/// Issue #1510: the framing for documents is the one the camera had before the
+/// showcase showed an entry. A picture cannot show it, because every
+/// `-renderer` run would be framed equally wrong.
+#[test]
+fn the_document_framing_is_the_one_from_before_the_first_entry() {
+    let awake = body_with_strings("DashsceneCanvasBaseline.cs", "private void Awake()");
+    let read = awake
+        .find("showcase.TryGetDocumentFraming(out _documentSize, out _documentCameraPosition)")
+        .expect("the baseline reads the showcase's saved framing");
+    let destroy = awake
+        .find("DestroyImmediate(showcase);")
+        .expect("the baseline destroys the showcase");
+    assert!(read < destroy, "{awake}");
+    assert!(
+        awake.contains(
+            "if (!hasDocumentFraming) { _documentSize = _camera.orthographicSize; \
+             _documentCameraPosition = _camera.transform.position; }"
+        ),
+        "{awake}"
+    );
+    for field in ["_documentSize", "_documentCameraPosition"] {
+        assert_eq!(
+            cs_scan::assignment_count(&awake, field),
+            1,
+            "{field} is read from the camera only when the showcase saved none: {awake}"
+        );
+    }
+
+    let shown = body_with_strings("DashsceneShowcase.cs", "private void Awake()");
+    let saved = shown
+        .find(
+            "_documentSize = startingCamera.orthographicSize; \
+             _documentCameraPosition = startingCamera.transform.position; \
+             _hasDocumentFraming = true;",
+        )
+        .expect("the showcase saves the framing and says that it did");
+    let first_entry = shown
+        .find("Show(opening);")
+        .expect("the showcase shows its opening entry");
+    assert!(saved < first_entry, "{shown}");
+    let whole = cs_scan::blank_comments_and_strings(&showcase("DashsceneShowcase.cs"));
+    for field in [
+        "_documentSize",
+        "_documentCameraPosition",
+        "_hasDocumentFraming",
+    ] {
+        assert_eq!(
+            cs_scan::assignment_count(&whole, field),
+            1,
+            "{field} is saved once, before the first entry"
+        );
+    }
+    let answer = body_with_strings("DashsceneShowcase.cs", "public bool TryGetDocumentFraming(");
+    for part in [
+        "size = _documentSize;",
+        "position = _documentCameraPosition;",
+        "return _hasDocumentFraming;",
+    ] {
+        assert!(answer.contains(part), "{answer}");
+    }
 }

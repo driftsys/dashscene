@@ -14,7 +14,7 @@ absolute path into a developer's home directory has been replaced by
 `<worktrees>/`, so a `git worktree add` line reads `<worktrees>/wt-lane-h-gpu`
 rather than naming one machine. Nineteen files were affected when the edit was
 made, on 2026-08-17, three of them predating v0.20. Files archived later follow
-the same rule, except in the seven directories named further down.
+the same rule, except in the eight directories named further down.
 
 It is a departure from verbatim, recorded here because that is the contract.
 The substitution is mechanical.
@@ -27,11 +27,14 @@ two directories in one command, so its primary checkout reads
 `2026-12-24-painter-run-programs/`,
 `2026-12-26-painter-remaining-fragment-cost/`,
 `2026-12-27-canvas-comparison-retake/`,
-`2026-12-28-canvas-comparison-corrected/` and
-`2026-12-29-settled-frame-measurement/`, a path into the Android SDK reads
+`2026-12-28-canvas-comparison-corrected/`,
+`2026-12-29-settled-frame-measurement/` and `2026-12-29-canvas-text-change/`, a
+path into the Android SDK reads
 `<android-sdk>/`, and in the second, third and fourth a path into a session's
-temporary directory reads `<scratch>/`. In the last four the phone's serial
-number reads `<device-serial>`.
+temporary directory reads `<scratch>/`. In the last five the phone's serial
+number reads `<device-serial>`. In
+`2026-12-29-canvas-text-change/`, `<lanes>/` is the directory outside the
+repository that held the session.
 
 **A second departure, 2026-08-18.** One sentence in
 `2026-08-15-v020-wave2-lane-G-android-ffi.md` read `does not obviously fix #960`,

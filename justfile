@@ -3477,9 +3477,9 @@ unity-demo unity_version="6000.3.23f1" action="run" renderer="":
           echo "unity-demo: the ${side} run reported no entry census." >&2
           exit 1
         fi
-        # A scene is photographed twice, at rest and after its pulses.
+        # A scene is photographed three times, at rest and after pulses one and four.
         expected=$(printf '%s' "${census}" \
-          | sed -E 's/^.*entries: ([0-9]+) \(([0-9]+) scene.*$/\1 + \2/')
+          | sed -E 's/^.*entries: ([0-9]+) \(([0-9]+) scene.*$/\1 + 2 * \2/')
         expected=$((expected))
         shopt -s nullglob
         written=("${pictures}"/*.png)
@@ -3494,16 +3494,21 @@ unity-demo unity_version="6000.3.23f1" action="run" renderer="":
 
       # **One band per picture, and the run they came from is named here.**
       # 2026-12-27, macOS/Metal on an Apple M3 at 640x480: surfaces 0.0338,
-      # typography 0.0706, layout 0.0213, the Canvas fixture 0.0067, and paint,
-      # variant topology and variant shelf 0. A showcase scene reads the
-      # same after its pulses. Each band is its reading times 1.5, rounded up to a
-      # thousandth, but the fixture's is its reading alone, rounded up: it holds no
-      # text, and one wrong edge of a clip is a small part of it.
+      # typography 0.0706, layout 0.0213 and the Canvas fixture 0.0067. A showcase
+      # scene reads the same after four pulses, and after the first one within
+      # 0.0013. 2026-12-29, for the documents at their own framing (issue #1510),
+      # which is 0.6 pixels a unit here: paint 0.0320, variant topology 0.0004 and
+      # variant shelf 0. Each band is its reading times 1.5, rounded up to a
+      # thousandth, but the fixture's is its reading alone, rounded up: its text
+      # has the colour of its ground, and one wrong edge of a clip is a small part
+      # of it. The band of 01-changed also passes the picture from before the
+      # change; the string check, the census and a point below do not.
       #
       # **A pixel differs when a channel differs by more than 2 levels of 255.**
       # The bakes and the painter's gradient strip round to 8 bits at different
       # points, which moves whole gradients by one level. What is left is
-      # anti-aliased edges, text, the edges of masks, and in `surfaces` the
+      # anti-aliased edges, text, the edges of masks, the inside of two gradients
+      # and the centre of a third in the paint document, and in `surfaces` the
       # inside of `tile-radial` and the centres of `tile-angular` and
       # `mask-content`.
       #
@@ -3511,7 +3516,7 @@ unity-demo unity_version="6000.3.23f1" action="run" renderer="":
       # certain**, which issue #1462 carries: it moves pixels that differ
       # already. The census below does fail for a change of `CanvasSprites.Aa`,
       # which is in every sprite's padding.
-      bands="00=0.051 00-pulsed=0.051 01=0.106 01-pulsed=0.106 02=0.032 02-pulsed=0.032 03=0.007 03-pulsed=0.007 04=0 05=0 06=0"
+      bands="00=0.051 00-changed=0.051 00-pulsed=0.051 01=0.106 01-changed=0.106 01-pulsed=0.106 02=0.032 02-changed=0.032 02-pulsed=0.032 03=0.007 03-changed=0.007 03-pulsed=0.007 04=0.048 05=0.001 06=0"
       report="${out}/report.txt"
       : > "${report}"
       status=0
@@ -3534,6 +3539,13 @@ unity-demo unity_version="6000.3.23f1" action="run" renderer="":
         echo "unity-demo: ${#right_side[@]} entries, so the pairs are not pairs." >&2
         exit 1
       fi
+
+      for band in ${bands}; do
+        if [ ! -f "${out}/painter/${band%%=*}.png" ]; then
+          echo "FAIL ${band%%=*}.png has a band and no picture" >> "${report}"
+          status=1
+        fi
+      done
 
       for left in "${captures[@]}"; do
         name="$(basename "${left}")"
@@ -3571,14 +3583,15 @@ unity-demo unity_version="6000.3.23f1" action="run" renderer="":
       # (`cover-inner`, and outside `round-clip`'s arc) and of those of a bake
       # (`linear-clip`); outside each box of `nest` and inside both; and inside the
       # end of `capsule`. After the pulses, one outside the outer box of `parting-a`
-      # and one where `lead-b` is drawn over `lead-a`.
+      # and one where `lead-b` is drawn over `lead-a`. After the first pulse of
+      # `typography`, one inside the part of the gauge that the pulse filled.
       points="00=30,293 00=139,353 00=20,125 00=90,182 01=392,279
         03=15,30 03=17,30 03=30,15 03=30,17 03=126,90 03=128,90 03=90,110 03=90,112
         03=371,60 03=372,60 03=320,99 03=320,100 03=290,35 03=288,34 03=248,23
         03=239,184 03=240,184 03=319,184 03=320,184 03=280,143 03=280,144
         03=280,223 03=280,224 03=246,151 03=244,149
         03=216,460 03=158,460 03=163,449 03=200,460 03=433,452
-        03-pulsed=96,456 03-pulsed=296,462"
+        03-pulsed=96,456 03-pulsed=296,462 01-changed=91,173"
       for point in ${points}; do
         name="${point%%=*}.png"
         pair="$(COMPARE_AT="${point#*=}" cargo run -q -p goldens --bin compare-images \

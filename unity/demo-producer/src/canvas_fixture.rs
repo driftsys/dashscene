@@ -6,8 +6,10 @@
 //! `ds_demo_scene_count`, so no host lists it.
 //!
 //! It is built at 640x480 whatever the drawable is, so its picture holds every
-//! node at both judged extents, and it holds no text, which the painter and
-//! the Canvas typeset differently. Its [`step`] changes colours, positions and
+//! node at both judged extents. Its text has the colour of what is under it,
+//! because the painter and the Canvas typeset differently: the strings are
+//! compared and the clips are counted, and the picture does not change. Its
+//! [`step`] changes colours, positions and
 //! sizes in later commits, which a document cannot do: the baseline treats an
 //! element's first change and the ones after it differently.
 
@@ -19,7 +21,8 @@ use dashscene_core::{
     Arena, Channel, Easing, PropTransition, TransitionSpec, VariantMember, VariantSetId,
     VariantTransition, VariantValue,
 };
-use showcase::vocabulary::{Painting, gradient, palette};
+use showcase::resources::LATIN_FAMILY;
+use showcase::vocabulary::{Painting, gradient, palette, text_style};
 use showcase::{Showcase, resources};
 
 /// The index `ds_demo_build` takes for this scene.
@@ -29,7 +32,7 @@ pub static FIXTURE: Showcase = Showcase {
     name: "canvas fixture",
     summary: "what clip boxes cut, and what changes after the first commit",
     build,
-    pulse: |_, _| {},
+    pulse,
     signal: "",
     action: Some(step),
 };
@@ -38,6 +41,23 @@ pub static FIXTURE: Showcase = Showcase {
 /// order, so the first build's addresses every later one.
 static STEPS: OnceLock<VariantSetId> = OnceLock::new();
 const MEMBERS: usize = 3;
+
+/// Which of three strings each text of the fixture shows.
+const WORDS: &str = "fixture.words";
+
+/// The first string at pulse 0, which the host sends when it shows a scene, the
+/// second on an odd pulse and the third on an even one. So the two pulses that a
+/// judged run stops at, the first and the fourth, show the other two.
+fn pulse(live: &mut LiveScene, index: u64) {
+    if let Some(words) = live.signal_named(WORDS) {
+        let state = match index {
+            0 => 0.0,
+            _ if index % 2 == 1 => 1.0,
+            _ => 2.0,
+        };
+        live.set(words, state);
+    }
+}
 
 /// A clipping container that draws nothing itself.
 fn clip(name: &str, x: f32, y: f32, w: f32, h: f32, radius: f32) -> Node {
@@ -62,6 +82,16 @@ fn build(arena: &mut Arena, _width: u32, _height: u32) -> LiveScene {
                 palette::VIOLET,
             )),
         )
+    };
+
+    let mut scene = Scene::new();
+    let words = scene.signal_named(WORDS, 0.0);
+    let text = |name: &str, x: f32, y: f32, strings: [&'static str; MEMBERS]| {
+        node(name)
+            .at(x, y)
+            .size(130.0, 14.0)
+            .text_style(text_style(LATIN_FAMILY, 10.0, 400, palette::NAVY))
+            .bind_text(words.map(move |value| strings[value as usize].to_owned()))
     };
 
     let root = node("fixture")
@@ -218,9 +248,22 @@ fn build(arena: &mut Arena, _width: u32, _height: u32) -> LiveScene {
             at("capsule", 428.0, 450.0, 60.0, 20.0)
                 .corners(20.0)
                 .fill(palette::AMBER),
-        );
+        )
+        // A string that its box cuts only once it has changed.
+        .child(
+            clip("words-clip", 500.0, 444.0, 40.0, 14.0, 0.0).child(text(
+                "words-cut",
+                0.0,
+                0.0,
+                ["on", "longer than its box", "on"],
+            )),
+        )
+        // No string at load, none after the first change, and equal glyphs in
+        // another arrangement.
+        .child(text("words-late", 500.0, 460.0, ["", "late", "later"]))
+        .child(text("words-gone", 560.0, 460.0, ["gone", "", "gone"]))
+        .child(text("words-broken", 600.0, 444.0, ["AB", "A\nB", "AB"]));
 
-    let mut scene = Scene::new();
     scene.roots([root]);
     let live = scene.build_live(arena, Box::new(resources::solver()));
     let set = declare_steps(arena);
@@ -435,5 +478,50 @@ mod tests {
             // A hidden node keeps its row and has no size.
             assert_eq!(rect("hidden").w > 0.0, state != 2, "state {state}");
         }
+    }
+
+    /// What each text shows at rest and at the two pulses a judged run stops at.
+    #[test]
+    fn a_pulse_changes_each_string() {
+        let mut arena = Arena::new();
+        let mut live = build(&mut arena, 640, 480);
+        let ids = showcase::vocabulary::nodes_by_name(&arena);
+        let mut broken = Vec::new();
+        for (pulses, words) in [
+            (0, ["on", "", "gone", "AB"]),
+            (1, ["longer than its box", "late", "", "A\nB"]),
+            (4, ["on", "later", "gone", "AB"]),
+        ] {
+            pulse(&mut live, pulses);
+            live.tick(1.0 / 60.0, &mut arena);
+            let names = ["words-cut", "words-late", "words-gone", "words-broken"];
+            for (name, word) in names.into_iter().zip(words) {
+                assert_eq!(
+                    arena.text(ids[name]).unwrap_or_default(),
+                    word,
+                    "{name} after {pulses} pulse(s)"
+                );
+            }
+
+            let frame = arena.committed();
+            let row = frame.rect_index_of(ids["words-broken"]).expect("a rect");
+            let glyphs: Vec<_> = frame
+                .glyphs()
+                .runs()
+                .iter()
+                .filter(|run| run.rect == row)
+                .flat_map(|run| frame.glyphs().quads(run))
+                .copied()
+                .collect();
+            broken.push(glyphs);
+        }
+
+        // The line break moves a glyph and changes no id.
+        let ids_of =
+            |glyphs: &[dashpaint::GlyphQuad]| glyphs.iter().map(|g| g.glyph_id).collect::<Vec<_>>();
+        let drop = |glyphs: &[dashpaint::GlyphQuad]| glyphs[1].y - glyphs[0].y;
+        assert_eq!(ids_of(&broken[0]).len(), 2);
+        assert_eq!(ids_of(&broken[0]), ids_of(&broken[1]));
+        assert!(drop(&broken[0]).abs() < 0.01 && drop(&broken[1]) > 5.0);
     }
 }

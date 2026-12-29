@@ -213,6 +213,14 @@ the Cargo workspace rather than moving on its own.
 
 ### Fixed
 
+- **The Canvas baseline shows a string that changes after load** (issue #1524).
+  It set each text once, so a pulse that changed a string left the first one on
+  the screen, and a node that was empty at load stayed empty. A judged run
+  compares every placed string with the producer's, and photographs each scene
+  after its first pulse too.
+- **Under `-renderer`, a document has the framing it has without it** (issue
+  #1510). The baseline saved the camera's size after the showcase had set it for
+  the first scene.
 - **The Canvas baseline shades no pixel that a careful Canvas would not, and
   applies clip regions** (issues #1464 and #1461). A stroke's `Image` no longer
   draws its empty middle, and the sprite's border includes the stroke's inward

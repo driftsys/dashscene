@@ -1348,7 +1348,7 @@ Check("every managed entry point a host can call reports the missing symbol", ()
         ("ds_runtime_set_aa_band",
             () => Call("SetAaBand", new[] { typeof(float) }, new object[] { 1.0f })),
 #if DASHSCENE_DEMO_PRODUCER
-        // The demonstration's seven, driven rather than exempted (story #1342).
+        // The demonstration's nine, driven rather than exempted (story #1342).
         //
         // **This is the whole reason the demo configuration exists.** These
         // imports sit behind a `#if` the shipped pass never defines, so without

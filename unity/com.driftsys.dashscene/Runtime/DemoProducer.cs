@@ -341,8 +341,8 @@ namespace Driftsys.Dashscene
         /// text, and for a runtime carrying a loaded document rather than a built
         /// scene: the producer reaches an arena through the scene it installed.
         ///
-        /// **Read once per run at load, never per frame.** It allocates a buffer
-        /// and a string per call, and rule 4's text objects are built once.
+        /// Read at load, after a glyph change, and during judged text checks.
+        /// It allocates a buffer and a string per call.
         public string DemoRunText(int run)
         {
             var handle = Handle();

@@ -9,9 +9,8 @@
 // harnesses rather than between the renderers — the trap issue #1347's body
 // names. So the entry walk, the pacer, the settle decision, the capture and the
 // `drew` line are written once here and the renderer is the only term that
-// changes. `DashsceneShowcase` remains the demonstration and is untouched; this
-// component is inert until `-renderer` is passed, and takes the scene over when
-// it is.
+// changes. `DashsceneShowcase` supplies the original document framing. This
+// component is inert until `-renderer` is passed, and takes the scene over then.
 //
 // **`-renderer none` is D3's floor**: the camera, the clear and nothing else. Its
 // readings are the empty scene's, taken in the same player, and it is the reason
@@ -138,15 +137,15 @@ namespace Driftsys.Dashscene.Samples
         private const int JudgeFrames = 90;
 
         /// The scripted pulses a judged scene takes after its first photograph,
-        /// [`JudgeFrames`] apart, and before its second.
+        /// [`JudgeFrames`] apart, and before its final photograph.
         ///
         /// Four, because every showcase scene is back at its first state then: an
         /// element that a pulse hid or moved is drawn as it was, through what
         /// `CanvasScene.Apply` did to it on the way.
         private const int JudgePulses = 4;
 
-        /// The pulse after which the census is read once more: `layout` hides a
-        /// node with it.
+        /// The pulse after which a changed picture and census are taken.
+        /// `layout` hides a node with it.
         private const int HidingPulse = 1;
 
         /// `CANVAS_FIXTURE` of `unity/demo-producer`, a scene that is judged and
@@ -244,7 +243,10 @@ namespace Driftsys.Dashscene.Samples
 
             // Before anything of this component's own runs, and immediate: the
             // file header says what a deferred destroy would let through.
-            DestroyImmediate(GetComponent<DashsceneShowcase>());
+            var showcase = GetComponent<DashsceneShowcase>();
+            var hasDocumentFraming =
+                showcase.TryGetDocumentFraming(out _documentSize, out _documentCameraPosition);
+            DestroyImmediate(showcase);
 
             // **Read before the first `Fail` this method can reach.** `Fail`
             // quits only while `_judgeDirectory` is set, so a refusal ahead of
@@ -258,8 +260,12 @@ namespace Driftsys.Dashscene.Samples
                 Fail("there is no camera tagged MainCamera in this scene.");
                 return;
             }
-            _documentSize = _camera.orthographicSize;
-            _documentCameraPosition = _camera.transform.position;
+            // If the showcase stopped before saving framing, it showed no entry.
+            if (!hasDocumentFraming)
+            {
+                _documentSize = _camera.orthographicSize;
+                _documentCameraPosition = _camera.transform.position;
+            }
 
             _pacer = new CommitPacer(0);
             _cycleSeconds = FloatAfter(args, "-cycle");
@@ -504,6 +510,10 @@ namespace Driftsys.Dashscene.Samples
 
                     frame.MarkDrawn();
                 }
+                if (_renderer == Renderer.Canvas)
+                {
+                    _scene.RefreshText(_runtime);
+                }
                 var drawTicks = Stopwatch.GetTimestamp() - drawStart;
 
                 if (first)
@@ -585,10 +595,20 @@ namespace Driftsys.Dashscene.Samples
                 Capture($"{_index:D2}");
                 JudgeThePins();
                 LogCensus(string.Empty);
+                if (_failed)
+                {
+                    return;
+                }
             }
             else if (_judgedPulses == HidingPulse)
             {
+                // The next pulse resets the settled-frame pins.
+                Capture($"{_index:D2}-changed");
                 LogCensus($" after {_judgedPulses} pulse(s)");
+                if (_failed)
+                {
+                    return;
+                }
             }
             if (IsScene(_index) && _judgedPulses < JudgePulses)
             {
@@ -600,6 +620,10 @@ namespace Driftsys.Dashscene.Samples
                 Capture($"{_index:D2}-pulsed");
                 JudgeThePins();
                 LogCensus($" after {_judgedPulses} pulse(s)");
+                if (_failed)
+                {
+                    return;
+                }
             }
 
             if (_index + 1 >= TotalCount)
@@ -669,13 +693,23 @@ namespace Driftsys.Dashscene.Samples
         }
 
         /// What the Canvas shades, which `just unity-demo`'s `compare` action
-        /// holds to `unity/demo/canvas-census.txt`.
+        /// holds to `unity/demo/canvas-census.txt`. It first fails the run if a
+        /// placed text does not show the producer's current string.
         private void LogCensus(string when)
         {
             if (_renderer == Renderer.Canvas)
             {
+                var compared = 0;
+                try
+                {
+                    compared = _scene.JudgeText(_runtime, Fail);
+                }
+                catch (DashsceneException e)
+                {
+                    Fail($"the text check failed: {e.Message}");
+                }
                 Debug.Log($"[showcase] census {Label(_index)} at {Drawable.x}x{Drawable.y}{when}: "
-                          + _scene.Census());
+                          + _scene.Census(compared));
             }
         }
 
