@@ -946,7 +946,7 @@ public static class DashsceneEditorCompat
     /// index taken from a row number of another table, which can be past the end
     /// of its own. That shows as a third row on one path. `MostRowLoads` states
     /// what the count does not see, and the count says nothing about an index: a
-    /// single load at a wrong one passes. `_DsExtents` is not counted.
+    /// single load at a wrong one passes. The extent index is checked separately.
     ///
     /// **GLES only.** `CompileVariant` returns no data for a Vulkan fragment
     /// stage, so this says nothing about the binary a Vulkan device runs.
@@ -1014,6 +1014,12 @@ public static class DashsceneEditorCompat
                         failures.Add(
                             $"{name}: the vertex stage passes values in {locations} interpolant "
                             + $"locations, more than {mostLocations}.");
+                    }
+
+                    if (!ExtentIndexClamped(vertex))
+                    {
+                        failures.Add(
+                            $"{name}: the extent load does not use an index clamped to row zero.");
                     }
 
                     var vertexRows = MostRowLoads(vertex);
@@ -1106,9 +1112,10 @@ public static class DashsceneEditorCompat
     }
 
     /// <summary>
-    /// Reads the fragment stage of the BatchRendererGroup path in the GLES text
-    /// of every keyword set: counts the paint, stroke and glyph rows one pixel
-    /// loads, and refuses a value held at 16 bits in the two blended shaders.
+    /// Reads the BatchRendererGroup path in the GLES text of every keyword set:
+    /// counts the paint, stroke and glyph rows one pixel loads, refuses a value
+    /// held at 16 bits in the fragment stage of the two blended shaders, and
+    /// requires a clamped index for the extent load of the vertex stage.
     /// </summary>
     ///
     /// **The lit shaders' precision is not checked.** URP's own lighting code
@@ -1147,6 +1154,13 @@ public static class DashsceneEditorCompat
                             $"{name}: the compiled text has no fragment stage, so what a pixel "
                             + "reads is checked by nothing here.");
                         continue;
+                    }
+
+                    var vertex = GlesSection(text, "#ifdef VERTEX", "#ifdef FRAGMENT");
+                    if (vertex == null || !ExtentIndexClamped(vertex))
+                    {
+                        failures.Add(
+                            $"{name}: the extent load does not use an index clamped to row zero.");
                     }
 
                     var loads = MostRowLoads(fragment);
@@ -1226,12 +1240,62 @@ public static class DashsceneEditorCompat
         return most;
     }
 
-    /// Runs `MostRowLoads` on the fixed sample.
+    /// Each extent load must use the result of a signed max with zero.
+    /// Require the clamp assignment immediately before the load in GLES text.
+    private static bool ExtentIndexClamped(string section)
+    {
+        var previous = "";
+        var found = false;
+        foreach (var line in section.Split('\n'))
+        {
+            foreach (Match read in Regex.Matches(line, "\\b_DsExtents_buf\\[([^\\]]+)\\]"))
+            {
+                var index = Regex.Escape(read.Groups[1].Value);
+                if (!Regex.IsMatch(previous, "^\\s*" + index + "\\s*=\\s*max\\([^;]+,\\s*0\\);\\s*$"))
+                {
+                    return false;
+                }
+                found = true;
+            }
+            previous = line;
+        }
+        return found;
+    }
+
+    /// Runs the row counter and extent index check on fixed samples.
     ///
     /// No program has a correct count above two, so the shaders alone cannot
     /// show that the counter counts past it.
     private static void CheckRowLoadSample(List<string> failures)
     {
+        const string clamp = "    u_xlati10 = max(u_xlati10, 0);";
+        const string load = "\n    u_xlat5.x = uintBitsToFloat(_DsExtents_buf[u_xlati10].value[0]);";
+        const string other = "    u_xlati10 = u_xlati11;";
+        if (!ExtentIndexClamped(clamp + load))
+        {
+            failures.Add("the extent index check refuses a clamped load.");
+        }
+
+        foreach (var refused in new[]
+        {
+            "    u_xlati10 = int(u_xlatu10) + int(0xFFFFFFFFu);" + load,
+            "    u_xlati10 = max(u_xlati10, -1);" + load,
+            "    u_xlati11 = max(u_xlati10, 0);" + load,
+            "    u_xlati10 = max(u_xlati10, 0u);" + load,
+            "    u_xlati10 = min(u_xlati10, 0);" + load,
+            clamp + other + load,
+            clamp + "\n" + other + load,
+            clamp + load + "\n" + other + load,
+            other + load + "\n" + clamp + load,
+            clamp,
+        })
+        {
+            if (ExtentIndexClamped(refused))
+            {
+                failures.Add($"the extent index check accepts: {refused.Replace("\n", " ")}");
+            }
+        }
+
         var loads = MostRowLoads(string.Join("\n", RowSample));
         if (loads != RowSampleLoads)
         {

@@ -311,8 +311,10 @@ documentation-only diff most jobs skip. Read the individual jobs.
                       width of zero or less. It requires a count
                       of two table rows in nested blocks, and of one for the
                       two programs for solids, in the ordered path's vertex
-                      stage and in the fragment stage under `DOTS_INSTANCING_ON`. Fixed samples
-                      show that the six checks work. It cannot see
+                      stage and in the fragment stage under `DOTS_INSTANCING_ON`.
+                      On both paths it requires the vertex stage to clamp the
+                      row of `_DsExtents` before it loads it. Fixed samples
+                      show that the seven checks work. It cannot see
                       the Vulkan binary, or a picture; the row count does not
                       add up blocks that follow each other, reads only the
                       maximum, and does not read an index. A picture taken on

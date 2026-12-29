@@ -390,6 +390,15 @@ fn the_editor_gate_counts_the_rows_a_pixel_loads() {
         literal_check.contains("var fragment = GlesSection(text, \"#ifdef FRAGMENT\", null);"),
         "{GATE}'s CheckDotsGlesText does not read the fragment stage's text."
     );
+    assert!(
+        literal_check.contains(
+            "continue; } var vertex = GlesSection(text, \"#ifdef VERTEX\", \"#ifdef FRAGMENT\"); \
+             if (vertex == null || !ExtentIndexClamped(vertex)) { failures.Add( \
+             $\"{name}: the extent load does not use an index clamped to row zero.\"); } \
+             var loads = MostRowLoads(fragment);"
+        ),
+        "{GATE}'s CheckDotsGlesText does not check the extent index of every shader's vertex stage."
+    );
     assert_runs_to_its_end("CheckDotsGlesText", &check);
     assert!(
         gate_member(&raw, "private static int ExpectedRows(")
@@ -828,9 +837,10 @@ const HLSL: &str = "unity/com.driftsys.dashscene/Runtime/Shaders/DashsceneInstan
 /// on both draw paths (story #1450).
 ///
 /// **The decode is `row * 16 + grow bits`, with row 0 meaning the whole box**,
-/// so the extent table is indexed by `row - 1`: dropping the `- 1u` reads the
-/// next piece's edges and still compiles. **The corner is selected, not
-/// interpolated**: two pieces of one rect meet where one's `hi` is the other's
+/// so the extent table is indexed by `row - 1`: dropping the `- 1` reads the
+/// next piece's edges and still compiles. The signed index is clamped to zero
+/// before loading, and the whole box uses its own edges. **The corner is selected,
+/// not interpolated**: two pieces of one rect meet where one's `hi` is the other's
 /// `lo`, and `lo + corner * (hi - lo)` reproduces `hi` only up to rounding. The
 /// corner source is the mesh on the BatchRendererGroup path and
 /// `DsProceduralCorner` on the `DASHSCENE_PROCEDURAL` path, and the selection
@@ -844,7 +854,8 @@ fn ds_vertex_decodes_a_piece_and_selects_its_corners_on_both_paths() {
     let body = package_gate::hlsl_function(HLSL, "DsVaryings DsVertex(DsAttributes input)");
     for needle in [
         "uint piece = (uint)shade.w;",
-        "float4 edges = _DsExtents[piece / DS_EXTENT_INDEX_SCALE - 1u];",
+        "int extentRow = max((int)(piece / DS_EXTENT_INDEX_SCALE) - 1, 0); \
+         float4 edges = _DsExtents[extentRow]; if (piece != 0u) {",
         "uint grow = piece % DS_EXTENT_INDEX_SCALE;",
         "(grow & DS_GROW_LEFT) != 0u ? edges.x - margin : edges.x,",
         "(grow & DS_GROW_TOP) != 0u ? edges.y - margin : edges.y);",
@@ -940,4 +951,63 @@ fn the_unit_quad_and_the_procedural_corner_agree_on_exact_corners() {
             "vertex {vertex_id}: DsProceduralCorner and the mesh disagree"
         );
     }
+}
+
+#[test]
+fn the_editor_gate_checks_the_extent_index() {
+    let raw = read(GATE);
+    let check = gate_member(&raw, "private static void CheckGlesText(").0;
+    assert!(
+        check.contains("if (!ExtentIndexClamped(vertex)) { failures.Add("),
+        "editor gate does not check the extent index"
+    );
+    let samples = gate_member(&raw, "private static void CheckRowLoadSample(").1;
+    assert!(
+        !samples.contains("return"),
+        "the fixed samples must all run"
+    );
+    for needle in [
+        "const string clamp = \" u_xlati10 = max(u_xlati10, 0);\";",
+        "if (!ExtentIndexClamped(clamp + load)) { failures.Add(",
+        "\" u_xlati10 = int(u_xlatu10) + int(0xFFFFFFFFu);\" + load,",
+        "\" u_xlati10 = max(u_xlati10, -1);\" + load,",
+        "\" u_xlati11 = max(u_xlati10, 0);\" + load,",
+        "const string other = \" u_xlati10 = u_xlati11;\";",
+        "\" u_xlati10 = max(u_xlati10, 0u);\" + load,",
+        "\" u_xlati10 = min(u_xlati10, 0);\" + load,",
+        "clamp + other + load, clamp + \"\\n\" + other + load, \
+         clamp + load + \"\\n\" + other + load, \
+         other + load + \"\\n\" + clamp + load, clamp, }) \
+         { if (ExtentIndexClamped(refused)) { failures.Add(",
+    ] {
+        assert!(
+            samples.contains(needle),
+            "editor gate does not run the extent index check on `{needle}`"
+        );
+    }
+}
+
+#[test]
+fn extent_upload_reserves_row_zero() {
+    const PAINTER: &str = "unity/com.driftsys.dashscene/Runtime/Engine/BrgPainter.cs";
+    let raw = read(PAINTER);
+    let upload = gate_member(&raw, "private static bool Upload(").0;
+    let heap = gate_member(&raw, "private void UploadHeap()").0;
+    assert!(
+        !heap.contains("return"),
+        "UploadHeap must reach every table"
+    );
+    assert!(
+        heap.contains("_packer.StrokeFloats); _heapBindingPending |= Upload( ref _extentBuffer, ref _extentStaging, ref _uploadedExtentFloats, _packer.Extents, _packer.ExtentFloats);")
+            && upload.starts_with(
+                "{ var rows = Math.Max((floats + 3) / 4, 1); var reallocated = false; \
+                 if (buffer == null || buffer.count < rows) {"
+            ),
+        "every frame must reserve at least one extent row, with no condition before it"
+    );
+    assert!(
+        upload.contains("var capacity = Math.Max(buffer?.count ?? 0, 1);")
+            && upload.contains("GraphicsBuffer.Target.Structured, capacity, 16)"),
+        "the buffer must be created with a capacity of at least one row"
+    );
 }
