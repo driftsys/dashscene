@@ -1784,7 +1784,7 @@ pass that wrote it.
 `-p:DemoProducer=true` and points at `unity/demo-producer`, and it is the only
 thing that compiles or binds `Runtime/DemoProducer.cs`'s P/Invokes — they sit
 behind a `#if` the shipped pass never defines, so without it they would be read
-by no gate at all, which is issue #1308's class. That pass drives the seven
+by no gate at all, which is issue #1308's class. That pass drives the nine
 `ds_demo_*` through the missing-symbol context alongside the shipped set and
 adds checks over the producer itself.
 
@@ -1953,8 +1953,8 @@ library and defines `DASHSCENE_DEMO_PRODUCER` for the player build.
 carries why it is a separate crate rather than a feature of the shipped one, and
 `just demo-exports` is what holds it to being the shipped library's exports plus
 a set carrying only the `ds_demo_` prefix. **That recipe pins the prefix, not
-the cardinality**: `unity/ffi-check`'s demonstration pass is what names the
-seven and drives each one.
+the cardinality**: `unity/ffi-check`'s demonstration pass is what names the nine
+and drives each one.
 
 **The camera is framed per entry class, and it was not at first.** A scene is
 built for the drawable in physical pixels, as the three Rust hosts build it, so
@@ -2121,16 +2121,28 @@ holds** (`CanvasScene.Census`), in pixels at 2340x1080, at rest:
 | `typography` |         3,141,384 | 3,141,384 |      0 |
 | `layout`     |         5,468,473 | 5,452,090 |  -0.3% |
 
-A judged run photographs a scene at rest and again after four pulses, when a
-showcase scene is back at its first state and the fixture is in its second. A
-Canvas run logs that line for both, and after the first pulse, which hides a
-node of `layout`. `just unity-demo <version> compare` holds the lines at 640x480
-and at 2340x1080 to `unity/demo/canvas-census.txt`, each entry's picture to the
-painter's within a band of its own, and single pixels at the clips and strokes
-that a band is too wide for. **`unity/demo-producer`'s `canvas_fixture` is an
-entry of that action alone.** It drives what no showcase scene reaches: a
-`Mask`, two boxes, a rotated node, a gradient outside its box, and colours and
-clips that change in later commits, `SplitImage` among them. The render gate's
+A judged run photographs a scene at rest, after the first pulse, and after four
+pulses, when a showcase scene is back at its first state and the fixture is in
+its second. A Canvas run logs that line at each photograph. The line ends with
+the number of strings set since load and the number of strings compared with the
+producer's at that moment; a string that differs fails the run.
+
+**A text is set again when its glyphs change.** For each dirty rect,
+`CanvasScene.Apply` hashes the glyph ids of the node's runs and the places of
+the glyphs from the node's first one. After the lease has ended, `RefreshText`
+fetches the string of each node whose hash changed, sets it if it differs, and
+works out the node's clip again. A node that had no text at load gets its object
+then. This is inside the measured draw. For a document, the baseline uses the
+camera framing that `DashsceneShowcase` saved before it showed its first entry.
+
+`just unity-demo <version> compare` holds the lines at 640x480 and at 2340x1080
+to `unity/demo/canvas-census.txt`, each entry's picture to the painter's within
+a band of its own, and single pixels at the clips and strokes that a band is too
+wide for. **`unity/demo-producer`'s `canvas_fixture` is an entry of that action
+alone.** It drives what no showcase scene reaches: a `Mask`, two boxes, a
+rotated node, a gradient outside its box, colours and clips that change in later
+commits, `SplitImage` among them, and strings that a clip cuts, that are empty
+at load, that become empty, or that keep their glyphs. The render gate's
 `clip.dsb` is in the run at 2340x1080 alone, for its census: it is the one entry
 whose clipped gradients are baked at a scale other than 1.
 
@@ -2139,7 +2151,9 @@ two pixels, and the edge of a mask: a `RectMask2D` fades its outermost pixel and
 a `Mask` has no anti-aliasing. In `surfaces`, three gradients differ too: the
 inside of `tile-radial` by 3 to 4 levels, and pixels at the centre of
 `tile-angular` and of `mask-content`, where the angle turns within one pixel, by
-up to 58 and 12.
+up to 58 and 12. The paint document differs at its edges, which its framing puts
+between pixels, inside its radial and diamond gradients, and at the centre of
+its angular one. The cause inside the gradients was not looked for.
 
 **What the Canvas still does not draw**: a fill stacked over the first
 (`PaintEntry.ExtraFills`), which no entry has and issue #1464 holds, and the

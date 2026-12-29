@@ -1,7 +1,7 @@
 # The Unity painter is measured against a faithful Canvas: on GPU, on CPU and in total, at most 1 % of the frame budget above it
 
     status   **accepted (2026-09-05, owner ruling in session)**. Amended
-             2026-09-06 by story #1444, which records under D2 the three rules
+             2026-09-06 by story #1444, which records under D2 the rules
              its implementation reads differently and why, and by issue #1457,
              which closes D1's own instrument gap and updates its CPU clause to
              say so; and 2026-12-23 by the owner's ruling of 2026-10-11, which
@@ -18,7 +18,8 @@
              older than it. Amended 2026-12-28 by the owner's rulings of
              2026-12-27 and 2026-12-28: one allowance, 1 % of the frame budget,
              for the GPU, for the CPU and for their total; and `surfaces` at rest
-             accepted as parity with its excess recorded.
+             accepted as parity with its excess recorded. Amended 2026-12-29 by
+             issue #1524: under rule 5, the host also sets a string that changes.
              **Read against D1 as amended on 2026-12-28, with the Canvas that
              pull request #1521 corrected: five of the six rows meet the three
              comparisons. `surfaces` at rest meets those of the GPU and the CPU;
@@ -378,7 +379,7 @@ picture — stays out.
      a `RectMask2D` where straight edges alone cut it and a `Mask` where a
      rounded corner does; a rotated node is tested by the box round it.
 
-  **As built, four rules read differently, and the reasons are here rather than
+  **As built, five rules read differently, and the reasons are here rather than
   only in the code.** Each is a departure from this record's letter that keeps
   its intent; a reader auditing the baseline meets them here.
 
@@ -401,6 +402,11 @@ picture — stays out.
     and the size. **What this leaves open**: a node split across two faces gets
     one object in one face, and the font assets carry no fallback table, so the
     other face's codepoints draw as TextMeshPro's missing-glyph substitute.
+  - **Rule 5, the host also sets a text's string** when it changes, since
+    2026-12-29. It learns of a change from the glyphs of a dirty row and their
+    places, because the lease carries no text. So a new string with the same
+    glyphs in the same places is not set; the painter draws the same picture for
+    both, and the judged run reports the difference.
   - **Rule 8 isolates from the first pulse AFTER the first commit**, not from
     the first dirty set. The first commit a host sees reports every rect dirty —
     it is the commit that produced them — so isolating on it puts every element
@@ -762,9 +768,10 @@ verdicts on this row.
 - **By D1 as it stood on 2026-12-27**, `surfaces` at rest would fail on GPU in
   both sessions (0.120 ms above, band 0.086; 0.107, band 0.012), and on CPU in
   the six rounds (0.152, band 0.140) but not in the twelve (0.095, band 0.215).
-- **The Canvas sets a text's string once**, so in the `typography` transition it
-  does not typeset the readout that changes, and does less work there than a
-  faithful one. How much less is not measured (issue #1524).
+- **The Canvas of these two sessions set a text's string once**, so in the
+  `typography` transition it did not typeset the readout that changes, and did
+  less work there than a faithful one. The row was read again on 2026-12-29 with
+  a Canvas that sets the new string, in the section below (issue #1524).
 
 **Not verified**: the clocks of the GPU and the CPU, the cause of the 30 Hz
 composition, why the painter's CPU mean is higher than on 2026-12-27 on every
@@ -775,6 +782,33 @@ The evidence is in `docs/archive/2026-12-28-canvas-comparison-corrected/`, where
 `recompute.txt`. The rounds and the procedure are in
 `docs/design/android-toolchain.md`, "The six rows against the corrected Canvas
 (2026-12-28)".
+
+### `typography` in a transition, with the changed string set (2026-12-29)
+
+The Canvas now sets the readout's string when a commit changes it (issue #1524).
+Six rounds of this row on the same Pixel 5, from one unpatched player of
+`b434a096`, by the same rules. Milliseconds, means over the rounds:
+
+| comparison | painter | Canvas | difference |  band | painter above | verdict |
+| ---------- | ------: | -----: | ---------: | ----: | ------------- | ------- |
+| GPU        |   1.492 |  1.609 |     -0.118 | 0.044 | 0 of 6        | met     |
+| CPU        |   7.589 |  8.008 |     -0.419 | 0.167 | 0 of 6        | met     |
+| total      |   9.081 |  9.617 |     -0.536 | 0.159 | 0 of 6        | met     |
+
+**The verdicts do not change. The cost of setting the string is not measured**:
+no reading with and without it was taken in one session. The rules of this
+session predicted a higher CPU mean for the Canvas than on 2026-12-28, and it is
+0.034 ms lower, with the painter's 0.077 ms lower, both inside the bands. The
+pulse changes one string twice a second, so its cost is spread over about 30
+frames.
+
+`b434a096` compared the glyph ids alone. The version that was merged also
+compares the places of the glyphs, and creates a text object for a node that was
+empty at load. This row was not read again with it.
+
+Three launches composed about 33 frames per second, two of the painter and one
+of the Canvas. The rules refuse such a launch, and each was taken again in its
+place. The evidence is in `docs/archive/2026-12-29-canvas-text-change/`.
 
 ## Consequences
 
@@ -812,9 +846,10 @@ The evidence is in `docs/archive/2026-12-28-canvas-comparison-corrected/`, where
   per-scene cadence table to it. The first comparison against D1 is the section
   after it, "The Unity painter beside a faithful Canvas (2026-12-23)", and its
   raw readings are under `docs/archive/2026-12-23-v021-canvas-comparison/`. The
-  raw readings of the two later comparisons are under
-  `docs/archive/2026-12-27-canvas-comparison-retake/` and
-  `docs/archive/2026-12-28-canvas-comparison-corrected/`.
+  raw readings of the later comparisons are under
+  `docs/archive/2026-12-27-canvas-comparison-retake/`,
+  `docs/archive/2026-12-28-canvas-comparison-corrected/` and, for `typography`
+  in a transition alone, `docs/archive/2026-12-29-canvas-text-change/`.
 
 ## Alternatives considered
 

@@ -70,9 +70,10 @@ between the rounds was 0.080 ms.
 **The large rects cover 49 % of the drawable, not all of it.** They were
 authored to cover it, and under `-renderer` the player drew them at 1 px per
 document unit from the top left. The cause was found on 2026-12-24: the Canvas
-baseline saves the document camera's size after the first showcase scene has set
-it (issue #1510). The area below is the one measured on the screenshots, 1.2335
-megapixels per layer for the painter and 1.2312 for the Canvas.
+baseline of that player saved the document camera's size after the first
+showcase scene had set it (issue #1510, corrected on 2026-12-29). The area below
+is the one measured on the screenshots, 1.2335 megapixels per layer for the
+painter and 1.2312 for the Canvas.
 
 ## The terms
 

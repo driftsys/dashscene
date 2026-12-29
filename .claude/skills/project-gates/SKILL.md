@@ -449,7 +449,7 @@ documentation-only diff most jobs skip. Read the individual jobs.
                       pair of pictures to a band of its own, and holds what the
                       Canvas shades to `unity/demo/canvas-census.txt`. Run it for
                       a change of `Samples~/Showcase/Canvas*.cs`, of
-                      `DashsceneCanvasBaseline.cs` beside them, of
+                      `DashsceneCanvasBaseline.cs` or `DashsceneShowcase.cs` beside them, of
                       `unity/demo/SpriteBake.shader`, or of
                       `unity/demo-producer/src/canvas_fixture.rs`. `cycle`
                       reports too, bounded in two stages — up to 90 s for the

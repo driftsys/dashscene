@@ -3,7 +3,8 @@
 // Story #1444, fairness rule 4 of
 // `docs/decisions/the-unity-painter-is-measured-against-a-faithful-canvas.md`
 // D2: text is TextMeshPro on the same font files, one text object per glyph run,
-// with TextMeshPro's own typesetting. The record is explicit that the showcase is
+// with TextMeshPro's own typesetting; `CanvasScene.PlaceText` places one per text
+// node and says why. The record is explicit that the showcase is
 // not Latin only — `typography` carries three Noto Sans Arabic runs — so this
 // takes both families and TextMeshPro's own bidi, joining and mark placement for
 // the Arabic ones. That makes `typography`'s reading a comparison of two
@@ -76,7 +77,7 @@ namespace Driftsys.Dashscene.Samples
                 return null;
             }
 
-            var text = _runText(run);
+            var text = ReadText(run);
             if (string.IsNullOrEmpty(text))
             {
                 Refused++;
@@ -84,6 +85,9 @@ namespace Driftsys.Dashscene.Samples
             }
             return text;
         }
+
+        /// The producer's answer, without changing the refusal census.
+        public string ReadText(int run) => _runText?.Invoke(run);
 
         /// The font asset for a run's atlas slot, or null when there is none.
         ///

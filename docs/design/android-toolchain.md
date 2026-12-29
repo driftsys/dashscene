@@ -2248,6 +2248,9 @@ The rule, the verdicts and the owner's rulings are in
 `recompute.py` derives the times of the painter and the Canvas from the logs, as
 `recompute.txt`; the floor rows are in each session's tables.
 
+`typography` in a transition was read again on 2026-12-29. That reading is in
+the same record, in the section after it, and has an archive of its own.
+
 **Six rounds of the six rows** (`retake2-1504/`), timed from 00:17 to 02:19, by
 the procedure of the section above: five launches of 25 s per entry and two for
 the cadence in a round, even rounds in reverse order. The battery read 24.5 to

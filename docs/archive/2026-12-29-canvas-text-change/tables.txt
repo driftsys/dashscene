@@ -1,0 +1,16 @@
+round renderer  GPU    CPU    SUM    unread/frames composed missed
+1     painter  1.478 7.626 9.104  0/1200  1516 4
+1     canvas   1.608 7.977 9.585  271/1200  1479 31
+2     painter  1.482 7.519 9.001  0/1200  1487 22
+2     canvas   1.610 8.009 9.619  257/1200  1492 18
+3     painter  1.482 7.553 9.035  0/1200  1495 19
+3     canvas   1.610 7.995 9.605  277/1200  1504 11
+4     painter  1.518 7.607 9.125  232/1200  1469 37
+4     canvas   1.608 8.043 9.651  286/1200  1500 10
+5     painter  1.516 7.544 9.060  233/1200  1469 38
+5     canvas   1.608 8.033 9.641  245/1200  1473 34
+6     painter  1.474 7.687 9.161  0/1200  1484 23
+6     canvas   1.612 7.991 9.603  228/1200  1464 44
+GPU: painter 1.492 canvas 1.609 difference -0.118 band 0.044 SE 0.009 painter above in 0 of 6: met
+CPU: painter 7.589 canvas 8.008 difference -0.419 band 0.167 SE 0.031 painter above in 0 of 6: met
+SUM: painter 9.081 canvas 9.617 difference -0.536 band 0.159 SE 0.027 painter above in 0 of 6: met
