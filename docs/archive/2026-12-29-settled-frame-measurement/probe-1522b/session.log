@@ -1,0 +1,110 @@
+2026-12-29 01:18:05 Part 2 user override: wait for battery <=38 C and status zero before launch or retake. Server already running.
+2026-12-29 01:18:07 RULES sha256 5761a25f75949506b68c4e9e057c3fbae5d7b5dc037f9dc22ea512ef3e56d731
+2026-12-29 01:18:18 b'Performing Streamed Install\nSuccess\n'
+2026-12-29 01:18:18 verified 282bb321048e81ba7b2b10f342fc2d49c39ee2bf5e0b5a80a15a56e1062989fd
+2026-12-29 01:18:25 ('delay-a-1-0', 'start', (232, 0))
+2026-12-29 01:20:23 ('delay-a-1-0', 'end', (234, 0))
+2026-12-29 01:20:47 ('delay-a-2-0', 'start', (234, 0))
+2026-12-29 01:22:45 ('delay-a-2-0', 'end', (238, 0))
+2026-12-29 01:23:01 ('delay-a-4-0', 'start', (239, 0))
+2026-12-29 01:24:59 ('delay-a-4-0', 'end', (242, 0))
+2026-12-29 01:25:07 ('delay-a-6-0', 'start', (242, 0))
+2026-12-29 01:27:06 ('delay-a-6-0', 'end', (244, 0))
+2026-12-29 01:27:14 ('delay-a-12-0', 'start', (244, 0))
+2026-12-29 01:29:15 ('delay-a-12-0', 'end', (245, 0))
+2026-12-29 01:29:22 ('delay-a-60-0', 'start', (245, 0))
+2026-12-29 01:32:05 ('delay-a-60-0', 'end', (246, 0))
+2026-12-29 01:32:05 ('invalid', 'delay-a-60-0', "invalid window or pairs ValueError('max() iterable argument is empty')")
+2026-12-29 01:32:12 ('delay-a-60-1', 'start', (246, 0))
+2026-12-29 01:34:49 ('delay-a-60-1', 'end', (246, 0))
+2026-12-29 01:34:56 ('r1-painter-1-0', 'start', (246, 0))
+2026-12-29 01:35:34 ('r1-painter-1-0', 'end', (246, 0))
+2026-12-29 01:35:34 {'cpu': 435.5384042891783, 'gpu': 121.52064535012897, 'render': 59.98680916805479, 'composed': 1489.0, 'missed': 18.0, 'present': 49.587445846134884, 'averageFPS': 62.284, 'engine': 236.97632590078658, 'updates': 59.98680916805479, 'samples': 59.98680916805479, 'display': 59.49694348500793, 'seconds': 25.026495695114136, 'unitySeconds': 24.45537644601427}
+2026-12-29 01:35:41 ('r1-painter-2-0', 'start', (246, 0))
+2026-12-29 01:36:19 ('r1-painter-2-0', 'end', (246, 0))
+2026-12-29 01:36:19 {'cpu': 252.60448601264667, 'gpu': 44.567750647986166, 'render': 29.99666275081009, 'composed': 754.0, 'missed': 318.0, 'present': 30.056736310365554, 'averageFPS': 30.303, 'engine': 120.55569079485683, 'updates': 60.03375227082612, 'samples': 60.03375227082612, 'display': 30.13667443885057, 'seconds': 25.019349813461304, 'unitySeconds': 24.736085015989374}
+2026-12-29 01:36:25 ('r1-painter-4-0', 'start', (246, 0))
+2026-12-29 01:37:03 ('r1-painter-4-0', 'end', (247, 0))
+2026-12-29 01:37:03 {'cpu': 73.99525222723976, 'gpu': 19.06502165032044, 'render': 6.007384756389575, 'composed': 153.0, 'missed': 134.0, 'present': 5.999615045451872, 'averageFPS': 5.947, 'engine': 25.555480278403156, 'updates': 24.0295390255583, 'samples': 24.0295390255583, 'display': 6.119607346360909, 'seconds': 25.001604080200195, 'unitySeconds': 24.636344433005434}
+2026-12-29 01:37:10 ('r1-painter-6-0', 'start', (247, 0))
+2026-12-29 01:37:48 ('r1-painter-6-0', 'end', (247, 0))
+2026-12-29 01:37:48 {'cpu': 65.12658154534043, 'gpu': 13.45577117283694, 'render': 3.7712278709542626, 'composed': 95.0, 'missed': 80.0, 'present': 3.715811094304699, 'averageFPS': 3.708, 'engine': 15.661144888544227, 'updates': 22.627367225725575, 'samples': 22.627367225725575, 'display': 3.7957210103112518, 'seconds': 25.028182983398438, 'unitySeconds': 24.66040323796915}
+2026-12-29 01:37:55 ('r1-painter-12-0', 'start', (247, 0))
+2026-12-29 01:38:33 ('r1-painter-12-0', 'end', (248, 0))
+2026-12-29 01:38:33 {'cpu': 90.73488070061565, 'gpu': 10.115526528410218, 'render': 5.000367923214017, 'composed': 126.0, 'missed': 126.0, 'present': 4.956442822412485, 'averageFPS': 5.0, 'engine': 69.07042900910301, 'updates': 60.0044150785682, 'samples': 60.0044150785682, 'display': 5.036385448580428, 'seconds': 25.017942190170288, 'unitySeconds': 24.59818995097885}
+2026-12-29 01:38:39 ('r1-painter-60-0', 'start', (248, 0))
+2026-12-29 01:39:17 ('r1-painter-60-0', 'end', (248, 0))
+2026-12-29 01:39:17 {'cpu': 55.21597066091704, 'gpu': 2.033366872704657, 'render': 1.0000004906665692, 'composed': 27.0, 'missed': 27.0, 'present': 0.9202661776819507, 'averageFPS': 1.0, 'engine': 11.163228851011489, 'updates': 60.000029439994144, 'samples': 60.000029439994144, 'display': 1.0803124694527249, 'seconds': 24.99276900291443, 'unitySeconds': 23.99998822400812}
+2026-12-29 01:39:24 ('r2-painter-60-0', 'start', (248, 0))
+2026-12-29 01:40:02 ('r2-painter-60-0', 'end', (248, 0))
+2026-12-29 01:40:02 ('invalid', 'r2-painter-60-0', 'invalid window or pairs AssertionError()')
+2026-12-29 01:40:08 ('r2-painter-60-1', 'start', (248, 0))
+2026-12-29 01:40:46 ('r2-painter-60-1', 'end', (248, 0))
+2026-12-29 01:40:46 ('invalid', 'r2-painter-60-1', 'invalid window or pairs AssertionError()')
+2026-12-29 01:40:53 ('r2-painter-60-2', 'start', (248, 0))
+2026-12-29 01:41:30 ('r2-painter-60-2', 'end', (248, 0))
+2026-12-29 01:41:30 {'cpu': 55.58029732483042, 'gpu': 2.028055222421579, 'render': 1.0001143947933229, 'composed': 25.0, 'missed': 25.0, 'present': 0.9196739845115826, 'averageFPS': 1.0, 'engine': 10.156399655040955, 'updates': 60.00686368759936, 'samples': 60.00686368759936, 'display': 0.9996456353386767, 'seconds': 25.008862257003784, 'unitySeconds': 23.99725483899238}
+2026-12-29 01:41:37 ('r2-painter-12-0', 'start', (248, 0))
+2026-12-29 01:42:15 ('r2-painter-12-0', 'end', (248, 0))
+2026-12-29 01:42:15 {'cpu': 49.51202607998809, 'gpu': 6.211295101536375, 'render': 1.8246929840605142, 'composed': 47.0, 'missed': 43.0, 'present': 1.756878344773771, 'averageFPS': 1.833, 'engine': 11.93878693380358, 'updates': 21.89631580872617, 'samples': 21.89631580872617, 'display': 1.8766655046447098, 'seconds': 25.04442048072815, 'unitySeconds': 24.66168303001905}
+2026-12-29 01:42:21 ('r2-painter-6-0', 'start', (248, 0))
+2026-12-29 01:42:59 ('r2-painter-6-0', 'end', (248, 0))
+2026-12-29 01:42:59 {'cpu': 130.31543346418854, 'gpu': 20.095177890654377, 'render': 10.000385356827447, 'composed': 251.0, 'missed': 251.0, 'present': 9.953540776865934, 'averageFPS': 9.804, 'engine': 107.93024004949181, 'updates': 60.04346599016973, 'samples': 60.04346599016973, 'display': 10.033488895555621, 'seconds': 25.016223430633545, 'unitySeconds': 24.299063618993387}
+2026-12-29 01:43:06 ('r2-painter-4-0', 'start', (248, 0))
+2026-12-29 01:43:44 ('r2-painter-4-0', 'end', (248, 0))
+2026-12-29 01:43:44 {'cpu': 158.30216472830566, 'gpu': 31.256470248352297, 'render': 14.999980290707077, 'composed': 377.0, 'missed': 337.0, 'present': 14.950760002117756, 'averageFPS': 15.069, 'engine': 64.326084637347, 'updates': 59.99992116282831, 'samples': 59.99992116282831, 'display': 15.070685884487684, 'seconds': 25.015450716018677, 'unitySeconds': 24.533365569019224}
+2026-12-29 01:43:50 ('r2-painter-2-0', 'start', (248, 0))
+2026-12-29 01:44:28 ('r2-painter-2-0', 'end', (248, 0))
+2026-12-29 01:44:28 {'cpu': 259.0457745588859, 'gpu': 44.53544378771703, 'render': 29.99897262869119, 'composed': 754.0, 'missed': 347.0, 'present': 30.062102232759603, 'averageFPS': 30.304, 'engine': 122.20704283914222, 'updates': 60.038429700875895, 'samples': 60.038429700875895, 'display': 30.142054632314814, 'seconds': 25.014883995056152, 'unitySeconds': 24.70084589801263}
+2026-12-29 01:44:35 ('r2-painter-1-0', 'start', (248, 0))
+2026-12-29 01:45:13 ('r2-painter-1-0', 'end', (248, 0))
+2026-12-29 01:45:13 {'cpu': 435.9354433221083, 'gpu': 121.97179100747263, 'render': 59.990260431753114, 'composed': 1442.0, 'missed': 66.0, 'present': 20.458198623365668, 'averageFPS': 60.858, 'engine': 229.55249629088843, 'updates': 59.990260431753114, 'samples': 59.990260431753114, 'display': 57.618598466588466, 'seconds': 25.026641368865967, 'unitySeconds': 24.870703831955325}
+2026-12-29 01:45:19 ('r3-painter-1-0', 'start', (248, 0))
+2026-12-29 01:45:57 ('r3-painter-1-0', 'end', (248, 0))
+2026-12-29 01:45:57 {'cpu': 434.99816469472034, 'gpu': 122.19822377524864, 'render': 59.99041035432307, 'composed': 1367.0, 'missed': 141.0, 'present': 14.03348858528004, 'averageFPS': 60.134, 'engine': 217.47557325537116, 'updates': 59.99041035432307, 'samples': 59.99041035432307, 'display': 54.654640729566424, 'seconds': 25.01159977912903, 'unitySeconds': 24.920649670006238}
+2026-12-29 01:46:04 ('r3-painter-2-0', 'start', (248, 0))
+2026-12-29 01:46:42 ('r3-painter-2-0', 'end', (248, 0))
+2026-12-29 01:46:42 {'cpu': 257.5136796157378, 'gpu': 45.050425959721636, 'render': 29.997141544195543, 'composed': 754.0, 'missed': 397.0, 'present': 30.06992035264516, 'averageFPS': 30.303, 'engine': 121.39350804811113, 'updates': 59.994283088391086, 'samples': 59.994283088391086, 'display': 30.149893545072405, 'seconds': 25.00838017463684, 'unitySeconds': 24.50233462802134}
+2026-12-29 01:46:49 ('r3-painter-4-0', 'start', (248, 0))
+2026-12-29 01:47:27 ('r3-painter-4-0', 'end', (249, 0))
+2026-12-29 01:47:27 {'cpu': 159.39774143513517, 'gpu': 31.371893964940526, 'render': 14.998770526127744, 'composed': 376.0, 'missed': 353.0, 'present': 14.941041427754525, 'averageFPS': 15.047, 'engine': 105.63096568224982, 'updates': 59.99508210451098, 'samples': 59.99508210451098, 'display': 15.020940045015246, 'seconds': 25.0317223072052, 'unitySeconds': 24.53534437099006}
+2026-12-29 01:47:33 ('r3-painter-6-0', 'start', (249, 0))
+2026-12-29 01:48:11 ('r3-painter-6-0', 'end', (250, 0))
+2026-12-29 01:48:11 {'cpu': 134.72102464043024, 'gpu': 20.195851775252542, 'render': 9.999315873130264, 'composed': 252.0, 'missed': 252.0, 'present': 9.95416472862526, 'averageFPS': 9.804, 'engine': 134.12605342092772, 'updates': 60.11734441942689, 'samples': 60.11734441942689, 'display': 10.074094424150866, 'seconds': 25.014655351638794, 'unitySeconds': 24.70168990897946}
+2026-12-29 01:48:18 ('r3-painter-12-0', 'start', (250, 0))
+2026-12-29 01:48:56 ('r3-painter-12-0', 'end', (250, 0))
+2026-12-29 01:48:56 {'cpu': 91.08567036065875, 'gpu': 10.109308766618675, 'render': 5.00002701498865, 'composed': 126.0, 'missed': 125.0, 'present': 4.953782072246353, 'averageFPS': 5.0, 'engine': 69.5151454244596, 'updates': 60.000324179863796, 'samples': 60.000324179863796, 'display': 5.033681783089037, 'seconds': 25.03137969970703, 'unitySeconds': 24.599867086973973}
+2026-12-29 01:49:03 ('r3-painter-60-0', 'start', (250, 0))
+2026-12-29 01:49:41 ('r3-painter-60-0', 'end', (250, 0))
+2026-12-29 01:49:41 {'cpu': 56.3784900867995, 'gpu': 2.0245965686507787, 'render': 1.0001083799934738, 'composed': 25.0, 'missed': 25.0, 'present': 0.9196491290754528, 'averageFPS': 1.0, 'engine': 11.195728527875078, 'updates': 60.00650279960843, 'samples': 60.00650279960843, 'display': 0.9996186185602749, 'seconds': 25.009538173675537, 'unitySeconds': 23.997399162035432}
+2026-12-29 01:49:47 ('delay-boost-60-0', 'start', (250, 0))
+2026-12-29 01:51:52 ('delay-boost-60-0', 'end', (251, 0))
+2026-12-29 01:52:13 ('invalid', 'delay-boost-60-0', "invalid window or pairs AssertionError('Update discontinuity')")
+2026-12-29 01:52:19 ('delay-boost-60-1', 'start', (252, 0))
+2026-12-29 01:54:25 ('delay-boost-60-1', 'end', (258, 0))
+2026-12-29 01:54:45 ('invalid', 'delay-boost-60-1', "invalid window or pairs AssertionError('Update discontinuity')")
+2026-12-29 01:54:52 ('delay-boost-60-2', 'start', (258, 0))
+2026-12-29 01:57:04 ('delay-boost-60-2', 'end', (265, 0))
+2026-12-29 01:57:25 ('invalid', 'delay-boost-60-2', "invalid window or pairs AssertionError('Update discontinuity')")
+2026-12-29 01:57:27 b'Performing Streamed Install\nSuccess\n'
+2026-12-29 01:57:28 verified c9c187ba3fd33f1cf2eaf2fa94299c02338444872c0b1cc89ca3d8b2f41f99df
+Post-session checks. The first A60 delay had a 4.846 s gap ending at frame 1020. No gap started in its three-second pre-window. Round two cost 60 totals spanned 21.9975 and 21.6636 s before passing. Boost exhausted both retakes. See logs/continuity.txt. No B or boost cost. Thermalservice grep -m1 sometimes closed the pipe early after reading status. Both values parsed. All matching layer buckets are in votes.csv, since tables.txt takes only the first. Original APK and settings verified against phone-as-found.txt.
+2026-12-29 01:59:44 Part 3 APK B only. Boost closed without a valid result. Delay 1 then 60, cost 1 then 60. See b-accepted.
+2026-12-29 01:59:46 saved and verified c9c187ba3fd33f1cf2eaf2fa94299c02338444872c0b1cc89ca3d8b2f41f99df
+2026-12-29 01:59:46 RULES sha256 5761a25f75949506b68c4e9e057c3fbae5d7b5dc037f9dc22ea512ef3e56d731
+2026-12-29 01:59:57 b'Performing Streamed Install\nSuccess\n'
+2026-12-29 01:59:57 verified 25c621e697b557340eb771b172e3e84c21d88d4e6ba7a7f5ca08696cc0446039
+2026-12-29 02:00:03 ('b-delay-1-0', 'start', (265, 0))
+2026-12-29 02:02:02 ('b-delay-1-0', 'end', (264, 0))
+2026-12-29 02:02:10 ('b-delay-60-0', 'start', (264, 0))
+2026-12-29 02:04:14 ('b-delay-60-0', 'end', (264, 0))
+2026-12-29 02:04:21 ('b-cost-1-0', 'start', (264, 0))
+2026-12-29 02:04:59 ('b-cost-1-0', 'end', (264, 0))
+2026-12-29 02:04:59 {'cpu': 368.7375483629935, 'gpu': 121.84783934523618, 'render': 57.71809658890251, 'composed': 1449.0, 'missed': 58.0, 'present': 57.80750081053647, 'averageFPS': 59.944, 'engine': 229.56609003636922, 'updates': 57.71809658890251, 'samples': 57.71809658890251, 'display': 57.88740060433127, 'seconds': 25.03135371208191, 'unitySeconds': 24.325126485025976}
+2026-12-29 02:05:06 ('b-cost-60-0', 'start', (264, 0))
+2026-12-29 02:05:45 ('b-cost-60-0', 'end', (264, 0))
+2026-12-29 02:05:45 {'cpu': 66.3703782336144, 'gpu': 3.4385160535770116, 'render': 0.9998367087096535, 'composed': 25.0, 'missed': 23.0, 'present': 0.9195895779356211, 'averageFPS': 1.0, 'engine': 4.277690823623136, 'updates': 59.99020252257921, 'samples': 59.99020252257921, 'display': 0.9995538890604578, 'seconds': 25.011157751083374, 'unitySeconds': 24.00391963100992}
+2026-12-29 02:05:47 b'Performing Streamed Install\nSuccess\n'
+2026-12-29 02:05:48 verified c9c187ba3fd33f1cf2eaf2fa94299c02338444872c0b1cc89ca3d8b2f41f99df
+2026-12-29 02:05:52 ('restored', ['0', '0', '15'], False, True, (264, 0))
+Part 3 complete. All four B launches passed first time. Thermalservice occasionally reported a broken pipe after grep -m1 read the status. Both readings parsed throughout. All readable B votes 0.00, compatibility undefined. Phone comparison verified. See logs/b-check.txt, b-votes.csv and APK B sections.

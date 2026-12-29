@@ -1,0 +1,125 @@
+diff --git a/unity/com.driftsys.dashscene/Samples~/Showcase/DashsceneCanvasBaseline.cs b/unity/com.driftsys.dashscene/Samples~/Showcase/DashsceneCanvasBaseline.cs
+index 3b69cd2f..92a37126 100644
+--- a/unity/com.driftsys.dashscene/Samples~/Showcase/DashsceneCanvasBaseline.cs
++++ b/unity/com.driftsys.dashscene/Samples~/Showcase/DashsceneCanvasBaseline.cs
+@@ -325,7 +325,18 @@ namespace Driftsys.Dashscene.Samples
+                      + "after JudgeFrames, and a judged run pulses on its own frame count.");
+                 return;
+             }
++            if (Array.IndexOf(args, "-interval") >= 0
++                && (!int.TryParse(ArgumentAfter(args, "-interval"), out _interval) || _interval < 1))
++            {
++                Fail("-interval requires a positive integer.");
++                return;
++            }
++            Debug.Log($"[showcase] interval: {_interval}");
+             _pulseSeconds = pulse.Value;
++            _delay = _pulseSeconds > 0 && Array.IndexOf(args, "-interval") >= 0;
++            _probe = _renderer != Renderer.Canvas && Array.IndexOf(args, "-interval") >= 0;
++            if (_probe)
++                RenderPipelineManager.beginCameraRendering += ProbeCamera;
+             Debug.Log($"[showcase] pulse: "
+                       + (_pulseSeconds > 0.0f
+                           ? "every " + _pulseSeconds.ToString("R", CultureInfo.InvariantCulture) + " s"
+@@ -382,6 +393,60 @@ namespace Driftsys.Dashscene.Samples
+             Show(0);
+         }
+ 
++        private int _interval = 1;
++        private bool _probe, _delay, _waiting;
++        private double _lastDraw, _nextReport, _gpuMs, _lastRender;
++        private int _lastCameraFrame = -1, _renders, _samples;
++        private ulong _lastStart;
++        private readonly FrameTiming[] _latest = new FrameTiming[1];
++
++        private void ProbeCamera(ScriptableRenderContext context, Camera camera)
++        {
++            if (camera.cameraType != CameraType.Game || _lastCameraFrame == Time.frameCount)
++                return;
++            _lastCameraFrame = Time.frameCount;
++            _lastRender = Time.realtimeSinceStartupAsDouble;
++            _renders++;
++            if (_waiting)
++            {
++                _waiting = false;
++                Debug.Log($"[probe] render {_lastCameraFrame} {_lastRender:R} {OnDemandRendering.willCurrentFrameRender}");
++            }
++        }
++
++        private void Probe(bool needsFrame, bool advanced)
++        {
++            if (_interval > 1)
++                OnDemandRendering.renderFrameInterval = needsFrame ? 1 : _interval;
++
++            var now = Time.realtimeSinceStartupAsDouble;
++            if (_delay)
++            {
++                if (advanced && _lastDraw > 0 && now - _lastDraw >= 2)
++                {
++                    _waiting = true;
++                    Debug.Log($"[probe] advance {Time.frameCount} {now:R} {OnDemandRendering.willCurrentFrameRender} {now - _lastDraw:R}");
++                }
++                if (needsFrame)
++                    _lastDraw = now;
++                return;
++            }
++
++            // Push already captured this timing. Count each completed record once.
++            if (FrameTimingManager.GetLatestTimings(1, _latest) > 0
++                && _latest[0].frameStartTimestamp > _lastStart)
++            {
++                _lastStart = _latest[0].frameStartTimestamp;
++                _gpuMs += _latest[0].gpuFrameTime;
++                _samples++;
++            }
++            if (now >= _nextReport)
++            {
++                _nextReport = now + 0.5;
++                Debug.Log($"[probe] totals {now:R} {_renders} {_samples} {_gpuMs:R} {_lastRender:R} {Time.frameCount} {OnDemandRendering.renderFrameInterval}");
++            }
++        }
++
+         private void Update()
+         {
+             if (_failed || TotalCount == 0)
+@@ -408,6 +473,11 @@ namespace Driftsys.Dashscene.Samples
+             // deliberately did not draw is still an entry it reached.
+             if (_renderer == Renderer.None)
+             {
++                if (_probe)
++                {
++                    _settle.NoteExtent(Screen.width, Screen.height);
++                    Probe(_settle.ShouldDraw(false), false);
++                }
+                 if (!_reported)
+                 {
+                     _reported = true;
+@@ -443,7 +513,10 @@ namespace Driftsys.Dashscene.Samples
+                 // the extent instead — the first `NoteExtent` above is a change
+                 // from the extent it starts at, so the first frame draws
+                 // whatever the tick reports.
+-                if (!_settle.ShouldDraw(advanced))
++                var needsFrame = _settle.ShouldDraw(advanced);
++                if (_probe)
++                    Probe(needsFrame, advanced);
++                if (!needsFrame)
+                 {
+                     _skippedFrames++;
+ 
+@@ -807,6 +880,8 @@ namespace Driftsys.Dashscene.Samples
+         /// with.
+         private void Show(int index)
+         {
++            if (_probe)
++                _settle.ForceRedraw();
+             _index = index;
+             _entryLabel = Label(index);
+             _sinceSwitch = 0.0f;
+@@ -1319,6 +1394,7 @@ namespace Driftsys.Dashscene.Samples
+ 
+         private void OnDestroy()
+         {
++            RenderPipelineManager.beginCameraRendering -= ProbeCamera;
+             TearDownScene();
+ 
+             // A `ProfilerRecorder` holds a native handle and accumulates while

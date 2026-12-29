@@ -42,6 +42,9 @@ Notes:
   paint and clip code chosen per run; and a third in the night of 2026-12-25 to
   26, which reads the test for an edge width of zero, programs for square solids
   and per gradient type, and strokes with a hole.
+- [unity-on-demand-rendering.md](unity-on-demand-rendering.md) — the cost of
+  rendering less often while settled and the delay from a scheduled change to
+  the start of camera rendering on the Pixel 5 (2026-12-29, story #1522).
 - [rendering-and-painters.md](rendering-and-painters.md) — the SDF-quad-atlas
   model and why it is fast, the tiered backends (Unity / trimmed-Skia / lean),
   the Skia trim profile, and the Unity painter internals (BRG, Burst, lit/unlit,

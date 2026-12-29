@@ -1,0 +1,122 @@
+Scratch worktree 0525198aeb789995dfe4865dbb52783e69a7c104
+gh issue view 1522 -R driftsys/dashscene --comments and --json body returned HTTP 401. Read the body and comments through gh api instead.
+./bootstrap found installed tools, then failed while configuring Git hooks.
+error: could not lock config file <worktrees>/dashscene-staging/.git/config: Operation not permitted
+error: failed to set core.hooksPath
+No hook or primary checkout edits made.
+bash scripts/build.sh started 23:29:20 CET. See logs/build.log.
+23:47 CET Unity stalled in DemoFonts.Create after two readonly database errors. No APK or device session. See BLOCKED.md.
+2026-12-29 00:01:26 b'Performing Streamed Install\nSuccess\n'
+2026-12-29 00:01:26 verified 8a6929137ff804b8c1fe4774e6afeeb11ac2bbdd040c307328c5205b6e9f7567
+2026-12-29 00:01:26 ('r1-painter-1-0', 'start', (235, 0))
+2026-12-29 00:02:06 ('r1-painter-1-0', 'end', (235, 0))
+2026-12-29 00:02:06 {'cpu': 438.0443012230688, 'gpu': 121.43582016300469, 'render': 59.99334016871452, 'composed': 1503.0, 'missed': 3.0, 'present': 52.197614726033564, 'averageFPS': 62.345, 'engine': 237.01841736338784, 'updates': 59.99334016871452, 'samples': 59.99334016871452, 'display': 60.07122123524383, 'seconds': 25.02030038833618, 'unitySeconds': 24.502719732990954}
+2026-12-29 00:02:06 ('r1-painter-60-0', 'start', (235, 0))
+2026-12-29 00:02:46 ('r1-painter-60-0', 'end', (235, 0))
+2026-12-29 00:02:46 ('invalid', 'r1-painter-60-0', 'invalid window or pairs AssertionError()')
+2026-12-29 00:02:46 ('r1-painter-60-1', 'start', (235, 0))
+2026-12-29 00:03:25 ('r1-painter-60-1', 'end', (236, 0))
+2026-12-29 00:03:25 {'cpu': 56.369335906129635, 'gpu': 3.1478935050948853, 'render': 1.0002394650777593, 'composed': 26.0, 'missed': 26.0, 'present': 0.9194998055609798, 'averageFPS': 1.0, 'engine': 0.0, 'updates': 60.01436790466556, 'samples': 60.01436790466556, 'display': 1.0394345628080641, 'seconds': 25.013599634170532, 'unitySeconds': 23.994254214048855}
+2026-12-29 00:03:25 ('r1-none-1-0', 'start', (236, 0))
+2026-12-29 00:04:03 ('r1-none-1-0', 'end', (237, 0))
+2026-12-29 00:04:03 {'cpu': 396.554789200049, 'gpu': 72.29734896454117, 'render': 59.99766401177217, 'composed': 1507.0, 'missed': 0.0, 'present': 60.162798159886464, 'averageFPS': 62.451, 'engine': 0.0, 'updates': 59.99766401177217, 'samples': 59.99766401177217, 'display': 60.24274872222519, 'seconds': 25.015458822250366, 'unitySeconds': 24.500953898997977}
+2026-12-29 00:04:06 b'Performing Streamed Install\nSuccess\n'
+2026-12-29 00:04:06 verified c9c187ba3fd33f1cf2eaf2fa94299c02338444872c0b1cc89ca3d8b2f41f99df
+Rotation 1 lost after first run. Reserved next empty directories to stop before further launches and restore. Exclude portrait r1-painter-60-0 (also short), r1-painter-60-1 and r1-none-1-0. Resume in order, counting all attempts. Enforce original rotation before every launch and check drawable.
+2026-12-29 00:04:35 b'Performing Streamed Install\nSuccess\n'
+2026-12-29 00:04:35 verified 8a6929137ff804b8c1fe4774e6afeeb11ac2bbdd040c307328c5205b6e9f7567
+2026-12-29 00:04:36 ('r1-painter-60-2', 'start', (237, 0))
+2026-12-29 00:05:15 ('r1-painter-60-2', 'end', (238, 0))
+2026-12-29 00:05:15 {'cpu': 53.552239052851256, 'gpu': 2.0340023400451974, 'render': 1.0002008587113775, 'composed': 27.0, 'missed': 26.0, 'present': 0.9191802225489394, 'averageFPS': 1.0, 'engine': 10.590874452923883, 'updates': 60.012051522682654, 'samples': 60.012051522682654, 'display': 1.0790376525574505, 'seconds': 25.02229642868042, 'unitySeconds': 23.99518035899382}
+2026-12-29 00:05:15 ('r1-none-1-1', 'start', (238, 0))
+2026-12-29 00:05:19 ('r1-none-1-1', 'end', (238, 0))
+2026-12-29 00:05:21 b'Performing Streamed Install\nSuccess\n'
+2026-12-29 00:05:21 verified c9c187ba3fd33f1cf2eaf2fa94299c02338444872c0b1cc89ca3d8b2f41f99df
+r1-none-1-1 opened portrait despite rotation readback 1. No cost window. Restore verified. Reapply both rotation settings after transition before every launch. All requested Unity arguments matched.
+2026-12-29 00:06:01 b'Performing Streamed Install\nSuccess\n'
+2026-12-29 00:06:02 verified 8a6929137ff804b8c1fe4774e6afeeb11ac2bbdd040c307328c5205b6e9f7567
+2026-12-29 00:06:11 b'Performing Streamed Install\nSuccess\n'
+2026-12-29 00:06:11 verified c9c187ba3fd33f1cf2eaf2fa94299c02338444872c0b1cc89ca3d8b2f41f99df
+Preflight stopped before am start. Launcher remains portrait with user_rotation 1. Check actual Unity drawable as before.
+2026-12-29 00:06:34 b'Performing Streamed Install\nSuccess\n'
+2026-12-29 00:06:34 verified 8a6929137ff804b8c1fe4774e6afeeb11ac2bbdd040c307328c5205b6e9f7567
+2026-12-29 00:06:40 ('r1-none-1-2', 'start', (239, 0))
+2026-12-29 00:07:18 ('r1-none-1-2', 'end', (240, 0))
+2026-12-29 00:07:18 {'cpu': 394.2888889085926, 'gpu': 41.37549789065168, 'render': 60.0010863019874, 'composed': 1504.0, 'missed': 2.0, 'present': 54.864539105739254, 'averageFPS': 62.403, 'engine': 237.50491082548157, 'updates': 60.0010863019874, 'samples': 60.0010863019874, 'display': 60.14305161445469, 'seconds': 25.007045030593872, 'unitySeconds': 24.432890975032933}
+2026-12-29 00:07:25 ('r1-none-60-0', 'start', (240, 0))
+2026-12-29 00:08:03 ('r1-none-60-0', 'end', (240, 0))
+2026-12-29 00:08:03 {'cpu': 50.907464495477704, 'gpu': 0.6671849188482222, 'render': 1.000213882776124, 'composed': 27.0, 'missed': 25.0, 'present': 0.9620308251113897, 'averageFPS': 1.0, 'engine': 10.26166213452149, 'updates': 60.01283296656744, 'samples': 60.01283296656744, 'display': 1.0822846782503135, 'seconds': 24.94722557067871, 'unitySeconds': 23.994867911038458}
+2026-12-29 00:08:09 ('r2-none-60-0', 'start', (240, 0))
+2026-12-29 00:08:47 ('r2-none-60-0', 'end', (240, 0))
+2026-12-29 00:08:47 {'cpu': 41.17622005121573, 'gpu': 0.6623089529667738, 'render': 1.0002684558087187, 'composed': 26.0, 'missed': 26.0, 'present': 0.9594459041059976, 'averageFPS': 1.0, 'engine': 11.313866055043265, 'updates': 60.01610734852313, 'samples': 60.01610734852313, 'display': 1.039399729448164, 'seconds': 25.014437913894653, 'unitySeconds': 24.99329040601151}
+2026-12-29 00:08:54 ('r2-none-1-0', 'start', (240, 0))
+2026-12-29 00:09:31 ('r2-none-1-0', 'end', (241, 0))
+2026-12-29 00:09:32 {'cpu': 393.7909134949796, 'gpu': 34.687448365515415, 'render': 59.99352155389109, 'composed': 1506.0, 'missed': 2.0, 'present': 54.93083402457887, 'averageFPS': 62.449, 'engine': 238.7248470907042, 'updates': 59.99352155389109, 'samples': 59.99352155389109, 'display': 60.20803205314103, 'seconds': 25.01327395439148, 'unitySeconds': 24.419303319009487}
+2026-12-29 00:09:38 ('r2-painter-60-0', 'start', (241, 0))
+2026-12-29 00:10:16 ('r2-painter-60-0', 'end', (241, 0))
+2026-12-29 00:10:16 {'cpu': 55.977855516198474, 'gpu': 2.039902124995068, 'render': 1.0000817712273786, 'composed': 26.0, 'missed': 25.0, 'present': 0.9196361977661177, 'averageFPS': 1.0, 'engine': 10.395887453008287, 'updates': 60.00490627364272, 'samples': 60.00490627364272, 'display': 1.0395887453008288, 'seconds': 25.009889841079712, 'unitySeconds': 23.998037651006598}
+2026-12-29 00:10:22 ('r2-painter-1-0', 'start', (241, 0))
+2026-12-29 00:11:00 ('r2-painter-1-0', 'end', (243, 0))
+2026-12-29 00:11:00 {'cpu': 440.21385152648276, 'gpu': 121.47810648449047, 'render': 59.99504583827559, 'composed': 1503.0, 'missed': 5.0, 'present': 49.73896742043093, 'averageFPS': 62.287, 'engine': 239.0562728576421, 'updates': 59.99504583827559, 'samples': 59.99504583827559, 'display': 60.09458845089042, 'seconds': 25.010571479797363, 'unitySeconds': 24.88538810395403}
+2026-12-29 00:11:07 ('r3-painter-1-0', 'start', (243, 0))
+2026-12-29 00:11:45 ('r3-painter-1-0', 'end', (243, 0))
+2026-12-29 00:11:45 {'cpu': 445.1753033990839, 'gpu': 121.1726130892756, 'render': 59.986683066244275, 'composed': 1506.0, 'missed': 1.0, 'present': 57.5051401787506, 'averageFPS': 62.451, 'engine': 240.82996855542686, 'updates': 59.986683066244275, 'samples': 59.986683066244275, 'display': 60.18258589937346, 'seconds': 25.023849964141846, 'unitySeconds': 24.372076022031248}
+2026-12-29 00:11:51 ('r3-painter-60-0', 'start', (243, 0))
+2026-12-29 00:12:29 ('r3-painter-60-0', 'end', (244, 0))
+2026-12-29 00:12:29 {'cpu': 57.14344054107669, 'gpu': 2.036361656685014, 'render': 1.000167806153679, 'composed': 25.0, 'missed': 25.0, 'present': 0.9190903024089259, 'averageFPS': 1.0, 'engine': 10.709719729043973, 'updates': 60.01006836922074, 'samples': 60.01006836922074, 'display': 0.9990111982705716, 'seconds': 25.024744510650635, 'unitySeconds': 23.99597332801204}
+2026-12-29 00:12:36 ('r3-none-1-0', 'start', (244, 0))
+2026-12-29 00:13:14 ('r3-none-1-0', 'end', (245, 0))
+2026-12-29 00:13:14 {'cpu': 392.4815347059499, 'gpu': 33.63435099327479, 'render': 59.99099072343702, 'composed': 1507.0, 'missed': 0.0, 'present': 60.15119243711351, 'averageFPS': 62.5, 'engine': 238.69595858592638, 'updates': 59.99099072343702, 'samples': 59.99099072343702, 'display': 60.231127576564816, 'seconds': 25.0202853679657, 'unitySeconds': 24.870401072024833}
+2026-12-29 00:13:21 ('r3-none-60-0', 'start', (245, 0))
+2026-12-29 00:13:59 ('r3-none-60-0', 'end', (245, 0))
+2026-12-29 00:13:59 {'cpu': 57.98241189408193, 'gpu': 0.6638763635524487, 'render': 1.0001510125909527, 'composed': 25.0, 'missed': 26.0, 'present': 0.9197210162509547, 'averageFPS': 1.0, 'engine': 11.316567286913921, 'updates': 60.00906075545717, 'samples': 60.00906075545717, 'display': 0.999696756794516, 'seconds': 25.007583379745483, 'unitySeconds': 23.996376245049756}
+2026-12-29 00:14:05 ('r4-none-60-0', 'start', (245, 0))
+2026-12-29 00:14:43 ('r4-none-60-0', 'end', (245, 0))
+2026-12-29 00:14:43 {'cpu': 42.767834067669746, 'gpu': 0.6596175515309713, 'render': 1.0002592601159204, 'composed': 26.0, 'missed': 23.0, 'present': 0.9592785211439944, 'averageFPS': 1.0, 'engine': 8.593296932284662, 'updates': 60.015555606955225, 'samples': 60.015555606955225, 'display': 1.039218397905994, 'seconds': 25.018802642822266, 'unitySeconds': 23.99377936997917}
+2026-12-29 00:14:50 ('r4-none-1-0', 'start', (245, 0))
+2026-12-29 00:15:28 ('r4-none-1-0', 'end', (245, 0))
+2026-12-29 00:15:28 {'cpu': 378.0380363387073, 'gpu': 32.15829173585607, 'render': 59.99245589214418, 'composed': 1504.0, 'missed': 3.0, 'present': 54.86746552780603, 'averageFPS': 62.401, 'engine': 238.84714875694232, 'updates': 59.99245589214418, 'samples': 59.99245589214418, 'display': 60.10245313461054, 'seconds': 25.023936986923218, 'unitySeconds': 24.953137486008927}
+2026-12-29 00:15:35 ('r4-painter-60-0', 'start', (245, 0))
+2026-12-29 00:16:13 ('r4-painter-60-0', 'end', (245, 0))
+2026-12-29 00:16:13 {'cpu': 54.79620399831921, 'gpu': 2.002908536610521, 'render': 1.000166158477117, 'composed': 26.0, 'missed': 26.0, 'present': 0.9199362715046291, 'averageFPS': 1.0, 'engine': 10.879246341272134, 'updates': 60.00996950862702, 'samples': 60.00996950862702, 'display': 1.0399279590921893, 'seconds': 25.001731872558594, 'unitySeconds': 23.99601285904646}
+2026-12-29 00:16:19 ('r4-painter-1-0', 'start', (245, 0))
+2026-12-29 00:16:57 ('r4-painter-1-0', 'end', (246, 0))
+2026-12-29 00:16:57 {'cpu': 439.77925394560896, 'gpu': 121.69211513547825, 'render': 59.99081522917623, 'composed': 1503.0, 'missed': 4.0, 'present': 54.892446878847366, 'averageFPS': 62.403, 'engine': 238.97728597194134, 'updates': 59.99081522917623, 'samples': 59.99081522917623, 'display': 60.08983806184093, 'seconds': 25.012548685073853, 'unitySeconds': 24.403735711995978}
+2026-12-29 00:17:04 ('r5-painter-1-0', 'start', (246, 0))
+2026-12-29 00:17:42 ('r5-painter-1-0', 'end', (246, 0))
+2026-12-29 00:17:42 {'cpu': 445.11636578904364, 'gpu': 121.02157878294128, 'render': 59.98925209439776, 'composed': 1506.0, 'missed': 0.0, 'present': 60.14869848577913, 'averageFPS': 62.5, 'engine': 239.129669229668, 'updates': 59.98925209439776, 'samples': 59.98925209439776, 'display': 60.22868345716979, 'seconds': 25.00469732284546, 'unitySeconds': 24.40437159803696}
+2026-12-29 00:17:48 ('r5-painter-60-0', 'start', (246, 0))
+2026-12-29 00:18:26 ('r5-painter-60-0', 'end', (247, 0))
+2026-12-29 00:18:26 {'cpu': 51.997074787672304, 'gpu': 2.0227568980872412, 'render': 0.9999811637300078, 'composed': 25.0, 'missed': 25.0, 'present': 0.9199482462434331, 'averageFPS': 1.0, 'engine': 10.87906797357582, 'updates': 59.99886982380047, 'samples': 59.99886982380047, 'display': 0.9999437459167752, 'seconds': 25.00140643119812, 'unitySeconds': 24.000452078995295}
+2026-12-29 00:18:32 ('r5-none-1-0', 'start', (247, 0))
+2026-12-29 00:19:10 ('r5-none-1-0', 'end', (248, 0))
+2026-12-29 00:19:10 {'cpu': 383.7774910681773, 'gpu': 41.62715110722984, 'render': 59.99060833479066, 'composed': 1498.0, 'missed': 8.0, 'present': 46.93278901187919, 'averageFPS': 62.215, 'engine': 239.1017720680916, 'updates': 59.99060833479066, 'samples': 59.99060833479066, 'display': 59.88527933543017, 'seconds': 25.01449465751648, 'unitySeconds': 24.42048915097257}
+2026-12-29 00:19:17 ('r5-none-60-0', 'start', (248, 0))
+2026-12-29 00:19:56 ('r5-none-60-0', 'end', (248, 0))
+2026-12-29 00:19:56 {'cpu': 54.741438475980345, 'gpu': 0.6736090084221342, 'render': 1.0000355808902883, 'composed': 25.0, 'missed': 25.0, 'present': 0.9190168503266773, 'averageFPS': 1.0, 'engine': 10.868053528437116, 'updates': 60.002134853417296, 'samples': 60.002134853417296, 'display': 0.9989313590507363, 'seconds': 25.026744604110718, 'unitySeconds': 23.999146089015994}
+2026-12-29 00:20:02 ('r6-none-60-0', 'start', (248, 0))
+2026-12-29 00:20:40 ('r6-none-60-0', 'end', (248, 0))
+2026-12-29 00:20:40 {'cpu': 38.35848219320263, 'gpu': 0.601176637359677, 'render': 0.4999714567963368, 'composed': 13.0, 'missed': 11.0, 'present': 0.43952427513044684, 'averageFPS': 1.0, 'engine': 2.517275393928923, 'updates': 29.99828740778021, 'samples': 29.99828740778021, 'display': 0.519437779699619, 'seconds': 25.027059078216553, 'unitySeconds': 24.001370151992887}
+2026-12-29 00:20:47 ('r6-none-1-0', 'start', (248, 0))
+2026-12-29 00:21:24 ('r6-none-1-0', 'end', (248, 0))
+2026-12-29 00:21:24 {'cpu': 380.9489697364628, 'gpu': 33.53637543303554, 'render': 59.99259132213958, 'composed': 1493.0, 'missed': 14.0, 'present': 41.69252627860762, 'averageFPS': 62.054, 'engine': 236.2757836287175, 'updates': 59.99259132213958, 'samples': 59.99259132213958, 'display': 59.68067280341437, 'seconds': 25.01647400856018, 'unitySeconds': 24.90307498100447}
+2026-12-29 00:21:31 ('r6-painter-60-0', 'start', (248, 0))
+2026-12-29 00:22:09 ('r6-painter-60-0', 'end', (248, 0))
+2026-12-29 00:22:09 {'cpu': 51.16202623197954, 'gpu': 2.023762888547333, 'render': 1.0000396415317423, 'composed': 27.0, 'missed': 25.0, 'present': 0.9592879918496163, 'averageFPS': 1.0, 'engine': 10.79238961163812, 'updates': 60.00237849190454, 'samples': 60.00237849190454, 'display': 1.0791989908308184, 'seconds': 25.018555641174316, 'unitySeconds': 23.999048640951514}
+2026-12-29 00:22:16 ('r6-painter-1-0', 'start', (248, 0))
+2026-12-29 00:22:53 ('r6-painter-1-0', 'end', (248, 0))
+2026-12-29 00:22:53 {'cpu': 445.4287443177493, 'gpu': 121.19026371759993, 'render': 59.98649693317807, 'composed': 1496.0, 'missed': 10.0, 'present': 47.781629215413865, 'averageFPS': 62.33, 'engine': 237.8922166753076, 'updates': 59.98649693317807, 'samples': 59.98649693317807, 'display': 59.81700192992396, 'seconds': 25.00961184501648, 'unitySeconds': 24.4388333199895}
+2026-12-29 00:23:00 ('delay-1-0', 'start', (248, 0))
+2026-12-29 00:24:25 ('delay-1-0', 'end', (249, 0))
+2026-12-29 00:24:32 ('delay-60-0', 'start', (249, 0))
+2026-12-29 00:26:26 ('delay-60-0', 'end', (250, 0))
+2026-12-29 00:26:26 ('invalid', 'delay-60-0', 'invalid window or pairs AssertionError()')
+2026-12-29 00:26:33 ('delay-60-1', 'start', (250, 0))
+2026-12-29 00:28:27 ('delay-60-1', 'end', (250, 0))
+2026-12-29 00:28:27 ('invalid', 'delay-60-1', 'invalid window or pairs AssertionError()')
+2026-12-29 00:28:34 ('delay-60-2', 'start', (250, 0))
+2026-12-29 00:30:28 ('delay-60-2', 'end', (250, 0))
+2026-12-29 00:30:28 ('invalid', 'delay-60-2', 'invalid window or pairs AssertionError()')
+2026-12-29 00:30:31 b'Performing Streamed Install\nSuccess\n'
+2026-12-29 00:30:31 verified c9c187ba3fd33f1cf2eaf2fa94299c02338444872c0b1cc89ca3d8b2f41f99df
+Stopped at delay-60 retake limit. Restoration confirmed. Exported cost, diagnostic delays, recent timestamps, thermal endpoints and differences offline to tables.txt.

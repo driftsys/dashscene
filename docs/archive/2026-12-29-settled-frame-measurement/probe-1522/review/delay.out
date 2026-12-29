@@ -1,0 +1,535 @@
+
+===== delay-1-0: interval ['1'] pulse ['every 4 s'] drawable ['2340x1080']
+gfxinfo Realtime-Uptime at both ends (ms): [281610999, 281610999]; epoch-monotonic offset median 1798041679.7044, spread 0.0147 s over 131 clock samples; presents 3294
+present-to-present gaps: n 3293, share under 25 ms 0.499, gaps over 0.5 s: 0, over 1.5 s: 0
+  gaps over 0.5 s, sorted: []
+advance: frame, realtime, willRender (logged after the interval was set), s since last needsFrame | render: frame, realtime | frame delta, delay ms | previous present before advance (s before), first present after advance (ms after), first present after the camera event (ms after)
+  adv   238 (mod 60 = 58) t    6.4931 True gap   4.339 | rnd   238 t    6.5091 True | d 0     15.98 ms | prev present  0.020 s before, next present     13.5 ms after advance,    30.7 ms after camera
+  adv   478 (mod 60 = 58) t   10.4901 True gap   2.515 | rnd   478 t   10.5059 True | d 0     15.75 ms | prev present  0.000 s before, next present     16.5 ms after advance,     0.8 ms after camera
+  adv   718 (mod 60 = 58) t   14.4955 True gap   2.501 | rnd   718 t   14.5078 True | d 0     12.39 ms | prev present  0.005 s before, next present     28.2 ms after advance,    15.8 ms after camera
+  adv   958 (mod 60 = 58) t   18.4932 True gap   2.518 | rnd   958 t   18.5103 True | d 0     17.13 ms | prev present  0.019 s before, next present     14.2 ms after advance,    30.4 ms after camera
+  adv  1198 (mod 60 = 58) t   22.4969 True gap   2.501 | rnd  1198 t   22.5081 True | d 0     11.22 ms | prev present  0.006 s before, next present     27.8 ms after advance,    16.5 ms after camera
+  adv  1438 (mod 60 = 58) t   26.4939 True gap   2.517 | rnd  1438 t   26.5112 True | d 0     17.28 ms | prev present  0.019 s before, next present     14.2 ms after advance,    30.2 ms after camera
+  adv  1678 (mod 60 = 58) t   30.4941 True gap   2.497 | rnd  1678 t   30.5075 True | d 0     13.40 ms | prev present  0.003 s before, next present     14.1 ms after advance,     0.7 ms after camera
+  adv  1918 (mod 60 = 58) t   34.4958 True gap   2.515 | rnd  1918 t   34.5120 True | d 0     16.18 ms | prev present  0.020 s before, next present     12.9 ms after advance,    30.2 ms after camera
+  adv  2158 (mod 60 = 58) t   38.4934 True gap   2.496 | rnd  2158 t   38.5091 True | d 0     15.61 ms | prev present  0.001 s before, next present     15.9 ms after advance,     0.3 ms after camera
+  adv  2398 (mod 60 = 58) t   42.4981 True gap   2.517 | rnd  2398 t   42.5108 True | d 0     12.67 ms | prev present  0.005 s before, next present     28.4 ms after advance,    15.7 ms after camera
+  adv  2638 (mod 60 = 58) t   46.4959 True gap   2.502 | rnd  2638 t   46.5094 True | d 0     13.48 ms | prev present  0.002 s before, next present     14.3 ms after advance,     0.9 ms after camera
+  adv  2878 (mod 60 = 58) t   50.4978 True gap   2.516 | rnd  2878 t   50.5140 True | d 0     16.23 ms | prev present  0.020 s before, next present     13.2 ms after advance,    30.2 ms after camera
+  adv  3118 (mod 60 = 58) t   54.4959 True gap   2.499 | rnd  3118 t   54.5111 True | d 0     15.20 ms | prev present  0.001 s before, next present     15.7 ms after advance,     0.5 ms after camera
+  adv  3358 (mod 60 = 58) t   58.5005 True gap   2.518 | rnd  3358 t   58.5128 True | d 0     12.31 ms | prev present  0.005 s before, next present     28.3 ms after advance,    16.0 ms after camera
+  adv  3598 (mod 60 = 58) t   62.4979 True gap   2.500 | rnd  3598 t   62.5121 True | d 0     14.25 ms | prev present  0.002 s before, next present     14.7 ms after advance,     0.5 ms after camera
+  adv  3838 (mod 60 = 58) t   66.5013 True gap   2.519 | rnd  3838 t   66.5138 True | d 0     12.59 ms | prev present  0.005 s before, next present     28.8 ms after advance,    16.2 ms after camera
+  adv  4078 (mod 60 = 58) t   70.5005 True gap   2.501 | rnd  4078 t   70.5139 True | d 0     13.43 ms | prev present  0.003 s before, next present     13.8 ms after advance,     0.4 ms after camera
+  adv  4318 (mod 60 = 58) t   74.5008 True gap   2.514 | rnd  4318 t   74.5149 True | d 0     14.17 ms | prev present  0.002 s before, next present     14.3 ms after advance,     0.1 ms after camera
+  adv  4558 (mod 60 = 58) t   78.5030 True gap   2.499 | rnd  4558 t   78.5185 True | d 0     15.53 ms | prev present  0.020 s before, next present     13.2 ms after advance,    31.0 ms after camera
+  adv  4797 (mod 60 = 57) t   82.4843 True gap   2.500 | rnd  4797 t   82.4990 True | d 0     14.68 ms | prev present  0.001 s before, next present     15.9 ms after advance,     1.2 ms after camera
+pairs 20 overwritten advances 0 unanswered False; delay ms min/median/max 11.22 / 14.46 / 17.28; frame deltas [0]
+  first 20 only: 11.22 / 14.46 / 17.28
+  delays over 1000 ms: 0 of 20; under 200 ms: 20
+between consecutive advances: frames, realtime s, frames/s
+    238->478: 240 frames in 3.997 s = 60.04 frames/s; pulse period is 4 scaled s, so mean Time.deltaTime 16.67 ms against mean real frame time 16.65 ms
+    478->718: 240 frames in 4.005 s = 59.92 frames/s; pulse period is 4 scaled s, so mean Time.deltaTime 16.67 ms against mean real frame time 16.69 ms
+    718->958: 240 frames in 3.998 s = 60.03 frames/s; pulse period is 4 scaled s, so mean Time.deltaTime 16.67 ms against mean real frame time 16.66 ms
+    958->1198: 240 frames in 4.004 s = 59.95 frames/s; pulse period is 4 scaled s, so mean Time.deltaTime 16.67 ms against mean real frame time 16.68 ms
+    1198->1438: 240 frames in 3.997 s = 60.04 frames/s; pulse period is 4 scaled s, so mean Time.deltaTime 16.67 ms against mean real frame time 16.65 ms
+    1438->1678: 240 frames in 4.000 s = 60.00 frames/s; pulse period is 4 scaled s, so mean Time.deltaTime 16.67 ms against mean real frame time 16.67 ms
+    1678->1918: 240 frames in 4.002 s = 59.97 frames/s; pulse period is 4 scaled s, so mean Time.deltaTime 16.67 ms against mean real frame time 16.67 ms
+    1918->2158: 240 frames in 3.998 s = 60.04 frames/s; pulse period is 4 scaled s, so mean Time.deltaTime 16.67 ms against mean real frame time 16.66 ms
+    2158->2398: 240 frames in 4.005 s = 59.93 frames/s; pulse period is 4 scaled s, so mean Time.deltaTime 16.67 ms against mean real frame time 16.69 ms
+    2398->2638: 240 frames in 3.998 s = 60.03 frames/s; pulse period is 4 scaled s, so mean Time.deltaTime 16.67 ms against mean real frame time 16.66 ms
+    2638->2878: 240 frames in 4.002 s = 59.97 frames/s; pulse period is 4 scaled s, so mean Time.deltaTime 16.67 ms against mean real frame time 16.67 ms
+    2878->3118: 240 frames in 3.998 s = 60.03 frames/s; pulse period is 4 scaled s, so mean Time.deltaTime 16.67 ms against mean real frame time 16.66 ms
+    3118->3358: 240 frames in 4.005 s = 59.93 frames/s; pulse period is 4 scaled s, so mean Time.deltaTime 16.67 ms against mean real frame time 16.69 ms
+    3358->3598: 240 frames in 3.997 s = 60.04 frames/s; pulse period is 4 scaled s, so mean Time.deltaTime 16.67 ms against mean real frame time 16.66 ms
+    3598->3838: 240 frames in 4.003 s = 59.95 frames/s; pulse period is 4 scaled s, so mean Time.deltaTime 16.67 ms against mean real frame time 16.68 ms
+    3838->4078: 240 frames in 3.999 s = 60.01 frames/s; pulse period is 4 scaled s, so mean Time.deltaTime 16.67 ms against mean real frame time 16.66 ms
+    4078->4318: 240 frames in 4.000 s = 60.00 frames/s; pulse period is 4 scaled s, so mean Time.deltaTime 16.67 ms against mean real frame time 16.67 ms
+    4318->4558: 240 frames in 4.002 s = 59.97 frames/s; pulse period is 4 scaled s, so mean Time.deltaTime 16.67 ms against mean real frame time 16.68 ms
+    4558->4797: 239 frames in 3.981 s = 60.03 frames/s; pulse period is 4 scaled s, so mean Time.deltaTime 16.74 ms against mean real frame time 16.66 ms
+gpu time lines (one per 240 Updates): seconds between consecutive lines, frames read
+    [(4.0, 240), (4.0, 240), (4.0, 240), (4.0, 240), (4.0, 240), (4.0, 240), (4.0, 240), (4.0, 240), (4.0, 240), (4.0, 240), (4.0, 240), (4.0, 240), (4.0, 240), (4.0, 240), (4.01, 240), (4.0, 240), (4.0, 240), (4.0, 240), (4.0, 240)]
+  frame cost over 240 drawn frames: tick 0.27 draw mean 0.26 max 6.36 ms
+  thread cost over 240 drawn frames: main mean 16.65 p50 16.72 p95 19.72 max 23.22 ms
+  frame cost over 240 drawn frames: tick 0.26 draw mean 0.21 max 0.32 ms
+  thread cost over 240 drawn frames: main mean 16.67 p50 16.66 p95 19.83 max 21.68 ms
+  frame cost over 240 drawn frames: tick 0.27 draw mean 0.22 max 0.36 ms
+  thread cost over 240 drawn frames: main mean 16.66 p50 16.79 p95 19.83 max 23.55 ms
+  frame cost over 240 drawn frames: tick 0.26 draw mean 0.22 max 0.49 ms
+  thread cost over 240 drawn frames: main mean 16.65 p50 16.68 p95 19.96 max 20.95 ms
+  frame cost over 240 drawn frames: tick 0.26 draw mean 0.22 max 0.39 ms
+  thread cost over 240 drawn frames: main mean 16.66 p50 16.73 p95 19.86 max 21.37 ms
+  frame cost over 240 drawn frames: tick 0.26 draw mean 0.22 max 0.34 ms
+  thread cost over 240 drawn frames: main mean 16.65 p50 16.73 p95 19.41 max 20.51 ms
+  frame cost over 240 drawn frames: tick 0.27 draw mean 0.21 max 0.37 ms
+  thread cost over 240 drawn frames: main mean 16.67 p50 16.79 p95 19.69 max 20.95 ms
+
+===== delay-60-0: interval ['60'] pulse ['every 4 s'] drawable ['2340x1080']
+gfxinfo Realtime-Uptime at both ends (ms): [281611000, 281610999]; epoch-monotonic offset median 1798041679.7055, spread 0.0148 s over 169 clock samples; presents 733
+present-to-present gaps: n 732, share under 25 ms 0.877, gaps over 0.5 s: 50, over 1.5 s: 31
+  gaps over 0.5 s, sorted: [0.98, 0.98, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.02, 1.3, 1.35, 1.35, 1.4, 1.45, 1.45, 1.5, 1.5, 1.5, 1.5, 1.55, 1.55, 1.55, 1.67, 1.75, 1.82, 1.95, 1.95, 1.95, 1.95, 1.95, 1.95, 1.98, 2.0, 2.0, 2.0, 2.0, 2.02, 2.1, 2.25, 2.62, 2.95, 2.97, 2.97, 2.97, 3.78, 3.82, 3.97, 4.12, 5.75]
+advance: frame, realtime, willRender (logged after the interval was set), s since last needsFrame | render: frame, realtime | frame delta, delay ms | previous present before advance (s before), first present after advance (ms after), first present after the camera event (ms after)
+  adv   600 (mod 60 =  0) t   20.5251 True gap  18.351 | rnd   601 t   23.0113 True | d 1   2486.19 ms | prev present  2.215 s before, next present     34.5 ms after advance,   164.8 ms after camera
+  adv   602 (mod 60 =  2) t   23.0159 True gap   2.489 | rnd   602 t   23.1421 True | d 0    126.19 ms | prev present  2.456 s before, next present    160.2 ms after advance,    34.0 ms after camera
+  adv  1020 (mod 60 =  0) t   38.1651 True gap  13.837 | rnd  1021 t   40.1601 True | d 1   1995.05 ms | prev present  1.973 s before, next present     26.5 ms after advance,    48.2 ms after camera
+  adv  1380 (mod 60 =  0) t   48.4044 True gap   6.945 | rnd  1381 t   48.4433 True | d 1     38.95 ms | prev present  0.946 s before, next present     53.9 ms after advance,    14.9 ms after camera
+  adv  1800 (mod 60 =  0) t   60.4561 True gap   9.863 | rnd  1801 t   62.3787 True | d 1   1922.61 ms | prev present  1.148 s before, next present    351.6 ms after advance,    95.5 ms after camera
+  adv  2220 (mod 60 =  0) t   71.6518 True gap   7.959 | rnd  2221 t   71.6918 True | d 1     39.97 ms | prev present  0.945 s before, next present     55.2 ms after advance,    15.2 ms after camera
+  adv  2580 (mod 60 =  0) t   80.8021 True gap   6.981 | rnd  2581 t   80.8411 True | d 1     39.03 ms | prev present  0.963 s before, next present     53.5 ms after advance,    14.5 ms after camera
+  adv  3000 (mod 60 =  0) t   93.3471 True gap  10.356 | rnd  3001 t   95.2781 True | d 1   1930.99 ms | prev present  1.293 s before, next present    257.1 ms after advance,   142.8 ms after camera
+  adv  3360 (mod 60 =  0) t  104.6500 True gap   8.126 | rnd  3361 t  106.3653 True | d 1   1715.29 ms | prev present  0.947 s before, next present    502.9 ms after advance,   287.3 ms after camera
+pairs 9 overwritten advances 0 unanswered False; delay ms min/median/max 38.95 / 1715.29 / 2486.19; frame deltas [0, 1]
+  fewer than 20 pairs
+  delays over 1000 ms: 5 of 9; under 200 ms: 4
+between consecutive advances: frames, realtime s, frames/s
+    600->602: 2 frames in 2.491 s = 0.80 frames/s; pulse period is 4 scaled s, so mean Time.deltaTime 2000.00 ms against mean real frame time 1245.43 ms
+    602->1020: 418 frames in 15.149 s = 27.59 frames/s; pulse period is 4 scaled s, so mean Time.deltaTime 9.57 ms against mean real frame time 36.24 ms
+    1020->1380: 360 frames in 10.239 s = 35.16 frames/s; pulse period is 4 scaled s, so mean Time.deltaTime 11.11 ms against mean real frame time 28.44 ms
+    1380->1800: 420 frames in 12.052 s = 34.85 frames/s; pulse period is 4 scaled s, so mean Time.deltaTime 9.52 ms against mean real frame time 28.69 ms
+    1800->2220: 420 frames in 11.196 s = 37.51 frames/s; pulse period is 4 scaled s, so mean Time.deltaTime 9.52 ms against mean real frame time 26.66 ms
+    2220->2580: 360 frames in 9.150 s = 39.34 frames/s; pulse period is 4 scaled s, so mean Time.deltaTime 11.11 ms against mean real frame time 25.42 ms
+    2580->3000: 420 frames in 12.545 s = 33.48 frames/s; pulse period is 4 scaled s, so mean Time.deltaTime 9.52 ms against mean real frame time 29.87 ms
+    3000->3360: 360 frames in 11.303 s = 31.85 frames/s; pulse period is 4 scaled s, so mean Time.deltaTime 11.11 ms against mean real frame time 31.40 ms
+gpu time lines (one per 240 Updates): seconds between consecutive lines, frames read
+    [(6.62, 4), (11.17, 77), (8.86, 4), (9.24, 79), (4.97, 61), (6.9, 18), (9.38, 79), (4.0, 4), (7.15, 75), (4.97, 61), (7.27, 19), (9.4, 76), (5.2, 4), (8.05, 74)]
+  frame cost over 240 drawn frames: tick 0.25 draw mean 0.24 max 8.74 ms
+  thread cost over 240 drawn frames: main mean 56.79 p50 16.76 p95 20.77 max 1998.73 ms
+  frame cost over 240 drawn frames: tick 0.25 draw mean 0.21 max 0.36 ms
+  thread cost over 240 drawn frames: main mean 62.43 p50 16.62 p95 66.55 max 1934.43 ms
+  INFERENCE: advance 602 reports last needsFrame at 20.52732, 2.24 ms after advance 600 at 20.52508: an Update with needsFrame ran then and no later one until frame 602
+
+===== delay-60-1: interval ['60'] pulse ['every 4 s'] drawable ['2340x1080']
+gfxinfo Realtime-Uptime at both ends (ms): [281610999, 281610999]; epoch-monotonic offset median 1798041679.7043, spread 0.0135 s over 175 clock samples; presents 785
+present-to-present gaps: n 784, share under 25 ms 0.869, gaps over 0.5 s: 57, over 1.5 s: 27
+  gaps over 0.5 s, sorted: [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.35, 1.4, 1.4, 1.4, 1.4, 1.45, 1.45, 1.45, 1.47, 1.5, 1.52, 1.53, 1.55, 1.58, 1.6, 1.63, 1.95, 1.95, 1.95, 1.95, 1.95, 1.95, 1.95, 1.95, 1.97, 2.0, 2.97, 2.97, 2.98, 3.08, 3.1, 3.78, 3.82, 3.87, 3.92, 3.92]
+advance: frame, realtime, willRender (logged after the interval was set), s since last needsFrame | render: frame, realtime | frame delta, delay ms | previous present before advance (s before), first present after advance (ms after), first present after the camera event (ms after)
+  adv   660 (mod 60 =  0) t   15.4299 True gap  13.264 | rnd   661 t   15.5163 True | d 1     86.33 ms | prev present  0.897 s before, next present    102.2 ms after advance,    15.9 ms after camera
+  adv  1080 (mod 60 =  0) t   25.6265 True gap   7.959 | rnd  1081 t   25.6692 True | d 1     42.63 ms | prev present  0.945 s before, next present     54.7 ms after advance,    12.0 ms after camera
+  adv  1440 (mod 60 =  0) t   36.0317 True gap   8.214 | rnd  1441 t   37.7464 True | d 1   1714.71 ms | prev present  0.901 s before, next present    498.6 ms after advance,   300.5 ms after camera
+  adv  1800 (mod 60 =  0) t   47.4522 True gap   8.337 | rnd  1801 t   49.2187 True | d 1   1766.57 ms | prev present  0.972 s before, next present    477.6 ms after advance,   244.4 ms after camera
+  adv  2220 (mod 60 =  0) t   58.4781 True gap   7.947 | rnd  2221 t   58.5162 True | d 1     38.11 ms | prev present  0.948 s before, next present     51.8 ms after advance,    13.7 ms after camera
+  adv  2580 (mod 60 =  0) t   69.0606 True gap   8.345 | rnd  2581 t   70.8480 True | d 1   1787.42 ms | prev present  0.930 s before, next present    419.5 ms after advance,   215.4 ms after camera
+  adv  3000 (mod 60 =  0) t   82.2020 True gap  10.087 | rnd  3001 t   84.0297 True | d 1   1827.71 ms | prev present  1.022 s before, next present    378.3 ms after advance,   184.2 ms after camera
+  adv  3360 (mod 60 =  0) t   93.5411 True gap   8.224 | rnd  3361 t   95.1842 True | d 1   1643.14 ms | prev present  0.960 s before, next present    539.8 ms after advance,   363.1 ms after camera
+  adv  3780 (mod 60 =  0) t  104.5769 True gap   7.926 | rnd  3781 t  104.7717 True | d 1    194.76 ms | prev present  0.796 s before, next present    203.6 ms after advance,     8.9 ms after camera
+pairs 9 overwritten advances 0 unanswered False; delay ms min/median/max 38.11 / 1643.14 / 1827.71; frame deltas [1]
+  fewer than 20 pairs
+  delays over 1000 ms: 5 of 9; under 200 ms: 4
+between consecutive advances: frames, realtime s, frames/s
+    660->1080: 420 frames in 10.197 s = 41.19 frames/s; pulse period is 4 scaled s, so mean Time.deltaTime 9.52 ms against mean real frame time 24.28 ms
+    1080->1440: 360 frames in 10.405 s = 34.60 frames/s; pulse period is 4 scaled s, so mean Time.deltaTime 11.11 ms against mean real frame time 28.90 ms
+    1440->1800: 360 frames in 11.420 s = 31.52 frames/s; pulse period is 4 scaled s, so mean Time.deltaTime 11.11 ms against mean real frame time 31.72 ms
+    1800->2220: 420 frames in 11.026 s = 38.09 frames/s; pulse period is 4 scaled s, so mean Time.deltaTime 9.52 ms against mean real frame time 26.25 ms
+    2220->2580: 360 frames in 10.582 s = 34.02 frames/s; pulse period is 4 scaled s, so mean Time.deltaTime 11.11 ms against mean real frame time 29.40 ms
+    2580->3000: 420 frames in 13.141 s = 31.96 frames/s; pulse period is 4 scaled s, so mean Time.deltaTime 9.52 ms against mean real frame time 31.29 ms
+    3000->3360: 360 frames in 11.339 s = 31.75 frames/s; pulse period is 4 scaled s, so mean Time.deltaTime 11.11 ms against mean real frame time 31.50 ms
+    3360->3780: 420 frames in 11.036 s = 38.06 frames/s; pulse period is 4 scaled s, so mean Time.deltaTime 9.52 ms against mean real frame time 26.28 ms
+gpu time lines (one per 240 Updates): seconds between consecutive lines, frames read
+    [(4.0, 4), (5.02, 61), (6.18, 19), (7.15, 76), (5.25, 4), (8.44, 72), (9.01, 72), (4.0, 4), (7.2, 79), (7.29, 61), (7.18, 15), (9.14, 76), (5.26, 4), (8.04, 73), (5.12, 61), (6.13, 17)]
+  frame cost over 240 drawn frames: tick 0.26 draw mean 0.24 max 7.4 ms
+  thread cost over 240 drawn frames: main mean 61.46 p50 16.67 p95 87.69 max 1772.22 ms
+  frame cost over 240 drawn frames: tick 0.25 draw mean 0.21 max 0.34 ms
+  thread cost over 240 drawn frames: main mean 59.95 p50 16.76 p95 36.07 max 1831.34 ms
+
+===== delay-60-2: interval ['60'] pulse ['every 4 s'] drawable ['2340x1080']
+gfxinfo Realtime-Uptime at both ends (ms): [281610999, 281610999]; epoch-monotonic offset median 1798041679.7036, spread 0.0205 s over 170 clock samples; presents 887
+present-to-present gaps: n 886, share under 25 ms 0.891, gaps over 0.5 s: 62, over 1.5 s: 22
+  gaps over 0.5 s, sorted: [0.98, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.4, 1.45, 1.65, 1.95, 1.95, 1.95, 1.95, 1.95, 1.95, 1.95, 1.97, 1.97, 2.0, 2.03, 2.9, 2.93, 2.95, 2.95, 2.97, 2.97, 3.0, 3.12, 3.27, 3.87]
+advance: frame, realtime, willRender (logged after the interval was set), s since last needsFrame | render: frame, realtime | frame delta, delay ms | previous present before advance (s before), first present after advance (ms after), first present after the camera event (ms after)
+  adv   660 (mod 60 =  0) t   15.4397 True gap  13.262 | rnd   661 t   15.8269 True | d 1    387.21 ms | prev present  0.598 s before, next present    401.8 ms after advance,    14.6 ms after camera
+  adv  1020 (mod 60 =  0) t   24.8900 True gap   6.959 | rnd  1021 t   25.0783 True | d 1    188.36 ms | prev present  0.799 s before, next present    200.7 ms after advance,    12.4 ms after camera
+  adv  1380 (mod 60 =  0) t   34.1388 True gap   6.944 | rnd  1381 t   34.1775 True | d 1     38.72 ms | prev present  0.949 s before, next present     51.2 ms after advance,    12.5 ms after camera
+  adv  1800 (mod 60 =  0) t   44.3352 True gap   7.959 | rnd  1801 t   44.3755 True | d 1     40.31 ms | prev present  0.946 s before, next present     53.8 ms after advance,    13.5 ms after camera
+  adv  2220 (mod 60 =  0) t   54.5866 True gap   7.994 | rnd  2221 t   54.5900 True | d 1      3.46 ms | prev present  0.998 s before, next present      2.1 ms after advance,   998.4 ms after camera
+  adv  2580 (mod 60 =  0) t   64.5856 True gap   6.958 | rnd  2581 t   64.6263 True | d 1     40.71 ms | prev present  0.947 s before, next present     52.8 ms after advance,    12.0 ms after camera
+  adv  2940 (mod 60 =  0) t   73.7352 True gap   6.961 | rnd  2941 t   73.7733 True | d 1     38.06 ms | prev present  0.948 s before, next present     51.8 ms after advance,    13.7 ms after camera
+  adv  3360 (mod 60 =  0) t   86.3016 True gap  10.329 | rnd  3361 t   88.4418 True | d 1   2140.22 ms | prev present  1.515 s before, next present    134.2 ms after advance,    27.0 ms after camera
+  adv  3362 (mod 60 =  2) t   88.4449 True gap   2.142 | rnd  3362 t   88.5536 True | d 0    108.71 ms | prev present  2.009 s before, next present     23.9 ms after advance,    31.9 ms after camera
+  adv  3780 (mod 60 =  0) t   97.7327 True gap   7.977 | rnd  3781 t   97.7714 True | d 1     38.73 ms | prev present  0.948 s before, next present     51.6 ms after advance,    12.8 ms after camera
+  adv  4140 (mod 60 =  0) t  106.8808 True gap   6.982 | rnd  4141 t  106.8831 True | d 1      2.29 ms | prev present  0.998 s before, next present      2.3 ms after advance,     0.0 ms after camera
+pairs 11 overwritten advances 0 unanswered False; delay ms min/median/max 2.29 / 40.31 / 2140.22; frame deltas [0, 1]
+  fewer than 20 pairs
+  delays over 1000 ms: 1 of 11; under 200 ms: 9
+between consecutive advances: frames, realtime s, frames/s
+    660->1020: 360 frames in 9.450 s = 38.09 frames/s; pulse period is 4 scaled s, so mean Time.deltaTime 11.11 ms against mean real frame time 26.25 ms
+    1020->1380: 360 frames in 9.249 s = 38.92 frames/s; pulse period is 4 scaled s, so mean Time.deltaTime 11.11 ms against mean real frame time 25.69 ms
+    1380->1800: 420 frames in 10.196 s = 41.19 frames/s; pulse period is 4 scaled s, so mean Time.deltaTime 9.52 ms against mean real frame time 24.28 ms
+    1800->2220: 420 frames in 10.251 s = 40.97 frames/s; pulse period is 4 scaled s, so mean Time.deltaTime 9.52 ms against mean real frame time 24.41 ms
+    2220->2580: 360 frames in 9.999 s = 36.00 frames/s; pulse period is 4 scaled s, so mean Time.deltaTime 11.11 ms against mean real frame time 27.78 ms
+    2580->2940: 360 frames in 9.150 s = 39.35 frames/s; pulse period is 4 scaled s, so mean Time.deltaTime 11.11 ms against mean real frame time 25.42 ms
+    2940->3360: 420 frames in 12.566 s = 33.42 frames/s; pulse period is 4 scaled s, so mean Time.deltaTime 9.52 ms against mean real frame time 29.92 ms
+    3360->3362: 2 frames in 2.143 s = 0.93 frames/s; pulse period is 4 scaled s, so mean Time.deltaTime 2000.00 ms against mean real frame time 1071.68 ms
+    3362->3780: 418 frames in 9.288 s = 45.01 frames/s; pulse period is 4 scaled s, so mean Time.deltaTime 9.57 ms against mean real frame time 22.22 ms
+    3780->4140: 360 frames in 9.148 s = 39.35 frames/s; pulse period is 4 scaled s, so mean Time.deltaTime 11.11 ms against mean real frame time 25.41 ms
+gpu time lines (one per 240 Updates): seconds between consecutive lines, frames read
+    [(4.0, 4), (5.32, 61), (6.13, 17), (7.25, 76), (4.97, 61), (6.23, 22), (7.25, 80), (4.0, 4), (8.0, 72), (4.97, 61), (6.18, 20), (7.2, 79), (6.37, 4), (8.43, 77), (4.97, 53), (6.18, 16)]
+  frame cost over 240 drawn frames: tick 0.25 draw mean 0.23 max 5.3 ms
+  thread cost over 240 drawn frames: main mean 41.49 p50 16.63 p95 36.89 max 990.22 ms
+  frame cost over 240 drawn frames: tick 0.25 draw mean 0.2 max 0.34 ms
+  thread cost over 240 drawn frames: main mean 61.67 p50 16.71 p95 46.7 max 2141.8 ms
+  frame cost over 240 drawn frames: tick 0.25 draw mean 0.2 max 0.37 ms
+  INFERENCE: advance 3362 reports last needsFrame at 86.30321, 1.65 ms after advance 3360 at 86.30156: an Update with needsFrame ran then and no later one until frame 3362
+
+
+===== present timeline on the Unity realtime axis (runs of presents closer than 25 ms are folded), with probe events
+--- delay-60-0 (first 75 s)
+      0.076 ..     0.210 9 presents, 60.0 per s
+      0.243 ..     1.560 80 presents, 60.0 per s
+      1.594 ..     1.810 14 presents, 60.0 per s
+      1.843 ..     2.077 15 presents, 60.0 per s
+      2.177 present (ready-to-present 14 ms)
+      2.593 present (ready-to-present 18 ms)
+      2.643 present (ready-to-present 175 ms)
+      6.760 present (ready-to-present 2157 ms)
+      8.710 present (ready-to-present 32 ms)
+      9.514 gpu-time line (240 Updates), 3 read
+     10.110 present (ready-to-present 18 ms)
+     11.560 present (ready-to-present 61 ms)
+     12.910 present (ready-to-present 47 ms)
+     14.460 present (ready-to-present 37 ms)
+     16.137 gpu-time line (240 Updates), 4 read
+     16.210 present (ready-to-present 29 ms)
+     18.310 present (ready-to-present 185 ms)
+     20.525 ADVANCE 600
+     20.560 present (ready-to-present 338 ms)
+     23.011 CAMERA 601
+     23.016 ADVANCE 602
+     23.142 CAMERA 602
+     23.176 ..    24.376 73 presents, 60.0 per s
+     24.410 present (ready-to-present 25 ms)
+     24.460 present (ready-to-present 80 ms)
+     27.304 gpu-time line (240 Updates), 77 read
+     30.209 present (ready-to-present 3825 ms)
+     32.209 present (ready-to-present 58 ms)
+     34.209 present (ready-to-present 57 ms)
+     36.162 gpu-time line (240 Updates), 4 read
+     36.192 present (ready-to-present 41 ms)
+     38.165 ADVANCE 1020
+     38.192 present (ready-to-present 40 ms)
+     40.160 CAMERA 1021
+     40.208 present (ready-to-present 57 ms)
+     40.309 ..    40.325 2 presents, 60.7 per s
+     40.358 ..    40.792 27 presents, 60.0 per s
+     40.825 present (ready-to-present 24 ms)
+     40.858 present (ready-to-present 24 ms)
+     40.892 ..    40.958 5 presents, 60.2 per s
+     40.992 present (ready-to-present 25 ms)
+     41.025 present (ready-to-present 46 ms)
+     41.058 ..    41.525 29 presents, 60.0 per s
+     41.559 present (ready-to-present 25 ms)
+     44.508 present (ready-to-present 991 ms)
+     45.406 gpu-time line (240 Updates), 79 read
+     46.458 present (ready-to-present 22 ms)
+     47.458 present (ready-to-present 22 ms)
+     48.404 ADVANCE 1380
+     48.443 CAMERA 1381
+     48.458 present (ready-to-present 23 ms)
+     49.458 ..    49.991 33 presents, 60.0 per s
+     50.025 ..    50.208 12 presents, 60.0 per s
+     50.241 ..    50.375 9 presents, 60.0 per s
+     50.376 gpu-time line (240 Updates), 61 read
+     50.391 ..    50.642 16 presents, 60.0 per s
+     50.675 ..    50.692 2 presents, 59.6 per s
+     54.508 present (ready-to-present 1859 ms)
+     56.508 present (ready-to-present 52 ms)
+     57.275 gpu-time line (240 Updates), 18 read
+     58.008 present (ready-to-present 50 ms)
+     59.308 present (ready-to-present 44 ms)
+     60.456 ADVANCE 1800
+     60.808 present (ready-to-present 58 ms)
+     62.379 CAMERA 1801
+     62.474 present (ready-to-present 30 ms)
+     62.508 present (ready-to-present 38 ms)
+     62.541 ..    63.758 74 presents, 60.0 per s
+     63.791 present (ready-to-present 24 ms)
+     66.654 gpu-time line (240 Updates), 79 read
+     66.757 present (ready-to-present 1007 ms)
+     68.707 present (ready-to-present 27 ms)
+     69.707 present (ready-to-present 20 ms)
+     70.654 gpu-time line (240 Updates), 4 read
+     70.707 present (ready-to-present 24 ms)
+     71.652 ADVANCE 2220
+     71.692 CAMERA 2221
+     71.707 present (ready-to-present 25 ms)
+     72.707 ..    72.723 2 presents, 60.7 per s
+     72.757 ..    73.223 29 presents, 60.0 per s
+     73.257 ..    73.890 39 presents, 60.0 per s
+     73.940 present (ready-to-present 63 ms)
+--- delay-60-1 (first 75 s)
+      0.050 ..     0.167 8 presents, 60.0 per s
+      0.200 ..     2.084 114 presents, 60.0 per s
+      2.167 present (ready-to-present 17 ms)
+      2.584 present (ready-to-present 23 ms)
+      5.567 present (ready-to-present 972 ms)
+      7.533 present (ready-to-present 23 ms)
+      8.432 gpu-time line (240 Updates), 3 read
+      8.533 present (ready-to-present 23 ms)
+      9.533 present (ready-to-present 23 ms)
+     10.533 present (ready-to-present 25 ms)
+     11.533 present (ready-to-present 23 ms)
+     12.430 gpu-time line (240 Updates), 4 read
+     12.533 present (ready-to-present 23 ms)
+     13.532 present (ready-to-present 24 ms)
+     14.532 present (ready-to-present 25 ms)
+     15.430 ADVANCE 660
+     15.516 CAMERA 661
+     15.532 present (ready-to-present 26 ms)
+     16.532 ..    16.549 2 presents, 60.7 per s
+     16.599 present (ready-to-present 30 ms)
+     16.632 present (ready-to-present 44 ms)
+     16.665 ..    16.999 21 presents, 60.0 per s
+     17.032 present (ready-to-present 46 ms)
+     17.065 present (ready-to-present 45 ms)
+     17.099 ..    17.449 22 presents, 60.0 per s
+     17.449 gpu-time line (240 Updates), 61 read
+     17.465 ..    17.732 17 presents, 60.0 per s
+     17.765 present (ready-to-present 25 ms)
+     20.732 present (ready-to-present 1007 ms)
+     22.681 present (ready-to-present 26 ms)
+     23.627 gpu-time line (240 Updates), 19 read
+     23.681 present (ready-to-present 18 ms)
+     24.681 present (ready-to-present 23 ms)
+     25.627 ADVANCE 1080
+     25.669 CAMERA 1081
+     25.681 present (ready-to-present 24 ms)
+     26.681 ..    26.764 6 presents, 60.0 per s
+     26.798 ..    27.031 15 presents, 60.0 per s
+     27.064 present (ready-to-present 25 ms)
+     27.098 present (ready-to-present 45 ms)
+     27.131 present (ready-to-present 24 ms)
+     27.164 present (ready-to-present 44 ms)
+     27.198 present (ready-to-present 23 ms)
+     27.231 present (ready-to-present 23 ms)
+     27.264 present (ready-to-present 44 ms)
+     27.298 present (ready-to-present 23 ms)
+     27.331 ..    27.881 34 presents, 60.0 per s
+     27.914 present (ready-to-present 25 ms)
+     30.780 gpu-time line (240 Updates), 76 read
+     31.731 present (ready-to-present 1858 ms)
+     33.681 present (ready-to-present 22 ms)
+     35.131 present (ready-to-present 25 ms)
+     36.031 gpu-time line (240 Updates), 4 read
+     36.032 ADVANCE 1440
+     36.530 present (ready-to-present 34 ms)
+     37.746 CAMERA 1441
+     38.047 ..    38.564 32 presents, 60.0 per s
+     38.597 ..    39.164 35 presents, 60.0 per s
+     39.197 ..    39.214 2 presents, 59.5 per s
+     43.130 present (ready-to-present 1959 ms)
+     44.474 gpu-time line (240 Updates), 72 read
+     45.080 present (ready-to-present 27 ms)
+     46.480 present (ready-to-present 22 ms)
+     47.452 ADVANCE 1800
+     47.930 present (ready-to-present 49 ms)
+     49.219 CAMERA 1801
+     49.463 ..    50.247 48 presents, 60.0 per s
+     50.280 ..    50.613 21 presents, 60.0 per s
+     53.479 gpu-time line (240 Updates), 72 read
+     53.580 present (ready-to-present 991 ms)
+     55.530 present (ready-to-present 23 ms)
+     56.530 present (ready-to-present 22 ms)
+     57.476 gpu-time line (240 Updates), 4 read
+     57.530 present (ready-to-present 22 ms)
+     58.478 ADVANCE 2220
+     58.516 CAMERA 2221
+     58.530 present (ready-to-present 24 ms)
+     59.530 ..    59.597 5 presents, 59.7 per s
+     59.630 present (ready-to-present 46 ms)
+     59.663 ..    60.213 34 presents, 60.0 per s
+     60.247 present (ready-to-present 46 ms)
+     60.280 present (ready-to-present 46 ms)
+     60.313 present (ready-to-present 25 ms)
+     60.347 present (ready-to-present 24 ms)
+     60.380 present (ready-to-present 24 ms)
+     60.413 present (ready-to-present 24 ms)
+     60.447 ..    60.780 21 presents, 60.0 per s
+     60.814 present (ready-to-present 46 ms)
+     64.678 gpu-time line (240 Updates), 79 read
+     64.730 present (ready-to-present 1959 ms)
+     66.680 present (ready-to-present 40 ms)
+     68.130 present (ready-to-present 66 ms)
+     69.061 ADVANCE 2580
+     69.480 present (ready-to-present 28 ms)
+     70.848 CAMERA 2581
+     71.063 ..    71.714 40 presents, 60.0 per s
+     71.747 present (ready-to-present 23 ms)
+     71.780 present (ready-to-present 23 ms)
+     71.814 ..    71.964 10 presents, 60.1 per s
+     71.965 gpu-time line (240 Updates), 61 read
+     71.980 ..    72.030 4 presents, 60.0 per s
+     72.064 ..    72.180 8 presents, 60.0 per s
+     72.214 present (ready-to-present 25 ms)
+--- delay-60-2 (first 75 s)
+      0.076 ..     0.193 8 presents, 60.0 per s
+      0.226 ..     2.076 112 presents, 60.0 per s
+      2.193 present (ready-to-present 30 ms)
+      2.626 present (ready-to-present 36 ms)
+      5.893 present (ready-to-present 1274 ms)
+      7.842 present (ready-to-present 23 ms)
+      8.442 gpu-time line (240 Updates), 3 read
+      8.842 present (ready-to-present 25 ms)
+      9.842 present (ready-to-present 21 ms)
+     10.842 present (ready-to-present 24 ms)
+     11.842 present (ready-to-present 25 ms)
+     12.440 gpu-time line (240 Updates), 4 read
+     12.842 present (ready-to-present 23 ms)
+     13.842 present (ready-to-present 24 ms)
+     14.842 present (ready-to-present 25 ms)
+     15.440 ADVANCE 660
+     15.827 CAMERA 661
+     15.842 present (ready-to-present 25 ms)
+     16.841 ..    16.875 3 presents, 59.9 per s
+     16.908 ..    16.975 5 presents, 60.0 per s
+     17.008 ..    17.225 14 presents, 60.0 per s
+     17.258 ..    17.758 31 presents, 60.0 per s
+     17.761 gpu-time line (240 Updates), 61 read
+     17.775 ..    17.992 14 presents, 60.0 per s
+     18.025 present (ready-to-present 23 ms)
+     21.141 present (ready-to-present 1156 ms)
+     23.091 present (ready-to-present 23 ms)
+     23.888 gpu-time line (240 Updates), 17 read
+     24.091 present (ready-to-present 18 ms)
+     24.890 ADVANCE 1020
+     25.078 CAMERA 1021
+     25.091 present (ready-to-present 25 ms)
+     26.091 ..    26.107 2 presents, 61.0 per s
+     26.141 ..    27.024 54 presents, 60.0 per s
+     27.057 ..    27.257 13 presents, 60.0 per s
+     27.291 present (ready-to-present 25 ms)
+     30.224 present (ready-to-present 975 ms)
+     31.140 gpu-time line (240 Updates), 76 read
+     32.190 present (ready-to-present 23 ms)
+     33.190 present (ready-to-present 22 ms)
+     34.139 ADVANCE 1380
+     34.177 CAMERA 1381
+     34.190 present (ready-to-present 22 ms)
+     35.190 ..    35.206 2 presents, 60.0 per s
+     35.240 ..    35.273 3 presents, 60.0 per s
+     35.307 ..    35.973 41 presents, 60.0 per s
+     36.006 ..    36.106 7 presents, 60.0 per s
+     36.110 gpu-time line (240 Updates), 61 read
+     36.123 ..    36.440 20 presents, 60.0 per s
+     39.440 present (ready-to-present 1007 ms)
+     41.389 present (ready-to-present 27 ms)
+     42.338 gpu-time line (240 Updates), 22 read
+     42.389 present (ready-to-present 19 ms)
+     43.389 present (ready-to-present 24 ms)
+     44.335 ADVANCE 1800
+     44.376 CAMERA 1801
+     44.389 present (ready-to-present 25 ms)
+     45.389 ..    46.639 76 presents, 60.0 per s
+     46.672 present (ready-to-present 25 ms)
+     46.739 present (ready-to-present 75 ms)
+     49.588 gpu-time line (240 Updates), 80 read
+     49.639 present (ready-to-present 992 ms)
+     51.589 present (ready-to-present 24 ms)
+     52.589 present (ready-to-present 22 ms)
+     53.587 gpu-time line (240 Updates), 4 read
+     53.589 present (ready-to-present 23 ms)
+     54.587 ADVANCE 2220
+     54.589 present (ready-to-present 24 ms)
+     54.590 CAMERA 2221
+     55.588 present (ready-to-present 23 ms)
+     56.572 ..    56.588 2 presents, 59.8 per s
+     56.622 ..    56.922 19 presents, 60.0 per s
+     56.955 ..    57.689 45 presents, 60.0 per s
+     57.722 present (ready-to-present 23 ms)
+     60.688 present (ready-to-present 1006 ms)
+     61.588 gpu-time line (240 Updates), 72 read
+     62.638 present (ready-to-present 25 ms)
+     63.638 present (ready-to-present 19 ms)
+     64.586 ADVANCE 2580
+     64.626 CAMERA 2581
+     64.638 present (ready-to-present 23 ms)
+     65.638 ..    65.655 2 presents, 60.0 per s
+     65.688 ..    66.405 44 presents, 60.0 per s
+     66.438 ..    66.555 8 presents, 60.0 per s
+     66.557 gpu-time line (240 Updates), 61 read
+     66.572 ..    66.838 17 presents, 60.0 per s
+     66.872 present (ready-to-present 25 ms)
+     69.821 present (ready-to-present 990 ms)
+     71.787 present (ready-to-present 26 ms)
+     72.736 gpu-time line (240 Updates), 20 read
+     72.787 present (ready-to-present 18 ms)
+     73.735 ADVANCE 2940
+     73.773 CAMERA 2941
+     73.787 present (ready-to-present 23 ms)
+     74.787 ..    74.804 2 presents, 61.0 per s
+     74.837 ..    74.870 3 presents, 60.4 per s
+     74.904 ..    74.987 6 presents, 60.0 per s
+
+
+===== --latency rows held more than 300 ms between frame ready and present: desired present minus frame ready, actual minus desired (ms)
+delay-1-0 rows 3294 held 0 | all rows: desired-ready median 0.0 actual-desired median 22.8
+   held rows (desired-ready, actual-desired): []
+   presents arriving more than 0.5 s after the previous one: count 0 ; gap in actual present, in desired present, in frame ready (s), first 25:
+    []
+delay-60-0 rows 733 held 16 | all rows: desired-ready median 0.0 actual-desired median 8.3
+   held rows (desired-ready, actual-desired): [(0, 2157), (0, 338), (0, 3825), (0, 991), (0, 923), (0, 676), (0, 1859), (0, 1007), (0, 924), (0, 692), (0, 1025), (0, 906), (0, 628), (0, 2009), (0, 1824), (0, 975)]
+   presents arriving more than 0.5 s after the previous one: count 50 ; gap in actual present, in desired present, in frame ready (s), first 25:
+    [(4.12, 2.13, 2.13), (1.95, 4.07, 4.07), (1.4, 1.41, 1.41), (1.45, 1.41, 1.41), (1.35, 1.36, 1.36), (1.55, 1.56, 1.56), (1.75, 1.76, 1.76), (2.1, 1.94, 1.94), (2.25, 2.1, 2.1), (2.62, 2.88, 2.88), (5.75, 1.98, 2.0), (2.0, 5.77, 5.77), (2.0, 2.0, 2.0), (1.98, 2.0, 2.0), (2.0, 2.0, 2.0), (2.02, 2.0, 2.0), (2.95, 1.98, 1.98), (1.95, 2.92, 2.92), (1.0, 1.0, 1.0), (1.0, 1.0, 1.0), (1.0, 0.1, 0.1), (3.82, 1.98, 2.0), (2.0, 3.81, 3.81), (1.5, 1.5, 1.5), (1.3, 1.31, 1.31)]
+delay-60-1 rows 785 held 18 | all rows: desired-ready median 0.0 actual-desired median 8.4
+   held rows (desired-ready, actual-desired): [(0, 972), (0, 924), (0, 692), (0, 1007), (0, 924), (0, 627), (0, 1858), (0, 1959), (0, 991), (0, 924), (0, 625), (0, 1959), (0, 1908), (0, 1808), (0, 1125), (0, 924), (0, 693), (0, 1141)]
+   presents arriving more than 0.5 s after the previous one: count 57 ; gap in actual present, in desired present, in frame ready (s), first 25:
+    [(2.98, 2.42, 2.03), (1.97, 2.92, 2.92), (1.0, 1.0, 1.0), (1.0, 1.0, 1.0), (1.0, 1.0, 1.0), (1.0, 1.0, 1.0), (1.0, 1.0, 1.0), (1.0, 1.0, 1.0), (1.0, 1.0, 1.0), (1.0, 1.0, 1.0), (1.0, 0.1, 0.1), (2.97, 1.98, 1.98), (1.95, 2.93, 2.93), (1.0, 1.01, 1.01), (1.0, 1.0, 1.0), (1.0, 1.0, 1.0), (1.0, 0.1, 0.1), (3.82, 1.98, 1.98), (1.95, 3.79, 3.79), (1.45, 1.45, 1.45), (1.4, 1.39, 1.39), (1.52, 1.34, 1.34), (3.92, 1.98, 2.0), (1.95, 3.88, 3.88), (1.4, 1.4, 1.4)]
+delay-60-2 rows 887 held 28 | all rows: desired-ready median 0.0 actual-desired median 8.5
+   held rows (desired-ready, actual-desired): [(0, 1274), (0, 924), (0, 709), (0, 1156), (0, 924), (0, 697), (0, 975), (0, 923), (0, 692), (0, 1007), (0, 924), (0, 709), (0, 992), (0, 908), (0, 610), (0, 1006), (0, 922), (0, 609), (0, 990), (0, 923), (0, 694), (0, 1908), (0, 1025), (0, 923), (0, 711), (0, 990), (0, 923), (0, 610)]
+   presents arriving more than 0.5 s after the previous one: count 62 ; gap in actual present, in desired present, in frame ready (s), first 25:
+    [(3.27, 2.43, 2.03), (1.95, 3.2, 3.2), (1.0, 1.0, 1.0), (1.0, 1.0, 1.0), (1.0, 1.0, 1.0), (1.0, 1.0, 1.0), (1.0, 1.0, 1.0), (1.0, 1.0, 1.0), (1.0, 1.0, 1.0), (1.0, 1.0, 1.0), (1.0, 0.1, 0.1), (3.12, 1.98, 1.98), (1.95, 3.08, 3.08), (1.0, 1.0, 1.0), (1.0, 0.99, 0.99), (1.0, 0.1, 0.1), (2.93, 1.98, 1.98), (1.97, 2.92, 2.92), (1.0, 1.0, 1.0), (1.0, 1.0, 1.0), (1.0, 0.1, 0.1), (3.0, 2.0, 2.0), (1.95, 2.93, 2.93), (1.0, 1.01, 1.01), (1.0, 0.99, 0.99)]
+
+
+===== per advance: camera delay; present of the first buffer whose frame-ready time is after the camera event; start of sustained presentation (3 presents within 110 ms)
+(all on the Unity realtime axis; alignment uncertainty about 20 ms; "ready" is the third --latency column)
+  delay-1-0 adv   238: camera     16.0 ms; buffers presented after the advance but ready before it: 0; first post-camera buffer presented     80.0 ms after the advance; sustained presentation starts     13.5 ms after the advance
+  delay-1-0 adv   478: camera     15.8 ms; buffers presented after the advance but ready before it: 0; first post-camera buffer presented     33.3 ms after the advance; sustained presentation starts     16.5 ms after the advance
+  delay-1-0 adv   718: camera     12.4 ms; buffers presented after the advance but ready before it: 0; first post-camera buffer presented     61.5 ms after the advance; sustained presentation starts     28.2 ms after the advance
+  delay-1-0 adv   958: camera     17.1 ms; buffers presented after the advance but ready before it: 0; first post-camera buffer presented     80.9 ms after the advance; sustained presentation starts     14.2 ms after the advance
+  delay-1-0 adv  1198: camera     11.2 ms; buffers presented after the advance but ready before it: 0; first post-camera buffer presented     60.9 ms after the advance; sustained presentation starts     27.8 ms after the advance
+  delay-1-0 adv  1438: camera     17.3 ms; buffers presented after the advance but ready before it: 1; first post-camera buffer presented     80.8 ms after the advance; sustained presentation starts     14.2 ms after the advance
+  delay-1-0 adv  1678: camera     13.4 ms; buffers presented after the advance but ready before it: 0; first post-camera buffer presented     30.8 ms after the advance; sustained presentation starts     14.1 ms after the advance
+  delay-1-0 adv  1918: camera     16.2 ms; buffers presented after the advance but ready before it: 0; first post-camera buffer presented     46.4 ms after the advance; sustained presentation starts     12.9 ms after the advance
+  delay-1-0 adv  2158: camera     15.6 ms; buffers presented after the advance but ready before it: 0; first post-camera buffer presented     32.4 ms after the advance; sustained presentation starts     15.9 ms after the advance
+  delay-1-0 adv  2398: camera     12.7 ms; buffers presented after the advance but ready before it: 0; first post-camera buffer presented     61.7 ms after the advance; sustained presentation starts     28.4 ms after the advance
+  delay-1-0 adv  2638: camera     13.5 ms; buffers presented after the advance but ready before it: 0; first post-camera buffer presented     31.0 ms after the advance; sustained presentation starts     14.3 ms after the advance
+  delay-1-0 adv  2878: camera     16.2 ms; buffers presented after the advance but ready before it: 0; first post-camera buffer presented     46.5 ms after the advance; sustained presentation starts     13.2 ms after the advance
+  delay-1-0 adv  3118: camera     15.2 ms; buffers presented after the advance but ready before it: 0; first post-camera buffer presented     32.3 ms after the advance; sustained presentation starts     15.7 ms after the advance
+  delay-1-0 adv  3358: camera     12.3 ms; buffers presented after the advance but ready before it: 0; first post-camera buffer presented     61.7 ms after the advance; sustained presentation starts     28.3 ms after the advance
+  delay-1-0 adv  3598: camera     14.2 ms; buffers presented after the advance but ready before it: 0; first post-camera buffer presented     31.4 ms after the advance; sustained presentation starts     14.7 ms after the advance
+  delay-1-0 adv  3838: camera     12.6 ms; buffers presented after the advance but ready before it: 0; first post-camera buffer presented     62.1 ms after the advance; sustained presentation starts     28.8 ms after the advance
+  delay-1-0 adv  4078: camera     13.4 ms; buffers presented after the advance but ready before it: 0; first post-camera buffer presented     30.5 ms after the advance; sustained presentation starts     13.8 ms after the advance
+  delay-1-0 adv  4318: camera     14.2 ms; buffers presented after the advance but ready before it: 0; first post-camera buffer presented     30.9 ms after the advance; sustained presentation starts     14.3 ms after the advance
+  delay-1-0 adv  4558: camera     15.5 ms; buffers presented after the advance but ready before it: 0; first post-camera buffer presented     46.5 ms after the advance; sustained presentation starts     13.2 ms after the advance
+  delay-1-0 adv  4797: camera     14.7 ms; buffers presented after the advance but ready before it: 0; first post-camera buffer presented     32.5 ms after the advance; sustained presentation starts     15.9 ms after the advance
+  delay-1-0: first post-camera buffer presented, ms after advance: min/median/max 30.5 / 46.4 / 80.9; sustained presentation: 12.9 / 14.5 / 28.8
+  delay-60-0 adv   600: camera   2486.2 ms; buffers presented after the advance but ready before it: 1; first post-camera buffer presented   2651.0 ms after the advance; sustained presentation starts   2651.0 ms after the advance
+  delay-60-0 adv   602: camera    126.2 ms; buffers presented after the advance but ready before it: 0; first post-camera buffer presented    176.9 ms after the advance; sustained presentation starts    160.2 ms after the advance
+  delay-60-0 adv  1020: camera   1995.0 ms; buffers presented after the advance but ready before it: 0; first post-camera buffer presented   2143.4 ms after the advance; sustained presentation starts   2143.4 ms after the advance
+  delay-60-0 adv  1380: camera     38.9 ms; buffers presented after the advance but ready before it: 0; first post-camera buffer presented   1053.6 ms after the advance; sustained presentation starts   1053.6 ms after the advance
+  delay-60-0 adv  1800: camera   1922.6 ms; buffers presented after the advance but ready before it: 0; first post-camera buffer presented   2018.1 ms after the advance; sustained presentation starts   2018.1 ms after the advance
+  delay-60-0 adv  2220: camera     40.0 ms; buffers presented after the advance but ready before it: 0; first post-camera buffer presented   1055.2 ms after the advance; sustained presentation starts   1055.2 ms after the advance
+  delay-60-0 adv  2580: camera     39.0 ms; buffers presented after the advance but ready before it: 0; first post-camera buffer presented   1036.6 ms after the advance; sustained presentation starts   1036.6 ms after the advance
+  delay-60-0 adv  3000: camera   1931.0 ms; buffers presented after the advance but ready before it: 0; first post-camera buffer presented   2073.8 ms after the advance; sustained presentation starts   2073.8 ms after the advance
+  delay-60-0 adv  3360: camera   1715.3 ms; buffers presented after the advance but ready before it: 0; first post-camera buffer presented   2002.6 ms after the advance; sustained presentation starts   2002.6 ms after the advance
+  delay-60-0: first post-camera buffer presented, ms after advance: min/median/max 176.9 / 2002.6 / 2651.0; sustained presentation: 160.2 / 2002.6 / 2651.0
+  delay-60-1 adv   660: camera     86.3 ms; buffers presented after the advance but ready before it: 0; first post-camera buffer presented   1102.1 ms after the advance; sustained presentation starts   1102.1 ms after the advance
+  delay-60-1 adv  1080: camera     42.6 ms; buffers presented after the advance but ready before it: 0; first post-camera buffer presented   1054.5 ms after the advance; sustained presentation starts   1054.5 ms after the advance
+  delay-60-1 adv  1440: camera   1714.7 ms; buffers presented after the advance but ready before it: 0; first post-camera buffer presented   2015.2 ms after the advance; sustained presentation starts   2015.2 ms after the advance
+  delay-60-1 adv  1800: camera   1766.6 ms; buffers presented after the advance but ready before it: 0; first post-camera buffer presented   2010.9 ms after the advance; sustained presentation starts   2010.9 ms after the advance
+  delay-60-1 adv  2220: camera     38.1 ms; buffers presented after the advance but ready before it: 0; first post-camera buffer presented   1051.6 ms after the advance; sustained presentation starts   1051.6 ms after the advance
+  delay-60-1 adv  2580: camera   1787.4 ms; buffers presented after the advance but ready before it: 0; first post-camera buffer presented   2002.8 ms after the advance; sustained presentation starts   2002.8 ms after the advance
+  delay-60-1 adv  3000: camera   1827.7 ms; buffers presented after the advance but ready before it: 0; first post-camera buffer presented   2011.9 ms after the advance; sustained presentation starts   2011.9 ms after the advance
+  delay-60-1 adv  3360: camera   1643.1 ms; buffers presented after the advance but ready before it: 0; first post-camera buffer presented   2006.3 ms after the advance; sustained presentation starts   2006.3 ms after the advance
+  delay-60-1 adv  3780: camera    194.8 ms; buffers presented after the advance but ready before it: 0; first post-camera buffer presented   1203.5 ms after the advance; sustained presentation starts   1203.5 ms after the advance
+  delay-60-1: first post-camera buffer presented, ms after advance: min/median/max 1051.6 / 2002.8 / 2015.2; sustained presentation: 1051.6 / 2002.8 / 2015.2
+  delay-60-2 adv   660: camera    387.2 ms; buffers presented after the advance but ready before it: 0; first post-camera buffer presented   1401.7 ms after the advance; sustained presentation starts   1401.7 ms after the advance
+  delay-60-2 adv  1020: camera    188.4 ms; buffers presented after the advance but ready before it: 0; first post-camera buffer presented   1200.9 ms after the advance; sustained presentation starts   1200.9 ms after the advance
+  delay-60-2 adv  1380: camera     38.7 ms; buffers presented after the advance but ready before it: 0; first post-camera buffer presented   1051.0 ms after the advance; sustained presentation starts   1051.0 ms after the advance
+  delay-60-2 adv  1800: camera     40.3 ms; buffers presented after the advance but ready before it: 0; first post-camera buffer presented   1053.8 ms after the advance; sustained presentation starts   1053.8 ms after the advance
+  delay-60-2 adv  2220: camera      3.5 ms; buffers presented after the advance but ready before it: 1; first post-camera buffer presented   1001.9 ms after the advance; sustained presentation starts   1985.1 ms after the advance
+  delay-60-2 adv  2580: camera     40.7 ms; buffers presented after the advance but ready before it: 0; first post-camera buffer presented   1052.5 ms after the advance; sustained presentation starts   1052.5 ms after the advance
+  delay-60-2 adv  2940: camera     38.1 ms; buffers presented after the advance but ready before it: 0; first post-camera buffer presented   1052.0 ms after the advance; sustained presentation starts   1052.0 ms after the advance
+  delay-60-2 adv  3360: camera   2140.2 ms; buffers presented after the advance but ready before it: 0; first post-camera buffer presented   2283.9 ms after the advance; sustained presentation starts   2283.9 ms after the advance
+  delay-60-2 adv  3362: camera    108.7 ms; buffers presented after the advance but ready before it: 1; first post-camera buffer presented    157.3 ms after the advance; sustained presentation starts    140.6 ms after the advance
+  delay-60-2 adv  3780: camera     38.7 ms; buffers presented after the advance but ready before it: 0; first post-camera buffer presented   1051.4 ms after the advance; sustained presentation starts   1051.4 ms after the advance
+  delay-60-2 adv  4140: camera      2.3 ms; buffers presented after the advance but ready before it: 0; first post-camera buffer presented   1001.9 ms after the advance; sustained presentation starts   2001.7 ms after the advance
+  delay-60-2: first post-camera buffer presented, ms after advance: min/median/max 157.3 / 1052.0 / 2283.9; sustained presentation: 140.6 / 1053.8 / 2283.9

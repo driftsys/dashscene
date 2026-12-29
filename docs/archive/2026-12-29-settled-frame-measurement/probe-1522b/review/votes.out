@@ -1,0 +1,102 @@
+
+=== delay-a-1-0 (interval 1) ===
+polls 335, spacing max 0.520 s; polls with no layer block 1; buckets (refresh, render, vote, compatibility) and final totalFrames: {('60', '60', '60.00', 'Default'): 4155}
+  poll intervals where the app was settled: 75.1 s; frames added per bucket: {('60', '60', '60.00', 'Default'): 2783} ; frames/s 37.03
+  poll intervals where the app was mixed: 17.2 s; frames added per bucket: {('60', '60', '60.00', 'Default'): 612} ; frames/s 35.5
+  poll intervals where the app was drawing: 21.8 s; frames added per bucket: {('60', '60', '60.00', 'Default'): 751} ; frames/s 34.45
+  display renderFrameRate values seen in logcat: [60.000004] ; changes 1
+
+=== delay-a-2-0 (interval 2) ===
+polls 326, spacing max 0.480 s; polls with no layer block 1; buckets (refresh, render, vote, compatibility) and final totalFrames: {('30', '30', '30.00', 'Default'): 2108, ('60', '30', '30.00', 'Default'): 13, ('60', '60', '60.00', 'Default'): 454}
+  poll intervals where the app was settled: 76.2 s; frames added per bucket: {('30', '30', '30.00', 'Default'): 1905, ('60', '30', '30.00', 'Default'): 5} ; frames/s 25.06
+  poll intervals where the app was mixed: 17.5 s; frames added per bucket: {('30', '30', '30.00', 'Default'): 203, ('60', '60', '60.00', 'Default'): 312} ; frames/s 29.51
+  poll intervals where the app was drawing: 20.4 s; frames added per bucket: {('60', '60', '60.00', 'Default'): 142} ; frames/s 6.95
+  display renderFrameRate values seen in logcat: [30.000002, 60.000004] ; changes 42
+  renderFrameRate back to 60 after a stimulus (logcat ms): after the firing Update: min 29 median 58 max 66; after the first camera: min 6 median 35 max 56; before the first camera in 0 of 20
+    per stimulus (Update->rate 60, camera->rate 60, Update->camera): [(66, 35, 31), (66, 35, 31), (55, 35, 20), (66, 35, 31), (58, 56, 2), (60, 39, 21), (58, 34, 24), (60, 38, 22), (66, 25, 41), (29, 7, 22), (60, 25, 35), (29, 6, 23), (56, 34, 22), (54, 34, 20), (60, 37, 23), (57, 34, 23), (58, 35, 23), (58, 35, 23), (55, 35, 20), (60, 39, 21)]
+
+=== delay-a-4-0 (interval 4) ===
+polls 320, spacing max 0.485 s; polls with no layer block 1; buckets (refresh, render, vote, compatibility) and final totalFrames: {('30', '30', '15.00', 'Default'): 410, ('60', '30', '15.00', 'Default'): 3, ('60', '60', '60.00', 'Default'): 544}
+  poll intervals where the app was settled: 74.8 s; frames added per bucket: {('30', '30', '15.00', 'Default'): 370, ('60', '30', '15.00', 'Default'): 2} ; frames/s 4.97
+  poll intervals where the app was mixed: 16.1 s; frames added per bucket: {('30', '30', '15.00', 'Default'): 37, ('60', '60', '60.00', 'Default'): 105} ; frames/s 8.79
+  poll intervals where the app was drawing: 22.9 s; frames added per bucket: {('30', '30', '15.00', 'Default'): 3, ('60', '60', '60.00', 'Default'): 439} ; frames/s 19.28
+  display renderFrameRate values seen in logcat: [30.000002, 60.000004] ; changes 42
+  renderFrameRate back to 60 after a stimulus (logcat ms): after the firing Update: min 89 median 92 max 152; after the first camera: min 16 median 38 max 92; before the first camera in 0 of 20
+    per stimulus (Update->rate 60, camera->rate 60, Update->camera): [(90, 29, 61), (90, 38, 52), (151, 21, 130), (90, 88, 2), (90, 34, 56), (94, 30, 64), (91, 38, 53), (89, 38, 51), (152, 17, 135), (89, 86, 3), (92, 89, 3), (93, 92, 1), (116, 41, 75), (92, 39, 53), (119, 39, 80), (89, 33, 56), (92, 37, 55), (90, 35, 55), (100, 31, 69), (150, 16, 134)]
+
+=== delay-a-6-0 (interval 6) ===
+polls 323, spacing max 0.458 s; polls with no layer block 2; buckets (refresh, render, vote, compatibility) and final totalFrames: {('30', '30', '10.00', 'Default'): 559, ('60', '30', '10.00', 'Default'): 3, ('60', '60', '60.00', 'Default'): 372}
+  poll intervals where the app was settled: 75.4 s; frames added per bucket: {('30', '30', '10.00', 'Default'): 489} ; frames/s 6.49
+  poll intervals where the app was mixed: 16.5 s; frames added per bucket: {('30', '30', '10.00', 'Default'): 64, ('60', '60', '60.00', 'Default'): 192} ; frames/s 15.47
+  poll intervals where the app was drawing: 22.4 s; frames added per bucket: {('30', '30', '10.00', 'Default'): 6, ('60', '60', '60.00', 'Default'): 180} ; frames/s 8.32
+  display renderFrameRate values seen in logcat: [20.0, 60.000004] ; changes 42
+  renderFrameRate back to 60 after a stimulus (logcat ms): after the firing Update: min 71 median 125 max 220; after the first camera: min 19 median 36 max 123; before the first camera in 0 of 20
+    per stimulus (Update->rate 60, camera->rate 60, Update->camera): [(125, 36, 89), (143, 26, 117), (149, 26, 123), (215, 19, 196), (127, 41, 86), (126, 35, 91), (140, 21, 119), (125, 123, 2), (125, 32, 93), (127, 33, 94), (72, 68, 4), (73, 71, 2), (74, 70, 4), (74, 70, 4), (74, 72, 2), (207, 30, 177), (72, 36, 36), (220, 42, 178), (71, 34, 37), (76, 39, 37)]
+
+=== delay-a-12-0 (interval 12) ===
+polls 337, spacing max 0.443 s; polls with no layer block 4; buckets (refresh, render, vote, compatibility) and final totalFrames: {('30', '30', '5.00', 'Default'): 171, ('60', '60', '60.00', 'Default'): 304}
+  poll intervals where the app was settled: 77.2 s; frames added per bucket: {('30', '30', '5.00', 'Default'): 141} ; frames/s 1.83
+  poll intervals where the app was drawing: 26.7 s; frames added per bucket: {('30', '30', '5.00', 'Default'): 8, ('60', '60', '60.00', 'Default'): 174} ; frames/s 6.83
+  poll intervals where the app was mixed: 13.1 s; frames added per bucket: {('30', '30', '5.00', 'Default'): 21, ('60', '60', '60.00', 'Default'): 130} ; frames/s 11.49
+  display renderFrameRate values seen in logcat: [20.0, 60.000004] ; changes 42
+  renderFrameRate back to 60 after a stimulus (logcat ms): after the firing Update: min 71 median 292 max 414; after the first camera: min 16 median 34 max 53; before the first camera in 0 of 20
+    per stimulus (Update->rate 60, camera->rate 60, Update->camera): [(413, 16, 397), (414, 18, 396), (342, 47, 295), (342, 36, 306), (330, 38, 292), (170, 33, 137), (73, 34, 39), (75, 34, 41), (72, 34, 38), (339, 46, 293), (414, 19, 395), (254, 18, 236), (74, 36, 38), (375, 53, 322), (232, 43, 189), (232, 35, 197), (348, 51, 297), (71, 32, 39), (72, 34, 38), (333, 26, 307)]
+
+=== delay-a-60-1 (interval 60) ===
+polls 436, spacing max 0.397 s; polls with no layer block 26; buckets (refresh, render, vote, compatibility) and final totalFrames: {('30', '30', '1.00', 'Default'): 59, ('60', '60', '60.00', 'Default'): 114}
+  poll intervals where the app was settled: 86.0 s; frames added per bucket: {('30', '30', '1.00', 'Default'): 16} ; frames/s 0.19
+  poll intervals where the app was drawing: 58.3 s; frames added per bucket: {('30', '30', '1.00', 'Default'): 17, ('60', '60', '60.00', 'Default'): 35} ; frames/s 0.89
+  poll intervals where the app was mixed: 8.5 s; frames added per bucket: {('30', '30', '1.00', 'Default'): 25, ('60', '60', '60.00', 'Default'): 68} ; frames/s 10.93
+  display renderFrameRate values seen in logcat: [20.0, 60.000004] ; changes 42
+  renderFrameRate back to 60 after a stimulus (logcat ms): after the firing Update: min 71 median 1029 max 2015; after the first camera: min 10 median 33 max 1033; before the first camera in 0 of 20
+    per stimulus (Update->rate 60, camera->rate 60, Update->camera): [(2014, 19, 1995), (1270, 10, 1260), (2005, 1033, 972), (1026, 36, 990), (373, 32, 341), (1031, 32, 999), (73, 31, 42), (1458, 54, 1404), (1027, 34, 993), (1031, 35, 996), (75, 35, 40), (371, 32, 339), (1375, 33, 1342), (71, 28, 43), (1447, 30, 1417), (1029, 37, 992), (2015, 16, 1999), (72, 33, 39), (1028, 31, 997), (1023, 1019, 4)]
+
+=== delay-a-60-0 (interval 60) ===
+polls 457, spacing max 0.410 s; polls with no layer block 17; buckets (refresh, render, vote, compatibility) and final totalFrames: {('30', '30', '1.00', 'Default'): 44, ('60', '60', '60.00', 'Default'): 186}
+  poll intervals where the app was settled: 90.8 s; frames added per bucket: {('30', '30', '1.00', 'Default'): 10} ; frames/s 0.11
+  poll intervals where the app was drawing: 59.2 s; frames added per bucket: {('30', '30', '1.00', 'Default'): 11, ('60', '60', '60.00', 'Default'): 81} ; frames/s 1.55
+  poll intervals where the app was mixed: 8.8 s; frames added per bucket: {('30', '30', '1.00', 'Default'): 22, ('60', '60', '60.00', 'Default'): 105} ; frames/s 14.47
+  display renderFrameRate values seen in logcat: [20.0, 60.000004] ; changes 42
+  renderFrameRate back to 60 after a stimulus (logcat ms): after the firing Update: min 75 median 1366 max 2014; after the first camera: min 12 median 32 max 1020; before the first camera in 0 of 20
+    per stimulus (Update->rate 60, camera->rate 60, Update->camera): [(2010, 16, 1994), (1023, 1020, 3), (1039, 43, 996), (1414, 12, 1402), (2014, 20, 1994), (1324, 30, 1294), (1030, 32, 998), (1443, 40, 1403), (171, 35, 136), (75, 35, 40), (1039, 32, 1007), (2014, 16, 1998), (1440, 48, 1392), (1324, 27, 1297), (1864, 23, 1841), (75, 36, 39), (1425, 33, 1392), (323, 32, 291), (1407, 27, 1380), (1435, 19, 1416)]
+
+=== b-delay-1-0 (interval 1) ===
+polls 290, spacing max 0.590 s; polls with no layer block 1; buckets (refresh, render, vote, compatibility) and final totalFrames: {('60', '60', '0.00', 'Undefined'): 6761}
+  poll intervals where the app was settled: 74.4 s; frames added per bucket: {('60', '60', '0.00', 'Undefined'): 4392} ; frames/s 59.02
+  poll intervals where the app was mixed: 20.1 s; frames added per bucket: {('60', '60', '0.00', 'Undefined'): 1187} ; frames/s 59.17
+  poll intervals where the app was drawing: 19.7 s; frames added per bucket: {('60', '60', '0.00', 'Undefined'): 1173} ; frames/s 59.43
+  display renderFrameRate values seen in logcat: [] ; changes 0
+
+=== b-delay-60-0 (interval 60) ===
+polls 281, spacing max 0.477 s; polls with no layer block 3; buckets (refresh, render, vote, compatibility) and final totalFrames: {('60', '60', '0.00', 'Undefined'): 1791}
+  poll intervals where the app was settled: 81.1 s; frames added per bucket: {('60', '60', '0.00', 'Undefined'): 70} ; frames/s 0.86
+  poll intervals where the app was drawing: 28.4 s; frames added per bucket: {('60', '60', '0.00', 'Undefined'): 1378} ; frames/s 48.59
+  poll intervals where the app was mixed: 10.2 s; frames added per bucket: {('60', '60', '0.00', 'Undefined'): 342} ; frames/s 33.53
+  display renderFrameRate values seen in logcat: [] ; changes 0
+
+=== delay-boost-60-0 (interval 60) ===
+polls 316, spacing max 0.434 s; polls with no layer block 1; buckets (refresh, render, vote, compatibility) and final totalFrames: {('30', '30', '1.00', 'Default'): 1, ('60', '60', '60.00', 'Default'): 2501}
+  poll intervals where the app was settled: 75.9 s; frames added per bucket: {('60', '60', '60.00', 'Default'): 1879} ; frames/s 24.77
+  poll intervals where the app was mixed: 16.8 s; frames added per bucket: {('30', '30', '1.00', 'Default'): 1, ('60', '60', '60.00', 'Default'): 358} ; frames/s 21.38
+  poll intervals where the app was drawing: 27.9 s; frames added per bucket: {('60', '60', '60.00', 'Default'): 248} ; frames/s 8.89
+  display renderFrameRate values seen in logcat: [20.0, 60.000004] ; changes 5
+  renderFrameRate back to 60 after a stimulus (logcat ms): after the firing Update: min 2980 median 13741 max 35623; after the first camera: min 2979 median 13740 max 35621; before the first camera in 0 of 10
+    per stimulus (Update->rate 60, camera->rate 60, Update->camera): [(35623, 35621, 2), (30269, 30268, 1), (24604, 24603, 1), (18824, 18823, 1), (13332, 13331, 1), (8078, 8077, 1), (2980, 2979, 1), (14150, 14149, 1), (8856, 8855, 1), (3833, 3831, 2)]
+
+=== delay-boost-60-1 (interval 60) ===
+polls 321, spacing max 0.431 s; polls with no layer block 1; buckets (refresh, render, vote, compatibility) and final totalFrames: {('30', '30', '1.00', 'Default'): 1, ('60', '60', '60.00', 'Default'): 3786}
+  poll intervals where the app was settled: 74.0 s; frames added per bucket: {('60', '60', '60.00', 'Default'): 2604} ; frames/s 35.2
+  poll intervals where the app was mixed: 19.3 s; frames added per bucket: {('30', '30', '1.00', 'Default'): 1, ('60', '60', '60.00', 'Default'): 674} ; frames/s 35.0
+  poll intervals where the app was drawing: 28.0 s; frames added per bucket: {('60', '60', '60.00', 'Default'): 499} ; frames/s 17.85
+  display renderFrameRate values seen in logcat: [20.0, 60.000004] ; changes 5
+  renderFrameRate back to 60 after a stimulus (logcat ms): after the firing Update: min 3250 median 26185 max 67832; after the first camera: min 3249 median 26184 max 67831; before the first camera in 0 of 19
+    per stimulus (Update->rate 60, camera->rate 60, Update->camera): [(31535, 31533, 2), (26185, 26184, 1), (20519, 20518, 1), (14738, 14737, 1), (9230, 9229, 1), (3974, 3973, 1), (67832, 67831, 1), (62295, 62294, 1), (57011, 57010, 1), (51988, 51987, 1), (46570, 46569, 1), (41195, 41194, 1), (36220, 36219, 1), (31258, 31257, 1), (25888, 25887, 1), (20051, 20050, 1), (14586, 14585, 1), (8742, 8741, 1), (3250, 3249, 1)]
+
+=== delay-boost-60-2 (interval 60) ===
+polls 342, spacing max 0.426 s; polls with no layer block 1; buckets (refresh, render, vote, compatibility) and final totalFrames: {('30', '30', '1.00', 'Default'): 2, ('60', '60', '3600.01', 'Default'): 2130, ('60', '60', '60.00', 'Default'): 2695}
+  poll intervals where the app was settled: 75.1 s; frames added per bucket: {('60', '60', '3600.01', 'Default'): -2130, ('60', '60', '60.00', 'Default'): 4217} ; frames/s 27.78
+  poll intervals where the app was mixed: 17.9 s; frames added per bucket: {('30', '30', '1.00', 'Default'): 2, ('60', '60', '3600.01', 'Default'): 2130, ('60', '60', '60.00', 'Default'): -1698} ; frames/s 24.18
+  poll intervals where the app was drawing: 34.3 s; frames added per bucket: {('60', '60', '60.00', 'Default'): 162} ; frames/s 4.72
+  display renderFrameRate values seen in logcat: [20.0, 60.000004] ; changes 9
+  renderFrameRate back to 60 after a stimulus (logcat ms): after the firing Update: min 2962 median 14236 max 36022; after the first camera: min 2960 median 14235 max 36020; before the first camera in 0 of 17
+    per stimulus (Update->rate 60, camera->rate 60, Update->camera): [(25261, 25259, 2), (19903, 19902, 1), (14236, 14235, 1), (8457, 8456, 1), (2963, 2962, 1), (8060, 8059, 1), (2962, 2960, 2), (36022, 36020, 2), (30738, 30737, 1), (25713, 25712, 1), (20278, 20277, 1), (14904, 14903, 1), (9914, 9913, 1), (4949, 4948, 1), (14489, 14488, 1), (8668, 8667, 1), (3201, 3200, 1)]

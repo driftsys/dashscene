@@ -1157,6 +1157,10 @@ these are figures and the record that holds them.
             script each step names; every later figure from builds carrying those same two edits as patches, the HDR-off trio a third; and the committed tree was read on 2026-09-05 for the three HDR-on scenes — the last paragraphs of this section. The HDR-off trio and the 540x1170 diagnostic were not re-read from the committed tree. The shaded areas
             are derived from committed scene data.
 
+[Rendering on demand](../technotes/unity-on-demand-rendering.md) measures how
+the settled render interval and optimized frame pacing affect player cost and
+the delay before the camera starts rendering a change.
+
 **The panel is 1080x2340 at 60 Hz** — `dumpsys display` lists a 90 Hz mode as
 well, unused throughout. **The table above was taken at 30 fps, and now says
 why.** "Paced well under the display rate" was an observation; the cause was
