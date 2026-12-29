@@ -436,10 +436,10 @@ DsStatus ds_runtime_resize(DsRuntime runtime, uint32_t width, uint32_t height);
 /*
  * Sets the anti-aliasing band, in document units: how far inside an opaque
  * core's box the painter's anti-aliased edge reaches. The occlusion pass shrinks
- * every core by its largest corner radius plus this band before it cuts the
- * rects beneath it into DsFrame.pieces. Pass the width of your painter's
- * anti-aliased edge in document units — one device pixel at your scale. The
- * default is 1.0.
+ * every core by its largest corner radius, at least zero, plus this band before
+ * it cuts the rects beneath it into DsFrame.pieces. Pass the width of your
+ * painter's anti-aliased edge in document units — one device pixel at your
+ * scale. The default is 1.0.
  *
  * A band set too small leaves part of a core's anti-aliased edge over a hole
  * in the rect beneath it, which shows as a ring of background inside that edge.

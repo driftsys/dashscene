@@ -19,9 +19,10 @@
 //!    node at opacity 1 that is not rotated, has no shape, has no blur, and
 //!    is not inside a [`GroupComposite`] composited below alpha 1 — and the
 //!    *interior* it occludes: its box shrunk by its largest corner radius
-//!    plus the host's anti-aliasing band, intersected with each of its clip
-//!    boxes shrunk the same way by their own radii. Inside that interior
-//!    every pixel the core paints is opaque, whatever painter draws it.
+//!    (with negative radii treated as zero) plus the host's anti-aliasing
+//!    band, intersected with each of its clip boxes shrunk the same way by
+//!    their own radii. Inside that interior every pixel the core paints is
+//!    opaque, whatever painter draws it.
 //! 2. [`pieces`] cuts each rect by the interior of every core **later** in the
 //!    rect table — slice order is stacking order (`dashpaint::Painter::paint`),
 //!    so only a later rect draws over an earlier one. A rect whose ink reaches
@@ -139,9 +140,10 @@ pub fn fill_alpha(paints: &PaintTable, kind: PaintKind) -> FillAlpha {
 /// `None` unless the rect is at opacity 1, unrotated, and `alpha` is
 /// [`FillAlpha::Opaque`]. The interior is the box shrunk on every side by the
 /// largest of `corners` plus `aa`, intersected with each of `clip_boxes`
-/// shrunk by its own largest corner plus `aa`. A rounded corner of radius `r`
-/// lies outside the box shrunk by `r`, and a clip edge is anti-aliased like a
-/// rect edge, so neither leaves a partly covered pixel inside the result.
+/// shrunk by its own largest corner plus `aa`. Negative radii count as zero.
+/// A rounded corner of radius `r` lies outside the box shrunk by `r`, and a
+/// clip edge is anti-aliased like a rect edge, so neither leaves a partly
+/// covered pixel inside the result.
 /// `None` when the result has no area, and `None` when any corner radius of
 /// the rect or of a clip box is NaN.
 pub fn classify(
@@ -194,7 +196,8 @@ pub fn classify(
     })
 }
 
-/// A box shrunk by its largest corner radius plus `aa`, as `[x0, y0, x1, y1]`.
+/// A box shrunk by its largest corner radius (at least zero) plus `aa`,
+/// as `[x0, y0, x1, y1]`.
 ///
 /// Every edge is NaN when any radius is NaN, so that [`classify`] refuses the
 /// box: `f32::max` drops a NaN operand and would otherwise inset the box as if
@@ -216,7 +219,7 @@ fn inset(x: f32, y: f32, w: f32, h: f32, corners: CornerRadii, aa: f32) -> [f32;
         .max(corners.top_right)
         .max(corners.bottom_right)
         .max(corners.bottom_left);
-    let d = radius + aa;
+    let d = radius.max(0.0) + aa;
     [x + d, y + d, x + w - d, y + h - d]
 }
 
@@ -498,6 +501,29 @@ mod tests {
         bottom_right: 8.0,
         bottom_left: 8.0,
     };
+    const NEGATIVE: CornerRadii = radii(-6.0, -6.0, -6.0, -6.0);
+
+    const fn radii(
+        top_left: f32,
+        top_right: f32,
+        bottom_right: f32,
+        bottom_left: f32,
+    ) -> CornerRadii {
+        CornerRadii {
+            top_left,
+            top_right,
+            bottom_right,
+            bottom_left,
+        }
+    }
+
+    /// Radii with a negative one, beside the radii they must count as: past a
+    /// band of 1, inside it, and next to a larger positive radius.
+    const NEGATIVE_CASES: [(CornerRadii, CornerRadii); 3] = [
+        (NEGATIVE, SQUARE),
+        (radii(-0.5, -0.5, -0.5, -0.5), SQUARE),
+        (radii(-12.0, 8.0, 2.0, 4.0), radii(0.0, 8.0, 2.0, 4.0)),
+    ];
     /// The largest `f32` below 1, one unit in the last place under it. Not
     /// `1.0 - f32::EPSILON`: below 1 the spacing is half of `f32::EPSILON`, so
     /// that value is the second largest.
@@ -1169,6 +1195,73 @@ mod tests {
                 1.0
             ),
             Some(o(10., 10., 10., 10.))
+        );
+    }
+
+    #[test]
+    fn a_negative_radius_of_a_core_counts_as_zero() {
+        let r = rect(0., 0., 40., 40., 1.0, 0.0);
+        for (negative, zero) in NEGATIVE_CASES {
+            let expected = classify(&r, zero, FillAlpha::Opaque, &[], 1.0);
+            assert!(expected.is_some());
+            assert_eq!(
+                classify(&r, negative, FillAlpha::Opaque, &[], 1.0),
+                expected
+            );
+        }
+    }
+
+    #[test]
+    fn a_negative_radius_of_a_clip_counts_as_zero() {
+        let r = rect(0., 0., 40., 40., 1.0, 0.0);
+        let clip = |corners| ClipBox {
+            x: 10.,
+            y: 10.,
+            w: 20.,
+            h: 20.,
+            corners,
+        };
+        for (negative, zero) in NEGATIVE_CASES {
+            let expected = classify(&r, SQUARE, FillAlpha::Opaque, &[clip(zero)], 1.0);
+            assert!(expected.is_some());
+            assert_eq!(
+                classify(&r, SQUARE, FillAlpha::Opaque, &[clip(negative)], 1.0),
+                expected
+            );
+        }
+    }
+
+    #[test]
+    fn a_core_with_negative_radii_keeps_pieces_outside_its_box() {
+        let mut paints = PaintTable::new();
+        let root = paints.push_solid(OPAQUE);
+        let fill = paints.intern_fill(&FillSpec::Solid { color: OPAQUE });
+        let child = paints.push(PaintEntry {
+            fill,
+            corners: NEGATIVE,
+            ..PaintEntry::default()
+        });
+        let rects = [
+            painted(root, 0., 0., 300., 300.),
+            painted(child, 100., 100., 100., 60.),
+        ];
+        let found = cores(&rects, &paints, &ClipTable::new(), &[], 1.0);
+        let p = pieces(&rects, &found, &[], |_| true);
+        assert!(
+            p.iter().any(|p| p.rect == 0
+                && p.left <= 97.
+                && p.right > 97.
+                && p.top <= 130.
+                && p.bottom > 130.),
+            "the root's pieces must cover (97, 130)"
+        );
+        assert!(
+            !p.iter().any(|p| p.rect == 0
+                && p.left <= 150.
+                && p.right > 150.
+                && p.top <= 130.
+                && p.bottom > 130.),
+            "the child must still cut the root under its middle"
         );
     }
 

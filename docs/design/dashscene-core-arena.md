@@ -306,19 +306,20 @@ with the change rather than the scene ("Incremental commit" below):
 
    **Occlusion** (story #1450, `occlusion.rs`) — every rect is cut into the
    pieces no later opaque core covers: `cores` finds each opaque core and its
-   interior (its box shrunk by its largest corner radius plus the arena's
-   anti-aliasing band, `Arena::set_aa_band`, default 1.0 document unit),
-   `barriers` finds the backdrop-sampling rects no core may cut across, and
-   `pieces` subtracts each later core's interior. The pass runs when the dirty
-   set is non-empty, the table was renumbered, or the band changed; otherwise
-   the previous commit's pieces are shared by reference. That trigger is wider
-   than the one issue #1450 specified, which recomputed only when a dirty rect
-   was a core or lay under one: that narrower test reused stale pieces when a
-   dirty rect moved under a core or became one, so any dirty rect reruns the
-   whole pass. A core that moves changes the pieces of the rects beneath it
-   while their entries stay the same, so every rect `changed_rects` names joins
-   the dirty set (an index past this commit's table is dropped; it can only come
-   from a longer table before a renumbering, which already dirtied every rect).
+   interior (its box shrunk by its largest corner radius, at least zero, plus
+   the arena's anti-aliasing band, `Arena::set_aa_band`, default 1.0 document
+   unit), `barriers` finds the backdrop-sampling rects no core may cut across,
+   and `pieces` subtracts each later core's interior. The pass runs when the
+   dirty set is non-empty, the table was renumbered, or the band changed;
+   otherwise the previous commit's pieces are shared by reference. That trigger
+   is wider than the one issue #1450 specified, which recomputed only when a
+   dirty rect was a core or lay under one: that narrower test reused stale
+   pieces when a dirty rect moved under a core or became one, so any dirty rect
+   reruns the whole pass. A core that moves changes the pieces of the rects
+   beneath it while their entries stay the same, so every rect `changed_rects`
+   names joins the dirty set (an index past this commit's table is dropped; it
+   can only come from a longer table before a renumbering, which already dirtied
+   every rect).
 4. **Publish** — generation = previous generation + 1 (every commit increments,
    including a no-op commit); the new `CommittedScene` is written into the back
    buffer and `front` flips. The change-log sets are then drained — all but one.

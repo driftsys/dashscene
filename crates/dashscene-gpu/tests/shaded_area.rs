@@ -382,12 +382,13 @@ fn every_showcase_scene_shades_what_it_did() {
 /// **The derivation is an upper bound, not a target.** It inset each core by
 /// one pixel and applied no corner radius and no clip, so it removed more than
 /// any pass that keeps the antialiased edge intact can: `cores` insets by the
-/// largest corner radius plus the band, and intersects with the core's own
-/// clip boxes' inset interiors. Its base area was its own reading too, not
-/// this file's. So the measured reduction is pinned exactly above, as the two
-/// columns of [`EXPECTED`], and this test bounds it on both sides: above zero,
-/// so the pieces are doing something, and at most the derivation, so the
-/// instrument and the derivation do not contradict each other.
+/// largest corner radius, at least zero, plus the band, and intersects with
+/// the core's own clip boxes' inset interiors. Its base area was its own
+/// reading too, not this file's. So the measured reduction is pinned exactly
+/// above, as the two columns of [`EXPECTED`], and this test bounds it on both
+/// sides: above zero, so the pieces are doing something, and at most the
+/// derivation, so the instrument and the derivation do not contradict each
+/// other.
 #[test]
 fn the_occlusion_pieces_remove_no_more_than_the_derivation_bounds() {
     let mut failures = Vec::new();
