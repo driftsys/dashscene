@@ -1019,14 +1019,16 @@ DsVaryings DsVertex(DsAttributes input)
     // **`quad` itself is unchanged**, and so is `local`'s frame: every SDF,
     // gradient and image coordinate is still the box's, so a piece shades
     // exactly the pixels of its quad with the colour the whole rect gives them.
-    // `paint.wgsl`'s `vs_main` is the same block in the lean painter.
+    // `paint.wgsl`'s `vs_main` uses the same edge placement.
     //
     // The word is `row * 16 + bits`, a whole number below 2^24 carried in a
     // float stream, so the conversion to `uint` is exact. 0 is the whole box.
     uint piece = (uint)shade.w;
+    // Choose a valid row before loading it. Whole boxes discard row 0.
+    int extentRow = max((int)(piece / DS_EXTENT_INDEX_SCALE) - 1, 0);
+    float4 edges = _DsExtents[extentRow];
     if (piece != 0u)
     {
-        float4 edges = _DsExtents[piece / DS_EXTENT_INDEX_SCALE - 1u];
         uint grow = piece % DS_EXTENT_INDEX_SCALE;
         lo = float2(
             (grow & DS_GROW_LEFT) != 0u ? edges.x - margin : edges.x,

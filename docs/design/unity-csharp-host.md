@@ -770,12 +770,10 @@ nested blocks in the vertex stage, not the rows of a whole path. `FramePacker`
 refuses a solid, gradient or stroke row past its table, and `unity/ffi-check`
 holds each of the three refusals.
 
-**One read past the end of a table is left, and it is older than story #1504.**
-For an instance with no occlusion piece the compiled vertex stage reads
-`_DsExtents` at index `0xFFFFFFFF` and discards the value, on both draw paths.
-Whether Unity enables `robustBufferAccess`, which makes such a read defined
-under Vulkan, is **unverified**: no line of the Pixel 5's logs names it. Issue
-#1512 tracks this read.
+**The extent index is clamped before the load.** `DsVertex` reads row 0 of
+`_DsExtents` for a whole box and discards the value on both draw paths.
+`BrgPainter.Upload` allocates at least one row even when no rect is cut. The
+editor gate checks the index in the vertex programs of both draw paths.
 
 **The gradient strip and the glyph atlas are declared `TEXTURE2D_FLOAT`, because
 of issue #1509.** Plain `TEXTURE2D` declares a `mediump` sampler on GLES. In the
@@ -1694,8 +1692,8 @@ path it reads every program that path can draw with: those combinations of the
 general program, and each `DS_ONLY_*` program and the glyph program in the three
 clip states. It also reads the general program with `DS_ONE_CLIP_BOX`, with and
 without `DS_HAS_STROKES`, which no material uses and a player ships. That is 27
-for `UnlitOverlay.shader` and 3 for `Text.shader`, and another count fails. Six
-checks read the text:
+for `UnlitOverlay.shader` and 3 for `Text.shader`, and another count fails.
+Seven checks read the text:
 
 - **Precision.** `PrecisionFaults` refuses any `mediump` or `lowp` value, a
   sampler not declared `highp`, and an absent `highp` default in the fragment
@@ -1733,6 +1731,10 @@ checks read the text:
   so in a general program a kind that needs one row and loads two is not
   reported, and it does not read an index. The counter runs on a sample in which
   it counts four; a path through the last block of that sample loads five.
+- **Extent index.** `ExtentIndexClamped` requires each load of `_DsExtents` in
+  the vertex stage to use an index that the statement before it clamps to zero,
+  on both draw paths and in all four shaders, and refuses a vertex stage with no
+  such load. It runs on one correct sample and ten that it must refuse.
 - **Interpolants.** `InterpolantLocations` counts the locations the vertex stage
   of the ordered path writes, and the gate refuses more than nine in a program
   for one clip box and more than six in any other. The compiled one-box programs
@@ -1745,8 +1747,8 @@ checks read the text:
   `fragment_reads.rs` pins that. The check runs on two samples, one in which the
   vertex stage alone reads it and one in which the fragment stage alone does.
 
-**None of the six sees the Vulkan binary**, because `CompileVariant` returns no
-data for a Vulkan fragment stage, and none draws a picture. The buffer check
+**None of the seven sees the Vulkan binary**, because `CompileVariant` returns
+no data for a Vulkan fragment stage, and none draws a picture. The buffer check
 does not read the BatchRendererGroup variants. No picture taken on a Mac can
 replace them: Metal does not show issue #1509.
 

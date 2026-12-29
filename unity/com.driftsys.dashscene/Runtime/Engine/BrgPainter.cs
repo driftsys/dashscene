@@ -3008,9 +3008,10 @@ namespace Driftsys.Dashscene
             var live = Math.Min(floats, source.Length);
 
             // Only the live floats are copied. What sits past them is whatever
-            // a previous frame left, and no row index in this frame's instances
-            // reaches it — the same reasoning the instance staging buffer uses
-            // for the rows past `InstanceCount`.
+            // a previous frame left, and this frame's instances do not use it —
+            // the same reasoning the instance staging buffer uses for the rows
+            // past `InstanceCount`. One load can reach it: a whole box reads row
+            // 0 of `_DsExtents`, live or not, and discards the value.
             Array.Copy(source, staging, live);
             // **Only the live rows.** A first version pushed the whole doubled
             // capacity every frame — thousands of stale `float4`s for a
