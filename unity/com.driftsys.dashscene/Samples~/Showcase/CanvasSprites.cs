@@ -340,6 +340,28 @@ namespace Driftsys.Dashscene.Samples
                 border: new Vector4(border, border, border, border));
         }
 
+        public long BakeTicks { get; private set; }
+        public int BakeCount { get; private set; }
+
+        public (long Bytes, int Count) CreatedTextures
+        {
+            get
+            {
+                long bytes = 0;
+                int count = 0;
+                foreach (var texture in _textures)
+                {
+                    if (texture == null)
+                    {
+                        continue;
+                    }
+                    bytes += (long)texture.width * texture.height * 4;
+                    count++;
+                }
+                return (bytes, count);
+            }
+        }
+
         /// One blit into a temporary target, read back into a texture this object
         /// owns.
         ///
@@ -350,6 +372,7 @@ namespace Driftsys.Dashscene.Samples
         /// records.
         private Texture2D Rasterise(int sizeX, int sizeY, int pass, string name)
         {
+            var bakeStart = System.Diagnostics.Stopwatch.GetTimestamp();
             var target = RenderTexture.GetTemporary(
                 sizeX, sizeY, 0, RenderTextureFormat.ARGB32, RenderTextureReadWrite.Linear);
             var texture = new Texture2D(sizeX, sizeY, TextureFormat.RGBA32, false, true)
@@ -384,6 +407,8 @@ namespace Driftsys.Dashscene.Samples
                 RenderTexture.ReleaseTemporary(target);
             }
 
+            BakeTicks += System.Diagnostics.Stopwatch.GetTimestamp() - bakeStart;
+            BakeCount++;
             _textures.Add(texture);
             return texture;
         }

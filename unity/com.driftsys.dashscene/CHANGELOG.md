@@ -8,6 +8,11 @@ the Cargo workspace rather than moving on its own.
 
 ### Added
 
+- The showcase accepts `-renderer` with `-load-entry` to report load time and
+  allocated texture and buffer storage after the first draw (story #1525).
+  `BrgPainter.CreatedBuffers` and `CreatedTextures` answer the bytes and the
+  number of the GPU buffers and textures that a painter holds.
+
 - **The overlay class draws each run with a program for its kind of paint**
   (story #1504). `UnlitOverlay.shader` has the local keywords `DS_ONLY_SOLID`,
   `DS_ONLY_SQUARE`, `DS_ONLY_LINEAR`, `DS_ONLY_RADIAL`, `DS_ONLY_ANGULAR`,

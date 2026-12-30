@@ -13,16 +13,9 @@
 // component is inert until `-renderer` is passed, and takes the scene over then.
 //
 // **`-renderer none` is D3's floor**: the camera, the clear and nothing else. Its
-// readings are the empty scene's, taken in the same player, and it is the reason
-// this file destroys the showcase rather than disabling it — a
-// disabled `DashsceneShowcase` has already constructed a `BrgPainter`, and a
-// registered `BatchRendererGroup` keeps emitting draw commands whatever the
-// component that made it is doing.
-//
-// **`DestroyImmediate`, and it is not interchangeable with `Destroy`.** A
-// deferred `Destroy` runs at the end of the frame, so the showcase's own
-// `Update` would run once first: it would acquire a frame, pack it, draw it and
-// write a `drew` line into the log this run's assertions read.
+// readings are the empty scene's, taken in the same player.
+// The showcase is removed before its Update runs. Under -renderer its Awake
+// saves framing and reports the census without constructing a painter.
 //
 // **Attached at `AfterSceneLoad` rather than placed in the scene.**
 // `unity/demo/DemoBuild.cs` builds the scene with one `DashsceneShowcase` on one
@@ -152,6 +145,27 @@ namespace Driftsys.Dashscene.Samples
         /// that no other run lists.
         private const int FixtureScene = 1000;
 
+        private int _loadEntry = -1;
+        private bool _loadRequested;
+        private float _loadAfter;
+        private long _requestTicks;
+        private long _runtimeTicks;
+        private long _rendererTicks;
+        private long _drawTicks;
+        private long _drawDoneTicks;
+        private long _bakeTicks;
+        private int _bakeCount;
+        private CanvasText _canvasText;
+        private bool _loadDrawn;
+        private bool _loadFinished;
+        private ulong _requestTimer;
+        private ulong _previousUpdateTimer;
+        private ulong _matchedStart;
+        private ulong _matchedPresent;
+        private readonly FrameTiming[] _loadTimings = new FrameTiming[16];
+
+        private static double Milliseconds(long ticks) => ticks * 1000.0 / Stopwatch.Frequency;
+
         private Renderer _renderer;
         private DashsceneRuntime _runtime;
         private BrgPainter _painter;
@@ -240,18 +254,19 @@ namespace Driftsys.Dashscene.Samples
         {
             var args = Environment.GetCommandLineArgs();
             _renderer = FromArguments(args);
+            _loadRequested = Array.IndexOf(args, "-load-entry") >= 0;
 
-            // Before anything of this component's own runs, and immediate: the
-            // file header says what a deferred destroy would let through.
+            // Remove the showcase before its Update runs.
             var showcase = GetComponent<DashsceneShowcase>();
             var hasDocumentFraming =
                 showcase.TryGetDocumentFraming(out _documentSize, out _documentCameraPosition);
             DestroyImmediate(showcase);
 
             // **Read before the first `Fail` this method can reach.** `Fail`
-            // quits only while `_judgeDirectory` is set, so a refusal ahead of
-            // this read would leave a judged run up, drawing nothing, forever.
-            // The run's own directory is made below, once the arguments pass.
+            // quits only while `_judgeDirectory` or `_loadRequested` is set, so a
+            // refusal ahead of this read would leave a judged run up, drawing
+            // nothing, forever. The run's own directory is made below, once the
+            // arguments pass.
             _judgeDirectory = ArgumentAfter(args, "-judge");
 
             _camera = Camera.main;
@@ -385,6 +400,20 @@ namespace Driftsys.Dashscene.Samples
             Debug.Log($"[showcase] graphics: {SystemInfo.graphicsDeviceType}, "
                       + $"{SystemInfo.graphicsDeviceName}");
 
+            if (_loadRequested)
+            {
+                _quitWhenEveryEntryHasDrawn = false;
+                if (!int.TryParse(ArgumentAfter(args, "-load-entry"), NumberStyles.None,
+                        CultureInfo.InvariantCulture, out _loadEntry)
+                    || _loadEntry < 0 || _loadEntry >= TotalCount
+                    || Array.IndexOf(args, "-judge") >= 0 || Array.IndexOf(args, "-cycle") >= 0)
+                {
+                    Fail("-load-entry requires one valid entry index without -judge or -cycle.");
+                    return;
+                }
+                _loadAfter = Time.realtimeSinceStartup + 3;
+                return;
+            }
             Show(0);
         }
 
@@ -395,9 +424,17 @@ namespace Driftsys.Dashscene.Samples
                 return;
             }
 
-            ReadInput();
-            AdvanceOnItsOwn();
-            PulseIfShowingAScene();
+            var ready = true;
+            if (_loadRequested)
+            {
+                ready = AdvanceLoad();
+            }
+            else
+            {
+                ReadInput();
+                AdvanceOnItsOwn();
+                PulseIfShowingAScene();
+            }
 
             // Above every return a frame with nothing to draw takes, so a
             // settled scene and the empty floor are counted as a drawn frame is.
@@ -406,6 +443,8 @@ namespace Driftsys.Dashscene.Samples
             {
                 Debug.Log($"[showcase] gpu time — {gpu.Line()}");
             }
+
+            if (!ready) return;
 
             // **The floor reports a drawn entry, having drawn nothing.** The
             // `cycle` action's bound is the player's own "all N entries drew"
@@ -518,6 +557,7 @@ namespace Driftsys.Dashscene.Samples
 
                 if (first)
                 {
+                    if (_loadRequested) RecordFirstDraw(tickTicks + drawTicks);
                     _reported = true;
                     _drawnEntries.Add(_index);
                     ReportDrew();
@@ -565,6 +605,90 @@ namespace Driftsys.Dashscene.Samples
                 // ever ending.
                 Fail($"the frame threw: {e.GetType().Name}: {e.Message}");
             }
+        }
+
+        private bool AdvanceLoad()
+        {
+            if (!_loadFinished) FrameTimingManager.CaptureFrameTimings();
+            if (_requestTicks == 0)
+            {
+                var now = Stopwatch.GetTimestamp();
+                var timer = (ulong)(now
+                    * ((double)FrameTimingManager.GetCpuTimerFrequency() / Stopwatch.Frequency));
+                if (Time.realtimeSinceStartup < _loadAfter)
+                {
+                    _previousUpdateTimer = timer;
+                    return false;
+                }
+                _requestTicks = now;
+                _requestTimer = timer;
+                Debug.Log(FormattableString.Invariant(
+                    $"[showcase] load request {Label(_loadEntry)}: renderer {Name(_renderer)}, t {(long)(_requestTicks * (1e9 / Stopwatch.Frequency))}"));
+                Show(_loadEntry);
+                _gpuTime.Reset();
+                if (_failed) return false;
+                if (_renderer == Renderer.None) RecordFirstDraw(0);
+            }
+            if (_loadDrawn && !_loadFinished) ReadLoadTiming();
+            return true;
+        }
+
+        private void RecordFirstDraw(long ticks)
+        {
+            _drawTicks = ticks;
+            _drawDoneTicks = Stopwatch.GetTimestamp();
+            _bakeTicks = _sprites?.BakeTicks ?? 0;
+            _bakeCount = _sprites?.BakeCount ?? 0;
+            Debug.Log($"[showcase] load extent: {Screen.width}x{Screen.height}");
+            _loadDrawn = true;
+        }
+
+        private void ReadLoadTiming()
+        {
+            var count = FrameTimingManager.GetLatestTimings((uint)_loadTimings.Length, _loadTimings);
+            var later = false;
+            for (var i = 0; i < count; i++)
+            {
+                var timing = _loadTimings[i];
+                // A frame that began before the preceding Update cannot be the request frame.
+                if (timing.frameStartTimestamp <= _requestTimer
+                    && timing.frameStartTimestamp > _previousUpdateTimer
+                    && timing.frameStartTimestamp > _matchedStart)
+                {
+                    _matchedStart = timing.frameStartTimestamp;
+                    _matchedPresent = timing.cpuTimePresentCalled;
+                }
+                if (timing.frameStartTimestamp > _requestTimer) later = true;
+            }
+            var matched = later && _matchedStart != 0 && _previousUpdateTimer != 0
+                && _matchedPresent >= _requestTimer;
+            if (!matched && Milliseconds(Stopwatch.GetTimestamp() - _drawDoneTicks) < 5000)
+                return;
+            _loadFinished = true;
+            var present = matched
+                ? ((double)(_matchedPresent - _requestTimer) * 1000
+                    / FrameTimingManager.GetCpuTimerFrequency()).ToString("F3", CultureInfo.InvariantCulture)
+                : "unread";
+            Debug.Log(FormattableString.Invariant(
+                $"[showcase] load {_entryLabel}: runtime {Milliseconds(_runtimeTicks):F3}, renderer {Milliseconds(_rendererTicks):F3}, bake {Milliseconds(_bakeTicks):F3} ({_bakeCount}), draw {Milliseconds(_drawTicks):F3}, present {present}"));
+            ReportCreated();
+        }
+
+        /// Read after the loaded frame has rendered: TextMeshPro gives a font's
+        /// atlas its size in the canvas rebuild, which runs after `Update`.
+        private void ReportCreated()
+        {
+            var textures = _painter != null ? _painter.CreatedTextures
+                : _sprites != null ? _sprites.CreatedTextures : (0L, 0);
+            var fonts = _canvasText != null ? _canvasText.CreatedAtlases() : (0L, 0);
+            // Unity owns the Canvas's vertex and index buffers and reports no size.
+            var buffers = _renderer == Renderer.Canvas ? "uncounted"
+                : _painter != null
+                    ? FormattableString.Invariant(
+                        $"{_painter.CreatedBuffers.Bytes} ({_painter.CreatedBuffers.Count})")
+                    : "0 (0)";
+            Debug.Log(FormattableString.Invariant(
+                $"[showcase] created {_entryLabel}: textures {textures.Item1} ({textures.Item2}), buffers {buffers}, font atlases {fonts.Item1} ({fonts.Item2})"));
         }
 
         /// The photograph, after everything else has had its frame.
@@ -874,6 +998,7 @@ namespace Driftsys.Dashscene.Samples
                 return;
             }
 
+            var runtimeStart = Stopwatch.GetTimestamp();
             try
             {
                 _runtime = new DashsceneRuntime();
@@ -884,8 +1009,11 @@ namespace Driftsys.Dashscene.Samples
                 return;
             }
 
+            _runtimeTicks = Stopwatch.GetTimestamp() - runtimeStart;
+            _rendererTicks = 0;
             if (_renderer == Renderer.Painter)
             {
+                var constructorStart = Stopwatch.GetTimestamp();
                 try
                 {
                     _painter = new BrgPainter(MaterialClass.UnlitOverlay);
@@ -896,20 +1024,40 @@ namespace Driftsys.Dashscene.Samples
                     return;
                 }
                 _painter.DocumentToWorld = Matrix4x4.Scale(new Vector3(1, -1, 1));
+                _rendererTicks = Stopwatch.GetTimestamp() - constructorStart;
             }
 
+            runtimeStart = Stopwatch.GetTimestamp();
             if (!LoadEntry(entry, index))
             {
                 return;
             }
+            _runtimeTicks += Stopwatch.GetTimestamp() - runtimeStart;
+            if (_painter != null)
+            {
+                var atlasStart = Stopwatch.GetTimestamp();
+                try
+                {
+                    _painter.SetAtlases(_runtime.ReadAtlases());
+                }
+                catch (Exception e)
+                {
+                    Fail($"could not load entry {index}: {e.Message}");
+                    return;
+                }
+                _rendererTicks += Stopwatch.GetTimestamp() - atlasStart;
+            }
 
             FrameCamera();
             UpdateEdgeWidth();
+            var rendererStart = Stopwatch.GetTimestamp();
 
             if (_renderer == Renderer.Canvas && !BuildCanvas())
             {
                 return;
             }
+            if (_renderer == Renderer.Canvas)
+                _rendererTicks = Stopwatch.GetTimestamp() - rendererStart;
         }
 
         private bool LoadEntry(ShowcaseEntry entry, int index)
@@ -939,10 +1087,6 @@ namespace Driftsys.Dashscene.Samples
                         StreamingAssetDocument.Resolve(entry.path), entry.shownRoot);
                 }
 
-                if (_painter != null)
-                {
-                    _painter.SetAtlases(_runtime.ReadAtlases());
-                }
                 return true;
             }
             catch (Exception e)
@@ -1016,6 +1160,7 @@ namespace Driftsys.Dashscene.Samples
                 // would stop being valid under it — so a `PlaceText` inside the
                 // `using` above answers the empty string for every run and the
                 // Canvas draws no text at all, with nothing reported. Measured.
+                _canvasText = text;
                 _scene.PlaceText(text);
                 return true;
             }
@@ -1047,6 +1192,7 @@ namespace Driftsys.Dashscene.Samples
 
         private void TearDownScene()
         {
+            _canvasText = null;
             _scene?.Dispose();
             _scene = null;
             _sprites?.Dispose();
@@ -1334,8 +1480,8 @@ namespace Driftsys.Dashscene.Samples
                 : 0.0f;
         }
 
-        /// **A judged run that fails quits, where a demonstration stays up.**
-        /// `Update` and `LateUpdate` both return once this is set, and under
+        /// **A judged or load run that fails quits, where a demonstration stays
+        /// up.** `Update` and `LateUpdate` both return once this is set, and under
         /// `-judge` the camera is disabled and driven by hand — so a failure that
         /// only logged would leave a process that renders nothing, writes
         /// nothing and exits never, which is indistinguishable from a slow run to
@@ -1345,7 +1491,7 @@ namespace Driftsys.Dashscene.Samples
         {
             _failed = true;
             Debug.LogError($"[dashscene] {message}", this);
-            if (_judgeDirectory != null)
+            if (_judgeDirectory != null || _loadRequested)
             {
                 Application.Quit(1);
             }

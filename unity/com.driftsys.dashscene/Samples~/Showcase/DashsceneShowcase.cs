@@ -394,32 +394,41 @@ namespace Driftsys.Dashscene.Samples
                     + _threadCost.UnrecordedCounters);
             }
 
-            try
+            var baseline = DashsceneCanvasBaseline.Requested(Environment.GetCommandLineArgs());
+            if (!baseline)
             {
-                // The overlay class: the one of the three that expresses partial
-                // coverage, so corners, strokes and clip edges are anti-aliased.
-                _painter = new BrgPainter(MaterialClass.UnlitOverlay);
-            }
-            catch (DashscenePainterException e)
-            {
-                Fail($"the painter could not be created: {e.Message}");
-                return;
-            }
+                if (Array.IndexOf(Environment.GetCommandLineArgs(), "-load-entry") >= 0)
+                {
+                    Fail("-load-entry requires -renderer.");
+                    return;
+                }
+                try
+                {
+                    // The overlay class: the one of the three that expresses partial
+                    // coverage, so corners, strokes and clip edges are anti-aliased.
+                    _painter = new BrgPainter(MaterialClass.UnlitOverlay);
+                }
+                catch (DashscenePainterException e)
+                {
+                    Fail($"the painter could not be created: {e.Message}");
+                    return;
+                }
 
-            if (_painter.Rung == BrgRung.InstancedWithoutBrg)
-            {
-                // The painter draws nothing on that rung (issue #1490), so every
-                // frame would be blank with no exception and no log — the one
-                // failure that is silent on screen and in the console both.
-                Fail($"the painter is on rung {_painter.Rung}: BatchRendererGroup is "
-                     + "unsupported on this graphics API and the painter draws nothing on "
-                     + "that rung (docs/decisions/unity-painter-uses-brg.md D3, issue #1490).");
-                return;
-            }
+                if (_painter.Rung == BrgRung.InstancedWithoutBrg)
+                {
+                    // The painter draws nothing on that rung (issue #1490), so every
+                    // frame would be blank with no exception and no log — the one
+                    // failure that is silent on screen and in the console both.
+                    Fail($"the painter is on rung {_painter.Rung}: BatchRendererGroup is "
+                         + "unsupported on this graphics API and the painter draws nothing on "
+                         + "that rung (docs/decisions/unity-painter-uses-brg.md D3, issue #1490).");
+                    return;
+                }
 
-            // The document's y runs down, so scaling y by -1 is the identity
-            // placement.
-            _painter.DocumentToWorld = Matrix4x4.Scale(new Vector3(1, -1, 1));
+                // The document's y runs down, so scaling y by -1 is the identity
+                // placement.
+                _painter.DocumentToWorld = Matrix4x4.Scale(new Vector3(1, -1, 1));
+            }
 
             // **Read from the camera, not copied from `DemoBuild`.** That
             // script picks a size framing the committed documents, and a second
@@ -517,7 +526,10 @@ namespace Driftsys.Dashscene.Samples
                     return;
                 }
             }
-            Show(opening);
+            if (!baseline)
+            {
+                Show(opening);
+            }
         }
 
         private void Update()

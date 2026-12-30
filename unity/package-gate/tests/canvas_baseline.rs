@@ -1238,3 +1238,232 @@ fn the_document_framing_is_the_one_from_before_the_first_entry() {
         assert!(answer.contains(part), "{answer}");
     }
 }
+
+#[test]
+fn renderer_takeover_skips_showcase_painter_and_entry() {
+    let awake = body_with_strings("DashsceneShowcase.cs", "private void Awake()");
+    assert!(awake.contains("var baseline = DashsceneCanvasBaseline.Requested(Environment.GetCommandLineArgs()); if (!baseline) {"));
+    assert!(awake.contains("if (!baseline) { Show(opening); }"));
+    let constructor = awake.find("new BrgPainter(").unwrap();
+    let guard = awake.find("if (!baseline) {").unwrap();
+    let (start, end) = cs_scan::member_body(&awake, "if (!baseline)");
+    assert!(guard < constructor && start < constructor && constructor < end);
+    assert_eq!(awake.matches("new BrgPainter(").count(), 1);
+    assert_eq!(awake.matches("Show(").count(), 1);
+}
+
+#[test]
+fn painter_counts_all_gpu_storage_fields() {
+    let source = std::fs::read_to_string(
+        package_gate::root()
+            .join(package_gate::PACKAGE_PATH)
+            .join("Runtime/Engine/BrgPainter.cs"),
+    )
+    .unwrap();
+    let code = cs_scan::blank_comments_and_strings(&source);
+    let buffers = cs_scan::member_body(&code, "public (long Bytes, int Count) CreatedBuffers");
+    let textures = cs_scan::member_body(&code, "public (long Bytes, int Count) CreatedTextures");
+    let mut fields = 0;
+    for line in code.lines().map(str::trim) {
+        for (kind, body) in [
+            ("GraphicsBuffer", buffers),
+            ("Texture2D", textures),
+            ("Texture2D[]", textures),
+        ] {
+            let mut line = line;
+            while let Some(rest) = [
+                "private ",
+                "protected ",
+                "internal ",
+                "public ",
+                "static ",
+                "readonly ",
+            ]
+            .iter()
+            .find_map(|modifier| line.strip_prefix(modifier))
+            {
+                line = rest;
+            }
+            if let Some(rest) = line.strip_prefix(&format!("{kind} ")) {
+                let field = rest.split([' ', ';', '=']).next().unwrap();
+                if field.contains('(') {
+                    continue;
+                }
+                fields += 1;
+                assert!(
+                    if kind == "Texture2D[]" {
+                        code[body.0..body.1].contains(&format!("foreach (var texture in {field})"))
+                            && code[body.0..body.1]
+                                .contains("AddTexture(texture, ref bytes, ref count)")
+                    } else {
+                        let helper = if kind == "GraphicsBuffer" {
+                            "AddBuffer"
+                        } else {
+                            "AddTexture"
+                        };
+                        code[body.0..body.1]
+                            .contains(&format!("{helper}({field}, ref bytes, ref count)"))
+                    },
+                    "uncounted {kind} {field}"
+                );
+            }
+        }
+    }
+    assert_eq!(fields, 9, "a field was added or is no longer read here");
+}
+
+#[test]
+fn load_entry_refuses_invalid_arguments() {
+    let awake = body_with_strings("DashsceneCanvasBaseline.cs", "private void Awake()");
+    let (start, end) = cs_scan::member_body(&awake, "if (_loadRequested)");
+    assert!(
+        awake[start..end].contains(
+            "if (!int.TryParse(ArgumentAfter(args, \"-load-entry\"), NumberStyles.None, \
+             CultureInfo.InvariantCulture, out _loadEntry) \
+             || _loadEntry < 0 || _loadEntry >= TotalCount \
+             || Array.IndexOf(args, \"-judge\") >= 0 || Array.IndexOf(args, \"-cycle\") >= 0) \
+             { Fail(\"-load-entry requires one valid entry index without -judge or -cycle.\"); \
+             return; }"
+        ),
+        "{}",
+        &awake[start..end]
+    );
+    let showcase = body_with_strings("DashsceneShowcase.cs", "private void Awake()");
+    assert!(showcase.contains(
+        "if (!baseline) { if (Array.IndexOf(Environment.GetCommandLineArgs(), \"-load-entry\") >= 0) \
+         { Fail(\"-load-entry requires -renderer.\"); return; } try {"
+    ));
+}
+
+/// Story #1525. No player runs in CI, and a wrong term is a plausible number, so
+/// the bodies that make the figures are held whole.
+#[test]
+fn the_load_figures_are_the_ones_their_names_say() {
+    for (file, signature, expected) in [
+        (
+            "DashsceneCanvasBaseline.cs",
+            "private bool AdvanceLoad()",
+            r#"{ if (!_loadFinished) FrameTimingManager.CaptureFrameTimings(); if (_requestTicks == 0) { var now = Stopwatch.GetTimestamp(); var timer = (ulong)(now * ((double)FrameTimingManager.GetCpuTimerFrequency() / Stopwatch.Frequency)); if (Time.realtimeSinceStartup < _loadAfter) { _previousUpdateTimer = timer; return false; } _requestTicks = now; _requestTimer = timer; Debug.Log(FormattableString.Invariant( $"[showcase] load request {Label(_loadEntry)}: renderer {Name(_renderer)}, t {(long)(_requestTicks * (1e9 / Stopwatch.Frequency))}")); Show(_loadEntry); _gpuTime.Reset(); if (_failed) return false; if (_renderer == Renderer.None) RecordFirstDraw(0); } if (_loadDrawn && !_loadFinished) ReadLoadTiming(); return true; }"#,
+        ),
+        (
+            "DashsceneCanvasBaseline.cs",
+            "private void ReadLoadTiming()",
+            r#"{ var count = FrameTimingManager.GetLatestTimings((uint)_loadTimings.Length, _loadTimings); var later = false; for (var i = 0; i < count; i++) { var timing = _loadTimings[i]; if (timing.frameStartTimestamp <= _requestTimer && timing.frameStartTimestamp > _previousUpdateTimer && timing.frameStartTimestamp > _matchedStart) { _matchedStart = timing.frameStartTimestamp; _matchedPresent = timing.cpuTimePresentCalled; } if (timing.frameStartTimestamp > _requestTimer) later = true; } var matched = later && _matchedStart != 0 && _previousUpdateTimer != 0 && _matchedPresent >= _requestTimer; if (!matched && Milliseconds(Stopwatch.GetTimestamp() - _drawDoneTicks) < 5000) return; _loadFinished = true; var present = matched ? ((double)(_matchedPresent - _requestTimer) * 1000 / FrameTimingManager.GetCpuTimerFrequency()).ToString("F3", CultureInfo.InvariantCulture) : "unread"; Debug.Log(FormattableString.Invariant( $"[showcase] load {_entryLabel}: runtime {Milliseconds(_runtimeTicks):F3}, renderer {Milliseconds(_rendererTicks):F3}, bake {Milliseconds(_bakeTicks):F3} ({_bakeCount}), draw {Milliseconds(_drawTicks):F3}, present {present}")); ReportCreated(); }"#,
+        ),
+        (
+            "BrgPainter.cs",
+            "public (long Bytes, int Count) CreatedBuffers",
+            r#"{ get { long bytes = 0; int count = 0; AddBuffer(_instanceBuffer, ref bytes, ref count); AddBuffer(_paintBuffer, ref bytes, ref count); AddBuffer(_clipBuffer, ref bytes, ref count); AddBuffer(_strokeBuffer, ref bytes, ref count); AddBuffer(_extentBuffer, ref bytes, ref count); AddBuffer(_glyphBuffer, ref bytes, ref count); AddBuffer(_orderedBuffer, ref bytes, ref count); return (bytes, count); } }"#,
+        ),
+        (
+            "BrgPainter.cs",
+            "public (long Bytes, int Count) CreatedTextures",
+            r#"{ get { long bytes = 0; int count = 0; foreach (var texture in _atlasTextures) AddTexture(texture, ref bytes, ref count); AddTexture(_stripTexture, ref bytes, ref count); return (bytes, count); } }"#,
+        ),
+        (
+            "DashsceneCanvasBaseline.cs",
+            "private void RecordFirstDraw(long ticks)",
+            r#"{ _drawTicks = ticks; _drawDoneTicks = Stopwatch.GetTimestamp(); _bakeTicks = _sprites?.BakeTicks ?? 0; _bakeCount = _sprites?.BakeCount ?? 0; Debug.Log($"[showcase] load extent: {Screen.width}x{Screen.height}"); _loadDrawn = true; }"#,
+        ),
+        (
+            "DashsceneCanvasBaseline.cs",
+            "private void ReportCreated()",
+            r#"{ var textures = _painter != null ? _painter.CreatedTextures : _sprites != null ? _sprites.CreatedTextures : (0L, 0); var fonts = _canvasText != null ? _canvasText.CreatedAtlases() : (0L, 0); var buffers = _renderer == Renderer.Canvas ? "uncounted" : _painter != null ? FormattableString.Invariant( $"{_painter.CreatedBuffers.Bytes} ({_painter.CreatedBuffers.Count})") : "0 (0)"; Debug.Log(FormattableString.Invariant( $"[showcase] created {_entryLabel}: textures {textures.Item1} ({textures.Item2}), buffers {buffers}, font atlases {fonts.Item1} ({fonts.Item2})")); }"#,
+        ),
+        (
+            "CanvasSprites.cs",
+            "public (long Bytes, int Count) CreatedTextures",
+            r#"{ get { long bytes = 0; int count = 0; foreach (var texture in _textures) { if (texture == null) { continue; } bytes += (long)texture.width * texture.height * 4; count++; } return (bytes, count); } }"#,
+        ),
+        (
+            "CanvasText.cs",
+            "public (long Bytes, int Count) CreatedAtlases()",
+            r#"{ var textures = new HashSet<UnityEngine.Texture2D>(); long bytes = 0; foreach (var font in _fonts.Values) { if (font == null || font.atlasTextures == null) { continue; } foreach (var texture in font.atlasTextures) { if (texture != null && textures.Add(texture)) { for (var level = 0; level < texture.mipmapCount; level++) { bytes += UnityEngine.Experimental.Rendering.GraphicsFormatUtility .ComputeMipmapSize( Math.Max(1, texture.width >> level), Math.Max(1, texture.height >> level), texture.graphicsFormat); } } } } return (bytes, textures.Count); }"#,
+        ),
+        (
+            "BrgPainter.cs",
+            "private static void AddBuffer(",
+            r#"{ if (buffer == null || !buffer.IsValid()) return; bytes += (long)buffer.count * buffer.stride; count++; }"#,
+        ),
+        (
+            "BrgPainter.cs",
+            "private static void AddTexture(",
+            r#"{ if (texture == null) return; bytes += (long)UnityEngine.Experimental.Rendering.GraphicsFormatUtility .ComputeMipmapSize(texture.width, texture.height, texture.graphicsFormat); count++; }"#,
+        ),
+    ] {
+        let body = if file == "BrgPainter.cs" {
+            painter_body(signature)
+        } else {
+            body_with_strings(file, signature)
+        };
+        // The scan ends a body before its closing brace.
+        let open = body.find('{').expect("a body");
+        let expected = expected.strip_suffix('}').expect("a closed body");
+        assert_eq!(body[open..].trim_end(), expected.trim_end(), "{signature}");
+    }
+
+    let show = body_with_strings("DashsceneCanvasBaseline.cs", "private void Show(int index)");
+    let mut from = 0;
+    for part in [
+        "var runtimeStart = Stopwatch.GetTimestamp();",
+        "_runtime = new DashsceneRuntime();",
+        "_runtimeTicks = Stopwatch.GetTimestamp() - runtimeStart; _rendererTicks = 0;",
+        "var constructorStart = Stopwatch.GetTimestamp();",
+        "_painter = new BrgPainter(",
+        "_rendererTicks = Stopwatch.GetTimestamp() - constructorStart;",
+        "runtimeStart = Stopwatch.GetTimestamp(); if (!LoadEntry(entry, index)) { return; } \
+         _runtimeTicks += Stopwatch.GetTimestamp() - runtimeStart;",
+        "var atlasStart = Stopwatch.GetTimestamp();",
+        "_painter.SetAtlases(_runtime.ReadAtlases());",
+        "_rendererTicks += Stopwatch.GetTimestamp() - atlasStart;",
+        "var rendererStart = Stopwatch.GetTimestamp(); \
+         if (_renderer == Renderer.Canvas && !BuildCanvas()) { return; } \
+         if (_renderer == Renderer.Canvas) \
+         _rendererTicks = Stopwatch.GetTimestamp() - rendererStart;",
+    ] {
+        let at = show[from..]
+            .find(part)
+            .unwrap_or_else(|| panic!("missing or moved: {part}"));
+        from += at + part.len();
+    }
+
+    let update = body_with_strings("DashsceneCanvasBaseline.cs", "private void Update()");
+    assert!(update.contains("if (_loadRequested) RecordFirstDraw(tickTicks + drawTicks);"));
+    let baseline = body_with_strings(
+        "DashsceneCanvasBaseline.cs",
+        "class DashsceneCanvasBaseline",
+    );
+    for part in [
+        "_loadRequested = Array.IndexOf(args, \"-load-entry\") >= 0;",
+        "_loadAfter = Time.realtimeSinceStartup + 3; return; } Show(0); }",
+        "var ready = true; if (_loadRequested) { ready = AdvanceLoad(); } else {",
+        "if (!ready) return;",
+        "_canvasText = text;",
+        "_canvasText = null;",
+        "instance(s), rung {_painter.Rung}{tail}",
+        "if (_judgeDirectory != null || _loadRequested) { Application.Quit(1); }",
+    ] {
+        assert!(baseline.contains(part), "missing: {part}");
+    }
+    // `Fail` quits only when the flag is known.
+    let awake = body_with_strings("DashsceneCanvasBaseline.cs", "private void Awake()");
+    assert!(awake.find("_loadRequested =").unwrap() < awake.find("Fail(").unwrap());
+    let bake = body_with_strings("CanvasSprites.cs", "private Texture2D Rasterise(");
+    let start = bake.find("var bakeStart = System.Diagnostics.Stopwatch.GetTimestamp();");
+    let end = bake
+        .find("BakeTicks += System.Diagnostics.Stopwatch.GetTimestamp() - bakeStart; BakeCount++;");
+    assert!(start < bake.find("GetTemporary(") && bake.find("ReleaseTemporary(") < end);
+    assert!(start.is_some() && end.is_some());
+}
+
+fn painter_body(signature: &str) -> String {
+    let source = std::fs::read_to_string(
+        package_gate::root()
+            .join(package_gate::PACKAGE_PATH)
+            .join("Runtime/Engine/BrgPainter.cs"),
+    )
+    .unwrap();
+    let scanned = cs_scan::blank_comments_and_strings(&source);
+    let (start, end) = cs_scan::member_body(&scanned, signature);
+    cs_scan::squeeze(&scanned[start..end])
+}

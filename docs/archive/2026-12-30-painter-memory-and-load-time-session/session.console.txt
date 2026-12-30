@@ -1,0 +1,2 @@
+<lanes>/load-1525/session/round-5-typography-painter: extent readback differs
+unity-load-memory: refused <lanes>/load-1525/session/round-5-typography-painter; retain the raw capture and retake

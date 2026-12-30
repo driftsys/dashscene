@@ -2336,6 +2336,88 @@ total, as means of the twelve rounds.
 
 Not verified: the clocks of the GPU and the CPU, and any other phone.
 
+### Memory and load time beside the Canvas (2026-12-30)
+
+    status  taken 2026-12-30 for story #1525 on the same Pixel 5, from one
+            release player of `22608be2`, a commit of the story's branch before
+            it was squashed; sha256
+            `d429743add7d3f86636ae6dd0bdecffd1b249ce44624ee8d958986e45e486f41`,
+            its hash equal to the installed file. 2340x1080, rotated display,
+            pulse off, Wi-Fi off, thermal status 0 at both starts. The archive is
+            `docs/archive/2026-12-30-painter-memory-and-load-time-session/`.
+
+`measure/android/unity-load-memory.sh` starts the player once for each scene and
+renderer in a round, with `-load-entry`, and rotates the order of the renderers.
+Five rounds are measured; the first launch of each is reported apart in
+`session/tables.md`. Cells are the mean of five launches and, in brackets, the
+smallest and the largest.
+
+**Time to load a scene**, in milliseconds from the request to the present call
+of the loaded frame:
+
+| Scene        | `none`            | Painter              | Canvas               | Painter minus Canvas               |
+| ------------ | ----------------- | -------------------- | -------------------- | ---------------------------------- |
+| `surfaces`   | 17.6 [11.4, 29.1] | 368.1 [355.1, 375.9] | 415.6 [373.7, 443.7] | -47.5 [-73.1, -7.1], not separable |
+| `typography` | 20.2 [10.8, 23.4] | 216.3 [177.1, 233.4] | 325.9 [295.9, 342.9] | -109.6 [-143.2, -66.9]             |
+| `layout`     | 21.7 [11.0, 27.1] | 203.2 [199.5, 206.5] | 159.8 [150.5, 171.3] | +43.4 [+33.8, +55.0]               |
+
+**Memory of the process** (`TOTAL PSS`), in MiB, ten seconds after the load:
+
+| Scene        | `none`               | Painter              | Canvas               | Painter minus Canvas |
+| ------------ | -------------------- | -------------------- | -------------------- | -------------------- |
+| `surfaces`   | 180.1 [179.6, 180.4] | 213.7 [213.3, 214.0] | 230.2 [229.6, 230.9] | -16.5 [-17.6, -15.7] |
+| `typography` | 180.2 [179.8, 180.6] | 208.9 [208.5, 209.2] | 217.6 [216.9, 218.7] | -8.8 [-9.8, -7.9]    |
+| `layout`     | 180.2 [179.9, 180.7] | 202.4 [202.2, 202.7] | 196.9 [196.1, 197.1] | +5.5 [+5.1, +6.2]    |
+
+**Bytes that each renderer made**, computed from extents, formats and strides,
+the same in every launch:
+
+| Scene        | Painter textures | Painter buffers | Canvas textures | Canvas font atlases |
+| ------------ | ---------------: | --------------: | --------------: | ------------------: |
+| `surfaces`   |        1,582,080 |          14,720 |      13,398,208 |           2,097,152 |
+| `typography` |        1,573,888 |          41,840 |          10,476 |           3,145,728 |
+| `layout`     |        1,573,888 |          12,480 |           9,684 |                   0 |
+
+**Each renderer minus `none`**, load terms in milliseconds and memory in MiB.
+`renderer` is the time to make the renderer's objects, and holds `bake`:
+
+| Scene        | Renderer | Load                 | `renderer`           | `bake`               | `TOTAL PSS`       | `Graphics`        | `Native Heap`  |
+| ------------ | -------- | -------------------- | -------------------- | -------------------- | ----------------- | ----------------- | -------------- |
+| `surfaces`   | painter  | 350.5 [338.0, 363.5] | 45.5 [41.2, 48.6]    | 0                    | 33.6 [33.1, 33.9] | 5.6 [5.6, 5.6]    | 6.2 [6.0, 6.3] |
+| `surfaces`   | Canvas   | 397.9 [361.5, 431.6] | 286.1 [254.2, 306.9] | 151.3 [130.3, 167.0] | 50.1 [49.4, 51.3] | 11.2 [11.2, 11.3] | 5.7 [5.4, 5.8] |
+| `typography` | painter  | 196.1 [154.2, 210.0] | 45.6 [32.4, 51.8]    | 0                    | 28.7 [28.0, 29.4] | 5.6 [5.6, 5.6]    | 4.1 [4.0, 4.3] |
+| `typography` | Canvas   | 305.8 [273.4, 321.9] | 197.3 [166.1, 211.8] | 42.7 [23.3, 51.8]    | 37.5 [36.4, 38.2] | 6.4 [6.3, 6.5]    | 4.8 [4.6, 5.0] |
+| `layout`     | painter  | 181.6 [172.4, 194.1] | 45.6 [42.0, 47.4]    | 0                    | 22.1 [21.5, 22.6] | 4.0 [4.0, 4.0]    | 3.9 [3.5, 4.1] |
+| `layout`     | Canvas   | 138.2 [126.8, 160.3] | 102.4 [94.1, 111.5]  | 49.2 [40.4, 53.4]    | 16.7 [15.6, 17.2] | 0.6 [0.6, 0.6]    | 2.8 [2.5, 2.9] |
+
+`GL mtrack` is 192 KiB in every launch: this player runs on Vulkan, whose memory
+is in `Gfx dev`, and `Graphics` includes both.
+
+- **The load times of `surfaces` are not separable.** The rule set before the
+  session is that a mean smaller than its range is not separable, and 47.5 is
+  smaller than 66.0. The painter was the faster in each of the five rounds.
+  Every other painter minus Canvas difference above passes the rule.
+- **`layout` has no text, and the painter makes the same textures for it as for
+  `typography`.** The Canvas makes no font atlas there.
+- **Most of the painter's load is in no timed part.** Over `none`, 283 of 350 ms
+  in `surfaces`, 135 of 196 in `typography` and 123 of 182 in `layout` are in
+  `rest`: the work of the frame that no timer covers, before and after the first
+  draw call, with the creation of GPU programs by the driver. No reading
+  separates them.
+- **The time to the display agrees.** From four refresh periods after the
+  request, SurfaceFlinger showed no new frame until the present call, and the
+  loaded frame came 24 to 35 ms after that call as the mean of each scene of the
+  painter and the Canvas.
+- **One launch was refused and taken again**: the player started before the
+  display had turned, and read 1080x2340.
+
+What the values do not say: a difference from `none` can be up to about 28 ms
+too low, because a load of nothing waits behind the frames already queued. That
+does not affect painter minus Canvas. Both renderers' memory includes the
+dashscene runtime and scene, which `none` never makes. The first launches follow
+a new install, but the app's older Vulkan pipeline cache stayed, so they are not
+launches with every cache empty. Three small scenes, one phone, one extent.
+
 ### The thread-time line, and the URP floor (2026-09-05)
 
 Story #1443, and D3 of

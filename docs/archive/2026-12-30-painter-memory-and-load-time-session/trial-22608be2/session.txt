@@ -1,0 +1,101 @@
+checkout 22608be299620b3621cc0c6ba952d7bb245037d4
+player d429743add7d3f86636ae6dd0bdecffd1b249ce44624ee8d958986e45e486f41
+Pixel 5
+Activity Resolver Table:
+  Non-Data Actions:
+      android.intent.action.MAIN:
+        cfb1da3 com.driftsys.dashscene.showcase/com.unity3d.player.UnityPlayerActivity filter 90578a0
+          Action: "android.intent.action.MAIN"
+          Category: "android.intent.category.LAUNCHER"
+
+Domain verification status:
+
+Key Set Manager:
+  [com.driftsys.dashscene.showcase]
+      Signing KeySets: 116
+
+Packages:
+  Package [com.driftsys.dashscene.showcase] (c5a88dd):
+    appId=10273
+    pkg=Package{2dcc52 com.driftsys.dashscene.showcase}
+    codePath=/data/app/~~JcymoclxGoSF_us8MDGZJA==/com.driftsys.dashscene.showcase-0K8-jMFsCM-9rshV-zTlvw==
+    resourcePath=/data/app/~~JcymoclxGoSF_us8MDGZJA==/com.driftsys.dashscene.showcase-0K8-jMFsCM-9rshV-zTlvw==
+    legacyNativeLibraryDir=/data/app/~~JcymoclxGoSF_us8MDGZJA==/com.driftsys.dashscene.showcase-0K8-jMFsCM-9rshV-zTlvw==/lib
+    extractNativeLibs=true
+    primaryCpuAbi=arm64-v8a
+    secondaryCpuAbi=null
+    cpuAbiOverride=null
+    versionCode=1 minSdk=33 targetSdk=36
+    minExtensionVersions=[]
+    versionName=1.0
+    usesNonSdkApi=false
+    splits=[base]
+    apkSigningVersion=2
+    flags=[ HAS_CODE ALLOW_CLEAR_USER_DATA ALLOW_BACKUP ]
+    privateFlags=[ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION ALLOW_AUDIO_PLAYBACK_CAPTURE PRIVATE_FLAG_ALLOW_NATIVE_HEAP_POINTER_TAGGING ]
+    forceQueryable=false
+    queriesIntents=[Intent { act=com.android.vending.billing.InAppBillingService.BIND }, Intent { act=com.google.android.apps.play.billingtestcompanion.BillingOverrideService.BIND }]
+    dataDir=/data/user/0/com.driftsys.dashscene.showcase
+    supportsScreens=[small, medium, large, xlarge, resizeable, anyDensity]
+    timeStamp=2026-12-30 10:45:48
+    lastUpdateTime=2026-12-30 10:45:49
+    installerPackageName=null
+    installerPackageUid=-1
+    initiatingPackageName=com.android.shell
+    originatingPackageName=null
+    packageSource=1
+    appMetadataFilePath=null
+    signatures=PackageSignatures{2a9932a version:2, signatures:[aa4b88ac], past signatures:[]}
+    installPermissionsFixed=true
+    pkgFlags=[ HAS_CODE ALLOW_CLEAR_USER_DATA ALLOW_BACKUP ]
+    privatePkgFlags=[ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION ALLOW_AUDIO_PLAYBACK_CAPTURE PRIVATE_FLAG_ALLOW_NATIVE_HEAP_POINTER_TAGGING ]
+    apexModuleName=null
+    requested permissions:
+      android.permission.INTERNET
+      com.android.vending.BILLING
+      android.permission.ACCESS_NETWORK_STATE
+    install permissions:
+      android.permission.INTERNET: granted=true
+      com.android.vending.BILLING: granted=true
+      android.permission.ACCESS_NETWORK_STATE: granted=true
+    User 0: ceDataInode=10475 installed=true hidden=false suspended=false distractionFlags=0 stopped=true notLaunched=false enabled=0 instant=false virtual=false
+      installReason=0
+      firstInstallTime=2024-01-09 11:18:36
+      uninstallReason=0
+      overlay paths:
+        /product/overlay/NavigationBarModeGestural/NavigationBarModeGesturalOverlay.apk
+        /data/resource-cache/com.android.systemui-neutral-RLNm.frro
+        /data/resource-cache/com.android.systemui-accent-NO6z.frro
+        /data/resource-cache/com.android.systemui-dynamic-UWjH.frro
+      legacy overlay paths:
+        /product/overlay/NavigationBarModeGestural/NavigationBarModeGesturalOverlay.apk
+      gids=[3003]
+      runtime permissions:
+
+Queries:
+  system apps queryable: false
+  queries via forceQueryable:
+  queries via package name:
+  queries via component:
+    com.google.android.apps.diagnosticstool:
+      com.driftsys.dashscene.showcase
+    com.google.android.settings.intelligence:
+      com.driftsys.dashscene.showcase
+  queryable via interaction:
+    User 0:
+  queryable via uses-library:
+
+Dexopt state:
+  [com.driftsys.dashscene.showcase]
+    path: /data/app/~~JcymoclxGoSF_us8MDGZJA==/com.driftsys.dashscene.showcase-0K8-jMFsCM-9rshV-zTlvw==/base.apk
+      arm64: [status=verify] [reason=install] [primary-abi]
+        [location is /data/app/~~JcymoclxGoSF_us8MDGZJA==/com.driftsys.dashscene.showcase-0K8-jMFsCM-9rshV-zTlvw==/oat/arm64/base.odex]
+
+Compiler stats:
+  [com.driftsys.dashscene.showcase]
+    (No recorded stats)
+Release player; Wi-Fi off; rotate 2340x1080; pulse 0.
+First launch of each scene and renderer is round 0; five measured rounds follow.
+Renderer order rotates each round; meminfo is taken ten seconds after load.
+Refuse missing lines, wrong renderer, scene or extent, or a changed pid.
+Refuse a load that SurfaceFlinger contradicts (shown() in unity-load-memory-table.py).

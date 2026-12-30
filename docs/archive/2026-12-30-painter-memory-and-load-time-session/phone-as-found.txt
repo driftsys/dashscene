@@ -1,0 +1,10 @@
+c9c187ba3fd33f1cf2eaf2fa94299c02338444872c0b1cc89ca3d8b2f41f99df
+global wifi_on = 0
+system accelerometer_rotation = 0
+system user_rotation = 0
+global zen_mode = 0
+system screen_off_timeout = 60000
+global stay_on_while_plugged_in = 15
+Physical size: 1080x2340
+    versionName=1.0
+    lastUpdateTime=2026-12-29 20:57:20

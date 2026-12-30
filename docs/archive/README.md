@@ -34,7 +34,8 @@ path into the Android SDK reads
 temporary directory reads `<scratch>/`. In the last five the phone's serial
 number reads `<device-serial>`. In
 `2026-12-29-canvas-text-change/`, `<lanes>/` is the directory outside the
-repository that held the session.
+repository that held the session, and so in
+`2026-12-30-painter-memory-and-load-time-session/`.
 
 **A second departure, 2026-08-18.** One sentence in
 `2026-08-15-v020-wave2-lane-G-android-ffi.md` read `does not obviously fix #960`,
