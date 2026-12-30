@@ -633,12 +633,13 @@ it. **#1262** is layer 2, scenes authored in the host's language over
 rather than debt.
 
 LATER-tier features land per priority, including shadow baking switching on and
-`profile:core` being enforced on target documents; **of the loading-performance
-work, only placeholder activation remains here** — its foundations (the
-sectioned envelope, the asset table, the KTX2 texture pipeline) landed in
-v0.11–v0.12, and the mapping, the prefetch choreography and the startup-scaling
-benchmark that makes R5 falsifiable moved to v0.16 at the v0.13 close, because a
-ratio needs no target hardware to measure; what stays is blocked on a producer
+`profile:core` being enforced on target documents; **of the asset-loading work,
+only placeholder activation and the `madvise` hints (issue #767) remain here** —
+its foundations (the sectioned envelope, the asset table, the KTX2 texture
+pipeline) landed in v0.11–v0.12, and the mapping, the prefetch choreography and
+the startup-scaling benchmark that makes R5 falsifiable moved to v0.16 at the
+v0.13 close, because a ratio needs no target hardware to measure; the hints wait
+for a cold-cache measurement, and the activation is blocked on a producer
 supplying the placeholder colour, not on loading (guardrail G-20,
 [`specification/05-qualification.md`](specification/05-qualification.md));
 rendering performance (tiler rules measured on target hardware; whether the lean
@@ -693,6 +694,13 @@ pipeline as a bundled one (guardrail G-2) — plus a target-hardware benchmark o
 platform text raster against the MSDF-atlas path. It feeds the Q-1 small-size
 decision ([`technotes/open-questions.md`](technotes/open-questions.md)), which
 resolved MSDF-only for v0.
+
+Performance option (v1): preparing the Unity painter's graphics pipelines during
+startup, before the first scene is shown (issue #1535). The owner placed it on
+v1 on 2026-12-30. It is an option and not a commitment. That the driver creates
+them at first use, and that this makes the first scene slow to load, is an
+inference, so a measurement on target hardware decides whether anything is
+built.
 
 Full-feature-set candidate (v1): the remainder of the gauge and radial animation
 vocabulary. **Revised at the v0.18 phase-end (2026-08-11): the rotation half is
