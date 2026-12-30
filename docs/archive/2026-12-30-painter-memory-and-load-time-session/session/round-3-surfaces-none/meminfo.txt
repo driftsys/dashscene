@@ -1,0 +1,55 @@
+Applications Memory Usage (in Kilobytes):
+Uptime: 584056261 Realtime: 865667260
+
+** MEMINFO in pid 24573 [com.driftsys.dashscene.showcase] **
+                   Pss  Private  Private     Swap      Rss     Heap     Heap     Heap
+                 Total    Dirty    Clean    Dirty    Total     Size    Alloc     Free
+                ------   ------   ------   ------   ------   ------   ------   ------
+  Native Heap    14177    14116        0        0    17640    22188    15516     2294
+  Dalvik Heap     1156     1000        0        0     9060    26833     2257    24576
+ Dalvik Other      655      644        0        0     1416                           
+        Stack     1228     1228        0        0     1236                           
+       Ashmem       16        0        0        0      944                           
+      Gfx dev     4732     4732        0        0     4732                           
+    Other dev       69        0       16        0      688                           
+     .so mmap    61006     9056    47912        0    95192                           
+    .jar mmap      876        0        0        0    27664                           
+    .apk mmap     1680        0     1552        0     3024                           
+    .dex mmap      111        4       92        0      892                           
+    .oat mmap      346        0        0        0    12108                           
+    .art mmap      979      500        4        0    27036                           
+   Other mmap     8043       40     7984        0     8948                           
+   EGL mtrack    40464    40464        0        0    40464                           
+    GL mtrack      192      192        0        0      192                           
+      Unknown    48806    48736       64        0    49612                           
+        TOTAL   184536   120712    57624        0   300848    49021    17773    26870
+ 
+ App Summary
+                       Pss(KB)                        Rss(KB)
+                        ------                         ------
+           Java Heap:     1504                          36096
+         Native Heap:    14116                          17640
+                Code:    58632                         138896
+               Stack:     1228                           1236
+            Graphics:    45388                          45388
+       Private Other:    57468
+              System:     6200
+             Unknown:                                   61592
+ 
+           TOTAL PSS:   184536            TOTAL RSS:   300848      TOTAL SWAP (KB):        0
+ 
+ Objects
+               Views:        7         ViewRootImpl:        1
+         AppContexts:        6           Activities:        1
+              Assets:       24        AssetManagers:        0
+       Local Binders:       19        Proxy Binders:       40
+       Parcel memory:        8         Parcel count:       28
+    Death Recipients:        0             WebViews:        0
+ 
+ SQL
+         MEMORY_USED:        0
+  PAGECACHE_OVERFLOW:        0          MALLOC_SIZE:        0
+ 
+ 
+ Asset Allocations
+    : 0K

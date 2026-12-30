@@ -213,6 +213,53 @@ namespace Driftsys.Dashscene
         private BatchMeshID _meshId;
         private BatchMaterialID _materialId;
 
+        /// Allocated GPU buffer storage in bytes and objects.
+        public (long Bytes, int Count) CreatedBuffers
+        {
+            get
+            {
+                long bytes = 0;
+                int count = 0;
+                AddBuffer(_instanceBuffer, ref bytes, ref count);
+                AddBuffer(_paintBuffer, ref bytes, ref count);
+                AddBuffer(_clipBuffer, ref bytes, ref count);
+                AddBuffer(_strokeBuffer, ref bytes, ref count);
+                AddBuffer(_extentBuffer, ref bytes, ref count);
+                AddBuffer(_glyphBuffer, ref bytes, ref count);
+                AddBuffer(_orderedBuffer, ref bytes, ref count);
+                return (bytes, count);
+            }
+        }
+
+        private static void AddBuffer(GraphicsBuffer buffer, ref long bytes, ref int count)
+        {
+            if (buffer == null || !buffer.IsValid()) return;
+            bytes += (long)buffer.count * buffer.stride;
+            count++;
+        }
+
+        /// Atlas sheets and gradient strip storage in bytes and objects.
+        public (long Bytes, int Count) CreatedTextures
+        {
+            get
+            {
+                long bytes = 0;
+                int count = 0;
+                foreach (var texture in _atlasTextures)
+                    AddTexture(texture, ref bytes, ref count);
+                AddTexture(_stripTexture, ref bytes, ref count);
+                return (bytes, count);
+            }
+        }
+
+        private static void AddTexture(Texture2D texture, ref long bytes, ref int count)
+        {
+            if (texture == null) return;
+            bytes += (long)UnityEngine.Experimental.Rendering.GraphicsFormatUtility
+                .ComputeMipmapSize(texture.width, texture.height, texture.graphicsFormat);
+            count++;
+        }
+
         private GraphicsBuffer _instanceBuffer;
         private GraphicsBuffer _paintBuffer;
         private GraphicsBuffer _clipBuffer;

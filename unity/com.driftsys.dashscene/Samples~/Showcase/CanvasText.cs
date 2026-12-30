@@ -89,6 +89,34 @@ namespace Driftsys.Dashscene.Samples
         /// The producer's answer, without changing the refusal census.
         public string ReadText(int run) => _runText?.Invoke(run);
 
+        /// Storage of the distinct atlases loaded by the text runs.
+        public (long Bytes, int Count) CreatedAtlases()
+        {
+            var textures = new HashSet<UnityEngine.Texture2D>();
+            long bytes = 0;
+            foreach (var font in _fonts.Values)
+            {
+                if (font == null || font.atlasTextures == null)
+                {
+                    continue;
+                }
+                foreach (var texture in font.atlasTextures)
+                {
+                    if (texture != null && textures.Add(texture))
+                    {
+                        for (var level = 0; level < texture.mipmapCount; level++)
+                        {
+                            bytes += UnityEngine.Experimental.Rendering.GraphicsFormatUtility
+                                .ComputeMipmapSize(
+                                    Math.Max(1, texture.width >> level),
+                                    Math.Max(1, texture.height >> level), texture.graphicsFormat);
+                        }
+                    }
+                }
+            }
+            return (bytes, textures.Count);
+        }
+
         /// The font asset for a run's atlas slot, or null when there is none.
         ///
         /// **Cached by slot rather than by key**, because the slot is what a run

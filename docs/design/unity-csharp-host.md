@@ -2133,7 +2133,8 @@ the glyphs from the node's first one. After the lease has ended, `RefreshText`
 fetches the string of each node whose hash changed, sets it if it differs, and
 works out the node's clip again. A node that had no text at load gets its object
 then. This is inside the measured draw. For a document, the baseline uses the
-camera framing that `DashsceneShowcase` saved before it showed its first entry.
+camera framing that `DashsceneShowcase` saved at start. Under `-renderer` that
+component builds no painter and shows no entry.
 
 `just unity-demo <version> compare` holds the lines at 640x480 and at 2340x1080
 to `unity/demo/canvas-census.txt`, each entry's picture to the painter's within
@@ -2154,6 +2155,31 @@ inside of `tile-radial` by 3 to 4 levels, and pixels at the centre of
 up to 58 and 12. The paint document differs at its edges, which its framing puts
 between pixels, inside its radial and diamond gradients, and at the centre of
 its angular one. The cause inside the gradients was not looked for.
+
+**`-load-entry <n>`, with `-renderer`, reads one load.** The player draws the
+empty floor for three seconds, shows entry `n` once from `Update`, and writes
+the time from the request to `cpuTimePresentCalled` of that frame, the parts of
+it that it can time, and the bytes of the textures, buffers and font atlases
+that the renderer made. An argument that it cannot obey fails the run. Unity
+reports no size for a Canvas's buffers, so that field reads `uncounted`.
+`measure/android/unity-load-memory.sh` runs the session on the phone.
+
+Read on the Pixel 5 on 2026-12-30, as means of five launches:
+
+| Scene        | Load, painter | Load, Canvas | Memory, painter | Memory, Canvas |
+| ------------ | ------------: | -----------: | --------------: | -------------: |
+| `surfaces`   |      368.1 ms |     415.6 ms |       213.7 MiB |      230.2 MiB |
+| `typography` |      216.3 ms |     325.9 ms |       208.9 MiB |      217.6 MiB |
+| `layout`     |      203.2 ms |     159.8 ms |       202.4 MiB |      196.9 MiB |
+
+Memory is the process's proportional set size. The load times of `surfaces` are
+not separable: the painter was the faster by 47.5 ms on average, but that
+difference ranged over 66.0 ms in the five rounds. The painter is slower and
+larger on `layout`, which has no text; the cause was not looked for. The scenes
+are small, and a product's screens hold more distinct shapes, each of which is a
+texture of the Canvas, so these are not a forecast. The ranges, the parts and
+the other limits are in [`android-toolchain.md`](android-toolchain.md), "Memory
+and load time beside the Canvas (2026-12-30)".
 
 **What the Canvas still does not draw**: a fill stacked over the first
 (`PaintEntry.ExtraFills`), which no entry has and issue #1464 holds, and the

@@ -1,0 +1,6 @@
+checkout 22608be299620b3621cc0c6ba952d7bb245037d4
+player d429743add7d3f86636ae6dd0bdecffd1b249ce44624ee8d958986e45e486f41
+Pixel 5
+    versionCode=1 minSdk=33 targetSdk=36
+    versionName=1.0
+    lastUpdateTime=2026-12-30 10:45:49

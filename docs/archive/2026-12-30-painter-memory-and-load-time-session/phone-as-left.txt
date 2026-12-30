@@ -1,0 +1,7 @@
+global wifi_on = 0
+system accelerometer_rotation = 0
+system user_rotation = 0
+global zen_mode = 0
+system screen_off_timeout = 60000
+global stay_on_while_plugged_in = 15
+Physical size: 1080x2340

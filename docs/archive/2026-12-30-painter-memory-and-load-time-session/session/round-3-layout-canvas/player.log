@@ -1,0 +1,185 @@
+--------- beginning of main
+         1798625854.272 25855 25855 I hscene.showcase: Using CollectorTypeCC GC.
+         1798625854.278 25855 25855 E hscene.showcase: Not starting debugger since process cannot load the jdwp agent.
+         1798625854.288 25855 25855 D CompatibilityChangeReporter: Compat change id reported: 171979766; UID 10273; state: ENABLED
+         1798625854.288 25855 25855 D CompatibilityChangeReporter: Compat change id reported: 242716250; UID 10273; state: ENABLED
+         1798625854.292 25855 25855 D nativeloader: Configuring clns-4 for other apk /data/app/~~qEs3L9QjciknmLYGzOjHLg==/com.driftsys.dashscene.showcase-8doHopYDKKJbIpODj4LapQ==/base.apk. target_sdk_version=36, uses_libraries=, library_path=/data/app/~~qEs3L9QjciknmLYGzOjHLg==/com.driftsys.dashscene.showcase-8doHopYDKKJbIpODj4LapQ==/lib/arm64:/data/app/~~qEs3L9QjciknmLYGzOjHLg==/com.driftsys.dashscene.showcase-8doHopYDKKJbIpODj4LapQ==/base.apk!/lib/arm64-v8a, permitted_path=/data:/mnt/expand:/data/user/0/com.driftsys.dashscene.showcase
+         1798625854.300 25855 25855 V GraphicsEnvironment: Currently set values for:
+         1798625854.300 25855 25855 V GraphicsEnvironment:   angle_gl_driver_selection_pkgs=[]
+         1798625854.300 25855 25855 V GraphicsEnvironment:   angle_gl_driver_selection_values=[]
+         1798625854.301 25855 25855 V GraphicsEnvironment: ANGLE GameManagerService for com.driftsys.dashscene.showcase: false
+         1798625854.301 25855 25855 V GraphicsEnvironment: com.driftsys.dashscene.showcase is not listed in per-application setting
+         1798625854.301 25855 25855 V GraphicsEnvironment: Updatable production driver is not supported on the device.
+         1798625854.329 25855 25855 I IL2CPP  : JNI_OnLoad
+         1798625854.329 25855 25855 V Unity   : Context Type: ActivityOrService
+         1798625854.339 25855 25855 D CompatibilityChangeReporter: Compat change id reported: 237531167; UID 10273; state: DISABLED
+         1798625854.370 25855 25855 W AdrenoUtils: <ReadGpuID_from_sysfs:197>: Failed to open /sys/class/kgsl/kgsl-3d0/gpu_model
+         1798625854.370 25855 25855 W AdrenoUtils: <ReadGpuID:221>: Failed to read chip ID from gpu_model. Fallback to use the GSL path
+         1798625854.370 25855 25874 I Unity   : MemoryManager: Using 'Dynamic Heap' Allocator.
+         1798625854.393 25855 25874 I Unity   : SystemInfo CPU = ARM64 FP ASIMD AES, Cores = 8, Memory = 7461mb
+         1798625854.394 25855 25874 I Unity   : SystemInfo ARM big.LITTLE configuration: 2 big (mask: 0xc0), 6 little (mask: 0x3f)
+         1798625854.394 25855 25874 I Unity   : ApplicationInfo 'com.driftsys.dashscene.showcase', Version '1.0', Min API Level '33', Target API Level '36'
+         1798625854.394 25855 25874 I Unity   : Built from '6000.3/staging' branch, Version '6000.3.23f1 (09d2ecc7fb28)', Build type 'Release', Scripting Backend 'il2cpp', CPU 'arm64-v8a', Stripping 'Enabled'
+         1798625854.394 25855 25874 I Unity   : Device Model 'Google Pixel 5', OS 'Android OS 14 (API 34)'
+         1798625854.488 25855 25874 I Unity   : Company Name: driftsys
+         1798625854.488 25855 25874 I Unity   : Product Name: DashsceneShowcase
+         1798625854.491 25855 25874 D vulkan  : searching for layers in '/data/app/~~qEs3L9QjciknmLYGzOjHLg==/com.driftsys.dashscene.showcase-8doHopYDKKJbIpODj4LapQ==/lib/arm64'
+         1798625854.491 25855 25874 D vulkan  : searching for layers in '/data/app/~~qEs3L9QjciknmLYGzOjHLg==/com.driftsys.dashscene.showcase-8doHopYDKKJbIpODj4LapQ==/base.apk!/lib/arm64-v8a'
+         1798625854.494 25855 25874 I AdrenoVK-0: ===== BEGIN DUMP OF OVERRIDDEN SETTINGS =====
+         1798625854.494 25855 25874 I AdrenoVK-0: ===== END DUMP OF OVERRIDDEN SETTINGS =====
+         1798625854.494 25855 25874 I AdrenoVK-0: QUALCOMM build          : 4783c89, I46ff5fc46f
+         1798625854.494 25855 25874 I AdrenoVK-0: Build Date              : 11/30/20
+         1798625854.494 25855 25874 I AdrenoVK-0: Shader Compiler Version : EV031.31.04.01
+         1798625854.494 25855 25874 I AdrenoVK-0: Local Branch            : QPR2
+         1798625854.494 25855 25874 I AdrenoVK-0: Remote Branch           : 
+         1798625854.494 25855 25874 I AdrenoVK-0: Remote Branch           : 
+         1798625854.494 25855 25874 I AdrenoVK-0: Reconstruct Branch      : 
+         1798625854.494 25855 25874 I AdrenoVK-0: Build Config            : S P 10.0.4 AArch64
+         1798625854.494 25855 25874 I AdrenoVK-0: Driver Path             : /vendor/lib64/hw/vulkan.adreno.so
+         1798625854.499 25855 25874 I AdrenoVK-0: QUALCOMM build          : 4783c89, I46ff5fc46f
+         1798625854.499 25855 25874 I AdrenoVK-0: Build Date              : 11/30/20
+         1798625854.499 25855 25874 I AdrenoVK-0: Shader Compiler Version : EV031.31.04.01
+         1798625854.499 25855 25874 I AdrenoVK-0: Local Branch            : QPR2
+         1798625854.499 25855 25874 I AdrenoVK-0: Remote Branch           : 
+         1798625854.499 25855 25874 I AdrenoVK-0: Remote Branch           : 
+         1798625854.499 25855 25874 I AdrenoVK-0: Reconstruct Branch      : 
+         1798625854.499 25855 25874 I AdrenoVK-0: Build Config            : S P 10.0.4 AArch64
+         1798625854.499 25855 25874 I AdrenoVK-0: Driver Path             : /vendor/lib64/hw/vulkan.adreno.so
+         1798625854.504 25855 25874 I SwappyWrapper: SwappyWrapperInit() succeeded. Build: Wed Dec 30 10:19:05 2026
+         1798625854.514 25855 25874 E qdgralloc: GetGpuPixelFormat: No map for format: 0x38
+         1798625854.514 25855 25874 E AdrenoUtils: <validate_memory_layout_input_parmas:1923>: Unknown Format 0
+         1798625854.514 25855 25874 E AdrenoUtils: <adreno_init_memory_layout:4634>: Memory Layout input parameter validation failed!
+         1798625854.514 25855 25874 E qdgralloc: GetGpuResourceSizeAndDimensions Graphics metadata init failed
+         1798625854.514 25855 25874 E Gralloc4: isSupported(1, 1, 56, 1, ...) failed with 1
+         1798625854.514 25855 25874 E GraphicBufferAllocator: Failed to allocate (4 x 4) layerCount 1 format 56 usage b00: 1
+         1798625854.514 25855 25874 E AHardwareBuffer: GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -1), handle=0x0
+         1798625854.514 25855 25874 E qdgralloc: GetGpuPixelFormat: No map for format: 0x3b
+         1798625854.514 25855 25874 E AdrenoUtils: <validate_memory_layout_input_parmas:1923>: Unknown Format 0
+         1798625854.514 25855 25874 E AdrenoUtils: <adreno_init_memory_layout:4634>: Memory Layout input parameter validation failed!
+         1798625854.514 25855 25874 E qdgralloc: GetGpuResourceSizeAndDimensions Graphics metadata init failed
+         1798625854.514 25855 25874 E Gralloc4: isSupported(1, 1, 59, 1, ...) failed with 1
+         1798625854.514 25855 25874 E GraphicBufferAllocator: Failed to allocate (4 x 4) layerCount 1 format 59 usage b00: 1
+         1798625854.514 25855 25874 E AHardwareBuffer: GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -1), handle=0x0
+         1798625854.514 25855 25874 E qdgralloc: GetGpuPixelFormat: No map for format: 0x38
+         1798625854.514 25855 25874 E AdrenoUtils: <validate_memory_layout_input_parmas:1923>: Unknown Format 0
+         1798625854.514 25855 25874 E AdrenoUtils: <adreno_init_memory_layout:4634>: Memory Layout input parameter validation failed!
+         1798625854.514 25855 25874 E qdgralloc: GetGpuResourceSizeAndDimensions Graphics metadata init failed
+         1798625854.514 25855 25874 E Gralloc4: isSupported(1, 1, 56, 1, ...) failed with 1
+         1798625854.514 25855 25874 E GraphicBufferAllocator: Failed to allocate (4 x 4) layerCount 1 format 56 usage b00: 1
+         1798625854.514 25855 25874 E AHardwareBuffer: GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -1), handle=0x0
+         1798625854.514 25855 25874 E qdgralloc: GetGpuPixelFormat: No map for format: 0x3b
+         1798625854.514 25855 25874 E AdrenoUtils: <validate_memory_layout_input_parmas:1923>: Unknown Format 0
+         1798625854.514 25855 25874 E AdrenoUtils: <adreno_init_memory_layout:4634>: Memory Layout input parameter validation failed!
+         1798625854.514 25855 25874 E qdgralloc: GetGpuResourceSizeAndDimensions Graphics metadata init failed
+         1798625854.514 25855 25874 E Gralloc4: isSupported(1, 1, 59, 1, ...) failed with 1
+         1798625854.514 25855 25874 E GraphicBufferAllocator: Failed to allocate (4 x 4) layerCount 1 format 59 usage b00: 1
+         1798625854.514 25855 25874 E AHardwareBuffer: GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -1), handle=0x0
+         1798625854.518 25855 25906 D AChoreographer: Attaching thread to JVM for AChoreographer
+         1798625854.523 25855 25908 I SwappyDisplayManager: Starting looper thread
+         1798625854.532 25855 25874 V MediaRouter: Selecting route: RouteInfo{ name=Phone, description=null, status=null, category=RouteCategory{ name=System types=ROUTE_TYPE_LIVE_AUDIO ROUTE_TYPE_LIVE_VIDEO  groupable=false }, supportedTypes=ROUTE_TYPE_LIVE_AUDIO ROUTE_TYPE_LIVE_VIDEO , presentationDisplay=null }
+         1798625854.532 25855 25874 I MediaRouter: Skip setBluetoothA2dpOn(): types=8388615, isPlaybackActive()=false, BT route=null
+         1798625854.712 25855 25908 I SwappyDisplayManager: Terminating looper thread
+         1798625854.712 25855 25874 E qdgralloc: GetGpuPixelFormat: No map for format: 0x38
+         1798625854.712 25855 25874 E AdrenoUtils: <validate_memory_layout_input_parmas:1923>: Unknown Format 0
+         1798625854.712 25855 25874 E AdrenoUtils: <adreno_init_memory_layout:4634>: Memory Layout input parameter validation failed!
+         1798625854.712 25855 25874 E qdgralloc: GetGpuResourceSizeAndDimensions Graphics metadata init failed
+         1798625854.712 25855 25874 E Gralloc4: isSupported(1, 1, 56, 1, ...) failed with 1
+         1798625854.712 25855 25874 E GraphicBufferAllocator: Failed to allocate (4 x 4) layerCount 1 format 56 usage b00: 1
+         1798625854.712 25855 25874 E AHardwareBuffer: GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -1), handle=0x0
+         1798625854.712 25855 25874 E qdgralloc: GetGpuPixelFormat: No map for format: 0x3b
+         1798625854.712 25855 25874 E AdrenoUtils: <validate_memory_layout_input_parmas:1923>: Unknown Format 0
+         1798625854.712 25855 25874 E AdrenoUtils: <adreno_init_memory_layout:4634>: Memory Layout input parameter validation failed!
+         1798625854.712 25855 25874 E qdgralloc: GetGpuResourceSizeAndDimensions Graphics metadata init failed
+         1798625854.712 25855 25874 E Gralloc4: isSupported(1, 1, 59, 1, ...) failed with 1
+         1798625854.712 25855 25874 E GraphicBufferAllocator: Failed to allocate (4 x 4) layerCount 1 format 59 usage b00: 1
+         1798625854.712 25855 25874 E AHardwareBuffer: GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -1), handle=0x0
+         1798625854.712 25855 25874 E qdgralloc: GetGpuPixelFormat: No map for format: 0x38
+         1798625854.712 25855 25874 E AdrenoUtils: <validate_memory_layout_input_parmas:1923>: Unknown Format 0
+         1798625854.712 25855 25874 E AdrenoUtils: <adreno_init_memory_layout:4634>: Memory Layout input parameter validation failed!
+         1798625854.713 25855 25874 E qdgralloc: GetGpuResourceSizeAndDimensions Graphics metadata init failed
+         1798625854.713 25855 25874 E Gralloc4: isSupported(1, 1, 56, 1, ...) failed with 1
+         1798625854.713 25855 25874 E GraphicBufferAllocator: Failed to allocate (4 x 4) layerCount 1 format 56 usage b00: 1
+         1798625854.713 25855 25874 E AHardwareBuffer: GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -1), handle=0x0
+         1798625854.713 25855 25874 E qdgralloc: GetGpuPixelFormat: No map for format: 0x3b
+         1798625854.713 25855 25874 E AdrenoUtils: <validate_memory_layout_input_parmas:1923>: Unknown Format 0
+         1798625854.713 25855 25874 E AdrenoUtils: <adreno_init_memory_layout:4634>: Memory Layout input parameter validation failed!
+         1798625854.713 25855 25874 E qdgralloc: GetGpuResourceSizeAndDimensions Graphics metadata init failed
+         1798625854.713 25855 25874 E Gralloc4: isSupported(1, 1, 59, 1, ...) failed with 1
+         1798625854.713 25855 25874 E GraphicBufferAllocator: Failed to allocate (4 x 4) layerCount 1 format 59 usage b00: 1
+         1798625854.713 25855 25874 E AHardwareBuffer: GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -1), handle=0x0
+         1798625854.721 25855 25915 I SwappyDisplayManager: Starting looper thread
+         1798625856.820 25855 25874 W Unity   : [showcase] thread cost counters this player cannot record: Render Thread, Canvas.SendWillRenderCanvases, Canvas.BuildBatch, GC Allocated In Frame
+         1798625856.820 25855 25874 W Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1798625856.820 25855 25874 W Unity   : Driftsys.Dashscene.Samples.DashsceneShowcase:Awake()
+         1798625856.820 25855 25874 W Unity   : 
+         1798625856.841 25855 25874 I Unity   : [showcase] entries: 6 (3 scene(s), 3 document(s))
+         1798625856.841 25855 25874 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1798625856.841 25855 25874 I Unity   : Driftsys.Dashscene.Samples.DashsceneShowcase:Awake()
+         1798625856.841 25855 25874 I Unity   : 
+         1798625856.841 25855 25874 I IL2CPP  : Locale en-US
+         1798625856.842 25855 25874 I Unity   : [showcase] drawable: 2340x1080 px, document framing 400
+         1798625856.842 25855 25874 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1798625856.842 25855 25874 I Unity   : Driftsys.Dashscene.Samples.DashsceneShowcase:Awake()
+         1798625856.842 25855 25874 I Unity   : 
+         1798625856.843 25855 25874 I Unity   : [showcase] graphics: Vulkan, Adreno (TM) 620, Vulkan 1.1.0 [512.490.0 (0x801ea000)]
+         1798625856.843 25855 25874 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1798625856.843 25855 25874 I Unity   : Driftsys.Dashscene.Samples.DashsceneShowcase:Awake()
+         1798625856.843 25855 25874 I Unity   : 
+         1798625856.852 25855 25874 W Unity   : [showcase] thread cost counters this player cannot record: Render Thread, Canvas.SendWillRenderCanvases, Canvas.BuildBatch, GC Allocated In Frame
+         1798625856.852 25855 25874 W Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1798625856.852 25855 25874 W Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Awake()
+         1798625856.852 25855 25874 W Unity   : UnityEngine.GameObject:Internal_AddComponentWithType(Type)
+         1798625856.852 25855 25874 W Unity   : UnityEngine.GameObject:AddComponent()
+         1798625856.852 25855 25874 W Unity   : 
+         1798625856.852 25855 25874 I Unity   : [showcase] pulse: off
+         1798625856.852 25855 25874 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1798625856.852 25855 25874 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Awake()
+         1798625856.852 25855 25874 I Unity   : UnityEngine.GameObject:Internal_AddComponentWithType(Type)
+         1798625856.852 25855 25874 I Unity   : UnityEngine.GameObject:AddComponent()
+         1798625856.852 25855 25874 I Unity   : 
+         1798625856.853 25855 25874 I Unity   : [showcase] entries: 6 (3 scene(s), 3 document(s))
+         1798625856.853 25855 25874 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1798625856.853 25855 25874 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Awake()
+         1798625856.853 25855 25874 I Unity   : UnityEngine.GameObject:Internal_AddComponentWithType(Type)
+         1798625856.853 25855 25874 I Unity   : UnityEngine.GameObject:AddComponent()
+         1798625856.853 25855 25874 I Unity   : 
+         1798625856.854 25855 25874 I Unity   : [showcase] renderer: canvas
+         1798625856.854 25855 25874 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1798625856.854 25855 25874 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Awake()
+         1798625856.854 25855 25874 I Unity   : UnityEngine.GameObject:Internal_AddComponentWithType(Type)
+         1798625856.854 25855 25874 I Unity   : UnityEngine.GameObject:AddComponent()
+         1798625856.854 25855 25874 I Unity   : 
+         1798625856.854 25855 25874 I Unity   : [showcase] graphics: Vulkan, Adreno (TM) 620
+         1798625856.854 25855 25874 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1798625856.854 25855 25874 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Awake()
+         1798625856.854 25855 25874 I Unity   : UnityEngine.GameObject:Internal_AddComponentWithType(Type)
+         1798625856.854 25855 25874 I Unity   : UnityEngine.GameObject:AddComponent()
+         1798625856.854 25855 25874 I Unity   : 
+         1798625859.861 25855 25874 I Unity   : [showcase] load request scene layout: renderer canvas, t 584180160476400
+         1798625859.861 25855 25874 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1798625859.861 25855 25874 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:AdvanceLoad()
+         1798625859.861 25855 25874 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1798625859.861 25855 25874 I Unity   : 
+         1798625859.971 25855 25874 I Unity   : [showcase] load extent: 2340x1080
+         1798625859.971 25855 25874 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1798625859.971 25855 25874 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:RecordFirstDraw(Int64)
+         1798625859.971 25855 25874 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1798625859.971 25855 25874 I Unity   : 
+         1798625859.972 25855 25874 I Unity   : [showcase] drew scene layout: 30 element(s) through the canvas, 5 sprite(s), 0 isolated, 0 run(s) without text
+         1798625859.972 25855 25874 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1798625859.972 25855 25874 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:ReportDrew()
+         1798625859.972 25855 25874 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1798625859.972 25855 25874 I Unity   : 
+         1798625860.046 25855 25874 I Unity   : [showcase] load scene layout: runtime 8.302, renderer 100.597, bake 47.698 (5), draw 0.792, present 156.196
+         1798625860.046 25855 25874 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1798625860.046 25855 25874 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:ReadLoadTiming()
+         1798625860.046 25855 25874 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:AdvanceLoad()
+         1798625860.046 25855 25874 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1798625860.046 25855 25874 I Unity   : 
+         1798625860.048 25855 25874 I Unity   : [showcase] created scene layout: textures 9684 (5), buffers uncounted, font atlases 0 (0)
+         1798625860.048 25855 25874 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+         1798625860.048 25855 25874 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:ReportCreated()
+         1798625860.048 25855 25874 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:ReadLoadTiming()
+         1798625860.048 25855 25874 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:AdvanceLoad()
+         1798625860.048 25855 25874 I Unity   : Driftsys.Dashscene.Samples.DashsceneCanvasBaseline:Update()
+         1798625860.048 25855 25874 I Unity   : 

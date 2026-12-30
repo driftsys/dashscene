@@ -1,0 +1,15 @@
+Wed Dec 30 11:07:38 CET 2026
+  level: 100
+  temperature: 226
+Thermal Status: 0
+Wed Dec 30 11:22:16 CET 2026
+  level: 100
+  temperature: 247
+Thermal Status: 0
+Wed Dec 30 11:22:37 CET 2026
+  level: 100
+  temperature: 248
+Thermal Status: 0
+Wed Dec 30 11:23:55 CET 2026
+  level: 100
+  temperature: 248

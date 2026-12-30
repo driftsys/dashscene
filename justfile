@@ -4770,13 +4770,14 @@ unity-android-negative name="all" action="run" unity_version="6000.3.23f1" timeo
 #
 # Neither test needs a device, an SDK or an NDK. **The recipe as a whole costs
 # about 98 s, measured on 2026-08-29** — the two named above are about two
-# seconds of it and the eight added since are the rest, nearly all of it the
+# seconds of it and the tests added since are the rest, nearly all of it the
 # deliberate waiting the stub-driven tests do inside their script's own poll
 # loops. It was 47 s over six scripts on 2026-08-24. The eighth,
 # `unity-frame-table-test.sh`, is story #1443's and runs the parser over a
 # committed capture and constructed fixtures, so the 98 s is not re-measured for
 # it. Nor is it for the ninth, `unity-frame-cost-test.sh` (issue #1457), which
-# drives the sweep script through a stub `adb` with `sleep` stubbed out.
+# drives the sweep script through a stub `adb` with `sleep` stubbed out, or for
+# `unity-load-memory-test.sh` (story #1525), which does the same.
 # `.github/workflows/ci.yml` carries the same figure and **is out of date**: it
 # still reads 47 s, because that file belonged to another lane for the whole of
 # this work. Issue #1378 is the one-line correction, and this note is here
@@ -4815,6 +4816,7 @@ harness-tests:
     # readback of, a run held at rest, and a player that wrote no census
     # (issue #1488).
     ./measure/android/unity-frame-cost-test.sh
+    ./measure/android/unity-load-memory-test.sh
     ./measure/android/attach-outcome-test.sh
     # And the wiring between those two decisions, which neither of them
     # reaches: `attach-timing-test.sh` drives the script itself against a stub
