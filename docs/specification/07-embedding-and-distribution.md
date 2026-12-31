@@ -66,26 +66,24 @@ reason.** The package now carries the library, so both halves sit in one commit
 — which is **not** what this requirement asks. It asks that they were _built
 from_ one commit, and nothing in the tree records which commit either binary was
 built from: `just unity-plugins` writes whatever the developer's working tree
-produced. Its _check_ then runs through R-E18's tag, and no tag exists. So this
-stays unmet on two counts, and both resolve the same way — a release, built and
-named in one act.
+produced. Its _check_ then runs through R-E18's tag. So a pushed tag settles the
+check, and issue #1351 carries what the check does not show.
 
 **R-E18** — a package release shall be named by one git tag, matching
 `.git-std.toml`'s `tag_prefix` followed by the version in
 `unity/com.driftsys.dashscene/package.json`. _Check:_ compose the expected name
 from those two files and assert **that** tag resolves — not merely that some tag
-does, which any name would satisfy. **Unmet today**: `git tag` returns nothing
-and the repository has no releases, so no release is nameable.
+does, which any name would satisfy. **Unmet until `v0.2.0` is pushed**: the
+first release is `0.2.0`, and `just tag` creates its tag after the release
+merges.
 
 **Story #1334 deliberately did not create the first tag**, having the option to.
-Composed from `.git-std.toml`'s `tag_prefix = "v"` and `package.json`'s
-`"version": "0.0.0"`, the name this requirement asks for today is `v0.0.0` — a
-release of a placeholder version. The first real version is `0.2.0`
+`package.json` held `"version": "0.0.0"` then, so the name this requirement
+asked for was `v0.0.0` — a release of a placeholder version. The first real
+version is `0.2.0`
 ([`../decisions/publishable-and-the-first-version.md`](../decisions/publishable-and-the-first-version.md)),
-and the whole `0.1.x` band is already spent on licence corrections. So until a
-release happens this requirement is about a release that has not happened, not
-about a tag someone forgot: creating `v0.0.0` would satisfy the letter of the
-check and name nothing.
+and the whole `0.1.x` band is already spent on licence corrections. Creating
+`v0.0.0` would have satisfied the letter of the check and named nothing.
 
 **R-E21** — each native library the package ships shall carry a `.meta`
 declaring the platform and CPU that

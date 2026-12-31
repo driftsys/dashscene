@@ -2587,12 +2587,12 @@ byte-identical files, and 1119 of the 4805 `*.cs.meta` files in the editor's own
   own `Runtime/Engine/` types. With no references the compiler stops after about
   a hundred errors, so that surface cannot even be enumerated in one pass.
 
-- **No release, and therefore no tag.** Story #1334 landed the library on
+- **The tag comes after the release merges.** Story #1334 landed the library on
   2026-08-24: the package ships macOS arm64 and Android arm64 under
   `Runtime/Plugins/`, each with a committed `.meta`, and **R-E21 is met**. R-E3
-  and R-E18 are not, and both now wait on the same thing — a release to name.
-  The version in `package.json` is the placeholder `0.0.0`, so the tag R-E18
-  composes would be `v0.0.0`.
+  and R-E18 are not, and both wait on the tag. The version in `package.json` is
+  `0.2.0`, so the tag R-E18 composes is `v0.2.0`, which `just tag` creates after
+  the merge.
 
   **The committed binaries measured 3,118,792 and 6,541,424 bytes**, which is
   9,660,216 together against D4's estimate of 9,598,896 — 0.64 % over it, not

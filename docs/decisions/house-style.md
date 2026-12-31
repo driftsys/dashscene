@@ -28,8 +28,8 @@ see `docs/decisions/apache-2-0-for-the-patent-grant.md`. The rest of the
 workspace shape above is followed as written.
 
 `[workspace.package]` also carries **`version`**, added by story #795 when the
-workspace's together-versioning was made structural: every crate takes
-`version.workspace = true` and holds no version of its own to drift
+workspace's together-versioning was made structural: every publishable crate
+takes `version.workspace = true` and holds no version of its own to drift
 ([publishable-and-the-first-version.md](publishable-and-the-first-version.md)).
 
 **`justfile`** (git-std's is the template): `assemble` (cargo build), `test`,

@@ -12,14 +12,15 @@ first, and makes the checks that say so repeatable.
 ## The workspace versions together
 
 Ruled by the owner on 2026-08-07. It confirms existing practice rather than
-changing it — every crate already sat at `0.0.0`, and `.git-std.toml` already
+changing it — every crate then sat at `0.0.0`, and `.git-std.toml` already
 carried a `[[version_files]]` entry for most of them — but making it explicit
 makes that mechanism load-bearing, because together-versioning **is**
 `git std bump` moving every crate in one step.
 
 It is now structural rather than mechanical: `[workspace.package]` carries the
-one `version`, and every crate takes `version.workspace = true`. A crate cannot
-hold a version of its own to drift, because it does not hold one.
+one `version`, and every publishable crate takes `version.workspace = true`; a
+member that is never published may hold its own. A publishable crate cannot hold
+a version of its own to drift, because it does not hold one.
 
 ## The first real version is 0.2.0
 
@@ -47,6 +48,10 @@ twenty-second and the only one with no 0.1.1.
 `just bump` therefore takes the version as an argument. With no release tag to
 start from, `git std bump` left to itself derives 0.1.0 (issue #938).
 
+The changelog of 0.2.0 lists features only, because no earlier version had users
+who could have met the bugs. Later ones also list fixes, performance and
+reverts.
+
 ## Two defects this found, and why the second is not one line
 
 **Defect 1 — `[[version_files]]` covered 15 of the crates then in the
@@ -59,8 +64,8 @@ sibling item in the same file, `scopes`, was fixed.
 `Cargo.toml` was not a `[[version_files]]` entry at all, so a bump moved the
 crate versions and left all 17 `[workspace.dependencies]` requirements at
 `0.0.0`. Publishing at 0.2.0 would have emitted crates requiring `^0.0.0` of
-their siblings. Nothing local would notice: `path` wins for a local build and
-the version requirement is ignored entirely.
+their siblings. Cargo refuses that mix wherever a member uses the requirement,
+but accepts a stale one that is still compatible, or one that no member uses.
 
 **Adding one entry for the root manifest would have made it worse.** git-std's
 `write_version` calls `.captures()` and splices exactly one span

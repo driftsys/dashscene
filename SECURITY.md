@@ -32,5 +32,4 @@ remediation timeline within 14 days of confirming the report.
 
 ## Supported versions
 
-This project has not yet reached a tagged v0.1 release. Until then, only `main`
-is supported; report against the latest commit.
+Only `main` is supported; report against the latest commit.

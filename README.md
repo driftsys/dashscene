@@ -206,12 +206,12 @@ tooling).
 
 ## Status
 
-This is `driftsys/dashscene`, a **public working repository — nothing in it is
-released**. All 22 crate names on crates.io are placeholder reservations, and no
-code from this repository has been released under any of them. The repository
-being readable is not the same as the crates being published, and only the first
-has happened. Twelve were reserved on 2026-03-18, before this repository's first
-commit; the other ten as the crates that need them arrived, the most recent on
+This is `driftsys/dashscene`, a **public working repository**. Its first version
+is **0.2.0**, and [`CHANGELOG.md`](CHANGELOG.md) lists what it holds. **The
+crates are not published**: all 22 crate names on crates.io are placeholder
+reservations, and no code from this repository has been released under any of
+them. Twelve were reserved on 2026-03-18, before this repository's first commit;
+the other ten as the crates that need them arrived, the most recent on
 2026-08-18. Every one is Apache-2.0: the 21 reserved before that day went out
 MIT and each gained a `0.1.1` carrying the right licence, with the MIT `0.1.0`
 yanked ([`docs/decisions/crate-name-map.md`](docs/decisions/crate-name-map.md)
@@ -227,25 +227,18 @@ repository's URL when the twelve were published and has been this one's since
 the 2026-08-11 rename, and a published version's metadata cannot be changed
 ([`docs/decisions/repo-staging-and-public-facade.md`](docs/decisions/repo-staging-and-public-facade.md)).
 
-v0 is built one slice at a time. Slices v0.1 to v0.18 have closed, the last of
-them being the animation vocabulary. v0.19 — the Android bring-up and the C ABI
-— is open and planned. [`docs/roadmap.md`](docs/roadmap.md) carries the slice
-map and what each one delivered; GitHub issues carry the live state.
+v0 is built one slice at a time. Slices v0.1 to v0.20 have closed. v0.21 — Unity
+and Android on target hardware — is open. A slice number is not a release
+version. [`docs/roadmap.md`](docs/roadmap.md) carries the slice map and what
+each one delivered; GitHub issues carry the live state.
 
-Two things about qualification, stated plainly because they are easy to read the
-wrong way:
-
-- Seven exit criteria, `E1` to `E7`, gate v0. Each one is met and each one is
-  individually evidenced
-  ([`docs/specification/05-qualification.md`](docs/specification/05-qualification.md)).
-  The single job that asserts all seven together on one commit is the CI
-  `exit-gate` job, built at the v0.14 close; it diffs its own membership against
-  `.config/exit-gate.txt`, so a renamed covering test cannot leave the gate
-  silently.
-- GitHub Actions on this repository is blocked at the account level. Jobs fail
-  in seconds having executed zero steps. That is why this file carries no CI
-  badge and makes no claim that CI is green, and it is what the exit gate above
-  is waiting on.
+Seven exit criteria, `E1` to `E7`, gate v0. Each one is met and each one is
+individually evidenced
+([`docs/specification/05-qualification.md`](docs/specification/05-qualification.md)).
+The single job that asserts all seven together on one commit is the CI
+`exit-gate` job, built at the v0.14 close; it diffs its own membership against
+`.config/exit-gate.txt`, so a renamed covering test cannot leave the gate
+silently.
 
 ## Where to read next
 

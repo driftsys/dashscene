@@ -97,9 +97,9 @@ It is stated there once rather than summarised here as well.
 - **GUID stability becomes an obligation at story #1122**, when materials and
   shaders arrive — those genuinely are GUID-referenced. A regenerated GUID
   breaks every reference, so the committed values are permanent once published.
-- **No tag exists.** `git tag` returns zero and there are no releases, so
-  `#<tag>` names nothing today. `.git-std.toml` sets `tag_prefix = "v"`, so the
-  first is `v0.2.0`.
+- **The first tag is `v0.2.0`.** `.git-std.toml` sets `tag_prefix = "v"`, and
+  `just tag` creates it after the release merges. Until it is pushed, `#<tag>`
+  names nothing.
 - **A `?path=` install fetches the whole repository to deliver one subfolder.**
   The ratio is roughly three orders of magnitude, and it grows with the
   repository rather than with the package. **No byte count is given here on
