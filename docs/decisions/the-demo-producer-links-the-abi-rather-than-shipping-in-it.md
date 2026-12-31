@@ -70,9 +70,10 @@ Measured on 2026-08-26 with the derived command `just package` runs:
                                                dependency `showcase` does not
                                                specify a version
 
-`cargo package` is run by no CI job and by neither `build` nor `check`, so the
-ruled shape would have landed as a silent break of the publish path rather than
-as a red gate.
+`cargo package` was then run by no CI job and by neither `build` nor `check` —
+the `release-check` workflow runs it now, though not on every pull request — so
+the ruled shape would have landed as a silent break of the publish path rather
+than as a red gate.
 
 **The 2026-08-24 ruling refused a separate cdylib for a reason that does not
 apply to this one.** It refused a library that reaches the runtime from outside:
@@ -120,15 +121,16 @@ symbols. It requires every shipped entry point to be present in the demo library
 and every added one to carry the `ds_demo_` prefix, which is story #1342's first
 condition. It needs no Unity editor and no .NET SDK.
 
-**CI runs the debug link; the staged one is checked where it is staged.** The
+**`ci` runs the debug link; the staged one is checked where it is staged.** The
 recipe takes a profile, and `just unity-demo` passes `demo-release` before it
 copies the library — so the artifact the player loads is the artifact the check
 reads. CI's `demo-build` job runs the default, debug, form: `demo-release`
 inherits `release`, and building the whole dependency tree optimized on every
 pull request is not worth it for a demonstration library no product ships. **The
 consequence is a stated gap**: a regression in what the linker keeps that
-appears only under `strip`, `codegen-units = 1` or thin LTO reaches no pull
-request, and surfaces on the next hand-run of `just unity-demo`.
+appears only under `strip`, `codegen-units = 1` or thin LTO can pass an ordinary
+pull request, and surfaces on the next run of the `release-check` workflow or of
+`just unity-demo`.
 
 **What survives the link was measured rather than reasoned about**, three builds
 on macOS, debug and release alike:
@@ -190,8 +192,8 @@ a cdylib, so it is the only one that meets it.
 inspects it — **the same artifact, which it was not before**: the gate ran on
 the debug library while the recipe staged an optimized one, so it was answering
 the question about a library nothing loads. A first attempt at this paragraph
-said CI ran both profiles; it does not, and D4 above says which it runs and what
-that leaves uncovered.
+said CI ran both profiles; `ci` does not, and D4 above says which it runs and
+what that leaves uncovered.
 
 **The producer carries Rust unit tests**, twelve of them, and the belief that it
 could not is why it shipped without any. `crate-type = ["cdylib"]` blocks a

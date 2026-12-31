@@ -1,0 +1,81 @@
+name: release-check
+
+# What a release needs and `ci` does not run: the workspace built in release,
+# every publishable crate packaged, and every test tier — on Linux
+# and on macOS, where `ci` runs on Linux only.
+#
+# Not a required check, and not run for ordinary pull requests. `CHANGELOG.md`
+# is in the list because `just bump` writes it, so a release pull request runs
+# this without anyone asking; the other paths are this check's own files.
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - CHANGELOG.md
+      - .github/workflows/release-check.yml
+      - .github/actions/install-flatc/**
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-check-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: ${{ matrix.check.name }} (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 120
+    strategy:
+      # One failure must not hide what the other platform would have said.
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+        check:
+          # `demo-producer` does not link under the plain release profile, so
+          # it is built with its own by `demo-exports` (`[profile.demo-release]`
+          # in Cargo.toml).
+          - name: release-build
+            run: |
+              cargo build --workspace --release --exclude demo-producer
+              just host-lib
+              just demo-exports demo-release
+              just c-abi
+          - name: package
+            run: just package
+          - name: tests
+            run: |
+              just test-all
+              just calibrate
+              just exit-gate
+          - name: importer
+            run: |
+              just deno-check
+              just deno-test
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+        with:
+          key: ${{ matrix.check.name }}
+      - uses: extractions/setup-just@v4
+      - uses: taiki-e/install-action@v2
+        with:
+          tool: cargo-nextest
+      - uses: denoland/setup-deno@v2
+        with:
+          deno-version: v2.x
+      - uses: ./.github/actions/install-flatc
+      # Both are explained in ci.yml's `test` job: skia links the system
+      # fontconfig, and the shader tests need a Vulkan device. macOS has its own
+      # font library and Metal.
+      - name: install Linux system libraries
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libfontconfig1-dev
+          sudo apt-get install -y --no-install-recommends mesa-vulkan-drivers vulkan-tools
+          vulkaninfo --summary | grep "deviceName"
+      - name: ${{ matrix.check.name }}
+        run: ${{ matrix.check.run }}

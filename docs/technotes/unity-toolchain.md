@@ -248,10 +248,11 @@ instead of passing it.
 this crate in _debug_ on every one of those runs, so nothing in any gate links
 it in release, where `[profile.release]` turns on `lto = true` and
 `codegen-units = 1`. A release-only failure in the one library a host is told to
-load would reach nobody until someone ran this recipe by hand. Putting a
-full-LTO link into every local `check` is a scheduling decision with a recurring
-cost rather than one this story should take, so it is recorded as issue #1233
-instead of decided here.
+load would reach nobody until someone ran this recipe by hand, or the
+`release-check` workflow, added later, ran it. Putting a full-LTO link into
+every local `check` is a scheduling decision with a recurring cost rather than
+one this story should take, so it is recorded as issue #1233 instead of decided
+here.
 
 **The same gap was open for the Android triple when this was written, and it is
 not any more.** As measured, `just android` carried no `--release`, so no recipe

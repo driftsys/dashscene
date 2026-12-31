@@ -114,12 +114,13 @@ mis-packaged library.
 better option that is currently unbuildable.**
 
 The alternative that removes drift is to have CI build the binaries and attach
-them to a release. It is blocked on four things that do not exist: any git tag,
-any GitHub release, any release workflow, and — decisively — **any macOS or
-Windows CI runner**. Every job in `.github/workflows/ci.yml` runs
-`ubuntu-latest` except one `atlas-repro` leg on `ubuntu-24.04-arm`, so CI cannot
-build the editor `.dylib`, which is the artifact a developer's editor actually
-loads. UPM also has no post-install hook, and a file placed into
+them to a release. When this was decided it was blocked on four things that did
+not exist: any git tag, any GitHub release, any release workflow, and —
+decisively — **any macOS or Windows CI runner**, without which CI cannot build
+the editor `.dylib`, the artifact a developer's editor actually loads. **The
+last of those has changed for macOS** (issue #938): the `release-check` workflow
+builds the host library there, and uploads nothing. The other three stand, so
+the decision does too. UPM also has no post-install hook, and a file placed into
 `Library/PackageCache` after install has no `.meta` and is ignored, so "fetch it
 later" is not available either.
 
@@ -156,10 +157,9 @@ than advisory.
 
 ## Consequences
 
-- **No recipe builds a Windows or Linux library**, and no CI job builds a macOS
-  one. `just host-lib` builds the host's release cdylib and `just android` takes
-  a profile, so the two triples v0.21 needs are producible on a developer's
-  machine and nowhere else.
+- **No recipe places a Windows or Linux library in the package.** CI builds this
+  library for macOS and Android as a check and keeps neither, so the two the
+  package ships come from `just unity-plugins` on a developer's machine.
 - **The `staticlib` has no consumer and is built anyway** on every
   `cargo build --workspace`, at 317 MB in debug. Not changed here — it is iOS's
   in v1 — but recorded so the cost is visible.
@@ -173,8 +173,8 @@ than advisory.
 
 **CI-built binaries attached to a release.** The right answer, and the one to
 revisit: it makes the binary a function of a commit CI verified, rather than
-something a human can forget to rebuild. Blocked on the four missing pieces in
-D4, of which the CI runners are the substantive one.
+something a human can forget to rebuild. Blocked on the missing pieces in D4, of
+which the CI runners were the substantive one.
 
 **The consumer builds from source.** Zero repository growth and no staleness.
 Rejected on who the consumer is: it requires a pinned Rust toolchain, a C

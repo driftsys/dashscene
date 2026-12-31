@@ -2,12 +2,13 @@
 # `action.yml` beside this file derives from the workspace manifest's exact
 # `flatbuffers` requirement.
 #
-# These are checksums of the one release asset CI fetches. **The asset name is
-# not written here** — it lives once, in `action.yml`'s `asset=` line, because
-# it changes on its own schedule: it encodes the libstdc++ the binary was built
-# against, so a future `g++-14` build renames it. The derive command below reads
-# it from there rather than repeating it, so a rename cannot leave this file
-# hashing an asset CI does not fetch.
+# These are checksums of the two release assets CI fetches, one per platform.
+# **The asset names are not written here** — they live once, in `action.yml`'s
+# `asset=` lines, because they change on their own schedule: the Linux one
+# encodes the libstdc++ the binary was built against, so a future `g++-14` build
+# renames it. The derive command below reads them from there rather than
+# repeating them, so a rename cannot leave this file hashing an asset CI does
+# not fetch.
 #
 # A version with no row fails the install rather than fetching bytes nothing
 # checks, so bumping `flatbuffers` in Cargo.toml means adding a row in the same
@@ -20,17 +21,20 @@
 # row on the checksum:
 #
 #   v=$(awk -F'"' '/^flatbuffers = "=/{print $2}' Cargo.toml | tr -d '=')
-#   a=$(awk -F"'" '/^ *asset=/{print $2}' \
-#         .github/actions/install-flatc/action.yml)
-#   gh release download "v${v}" --repo google/flatbuffers --pattern "${a}" \
-#     --clobber
-#   printf '%s    %s\n' "${v}" "$(sha256sum "${a}" | awk '{print $1}')"
+#   row=$v
+#   for a in $(awk -F"'" '/^ *asset=/{print $2}' \
+#         .github/actions/install-flatc/action.yml); do
+#     gh release download "v${v}" --repo google/flatbuffers --pattern "${a}" \
+#       --clobber
+#     row="${row} $(sha256sum "${a}" | awk '{print $1}')"
+#   done
+#   echo "${row}"
 #
 # The `tr` is load-bearing: the awk half alone yields `=25.12.19`, which matches
 # no row and fails closed on every run.
 #
-# Rows are `version<space>sha256`. Comment lines cannot collide with a version,
+# Rows are `version<space>linux<space>macos`, in the order of the `asset=` lines. Comment lines cannot collide with a version,
 # so the lookup ignores them without a rule of its own.
 #
-# version   sha256
-25.12.19    9f87066dc5dfa7fe02090b55bab5f3e55df03e32c9b0cdf229004ade7d091039
+# version   Linux x86_64                                                       macOS arm64
+25.12.19    9f87066dc5dfa7fe02090b55bab5f3e55df03e32c9b0cdf229004ade7d091039   9340a5f9900b95e34ccadcb06bceec91180cc8b83098d5e966ed6d8d590cbba2

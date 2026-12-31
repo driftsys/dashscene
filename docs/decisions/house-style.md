@@ -38,11 +38,11 @@ workspace's together-versioning was made structural: every crate takes
 check), `verify` (the pre-push hook: `git std lint --range origin/main..HEAD` +
 `lint` + `audit` + a secret scan scoped to the objects being pushed — seconds,
 and no test tier; `just build` is the thorough gate), `fmt`, `doc`
-(`cargo doc --open`), `book` (`mdbook serve`), `release` (`git std bump`),
-`publish` (ordered `cargo publish` per crate, dependency order), `install`,
-`clean`. Add two dashscene-specific recipes: `wasm` (build `dashc` for
-`wasm32-unknown-unknown`, needed by the Deno importer) and
-`deno-check`/`deno-test`/`deno-fmt` scoped to `importers/figma/`.
+(`cargo doc --open`), `book` (`mdbook serve`), `bump` and `tag` (the two halves
+of a release, on either side of its merge), `publish` (ordered `cargo publish`
+per crate, dependency order), `install`, `clean`. Add two dashscene-specific
+recipes: `wasm` (build `dashc` for `wasm32-unknown-unknown`, needed by the Deno
+importer) and `deno-check`/`deno-test`/`deno-fmt` scoped to `importers/figma/`.
 
 The `test` and `check` recipes deviate from that template: `test` runs the
 sanity tier and `check` the regression tier, and `test-regression`, `calibrate`
@@ -232,25 +232,25 @@ not wait on the second. Neither covers the **release**-profile wasm builds
 under `lto = true` is caught by no job.
 
 Every job that compiles something reaching `dashbuf` needs `flatc`, whose
-build.rs shells out to it — nine of them, which is more than this paragraph
-names, so derive the list with
+build.rs shells out to it — more of them than this paragraph names, so derive
+the list with
 `grep -c 'uses: ./.github/actions/install-flatc' .github/workflows/ci.yml`
-rather than from the prose above. Match the `uses:` line, not the bare name: two
-comments in that file also mention the action, so a bare `grep -c install-flatc`
-answers eleven. That install is a **local composite action**,
-`.github/actions/install-flatc`, referenced as a path so the reference needs no
-release and no third-party trust. It reads the version from the workspace
-manifest's exact `flatbuffers` requirement rather than restating it, and asserts
-what it installed — so the pin has one home and a mismatch fails there by name
-(issue #909). Why each job needs it differs per job and stays at the call site.
+rather than from the prose above. Match the `uses:` line, not the bare name,
+which a comment in that file also holds. That install is a **local composite
+action**, `.github/actions/install-flatc`, referenced as a path so the reference
+needs no release and no third-party trust. It installs on the Linux and macOS
+runners, and reads the version from the workspace manifest's exact `flatbuffers`
+requirement rather than restating it, and asserts what it installed — so the pin
+has one home and a mismatch fails there by name (issue #909). Why each job needs
+it differs per job and stays at the call site.
 
 **The payload is checksum-verified since issue #922.**
 `.github/actions/install-flatc/flatc-sha256.txt` maps a version to the sha256 of
-the release asset, and the action refuses a version it holds no row for. So
-**bumping `flatbuffers` means adding a row in the same commit** — an obligation
-stated at the pin in `Cargo.toml`, which is where a bump is actually written,
-because no local gate runs the composite action and the first signal is
-otherwise nine red CI jobs.
+each platform's release asset, and the action refuses a version it holds no row
+for. So **bumping `flatbuffers` means adding a row in the same commit** — an
+obligation stated at the pin in `Cargo.toml`, which is where a bump is actually
+written, because no local gate runs the composite action and the first signal is
+otherwise a red CI run.
 
 Alternatives considered, and why each was rejected. **Verify a signature**:
 flatbuffers publishes none — no `.sig`, no `.asc`, no `SHA256SUMS`, and no SLSA
@@ -270,6 +270,13 @@ position against vendoring — and issue #922's own phrasing, "declines to do fo
 its size", is not a reason any record here gives. **A hardcoded sum**: cannot
 survive a version derived from the manifest, which is what makes this a table
 keyed on that version rather than a constant.
+
+**`release-check`** (`.github/workflows/release-check.yml`) is a second
+workflow, on Linux and macOS: the workspace built in release, `just package`,
+every test tier and the importer's tests. It runs on request, on a pull request
+that changes `CHANGELOG.md`, which `just bump` writes, and on one that changes
+the workflow or `install-flatc`. It is not a required check. `ci` runs on Linux
+only, so this is the one place that builds on macOS.
 
 No cross-platform `build-release` matrix yet — that's git-std's own
 binary-distribution concern, not relevant until dashscene ships a distributable
@@ -311,8 +318,8 @@ memory, transient, tracked), `docs/archive/` (raw wip content once gardened),
 `docs/decisions/` (decision records), `docs/technotes/` (explanatory notes).
 
 **Dogfooding**: `dashscene` dogfoods `git-std` from day one. The `justfile`
-(`release`/`verify` recipes), `.git-std.toml`, `bootstrap` script, and CI
-`convco` job all wire it in for real rather than as stubs/placeholders.
+(`bump`/`verify` recipes), `.git-std.toml`, `bootstrap` script, and CI `convco`
+job all wire it in for real rather than as stubs/placeholders.
 
 ## Why
 

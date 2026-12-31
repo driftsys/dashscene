@@ -41,8 +41,8 @@ description: >-
 # flatbuffers itself publishes no signature, no checksum and no SLSA provenance
 # — all three measured against v25.12.19 and recorded on issue #922.
 #
-# `linux/amd64` only, like every job that calls it. The asset name encodes both
-# the platform and the libstdc++ it was built against.
+# Linux x86_64 and macOS arm64, the two runners that call it. Any other is
+# refused by name, because each needs its own asset and its own checksum column.
 runs:
   using: composite
   steps:
@@ -50,7 +50,21 @@ runs:
       shell: bash
       run: |
         set -euo pipefail
-        asset='Linux.flatc.binary.g++-13.zip'
+        # `column` is the asset's checksum column in the table.
+        case "${RUNNER_OS}-${RUNNER_ARCH}" in
+          Linux-X64)
+            asset='Linux.flatc.binary.g++-13.zip'
+            column=2
+            ;;
+          macOS-ARM64)
+            asset='Mac.flatc.binary.zip'
+            column=3
+            ;;
+          *)
+            echo "install-flatc: no flatc asset for ${RUNNER_OS}-${RUNNER_ARCH}" >&2
+            exit 1
+            ;;
+        esac
         table="${GITHUB_ACTION_PATH}/flatc-sha256.txt"
         version=$(awk -F'"' '/^flatbuffers = "=/{print $2}' Cargo.toml | tr -d '=')
         if [ -z "${version}" ]; then
@@ -75,7 +89,7 @@ runs:
         # stated contract rather than on today's rows.
         #
         # Rows are counted by key rather than by the checksum they yield, so a
-        # row whose second column is missing is reported as malformed rather than
+        # row whose checksum column is missing is reported as malformed rather than
         # as absent — otherwise the message tells a maintainer to add a row that
         # is already there.
         count=$(awk -v v="${version}" '$1 "" == v "" { n++ } END { print n + 0 }' "${table}")
@@ -94,7 +108,7 @@ runs:
           echo "install-flatc: .github/actions/install-flatc/flatc-sha256.txt must hold one row per version" >&2
           exit 1
         fi
-        sha=$(awk -v v="${version}" '$1 "" == v "" { print $2 }' "${table}")
+        sha=$(awk -v v="${version}" -v c="${column}" '$1 "" == v "" { print $c }' "${table}")
         if ! printf '%s' "${sha}" | grep -qE '^[0-9a-f]{64}$'; then
           echo "install-flatc: malformed checksum row for flatc ${version}" >&2
           echo "install-flatc:   read '${sha}', wanted 64 lowercase hex characters" >&2

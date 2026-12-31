@@ -784,9 +784,18 @@ doc:
 book:
     mdbook serve
 
-# Cut a release: git-std bumps versions, writes the changelog, tags.
-release:
-    git std bump
+# A release is two commands with a merged pull request between them: `bump` on
+# the release branch, `tag` once it has landed. `scripts/release` says why.
+#
+# After `bump`, run `just unity-plugins` and commit what it writes: the
+# workspace version changes the bytes of the libraries the UPM package ships.
+# Set the version, write the changelog and commit — on a branch, with no tag.
+bump version:
+    ./scripts/release bump {{ quote(version) }}
+
+# Tag the commit on `main` that brought the current version in. Does not push.
+tag:
+    ./scripts/release tag
 
 #
 # Measures `measure/web-minimal` — the smallest browser embedder that draws a
@@ -1018,11 +1027,13 @@ c-abi:
 #
 # **Not in `check` or `build`, and that leaves a real gap rather than a covered
 # one.** `c-abi` links this crate in **debug** on every one of those runs, so
-# nothing in any gate links it in release — where `[profile.release]` turns on
+# no required gate links it in release — where `[profile.release]` turns on
 # `lto = true` and `codegen-units = 1`. A release-only link failure in the one
-# library a host is told to load reaches nobody until someone runs this recipe.
-# Adding it would put a full-LTO link into every local `check`, which is a
-# scheduling decision rather than this story's to take: issue #1233.
+# library a host is told to load reaches nobody until someone runs this recipe
+# or the `release-check` workflow, which runs it on Linux and macOS on request
+# and for the pull requests its `paths:` name, a release among them. Adding it here would put a full-LTO link into every
+# local `check`, and whether every pull request should pay for one is issue
+# #1233.
 # Build the release host dynamic library and print where it landed.
 host-lib:
     #!/usr/bin/env bash
@@ -2627,12 +2638,13 @@ _android-adb:
 # debug library until the review of PR #1365, which is to say it was answering
 # the question about a library nothing loads.
 #
-# **CI runs the DEBUG link only, and that is a stated gap rather than an
-# oversight.** `demo-release` inherits `release`, so running it on a pull
+# **`ci` runs the DEBUG link only, and that is a stated gap rather than an
+# oversight.** `demo-release` inherits `release`, so running it on every pull
 # request would build the whole dependency tree optimized for a demonstration
 # library no product ships. The optimized link is checked where it is staged, by
-# `unity-demo`, which needs a Unity editor — so a release-only regression in
-# what the linker keeps reaches no pull request. `strip`, `codegen-units = 1`
+# `unity-demo`, which needs a Unity editor, and by the `release-check` workflow
+# — so a release-only regression in what the linker keeps can pass an ordinary
+# pull request. `strip`, `codegen-units = 1`
 # and thin LTO are what could move it.
 #
 # Needs no Unity editor and no .NET SDK; CI's `demo-build` job runs it.

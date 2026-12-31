@@ -1,0 +1,81 @@
+#!/usr/bin/env bash
+# The two halves of a release, with a merged pull request between them.
+#
+#   scripts/release bump <X.Y.Z>   on a branch: version, changelog, commit
+#   scripts/release tag            after the merge: tag what landed on main
+#
+# They are separate because the branch is squashed and rebased before its merge,
+# which replaces the commit: a tag made beside the bump would name one `main`
+# does not contain (issue #938). Neither half pushes.
+#
+# Tested by demo/tests/release_script.rs.
+set -euo pipefail
+
+die() {
+  echo "release: $*" >&2
+  exit 1
+}
+
+# The workspace version at a commit. Only `[workspace.package]` is read, and
+# only a line that starts with `version`: `rust-version` is in the same table.
+version_at() {
+  git show "$1:Cargo.toml" | awk -F'"' '
+    /^\[/ { inside = ($0 == "[workspace.package]") }
+    inside && /^version *=/ { print $2 }'
+}
+
+bump() {
+  local branch current
+  # Named rather than derived: with no earlier tag, git-std derives 0.1.0, which
+  # docs/decisions/publishable-and-the-first-version.md rules out.
+  [[ "${1:-}" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] ||
+    die "wanted a version of the form X.Y.Z, got '${1:-}'"
+  branch=$(git branch --show-current) # empty on a detached HEAD
+  [ -n "${branch}" ] && [ "${branch}" != "main" ] ||
+    die "bump on a branch: main takes no direct push"
+  # `git std bump` commits the whole working tree, not only the files it wrote.
+  [ -z "$(git status --porcelain)" ] || die "the working tree is not clean"
+  current=$(version_at HEAD)
+  [ -n "${current}" ] || die "no workspace version found in Cargo.toml"
+  [ "$1" != "${current}" ] &&
+    [ "$(printf '%s\n' "${current}" "$1" | sort -V | tail -n 1)" = "$1" ] ||
+    die "$1 is not higher than ${current}"
+  # `--yes` answers git-std's warning that this is not `main`.
+  git std bump --release-as "$1" --no-tag --yes
+}
+
+tag() {
+  local commit version name
+  # Where the history is cut, a commit has no parent to compare with.
+  [ "$(git rev-parse --is-shallow-repository)" = "false" ] ||
+    die "this repository is shallow: run git fetch --unshallow first"
+  git fetch --quiet origin main
+  commit=$(git rev-parse FETCH_HEAD)
+  version=$(version_at "${commit}")
+  [ -n "${version}" ] || die "no workspace version found on origin/main"
+  [ "${version}" != "0.0.0" ] || die "origin/main is still 0.0.0: no release has landed"
+  name="v${version}"
+
+  # Back along main to the merge that brought this version in, so a change
+  # merged after the release is not tagged as part of it.
+  while git rev-parse --verify --quiet "${commit}^1" >/dev/null &&
+    [ "$(version_at "${commit}^1")" = "${version}" ]; do
+    commit=$(git rev-parse "${commit}^1")
+  done
+
+  # A local tag of this name needs no check: `git tag` refuses it. Assigned
+  # first, so that a remote that cannot be read stops the script.
+  local remote
+  remote=$(git ls-remote --tags origin "refs/tags/${name}")
+  [ -z "${remote}" ] || die "${name} already exists on origin"
+
+  git tag --annotate "${name}" --message "${name}" "${commit}"
+  echo "release: ${name} is $(git log -1 --format='%h %s' "${commit}")"
+  echo "release: not pushed. To publish the tag: git push origin ${name}"
+}
+
+case "${1:-}" in
+  bump) bump "${2:-}" ;;
+  tag) tag ;;
+  *) die "usage: scripts/release bump <X.Y.Z> | tag" ;;
+esac
