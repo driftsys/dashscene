@@ -45,7 +45,7 @@ unity/com.driftsys.dashscene/**/*.meta
 # diff nobody wrote. prim's own recipes.md prescribes this entry for a repository
 # using git-std and says prim ships it as a default — measured on 0.2.4 and again
 # on 0.3.0, it does not. No CHANGELOG.md exists here yet; the first
-# `just release` creates one.
+# `just bump` creates one.
 /CHANGELOG.md
 
 # The workspace Cargo.toml was here too, until prim 0.3.0. Its TOML formatter

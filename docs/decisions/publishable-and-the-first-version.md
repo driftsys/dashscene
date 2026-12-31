@@ -44,6 +44,9 @@ first release inside the 0.1.x band would read as a patch on placeholders rather
 than on one. The count is 22 names since that day, `dashpaint-abi` being the
 twenty-second and the only one with no 0.1.1.
 
+`just bump` therefore takes the version as an argument. With no release tag to
+start from, `git std bump` left to itself derives 0.1.0 (issue #938).
+
 ## Two defects this found, and why the second is not one line
 
 **Defect 1 — `[[version_files]]` covered 15 of the crates then in the

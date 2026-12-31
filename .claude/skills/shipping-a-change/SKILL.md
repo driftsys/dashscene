@@ -83,7 +83,8 @@ a story branch. Both say so where they do.
   since 2026-08-12, is the rest: a ruleset on `main` with an empty bypass list
   requires a pull request and a green `ci`, and refuses force-pushes and
   deletion. That also means **`main` takes no direct push at all**, so
-  `just release` and any hotfix travel through a PR like everything else.
+  a release and any hotfix travel through a PR like everything else: `just bump
+  <X.Y.Z>` on the branch, `just tag` after the merge.
 - **A closing keyword next to an issue number closes that issue — in PR prose
   and in any commit message that lands on `main`.** The keywords are `close`,
   `fix` and `resolve`, in any inflection, optionally followed by a colon. GitHub

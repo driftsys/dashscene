@@ -484,22 +484,30 @@ considered": what it rejects there is a gate that can be stepped around
 **without anyone noticing**, and turning a ruleset off is at least an act with
 an audit-log entry rather than a silence.
 
-**Direct pushes to `main` are refused, including the release path.**
-`just release` is `git std bump`, which commits the version bump, the changelog
-**and the tag** onto the current branch; run on `main`, the push that follows is
-now rejected like any other. A release has to travel the same route as
-everything else — a branch, a pull request, a green `ci` — or the ruleset has to
-be lifted for the duration, deliberately and visibly. The same applies to any
-hotfix.
+**Direct pushes to `main` are refused, including the release path.** A release
+travels the same route as everything else — a branch, a pull request, a green
+`ci`. The same applies to any hotfix.
 
 The tag is the part that does not survive the detour. This repository's merge
 shaping squashes the branch, rebases it and force-pushes — that order since
-2026-08-16, and `AGENTS.md` carries the reason — so the commit `git std bump`
-tagged is replaced by one with a different hash, and the tag is left pointing at
-a commit unreachable from `main`. The ruleset does not catch it either: it
-targets branches, so pushing that tag succeeds. A release therefore tags
-**after** the merge, on the commit that actually landed, rather than on the
-branch before it.
+2026-08-16, and the **shipping-a-change** skill carries the reason — so a commit
+that `git std bump` tagged on the branch would be replaced by one with a
+different hash, and the tag left pointing at a commit unreachable from `main`.
+The ruleset does not catch it either: it targets branches, so pushing that tag
+succeeds. A release therefore tags **after** the merge, on the commit that
+actually landed.
+
+So a release is two recipes with the merge between them (issue #938).
+`just bump <X.Y.Z>` runs on the branch: it sets the version of the workspace and
+of the Unity package, writes the changelog and commits, with no tag. The
+changelog lists what the branch holds. So when a change lands on `main` before
+the release does, start the release branch again from `main` and bump again: a
+rebase alone keeps the old changelog, and `just bump` refuses a version the
+branch already has. `just tag` runs after the merge: it reads `origin/main`,
+finds the merge that brought the version in, and tags that commit. Neither
+pushes. Lifting the ruleset for a release, to keep one recipe, was the
+alternative; it is rejected because it removes the gates from the one change
+that is published.
 
 It does not upgrade what `ci` means: a green `ci`, not a suite that ran. **The
 example that used to carry this sentence has expired** — a documentation-only
@@ -594,8 +602,8 @@ aggregate means nothing red ran rather than that everything ran
   so branches merging at the button during it are compiled against whatever
   `main` they were cut from.
 
-  `AGENTS.md` carries the working procedure, and `docs/decisions/test-tiers.md`
-  carries what the third event schedules.
+  The **shipping-a-change** skill carries the working procedure, and
+  `docs/decisions/test-tiers.md` carries what the third event schedules.
 
 ## Alternatives considered
 

@@ -25,8 +25,9 @@
 //! runs, or if either of these two leaves the default profile, the fail-open
 //! returns with nothing else noticing.
 
+mod support;
+
 use std::path::{Path, PathBuf};
-use std::process::Command;
 
 /// The repository root. `demo` is one level down.
 ///
@@ -85,8 +86,7 @@ impl Scratch {
 
 /// Runs `git` in `dir` and requires it to succeed.
 fn git(dir: &Path, args: &[&str]) {
-    let out = Command::new("git")
-        .current_dir(dir)
+    let out = support::command_in("git", dir)
         // **The developer's own git config is switched off, not worked
         // around.** Passing `-c user.name` and `-c user.email` pins identity
         // and nothing else: a global `commit.gpgsign = true` fails every commit
@@ -156,8 +156,7 @@ fn run_script(dir: &Path, range: &str) -> String {
         "{} is missing; this test is the only thing that runs it outside CI",
         script.display()
     );
-    let out = Command::new(&script)
-        .current_dir(dir)
+    let out = support::command_in(&script, dir)
         .arg(range)
         .output()
         .unwrap_or_else(|error| panic!("running {}: {error}", script.display()));
@@ -261,8 +260,7 @@ fn a_rust_file_renamed_under_docs_is_code() {
 
     // The verdict, and the reason for it. Asserting only the verdict would pass
     // if the diff listed some other code file.
-    let listed = Command::new("git")
-        .current_dir(dir)
+    let listed = support::command_in("git", dir)
         .args(["diff", "--name-only", "--no-renames", "HEAD~1...HEAD"])
         .output()
         .expect("listing the diff");
@@ -295,8 +293,7 @@ fn the_range_is_taken_from_the_merge_base() {
     // Three dots: only the branch's own commit, which is documentation.
     assert_eq!(run_script(dir, "main...branch"), "false");
     // Two dots would additionally report main's code commit as a change.
-    let two_dots = Command::new("git")
-        .current_dir(dir)
+    let two_dots = support::command_in("git", dir)
         .args(["diff", "--name-only", "main..branch"])
         .output()
         .expect("listing the two-dot diff");
