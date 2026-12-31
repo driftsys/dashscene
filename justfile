@@ -1131,15 +1131,18 @@ unity-plugins:
     # unremapped library carries the builder's home directory — measured at 267
     # `~/.cargo/registry` strings, 27 `~/.rustup/toolchains` and one workspace
     # path in the first `.so` produced here — and this repository is public and
-    # its history permanent. The remapping also makes the output independent of
-    # WHERE it was built, so two developers produce the same bytes and a future
-    # staleness check can compare a hash rather than trusting a date.
+    # its history permanent. `package-gate` refuses a shipped library that names
+    # a home directory.
+    #
+    # Two checkouts gave the same Android library byte for byte and two different
+    # macOS ones, so a staleness check could compare a hash of the first only.
+    # Both change with the workspace version.
     #
     # `--target` is what keeps this off the build scripts: with a triple named,
     # cargo applies RUSTFLAGS to target artifacts only, and a build script
     # compiled for the host keeps its own paths and ships nowhere.
-    export RUSTFLAGS="--remap-path-prefix=${HOME}/.cargo/registry=/cargo/registry"
-    RUSTFLAGS="${RUSTFLAGS} --remap-path-prefix=${HOME}/.rustup/toolchains=/rustup"
+    export RUSTFLAGS="--remap-path-prefix=${CARGO_HOME:-${HOME}/.cargo}/registry=/cargo/registry"
+    RUSTFLAGS="${RUSTFLAGS} --remap-path-prefix=${RUSTUP_HOME:-${HOME}/.rustup}/toolchains=/rustup"
     RUSTFLAGS="${RUSTFLAGS} --remap-path-prefix=${root}=/dashscene"
 
     # The path comes from cargo, on the rule `host-lib` states in full: cargo

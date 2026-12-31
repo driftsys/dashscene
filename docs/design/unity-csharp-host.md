@@ -1844,11 +1844,11 @@ enumerated**, and this record deliberately does not count them.
 `unity/render-gate` was de-staged, so the player it builds loads the library the
 package ships and runs the version handshake and the per-array stride comparison
 against it; and `package-gate` reads each shipped library's header far enough to
-compare its architecture and container against D3. The ones that build a Rust
-half still build both halves from one tree, and the others read this
-repository's own sources — so those observe only a disagreement it already
-contains, the older libraries above included: those are built here too, from a C
-file in this tree.
+compare its architecture and container against D3, and refuses one that names a
+home directory. The ones that build a Rust half still build both halves from one
+tree, and the others read this repository's own sources — so those observe only
+a disagreement it already contains, the older libraries above included: those
+are built here too, from a C file in this tree.
 
 **What none of them does is compare a shipped binary against the sources of the
 commit that carries it.** An architecture match is not a freshness check. A
