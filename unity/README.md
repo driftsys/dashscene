@@ -173,8 +173,9 @@ round-trips structs by value through the library.
 de-staged, so the player it builds loads the library the package ships and runs
 the `ds_abi_version` handshake and the per-array `DsSlice::stride` comparison
 against it; and `package-gate` reads each shipped library's header far enough to
-check its architecture and container against D3. The rest build both halves from
-one tree, so they observe only a disagreement this repository already contains.
+check its architecture and container against D3, and refuses one that names a
+home directory. The rest build both halves from one tree, so they observe only a
+disagreement this repository already contains.
 
 **No check compares a shipped binary against the sources of the commit that
 carries it**, which is the different question: an architecture match is not a

@@ -218,6 +218,12 @@ the Cargo workspace rather than moving on its own.
 
 ### Fixed
 
+- **The native libraries for macOS and Android are rebuilt from the current
+  source.** They now hold the fix for a negative corner radius in the occlusion
+  pass (issue #1517): four radii below minus the anti-aliasing band made an
+  opaque core's interior larger than its box, so the rect under it lost a ring
+  that nothing covered.
+
 - **The Canvas baseline shows a string that changes after load** (issue #1524).
   It set each text once, so a pulse that changed a string left the first one on
   the screen, and a node that was empty at load stayed empty. A judged run

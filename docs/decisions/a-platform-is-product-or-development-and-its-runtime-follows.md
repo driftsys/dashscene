@@ -230,7 +230,7 @@ ships when a Linux editor is in the loop, not when a Linux compiler is, and
 GitHub offers macOS runners for a public repository. Each committed refresh
 writes a full copy into permanent history — these binaries do not deltify — so
 the cost grows with rows multiplied by refreshes, not with rows alone. Two rows
-at 9,660,216 bytes is comfortable; four rows refreshed often is where a tagged
+at about 10 MB is comfortable; four rows refreshed often is where a tagged
 release starts to win, and that is R-E3 and R-E18.
 
 **R-E7, R-E8 and R-E9 remain unenforced.** Not because nothing reads

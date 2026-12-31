@@ -51,11 +51,10 @@
 //! # What this deliberately does not catch
 //!
 //! - **The library's own bytes, past the two properties D3's row states about
-//!   them.** Each shipped file's header is read — the Mach-O magic and
+//!   them** and the absence of a home directory in them. Each shipped file's header is read — the Mach-O magic and
 //!   `cputype`, the ELF magic and `e_machine` — for its architecture, compared
 //!   against the `CPU` the same D3 row states, and for its container, compared
-//!   against the extension that row's `file` cell names. So an x86_64 `.dylib`
-//!   under `macOS/`, the Android `.so` copied over it, and a zero-length file
+//!   against the extension that row's `file` cell names. So an x86_64 `.dylib` under `macOS/`, the Android `.so` copied over it, and a zero-length file
 //!   are each named. **That is a header match and nothing else.** A library of
 //!   the right shape built from another commit passes here, as does one whose
 //!   exported symbols, ABI version or row sizes disagree with this tree: nothing
@@ -69,8 +68,8 @@
 //!   constructor runs the `ds_abi_version` handshake against it (R-E16) and
 //!   `AcquireFrame` compares every array's `DsSlice::stride` against the
 //!   package's own row sizes (R-E17). That gate needs a Unity editor and runs
-//!   outside CI, so on a pull request the header comparison here is the whole of
-//!   what reads a shipped binary.
+//!   outside CI, so on a pull request this file is the whole of what reads a
+//!   shipped binary.
 //! - **Whether a `.meta` exists at all, as a requirement of its own.** That is
 //!   R-E2, checked over every imported path by
 //!   `the_unity_package_meta_files_are_all_or_nothing` in
@@ -1393,6 +1392,36 @@ fn every_native_library_the_package_ships_matches_d3s_row() {
         dir.display(),
         failures.join("\n")
     );
+}
+
+/// The home directory a library's bytes name, if they name one.
+fn home_path(bytes: &[u8]) -> Option<&'static str> {
+    ["/Users/", "/home/", "/root/", ":\\Users\\"]
+        .into_iter()
+        .find(|home| bytes.windows(home.len()).any(|w| w == home.as_bytes()))
+}
+
+/// No shipped library names a home directory of the machine that built it.
+///
+/// `just unity-plugins` remaps those paths, and the libraries are committed to a
+/// public repository, so one that slips through is permanent. A path outside a
+/// home directory is not recognised.
+#[test]
+fn no_shipped_library_names_a_home_directory() {
+    let dir = plugins_dir();
+    for relative in SHIPPED {
+        let bytes = std::fs::read(dir.join(relative)).expect("a shipped library");
+        assert_eq!(home_path(&bytes), None, "{relative}");
+    }
+}
+
+#[test]
+fn a_home_directory_is_found_among_other_bytes() {
+    for home in ["/Users/", "/home/", "/root/", ":\\Users\\"] {
+        let bytes = [b"\x00\xff/cargo/registry/", home.as_bytes(), b"a\x00"].concat();
+        assert_eq!(home_path(&bytes), Some(home));
+    }
+    assert_eq!(home_path(b"/cargo/registry/src\x00/rustup/lib"), None);
 }
 
 /// [`ROWS`] is D3's table and not a story about it.

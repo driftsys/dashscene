@@ -126,8 +126,8 @@ later" is not available either.
 
 **The size objection is smaller than it looks and was re-measured.** The
 often-quoted ~20 MB is Unity's strip of a **debug** build. The release Android
-library is **6,513,488 bytes** and the release macOS one **3,085,408**, so the
-two triples v0.21 needs are about 9.6 MB.
+library was **6,513,488 bytes** and the release macOS one **3,085,408** when
+this was decided, so the two triples v0.21 needs were about 9.6 MB.
 
 **What committing costs is permanent history in a public repository**, since
 binaries do not delta-compress and the distribution record rejects LFS under its
@@ -140,12 +140,12 @@ otherwise.**
 
 **Amended by story #1334 (2026-08-24): the absolute form of this heading is no
 longer true.** Two checks now read a shipped binary — `package-gate` reads each
-one's header far enough to compare its architecture against D3, and the
-de-staged `unity/render-gate` builds a player that loads the shipped library and
-runs the `ds_abi_version` handshake and the per-array `DsSlice::stride`
-comparison against it. Neither is a freshness check, which is why the heading
-was narrowed rather than deleted: a stale library of the right architecture
-passes both.
+one's header far enough to compare its architecture against D3, and refuses one
+that names a home directory; and the de-staged `unity/render-gate` builds a
+player that loads the shipped library and runs the `ds_abi_version` handshake
+and the per-array `DsSlice::stride` comparison against it. Neither is a
+freshness check, which is why the heading was narrowed rather than deleted: a
+stale library of the right architecture passes both.
 
 `just unity-abi` builds `dashpaint-abi` from source and compares it against the
 package's `BoundaryB.cs`. It never reads `dashscene-ffi` and never reads
