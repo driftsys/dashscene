@@ -200,5 +200,11 @@ regex = 'dashscene-validator = \{ path = "crates/dashscene-validator", version =
 path = "Cargo.toml"
 regex = 'dashscene-web = \{ path = "crates/dashscene-web", version = "([^"]+)"'
 
+# What a user of a release reads. 0.2.0 was generated with `fix`, `perf` and
+# `revert` hidden as well: nobody had used an earlier version.
+# To generate 0.2.0 again, hide those three for that run.
+[changelog]
+hidden = ["docs", "refactor", "chore", "ci", "build", "style", "test"]
+
 [versioning]
 tag_prefix = "v"

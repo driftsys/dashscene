@@ -176,7 +176,9 @@ fn every_crate_is_in_every_registry_that_enumerates_crates() {
         // Line-anchored, like the other three. Without the newline a
         // **commented-out** entry — `# regex = 'dashbuf = ...` — satisfied it,
         // so a crate could be dropped from the bump while this stayed green.
-        |name| format!("\nregex = '{name} = "),
+        |name| {
+            format!("\nregex = '{name} = \\{{ path = \"crates/{name}\", version = \"([^\"]+)\"'\n")
+        },
     ));
     missing.extend(absent_from(
         &justfile,
@@ -193,6 +195,25 @@ fn every_crate_is_in_every_registry_that_enumerates_crates() {
          move, so it drifts out of the shared version flow at the first bump.\n{}",
         missing.join("\n")
     );
+}
+
+/// Every internal requirement names the workspace version.
+///
+/// Cargo accepts a stale requirement that is still compatible, or one that no
+/// member uses, so nothing else would report it.
+#[test]
+fn every_internal_requirement_is_the_workspace_version() {
+    let root = read(workspace_root().join("Cargo.toml"));
+    let version = root
+        .split_once("\n[workspace.package]")
+        .and_then(|(_, rest)| rest.split_once("\nversion = \""))
+        .and_then(|(_, rest)| rest.split_once('"'))
+        .map(|(v, _)| v)
+        .expect("[workspace.package] version");
+    for name in crates_from_members(&workspace_root()) {
+        let entry = format!("\n{name} = {{ path = \"crates/{name}\", version = \"{version}\"");
+        assert!(root.contains(&entry), "{name} does not require {version}");
+    }
 }
 
 /// Every publishable crate carries the metadata a registry page is built from.
@@ -766,8 +787,12 @@ fn the_unity_package_version_is_bumped_and_matches_the_workspace() {
     let workspace = workspace_root();
     let git_std = fs::read_to_string(workspace.join(".git-std.toml")).expect(".git-std.toml");
     assert!(
-        git_std.contains("path = \"unity/com.driftsys.dashscene/package.json\""),
-        ".git-std.toml has no [[version_files]] entry for the Unity package, so `git std bump` \
+        git_std.contains(
+            "path = \"unity/com.driftsys.dashscene/package.json\"\n\
+             regex = '\"version\": \"([^\"]+)\"'\n"
+        ),
+        ".git-std.toml has no working [[version_files]] entry for the Unity package, so `git \
+         std bump` \
          will not move it and its version will drift from the workspace's."
     );
 

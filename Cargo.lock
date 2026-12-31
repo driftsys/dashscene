@@ -530,7 +530,7 @@ checksum = "f27ae1dd37df86211c42e150270f82743308803d90a6f6e6651cd730d5e1732f"
 
 [[package]]
 name = "dashbuf"
-version = "0.0.0"
+version = "0.2.0"
 dependencies = [
  "blake3",
  "flatbuffers",
@@ -541,7 +541,7 @@ dependencies = [
 
 [[package]]
 name = "dashc"
-version = "0.0.0"
+version = "0.2.0"
 dependencies = [
  "blake3",
  "dashbuf",
@@ -561,11 +561,11 @@ dependencies = [
 
 [[package]]
 name = "dashcue"
-version = "0.0.0"
+version = "0.2.0"
 
 [[package]]
 name = "dashlang"
-version = "0.0.0"
+version = "0.2.0"
 dependencies = [
  "dashcue",
  "dashscene-core",
@@ -574,7 +574,7 @@ dependencies = [
 
 [[package]]
 name = "dashpack"
-version = "0.0.0"
+version = "0.2.0"
 dependencies = [
  "blake3",
  "dashbuf",
@@ -586,29 +586,29 @@ dependencies = [
 
 [[package]]
 name = "dashpack-astcenc-sys"
-version = "0.0.0"
+version = "0.2.0"
 dependencies = [
  "cc",
 ]
 
 [[package]]
 name = "dashpaint"
-version = "0.0.0"
+version = "0.2.0"
 
 [[package]]
 name = "dashpaint-abi"
-version = "0.0.0"
+version = "0.2.0"
 dependencies = [
  "dashpaint",
 ]
 
 [[package]]
 name = "dashscene"
-version = "0.0.0"
+version = "0.2.0"
 
 [[package]]
 name = "dashscene-android"
-version = "0.0.0"
+version = "0.2.0"
 dependencies = [
  "dashscene-ffi",
  "jni",
@@ -617,7 +617,7 @@ dependencies = [
 
 [[package]]
 name = "dashscene-core"
-version = "0.0.0"
+version = "0.2.0"
 dependencies = [
  "dashbuf",
  "dashpaint",
@@ -627,7 +627,7 @@ dependencies = [
 
 [[package]]
 name = "dashscene-desktop"
-version = "0.0.0"
+version = "0.2.0"
 dependencies = [
  "blake3",
  "dashbuf",
@@ -645,7 +645,7 @@ dependencies = [
 
 [[package]]
 name = "dashscene-engine"
-version = "0.0.0"
+version = "0.2.0"
 dependencies = [
  "dashcue",
  "dashpaint",
@@ -657,7 +657,7 @@ dependencies = [
 
 [[package]]
 name = "dashscene-ffi"
-version = "0.0.0"
+version = "0.2.0"
 dependencies = [
  "blake3",
  "dashbuf",
@@ -674,7 +674,7 @@ dependencies = [
 
 [[package]]
 name = "dashscene-gpu"
-version = "0.0.0"
+version = "0.2.0"
 dependencies = [
  "bytemuck",
  "dashpaint",
@@ -693,7 +693,7 @@ dependencies = [
 
 [[package]]
 name = "dashscene-skia"
-version = "0.0.0"
+version = "0.2.0"
 dependencies = [
  "dashpaint",
  "dashscene-core",
@@ -702,7 +702,7 @@ dependencies = [
 
 [[package]]
 name = "dashscene-typeset"
-version = "0.0.0"
+version = "0.2.0"
 dependencies = [
  "lru",
  "png",
@@ -718,7 +718,7 @@ dependencies = [
 
 [[package]]
 name = "dashscene-validator"
-version = "0.0.0"
+version = "0.2.0"
 dependencies = [
  "dashbuf",
  "dashpaint",
@@ -727,7 +727,7 @@ dependencies = [
 
 [[package]]
 name = "dashscene-web"
-version = "0.0.0"
+version = "0.2.0"
 dependencies = [
  "dashbuf",
  "dashlang",
@@ -2206,7 +2206,7 @@ dependencies = [
 
 [[package]]
 name = "package-gate"
-version = "0.0.0"
+version = "0.2.0"
 dependencies = [
  "dashc",
  "dashpaint",

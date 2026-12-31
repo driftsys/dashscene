@@ -219,11 +219,11 @@ reservation did not publish the working repo's name. Those are now the same
 repository — renamed 2026-08-11, with the reservation repo archived as
 `driftsys/dashscene-name-reservations` — so the distinction is historical, and
 every stub's `repository` now resolves to this repository rather than to the
-archive. And the workspace crate stays at `0.0.0` like every other crate here,
-so the reservation does not drag the workspace out of the shared version flow —
-the same split the twelve are already in, where a reserved placeholder sits
-above a workspace `0.0.0` and the real first release is what closes the gap.
-That first release is `0.2.0`
+archive. And the workspace crate stayed at `0.0.0` like every other crate here,
+so the reservation did not drag the workspace out of the shared version flow —
+the same split the twelve were in, where a reserved placeholder sat above a
+workspace `0.0.0` until the first release closed the gap. That first release is
+`0.2.0`
 ([`publishable-and-the-first-version.md`](publishable-and-the-first-version.md)),
 which clears the whole `0.1.x` band.
 
@@ -416,9 +416,8 @@ repository, now this one, renamed 2026-08-11. The name was held after the
 directory rather than before it: story #840 created `crates/dashscene-ffi` at
 `0.0.0` and shipped without the reservation, which this record and
 `docs/features.md` both carried as a stated gap until it was closed. The
-workspace crate stays at `0.0.0`, so the reservation does not drag it out of the
-shared version flow — the same split every other name here sits in, where a
-reserved 0.1.0 sits above a workspace 0.0.0.
+workspace crate stayed at `0.0.0`, so the reservation did not drag it out of the
+shared version flow — the same split every other name here was in until 0.2.0.
 
 ## `dashscene-android` — the Android host, added at story #841 (v0.19)
 
@@ -449,8 +448,8 @@ ABI: driving it as C revealed the one thing missing for layer 0, and
 standalone placeholder 0.1.0 built to the same shape as the twelve, with
 `repository` pointing at `driftsys/dashscene` — which was the separate
 reservation repository then and is this repository now, renamed 2026-08-11. The
-workspace crate stays at `0.0.0`, so the reservation does not drag it out of the
-shared version flow — the same split every other name here sits in.
+workspace crate stayed at `0.0.0`, so the reservation did not drag it out of the
+shared version flow — the same split every other name here was in until 0.2.0.
 
 The name was held **after** the directory, as `dashscene-ffi`'s was: story #841
 created `crates/dashscene-android` at `0.0.0` and the reservation followed later
@@ -534,7 +533,7 @@ open for hours rather than indefinitely. `dashpaint-abi` 0.1.0 is a standalone
 placeholder on the terms the `dashscene-gpu` section sets, `repository` pointing
 here. The old name stays held and describing nothing, which that section records
 as the cheap state for a reserved name — `dashscene-web` is the precedent. The
-workspace crate is `0.0.0` and has never been released, so nothing migrates.
+workspace crate was `0.0.0` and had never been released, so nothing migrated.
 
 **The order is worth keeping rather than smoothing over.** A reservation that
 follows its rename is not the rule this record states, and the gap is exactly
