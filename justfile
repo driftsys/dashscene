@@ -5051,6 +5051,16 @@ android-lint:
         --target aarch64-linux-android {{ DOC_FLAGS }}
     RUSTDOCFLAGS='-D warnings' cargo doc -p showcase --lib --target aarch64-linux-android {{ DOC_FLAGS }}
 
+# Which of its three exit markers each Android activity logs, for each sequence of
+# surface callbacks (issue #1215). `android-splitscreen` reads those markers, and
+# a failed start cannot be produced there on demand. Not in `check`, because it
+# needs a JDK; `android-apk` runs it, and CI runs that. `android-splitscreen` does
+# not: this compiles `demo-android`'s Java, which must not stop that check.
+#
+# Drive both Android activities' surface callbacks on a JVM, with no device.
+android-activity-tests:
+    ./crates/dashscene-android/harness/activity-test.sh
+
 # `android` above cross-compiles the four Android **Rust** members and stops
 # there, so until this recipe existed **no gate compiled any Java in this
 # repository**. That is issue #1030, and it is how the false handshake marker
@@ -5124,11 +5134,15 @@ android-apk profile="debug":
     # failing dependency aborts the chain, which is the masking itself. The
     # message names which half went wrong: a red step whose last line is the
     # other half's success is the ambiguity this section set out to remove.
+    #
+    # The activity tests are a third part on the same terms: they compile both
+    # activities, so a failure there must not hide what each half reports.
     failed=""
-    just _apk-harness {{ profile }} || failed="the harness host"
+    just android-activity-tests || failed="the activity tests"
+    just _apk-harness {{ profile }} || failed="${failed:+${failed} and }the harness host"
     just _apk-demo {{ profile }} || failed="${failed:+${failed} and }the showcase host"
     if [ -n "${failed}" ]; then
-      echo "android-apk: FAILED — ${failed}. Both halves ran; each reported above." >&2
+      echo "android-apk: FAILED — ${failed}. Every part ran; each reported above." >&2
       exit 1
     fi
 
@@ -5424,8 +5438,8 @@ android-measure:
 #                                          surface to be dropped — D4's case
 #     no drawable extent was ever reported nothing was started, so there was
 #                                          nothing to hand back (issue #1094)
-#     no runtime handle, nothing to hand   nativeSurfaceCreated could not get
-#     back                                 the window or spawn the thread
+#     no runtime handle, nothing to hand   a fault left nothing running;
+#     back                                 `verdict.sh` lists the causes
 #
 # **The markers are counted and paired, not matched for presence** (issue #1006
 # and its follow-up comment). The scoped log routinely holds more than one
@@ -5883,9 +5897,11 @@ android-splitscreen: harness-tests _apk-harness
       FAIL:split-had-no-handle)
         echo "android-splitscreen: FAIL — $((ds_nohandle - base_nohandle)) of the split's" >&2
         echo "android-splitscreen: own surfaceDestroyed calls found no runtime handle, so" >&2
-        echo "android-splitscreen: nativeSurfaceCreated could not get the window or spawn" >&2
-        echo "android-splitscreen: the thread. This is NOT the no-GPU-device case, which" >&2
-        echo "android-splitscreen: returns a non-zero handle (issue #960)." >&2
+        echo "android-splitscreen: nothing was running: the native start could not get the" >&2
+        echo "android-splitscreen: window or spawn the thread, no entry point could be" >&2
+        echo "android-splitscreen: called, or the document could not be read. This is NOT" >&2
+        echo "android-splitscreen: the no-GPU-device case, which returns a non-zero handle" >&2
+        echo "android-splitscreen: (issue #960)." >&2
         dump_evidence >&2
         exit 1
         ;;

@@ -51,10 +51,12 @@ and the head are on `main`.
 `docs/decisions/the-showcase-hosts-share-one-surface.md`; the pixel readings and
 the text finding are in `docs/design/android-toolchain.md`; the two-image
 comparison is in `docs/design/goldens.md`; the Unity sample's half is in
-`docs/design/unity-csharp-host.md`. The one limb none of those covers — a
-frame-cost run of both hosts at one extent, one orientation and one build
-profile — is tracked on issue #1329 rather than held here, because it needs a
-device and this directory is not an issue tracker. That is the same disposition
+`docs/design/unity-csharp-host.md`. The one limb none of those covered — a
+frame-cost run of both hosts at one extent and one orientation — was tracked on
+issue #1329 rather than held here, because it needed a device and this directory
+is not an issue tracker. It was taken on 2026-12-23, with the two build profiles
+still different, and is in `docs/design/android-toolchain.md`; repeating the
+pixel comparison is issue #1541. That is the same disposition
 `2026-08-09-v019-ANDROID-DRIVER-PROMPT.md` was given when its remaining stories
 moved to another slice.
 
