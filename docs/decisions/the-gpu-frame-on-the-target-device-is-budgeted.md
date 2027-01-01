@@ -107,15 +107,19 @@ The owner's ruling on that measurement, 2026-09-04, was to halve the GPU frame.
   instances over it are the header and the sixteen tiles, about 1.3 Mpx — the
   gallery is a layout node that draws nothing and the frost is translucent — and
   at the 5 to 6 ms per megapixel the overlay path costs on this scene, rejecting
-  that area is about 7 ms of the 31. Nothing yet falsifies it; the shaded-area
-  derivation of issue #1296 gives the area each shape submits before and after,
-  without a device — no derivation in the tree counts the pixels depth rejects —
-  and D2's cadence is what shows the frame. The fringe's order against the
-  transparent instances is issue #1402's ruling, which story #1412 depends on
-  and must not re-derive, and #1296 lands before #1412. Story #1412 is the Unity
-  painter's first; issue #1293 holds the lean painter's half and stays
-  measure-then-decide, as its own body says the saving there is unproven; story
-  #1413 is the second step's.
+  that area is about 7 ms of the 31. **The device falsified it on 2026-09-05**:
+  with the cores, `surfaces` went from 31.2 to 56.9 ms by the `frameReady`
+  cadence mean, and no scene became shorter. The reading of 2026-10-11 showed
+  that depth does reject behind a core, so the added time is the core pass
+  itself (`docs/design/android-toolchain.md`, "The panel rate is reached, and
+  what stories #1448 and #1450 cost"). The shaded-area derivation of issue #1296
+  gives the area each shape submits before and after, without a device — no
+  derivation in the tree counts the pixels depth rejects — and D2's cadence is
+  what shows the frame. The fringe's order against the transparent instances is
+  issue #1402's ruling, which story #1412 depends on and must not re-derive, and
+  #1296 lands before #1412. Story #1412 is the Unity painter's first; issue
+  #1293 holds the lean painter's half and stays measure-then-decide, as its own
+  body says the saving there is unproven; story #1413 is the second step's.
 
 ## Consequences
 

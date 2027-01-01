@@ -555,7 +555,8 @@ against that image is the exit criterion itself.
   E7, guardrail G-11); story #435's profile-preview oracle and weld (epic #345).
 - Story #1329's two-image comparison — `Comparison`, `compare_rgba`,
   `compare_pngs`, `decode_for_sampling` and the `compare-images` binary — which
-  serves the Android host-parity capture rather than any golden.
+  serves the `compare` action of `just unity-demo`, and comparisons of two hosts
+  made by hand. `compare_rgba` is also the walk under the golden helpers.
 - Closes epic #1's story list (v0.1 walking skeleton, milestone 1).
 - Closes epic #7's story list (v0.2 flex core) — issue #11 was its last open
   story.

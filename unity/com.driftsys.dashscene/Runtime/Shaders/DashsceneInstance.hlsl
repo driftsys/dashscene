@@ -599,14 +599,16 @@ DsClipBox DsClipBoxAt(uint row)
 // **The `min` is an interim default, not a ruling, and issue #1281 is the
 // reason it is written down as one.** That issue observes that
 // `dashscene-gpu` takes the minimum while `dashscene-skia` pushes one
-// anti-aliased clip per box and lets Skia's clip stack combine them; the two
-// agree wherever at most one box covers a pixel fractionally, and can differ
-// where two clip edges cross the same pixel. No fixture in this repository
-// covers that case — `v03-clips` looks like it does and does not, because
-// every box in it is integer- and axis-aligned. This painter takes `min`
-// because agreeing with a shipped painter beats inventing a third behaviour,
-// and #1281 exists so that choice does not harden into the rule by being the
-// thing that shipped.
+// anti-aliased clip per box and lets Skia's clip stack combine them. The two
+// agree wherever at most one entry of the list covers a pixel fractionally.
+// They differ where two clip edges cross the same pixel, and where one box that
+// covers it fractionally is listed twice. At half coverage for each entry,
+// `min` gives alpha 128 in both cases and Skia's clip stack gives 64. Fixtures
+// in `dashscene-gpu` and `dashscene-skia` measure that, and
+// `docs/decisions/clip-edge-semantics.md` holds the table. `v03-clips` covers neither, because every box in it
+// is integer- and axis-aligned. This painter takes `min` because agreeing with
+// a shipped painter beats inventing a third behaviour, and #1281 exists so that
+// choice does not harden into the rule by being the thing that shipped.
 //
 // **The body is compiled out without `DS_CLIP_LOOP`**, which `DS_HAS_CLIPS` turns
 // on, as does `DS_ONE_CLIP_BOX` in the general program of the ordered path. Who

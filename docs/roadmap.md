@@ -401,9 +401,9 @@ and emulator results stay labelled as emulator results.
 
 **#1107 has two tracks that do not gate alike.** Track A is device-only work.
 #885 (D3a, the Vulkan measurement), #969 (the device run for the text path) and
-#960 (the debug attach) exist as code and owe only the run: `just android-probe`
-and the text-carrying harness both run today. #885 closes by running
-`just android-probe` on the device and recording the adapter,
+#960 (the debug attach) existed as code and owed only the run:
+`just android-probe` and the text-carrying harness both ran already. #885 closes
+by running `just android-probe` on the device and recording the adapter,
 `max_storage_buffers_per_shader_stage` and the device-request verdict in
 [`design/android-toolchain.md`](design/android-toolchain.md); it is windowless
 and needs nothing else built. #969's harness already calls
@@ -421,9 +421,10 @@ that reachability into `demo-android` before any device measures anything.
 Android 14 / API 34) measured 2026-08-17. Two further items are open on Track A
 but are not device runs — #1215 and #1236, defects in the harness and in the
 measurement's own table — bringing Track A to seven items: four closed (#885,
-#969, #842, #1128) and three open (#960, #1215, #1236). The owner ruled on
-2026-08-23 (#1291) that #960 is the device run it appears to be, so **Track A is
-hardware-gated until #960's run.**
+#969, #842, #1128) and three open at that count (#960, #1215, #1236; #960 closed
+on 2026-08-29, #1236 on 2027-01-01, and #1215 is corrected). The owner ruled on
+2026-08-23 (#1291) that #960 is the device run it appears to be, so **Track A
+was hardware-gated until #960 closed.**
 
 **Track B is Unity on Android hardware** — device work by definition, and part
 of #1107's definition of done. It waits on #1106 rather than on a device being

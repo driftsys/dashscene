@@ -348,8 +348,8 @@ fn compare_against(root: &Path, name: &str, png_bytes: &[u8], budget: Budget) {
     }
 
     let (width, _) = golden_size;
-    // The walk is `compare_rgba`'s, which the parity harness also uses over two
-    // device captures. A golden comparison needs only the count and the first
+    // The walk is `compare_rgba`'s, which `compare_pngs` also uses over two
+    // captures. A golden comparison needs only the count and the first
     // coordinate; it ignores the bounds and the channel delta, which exist for
     // the caller that has no reviewed image on either side.
     // Threshold 0: one side is a reviewed image from this same painter, so any
@@ -464,8 +464,8 @@ pub fn decode_for_sampling(png_bytes: &[u8]) -> Option<((i32, i32), Vec<u8>)> {
 /// different extents answer no question about whether two painters agree.
 ///
 /// The counterpart of `assert_matches_golden_within` for a caller with no
-/// reviewed image on either side, such as the Android host-parity harness
-/// comparing one capture from each host.
+/// reviewed image on either side, such as the `compare` action of
+/// `just unity-demo`, which compares one capture from each renderer.
 pub fn compare_pngs(left: &[u8], right: &[u8], threshold: u8) -> Result<Comparison, String> {
     let (left_size, left_pixels) = try_decode_rgba(left, "the left image")?;
     let (right_size, right_pixels) = try_decode_rgba(right, "the right image")?;

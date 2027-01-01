@@ -439,19 +439,25 @@ picture — stays out.
     the second. Placement makes the class reachable; story #1443 also writes the
     `Check` that executes it, as `Program.cs` already does for `CommitPacer`,
     and `unity/package-compat` then compiles it against netstandard2.1 under
-    R-E10 — and a reporter in a new sample file. It reads `ProfilerRecorder` on
-    the `Main Thread` and `Render Thread` counters, whose names story #1443
-    confirms in a device-free test rather than assumes, and on the Canvas
-    rebuild markers `Canvas.SendWillRenderCanvases` and `Canvas.BuildBatch`; it
-    reports per 240 drawn frames in the same shape as `FrameCostSample.Line`,
-    disarmed by the same kind of argument. Beside it, the process sampler
-    `ds_cpu_sampler_start` in `measure/android/lib.sh`, read over the same
-    window as the compositor — it exists, and both the lean host's capture and,
-    since story #1443, the Unity one start it; and the empty entry's readings,
-    taken in the same run, are the floor. Since the owner's ruling of
-    2026-12-24, D1's CPU clause reads only the process sampler, against the
-    divisor that D1 names; the thread-time instrument stays in the package as a
-    diagnostic.
+    R-E10 — and a reporter in each of two samples.
+    `Samples~/Showcase/DashsceneCanvasBaseline.cs` reports the painter and the
+    Canvas when `-renderer` names one, which the comparison runs do, and reports
+    nothing for the empty entry; `Samples~/Showcase/DashsceneShowcase.cs`
+    reports the painter without that argument. In both it is pushed directly
+    after the frame-cost sample, so that both lines of a run cover the same
+    frames. This record first said "a new sample file", which could not
+    guarantee that (issue #1459). It reads `ProfilerRecorder` on the
+    `Main Thread` and `Render Thread` counters, whose names story #1443 confirms
+    in a device-free test rather than assumes, and on the Canvas rebuild markers
+    `Canvas.SendWillRenderCanvases` and `Canvas.BuildBatch`; it reports per 240
+    drawn frames in the same shape as `FrameCostSample.Line`, disarmed by the
+    same kind of argument. Beside it, the process sampler `ds_cpu_sampler_start`
+    in `measure/android/lib.sh`, read over the same window as the compositor —
+    it exists, and both the lean host's capture and, since story #1443, the
+    Unity one start it; and the empty entry's readings, taken in the same run,
+    are the floor. Since the owner's ruling of 2026-12-24, D1's CPU clause reads
+    only the process sampler, against the divisor that D1 names; the thread-time
+    instrument stays in the package as a diagnostic.
   - **Allocation is part of CPU.** A steady frame — no transition, no
     reallocation — shall allocate zero managed bytes on the main thread,
     measured by `GC.GetAllocatedBytesForCurrentThread` around the host's

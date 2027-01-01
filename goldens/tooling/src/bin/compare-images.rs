@@ -1,28 +1,27 @@
 //! Compares two PNGs and prints what differs, as JSON.
 //!
 //! How a shell harness reaches [`goldens::compare_pngs`]. A binary rather than
-//! a test, because the two images are device captures that exist only during a
-//! run and neither is a reviewed golden.
+//! a test, because the two images are captures that exist only during a run and
+//! neither is a reviewed golden.
 //!
-//! **It has no caller in the tree yet**, and the harness that will call it —
-//! `measure/android/host-parity.sh` — is issue #1329's remaining limb and does
-//! not exist. The Android host-parity captures of 2026-08-29 were compared by
-//! running this binary by hand; `docs/design/android-toolchain.md` records the
-//! readings and says the same thing from the other side.
+//! **Its caller is the `compare` action of `just unity-demo`**, which compares
+//! the Unity painter's captures with the Canvas baseline's. It reads `fraction`
+//! and `max_channel_delta` from the JSON, and single pixels through
+//! `COMPARE_AT`. The captures of the two Android hosts of 2026-08-29 were
+//! compared by running this binary by hand; no script does that, and issue
+//! #1541 is the one to repeat it.
 //!
-//! **What holds part of the surface without one**, and what still holds none
-//! of it. [`sample_pair`] has the tests at the foot of this file, and
-//! `compare_rgba` and `compare_pngs` have `goldens`' own — `compare_rgba`
-//! including a case at a non-zero threshold, which is the parameter this
-//! binary's whole reason for existing turns on. **`main` has none**: its
-//! argument arity, the `COMPARE_THRESHOLD` fallback described below, the JSON
-//! keys and the exit codes are a contract with no test behind it, and a
-//! harness reading this file is relying on prose.
+//! **What tests hold, and what they do not.** [`sample_pair`] has the tests at
+//! the foot of this file, and `compare_rgba` and `compare_pngs` have `goldens`'
+//! own — `compare_rgba` including a case at a non-zero threshold, which is the
+//! parameter this binary's whole reason for existing turns on. **`main` has
+//! none**: its argument arity, the `COMPARE_THRESHOLD` fallback described
+//! below, the JSON keys and the exit codes are a contract with no test behind
+//! it, and a harness reading this file is relying on prose.
 //!
-//! Issue #1399 is the ticket for the missing caller, and issue #1392 is what
-//! the absence of one cost here: the right image was indexed with the left
-//! image's width, in the diagnostic path a mismatched pair is most likely to
-//! reach.
+//! Issue #1392 is what the absence of a caller cost here before that action
+//! existed: the right image was indexed with the left image's width, in the
+//! diagnostic path a mismatched pair is most likely to reach.
 //!
 //! ```text
 //! compare-images lean.png unity.png
