@@ -92,14 +92,16 @@ It is stated there once rather than summarised here as well.
   story R-E3, R-E18 and R-E21 all stayed unmet and the `.meta` settings a plugin
   needs were unexercised. **Story #1334 changed one of those on 2026-08-24** —
   the package ships a library for macOS arm64 and Android arm64, R-E21 is met,
-  and two checks exercise those settings. R-E3 and R-E18 still wait on a release
-  to name.
+  and two checks exercise those settings. The release `v0.2.0` met R-E18 on
+  2027-01-01.
+  [`07-embedding-and-distribution.md`](../specification/07-embedding-and-distribution.md)
+  says what R-E3 still lacks.
 - **GUID stability becomes an obligation at story #1122**, when materials and
   shaders arrive — those genuinely are GUID-referenced. A regenerated GUID
   breaks every reference, so the committed values are permanent once published.
 - **The first tag is `v0.2.0`.** `.git-std.toml` sets `tag_prefix = "v"`, and
-  `just tag` creates it after the release merges. Until it is pushed, `#<tag>`
-  names nothing.
+  `just tag` creates a release's tag after its merge. It was pushed on
+  2027-01-01, so `#v0.2.0` resolves.
 - **A `?path=` install fetches the whole repository to deliver one subfolder.**
   The ratio is roughly three orders of magnitude, and it grows with the
   repository rather than with the package. **No byte count is given here on

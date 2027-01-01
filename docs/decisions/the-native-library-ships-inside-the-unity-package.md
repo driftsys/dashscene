@@ -10,8 +10,9 @@
              it compare only the rows that ship. D4's committed binaries
              measured 3,118,792 and 6,541,424 bytes —
              9,660,216 together, against its own estimate of 9,598,896, so
-             0.64 % over it rather than under. R-E21 is met; R-E3 and R-E18 are not, and
-             both wait on a release rather than on this record.
+             0.64 % over it rather than under. R-E21 is met, and R-E18
+             since the tag `v0.2.0` of 2027-01-01. The specification
+             says what R-E3 still lacks.
     date     2026-08-21
     scope    crates/dashscene-ffi's crate types, and where its build output
              sits inside unity/com.driftsys.dashscene
@@ -119,10 +120,11 @@ not exist: any git tag, any GitHub release, any release workflow, and —
 decisively — **any macOS or Windows CI runner**, without which CI cannot build
 the editor `.dylib`, the artifact a developer's editor actually loads. **The
 last of those has changed for macOS** (issue #938): the `release-check` workflow
-builds the host library there, and uploads nothing. The other three stand, so
-the decision does too. UPM also has no post-install hook, and a file placed into
-`Library/PackageCache` after install has no `.meta` and is ignored, so "fetch it
-later" is not available either.
+builds the host library there, and uploads nothing. A tag and a GitHub release
+exist since `v0.2.0` (2027-01-01). No release workflow does, so nothing builds
+the binaries and attaches them, and the decision stands. UPM also has no
+post-install hook, and a file placed into `Library/PackageCache` after install
+has no `.meta` and is ignored, so "fetch it later" is not available either.
 
 **The size objection is smaller than it looks and was re-measured.** The
 often-quoted ~20 MB is Unity's strip of a **debug** build. The release Android
