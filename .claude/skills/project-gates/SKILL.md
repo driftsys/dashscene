@@ -104,10 +104,7 @@ documentation-only diff most jobs skip. Read the individual jobs.
                       rebuilds every type from its own declared member list,
                       so an unlisted member fails the BUILD with E0063 naming
                       it and never reaches a check that could be green.
-                      See `unity/abi-check/Program.cs`, whose own header
-                      comment still describes the padding case as open —
-                      issue #1373 carries that and four other claims this
-                      lane could not reach
+                      See the header of `unity/abi-check/Program.cs`
     just unity-ffi    the package's C# P/Invoke declarations, executed against
                       the `dashscene-ffi` cdylib this run builds. A DIFFERENT
                       surface from `unity-abi`, not a second opinion on it:
@@ -557,6 +554,13 @@ documentation-only diff most jobs skip. Read the individual jobs.
                       `build`, which would give them an NDK prerequisite, so an
                       Android-only compile error still reaches CI unverified.
                       Needs the NDK
+    just android-activity-tests
+                      compile the two Android activities against stub Android
+                      classes, and drive their surface callbacks on a JVM. It
+                      pins which of the three exit markers each sequence logs.
+                      Needs a JDK, no SDK and no device, so `check` does not
+                      run it: `android-apk` does. It says nothing about when
+                      Android sends those callbacks
     just android-apk  package both Android hosts into APKs. Before it, no gate
                       compiled any Java here: demo-android's two files had been
                       compiled by no one, and the harness pair only by whoever

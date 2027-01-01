@@ -89,6 +89,18 @@ public final class HarnessActivity extends Activity implements SurfaceHolder.Cal
     private boolean awaitingDrawable = false;
 
     /**
+     * Whether a start was due on this surface: the document was read, and a
+     * drawable extent was reported.
+     *
+     * <p>Without it a {@code surfaceChanged(0, 0)} after a start that failed
+     * sets {@code awaitingDrawable}, because {@code handle} is still 0, and
+     * {@code surfaceDestroyed} reports the failure as an ordinary wait (issue
+     * #1215). {@code surfaceCreated} clears it, because one activity outlives
+     * its surfaces. {@code DemoActivity} carries the same field.
+     */
+    private boolean startAttempted = false;
+
+    /**
      * The cascade, or null when any part of it could not be read.
      *
      * <p>Null is not a failure to report and stop on: the entry point takes an
@@ -122,8 +134,11 @@ public final class HarnessActivity extends Activity implements SurfaceHolder.Cal
 
     @Override
     public void surfaceCreated(SurfaceHolder holder) {
-        // Deliberately nothing. The extent is not known until surfaceChanged,
-        // and a scene built for a zero drawable configures no swapchain.
+        // Nothing is started here: the extent is not known until
+        // surfaceChanged, and a scene built for a zero drawable configures no
+        // swapchain. startAttempted describes one surface, so a new surface
+        // clears it. surfaceDestroyed already clears awaitingDrawable.
+        startAttempted = false;
         Log.i(TAG, "harness: surfaceCreated");
     }
 
@@ -216,17 +231,19 @@ public final class HarnessActivity extends Activity implements SurfaceHolder.Cal
             if (width <= 0 || height <= 0) {
                 // **A distinct marker, and `just android-splitscreen` is why.**
                 // That recipe fails the run on `no runtime handle, nothing to
-                // hand back`, whose whole meaning is that nativeSurfaceCreated
-                // could not obtain the window or spawn the thread. Falling
-                // through to it here would report a benign wait as that
-                // failure, with a diagnosis pointing at a JNI problem that did
-                // not happen. `awaitingDrawable` is what keeps the two apart in
+                // hand back`, which names a start that failed. Falling through to
+                // it here would report a benign wait as that failure, with a
+                // diagnosis pointing at a JNI problem that did not happen. `awaitingDrawable` is what keeps the two apart in
                 // surfaceDestroyed below.
-                awaitingDrawable = true;
+                //
+                // Not over a start that was due and did not happen — see
+                // startAttempted.
+                awaitingDrawable = !startAttempted;
                 Log.i(TAG, "harness: surfaceChanged reported no drawable — not starting yet");
                 return;
             }
             awaitingDrawable = false;
+            startAttempted = true;
             // Physical pixels, which is what surfaceChanged reports and what the
             // ABI's resize takes.
             //
@@ -322,16 +339,17 @@ public final class HarnessActivity extends Activity implements SurfaceHolder.Cal
             Log.i(TAG, "harness: surfaceDestroyed — no drawable extent was ever reported, "
                     + "so nothing was started");
         } else {
-            // **Three causes, and only the third is a failure.** The surface
-            // never carried a drawable extent, so surfaceChanged returned
-            // without starting anything (issue #1094); the document could not
-            // be read, so it returned before that; or nativeSurfaceCreated
-            // could not obtain the window or spawn the thread — see
-            // start_document_host. The first two are ordinary and expected on a
-            // teardown or backgrounding transition.
+            // **Three causes, and each is a failure.** The document could not
+            // be read, so surfaceChanged returned before it started anything;
+            // no entry point could be called, because the document could not be
+            // staged and there is no cascade; or the native start could not
+            // obtain the window or spawn the thread — see start_document_host.
+            // A surface that never carried a drawable extent takes the
+            // awaitingDrawable branch (issue #1094), unless the document could
+            // not be read.
             //
             // It is NOT the case where the painter never got a device: that
-            // returns a non-zero handle and takes the branch above.
+            // returns a non-zero handle and takes the first branch.
             //
             // **nativeIsRunning does not tell those apart, and this activity
             // deliberately does not call it.** It answers `Handshake::is_running`,

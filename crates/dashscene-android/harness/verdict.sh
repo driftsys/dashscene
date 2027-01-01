@@ -22,8 +22,11 @@
 #                                           D4's case, and the only good exit
 #     no drawable extent was ever reported  nothing was started, so there was
 #                                           nothing to hand back (issue #1094)
-#     no runtime handle, nothing to hand    nativeSurfaceCreated could not get
-#     back                                  the window or spawn the thread
+#     no runtime handle, nothing to hand    a fault left nothing running: the
+#     back                                  native start could not get the window
+#                                           or spawn the thread, no entry point
+#                                           could be called, or the document
+#                                           could not be read
 #
 # So `entering == complete + no-drawable + no-handle` holds once every callback
 # has returned, and a shortfall is precisely the use-after-free window D4 names.
@@ -76,9 +79,10 @@ ds_verdict() {
     if ! ds_balanced; then
         echo "FAIL:entered-never-returned"; return
     fi
-    # A new no-handle exit means nativeSurfaceCreated failed during the split.
-    # Checked before the completion count, because a run with both should be
-    # reported as the JNI failure rather than as a pass. It is baselined, so a
+    # A new no-handle exit means that a surface of the split had nothing running,
+    # for one of the causes listed above. Checked before the completion count,
+    # because a run with both should be reported as that failure rather than as a
+    # pass. It is baselined, so a
     # no-handle from before the split — which is not this recipe's business —
     # does not fail the run, which is what the unbaselined substring check in
     # `main` got wrong in the other direction (issue #1006 comment c).

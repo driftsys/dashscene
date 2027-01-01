@@ -76,7 +76,8 @@ host draws through. It compiled without a source change, pulling in `ndk-sys`,
 Android backend support needed nothing from this repository.
 
 The CI job `android-build` runs that, the C ABI's conformance check,
-`just android-apk`, and `just android-lint` — four steps, in that order.
+`just android-apk`, and `just android-lint`, in that order, after
+`just harness-tests`.
 
 `android-lint` is clippy on the same triple — and, since issue #1109, the
 intra-doc-link pass for it as well, because a `cfg(target_os = "android")` item
@@ -91,13 +92,19 @@ the compiler it means one arriving at a deliberate bump, which is when the
 ordering earns its keep.
 
 `just android-apk` packages both hosts' APKs and is the only **gate** that
-compiles any Java in this repository. Before that recipe, nothing scheduled a
-Java compile: the harness `build.sh` was reachable only through
-`android-splitscreen`, which runs it before its device check but which nothing
-runs automatically, and `demo-android`'s script had no caller at all, so its two
-files had been compiled by no one (issue #1030). CodeQL's `java-kotlin` analysis
-does run on every pull request, but it analyses without a full compile and does
-not fail on an unresolved symbol.
+compiles this repository's Java against the Android SDK. Before that recipe,
+nothing scheduled a Java compile: the harness `build.sh` was reachable only
+through `android-splitscreen`, which runs it before its device check but which
+nothing runs automatically, and `demo-android`'s script had no caller at all, so
+its two files had been compiled by no one (issue #1030). CodeQL's `java-kotlin`
+analysis does run on every pull request, but it analyses without a full compile
+and does not fail on an unresolved symbol.
+
+It also runs `just android-activity-tests`, which compiles both activities
+against stub Android classes and drives their surface callbacks on a JVM (issue
+#1215). That pins which exit marker each sequence of callbacks logs, including a
+start that fails, which no device run produces on demand. It does not say which
+sequences Android sends.
 
 It still measures nothing about a device. A runner has no device and no GPU, so
 nothing there can measure D3a; a job that appeared to would be the
@@ -210,12 +217,12 @@ _rate_ can be read from this, and nothing here says Android works.
 
 ### The harness that ran it
 
-`crates/dashscene-android/harness/` — a manifest, two Java files and a
-`build.sh`. **Not Gradle**, and the same trade this record already makes for
-plain `cargo build --target` over `cargo-ndk`: Gradle would be a second build
-system plus a Kotlin toolchain, to produce an APK whose whole content is one
-manifest, two Java files and a shared library. `aapt2`, `javac`, `d8` and
-`apksigner` do it directly.
+`crates/dashscene-android/harness/` — a manifest, three Java files under
+`java/`, a `build.sh`, and the device-free tests over them. **Not Gradle**, and
+the same trade this record already makes for plain `cargo build --target` over
+`cargo-ndk`: Gradle would be a second build system plus a Kotlin toolchain, to
+produce an APK whose whole content is one manifest, three Java files and a
+shared library. `aapt2`, `javac`, `d8` and `apksigner` do it directly.
 
 **What that chain is pinned to, and what it is not** (issue #1058). The SDK's
 build-tools are discovered rather than pinned — highest installed, filtered to
@@ -930,15 +937,18 @@ of the two everything in the bundle is timed by, which is the other half of
 ## The two hosts share one surface
 
 Both Android hosts draw the same scenes, take the same input vocabulary and run
-at the same extent. **This record's two frame-cost tables predate that surface
-and are not yet comparable**, and only one of them is below this line: "Frame
-costs (#842)", further up, is a `release` build in landscape at 2340x805, and
-"The Unity painter, on the same device", below, is a `demo-release` build in
-portrait at 1080x2340. Extent, orientation and build profile all differ, and
-this record's own note under the first table says a set taken across mixed
-orientations cannot be compared. The run that takes both hosts at one extent,
-one orientation and one profile is issue #1329's remaining limb, and nothing has
-taken it.
+at the same extent. **The frame-cost tables of this record that predate that
+surface are not comparable with each other**, except on `tick`, with the limits
+stated where this record does that. Two examples: "Frame costs (#842)", further
+up, is a `release` build in landscape at 2340x805, and "The Unity painter, on
+the same device", below, is a `demo-release` build in portrait at 1080x2340.
+Extent, orientation and build profile all differ, and this record's own note
+under the first table says a set taken across mixed orientations cannot be
+compared. Both hosts were taken at one extent and one orientation, 2340x1080 in
+landscape, on 2026-12-23: "The Unity painter beside a faithful Canvas
+(2026-12-23)" and "The lean painter's row", below. The lean host was a `release`
+build and the player a `demo-release` one, and the two tables hold different
+quantities, so no column of one is compared with a column of the other.
 
 The rules, the key events an `adb`-driven run sends, and the three changes that
 took `demo-android` from 1080x1984 to the full display extent are
@@ -947,14 +957,14 @@ They are not restated here.
 
 ## What the two hosts drew, compared (2026-08-29)
 
-The pixel half of the comparison has been taken; the frame-cost half above has
-not. Six captures, one per host per scene, on the same Pixel 5, both hosts in
-capture mode at `phase 0` and `signal 0.5` and both at **2340x1080** — one
-extent, which is what makes the pair comparable. The captures and the full
-threshold sweep are archived under
+The pixel half of the comparison, taken once. Six captures, one per host per
+scene, on the same Pixel 5, both hosts in capture mode at `phase 0` and
+`signal 0.5` and both at **2340x1080** — one extent, which is what makes the
+pair comparable. The captures and the full threshold sweep are archived under
 [`archive/2026-08-29-showcase-host-parity/`](../archive/2026-08-29-showcase-host-parity/README.md);
 they were compared with `goldens`' `compare-images` binary by hand, because
-`measure/android/host-parity.sh` does not exist yet (issue #1329).
+`measure/android/host-parity.sh` does not exist. Issue #1541 is to repeat the
+comparison, because the Unity host drew no text in this one (issue #1389).
 
 **A differing-pixel count at threshold 0 says nothing about two painters.** The
 `layout` pair differs in 99.98 % of its pixels at threshold 0 while looking
@@ -971,8 +981,8 @@ scenes are read:
     layout         1.67%     [586,916 - 1753,989]      210
 
 **No tolerance is set from these.** They are one run of one pair of builds on
-one device, and the threshold-8 reading is a baseline for issue #1329's harness
-to enforce against, not a threshold this record adopts.
+one device, and the threshold-8 reading is what issue #1541's repeat is read
+beside, not a threshold this record adopts.
 
 **`surfaces` is explained and is not a defect.** The Unity painter reports five
 kinds refused on it over 9 rects — shadows, backdrop blurs, image fills, baked

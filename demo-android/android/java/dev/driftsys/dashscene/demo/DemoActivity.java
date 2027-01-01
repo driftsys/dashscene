@@ -105,6 +105,10 @@ public final class DemoActivity extends Activity implements SurfaceHolder.Callba
      * failure would then be reported by {@code surfaceDestroyed} as an ordinary
      * lifecycle transition, which is the misreading {@code awaitingDrawable}
      * exists to prevent rather than to create.
+     *
+     * <p>{@code surfaceCreated} clears it, because one activity outlives its
+     * surfaces: a start on an earlier surface says nothing about this one
+     * (issue #1215).
      */
     private boolean startAttempted = false;
 
@@ -448,8 +452,11 @@ public final class DemoActivity extends Activity implements SurfaceHolder.Callba
 
     @Override
     public void surfaceCreated(SurfaceHolder holder) {
-        // The extent is not known until surfaceChanged, and a scene built in
-        // code needs an extent to build for.
+        // Nothing is started here: the extent is not known until
+        // surfaceChanged, and a scene built in code needs an extent to build
+        // for. startAttempted describes one surface, so a new surface clears
+        // it. surfaceDestroyed already clears awaitingDrawable.
+        startAttempted = false;
         Log.i(TAG, "demo: surfaceCreated");
     }
 
