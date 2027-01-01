@@ -2033,9 +2033,10 @@ about what landed on the screen.
 **One thing it deliberately does not do, and two properties worth naming.**
 
 - **It runs on a staged library.** The recipe copies the cdylib into the
-  project, as `unity-render` does. The shipped form — `Runtime/Plugins/`, the
-  `.meta` files and the tag R-E18 wants — is issue #1334, and nothing here
-  stands in for it.
+  project. The form a customer installs is the library under `Runtime/Plugins/`
+  with its `.meta`, at a release tag, and this demonstration does not exercise
+  it. `unity-render` loads the macOS library from that folder, in the checkout
+  rather than at a tag.
 - **It draws the scenes through a library a customer does not install.** The
   producer's nine entry points are not on the shipped ABI and are not proposed
   for it: when layers 1 and 2 land, the demonstration moves to C# and
@@ -2589,10 +2590,11 @@ byte-identical files, and 1119 of the 4805 `*.cs.meta` files in the editor's own
 
 - **The tag comes after the release merges.** Story #1334 landed the library on
   2026-08-24: the package ships macOS arm64 and Android arm64 under
-  `Runtime/Plugins/`, each with a committed `.meta`, and **R-E21 is met**. R-E3
-  and R-E18 are not, and both wait on the tag. The version in `package.json` is
-  `0.2.0`, so the tag R-E18 composes is `v0.2.0`, which `just tag` creates after
-  the merge.
+  `Runtime/Plugins/`, each with a committed `.meta`, and **R-E21 is met**.
+  **R-E18 is met** since `v0.2.0` was pushed on 2027-01-01, the name composed
+  from `package.json`'s `0.2.0`.
+  [`07-embedding-and-distribution.md`](../specification/07-embedding-and-distribution.md)
+  says what R-E3 still lacks.
 
   **The committed binaries measured 3,118,792 and 6,541,424 bytes**, which is
   9,660,216 together against D4's estimate of 9,598,896 — 0.64 % over it, not

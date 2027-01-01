@@ -199,10 +199,9 @@ story #1125.
 
 Story #1121 closed the ones about this package's own contents — the `.meta`
 files, the `unity` field, `allowUnsafeCode`, and the two the host owes the ABI.
-**What remains unmet is about a release rather than about this directory**: the
-git tag that names one. The native library is here since story #1334 and R-E21
-is met. R-E18 is that tag. R-E3 needs it too and needs one thing more — nothing
-records which commit either binary was built from.
+The native library is here since story #1334, so R-E21 is met, and the tag
+`v0.2.0` names the release, so R-E18 is met. **R-E3 remains unmet**, and its
+entry says why.
 
 Read
 [the requirements file](../../docs/specification/07-embedding-and-distribution.md)

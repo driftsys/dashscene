@@ -61,21 +61,21 @@ carry exactly those two keys and nothing else.
 
 **R-E3** — the C# declarations and the native library a package release carries
 shall be built from one commit. _Check:_ the tag R-E18 requires resolves to a
-commit containing both. **Still unmet after story #1334, and for a changed
-reason.** The package now carries the library, so both halves sit in one commit
-— which is **not** what this requirement asks. It asks that they were _built
-from_ one commit, and nothing in the tree records which commit either binary was
-built from: `just unity-plugins` writes whatever the developer's working tree
-produced. Its _check_ then runs through R-E18's tag. So a pushed tag settles the
-check, and issue #1351 carries what the check does not show.
+commit containing both. **Still unmet, although the check passes since
+`v0.2.0`.** The package carries the library since story #1334, so both halves
+sit in one commit — which is **not** what this requirement asks. It asks that
+they were _built from_ one commit, and nothing in the tree records which commit
+either binary was built from: `just unity-plugins` writes whatever the
+developer's working tree produced. Issue #1351 carries what the check does not
+show.
 
 **R-E18** — a package release shall be named by one git tag, matching
 `.git-std.toml`'s `tag_prefix` followed by the version in
 `unity/com.driftsys.dashscene/package.json`. _Check:_ compose the expected name
 from those two files and assert **that** tag resolves — not merely that some tag
-does, which any name would satisfy. **Unmet until `v0.2.0` is pushed**: the
-first release is `0.2.0`, and `just tag` creates its tag after the release
-merges.
+does, which any name would satisfy. **Met since 2027-01-01**, when `v0.2.0` was
+pushed. `just tag` creates the tag after a release merges, so the check fails
+between a bump and its tag.
 
 **Story #1334 deliberately did not create the first tag**, having the option to.
 `package.json` held `"version": "0.0.0"` then, so the name this requirement
