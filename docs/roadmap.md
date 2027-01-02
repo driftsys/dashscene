@@ -468,8 +468,8 @@ installed." #1229 was spent the same day it landed:
 `design/android-toolchain.md` records the first bundle as "taken 2026-08-17 with
 `just android-measure` (story #1229's apparatus)." That ordering is why v0.22's
 profile and census items were filed as issues rather than left as prose: #1242,
-the profile, can be built before that slice's entry condition is settled — it is
-a specification document and needs no dependency — and #1243's corpus capture
+the profile, could be built before that slice's entry condition was settled — it
+is a specification document and needs no dependency — and #1243's corpus capture
 can be pinned before anything imports it, though the harness itself waits on the
 import path.
 
@@ -532,8 +532,8 @@ that runs both corpora, publishes the counts and gates on zero silent drops,
 which is what makes the profile falsifiable. **All four are filed**: #1242,
 #848, #774 and #1243, in that order.
 
-**#1242 can be built before the entry condition is settled, and #1243 can be
-started**, which is the one place v0.20 changed how the slice would be begun
+**#1242 could be built before the entry condition was settled, and #1243 could
+be started**, which is the one place v0.20 changed how the slice would be begun
 rather than what it contains. The profile is a specification document and needs
 no dependency. The census harness needs its two corpora pinned before it needs
 an importer, so that half can be done early; the harness itself waits on #774.
@@ -551,12 +551,12 @@ D2, which carries the reasons).
 
 **One entry condition, owner-supplied**: the `usvg` dependency adopted. The
 licence question that was open when this was proposed is resolved — the front
-half is Apache-2.0 OR MIT — but the adoption decision has not been made.
-Background, and both candidate corpora measured on the day, are in the
-2026-08-09 design capture under `docs/wip/`, which moves to `docs/archive/` when
-this slice lands; issue #914 covers that class of citation.
+half is Apache-2.0 OR MIT — and the owner adopted it on 2026-08-13. Background,
+and both candidate corpora measured on the day, are in the 2026-08-09 design
+capture under `docs/wip/`, which moves to `docs/archive/` when this slice lands;
+issue #914 covers that class of citation.
 
-Depends on: nothing. Blocked by: its one entry condition.
+Depends on: nothing. Blocked by: nothing.
 
 ### v0.23 — rolling quick debt — open, and not a slice
 

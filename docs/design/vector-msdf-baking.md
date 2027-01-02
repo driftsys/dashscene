@@ -1,10 +1,12 @@
 # vector MSDF baking — Figma VECTOR nodes → baked coverage fields
 
-    crate    crates/dashc (module `figma::vector_field` — the generator),
+    crate    crates/dashc (module `figma::vector_field` — the generator; module
+             `svg::stroke` — stroke-to-fill),
              crates/dashbuf (schema), crates/dashpaint + crates/dashscene-skia
              (boundary B + sampling), crates/dashscene-validator (range gates),
              goldens/tooling (bake oracle)
-    covers   v0.10 — real-file fidelity, story B1 (issue #340, epic #343)
+    covers   v0.10 — real-file fidelity, story B1 (issue #340, epic #343);
+             v0.22 — stroke-to-fill (story #848)
     traces   docs/design/architecture.md (Vector baking row; dashc row),
              docs/decisions/baked-vector-msdf-field.md (the carrier decision),
              docs/decisions/paint-entry-composition.md,
@@ -225,6 +227,41 @@ bug noted above.
   msdf-text glyph, so its residual vs Figma's exact path raster is
   glyph-edge-like.
 
+## Stroke-to-fill for SVG paths
+
+`dashc::svg::stroke::stroke_to_fill` turns a stroked path into contours that the
+baker accepts. Nothing calls it yet: the SVG importer is story #774.
+
+1. It applies the dashes and expands the stroke with `tiny-skia-path`, which
+   `usvg` exports. Caps, joins, the miter limit, dashes and the dash offset are
+   honoured. A dashed subpath of no length is kept as a dot, which
+   `tiny-skia-path` alone drops. `miter-clip` is refused by name. The stroke is
+   centred on the path: SVG has no other alignment.
+2. It flattens curves to lines: a chord error of at most 1/1000 of the longer
+   side, and at most 1.2 degrees between two chords of a smooth curve. The angle
+   limit keeps a curve below `EDGE_COLORING_SIN_ALPHA`, above which the baker
+   treats a turn as a corner.
+3. It gives points that differ only by `f32` rounding one position, adds a point
+   to an edge where a point of another edge lies on it, and then merges the
+   contours with `i_overlay`, under the nonzero rule.
+4. It removes holes below a hundredth of a texel. They cannot be seen, and their
+   edges would disturb the field.
+
+**The merge is necessary.** A stroker returns contours that overlap at joins,
+caps and crossings. The field measures every edge, also one inside the filled
+area, so an edge there draws a seam. **Joining the points first is necessary
+too**: two butt caps that touch on a diagonal otherwise keep a slit of no
+visible width between them. `crates/dashc/tests/svg_stroke.rs` pins both.
+
+**Measured once on real icons**, 2027-01-02, by a program that is not committed:
+the 2633 icons of `corpus/svg/manifest.json` that have strokes, baked at 48
+texels and compared with the merged outline at 4 samples per unit. All convert,
+and none keeps an edge inside the ink; 7 did before the points were joined. 32
+icons have one or two samples that are wrong by more than one output pixel,
+always at a sharp corner. They come from the baker and not from the conversion:
+with `fdsm`'s error correction switched on, no icon has one. Issue #1546 covers
+it.
+
 ## Consequences and seams
 
 - **MSRV.** The fdsm dependency tree needs Rust ~1.88, so the declared workspace
@@ -245,6 +282,8 @@ bug noted above.
 
 - Satisfies: issue #340 (B1), epic #343; P1, P2, P4; the
   `docs/design/architecture.md` "Vector baking" row (compile-time bake).
+- Satisfies: issue #848, for the strokes of
+  `docs/specification/08-svg-vocabulary-profile.md`.
 - Decision: `docs/decisions/baked-vector-msdf-field.md`.
 - Reuses: `docs/design/atlas-pipeline.md` (glyph-MSDF precedent),
   `docs/decisions/image-assets-cross-boundary-b.md`,

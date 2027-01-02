@@ -48,6 +48,7 @@ mod emit;
 // what pins the wire format, so the module cannot be private.
 pub mod abi;
 pub mod figma;
+pub mod svg;
 
 pub use document::{
     Asset, AssetKind, AxisSizing, Binding, BindingChannel, BindingTransform, Box2D, CrossAxisAlign,
