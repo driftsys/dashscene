@@ -17,5 +17,8 @@ make room, so gaps and out-of-sequence arrivals are expected and cost nothing.
 - [07-embedding-and-distribution.md](07-embedding-and-distribution.md) —
   R-E1..R-E22; what an engine host and its package must satisfy (story #1125,
   with R-E22 added by issue #1389)
+- [08-svg-vocabulary-profile.md](08-svg-vocabulary-profile.md) — the
+  NOW/LATER/REJECT list for SVG icons; requirements on story #774, which is not
+  built (story #1242)
 
 See the `sdd-working-memory-lifecycle` rule.
