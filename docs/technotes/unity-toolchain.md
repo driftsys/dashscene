@@ -390,15 +390,16 @@ Android one — rather than relying on what Unity infers from the path. Whether
 the inference alone would have been enough was not measured, so this is a thing
 that was done and not a thing that was required.
 
-## The culling callback's thread — measured 2026-08-21, story #1125
+## The culling callback's thread — macOS 2026-08-21 (story #1125), Android 2027-01-02 (issue #1346)
 
-**This section is a different measurement from the rest of this note**, taken
-four days later by the packaging spike, and it is here because this note is
-where the Unity measurements live. It is the one thing issue #1267's comment of
-2026-08-19 left open: whether Unity invokes
+**This section is a different measurement from the rest of this note.** It is
+here because this note is where the Unity measurements live. It answers the one
+thing issue #1267's comment of 2026-08-19 left open: whether Unity invokes
 `BatchRendererGroup.OnPerformCulling` on the main thread or on a worker, which
 decides whether a host can bracket its job dispatch with
-`ds_runtime_acquire_frame` / `ds_runtime_release_frame`.
+`ds_runtime_acquire_frame` / `ds_runtime_release_frame`. The packaging spike
+took the macOS reading, which comes first; the Android one has its own
+subsection.
 
 **Unity documents no thread for this callback.** The
 `UnityEngine.CoreModule.xml` shipped beside the assembly describes
@@ -444,19 +445,44 @@ Without a `SetEnabledViewTypes` call a group receives `Camera` views only, so a
 shadow-casting light produced nothing. The 58 above appear only once both view
 types are asked for.
 
+### On Android — measured 2027-01-02, issue #1346
+
+|                                             |                                                  |
+| ------------------------------------------- | ------------------------------------------------ |
+| device                                      | Pixel 5, Adreno 620, Android 14                  |
+| player                                      | `6000.3.23f1`, IL2CPP, release, URP              |
+| graphics                                    | Vulkan, `renderingThreadingMode` `MultiThreaded` |
+| `UnlitOverlay`, which emits no draw command | 1347 invocations, all on the main thread         |
+| `LitOpaque`, which emits on every one       | 1359 invocations, all on the main thread         |
+
+**`OnPerformCulling` ran on the main thread on every recorded invocation here
+too.** The probe reported its counts once a second, so an invocation after the
+last report of a launch is not in them. Each launch changed the scene three
+times, rotated to landscape and back through `Screen.orientation`, and was sent
+to the background and resumed; callbacks continued after each step.
+`IsThreadPoolThread` and `IsBackground` were false throughout.
+
+**The comparison was shown to detect another thread.** At start the probe made
+the same managed thread id comparison from a second thread, and it counted one.
+
+Every invocation was for a `Camera` view, because the painter does not ask for
+`Light` views. The probe and both logs are in
+`docs/archive/2027-01-02-culling-callback-thread-android/`.
+
 ### What it does not settle
 
-- **One platform.** macOS, Metal, URP, Mono, one adapter. **The target is
-  Android on a tiling GPU** and no reading has been taken there. The two
-  constant-buffer figures are this adapter's, by `unity-painter-uses-brg.md`
-  D4's own rule that the value is a property of the active graphics API.
+- **Two configurations.** macOS with Metal and Mono, and one Android handset
+  with Vulkan and IL2CPP. No reading covers GLES, `Light` views on Android, or
+  another device. The two constant-buffer figures are the Mac adapter's, by
+  `unity-painter-uses-brg.md` D4's own rule that the value is a property of the
+  active graphics API.
 - **It is a measurement, not a contract.** Unity promises no thread, so a host
   asserts the identity rather than assuming it — one `ManagedThreadId`
   comparison.
-- **It says nothing about materials or shader variants.** The probe emits no
-  draw commands, and `Shader.Find("Universal Render Pipeline/Unlit")` returned
-  null in the player, so it fell back to `Sprites/Default`. Nothing was ever
-  shaded.
+- **The Mac reading says nothing about materials or shader variants.** Its probe
+  emits no draw commands, and `Shader.Find("Universal Render Pipeline/Unlit")`
+  returned null in the player, so it fell back to `Sprites/Default`. Nothing was
+  ever shaded.
 - **Issue #1267's question 2 was outside this measurement's scope, and has since
   been ruled** (2026-08-23,
   `docs/decisions/ds-wrong-thread-stands-for-a-dead-thread-too.md`): it stands

@@ -409,9 +409,9 @@ carries it.
 story #1125's spike, and it is **the main thread** — so a host can bracket the
 dispatch. The figures, the configuration and the limits are in
 [`../technotes/unity-toolchain.md`](../technotes/unity-toolchain.md), which owns
-them; the limit that bears on this record is that the reading is one platform's
-and the target is Android, where none has been taken. Unity documents no thread
-for this callback, so a host asserts it rather than assuming it.
+them. Issue #1346 read the same thread on an Android handset on 2027-01-02, over
+Vulkan. Unity documents no thread for this callback, so a host asserts it rather
+than assuming it.
 
 **What this does not license.** A host calling `tick()` is scheduling, not
 mutating. Producer-side work — staging properties, switching variants, building
