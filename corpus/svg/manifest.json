@@ -1,0 +1,147 @@
+{
+  "archives": [
+    {
+      "name": "w3c-svg11",
+      "kind": "w3c",
+      "version": "SVG 1.1 Second Edition test suite, 2011-08-16",
+      "licence": "W3C Document License",
+      "licence_url": "https://www.w3.org/Graphics/SVG/WG/wiki/Test_Suite_Overview",
+      "url": "https://www.w3.org/Graphics/SVG/Test/20110816/archives/W3C_SVG_11_TestSuite.tar.gz",
+      "size": 14651624,
+      "sha256": "b5f46cca1ad79b670f9179770b2366c57efd5c671d084144090feab4b7ff1030",
+      "include": ["svg/", "png/", "images/", "resources/"],
+      "counts": [
+        { "dir": "svg/", "suffix": ".svg", "expected": 525, "capture": 525 },
+        { "dir": "png/", "suffix": ".png", "expected": 544, "capture": 544 }
+      ]
+    },
+    {
+      "name": "resvg-0.50.0",
+      "kind": "resvg",
+      "version": "v0.50.0 (commit 5bdbae64eefadc4bf0caa56dcf91702037929086)",
+      "licence": "Apache-2.0 OR MIT; the fonts in tests/fonts have their own licences",
+      "licence_url": "https://github.com/linebender/resvg/blob/v0.50.0/README.md#license",
+      "url": "https://github.com/linebender/resvg/releases/download/v0.50.0/resvg-0.50.0.tar.xz",
+      "size": 13596628,
+      "sha256": "816086c4173ea575807a8a3cb6c13c44dcc989710a214f265ca3058471496d3c",
+      "include": [
+        "resvg-0.50.0/crates/resvg/tests/",
+        "resvg-0.50.0/LICENSE-APACHE",
+        "resvg-0.50.0/LICENSE-MIT"
+      ],
+      "counts": [
+        {
+          "dir": "resvg-0.50.0/crates/resvg/tests/tests/",
+          "suffix": ".svg",
+          "expected": 1780,
+          "capture": 1600
+        }
+      ]
+    },
+    {
+      "name": "lucide-static",
+      "kind": "icons",
+      "version": "1.30.0",
+      "licence": "ISC; the icons derived from Feather are MIT",
+      "licence_url": "https://registry.npmjs.org/lucide-static/1.30.0",
+      "url": "https://registry.npmjs.org/lucide-static/-/lucide-static-1.30.0.tgz",
+      "size": 6401091,
+      "sha256": "c5e956bb5a5a7758d0225d0a6f67b581666b6ea073401ab1a220cfbe498706e2",
+      "include": ["package/icons/", "package/LICENSE"],
+      "counts": [
+        {
+          "dir": "package/icons/",
+          "suffix": ".svg",
+          "expected": 2022,
+          "capture": 2022
+        }
+      ],
+      "capture_stroked": 2022
+    },
+    {
+      "name": "bootstrap-icons",
+      "kind": "icons",
+      "version": "1.13.1",
+      "licence": "MIT",
+      "licence_url": "https://registry.npmjs.org/bootstrap-icons/1.13.1",
+      "url": "https://registry.npmjs.org/bootstrap-icons/-/bootstrap-icons-1.13.1.tgz",
+      "size": 873384,
+      "sha256": "5ec2a52a7de279ac2f26d193dd5748343ec00ba613413bd5ab9202b36d06a8e2",
+      "include": ["package/icons/", "package/LICENSE"],
+      "counts": [
+        {
+          "dir": "package/icons/",
+          "suffix": ".svg",
+          "expected": 2078,
+          "capture": 2078
+        }
+      ],
+      "capture_stroked": 0
+    },
+    {
+      "name": "heroicons",
+      "kind": "icons",
+      "version": "2.2.0",
+      "licence": "MIT",
+      "licence_url": "https://registry.npmjs.org/heroicons/2.2.0",
+      "url": "https://registry.npmjs.org/heroicons/-/heroicons-2.2.0.tgz",
+      "size": 166699,
+      "sha256": "6c3e9d04b8495c9512a91b0b08804f2c3614a8e5d7df39bbfe02b6450fb7c640",
+      "include": [
+        "package/16/",
+        "package/20/",
+        "package/24/",
+        "package/LICENSE"
+      ],
+      "counts": [
+        {
+          "dir": "package/",
+          "suffix": ".svg",
+          "expected": 1288,
+          "capture": 1288
+        }
+      ],
+      "capture_stroked": 324
+    },
+    {
+      "name": "feather-icons",
+      "kind": "icons",
+      "version": "4.29.2",
+      "licence": "MIT",
+      "licence_url": "https://registry.npmjs.org/feather-icons/4.29.2",
+      "url": "https://registry.npmjs.org/feather-icons/-/feather-icons-4.29.2.tgz",
+      "size": 132102,
+      "sha256": "28b6cad56600feee25c53051d65326621f2675d30d6f3d9bd3175f6117f84476",
+      "include": ["package/dist/icons/", "package/LICENSE"],
+      "counts": [
+        {
+          "dir": "package/dist/icons/",
+          "suffix": ".svg",
+          "expected": 287,
+          "capture": 287
+        }
+      ],
+      "capture_stroked": 287
+    }
+  ],
+  "capture": {
+    "w3c_categories": {
+      "dom/script/interact": 84,
+      "filters": 43,
+      "SVG fonts": 23,
+      "animation": 69,
+      "text": 51,
+      "rest": 255
+    },
+    "icon_elements": {
+      "path": 11572,
+      "svg": 5675,
+      "circle": 696,
+      "rect": 530,
+      "line": 464,
+      "polyline": 120,
+      "polygon": 31,
+      "ellipse": 17
+    }
+  }
+}

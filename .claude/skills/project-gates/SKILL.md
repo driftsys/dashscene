@@ -508,6 +508,11 @@ documentation-only diff most jobs skip. Read the individual jobs.
                       reports its absence
     just licenses     copy LICENSE and NOTICE into every publishable crate;
                       Apache-2.0 §4 requires both to travel inside the package
+    just svg-corpora  fetch, verify, unpack and count the SVG test corpora of
+                      story #1243 into target/svg-corpora. Needs the network,
+                      curl and python3, so it is outside `check` and no CI job
+                      runs it; `harness-tests` covers its refusals against
+                      archives made on the spot (`corpus/svg/README.md`)
     just figma-sharing  assert every corpus fixture is explicitly link-viewable.
                       Needs a Figma PAT and the network, so it is outside
                       `check`; run it before publication
