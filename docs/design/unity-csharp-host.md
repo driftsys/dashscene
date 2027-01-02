@@ -365,14 +365,15 @@ library, a property of the shader rather than of the adapter. The painter meets
 it by construction: it emits one instance per command (issue #1401), so no
 document can approach the bound at all.
 
-**The lease does not cross into the culling callback.** Issue #1267 measured
+**The lease does not cross into the culling callback.** Story #1125 measured
 `OnPerformCulling` on Unity's main thread under `6000.3.22f1`, URP, macOS and
-Metal, so acquiring inside it is allowed — and this painter does not need to.
-`Draw` copies the borrowed tables into arrays the painter owns, so the caller's
-lease can end the moment it returns. Whoever moves that read into the callback
-inherits the rule `FrameLease` states: release after Unity completes the
-`JobHandle`, not on return from the callback, because the workers are still
-reading the borrowed rows when the callback returns.
+Metal, and issue #1346 measured the same on a Pixel 5 over Vulkan, so acquiring
+inside it is allowed — and this painter does not need to. `Draw` copies the
+borrowed tables into arrays the painter owns, so the caller's lease can end the
+moment it returns. Whoever moves that read into the callback inherits the rule
+`FrameLease` states: release after Unity completes the `JobHandle`, not on
+return from the callback, because the workers are still reading the borrowed
+rows when the callback returns.
 
 **A clip contributes anti-aliased coverage and multiplies into the shape's**
 ([../decisions/clip-edge-semantics.md](../decisions/clip-edge-semantics.md)),
@@ -2648,24 +2649,15 @@ byte-identical files, and 1119 of the 4805 `*.cs.meta` files in the editor's own
   asserts it compiled. That is a compile and nothing more: the ordering it
   carries is still pinned by nothing, because the render gate drives its own
   component rather than this one.
-- **The thread-affinity question is narrowed, not closed.** Story #1125 measured
-  `OnPerformCulling` on the main thread under `6000.3.22f1` with URP on macOS
-  and Metal, so a host can bracket its job dispatch — but the target is Android,
-  where no reading has been taken. Issue #1267 question 2, whether
-  `DS_WRONG_THREAD` should distinguish a dead thread from a foreign one, was
-  **ruled by the owner on 2026-08-23**: it stands for both, and the header says
-  it does not report which
-  (`docs/decisions/ds-wrong-thread-stands-for-a-dead-thread-too.md`). What
-  remains open is the Android reading, not that question.
-
-  **Issue #1346 did not take the Android reading either, and the reason is
-  mechanical.** The only place the callback's own thread can be observed is
-  inside `OnPerformCulling`, which is in `Runtime/Engine/BrgPainter.cs` — a file
-  another lane held for the whole of that work. A probe `BatchRendererGroup`
-  registering no batch is not a substitute: Unity is not obliged to call the
-  callback of a group with nothing to cull, so an absent reading would be
-  indistinguishable from a reading of "not the main thread". One line beside the
-  `Malloc` calls there is what it costs, and it is put to the owner on #1346.
+- **The thread of the culling callback is measured, not promised.** Story #1125
+  measured `OnPerformCulling` on the main thread under `6000.3.22f1` with URP on
+  macOS and Metal, and issue #1346 under `6000.3.23f1` on a Pixel 5 over Vulkan
+  (2027-01-02, `docs/technotes/unity-toolchain.md`), so a host can bracket its
+  job dispatch. Unity documents no thread, so a host asserts it. Issue #1267
+  question 2, whether `DS_WRONG_THREAD` should distinguish a dead thread from a
+  foreign one, was **ruled by the owner on 2026-08-23**: it stands for both, and
+  the header says it does not report which
+  (`docs/decisions/ds-wrong-thread-stands-for-a-dead-thread-too.md`).
 - **A `StreamingAssets` file is not a file on Android, and the sample met that
   on a device.** Measured on a Pixel 5 on 2026-08-29 (issue #1346's run):
   `Application.streamingAssetsPath` is

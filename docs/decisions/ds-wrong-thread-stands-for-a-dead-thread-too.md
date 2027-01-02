@@ -27,8 +27,9 @@ snapshot) and recorded in
 one residual, which thread Unity invokes `OnPerformCulling` on, was then
 **measured** rather than ruled. Story #1125 read it on 2026-08-21 on
 `6000.3.22f1` with URP and a real Metal device in a windowed player: the main
-thread, `IsThreadPoolThread` and `IsBackground` both false. The reading, its
-configuration and its limits are in
+thread, `IsThreadPoolThread` and `IsBackground` both false. Issue #1346 read the
+same on an Android handset on 2027-01-02. The reading, its configuration and its
+limits are in
 [`../technotes/unity-toolchain.md`](../technotes/unity-toolchain.md).
 
 So the premise in issue #1267's own title — "Unity's off-thread culling

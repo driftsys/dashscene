@@ -63,11 +63,11 @@ So the shape is acquire in the callback, hand Unity the `JobHandle`, and release
 from the owning thread once that handle has completed — not one act, and the two
 halves are separated by work this record does not schedule. What the clause
 above forbids is unchanged and is the part that matters: the **workers** make no
-call. The measurement and its limits — one platform, and not the Android target
-— are in [`../technotes/unity-toolchain.md`](../technotes/unity-toolchain.md).
-It closes the one thing issue #1267's comment of 2026-08-19 left open under its
-question 1; that issue's **question 2**, whether `DS_WRONG_THREAD` should
-distinguish a dead thread from a foreign one, was ruled on 2026-08-23 and is
+call. The measurement and its limits are in
+[`../technotes/unity-toolchain.md`](../technotes/unity-toolchain.md). It closes
+the one thing issue #1267's comment of 2026-08-19 left open under its question
+1; that issue's **question 2**, whether `DS_WRONG_THREAD` should distinguish a
+dead thread from a foreign one, was ruled on 2026-08-23 and is
 [`ds-wrong-thread-stands-for-a-dead-thread-too.md`](ds-wrong-thread-stands-for-a-dead-thread-too.md).
 
 While a lease is outstanding, every call that would commit is refused with
@@ -260,10 +260,10 @@ that never loads a second document is not one to hand a first consumer.
 **Which thread Unity invokes `OnPerformCulling` on was settled on 2026-08-21**
 and is no longer in this section — it is the main thread, read by story #1125
 and recorded in
-[`../technotes/unity-toolchain.md`](../technotes/unity-toolchain.md). What that
-reading does not cover is the Android target, where none has been taken. As this
-section predicted, nothing in this record changed with the answer; D2 above says
-what did.
+[`../technotes/unity-toolchain.md`](../technotes/unity-toolchain.md). That
+reading was macOS only; issue #1346 read the same thread on an Android handset
+on 2027-01-02. As this section predicted, nothing in this record changed with
+the answer; D2 above says what did.
 
 **Whether `DS_WRONG_THREAD` should distinguish a minting thread that has exited
 from a live foreign one was ruled on 2026-08-23** and is no longer in this

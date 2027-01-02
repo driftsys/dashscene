@@ -1,0 +1,122 @@
+diff --git a/unity/com.driftsys.dashscene/Runtime/Engine/BrgPainter.cs b/unity/com.driftsys.dashscene/Runtime/Engine/BrgPainter.cs
+index 468220db..76cb69bc 100644
+--- a/unity/com.driftsys.dashscene/Runtime/Engine/BrgPainter.cs
++++ b/unity/com.driftsys.dashscene/Runtime/Engine/BrgPainter.cs
+@@ -56,6 +56,86 @@ namespace Driftsys.Dashscene
+         InstancedWithoutBrg,
+     }
+ 
++    // THROWAWAY PROBE for issue #1346. Never merged.
++    internal static class CullThreadProbe
++    {
++        const int Kinds = 8;
++        static int _main;
++        static string _mainName = "?";
++        static int _hits, _past, _emitting, _offMain, _pool, _background, _control, _draws;
++        static readonly int[] _view = new int[Kinds];
++        static readonly int[] _ids = new int[Kinds];
++        static readonly string[] _names = new string[Kinds];
++
++        static string Native()
++        {
++            try { return "tid" + System.IO.File.ReadAllText("/proc/thread-self/stat").Split(' ')[0]; }
++            catch (Exception e) { return e.GetType().Name; }
++        }
++
++        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
++        static void Start()
++        {
++            _main = System.Threading.Thread.CurrentThread.ManagedThreadId;
++            _mainName = Native();
++            // The control: the same test, called from a thread that is not the main one.
++            var id = 0; var name = "";
++            var t = new System.Threading.Thread(() =>
++            {
++                id = System.Threading.Thread.CurrentThread.ManagedThreadId;
++                name = Native();
++                if (id != _main) System.Threading.Interlocked.Increment(ref _control);
++            });
++            t.Start(); t.Join();
++            Debug.Log($"[cullprobe] start main={_main} name={_mainName} control={_control} controlId={id} controlName={name} "
++                + $"threading={SystemInfo.renderingThreadingMode} api={SystemInfo.graphicsDeviceType} unity={Application.unityVersion} device={SystemInfo.deviceModel}");
++        }
++
++        internal static void Hit(int viewType, bool past, int commands)
++        {
++            var t = System.Threading.Thread.CurrentThread;
++            var id = t.ManagedThreadId;
++            System.Threading.Interlocked.Increment(ref _hits);
++            if (past) System.Threading.Interlocked.Increment(ref _past);
++            if (past && commands > 0) System.Threading.Interlocked.Increment(ref _emitting);
++            if (id != _main) System.Threading.Interlocked.Increment(ref _offMain);
++            if (t.IsThreadPoolThread) System.Threading.Interlocked.Increment(ref _pool);
++            if (t.IsBackground) System.Threading.Interlocked.Increment(ref _background);
++            System.Threading.Interlocked.Increment(ref _view[Math.Min(Math.Max(viewType, 0), Kinds - 1)]);
++            Note(id);
++            Print();
++        }
++
++        static void Note(int id)
++        {
++            for (var i = 0; i < Kinds; i++)
++            {
++                if (_ids[i] == id) return;
++                if (_ids[i] == 0 && System.Threading.Interlocked.CompareExchange(ref _ids[i], id, 0) == 0)
++                {
++                    _names[i] = Native();
++                    return;
++                }
++            }
++        }
++
++        internal static void Report()
++        {
++            _draws++;
++        }
++
++        static readonly System.Diagnostics.Stopwatch _clock = System.Diagnostics.Stopwatch.StartNew();
++        static long _last;
++
++        static void Print()
++        {
++            if (_clock.ElapsedMilliseconds - _last < 1000) return;
++            _last = _clock.ElapsedMilliseconds;
++            Debug.Log($"[cullprobe] draws={_draws} main={_main}/{_mainName} hits={_hits} past={_past} emitting={_emitting} "
++                + $"offMain={_offMain} pool={_pool} background={_background} views={string.Join("/", _view)} ids={string.Join("/", _ids)} names={string.Join("/", _names)} screen={Screen.width}x{Screen.height}");
++        }
++    }
++
+     /// The painter could not be constructed, or could not draw.
+     ///
+     /// Separate from `DashsceneException`, which carries a `DsStatus` from the
+@@ -1442,6 +1522,7 @@ namespace Driftsys.Dashscene
+         /// the report — and throwing once per frame would bury it.
+         public void Draw(FrameLease lease)
+         {
++            CullThreadProbe.Report();
+             if (lease == null)
+             {
+                 throw new ArgumentNullException(nameof(lease));
+@@ -1581,6 +1662,7 @@ namespace Driftsys.Dashscene
+             BatchCullingOutput cullingOutput,
+             IntPtr userContext)
+         {
++            CullThreadProbe.Hit((int)cullingContext.viewType, InstanceCount != 0 && _batchCount != 0, _commandCount);
+             var drawCommands = (BatchCullingOutputDrawCommands*)cullingOutput.drawCommands.GetUnsafePtr();
+ 
+             // **Zeroed before the guard, not after it.** Unity hands this struct
+diff --git a/unity/com.driftsys.dashscene/Samples~/Showcase/DashsceneShowcase.cs b/unity/com.driftsys.dashscene/Samples~/Showcase/DashsceneShowcase.cs
+index 673ad15c..c406733a 100644
+--- a/unity/com.driftsys.dashscene/Samples~/Showcase/DashsceneShowcase.cs
++++ b/unity/com.driftsys.dashscene/Samples~/Showcase/DashsceneShowcase.cs
+@@ -406,7 +406,9 @@ namespace Driftsys.Dashscene.Samples
+                 {
+                     // The overlay class: the one of the three that expresses partial
+                     // coverage, so corners, strokes and clip edges are anti-aliased.
+-                    _painter = new BrgPainter(MaterialClass.UnlitOverlay);
++                    var lit = Array.IndexOf(Environment.GetCommandLineArgs(), "-cull-lit") >= 0;
++                    Debug.Log("[cullprobe] class=" + (lit ? "LitOpaque" : "UnlitOverlay"));
++                    _painter = new BrgPainter(lit ? MaterialClass.LitOpaque : MaterialClass.UnlitOverlay);
+                 }
+                 catch (DashscenePainterException e)
+                 {

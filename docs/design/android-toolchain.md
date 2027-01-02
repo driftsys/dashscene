@@ -2826,11 +2826,10 @@ its `verdict.sh` records that the cold launch "resizes the harness window
 itself" — which is an emulator reading. That difference between the emulator and
 this handset is not settled here.
 
-**The thread `OnPerformCulling` runs on is still not read on Android.** Story
-#1125 measured it as Unity's main thread under macOS and Metal, and
-`docs/design/unity-csharp-host.md` carries why this work did not take the
-Android reading: the only place the callback's own thread can be observed is
-inside `Runtime/Engine/BrgPainter.cs`.
+**The thread `OnPerformCulling` runs on was read on 2027-01-02, and it is the
+main thread**, on this Pixel 5 over Vulkan, through a rotation each way and a
+resume. Story #1125 measured the same under macOS and Metal. The counts and
+their limits are in `docs/technotes/unity-toolchain.md`.
 
 ## The measurement apparatus, and the procedure at the device
 
