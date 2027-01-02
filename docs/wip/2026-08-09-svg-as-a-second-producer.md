@@ -17,8 +17,18 @@
              REFERENCE-SET HALF GARDENED 2026-08-11, at the v0.18 close
              (epic #769): Part 1 is now
              docs/decisions/the-animation-reference-set-is-the-union-of-two-producers.md.
-             The profile half — Parts 2, 3 and 4, and the roadmap this
-             implies — is unbuilt and stays here.
+
+             PROFILE HALF, RULES GARDENED 2027-01-02 (story #1242): the
+             table of Part 2 is now
+             docs/specification/08-svg-vocabulary-profile.md, which
+             replaces it where the two differ. The two rulings marked
+             **promote** are
+             docs/decisions/svg-is-supported-as-a-profile-not-a-version.md
+             and docs/decisions/svgo-is-not-a-preprocessor.md.
+
+             The IMPORTER HALF is not built and is not a record: Part 3,
+             the rest of Part 4, the roadmap this implies and the open
+             questions stay here until stories #848, #774 and #1243 land.
     scope    the two official corpora and what they are each good for;
              why SMIL cannot be the animation reference set; what
              "supporting SVG" means when the IR has no path node; what
@@ -41,7 +51,7 @@ commands to re-derive them are at the end.
 **The official one.** `W3C_SVG_11_TestSuite.tar.gz`, SVG 1.1 Second Edition,
 released 2011-08-16, 14 651 624 bytes, from
 `https://www.w3.org/Graphics/SVG/Test/20110816/archives/`. It unpacks to **525
-test SVGs and 544 reference PNGs, every one 480 × 360 RGBA**. It is the last
+test SVGs and 544 reference PNGs, 536 of them 480 × 360 RGBA**. It is the last
 official SVG suite with reference images: SVG 2 moved to web-platform-tests,
 which uses reftests and needs a DOM.
 
@@ -191,7 +201,10 @@ than the behaviour.
 
 ## Part 2 — "supporting SVG" is a profile, not a version
 
-**Promote.** The framing binds every claim the project makes about SVG.
+**Promoted 2027-01-02 to
+`docs/decisions/svg-is-supported-as-a-profile-not-a-version.md`**, and the table
+below to `docs/specification/08-svg-vocabulary-profile.md`. The section is kept
+as written. The specification moves several rows, so read the bands there.
 
 Full SVG 1.1 is not a target this stack can hold, and a smaller version number
 is not the right way to say so either. The reason is the unit, not the feature
@@ -348,7 +361,8 @@ leaves the weld intact.
 
 ### SVGO was considered as a preprocessor and rejected
 
-**Promote.** Recorded so it is not re-proposed without new evidence.
+**Promoted 2027-01-02 to `docs/decisions/svgo-is-not-a-preprocessor.md`.** The
+section is kept as written.
 
 SVGO 4.0.2's `preset-default` includes `convertShapeToPath`, `inlineStyles`,
 `collapseGroups`, `moveGroupAttrsToElems` and `convertTransform`, and
@@ -439,9 +453,12 @@ question below.
   styles, asserting **non-empty** field output on the drawn result rather than
   on the document.
 - State the deliverable as an icon importer. The claim that survives contact
-  with the corpus — "zero out-of-profile constructs across 5675 icons from the
-  four most-used open sets" — is stronger than "SVG support" and does not set an
-  expectation the profile will not meet.
+  with the corpus — "5670 of 5675 icons from the four most-used open sets are
+  fully inside the profile, and the other 5 are named" — is stronger than "SVG
+  support" and does not set an expectation the profile will not meet. (Corrected
+  2027-01-02 against `docs/specification/08-svg-vocabulary-profile.md`: this
+  sentence said "zero out-of-profile constructs". One icon has two opacities,
+  and four draw outside their viewport.)
 
 ## Open questions
 

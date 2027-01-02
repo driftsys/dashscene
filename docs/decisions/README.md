@@ -755,6 +755,13 @@ their parent rather than apart from it:
   — genuinely non-bakeable runtime vector content (arbitrary SVG, morphing
   Lottie) renders to a texture via ThorVG, a bounded escape hatch
   (`docs/technotes/runtime-content.md` §5).
+- [svg-is-supported-as-a-profile-not-a-version.md](svg-is-supported-as-a-profile-not-a-version.md)
+  — SVG is an asset format: one file becomes one field-backed leaf, and support
+  is stated as the list in `docs/specification/08-svg-vocabulary-profile.md`,
+  never as an SVG version. Binds story #774, which is not built (issue #1242).
+- [svgo-is-not-a-preprocessor.md](svgo-is-not-a-preprocessor.md) — SVGO does not
+  run in front of the SVG importer, because it removes content without a report
+  (P4) and cannot convert a stroke to a fill (issue #1242).
 - [pre-v1-hardening-slice.md](pre-v1-hardening-slice.md) — the 2026-07-19 debt
   triage splits the independent code-debt into a pre-v1 hardening slice (v0.13,
   milestone #14, epic #362); feature scope gated on a v1 consumer stays on v1.
