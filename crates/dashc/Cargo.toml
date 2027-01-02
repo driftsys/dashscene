@@ -44,6 +44,16 @@ nalgebra = "0.34"
 # default-features off keeps the colour-management subtree (moxcms, pxfm) and
 # the other codecs out of dashc.wasm.
 image = { version = "0.25", default-features = false, features = ["png"] }
+# SVG parsing, and the stroker behind stroke-to-fill, which is
+# `usvg::tiny_skia_path::PathStroker` (issue #848). `default-features = false`
+# drops text handling and with it `fontdb`, so that `<text>` is not turned into
+# outlines and dashc.wasm stays small. 0.50 and not 0.51, because 0.51 needs
+# Rust 1.89 and the workspace declares 1.88.
+usvg = { version = "0.50", default-features = false }
+# Merges the contours of a stroked outline into outlines that do not overlap.
+# The distance field measures every edge, so an edge inside the filled area
+# would draw a seam (issue #848).
+i_overlay = "9.5"
 flatbuffers.workspace = true
 serde.workspace = true
 # `unbounded_depth` enables `Deserializer::disable_recursion_limit`, which
