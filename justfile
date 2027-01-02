@@ -4802,7 +4802,7 @@ unity-android-negative name="all" action="run" unity_version="6000.3.23f1" timeo
 # `android-build` job runs this recipe rather than the two paths inline — the
 # rule that job's own comment gives about `just android`.
 #
-# Run the device-free gates over the recipes and scripts that need a device.
+# Run the device-free gates over device scripts and the SVG corpus fetcher.
 harness-tests:
     #!/usr/bin/env bash
     set -euo pipefail
@@ -4868,6 +4868,16 @@ harness-tests:
     # nothing else in the tree would notice them drifting from the archive.
     # Six of fifteen cells did, on the pull request that added them.
     ./measure/android/record-check.py
+    # The SVG corpus fetcher's refusals (story #1243), against archives made in
+    # a temporary directory. Needs no network.
+    ./corpus/svg/fetch-test.sh
+
+# Not part of `check` and not run by CI: it needs the network. What it fetches,
+# and under which licences, is in `corpus/svg/README.md`.
+#
+# Fetch, verify and count the SVG test corpora into target/svg-corpora.
+svg-corpora *args:
+    python3 -I corpus/svg/fetch.py {{ args }}
 
 # Succeed when adb reports at least one attached device.
 #
